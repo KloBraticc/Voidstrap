@@ -125,17 +125,8 @@
 
 Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագրի ջնջումը: Սեղմեք Այո՝ մաքրումն ավարտելու համար, որպեսզիRoblox -ը նորմալ աշխատի:</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap-ին չհաջողվեց ավտոմատ կերպով թարմացնել {0}տարբերակին: Խնդրում ենք թարմացնել այն ձեռքով` ներբեռնելով և գործարկելով այն կայքից:</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox-ն այժմ աշխատում է, և մեկ այլ օրինակ գործարկելով այն կփակվի: Իսկապե՞ս ուզում եք շարունակել գործարկումը:</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox-ը կարող է չաշխատել հենց հիմա: Լրացուցիչ տեղեկությունների համար տես {0} :</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Չհաջողվեց կապ հաստատել, ինչը, հավանաբար, ցույց է տալիս վատ ինտերնետ կապ կամ firewall-ի արգելափակում: Եթե ձեր կապը լավ է, համոզվեք, որ ձեր հակավիրուսը չի արգելափակում Voidstrap-ը:</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Նախքան տեղահանելը նախ պետք է տեղադրել Voidstrap-ը:</value>
@@ -152,21 +143,9 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Միացում Roblox-ին...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>{product}-ի տեղադրում...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>WebView2-ի տեղադրում, խնդրում ենք սպասել...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>{product}-ի մեկնարկը...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>{product}-ի արդիականացում...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Ստանալով վերջին Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Սպասում ենք այլ դեպքերի...</value>
@@ -186,14 +165,8 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Դատարկ</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Վազեք կոնկրետ խաղի վրա</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>Խաղի ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Ավտոմատ փակում, երբ խաղը փակվում է</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Պարզ</value>
@@ -218,9 +191,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} {1} տարբերակն այլևս չի աջակցվում</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} {1} տարբերակը չի ճանաչվում</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} -ը չի կարող ունենալ {1}-ից երեխա</value>
@@ -337,9 +307,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
     <value>Չհաջողվեց կարգավորել հատուկ բեռնախցիկը՝ {0}:
  կանխադրված է սահուն:</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Հատուկ թեմա ընտրված չէ:</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Վերանվանել</value>
   </data>
@@ -399,9 +366,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Բացեք գրանցամատյանի ֆայլը</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Տարբեր</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Անուն</value>
   </data>
@@ -448,10 +412,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Գտնվելու վայրը</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Գտնվելու վայրը՝ {0}
-Սեղմեք լրացուցիչ տեղեկությունների համար</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Միացված է հանրային սերվերին</value>
   </data>
@@ -467,23 +427,11 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Տեղ {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Տեղ {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} սերվերները սկանավորվել են</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Թարմացնել</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Բեռնել ավելի շատ սերվերներ</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Թաքցնել ամբողջական սերվերները</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Որոնեք քաղաքը, երկիրը կամ սերվերի ID-ն</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Խաղացողների մեծ մասը</value>
@@ -496,9 +444,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Միանալ</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Ընթացիկ</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Հանրային սերվերների բեռնում</value>
@@ -524,29 +469,8 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} խաղացողներ</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Անհայտ</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Լավագույն հանդիպում</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Լավագույն հանդիպում</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Արգելափակված</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Մոտ {0} ms ձեզանից</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Մինչ այժմ տեղակայված են {0} սերվերները</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} {1} սերվերներից, որոնք տեղակայված են</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Ձեզ տեղափոխում է {0}</value>
@@ -590,9 +514,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Դուք այստեղ եք</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Խաղի զննարկիչ</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Շարունակեք</value>
   </data>
@@ -601,9 +522,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Որոնում</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Որոնել Roblox խաղեր</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Խաղերի բեռնում</value>
@@ -614,20 +532,11 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Սիրված խաղեր չեն պահպանվել</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Որոնեք Roblox խաղ անունով</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>{0}-ի համար խաղեր չեն գտնվել</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Չհաջողվեց բեռնել խաղերը</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} խաղում</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Միանալ</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Ավելացնել Fast Flag</value>
@@ -856,17 +765,11 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap-ն արդեն աշխատում է</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Դուք կարող եք այն դարձնել տարբեր, ռետրո կամ նույնիսկ Roblox-ի նման:</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Կազմաձևեք այլ կարգավորելի այլ տարբերակներ:</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Անհատականացում</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Պետք է լինի բազմաչափ .ico ֆայլ՝ 16px-ից 128px չափերով: Սահմանեք պատկերակը որպես «Պատվիրված»՝ այն օգտագործելու համար:</value>
@@ -891,12 +794,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Սրբապատկեր</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Նախադիտում</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Ընտրեք, թե ինչպիսի տեսք պետք է ունենա: Մուգ թեման չի կիրառվում Legacy/Vista-ի համար:</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Ոճ</value>
@@ -925,9 +822,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Հարկադիր Roblox-ի վերատեղադրում</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Ավելացնել նորը</value>
   </data>
@@ -936,13 +830,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Ետ</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Սրա չարաշահումը կարող է հանգեցնել անկայունության կամ անսպասելի դեպքերի:</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Օգտագործեք զգուշությամբ:</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Որոշ դրոշներ, որոնք փորձում եք ներմուծել, արդեն սահմանված արժեքներ ունեն: Ցանկանու՞մ եք դրանց ընթացիկ արժեքները վերագրանցել ներմուծման մեջ սահմանված արժեքներով:
@@ -954,14 +841,8 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Ջնջել ընտրվածը</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Կառավարեք ձեր սեփական Fast Flags-ը: Կրկնակի սեղմեք սյունակի վրա՝ խմբագրելու համար:</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Արտահանել JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>«{0}»-ի մուտքը վավեր չէ, քանի որ անունը կարող է պարունակել միայն տառեր, թվեր և ընդգծումներ</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Ձեր մուտքագրած JSON -ը կարծես թե վավեր չէ: Խնդրում ենք կրկնակի ստուգել այն և նորից փորձել:
@@ -970,25 +851,14 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>«{0}»-ի մուտքը վավեր չէ, քանի որ անունը պետք է սկսվի FFlag-ով, DFInt-ով և այլն:</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Պատճենվել է սեղմատախտակում:</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Դուք, կարծես, ներմուծում եք շատ մեծ կոնֆիգուրացիա: Դուք միայն պետք է ներմուծեք կազմաձևեր, որոնք լիովին հասկանում եք: ՄԻ կուրորեն տեղադրեք այլ մարդկանց կողմից պատրաստված կոնֆիգուրացիաներում: Եթե շարունակեք, ապա, ամենայն հավանականությամբ, կհանգեցնեք կայունության հետ կապված խնդիրների և կհանդիպեք անսպասելի փոփոխությունների:
-
-Վստա՞հ եք, որ ցանկանում եք շարունակել:</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Որոնում</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Ցույց տալ նախադրված դրոշները</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag խմբագիր</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Վերադարձեք</value>
@@ -1007,46 +877,11 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Վերահսկեք, թե ինչպես են կազմաձևվում Roblox շարժիչի հատուկ պարամետրերն ու առանձնահատկությունները:</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Կառավարեք ձեր սեփական Fast Flags-ը: Օգտագործեք զգուշությամբ:</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Իմացեք ավելին Fast Flags-ի մասին, ինչ են անում այս նախադրյալները և ինչպես օգտագործել դրանք:</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D բացառիկ լիաէկրան՝ օգտագործելով Alt+Enter, լռելյայն միացված է:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Փախուստի ընտրացանկի նախընտրելի տարբերակը</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox-ը նվազեցնում է ձեր մատուցման որակը՝ կախված այն բանից, թե ինչպես է ձեր էկրանը չափվել Windows-ում:</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Պահպանեք մատուցման որակը ցուցադրման մասշտաբով</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Լռելյայն դրեք 0-ի վրա, եթե ցանկանում եք օգտագործել Roblox-ի կադրերի արագության հիմնական ապակողպիչը:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Շրջանակի սահմանաչափ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Փոխարկված է [ստեղնաշարի դյուրանցումներով] ({0}): Մուտքագրեք ձեր խմբի ID-ն:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Թաքցնել GUI-ները</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Ընտրվածը պարտադիր կերպով միացված կլինի բոլոր խաղերում: [Զգուշացեք, կարող է լույսի հետ կապված խնդիրներ առաջացնել:] ({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Նախընտրելի լուսավորության տեխնոլոգիա</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Ներկայացման ռեժիմ</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
     <value>Տեսեք տեղեկատվությունը մոդերների կառավարման և ստեղծման մասին:</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Ընտրեք տառատեսակը...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Տառատեսակի չափը կարող է ճշգրտվել «Շարժիչի կարգավորումներ» ներդիրում:</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Ձեր ընտրած ֆայլը կարծես վավեր տառատեսակի ֆայլ չէ:</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Հեռացնել կիրառված տառատեսակը</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Օգտագործեք հատուկ տառատեսակ</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Կառավարեք մաքսային Roblox ռեժիմները այստեղ:</value>
   </data>
@@ -1249,26 +1069,11 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Թարգմանեք ամբողջ Voidstrap ինտերֆեյսը ցանկացած լեզվով: Սկզբում օգտագործվում են մայրենի թարգմանությունները, իսկ մնացած տեքստը թարգմանվում է ուղիղ եթերում:</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Ավտոմատ թարգմանել Discord RPC-ները</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Ավտոմատ թարգմանել Discord Rich Presence տեքստը՝ օգտագործելով ընտրված լեզուն:</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Թույլատրել չաջակցվող Roblox լեզուների օգտագործումը</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Կիրառվում է միայն Roblox կայքից գործարկված խաղերին:</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Նոր միջերես)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Ռենդեր և գրաֆիկա</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Օգտագործողի միջերես և դասավորություն</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Թույլ տվեք Voidstrap-ին կառավարել Fast Flags-ը</value>
@@ -1278,15 +1083,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Հակահյուսման որակ (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Անջատել հետմշակման էֆեկտները</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Անջատել ամբողջ էկրանով վերնագրի տողը</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Դադարեցնում է այն ցուցադրել, երբ մկնիկը տեղափոխում եք էկրանի վերևի մաս:</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Հյուսվածքի որակը</value>
@@ -1303,41 +1099,12 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Մակարդակ 3 (Ամենաբարձր)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Անջատել նվագարկչի ստվերները</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Տառատեսակի չափը</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Կանխադրված արժեքը 1 է: Կարգավորեք, եթե օգտագործում եք հատուկ տառատեսակ:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Անջատել տեղանքի հյուսվածքները</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Անջատել խոտի շարժումը</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap-ն անկարող է ներբեռնել Roblox-ը</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox-ն այս պահին հնարավոր չէ ներբեռնել: Խնդրում ենք կարդալ հետևյալ օգնության էջը լրացուցիչ տեղեկությունների համար՝ {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Ներմուծում ֆայլից</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT և Markdown ֆայլեր</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>«{0}»-ի մուտքը վավեր չէ, քանի որ արժեքը պետք է լինի բուլյան («Ճիշտ» կամ «Սխալ»)</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>«{0}»-ի մուտքը վավեր չէ, քանի որ արժեքը պետք է լինի թիվ</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Այս գործարկման համար ոչ մի մատյան ֆայլ չի գրվի, քանի որ Voidstrap-ը չի կարողանում գրել «{0}» թղթապանակում</value>
@@ -1350,9 +1117,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Համակարգի լռելյայն</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>«{0}»-ի մուտքն անվավեր է, քանի որ տեղի զտիչը ճիշտ ձևաչափված չէ:</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap տեղադրող</value>
@@ -1378,12 +1142,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
 
 Այս տեղադրման գործընթացը կլինի արագ և պարզ, և դուք կկարողանաք կարգավորել Voidstrap-ի ցանկացած կարգավորում տեղադրումից հետո:</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Շարունակելու համար խնդրում ենք սեղմել «Հաջորդ»:</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Դուք փորձում եք տեղադրել Voidstrap-ի {0} տարբերակը, սակայն վերջին հասանելի տարբերակը {1}-ն է: Ցանկանու՞մ եք ներբեռնել այն:</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Ընտրեք, թե որտեղ տեղադրել</value>
@@ -1444,18 +1202,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Գործարկեք Roblox-ը</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Կարգավորել կարգավորումները</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Խնդիր ունե՞ք:</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Օգնության համար տես Վիքիում</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Դուք ներկայումս չունեք տեղադրված WebView2 գործարկման ժամանակը: Roblox-ի որոշ գործառույթներ առանց դրա ճիշտ չեն աշխատի, օրինակ՝ աշխատասեղանի հավելվածը: Ցանկանու՞մ եք ներբեռնել այն հիմա:</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap-ը չկարողացավ դյուրանցումներ ստեղծել Desktop և Start ընտրացանկի համար: Փորձեք դրանք ավելի ուշ ստեղծել կարգավորումների միջոցով:</value>
   </data>
@@ -1464,9 +1210,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
 
 Եթե ոչ, ապա խնդրում ենք հայտնել այս բացառության մասին այս պատառաքաղի սպասարկողներին: Մի զեկուցեք այս մասինVoidstrap -ի GitHub խնդիրներին, քանի որ սա ոչ պաշտոնական կառուցում է:</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Սրանք ընդհանուր դյուրանցումներ են, որոնք բացում են բազմաֆունկցիոնալ գործարկման ընտրացանկ: Որոշ գործառույթների դյուրանցումներ կարող են ստեղծվել ավելի ուշ՝ կարգավորումներում:</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Կարգավորեք, թե ինչպես Voidstrap-ը կարող է հեշտությամբ գործարկվել:</value>
@@ -1508,9 +1251,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Թարգմանիչներ</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Դուք չպահված փոփոխություններ ունեք: Իսկապե՞ս ուզում եք փակել առանց պահելու:</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Ձեր գործարկած Voidstrap-ի տարբերակը ավելի հին է, քան ներկայումս տեղադրված տարբերակը:
 -ի հետ կապված խնդիրներ կարող են առաջանալ, և ձեր կարգավորումները կարող են փոփոխվել: Խորհուրդ է տրվում նորից տեղադրել:
@@ -1518,14 +1258,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox-ը չհաջողվեց գործարկել:</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox-ը վթարի է ենթարկվել.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Տեղեկությունների համար, թե ինչու դա կարող է տեղի ունենալ և ինչպես դա կարող է լուծվել, խնդրում ենք կարդալ [այս օգնության հոդվածը] ({0}):
-
-Ստուգեք, արդյոք Roblox-ն աշխատում է [բնօրինակ գործարկիչով] ({1}): Եթե դա այդպես չէ, ապա սա Voidstrap-ի խնդիր չէ: Եթե այդպես է, ապա դիմեք օգնության հոդվածին:</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Չհաջողվեց բեռնել տվյալները ցանցային սխալի պատճառով:</value>
@@ -1536,39 +1268,17 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap-ի կողմնակիցներ</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Սրանք այն մարդիկ են, ովքեր աջակցել են Voidstrap-ին Ko-fi-ի միջոցով: Խոշոր շնորհակալություն բոլորին այստեղ:
-Այստեղ յուրաքանչյուր մարդ դասակարգվում է ըստ իրենց ընդհանուր գրավականի:</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Ձեր կարգավորումները չհաջողվեց բեռնել: Դրանք վերակայվել են լռելյայն կազմաձևին:</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Ձեր Fast Flags -ը չհաջողվեց բեռնել: Դրանք վերակայվել են լռելյայն կազմաձևին:</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Խաղի պատմություն</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Կրկին միանալ</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Ձեր ընթացիկ խաղը չի ցուցադրվի ձեր Discord ներկայության վրա, քանի որ խաղի տեղեկատվությունը բեռնելիս սխալ է տեղի ունեցել:</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Խաղի պատմության ձեր վերջին 5 օրերը: Որոշ սերվերներ կարող են այլևս հասանելի չլինել:</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Սերվերի գտնվելու վայրը չհաջողվեց հարցնել: Դուք կարող եք շատ արագ միանալ խաղերին:</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Խնդրում ենք փորձել ավելի ուշ:</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Այս գործարկման համար Roblox-ը չի ստուգվի արդիականացումների համար, և ռեժիմների փոփոխությունները չեն կիրառվի:</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Քանի որ Roblox-ը պետք է տեղադրվի կամ թարմացվի, Voidstrap-ը չի կարող շարունակվել:</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap-ը նախկինում տեղադրվել է այս վայրում և դեռ առկա է, սակայն տեղադրողը չի կարող վերագրանցել հին գործադիրը: 
@@ -1611,24 +1321,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap-ը չի կարողանում գրել Windows ռեեստրում: Հակավիրուսը, ամենայն հավանականությամբ, խանգարում և խնդիրներ է առաջացնում: Խնդրում ենք ստուգել՝ համոզվելու համար, որ չկա որևէ բան, որը կսահմանափակիVoidstrap -ի աշխատանքը:</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Ամսական</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Միանվագ</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Կազմաձևեք Voidstrap-ի վարքագծի հետ կապված տարբերակները:</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Միացնել վերլուծությունների ուղարկումը Voidstrap-ին</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Դա անանուն է և ոչ մի չար բան, խոստացիր: Թե ինչ է հավաքում Voidstrap-ը և ինչու, տես Voidstrap-ի [գաղտնիության քաղաքականությունը] ({0}):</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Վերլուծություն</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Վերականգնել ամեն ինչ լռելյայն</value>
   </data>
@@ -1653,10 +1345,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
     <value>Տեղադրեք</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Միացեք մեր տարաձայնությունների սերվերին</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Սրբապատկերներ</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag կրկնօրինակում</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Պահպանեք և բեռնեք արագ դրոշի կրկնօրինակները:</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag խմբագիր</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Պահպանեք ընթացիկ դրոշները</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag կրկնօրինակումներ</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Բեռնել</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox-ի թարմացումը չեղարկվում է:</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade աջակցություն</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Օպտիմալ կատարման համար անհրաժեշտ է աջակցվող գրաֆիկական քարտ:
-Այս հատկությունը էական է շեյդերների ճիշտ աշխատանքի համար:</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Ալիք</value>
@@ -1707,12 +1373,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Պատվերով</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap-ը փորձել է թարմացնել Roblox-ը, բայց չի կարող, քանի որ Roblox-ի ֆայլերը դեռ օգտագործվում են:
-
-Խնդրում ենք փակել բոլոր ծրագրերը, որոնք կարող են օգտագործել Roblox-ի ֆայլերը և վերագործարկել:</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip արխիվ</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
     <value>Արտահանում</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Արտահանել ախտորոշիչ տվյալները</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Հավաքեք տեղեկատվություն, որը կարող է վերբեռնվել առցանց՝ ձեր ունեցած խնդիրը լուծելու համար:</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap կոնֆիգուրացիա</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Բոլոր Voidstrap տեղեկամատյանները</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Հավանաբար, ինչ-որ բան խանգարում է Voidstrap-ին միանալ ինտերնետին:</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Կապի ժամանակը սպառվել է, ինչը կարող է ցույց տալ վատ ինտերնետ կապի կամ firewall-ի արգելափակման մասին:</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Փոխեք տեղակայման և տեղադրման կարգավորումները Roblox և Voidstrap-ի համար:</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Ալիք</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Ընտրեք տեղակայման ալիքը: Մի փոխվեք, քանի դեռ չգիտեք, թե ինչ եք անում:</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Տարբերակ</value>
@@ -1756,146 +1390,14 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox բարելավումներ</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Երբ անջատված է Roblox հաճախորդը չի թարմացվի ավելի նոր տարբերակի:</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Ներբեռնում</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Bootstrapper-ի ներբեռնման կարգավիճակը</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Փոխել ներբեռնման տողը: {0} -ը փաթեթի անվանումն է, {1} -ը ներբեռնված փաթեթների չափն է, իսկ {2} -ը փաթեթների ընդհանուր չափն է:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Անջատել Roblox հեռաչափությունը</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Նկատի ունեցեք, որ սա անջատում է միայն Roblox հեռաչափությունը:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Նախաբեռնում</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Նախաբեռնում է հյուսվածքների և տառատեսակների մեծ մասը (Զգուշացում. կարող է մեծացնել բեռնման ժամանակը):</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Շերտավոր հագուստ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Կանխել շերտավոր հագուստի ցուցադրումը այլ խաղացողների ավատարների վրա:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Ակտիվացնում է roblox-ի վաղ մուտքի DarkMode-ը</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Հեռաչափություն</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Նախաբեռնում</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Շերտավոր</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Երբ Roblox-ն անջատված է, կօգտագործի հին վերին գիծը:</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Մաքրել ընթացիկ FFlags-ը</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Այս ալիքը հնացել է և, հավանաբար, այլևս չի թարմացվում: Խնդրում ենք օգտագործել այլ ալիք:</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Ալիքը, որում դուք այժմ գտնվում եք ({0}) հնացել է և կարծես այլևս թարմացումներ չի ստանում:\n
-Ցանկանու՞մ եք անցնել լռելյայն ալիքին ({1}):</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Ալիքի փոփոխության ավտոմատ գործողություն</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox-ը կամ Voidstrap-ը կարող են փորձել փոխել ձեր նախընտրած ալիքը:</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Փոխել ինքնաբերաբար</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Միշտ հուշել</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Երբեք մի փոխիր</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Վրիպազերծել</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox մենյու</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Debloat Roblox ընտրացանկը հատուկ անջատիչներով</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Տեղակայում</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR փոխարկիչ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Հետադարձ կոճակ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Լեզվի ընտրիչ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Haptics կոճակը</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Շրջանակային գլխարկ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Զրույցի թարգմանություն</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Թույլ է տալիս անջատել VR ռեժիմի միացումը:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Թաքցնում է թարգմանության որակի վերաբերյալ կարծիք ուղարկելու կոճակը:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Անջատում է հապտիկ հետադարձ կապի գործառույթները, ինչպիսիք են թրթռումները կարգավորիչների համար:</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox-ը փորձում է ձեր ալիքը դնել {0}, սակայն ձեր ներկայիս նախընտրած ալիքը {1}է:
-
-Ցանկանու՞մ եք փոխել ձեր նախընտրած ալիքը {0}-ի:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Հեռացնում է FPS նախադրյալները ցանկից:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Թույլ է տալիս խաղացողներին անջատել ինտերֆեյսի թարգմանությունը:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Անջատում է զրույցի հաղորդագրությունների ավտոմատ թարգմանությունը:</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Դրոշի պետություն</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Ցույց տալ նշված դրոշների արժեքները գործարկման ժամանակ: Յուրաքանչյուր դրոշ բաժանված է ստորակետերով:</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Ստուդիա</value>
@@ -1921,20 +1423,8 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Common.Time" xml:space="preserve">
     <value>Ժամանակը</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Տարբերակ հեշ</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Ստիպեք Voidstrap-ին ներբեռնել տարբերակը կոնկրետ հեշից: Խնդրում ենք մի փոխեք, եթե գաղափար չունեք, թե ինչ է դա անում:</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Պահպանել և գործարկել</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Պինգի խափանում</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Մանրամասն ping տեղեկատվություն է ուղարկում Roblox կոնսոլին:</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Գործարկումը ձախողվեց հաճախորդի բացակայության պատճառով:
@@ -1943,26 +1433,8 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Խաղացողների տեղեկամատյանները</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Նշված ալիքը կամ գոյություն չունի, կամ մասնավոր է</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Ալիքը, որում դուք այժմ գտնվում եք ({0}) այժմ սահմանափակվել է հանրային օգտագործման համար: Այժմ դուք կլինեք լռելյայն ալիքում ({1}):</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Ստացվում է տեղակայման վերջին տեղեկատվությունը, խնդրում ենք սպասել...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Հաղորդագրություն</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Հաղորդագրությունների տեղեկամատյաններ</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Ցուցադրում է խաղացողների կողմից վերջերս ուղարկված հաղորդագրությունները:</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Շեյդերների համար պահանջվում է Bloxshade-ի աջակցություն:</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Շնորհակալություն Bloxshade-ն Voidstrap-ով օգտագործելու համար</value>
@@ -1991,12 +1463,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Վերջին թարմացումները և հայտարարությունները</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Նորությունների բեռնում...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Նորությունների մանրամասները</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Հաշմանդամ</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Sober-ի լռելյայն օգտագործումը կարգավորում է Sober-ի հսկողության տակ: Շեղումը հեռացնելու դեպքում վերականգնվում է Voidstrap-ի կրկնօրինակված արժեքը:</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Ավարտեք Sober-ի առաջին գործարկումը նախքան վերադրումների կարգավորումը, այնուհետև փակեք Sober-ը՝ նախքան դրանք փոխելը: Պահված փոփոխությունները կկիրառվեն հաջորդ անգամ Sober-ի մեկնարկին:</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Նիստ և գործունեություն</value>
@@ -2038,18 +1498,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Փակում է Sober-ը փորձը թողնելուց հետո:</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Թույլ է տալիս Sober-ին հրապարակել խաղի գործունեությունը Discord Rich Presence-ի միջոցով:</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord միանալու կոճակ</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Թույլ տվեք Sober-ին ներառել միանալու կոճակ Discord Rich Presence-ում:</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode-ի ինտեգրում</value>
@@ -2083,12 +1531,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Կատարում</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Սերվերի գտնվելու վայրի ցուցիչ</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Ցույց է տալիս Sober-ի սերվերի տեղադրության ցուցիչը խաղալիս:</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Հպման ռեժիմ</value>
@@ -2171,9 +1613,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Հեռացնել ֆոնը</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Ընտրեք թեման, որն օգտագործվում է յուրաքանչյուր Voidstrap պատուհանում:</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Անհատականացնել</value>
   </data>
@@ -2253,9 +1692,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Վերականգնել</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Թարմացնել</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Windows ցանցային ադապտերների ընթերցում...</value>
   </data>
@@ -2312,9 +1748,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Օգտագործեք վավեր դյուրանցման անուն առանց շեղերի կամ վերապահված ֆայլերի անունների:</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Այս անունով դյուրանցում արդեն գոյություն ունի: Ընտրեք այլ անուն:</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Ընտրեք դյուրանցման պատկերակ</value>
@@ -2576,7 +2009,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Դրոշի ֆայլի չափն անվավեր է</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Դրոշի ֆայլը փոխվել է կարդալու ընթացքում</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Դրոշի մուտքագրումը չափազանց մեծ է</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Արտահանված {flags.Count} դրոշներ {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Արտահանումն ավարտված է</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Դրոշների արտահանման սխալ՝</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Արտահանման սխալ</value></data>
@@ -2655,12 +2087,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Անհայտ</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Առցանց</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Անցանց</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Ստուգված՝ {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Խաղ</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Ենթատեղ</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Գտեք այս փորձառության մյուս վայրերը:</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Բեռնել ենթատեղերը</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Ստեղծողը պետք է թույլ տա ուղիղ միացումներ: Որոշ ենթատեղեր պահանջում են խաղի մեջ տելեպորտ:</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Մուտքագրեք խաղի ID՝ դրա ենթատեղերն ավտոմատ բեռնելու համար:</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Կրկին փորձելու համար նորից բացեք այս ներդիրը:</value></data>
@@ -2825,12 +2250,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Էջի տակ</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Հց վիրտուալ էկրան</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Հայելիում է հիմնական էկրանը, երբ Roblox-ն աշխատում է և վերականգնում է այն, երբ Roblox-ը փակվում է: Ֆիզիկական էկրանը պահպանում է թարմացման իր սահմանաչափը:</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Մայրենի լեզու</value>
   </data>
@@ -2872,15 +2291,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Առաջ</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>ՏՈՒՆ</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>ԳՐԱԴԱՐԱՆ</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>ԼՈՒՐԵՐ</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Ստուգեք թարմացումների համար</value>
@@ -2998,9 +2408,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Ընտրեք, թե ինչ պետք է սկսվի Save and Launch-ը:</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Անցնել ցանկացած էջ կամ պարամետր:</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Որոնեք էջեր և կարգավորումներ</value>
@@ -3431,9 +2838,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Բեռնել ավելին</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Վերադառնալ ռեժիմների փաթեթներին</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>կողմից</value>
   </data>
@@ -3445,9 +2849,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Դիմել իմ ռեժիմներին</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Դիմեք Voidstrap-ի համար</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Դիմեք Fleasion-ին</value>
@@ -3470,14 +2871,8 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Իմ ռեժիմները</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Ավելացրեք ռեժիմ</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Թարմացրեք ցանկը</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Բացեք mod գրադարանի թղթապանակը</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Որոնել Mods...</value>
@@ -3485,23 +2880,14 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Ավելացնել Mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Ավելի շատ mod գործողություններ</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Բացեք գրադարանը</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>ԿԱՄ</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Քաշեք ռեժիմը՝ կիրառելու կարգը փոխելու համար</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Միացնել կամ անջատել այս ռեժիմը</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Դիտեք այս ռեժիմի փաթեթը</value>
@@ -3557,9 +2943,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Ցուցադրել</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Էկրանի գույնը</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Հագեցվածություն</value>
   </data>
@@ -3574,9 +2957,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Բացասականն ավելի սառն է, դրականը ավելի տաք է:</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Հարթեցում և շրջանակներ</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Հակահյուսման</value>
@@ -3617,15 +2997,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Վերագունավորում է էկրանը, որպեսզի ավելի հեշտ լինի տարբերել գույները</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Պրոտանոպիա (կարմիր/կանաչ)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Դեյտերանոպիա (կարմիր/կանաչ)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Տրիտանոպիա (կապույտ/դեղին)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Ուժ</value>
   </data>
@@ -3634,9 +3005,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Ցույց է տալիս, թե ինչ են տեսնում դալտոնիկները, այլ ոչ թե ուղղում այն:</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Խաղի գործիքներում</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Ժամացույց</value>
@@ -3968,12 +3336,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Մաքուր</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Ռեսուրսների վերահսկում</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Roblox-ի համար անվտանգ պլանավորում և հիշողության կառավարում</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU սահմանաչափ</value>
   </data>
@@ -3985,12 +3347,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Առաջնահերթություն տվեք Roblox-ին, մինչդեռ կենտրոնացած եք</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Ֆոնային ռեսուրսների օգտագործում</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Պահպանեք Roblox-ը և Voidstrap-ը, երբ դրանք ակտիվ չեն</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Կրճատեք ռեսուրսները, երբ Roblox-ը կենտրոնացված չէ</value>
@@ -4111,12 +3467,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Ինչպես է Roblox խաղի պատուհանը լցնում ձեր էկրանը</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Ծածկույթները թաքնված են բացառիկ լիաէկրանով</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Ձեր Windows մկնիկի կուրսորը և յուրաքանչյուր ծածկույթը թաքնված են</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>XWayland -ին անհրաժեշտ է Linux-ում</value>
@@ -4289,12 +3639,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Ավելացնել Steam-ին</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Հաշվի փոխարկիչ</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Ստեղծեք, պահուստավորեք և փոխարկեք Roblox հաշիվները:</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Դիտեք վերջերս խաղացած խաղերը:</value>
   </data>
@@ -4345,9 +3689,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Ձեր դիտարկիչից խաղի միանալը ուղղակիորեն բացում է Roblox-ը, իսկ Voidstrap-ից մեկնարկը փակում է այն Roblox-ի մեկնարկից հետո: Overlays-ը և Voidstrap խաղի բոլոր գործառույթները դադարում են աշխատել:</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Ցուցադրում և լուծում</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Նույնականացնել</value>
@@ -4736,9 +4077,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Վերականգնել բոլոր նախապատվությունները լռելյայն:</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Կարգավորումների ֆայլ</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Կողպեք պարամետրերի ֆայլը</value>
   </data>
@@ -4903,30 +4241,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Վերջին Roblox նորությունները</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Դիտեք յուրաքանչյուր Roblox հայտարարությունը</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Ուսումնասիրեք բոլոր նորությունները</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Նոր կատալոգում</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Տեսեք Roblox կատալոգի յուրաքանչյուր նոր ապրանք</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Տեսնել ավելին</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Կատալոգի նոր տարրերի բեռնում...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Կատալոգի նոր տարրեր այս պահին չկան:</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Սահմանափակ</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Շարունակել խաղալ</value>
@@ -5141,48 +4455,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Տեղ</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox Հաշվի փոխարկիչ</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Մուտք եք գործել որպես</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Ավելացրեք այս հաշիվը</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Դուրս գալ</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Փնտրեք պահպանված հաշիվները անունով, նշումով կամ օգտագործողի ID-ով</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Ներմուծում քուքի միջոցով</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Ներմուծեք հաշիվ իր .ROBLOSECURITY թխուկից</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Տեղադրեք ամբողջական .ROBLOSSECURITY արժեք, տեղադրեք միայն ձեր պատկանող թխուկները:</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|ԶԳՈՒՇԱՑՈՒՄ. ՄԻ ԿԻՍՎԵՔ ՍԱ...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>ԸՆԹԱՑԻԿ</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Ավելացնել նշում</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Անջատիչ</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Պատճենել օգտվողի ID-ն</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Հեռացնել պահված հաշիվը</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Բացեք Խմբագիր</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Խմբագրել մեկ այլ ծրագրում: Այնտեղ պահելը թարմացնում է այս պատուհանը:</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Գործարկիչ</value>
   </data>
@@ -5501,17 +4770,11 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>ՎԱՐԿԱԿԻՉ</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Ժանր</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Առավելագույն խաղացողներ</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Այցելություններ</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Ստեղծվել է</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Թարմացվել է</value>
@@ -5584,9 +4847,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Գործարկեք խաղ հիմա կամ ստեղծեք աշխատասեղանի բազմակի օգտագործման դյուրանցում</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Նպատակակետ</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Օգտագործեք Roblox URLխաղի վայրի ID-ն:</value>
@@ -5819,9 +5079,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Որոնել ըստ խաղի անունով, ստեղծողի կամ վայրի ID-ով...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Ներբեռնումներ</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Տեղադրված է</value>
   </data>
@@ -5846,9 +5103,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Հավելումներ</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, բաց է Extensions-ում</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, բացվում է Extensions-ում</value>
   </data>
@@ -5866,33 +5120,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Ստուգեք ֆայլերը</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Իմ նախադրյալները</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Ներմուծեք նախադրյալ</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Արտահանել այս նախադրյալը</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Ներմուծեք ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Ջնջել ընտրված նախադրյալը</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Անվանեք այս տեսքը՝ այն պահպանելու համար</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Անջատեք ամեն ինչ</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Պարզ, բայց առաջադեմ Corestrap պատառաքաղ:</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Շնորհակալություն, Էրիկ</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Հիմնական ներդրողներ</value>
@@ -6113,14 +5340,8 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Ակտիվ</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Սերվերի չափը</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Զրուցարան</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Զրույցներ</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Ձեր զրույցները բեռնվում են</value>
@@ -6133,9 +5354,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Voidstrap-ի նոր թարմացումներն ու հայտարարությունները կհայտնվեն այստեղ</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Կարդալ ավելին</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Ավելի վաղ</value>
@@ -6290,15 +5508,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Նախագիծ</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Լրացուցիչ էջերը խմբավորված են «Ավելին» կողային գոտում:</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Խմբագրել Roblox-ի սեփականը խաղի կարգավորումներում:</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Կարդացեք Voidstrap նորությունները, թարմացումները և ֆորումի գրառումները:</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Տրամադրում է տեղեկատվություն FFlags-ի առանձնահատկությունների մասին:</value>
   </data>
@@ -6319,9 +5528,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Թողարկումներ, աղբյուր և խնդիրներ:</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Հաշվետվություն կրկնօրինակման մասին</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Դիմել From</value>
@@ -6358,15 +5564,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Ներբեռնեք CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Տեսակավորել:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Զտել:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Ձախ՝</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Որոնել փորձառություններ</value>
@@ -6685,9 +5882,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Ուղիղ էկրանով քաշելու ռեժիմ</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Քաշեք ցանկացած ծածկույթի քարտ անմիջապես ձեր խաղի պատուհանով: Ավարտելուց հետո սեղմեք Esc կամ սեղմեք Կատարված:</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Մագնիսական կպչում</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Խաչմերուկ</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Վահանակի պանելներ</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Դոկի էկրանի եզրը</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Ընտրեք, թե արդյոք նիստի նավահանգիստը սահում է խաղի ներքևից կամ վերևից:</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Ներքևում</value>
@@ -6841,9 +6029,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Կենտրոնական բացը</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Ցանցի գույնը</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Հորիզոնական կենտրոնական օֆսեթ</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Վերջին կենտրոնական խաչմերուկ</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Ցույց տալ Frame Generation HUD-ը</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Ցուցադրում է իրական ժամանակի FPS-ը, ստեղծված շրջանակները և շարժիչի հեռաչափությունը խաղի մեջ:</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Օգտագործեք հարմարեցված HUD դիրքը</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Թույլ է տալիս տեղադրել Frame Generation հեռաչափության տուփը էկրանի ցանկացած վայրում:</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Կառավարեք պահված դիրքերը և փին վիճակները նիստի նավահանգիստից բացված յուրաքանչյուր գործիքի պատուհանի համար:</value>
@@ -7231,9 +6404,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Պատվերով ստեղնաշար WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Ընտրեք հատուկ .wav աուդիո ֆայլ հիմնական սեղմումների համար</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Ստեղնաշարի ձայնի ծավալը</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Պատվերով մկնիկի WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Ընտրեք հատուկ .wav աուդիո ֆայլ մկնիկի սեղմումների համար</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Մկնիկի ձայնի ծավալը</value>
@@ -7291,12 +6458,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Ստեղծեք, հարմարեցրեք և խմբագրեք հատուկ թեմաներ ստեղնաշարերի ծածկույթի համար:</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Թեմա և արտաքին տեսք</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Ցուցադրման և ձայնի ընտրանքներ</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Նոր Keystrokes թեմա</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Թեմայի վերահսկում</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Հում JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Կիրառեք Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Գույներ և վրձիններ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Բանալի ֆոն (կանխադրված)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Հիմնական ֆոն (սեղմված)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Հիմնական տեքստի գույնը (կանխադրված)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Հիմնական տեքստի գույնը (սեղմված)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS հաշվիչի գույնը (կանխադրված)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS հաշվիչի գույնը (սեղմված)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Բանալի սահմանի գույնը</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Փայլ / շեշտադրման գույն</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Երկրաչափություն և փայլ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Երկրաչափություն</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Սահմանի հաստությունը</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Անկյունի շառավիղ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Փայլի շառավիղ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Փայլի անթափանցություն</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Էֆեկտներ և տպագրություն</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Հետնաշերտ Ապակի / Ակրիլ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Սեղմեք Squash Scale-ը</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Տառատեսակի ընտանիք</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Տառատեսակի քաշը</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Ինտերակտիվ կենդանի նախադիտում</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Սեղմեք ցանկացած ստեղն կամ օգտագործեք Test Sequence՝ անիմացիաները և ձայնը նախադիտելու համար</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Փորձարկման հաջորդականություն</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Վերադարձ</value>
@@ -7392,9 +6478,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Օգտագործեք System Accent-ը</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ԱԿՑԵՆՏ</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Թեմայի անունը չի կարող դատարկ լինել:</value>
@@ -7423,23 +6506,8 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Այդ անունով թեմա արդեն գոյություն ունի կամ անունը անվավեր է:</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Պատվերով Պատկերներ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Հիմնական ֆոնային պատկեր</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Սեղմված Key Image</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Պատկերի ձգում</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Պատկերի անթափանցիկություն</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Ձևաչափի կոդը</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Ավելացնել պատկերի ֆայլ</value>
@@ -7447,59 +6515,14 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Բացեք Թղթապանակը</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Տեղադրեք հատված</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Պարզ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Վավեր JSON կոդը</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Շարահյուսական սխալ</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Թեմայի կոդը</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Keycap Customizer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Keycap Image</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Սեղմված Keycap Image</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Լայնություն</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Բարձրություն</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Անկյունի շառավիղ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Պատվերով պիտակ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Թաքցնել պիտակը</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Լեզու</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Կոդը հաջողությամբ վերլուծվեց</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Կոդում շարահյուսական սխալ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Կիրառել կոդը</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 թողարկում:</value>
@@ -7521,42 +6544,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Բացեք Extensions-ում</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Օգտագործում է NVIDIA DLSS RTX գրաֆիկական քարտերի վրա: Առաջին ներբեռնումը մոտ 170 ՄԲ է:</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Ներբեռնելով DLSS ֆայլերը, դա կարող է տևել մեկ րոպե...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>Տեղադրված է DLSS: Այն բեռնվում է հաջորդ անգամ RiShade -ի մեկնարկին:</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS-ը հեռացվեց:</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS-ը հնարավոր չէ փոխել՝ {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS-ին անհրաժեշտ է NVIDIA RTX գրաֆիկական քարտ:</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox գործարկման ժամանակ</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Ընտրեք, թե ինչպես է Voidstrap-ն աշխատում Roblox-ը Linux-ում: Ցանկացած ժամանակ կարող եք անցնել Roblox տարբերակի ընտրացանկից:</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober և Vinegar (խորհուրդ է տրվում)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober-ը խաղում է Roblox-ի Android տարբերակը, իսկ Vinegar-ն աշխատում է Roblox Studio-ում:</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary -ն աշխատում է Roblox և Roblox Studio macOS տարբերակները: Այն նոր է և դեռ փորձնական։</value>
@@ -7710,14 +6697,8 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Աջակցման ֆայլը հնարավոր չէ ստեղծել՝ {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>ՄԱՍՆԱՎՈՐ ՍԵՐՎԵՐՆԵՐ</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Մասնավոր սերվերներ</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Յուրաքանչյուր մասնավոր սերվեր, որին պատկանում եք կամ հրավիրված եք եղել՝ դասավորված ըստ խաղի:</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Ձեր անձնական սերվերների բեռնում</value>
@@ -7766,26 +6747,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Սերվերներ՝ {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI խորության մոդել</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Ներբեռնում է խորության մոդելը՝ {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Խորության մոդելը պատրաստ է: Այն օգտագործվում է հաջորդ անգամ Roblox-ի մեկնարկին:</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Խորության մոդելը հնարավոր չէ ներբեռնել՝ {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Միացնե՞լ RiDepth-ը RiShade-ի համար: Սա արհեստական ինտելեկտի խորության մոդել է, որը ստեղծված է Roblox-ի համար, և դրա հետ շատ ավելի լավ տեսք ունեն էֆեկտները, որոնք խորության կարիք ունեն, ինչպիսիք են շրջապատի խցանումը, դաշտի խորությունը և արտացոլումները:
-
-Այն ներբեռնում է {0} ՄԲ: Եթե հրաժարվում եք, ապա օգտագործվում է ներկառուցված գնահատականը: Դուք կարող եք դա փոխել ավելի ուշ RiShadeէջում:</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Օգտագործում է RiDepth-ը՝ ավելի ճշգրիտ խորության էֆեկտների համար: Կիրառվում է հաջորդ անգամ Roblox-ի մեկնարկին:</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Ձայն</value>
@@ -7961,9 +6922,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Ստուդիական պլագիններ|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Վերադառնալ պլագիններին</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Բացեք Creator Store-ում</value>
   </data>
@@ -7984,21 +6942,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Առավելագույնի հասցնել</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Նախադրված</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade նախադրյալների պանակում նախադրյալներ չեն գտնվել:</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Նախադրվածը կիրառվեց:</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Նախադրվածը պահված է: Այն կկիրառվի հաջորդ անգամ RiShade -ի մեկնարկին:</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Այս նախադրյալը չհաջողվեց ընտրել:</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Հաշվի կառավարում</value>
@@ -8177,20 +7120,11 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Տեղադրված քարտեզներ չկան</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Overlay ստեղնը</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Բացում և փակում է ReShade ընտրացանկը, երբ խաղում եք: Սեղմեք վանդակը, ապա սեղմեք ստեղնը:</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Սեղմեք ստեղն, Esc-ը չեղարկվում է</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} -ն արդեն օգտագործվում է մեկ այլ հավելվածի կողմից:</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Պահպանված՝ ReShade ընտրացանկն այժմ բացվում է {0}-ով:</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Հրապարակել plugin</value>
@@ -8303,12 +7237,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Չհաջողվեց հրապարակել՝ {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>«Ձեր խանդը զսպելը ստիպում է ձեզ հասկանալ, որ ուրիշի լույսը ձեր լույսը չի խամրում»:</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Միյամոտո Մուսաշի</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Փոխանակեք պատկերակները</value>
   </data>
@@ -8357,35 +7285,11 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Կատարված է</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Ձեր գրաֆիկական քարտը չափազանց թույլ է RiShade -ը սահուն գործարկելու համար: Ցանկանու՞մ եք միացնել ReShade կատարողական ռեժիմը: Էֆեկտներն ավելի արագ են աշխատում, և դուք ցանկացած պահի կարող եք անջատել այն ReShade ծածկույթում:</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Միացրեք AI-ն</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Թույլ տվեք, որ ցանկացած AI հավելված, որն աջակցում է MCP-ին, կարդա և խմբագրի սա իրական ժամանակում</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Միացրեք ցանկացած AI հավելված, որն աջակցում է MCP-ին, օրինակ՝ Cursor, VS Code, Windsurf կամ LM Studio, որպեսզի այն կարողանա կարդալ և խմբագրել: Voidstrap խմբագիրներ իրական ժամանակում։
-
-Ավելացրեք այս սերվերը ձեր AI հավելվածի MCP կարգավորումներին.
-
-{0}
-
-Պահել Voidstrap և խմբագիրը բացվում է, մինչ AI-ն աշխատում է: Դրա փոփոխությունները անմիջապես ցուցադրվում են նախադիտման մեջ և գրվում են սկավառակի վրա միայն այն պահելու ժամանակ:</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Միացրեք ցանկացած AI հավելված, որն աջակցում է MCP-ին, օրինակ՝ Cursor, VS Code, Windsurf կամ LM Studio, որպեսզի այն կարողանա կարդալ և խմբագրել: Voidstrap խմբագիրներ իրական ժամանակում։
-
-Ավելացրեք այս սերվերը ձեր AI հավելվածի MCP կարգավորումներին (արդեն պատճենված է ձեր clipboard-ում).
-
-{0}
-
-Պահել Voidstrap և խմբագիրը բացվում է, մինչ AI-ն աշխատում է: Դրա փոփոխությունները անմիջապես ցուցադրվում են նախադիտման մեջ և գրվում են սկավառակի վրա միայն այն պահելու ժամանակ:</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Միացեք {0}-ին</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Ընտրեք, թե որ AI հավելվածը միանալու Voidstrap-ին</value>
@@ -8598,9 +7502,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Տեղադրված ռեժիմներ</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Այս ռեժիմը միացված է, բայց չի բեռնվել: Խնդիրները տես ստորև:</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Վերջին խնդիրներ</value>
   </data>
@@ -8672,9 +7573,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Պահված {0}/{1} և վերաբեռնված ռեժիմներ:</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Չպահված փոփոխություններ</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Ակտիվ ռեժիմի վահանակներ</value>
@@ -8770,9 +7668,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Ոչ մի ռեժիմ չի համապատասխանում ձեր որոնմանը:</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>@{0}-ի կողմից</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Տեղադրեք</value>
@@ -8939,9 +7834,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Կայքեր, որոնց հետ կապվում է</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Ֆայլեր</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Միացնել</value>
   </data>
@@ -8957,104 +7849,8 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Օգտագործում է ձեր Roblox հաշիվը (միայն կարդալու, երբեք չի տեսնում ձեր մուտքը)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap հավելվածի կոդը</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Յուրաքանչյուր Voidstrap աղբյուրի ֆայլ</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Զննեք Voidstrap կոդի յուրաքանչյուր թղթապանակ և ֆայլ: Փոփոխությունները պահվում են որպես պատճեն ձեր Voidstrap տվյալների թղթապանակում, գործող հավելվածը երբեք չի փոխվում և երբեք չի խափանում խմբագրումից, և պատճեններն արտահանվում են միասին, երբ ցանկանում եք դրանք ստեղծել:</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Որոնեք ֆայլերի անունները և կոդը</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Որոնում</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Թերթիր ֆայլերը</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Արտահանել բոլորը</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Ձեր ընտրած թղթապանակում գրեք ամբողջական աղբյուրի ծառը՝ ձեր խմբագրումներով</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Պահպանել պատճենը</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Վերականգնել բնօրինակին</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Ընտրեք ձախ կողմում գտնվող ֆայլը՝ այն կարդալու համար</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Այս build-ը չի պարունակում սկզբնաղբյուրների ցանկը, գործարկեք Voidstrap-ի ամբողջական կառուցումը և նորից փորձեք</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Աղբյուրի ցանկն անհասանելի է այս նախագծում</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Խմբագրված պատճենը պահվեց</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} ֆայլեր Voidstrap կոդից, {1} խմբագրված պատճենները պահպանված են</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Ֆայլը հնարավոր չէ կարդալ՝ {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} նիշ{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, օրիգինալ այս շինությունից</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, ցույց տալով ձեր խմբագրված պատճենը</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} -ը պահված է որպես խմբագրված պատճեն, այս փոփոխությունը գործարկելու համար անհրաժեշտ է վերակառուցում</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Գործող հավելվածը շարունակում է օգտագործել իր սեփական կոդը: Արտահանեք բոլորը և կառուցեք արտահանված թղթապանակը՝ ձեր խմբագրումը գործարկելու համար:</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Վերականգնե՞լ {0} -ը այս կառուցման սկզբնական ֆայլին:</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Որոնման համար մուտքագրեք առնվազն 2 նիշ</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} -ը համապատասխանում է {1}-ին</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Որոնումը չի կարող իրականացվել՝ {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Ընտրեք թղթապանակ՝ Voidstrap աղբյուրը արտահանելու համար</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>{0} ֆայլերը արտահանվել են {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Արտահանված {0} ֆայլեր: Բացե՞լ թղթապանակը հիմա:</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Աղբյուրը չի կարող արտահանվել՝ {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Թղթապանակը հնարավոր չէ բացել՝ {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Պատճենը չհաջողվեց պահպանել՝ {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Հավելվածի կոդը</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Զննեք և խմբագրեք յուրաքանչյուր Voidstrap աղբյուրի ֆայլ հավելվածի ներսում</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Այս ռեժիմը փոխարինում է ֆայլերը, որոնք փոխարինում են նաև միացված այլ ռեժիմները.
@@ -9075,26 +7871,11 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap Mod կոդը</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Յուրաքանչյուր Voidstrap mod ֆայլ</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Զննեք և խմբագրեք յուրաքանչյուր տեղադրված Voidstrap ռեժիմի կոդը: Պահպանված փոփոխությունները անմիջապես վերաբեռնեք ռեժիմը:</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} ֆայլեր {1} ռեժիմներում</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Voidstrap ռեժիմներ դեռ տեղադրված չեն</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Մոդի կոդ</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Զննեք և խմբագրեք ձեր Voidstrap ռեժիմների կոդը</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} -ը պահված է, ռեժիմը վերաբեռնվում է հիմա</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Ֆայլ</value>
@@ -9220,9 +8001,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Սեղմեք արագաչափ</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Անիմացիոն փայլ</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Ստեղծել աշխատասեղանի դյուրանուն</value>
@@ -9238,9 +8016,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Պատճենել խաղի հղումը</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Դյուրանուն</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Կառավարել</value>
@@ -9647,9 +8422,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Ցույց է տալիս ձեր Discord պրոֆիլում, թե քանի խաղացող կա ձեր սերվերում։</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Փոխարինեք հյուսվածքները, ձայները, մոդելները և խաղի այլ ֆայլերը ձեր սեփականով։</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Ներմուծել ZIP</value>
   </data>
@@ -9658,9 +8430,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Ավելացրեք մոդ կամ ներմուծեք content, ExtraContent կամ PlatformContent թղթապանակներով մոդ։</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Ցանկում ավելի վերև գտնվող մոդերն ունեն առաջնահերթություն։ Քաշեք մոդը՝ կարգը փոխելու համար։</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Կիրառվում է</value>
@@ -10075,12 +8844,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Նվագարկել կամ դադարեցնել</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Ցույց տալ խաղի նորությունները բացելիս</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Ավտոմատ բացում է խաղի նորությունների վահանակը, երբ վերադրումը բացվում է։</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Երաժշտական կղզի</value>
   </data>
@@ -10320,9 +9083,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Վերաբացել Voidstrap-ը Roblox-ը փակելուց հետո</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Roblox-ը փակելիս Voidstrap-ը դուրս գալու փոխարեն վերադառնում է Գլխավոր էջ։</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL լիցենզիա 3.0</value>
@@ -10666,30 +9426,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Ինտեգրումներ</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Տարաձայնություն հարուստ ներկայություն</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Ցույց տվեք ձեր Roblox գործունեությունը Discord-ում: Երբեք մի մուտք գործեք Discord-ում:</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Ցույց տալ փորձի անունը</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Ցուցադրել ընթացիկ փորձը ձեր կարգավիճակում:</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Ցույց տալ անցած ժամանակը</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Ցուցադրել, թե որքան ժամանակ է աշխատում նիստը:</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Միանալու կոճակ</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Թույլ տվեք ընկերներին միանալ ձեր ընթացիկ փորձին:</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion աջակցություն</value>
   </data>
@@ -10788,9 +9524,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Անմիջապես</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Աշխատում է Android Roblox հաճախորդը Linux x86_64 և ARM64-ից Mocktail-ի վրա</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap-ը չկարողացավ ավարտել տեղադրումը այս վայրում:{0}
@@ -11251,11 +9984,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade-ն Mocktail-ում օգտագործում է իր Vulkan շեյդերների խողովակաշարը՝ առանց Roblox-ի շեյդերները փոխելու։ Sober-ը չի աջակցվում։
-
-Միացնե՞լ RiShade-ը։</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade-ը գործարկում է պաշտոնական ReShade-ը որպես ծածկույթ Roblox-ի վրա։ Այն երբեք ոչինչ չի ներարկում Roblox-ի հաճախորդում։
 
 Միացնե՞լ RiShade-ը։</value>
   </data>
@@ -11868,9 +10596,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Ապակողպված է {0:MMM d, yyyy}-ում</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Եվ մենք չենք կարող մոռանալ ձեր ընկերներին. նրանց, ում միացել եք, և նրանց, ովքեր միացել են ձեզ:</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ՔՈ ՌՈԲԼՈՔՍԸ</value>
   </data>
@@ -11879,12 +10604,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Փայփայեք նրանց: Խնջույք կազմակերպեք նրանց հետ: Միացեք նրանց առանց գլխի վերևի:</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>ԿՈՂՄԻԿ</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Ընդամենը երկու ընկերներ, որոնք գագաթնակետին թիմային աշխատանք են զգում:</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Խաղում է {0}</value>
@@ -11903,12 +10622,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} հաղորդագրություններ</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} զրույց</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} զրույցներ</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>ԱՎԱՏԱՐ STYLE</value>

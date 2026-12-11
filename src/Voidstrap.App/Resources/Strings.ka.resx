@@ -125,17 +125,8 @@
 
 Windows მოგთხოვთ შემდეგ დაადასტუროთ სერთიფიკატის წაშლა. დააწკაპუნეთ დიახ გასუფთავების დასასრულებლად, რათაRoblox ნორმალურად იმუშაოს.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap-მ ვერ შეძლო ავტომატურად განახლება {0}ვერსიაზე. გთხოვთ, განაახლოთ იგი ხელით ვებსაიტიდან ჩამოტვირთვისა და გაშვებით.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox ამჟამად მუშაობს და სხვა ინსტანციის გაშვება დახურავს მას. დარწმუნებული ხართ, რომ გსურთ გაშვების გაგრძელება?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox შესაძლოა ახლავე გათიშული იყოს. იხილეთ {0} დამატებითი ინფორმაციისთვის.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>დაკავშირება ვერ მოხერხდა, რაც სავარაუდოდ მიუთითებს ცუდ ინტერნეტ კავშირზე ან ბუხარის ბლოკირებაზე. თუ თქვენი კავშირი კარგია, დარწმუნდით, რომ ანტივირუსი არ ბლოკავს Voidstrap-ს.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>ჯერ უნდა დააინსტალიროთ Voidstrap დეინსტალაციამდე.</value>
@@ -152,21 +143,9 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Roblox-თან დაკავშირება...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>მიმდინარეობს {product}-ის ინსტალაცია...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>მიმდინარეობს WebView2-ის ინსტალაცია, გთხოვთ დაელოდოთ...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>იწყება {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>მიმდინარეობს {product}განახლება...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>უახლესი Voidstrap-ის მიღება...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>ველოდები სხვა შემთხვევებს...</value>
@@ -186,14 +165,8 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>ცარიელი</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>გაუშვით კონკრეტულ თამაშზე</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>თამაშის ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>ავტომატური დახურვა, როდესაც თამაში იხურება</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>მარტივი</value>
@@ -218,9 +191,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} ვერსია {1} აღარ არის მხარდაჭერილი</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} ვერსია {1} არ არის აღიარებული</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} -ს არ შეუძლია {1}-ის შვილი</value>
@@ -337,9 +307,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>მორგებული ჩამტვირთველის დაყენება ვერ მოხერხდა: {0}.
  ნაგულისხმევად სრულყოფილად.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>მორგებული თემა არ არის არჩეული.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>გადარქმევა</value>
   </data>
@@ -399,9 +366,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>გახსენით ჟურნალის ფაილი</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>სხვადასხვა</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>სახელი</value>
   </data>
@@ -448,10 +412,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>მდებარეობა</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>მდებარეობა: {0}
-დააწკაპუნეთ დამატებითი ინფორმაციისთვის</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>დაკავშირებულია საჯარო სერვერთან</value>
   </data>
@@ -467,23 +427,11 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>ადგილი {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • ადგილი {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} სერვერები დასკანირებულია</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>განაახლეთ</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>ჩატვირთეთ მეტი სერვერი</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>სრული სერვერების დამალვა</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>მოძებნეთ ქალაქი, ქვეყანა ან სერვერის ID</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>მოთამაშეების უმეტესობა</value>
@@ -496,9 +444,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>შეუერთდი</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>მიმდინარე</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>იტვირთება საჯარო სერვერები</value>
@@ -524,29 +469,8 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} მოთამაშეები</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>უცნობი</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>საუკეთესო მატჩი</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>საუკეთესო მატჩი</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>დაბლოკილია</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>დაახლოებით {0} ms თქვენგან</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>აქამდე მდებარეობს {0} სერვერები</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>მდებარეობს {1} სერვერების{0}</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>გადაგიყვანთ {0}-ზე</value>
@@ -590,9 +514,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>შენ აქ ხარ</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>თამაშის ბრაუზერი</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>განაგრძეთ</value>
   </data>
@@ -601,9 +522,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>ძიება</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>მოძებნეთ Roblox თამაშები</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>თამაშების ჩატვირთვა</value>
@@ -614,20 +532,11 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>საყვარელი თამაშები არ არის შენახული</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>მოძებნეთ Roblox თამაში სახელით</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>{0}-ისთვის თამაშები ვერ მოიძებნა</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>თამაშების ჩატვირთვა ვერ მოხერხდა</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} თამაშობს</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>შეუერთდი</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>დაამატეთ Fast Flag</value>
@@ -856,17 +765,11 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap უკვე მუშაობს</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>შეგიძლიათ ის გამოიყურებოდეს განსხვავებულად, რეტროდ, ან თუნდაც Robloxვით.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>სხვა სხვადასხვა კონფიგურირებადი პარამეტრების კონფიგურაცია.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>მორგება</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>უნდა იყოს მრავალ ზომის .ico ფაილი ზომით 16px-დან 128px-მდე. დააყენეთ ხატულა, როგორც „მორგებული“ მის გამოსაყენებლად.</value>
@@ -891,12 +794,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>ხატულა</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>გადახედვა</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>აირჩიეთ როგორ უნდა გამოიყურებოდეს. მუქი თემა არ ვრცელდება Legacy/Vista-ზე.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>სტილი</value>
@@ -925,9 +822,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>იძულებითი Roblox ხელახლა ინსტალაცია</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>დაამატეთ ახალი</value>
   </data>
@@ -936,13 +830,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>უკან</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>ამის ბოროტად გამოყენებამ შეიძლება გამოიწვიოს არასტაბილურობა ან მოულოდნელი მოვლენები.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>გამოიყენეთ სიფრთხილით.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>ზოგიერთ დროშას, რომლის შემოტანასაც ცდილობთ, უკვე აქვს მითითებული მნიშვნელობები. გსურთ მათი მიმდინარე მნიშვნელობების გადაწერა იმპორტში განსაზღვრულ მნიშვნელობებთან?
@@ -954,14 +841,8 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>არჩეული წაშლა</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>მართეთ თქვენი საკუთარი Fast Flags. ორჯერ დააწკაპუნეთ სვეტზე რედაქტირებისთვის.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>ექსპორტი JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>ჩანაწერი "{0}" არ არის მართებული, რადგან სახელი შეიძლება შეიცავდეს მხოლოდ ასოებს, ციფრებს და ქვედა ხაზებს</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>თქვენ მიერ შეყვანილი JSON არ არის სწორი. გთხოვთ, გადაამოწმოთ და ხელახლა სცადოთ.
@@ -970,25 +851,14 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>ჩანაწერი "{0}"-სთვის არ არის სწორი, რადგან სახელი უნდა დაიწყოს FFlag, DFInt და ა.შ.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>კოპირებულია ბუფერში.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>როგორც ჩანს, ძალიან დიდი კონფიგურაციის იმპორტი გაქვთ. თქვენ უნდა შემოიტანოთ მხოლოდ კონფიგურაციები, რომლებიც კარგად გესმით. ბრმად ნუ ჩასვით სხვა ადამიანების მიერ შექმნილ კონფიგურაციებში. თუ გააგრძელებთ, დიდი ალბათობით, სტაბილურობის პრობლემები შეგექმნებათ და მოულოდნელ ცვლილებებს წააწყდებით.
-
-დარწმუნებული ხართ, რომ გსურთ გაგრძელება?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>ძიება</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>წინასწარ დაყენებული დროშების ჩვენება</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag რედაქტორი</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>დაბრუნდი</value>
@@ -1007,46 +877,11 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>აკონტროლეთ, როგორ არის კონფიგურირებული Roblox ძრავის პარამეტრები და მახასიათებლები.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>მართეთ თქვენი საკუთარი Fast Flags. გამოიყენეთ სიფრთხილით.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>შეიტყვეთ მეტი Fast Flags-ის შესახებ, რას აკეთებენ ეს წინასწარ პარამეტრები და როგორ გამოიყენოთ ისინი.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D ექსკლუზიური სრული ეკრანი Alt+Enter-ის გამოყენებით ჩართულია ნაგულისხმევად.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>სასურველი გაქცევის მენიუს ვერსია</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox ამცირებს თქვენი რენდერის ხარისხს იმის მიხედვით, თუ როგორ არის თქვენი ეკრანის მასშტაბირება Windows-ში.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>შეინარჩუნეთ რენდერის ხარისხი ეკრანის მასშტაბით</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>დააყენეთ 0-ზე ნაგულისხმევად, თუ გსურთ გამოიყენოთ Roblox-ის საწყისი კადრების სიჩქარის განბლოკერი.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>კადრების ლიმიტი</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>გადართულია [კლავიატურის მალსახმობებით] ({0}). შეიყვანეთ იმ ჯგუფის ID, რომელშიც თქვენ ხართ.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUI-ების დამალვა</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>არჩეული იქნება იძულებითი ჩართული ყველა თამაშში. [ფრთხილად, შეიძლება გამოიწვიოს განათების პრობლემები!] ({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>სასურველი განათების ტექნოლოგია</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>რენდერის რეჟიმი</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>იხილეთ ინფორმაცია მოდების მართვისა და შექმნის შესახებ.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>აირჩიეთ შრიფტი...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>შრიფტის ზომა შეიძლება დარეგულირდეს ძრავის პარამეტრების ჩანართში.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>თქვენ მიერ არჩეული ფაილი არ არის სწორი შრიფტის ფაილი.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>წაშალეთ გამოყენებული შრიფტი</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>გამოიყენეთ მორგებული შრიფტი</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>მართეთ მორგებული Roblox მოდიფიკაციები აქ.</value>
   </data>
@@ -1249,26 +1069,11 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>თარგმნეთ მთელი Voidstrap ინტერფეისი ნებისმიერ ენაზე. თავდაპირველად გამოიყენება მშობლიური თარგმანები, ხოლო დარჩენილი ტექსტი ითარგმნება პირდაპირ ეთერში.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Discord RPC-ების ავტომატური თარგმნა</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>ავტომატურად თარგმნეთ Discord Rich Presence ტექსტი შერჩეული ენის გამოყენებით.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>დაუშვებელი Roblox ენების გამოყენების დაშვება</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>ვრცელდება მხოლოდ Roblox ვებსაიტიდან გაშვებულ თამაშებზე.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + ახალი UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>რენდერი და გრაფიკა</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>მომხმარებლის ინტერფეისი და განლაგება</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>მიეცით საშუალება Voidstrap-ს მართოს Fast Flags</value>
@@ -1278,15 +1083,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>გახვევის საწინააღმდეგო ხარისხი (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>გამორთეთ დამუშავების შემდგომი ეფექტები</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>სრულეკრანიანი სათაურის ზოლის გამორთვა</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>აჩერებს მის ჩვენებას, როცა მაუსის ეკრანის ზედა ნაწილში გადაიყვანთ.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>ტექსტურის ხარისხი</value>
@@ -1303,41 +1099,12 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>დონე 3 (უმაღლესი)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>მოთამაშის ჩრდილების გამორთვა</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>შრიფტის ზომა</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>ნაგულისხმევი მნიშვნელობა არის 1. დაარეგულირეთ, თუ იყენებთ მორგებულ შრიფტს.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>რელიეფის ტექსტურების გამორთვა</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>გამორთეთ ბალახის მოძრაობა</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap ვერ იტვირთება Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox ამჯერად ვერ ჩამოიტვირთება. გთხოვთ, წაიკითხოთ შემდეგი დახმარების გვერდი დამატებითი ინფორმაციისთვის: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>იმპორტი ფაილიდან</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT და Markdown ფაილები</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>ჩანაწერი "{0}" არ არის სწორი, რადგან მნიშვნელობა უნდა იყოს ლოგიკური (ან "მართალი" ან "მცდარი")</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>ჩანაწერი '{0}' არ არის სწორი, რადგან მნიშვნელობა უნდა იყოს რიცხვი</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>ამ გაშვებისთვის ჟურნალის ფაილი არ დაიწერება, რადგან Voidstrap-ს არ შეუძლია ჩაწეროს საქაღალდეში '{0}'</value>
@@ -1350,9 +1117,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>სისტემის ნაგულისხმევი</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>'{0}'-ის ჩანაწერი არასწორია, რადგან ადგილის ფილტრი არასწორად არის ფორმატირებული.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap ინსტალერი</value>
@@ -1378,12 +1142,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
 
 ეს ინსტალაციის პროცესი იქნება სწრაფი და მარტივი და თქვენ შეძლებთ Voidstrap-ის ნებისმიერი პარამეტრის კონფიგურაციას ინსტალაციის შემდეგ.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>გთხოვთ, დააწკაპუნოთ 'შემდეგი' გასაგრძელებლად.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>თქვენ ცდილობთ დააინსტალიროთ {0} Voidstrapვერსია, მაგრამ უახლესი ხელმისაწვდომი ვერსია არის {1}. გსურთ მისი ჩამოტვირთვა?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>აირჩიეთ სად დააინსტალიროთ</value>
@@ -1444,18 +1202,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>გაუშვით Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>პარამეტრების კონფიგურაცია</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>გაქვთ პრობლემა?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>დახმარებისთვის იხილეთ ვიკი</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>თქვენ ამჟამად არ გაქვთ დაინსტალირებული WebView2 გაშვების დრო. Roblox-ის ზოგიერთი ფუნქცია მის გარეშე არ იმუშავებს სწორად, მაგალითად, დესკტოპის აპი. გსურთ მისი ჩამოტვირთვა ახლა?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap-მ ვერ შეძლო დესკტოპის და დაწყების მენიუს მალსახმობების შექმნა. სცადეთ მათი შექმნა მოგვიანებით პარამეტრების მეშვეობით.</value>
   </data>
@@ -1464,9 +1210,6 @@ Roblox დაინსტალირდება, როდესაც პი�
 
 თუ არა, მაშინ გთხოვთ, შეატყობინოთ ეს გამონაკლისი ამ ჩანგლის შემსრულებლებს. არ შეატყობინოთ ამის შესახებVoidstrap -ის GitHub საკითხებს, რადგან ეს არაოფიციალური კონსტრუქციაა.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>ეს არის ზოგადი მალსახმობები, რომლებიც აჩენს მრავალ არჩევანის გაშვების მენიუს. კონკრეტული ფუნქციების მალსახმობები შეიძლება მოგვიანებით შეიქმნას პარამეტრებში.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>კონფიგურაცია, თუ როგორ შეიძლება Voidstrap ადვილად გაშვებული.</value>
@@ -1508,9 +1251,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="About.Translators.Title" xml:space="preserve">
     <value>მთარგმნელები</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>თქვენ გაქვთ შენახული ცვლილებები. დარწმუნებული ხართ, რომ გსურთ დახურვა შენახვის გარეშე?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>თქვენ მიერ გაშვებული Voidstrap ვერსია უფრო ძველია, ვიდრე ამჟამად დაინსტალირებული ვერსია. შეიძლება მოხდეს
 პრობლემები და თქვენი პარამეტრები შეიცვალოს. რეკომენდირებულია ხელახლა ინსტალაცია.
@@ -1518,14 +1258,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox-ის გაშვება ვერ მოხერხდა.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox ჩამოვარდა.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>ინფორმაციისთვის, თუ რატომ შეიძლება მოხდეს ეს და როგორ მოგვარდეს ეს, გთხოვთ, წაიკითხოთ [ეს დახმარების სტატია] ({0}).
-
-შეამოწმეთ მუშაობს თუ არა Roblox [ორიგინალური გამშვებით] ({1}). თუ ეს ასე არ არის, მაშინ ეს არ არის Voidstrap პრობლემა. თუ ასეა, მაშინ მიმართეთ დახმარების სტატიას.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>მონაცემთა ჩატვირთვა ვერ მოხერხდა ქსელის შეცდომის გამო.</value>
@@ -1536,39 +1268,17 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap მხარდამჭერები</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>ეს ის ხალხია, ვინც მხარი დაუჭირა Voidstrap-ს Ko-fi-ს მეშვეობით. დიდი მადლობა ყველას აქ!
-აქ ყველა ადამიანი რეიტინგულია მათი საერთო დაპირების მიხედვით.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>თქვენი პარამეტრები ვერ ჩაიტვირთა. ისინი აღდგენილია ნაგულისხმევ კონფიგურაციაზე.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>თქვენი Fast Flags ვერ ჩაიტვირთა. ისინი აღდგენილია ნაგულისხმევ კონფიგურაციაზე.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>თამაშის ისტორია</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>ხელახლა შეერთება</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>თქვენი ამჟამინდელი თამაში არ გამოჩნდება თქვენს Discord ყოფნაზე, რადგან მოხდა შეცდომა თამაშის ინფორმაციის ჩატვირთვისას.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>თქვენი ბოლო 5 დღის თამაშის ისტორია. ზოგიერთი სერვერი შეიძლება აღარ იყოს ხელმისაწვდომი.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>სერვერის მდებარეობის შეკითხვა ვერ მოხერხდა. თქვენ შეიძლება ძალიან სწრაფად უერთდებით თამაშებს.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>გთხოვთ, სცადოთ მოგვიანებით.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>ამ გაშვებისთვის, Roblox არ შემოწმდება განახლებისთვის და ცვლილებები მოდებში არ იქნება გამოყენებული.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>იმის გამო, რომ Roblox საჭიროებს ინსტალაციას ან განახლებას, Voidstrap არ შეიძლება გაგრძელდეს.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap დაინსტალირებული იყო ამ ადგილას ადრე და ჯერ კიდევ არსებობს, თუმცა ინსტალერს არ შეუძლია ძველი შესრულებადი ჩანაწერის გადაწერა. 
@@ -1611,24 +1321,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap ვერ წერს Windows რეესტრში. ანტივირუსი სავარაუდოდ ხელს უშლის და იწვევს პრობლემებს. გთხოვთ, შეამოწმოთ, რომ დარწმუნდეთ, რომ არ არსებობს რაიმე, რაც შეზღუდავსVoidstrap -ის მუშაობას.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>ყოველთვიური</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>ერთჯერადი</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>თავად Voidstrap-ის ქცევასთან დაკავშირებული პარამეტრების კონფიგურაცია.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>ჩართეთ ანალიტიკის გაგზავნა Voidstrap-ზე</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>ეს არის ანონიმური და არაფერი ცუდი, გპირდებით. თუ რას აგროვებს Voidstrap და რატომ, იხილეთ Voidstrap-ის [კონფიდენციალურობის პოლიტიკა] ({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>ანალიტიკა</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>გადააყენეთ ყველაფერი ნაგულისხმევად</value>
   </data>
@@ -1653,10 +1345,6 @@ Roblox დაინსტალირდება, როდესაც პი�
     <value>დააინსტალირეთ</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>შეუერთდით ჩვენს უთანხმოების სერვერს</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>ხატები</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag სარეზერვო ასლები</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>შეინახეთ და ჩატვირთეთ სწრაფი დროშის სარეზერვო ასლები.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag რედაქტორი</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>შეინახეთ მიმდინარე დროშები</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag სარეზერვო ასლები</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ჩატვირთვა</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox განახლების გაუქმება.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade მხარდაჭერა</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>ოპტიმალური მუშაობისთვის საჭიროა მხარდაჭერილი გრაფიკული ბარათი.
-ეს ფუნქცია აუცილებელია ჩრდილების გამართულად ფუნქციონირებისთვის.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>არხი</value>
@@ -1707,12 +1373,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>საბაჟო</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap ცდილობდა Roblox-ის განახლებას, მაგრამ არ შეუძლია, რადგან Roblox-ის ფაილები ჯერ კიდევ გამოიყენება.
-
-გთხოვთ დახუროთ ნებისმიერი აპლიკაცია, რომელიც შეიძლება იყენებდეს Roblox-ის ფაილებს და ხელახლა გაუშვით.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip არქივი</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Roblox დაინსტალირდება, როდესაც პი�
     <value>ექსპორტი</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>დიაგნოსტიკური მონაცემების ექსპორტი</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>შეაგროვეთ ინფორმაცია, რომლის ატვირთვაც შესაძლებელია ინტერნეტში არსებული პრობლემის მოსაგვარებლად.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap კონფიგურაცია</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>ყველა Voidstrap ჟურნალი</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>რაღაც ხელს უშლის Voidstrap-ს ინტერნეტთან დაკავშირებაში.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>კავშირის დრო ამოიწურა, რაც შეიძლება მიუთითებდეს ცუდი ინტერნეტ კავშირზე ან ფაირვოლ ბლოკზე.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>შეცვალეთ განლაგების და ინსტალაციის პარამეტრები Roblox და Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>არხი</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>აირჩიეთ განლაგების არხი. არ შეცვალოთ, თუ არ იცით რას აკეთებთ.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>ვერსია</value>
@@ -1756,146 +1390,14 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox განახლებები</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>როდესაც Roblox გამორთულია, კლიენტი არ განახლდება ახალ ვერსიაზე.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>ჩამოტვირთვა</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Bootstrapper-ის ჩამოტვირთვის სტატუსი</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>ჩამოტვირთვის სტრიქონის შეცვლა. {0} არის პაკეტის სახელი, {1} არის ჩამოტვირთული პაკეტის ზომა და {2} არის პაკეტების მთლიანი ზომა.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>გამორთეთ Roblox ტელემეტრია</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>გაითვალისწინეთ, რომ ეს გამორთავს Roblox ტელემეტრიის მხოლოდ ზოგიერთ ნაწილს.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>წინასწარ ჩატვირთვა</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>წინასწარ იტვირთება ტექსტურებისა და შრიფტების უმეტესობა (გაფრთხილება: შეიძლება გაზარდოს ჩატვირთვის დრო!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>ფენიანი ტანსაცმელი</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>თავიდან აიცილეთ ფენიანი ტანსაცმლის გაფორმება სხვა მოთამაშეების ავატარებზე.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>ააქტიურებს roblox-ის ადრეული წვდომის DarkMode-ს</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>ტელემეტრია</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>წინასწარ ჩატვირთვა</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>ფენიანი</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>როდესაც გამორთულია, Roblox გამოიყენებს ძველ ზედა ზოლს.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>მიმდინარე FFlags-ის გასუფთავება</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>ეს არხი მოძველებულია და სავარაუდოდ აღარ განახლდება. გთხოვთ გამოიყენოთ სხვა არხი.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>არხი, რომელზეც ამჟამად იმყოფებით ({0}) მოძველებულია და, როგორც ჩანს, განახლებებს აღარ იღებს.\n
-გსურთ გადახვიდეთ ნაგულისხმევ არხზე ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>არხის შეცვლის ავტომატური მოქმედება</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox ან Voidstrap შეიძლება შეეცადოს შეცვალოს სასურველი არხი.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>ავტომატურად შეცვლა</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>ყოველთვის მოთხოვნილი</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>არასოდეს შეცვალო</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>გამართვა</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox მენიუ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Debloat Roblox მენიუ მორგებული გადამრთველებით</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>განლაგება</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR გადართვა</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>უკუკავშირის ღილაკი</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>ენის ამომრჩევი</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Haptics ღილაკი</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>ჩარჩოს ქუდი</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>ჩატის თარგმანი</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>საშუალებას გაძლევთ გამორთოთ VR რეჟიმის გადართვა.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>მალავს ღილაკს თარგმანის ხარისხზე გამოხმაურების გაგზავნისთვის.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>გამორთავს ჰაპტიკური უკუკავშირის ფუნქციებს, როგორიცაა ვიბრაციები კონტროლერებისთვის.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox ცდილობს დააყენოს თქვენი არხი {0}-ზე, თუმცა თქვენი ამჟამინდელი სასურველი არხი არის {1}.
-
-გსურთ გადართოთ თქვენი სასურველი არხი {0}-ზე?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>ამოიღებს FPS წინასწარ დაყენებებს მენიუდან.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>საშუალებას აძლევს მოთამაშეებს გამორთონ ინტერფეისის თარგმანი.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>თიშავს ჩატის შეტყობინებების ავტომატურ თარგმნას.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>დროშის სახელმწიფო</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>მითითებული დროშების მნიშვნელობების ჩვენება გაშვების დროს. თითოეული დროშა გამოყოფილია მძიმით.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>სტუდია</value>
@@ -1921,20 +1423,8 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="Common.Time" xml:space="preserve">
     <value>დრო</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>ვერსია ჰეში</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>აიძულეთ Voidstrap ჩამოტვირთოს ვერსია კონკრეტული ჰეშიდან. გთხოვთ, არ შეცვალოთ, თუ წარმოდგენა არ გაქვთ, რას აკეთებს ეს.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>შენახვა და გაშვება</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>პინგის ავარია</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>აგზავნის დეტალურ პინგ ინფორმაციას Roblox კონსოლზე.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>გაშვება ვერ მოხერხდა კლიენტის გამოტოვების გამო.
@@ -1943,26 +1433,8 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>მოთამაშის ჟურნალები</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>მითითებული არხი ან არ არსებობს ან კერძოა</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>არხი, რომელზეც ამჟამად იმყოფებით ({0}) ახლა შეზღუდულია საჯარო გამოყენებისთვის. ახლა თქვენ იქნებით ნაგულისხმევ არხზე ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>მიმდინარეობს განლაგების უახლესი ინფორმაციის მიღება, გთხოვთ დაელოდოთ...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>შეტყობინება</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>შეტყობინებების ჟურნალები</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>აჩვენებს მოთამაშეების მიერ ახლახან გაგზავნილ შეტყობინებებს.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>ჩრდილებისთვის საჭიროა Bloxshade-ის მხარდაჭერა.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>გმადლობთ Bloxshade-ის გამოყენებისთვის Voidstrap-ით</value>
@@ -1991,12 +1463,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>უახლესი განახლებები და განცხადებები</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>სიახლეების ჩატვირთვა...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>ახალი ამბების დეტალები</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>გამორთულია</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>ნაგულისხმევი გამოყენება Sober ტოვებს პარამეტრს Sober-ის კონტროლის ქვეშ. უგულებელყოფის წაშლა აღადგენს მნიშვნელობას, რომლის სარეზერვო ასლიც Voidstrap-მ შექმნა.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>დაასრულეთ Sober-ის პირველი გაშვება უგულებელყოფის დაყენებამდე, შემდეგ დახურეთ Soberმათ შეცვლამდე. შენახული ცვლილებები გამოიყენება Sober-ის დაწყების შემდეგ.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>სესია და აქტივობა</value>
@@ -2038,18 +1498,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>ხურავს Sober გამოცდილების დატოვების შემდეგ.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>საშუალებას აძლევს Sober-ს გამოაქვეყნოს თამაშის აქტივობა Discord Rich Presence-ის მეშვეობით.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord შეერთების ღილაკი</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>ნება მიეცით Sober-ს ჩართოს შეერთების ღილაკი Discord Rich Presence-ში.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode ინტეგრაცია</value>
@@ -2083,12 +1531,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>შესრულება</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>სერვერის მდებარეობის მაჩვენებელი</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>აჩვენებს Soberსერვერის მდებარეობის ინდიკატორს თამაშის დროს.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>შეხების რეჟიმი</value>
@@ -2171,9 +1613,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>ფონის წაშლა</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>აირჩიეთ თემა, რომელიც გამოიყენება ყველა Voidstrap ფანჯარაში.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>მორგება</value>
   </data>
@@ -2253,9 +1692,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="Mtu.Restore" xml:space="preserve">
     <value>აღდგენა</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>განაახლეთ</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Windows ქსელის გადამყვანების კითხვა...</value>
   </data>
@@ -2312,9 +1748,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>გამოიყენეთ სწორი მალსახმობი სახელი დახრილების ან ფაილების დაჯავშნული სახელების გარეშე.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>მალსახმობი ამ სახელით უკვე არსებობს. აირჩიეთ სხვა სახელი.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>აირჩიეთ მალსახმობის ხატულა</value>
@@ -2576,7 +2009,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="FlagSearch.Message13" xml:space="preserve"><value>დროშის ფაილის ზომა არასწორია</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>დროშის ფაილი შეიცვალა წაკითხვისას</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>დროშის შეყვანა ძალიან დიდია</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>ექსპორტირებულია {flags.Count} დროშები {dialog.FileName}-ში</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>ექსპორტი დასრულდა</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>დროშების ექსპორტის შეცდომა:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>ექსპორტის შეცდომა</value></data>
@@ -2655,12 +2087,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>უცნობი</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>ონლაინ</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>ხაზგარეშე</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>შემოწმებულია: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>თამაში</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>ქვეადგილი</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>იპოვეთ სხვა ადგილები ამ გამოცდილებაში.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>ქვეადგილების ჩატვირთვა</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>შემქმნელმა უნდა დაუშვას პირდაპირი შეერთება. ზოგიერთ ქვეადგილს სჭირდება თამაშში ტელეპორტი.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>შეიყვანეთ თამაშის ID მისი ქვეადგილების ავტომატურად ჩასატვირთად.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>ხელახლა გახსენით ეს ჩანართი ხელახლა საცდელად.</value></data>
@@ -2825,12 +2250,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>გვერდის ქვეშ</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 ჰც ვირტუალური ეკრანი</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>ასახავს მთავარ ეკრანს Roblox მუშაობისას და აღადგენს მას, როდესაც Roblox იხურება. ფიზიკური ეკრანი ინარჩუნებს განახლების საკუთარ ლიმიტს.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>მშობლიური ენა</value>
   </data>
@@ -2872,15 +2291,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>წინ</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>მთავარი</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>ბიბლიოთეკა</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>სიახლეები</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>შეამოწმეთ განახლებები</value>
@@ -2998,9 +2408,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>აირჩიეთ რა უნდა დაიწყოს შენახვა და გაშვება.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>გადადით ნებისმიერ გვერდზე ან პარამეტრზე.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>მოძებნეთ გვერდები და პარამეტრები</value>
@@ -3431,9 +2838,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>მეტი ჩატვირთვა</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>მოდიფიკაციის პაკეტებზე დაბრუნება</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>მიერ</value>
   </data>
@@ -3445,9 +2849,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>მიმართეთ My Mods-ს</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>მიმართეთ Voidstrap-ს</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>მიმართეთ Fleasion-ს</value>
@@ -3470,14 +2871,8 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>ჩემი მოდიფიკაციები</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>დაამატეთ მოდიფიკაცია</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>განაახლეთ სია</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>გახსენით mod ბიბლიოთეკის საქაღალდე</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>მოდიფიკაციების ძიება...</value>
@@ -3485,23 +2880,14 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>დაამატეთ Mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>მეტი მოდიფიკაციის მოქმედებები</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>გახსენით ბიბლიოთეკა</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>ან</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>გადაიტანეთ რეჟიმი, რათა შეცვალოთ განაცხადის შეკვეთა</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>ჩართეთ ან გამორთეთ ეს რეჟიმი</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>იხილეთ ეს mod პაკეტი</value>
@@ -3557,9 +2943,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>ჩვენება</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>ეკრანის ფერი</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>გაჯერება</value>
   </data>
@@ -3574,9 +2957,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>ნეგატივი უფრო მაგარია, პოზიტივი უფრო თბილია.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>გლუვი და ჩარჩოები</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>ალიასინგის საწინააღმდეგო</value>
@@ -3617,15 +2997,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>ხელახლა აფერადებს ეკრანს ისე, რომ ფერები უფრო ადვილად გამოირჩეოდეს</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>პროტანოპია (წითელი/მწვანე)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>დეიტერანოპია (წითელი/მწვანე)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>ტრიტანოპია (ლურჯი/ყვითელი)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>სიძლიერე</value>
   </data>
@@ -3634,9 +3005,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>გვიჩვენებს, თუ რას ხედავენ ბრმა ადამიანები მის შესწორების ნაცვლად.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>თამაშის ინსტრუმენტებში</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>საათი</value>
@@ -3968,12 +3336,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>სუფთა</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>რესურსების კონტროლი</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>უსაფრთხო დაგეგმვა და მეხსიერების კონტროლი Roblox-სთვის</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU ლიმიტი</value>
   </data>
@@ -3985,12 +3347,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>მიეცით პრიორიტეტი Roblox ფოკუსირებისას</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>ფონური რესურსების გამოყენება</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>შეინახეთ Roblox და Voidstrap მსუბუქია, როდესაც ისინი არ არიან აქტიური</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>შეამცირეთ რესურსები, როდესაც Roblox არ არის ფოკუსირებული</value>
@@ -4111,12 +3467,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>როგორ ავსებს თქვენს ეკრანს Roblox თამაშის ფანჯარა</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>გადაფარვები დამალულია ექსკლუზიურ სრულ ეკრანზე</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>თქვენი Windows მაუსის კურსორი და ყველა გადაფარვა დამალულია</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>სჭირდება XWayland Linux-ზე</value>
@@ -4289,12 +3639,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Steam-ში დამატება</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>ანგარიშის გადამრთველი</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>შექმენით, შექმენით სარეზერვო ასლები და შეცვალეთ Roblox ანგარიშები.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>იხილეთ თამაშები, რომლებიც ახლახან ითამაშეთ.</value>
   </data>
@@ -4345,9 +3689,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>თქვენი ბრაუზერიდან თამაშში შეერთება პირდაპირ ხსნის Roblox-ს, ხოლო Voidstrap-დან გაშვება ხურავს მას Roblox-ის დაწყებისთანავე. გადაფარვები და ყველა სხვა ფუნქცია Voidstrap თამაშში წყვეტს მუშაობას.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>ჩვენება და გარჩევადობა</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>იდენტიფიცირება</value>
@@ -4736,9 +4077,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>აღადგინეთ ყველა პარამეტრი ნაგულისხმევად.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>პარამეტრების ფაილი</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>პარამეტრების ფაილის ჩაკეტვა</value>
   </data>
@@ -4903,30 +4241,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>უახლესი Roblox სიახლეები</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>იხილეთ ყოველი Roblox განცხადება</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>გამოიკვლიეთ ყველა სიახლე</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>სიახლე კატალოგში</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>იხილეთ ყოველი ახალი ელემენტი Roblox კატალოგში</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>იხილეთ მეტი</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>კატალოგის ახალი ელემენტების ჩატვირთვა...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>კატალოგის ახალი ელემენტები ამჟამად არ არის.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>შეზღუდული</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>განაგრძეთ თამაში</value>
@@ -5141,48 +4455,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>ადგილი</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox ანგარიშის გადამრთველი</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>შესული, როგორც</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>დაამატეთ ეს ანგარიში</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>გასვლა</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>მოძებნეთ შენახული ანგარიშები სახელის, შენიშვნის ან მომხმარებლის ID-ის მიხედვით</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>იმპორტი ქუქი-ფაილით</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>ანგარიშის იმპორტი მისი .ROBLOSECURITY ქუქიიდან</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>ჩასვით სრული .ROBLOSECURITY მნიშვნელობა, ჩასვით მხოლოდ თქვენს საკუთრებაში არსებული ქუქიები.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|გაფრთხილება: არ გააზიაროთ ეს...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>მიმდინარე</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>დაამატეთ შენიშვნა</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>გადართვა</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>დააკოპირეთ მომხმარებლის ID</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>შენახული ანგარიშის წაშლა</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>გახსენით რედაქტორი</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>სხვა პროგრამაში რედაქტირება. იქ შენახვა განაახლებს ამ ფანჯარას.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>გამშვები</value>
   </data>
@@ -5501,17 +4770,11 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>რეიტინგი</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>ჟანრი</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>მაქსიმალური მოთამაშეები</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>ვიზიტები</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>შექმნილია</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>განახლებულია</value>
@@ -5584,9 +4847,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>გაუშვით თამაში ახლა ან შექმენით მრავალჯერადი გამოყენების დესკტოპის მალსახმობი</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>დანიშნულება</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>გამოიყენეთ ადგილის ID Roblox თამაშიდან URL.</value>
@@ -5819,9 +5079,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>მოძებნეთ თამაშის სახელი, შემქმნელი ან ადგილის ID...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>ჩამოტვირთვები</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>დაყენებულია</value>
   </data>
@@ -5846,9 +5103,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>დამატებები</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, გახსნილია გაფართოებებში</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, გახსნილია გაფართოებებში</value>
   </data>
@@ -5866,33 +5120,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>გადაამოწმეთ ფაილები</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>ჩემი წინასწარ პარამეტრები</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>წინასწარ დაყენებული იმპორტი</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>ამ წინასწარ დაყენების ექსპორტი</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>ReShade ini-ის იმპორტი</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>წაშალეთ არჩეული წინასწარ დაყენება</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>დაასახელეთ ეს სახე მის შესანახად</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>გამორთე ყველაფერი</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>მარტივი, მაგრამ მოწინავე Corestrap ჩანგალი.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>გმადლობთ, ერიკ</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>მთავარი კონტრიბუტორები</value>
@@ -6113,14 +5340,8 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>აქტიური</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>სერვერის ზომა</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>ჩატი</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>ჩეთები</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>იტვირთება თქვენი ჩეთები</value>
@@ -6133,9 +5354,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>ახალი Voidstrap განახლებები და განცხადებები გამოჩნდება აქ</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>დაწვრილებით</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>ადრე</value>
@@ -6290,15 +5508,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>პროექტი</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>დამატებითი გვერდები დაჯგუფებულია მეტი ქვეშ გვერდითა ზოლში.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>შეცვალეთ Robloxსაკუთარი თამაშის პარამეტრებში.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>წაიკითხეთ Voidstrap სიახლეები, განახლებები და ფორუმის პოსტები.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>გთავაზობთ ინფორმაციას FFlags ფუნქციების შესახებ.</value>
   </data>
@@ -6319,9 +5528,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>რელიზები, წყარო და საკითხები.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>მოხსენება სარეზერვო ასლის შესახებ</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>მიმართვა დან</value>
@@ -6358,15 +5564,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>ჩამოტვირთეთ CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>დალაგება:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>ფილტრი:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>მარცხენა:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>გამოცდილების ძიება</value>
@@ -6685,9 +5882,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>ცოცხალი ეკრანის გადატანის რეჟიმი</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>გადაიტანეთ ნებისმიერი გადაფარვის ბარათი პირდაპირ თქვენი თამაშის ფანჯარაში. დასრულების შემდეგ დააჭირეთ Esc ან დააწკაპუნეთ შესრულებულია.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>მაგნიტური სნეპი</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>ჯვარედინი</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>დოკის პანელები</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>დამაგრების ეკრანის კიდე</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>აირჩიეთ სესიის დოკი თამაშის ქვემოდან თუ ზემოდან.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>ქვედა</value>
@@ -6841,9 +6029,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>ცენტრის უფსკრული</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>ბადის ფერი</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>ჰორიზონტალური ცენტრის ოფსეტი</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>ბოლოდროინდელი Crosshair</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>კადრების თაობის HUD ჩვენება</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>აჩვენებს რეალურ დროში FPS-ს, გენერირებულ ჩარჩოებს და ძრავის ტელემეტრიას თამაშში.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>გამოიყენეთ მორგებული HUD პოზიცია</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>საშუალებას გაძლევთ მოათავსოთ ჩარჩოს თაობის ტელემეტრიული ყუთი ეკრანის ნებისმიერ ადგილას.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>მართეთ შენახული პოზიციები და პინის მდგომარეობები ყველა ხელსაწყოს ფანჯრისთვის, რომელიც გახსნილია სესიის დოკიდან.</value>
@@ -7231,9 +6404,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>მორგებული კლავიატურა WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>აირჩიეთ მორგებული .wav აუდიო ფაილი საკვანძო დაწკაპუნებისთვის</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>კლავიატურის ხმის მოცულობა</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>მორგებული მაუსის WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>აირჩიეთ მორგებული .wav აუდიო ფაილი მაუსის დაწკაპუნებისთვის</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>მაუსის ხმის მოცულობა</value>
@@ -7291,12 +6458,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>შექმენით, დააკონფიგურირეთ და დაარედაქტირეთ მორგებული თემები კლავიშების გადაფარვისთვის.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>თემა და გარეგნობა</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>ჩვენების და ხმის პარამეტრები</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>კლავიშების ახალი თემა</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>თემის კონტროლი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>ნედლი JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>გამოიყენეთ Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>ფერები და ფუნჯები</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>გასაღების ფონი (ნაგულისხმევი)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>გასაღების ფონი (დაჭერილი)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>საკვანძო ტექსტის ფერი (ნაგულისხმევი)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>საკვანძო ტექსტის ფერი (დაჭერილი)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS მრიცხველის ფერი (ნაგულისხმევი)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS მრიცხველის ფერი (დაჭერილი)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>გასაღების საზღვრის ფერი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>ბზინვარება / აქცენტის ფერი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>გეომეტრია და ბზინვარება</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>გეომეტრია</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>საზღვრის სისქე</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>კუთხის რადიუსი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>ბრწყინვალების რადიუსი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>ბზინვარების გამჭვირვალობა</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>ეფექტები და ტიპოგრაფია</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>ფონური მინა / აკრილი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>დააჭირეთ Squash Scale</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>შრიფტის ოჯახი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>შრიფტის წონა</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>ინტერაქტიული ცოცხალი გადახედვა</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>დააწკაპუნეთ ნებისმიერ კლავიშზე ან გამოიყენეთ ტესტის თანმიმდევრობა ანიმაციებისა და ხმის წინასწარი სანახავად</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>ტესტის თანმიმდევრობა</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>დაბრუნება</value>
@@ -7392,9 +6478,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>გამოიყენეთ სისტემის აქცენტი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>აქცენტი</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>თემის სახელი არ შეიძლება იყოს ცარიელი.</value>
@@ -7423,23 +6506,8 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>ამ სახელის თემა უკვე არსებობს ან სახელი არასწორია.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>მორგებული სურათები</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>ძირითადი ფონის სურათი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>დაჭერით საკვანძო სურათი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>გამოსახულების გაჭიმვა</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>გამოსახულების გამჭვირვალობა</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>ფორმატის კოდი</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>სურათის ფაილის დამატება</value>
@@ -7447,59 +6515,14 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>გახსენით საქაღალდე</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>ფრაგმენტის ჩასმა</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>წმინდა</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>მოქმედი JSON კოდი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>სინტაქსის შეცდომა</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>თემის კოდი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Keycap Customizer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>კლავიატურა</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Keycap გამოსახულება</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>დაჭერით Keycap Image</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>სიგანე</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>სიმაღლე</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>კუთხის რადიუსი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>მორგებული ლეიბლი</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>ლეიბლის დამალვა</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>ენა</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>კოდი წარმატებით გაანალიზდა</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>სინტაქსის შეცდომა კოდში</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>გამოიყენეთ კოდი</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 გამოშვება!</value>
@@ -7521,42 +6544,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>გახსენით გაფართოებებში</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>იყენებს NVIDIA DLSS RTX გრაფიკულ ბარათებზე. პირველი ჩამოტვირთვა დაახლოებით 170 მბ.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>DLSS ფაილების ჩამოტვირთვა, ამას შეიძლება ერთი წუთი დასჭირდეს...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS დაინსტალირებულია. ის იტვირთება შემდეგ ჯერზე, როდესაც RiShade დაიწყება.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS წაიშალა.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS ვერ შეიცვლება: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS-ს სჭირდება NVIDIA RTX გრაფიკული ბარათი.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox მუშაობის დრო</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>აირჩიეთ, როგორ აწარმოებს Voidstrap Roblox Linux-ზე. ნებისმიერ დროს შეგიძლიათ გადახვიდეთ Roblox ვერსიის მენიუდან.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober და Vinegar (რეკომენდირებულია)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober უკრავს Roblox-ის Android ვერსიას და Vinegar მუშაობს Roblox Studio-ზე.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary გადის Roblox და Roblox Studio macOS ვერსიებს. ახალია და ჯერ კიდევ ექსპერიმენტულია.</value>
@@ -7710,14 +6697,8 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>მხარდაჭერის ფაილის შექმნა ვერ მოხერხდა: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>პირადი სერვერები</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>პირადი სერვერები</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>ყველა პირადი სერვერი, რომელსაც ფლობთ ან რომელზედაც ხართ მოწვეული, დალაგებულია თამაშის მიხედვით.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>მიმდინარეობს თქვენი პირადი სერვერების ჩატვირთვა</value>
@@ -7766,26 +6747,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>სერვერები: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI სიღრმის მოდელი</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>სიღრმის მოდელის ჩამოტვირთვა: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>სიღრმის მოდელი მზად არის. ის გამოიყენება შემდეგ ჯერზე Roblox დაწყებისას.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>სიღრმის მოდელის ჩამოტვირთვა ვერ მოხერხდა: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>ჩართოთ RiDepth RiShade-სთვის? ეს არის ხელოვნური ინტელექტის სიღრმის მოდელი, რომელიც შექმნილია Roblox-სთვის და ეფექტები, რომლებსაც სჭირდებათ სიღრმე, როგორიცაა ატმოსფერული ოკლუზია, ველის სიღრმე და ასახვა, ბევრად უკეთ გამოიყურება მასთან.
-
-ჩამოტვირთავს {0} MB. თუ უარყოფთ, გამოყენებული იქნება ჩაშენებული შეფასება. ამის შეცვლა შეგიძლიათ მოგვიანებით RiShadeგვერდზე.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>იყენებს RiDepth-ს უფრო ზუსტი სიღრმის ეფექტებისთვის. გამოიყენება შემდეგ ჯერზე Roblox დაწყებისას.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>ხმა</value>
@@ -7961,9 +6922,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>სტუდიის დანამატები|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>დაბრუნება დანამატებზე</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>გახსენით Creator Store-ში</value>
   </data>
@@ -7984,21 +6942,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>მაქსიმიზაცია</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>წინასწარ დაყენებული</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade წინასწარ დაყენების საქაღალდეში წინასწარ პარამეტრები ვერ მოიძებნა.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>გამოყენებულია წინასწარ დაყენება.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>წინასწარ დაყენებული შენახულია. ის გამოიყენება შემდეგ ჯერზე RiShade დაწყებისას.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>ამ წინასწარ დაყენების არჩევა ვერ მოხერხდა.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>ანგარიშის მართვა</value>
@@ -8177,20 +7120,11 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>არ არის დაინსტალირებული რუკები</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>გადაფარვის გასაღები</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>ხსნის და ხურავს ReShade მენიუს თამაშის დროს. დააჭირეთ ყუთს, შემდეგ დააჭირეთ ღილაკს.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>დააჭირეთ ღილაკს, Esc გააუქმებს</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} უკვე გამოიყენება სხვა აპის მიერ.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>შენახული, ReShade მენიუ ახლა იხსნება {0}-ით.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>მოდულის გამოქვეყნება</value>
@@ -8303,12 +7237,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>გამოქვეყნება ვერ მოხერხდა: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>”თქვენი ეჭვიანობის კონტროლი გაიძულებთ გააცნობიეროთ, რომ სხვისი შუქი არ ანგრევს თქვენსას.”</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>მიამოტო მუსაში</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>შეცვალეთ ხატები</value>
   </data>
@@ -8357,35 +7285,11 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>შესრულებულია</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>თქვენი გრაფიკული ბარათი ძალიან სუსტია RiShade -ის შეუფერხებლად მუშაობისთვის. გსურთ ჩართოთ ReShade შესრულების რეჟიმი? ეფექტები უფრო სწრაფად მუშაობს და შეგიძლიათ ნებისმიერ დროს გამორთოთ ReShade გადაფარვით.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>შეაერთეთ AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>მიეცით საშუალება ნებისმიერ AI აპს, რომელიც მხარს უჭერს MCP-ს, წაიკითხოს და დაარედაქტიროს ეს რეალურ დროში</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>შეაერთეთ ნებისმიერი AI აპი, რომელიც მხარს უჭერს MCP-ს, როგორიცაა Cursor, VS Code, Windsurf ან LM Studio, რათა მას შეეძლოს რეალურ დროში წაიკითხოს და დაარედაქტიროს Voidstrap რედაქტორები.
-
-დაამატეთ ეს სერვერი MCP პარამეტრებს თქვენს AI აპში:
-
-{0}
-
-შეინახეთ Voidstrap და რედაქტორი ღია სანამ AI მუშაობს. მისი ცვლილებები დაუყოვნებლივ გამოჩნდება გადახედვისას და იწერება დისკზე მხოლოდ შენახვისას.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>შეაერთეთ ნებისმიერი AI აპი, რომელიც მხარს უჭერს MCP-ს, როგორიცაა Cursor, VS Code, Windsurf ან LM Studio, რათა მას შეეძლოს რეალურ დროში წაიკითხოს და დაარედაქტიროს Voidstrap რედაქტორები.
-
-დაამატეთ ეს სერვერი MCP პარამეტრებს თქვენს AI აპში (უკვე დაკოპირებულია თქვენს ბუფერში):
-
-{0}
-
-შეინახეთ Voidstrap და რედაქტორი ღია სანამ AI მუშაობს. მისი ცვლილებები დაუყოვნებლივ გამოჩნდება გადახედვისას და იწერება დისკზე მხოლოდ შენახვისას.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>დაუკავშირდით {0}-ს</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>აირჩიეთ AI აპი Voidstrap-თან დასაკავშირებლად</value>
@@ -8598,9 +7502,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>დაინსტალირებული მოდიფიკაციები</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>ეს რეჟიმი ჩართულია, მაგრამ არ ჩაიტვირთა. იხილეთ პრობლემები ქვემოთ.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>ბოლოდროინდელი პრობლემები</value>
   </data>
@@ -8672,9 +7573,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>შენახული {0}/{1} და გადატვირთული რეჟიმები.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>შენახული ცვლილებები</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>აქტიური რეჟიმის პანელები</value>
@@ -8770,9 +7668,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>არცერთი მოდიფიკაცია არ შეესაბამება თქვენს ძიებას.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>@{0}-ის მიერ</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>დააინსტალირეთ</value>
@@ -8939,9 +7834,6 @@ Voidstrap ამოწმებს ყველა ფაილს ბიბლ�
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>ვებსაიტები, რომლებსაც ის კონტაქტობს</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>ფაილები</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>ჩართეთ</value>
   </data>
@@ -8957,104 +7849,8 @@ Voidstrap ამოწმებს ყველა ფაილს ბიბლ�
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>იყენებს თქვენს Roblox ანგარიშს (მხოლოდ წაკითხვა, არასოდეს ხედავს თქვენს შესვლას)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap აპლიკაციის კოდი</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>ყოველი Voidstrap წყარო ფაილი</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>დაათვალიერეთ Voidstrap კოდის ყველა საქაღალდე და ფაილი. რედაქტირება ინახება ასლის სახით თქვენი Voidstrap მონაცემთა საქაღალდეში, გაშვებული აპი არასოდეს იცვლება და არასოდეს იშლება რედაქტირებიდან, ხოლო ასლები ექსპორტირებულია ერთად, როდესაც გსურთ მათი შექმნა.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>მოძებნეთ ფაილის სახელები და კოდი</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>ძიება</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>ფაილების დათვალიერება</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>ექსპორტი ყველა</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>ჩაწერეთ წყაროს სრული ხე, თქვენი რედაქტირებით, თქვენს მიერ არჩეულ საქაღალდეში</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>ასლის შენახვა</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>ორიგინალზე გადატვირთვა</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>აირჩიეთ ფაილი მარცხნივ მის წასაკითხად</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>ეს build არ შეიცავს წყაროს სიას, გაუშვით Voidstrap-ის სრული build და სცადეთ ხელახლა</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>წყაროს სია ამ კონსტრუქციაში მიუწვდომელია</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>რედაქტირებული ასლი შენახულია</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} ფაილები Voidstrap კოდიდან, {1} რედაქტირებული ასლები შენახულია</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>ფაილის წაკითხვა ვერ მოხერხდა: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} სიმბოლოები{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>ორიგინალი ამ შენობიდან</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, აჩვენებს თქვენს რედაქტირებულ ასლს</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} შენახულია როგორც რედაქტირებული ასლი, ამ ცვლილების გასაშვებად საჭიროა ხელახალი შექმნა</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>გაშვებული აპლიკაცია აგრძელებს საკუთარი კოდის გამოყენებას. ყველა ექსპორტი და შექმენით ექსპორტირებული საქაღალდე თქვენი რედაქტირების გასაშვებად.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>გსურთ {0} -ის დაბრუნება საწყის ფაილზე ამ build-დან?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>ჩაწერეთ მინიმუმ 2 სიმბოლო საძიებლად</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} ემთხვევა {1}-ს</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>ძიების განხორციელება ვერ მოხერხდა: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>აირჩიეთ საქაღალდე Voidstrap წყაროს ექსპორტისთვის</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>{0} ფაილების ექსპორტი {1}-ში</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>ექსპორტირებული {0} ფაილები. გახსენი ახლა საქაღალდე?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>წყაროს ექსპორტი ვერ მოხერხდა: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>საქაღალდის გახსნა ვერ მოხერხდა: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>ასლის შენახვა ვერ მოხერხდა: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>აპლიკაციის კოდი</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>დაათვალიერეთ და დაარედაქტირეთ ყველა Voidstrap წყაროს ფაილი აპის შიგნით</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>ეს რეჟიმი ცვლის ფაილებს, რომლებსაც ასევე ჩაანაცვლებს სხვა ჩართული მოდიფიკაციები:
@@ -9075,26 +7871,11 @@ Voidstrap ამოწმებს ყველა ფაილს ბიბლ�
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap მოდიფიკაციის კოდი</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>ყოველი Voidstrap mod ფაილი</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>დაათვალიერეთ და დაარედაქტირეთ ყველა დაინსტალირებული Voidstrap რეჟიმის კოდი. შენახული ცვლილებები გადატვირთეთ რეჟიმი დაუყოვნებლივ.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} ფაილები {1} მოდებში</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Voidstrap მოდიფიკაციები ჯერ არ არის დაინსტალირებული</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>მოდიფიკაციის კოდი</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>დაათვალიერეთ და შეცვალეთ თქვენი Voidstrap მოდების კოდი</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} შენახულია, მოდი გადაიტვირთება ახლა</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>ფაილი</value>
@@ -9220,9 +8001,6 @@ Voidstrap ამოწმებს ყველა ფაილს ბიბლ�
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>დააწკაპუნეთ სიჩქარის მრიცხველზე</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>ანიმაციური ბზინვარება</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>სამაგიდე მალსახმობის შექმნა</value>
@@ -9238,9 +8016,6 @@ Voidstrap ამოწმებს ყველა ფაილს ბიბლ�
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>თამაშის ბმულის კოპირება</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>მალსახმობი</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>მართვა</value>
@@ -9647,9 +8422,6 @@ Voidstrap ამოწმებს ყველა ფაილს ბიბლ�
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>თქვენს Discord პროფილზე აჩვენებს, რამდენი მოთამაშეა თქვენს სერვერზე.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>შეცვალეთ ტექსტურები, ხმები, მოდელები და თამაშის სხვა ფაილები საკუთარით.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>ZIP-ის იმპორტი</value>
   </data>
@@ -9658,9 +8430,6 @@ Voidstrap ამოწმებს ყველა ფაილს ბიბლ�
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>დაამატეთ მოდი ან შემოიტანეთ მოდი content, ExtraContent ან PlatformContent საქაღალდეებით.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>სიაში მაღლა მყოფ მოდებს აქვთ უპირატესობა. გადაათრიეთ მოდი რიგის შესაცვლელად.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>ვრცელდება</value>
@@ -10075,12 +8844,6 @@ Uptime: {1}
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>დაკვრა ან პაუზა</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>გახსნისას თამაშის სიახლეების ჩვენება</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>ზედაფენის გახსნისას ავტომატურად ხსნის თამაშის სიახლეების პანელს.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>მუსიკის კუნძული</value>
   </data>
@@ -10320,9 +9083,6 @@ Uptime: {1}
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Voidstrap-ის ხელახლა გახსნა Roblox-ის დახურვის შემდეგ</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Roblox-ის დახურვისას Voidstrap გასვლის ნაცვლად მთავარ გვერდზე ბრუნდება.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL ლიცენზია 3.0</value>
@@ -10666,30 +9426,6 @@ Uptime: {1}
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>ინტეგრაციები</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>უთანხმოება მდიდარი ყოფნა</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>აჩვენეთ თქვენი Roblox აქტივობა Discord-ში. არასოდეს შეხვიდეთ Discord-ში.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>გამოცდილების სახელის ჩვენება</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>აჩვენეთ მიმდინარე გამოცდილება თქვენს სტატუსში.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>გასული დროის ჩვენება</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>აჩვენეთ რამდენი ხანი გაგრძელდა სესია.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>შეერთების ღილაკი</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>მიეცით საშუალება მეგობრებს შეუერთდნენ თქვენს ამჟამინდელ გამოცდილებას.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion მხარდაჭერა</value>
   </data>
@@ -10788,9 +9524,6 @@ Uptime: {1}
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>დაუყოვნებლივ</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>აწარმოებს Android Roblox კლიენტს Linux x86_64-ზე და ARM64-დან Mocktail-მდე</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap-მა ვერ დაასრულა ინსტალაცია ამ ადგილას.{0}
@@ -11251,11 +9984,6 @@ Uptime: {1}
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade იყენებს თავის Vulkan შეიდერების კონვეიერს Mocktail-ში Roblox-ის შეიდერების შეცვლის გარეშე. Sober არ არის მხარდაჭერილი.
-
-ჩაირთოს RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade უშვებს ოფიციალურ ReShade-ს Roblox-ის ზემოთ გადაფარვის სახით. ის არასოდეს არაფერს ნერგავს Roblox-ის კლიენტში.
 
 ჩაირთოს RiShade?</value>
   </data>
@@ -11868,9 +10596,6 @@ Uptime: {1}
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>განბლოკილია {0:MMM d, yyyy}-ზე</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>და ჩვენ არ შეგვიძლია დავივიწყოთ თქვენი მეგობრები: ვინც შემოგიერთდით და ვინც შემოგიერთდათ.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>შენი რობლოქსი</value>
   </data>
@@ -11879,12 +10604,6 @@ Uptime: {1}
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>დააფასეთ ისინი. წვეულება მათთან ერთად. შეუერთდით მათ თავების გარეშე.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>გვერდითი</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>მხოლოდ ორი მეგობარი განიცდის გუნდურ მუშაობას.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>უკრავს {0}</value>
@@ -11903,12 +10622,6 @@ Uptime: {1}
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} შეტყობინებები</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} ჩატი</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} ჩეთები</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>ავატარის სტილი</value>

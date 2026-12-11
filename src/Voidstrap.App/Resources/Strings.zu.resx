@@ -125,17 +125,8 @@
 
 Windows izokucela ukuthi uqinisekise ukususa isitifiketi ngokulandelayo. Chofoza Yebo ukuze uqedele ukuhlanza ukuze i-Roblox iqhubeke nokusebenza ngokujwayelekile.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>I-Voidstrap ayikwazanga ukuzibuyekezela inguqulo {0}. Sicela uyibuyekeze mathupha ngokuyilanda futhi uyisebenzise kusukela kuwebhusayithi.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>I-Roblox iyasebenza njengamanje, futhi ukwethula esinye isibonelo kuzoyivala. Uqinisekile ukuthi ufuna ukuqhubeka nokuqalisa?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>I-Roblox kungenzeka iphansi njengamanje. Bona i- {0} ukuze uthole ulwazi olwengeziwe.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Uxhumo alukwazanga ukwenziwa, okungenzeka lubonise uxhumano lwe-inthanethi olubuthakathaka noma i-firewall block. Uma uxhumano lwakho lulungile, sicela uqinisekise ukuthi isivikeli magciwane sakho asivimbeli Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Kufanele uqale ufake i- Voidstrap ngaphambi kokukhipha.</value>
@@ -152,21 +143,9 @@ Windows izokucela ukuthi uqinisekise ukususa isitifiketi ngokulandelayo. Chofoza
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Ixhumeka ku- Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Ifaka i- {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Ifaka i- WebView2, sicela ulinde...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Iqala i- {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Ithuthukisa i- {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Ithola i- Voidstrapyakamuva...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Ilinde ezinye izimo...</value>
@@ -186,14 +165,8 @@ Windows izokucela ukuthi uqinisekise ukususa isitifiketi ngokulandelayo. Chofoza
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Akunalutho</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Gijimani kugeyimu ethile</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>I-ID yomdlalo</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Vala ngokuzenzakalela uma igeyimu ivala</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Kulula</value>
@@ -218,9 +191,6 @@ Windows izokucela ukuthi uqinisekise ukususa isitifiketi ngokulandelayo. Chofoza
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Inguqulo ye-{0} {1} ayisasekelwa</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Inguqulo ye-{0} {1} ayaziwa</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>I-{0} ayikwazi ukuba nengane ye- {1}</value>
@@ -337,9 +307,6 @@ Windows izokucela ukuthi uqinisekise ukususa isitifiketi ngokulandelayo. Chofoza
     <value>Yehlulekile ukusetha i-bootstrapper yangokwezifiso: {0}. I-
  Ishintsha Ngokuzenzakalelayo ibe Ngokushelelayo.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Ayikho itimu yangokwezifiso ekhethiwe.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Qamba kabusha</value>
   </data>
@@ -399,9 +366,6 @@ Windows izokucela ukuthi uqinisekise ukususa isitifiketi ngokulandelayo. Chofoza
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Vula ifayela lokungena</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Okunhlobonhlobo</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Igama</value>
   </data>
@@ -448,10 +412,6 @@ Windows izokucela ukuthi uqinisekise ukususa isitifiketi ngokulandelayo. Chofoza
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Indawo</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Indawo: {0}
-Chofoza ukuze uthole ulwazi olwengeziwe</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Ixhumeke kuseva yomphakathi</value>
   </data>
@@ -467,23 +427,11 @@ Chofoza ukuze uthole ulwazi olwengeziwe</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Le yindawo ka {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Faka i- {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Amaseva we-{0} askeniwe</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Vuselela</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Layisha amaseva engeziwe</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Fihla amaseva agcwele</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Sesha idolobha, izwe noma i-ID yeseva</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Iningi labadlali</value>
@@ -496,9 +444,6 @@ Chofoza ukuze uthole ulwazi olwengeziwe</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Joyina</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Okwamanje</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Ilayisha iziphakeli zomphakathi</value>
@@ -524,29 +469,8 @@ Chofoza ukuze uthole ulwazi olwengeziwe</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>Abadlali be-{0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>I-Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Akwaziwa</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Okufanayo okuhle kakhulu</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Okufanayo okuhle kakhulu</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Kuvinjiwe</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Mayelana ne- {0} ms evela kuwe</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Kutholwe amaseva we- {0} kuze kube manje</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>I-{0} yamaseva we- {1} atholakala</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Ikuthuthela ku- {0}</value>
@@ -590,9 +514,6 @@ Chofoza ukuze uthole ulwazi olwengeziwe</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Ulapha</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Isiphequluli segeyimu</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Qhubeka</value>
   </data>
@@ -601,9 +522,6 @@ Chofoza ukuze uthole ulwazi olwengeziwe</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Sesha</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Sesha imidlalo ye- Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Ilayisha imidlalo</value>
@@ -614,20 +532,11 @@ Chofoza ukuze uthole ulwazi olwengeziwe</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Ayikho imidlalo eyintandokazi elondoloziwe</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Sesha igeyimu ye- Roblox ngegama</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Ayikho imidlalo etholakele ye- {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Ayikwazanga ukulayisha imidlalo</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>I-{0} iyadlala</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Joyina</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Engeza i- Fast Flag</value>
@@ -856,17 +765,11 @@ Ungathanda ukuthuthukisa inguqulo yakho efakiwe njengamanje?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>I-Voidstrap isivele iyasebenza</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Ungayenza ibukeke ihlukile, i-retro, noma ifane ne- Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>I-Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Lungiselela ezinye izinketho ezingefaniswe ngendlela oyifisayo.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Ukwenza ngokwezifiso</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Kufanele kube ifayela le-.ico losayizi abaningi elinosayizi 16px kuya ku-128px. Setha Isithonjana 'njengesingokwezifiso' ukuze usisebenzise.</value>
@@ -891,12 +794,6 @@ Ungathanda ukuthuthukisa inguqulo yakho efakiwe njengamanje?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Isithonjana</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Buka kuqala</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Khetha ukuthi kufanele ibukeke kanjani. Itimu emnyama ayisebenzi ku-Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Isitayela</value>
@@ -925,9 +822,6 @@ Ungathanda ukuthuthukisa inguqulo yakho efakiwe njengamanje?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Phoqa ukufakwa kabusha kwe- Roblox</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>I-Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Engeza okusha</value>
   </data>
@@ -936,13 +830,6 @@ Ungathanda ukuthuthukisa inguqulo yakho efakiwe njengamanje?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Emuva</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Ukusebenzisa kabi lokhu kungadala ukungazinzi noma kwenzeke izinto ezingalindelekile.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Sebenzisa ngokuqapha.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Amanye amafulegi ozama ukuwangenisa asevele anamanani amisiwe. Ungathanda ukubhala phezu kwamanani abo amanje ngalawa achazwe ekungenisweni?
@@ -954,14 +841,8 @@ Kukhona {0} izincazelo zefulege ezingqubuzanayo:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Susa okukhethiwe</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Phatha i- Fast Flagsyakho. Chofoza kabili ikholomu ukuze uhlele.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Thumela i- JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Okufakiwe kwe-'{0}' akuvumelekile njengoba igama lingaqukatha kuphela izinhlamvu, izinombolo, nama-underscore.</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>I- JSON oyifakile ibonakala ingavumelekile. Sicela uyihlole kabili bese uzama futhi.
@@ -970,25 +851,14 @@ Ulwazi olwengeziwe:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Okufakiwe kwe-'{0}' akuvumelekile njengoba igama kufanele liqale ngokuthi FFlag, DFInt, njll.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Ikopishelwe ebhodini lokunamathisela.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Ubonakala ungenisa ukucushwa okukhulu kakhulu. Kufanele ungenise kuphela izilungiselelo okuqonda ngokugcwele. UNGANAMATHISI ngokungaboni ekucushweni okwenziwa abanye abantu. Uma uqhubeka, cishe uzogcina usunezinkinga zokuzinza futhi uhlangabezane nezinguquko ezingalindelekile.
-
-Ingabe uqinisekile ukuthi ufuna ukuqhubeka?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Sesha</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Bonisa amafulegi asethiwe</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Umhleli we-Fast Flag</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Buyela emuva</value>
@@ -1007,46 +877,11 @@ UNGAKUsebenzisi lokhu ukungenisa "uhlu lwamafulegi" olukhulu olwenziwa abanye ab
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Lawula ukuthi amapharamitha enjini ye- Roblox nezici ezimiswa kanjani.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Phatha i- Fast Flagsyakho. Sebenzisa ngokuqapha.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Funda kabanzi mayelana ne- Fast Flags, ukuthi lezi zinto ezisethiwe ngaphambili zenzani, nokuthi zisetshenziswa kanjani.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Isikrini esigcwele esikhethekile se-Direct3D sisebenzisa i-Alt+Enter sinikwe amandla ngokuzenzakalela.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Inguqulo yemenyu yokuphunyuka ekhethwayo</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>I-Roblox yehlisa ikhwalithi yakho yokunikezela kuye ngokuthi isibonisi sakho sikalwe kanjani ku- Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Londoloza ikhwalithi yokunikezela ngokukala kwesibonisi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Misa ku-0 ngokuzenzakalelayo uma ufuna ukusebenzisa isikhiphi sesilinganiso sohlaka somdabu se- Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Umkhawulo wefreyimu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Iguqulwe ngokuthi [izinqamuleli zekhibhodi]({0}). I-id yokokufaka yeqembu okulo.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Ifihla ama-GUI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Okhethiwe uzophoqelelwa ukuthi asebenze kuyo yonke imidlalo. [Qaphela, kungase kubangele izinkinga zokukhanyisa!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Ubuchwepheshe bokukhanyisa obuncanyelwayo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Imodi yokunikezela</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Ukukhetha okuthi 'Cha' kuzoziba lesi sexwayiso futhi kuqhubeke nokufaka.</value>
     <value>Bona ulwazi olumayelana nokuphatha nokudala amamodi.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Khetha ifonti...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Usayizi wefonti ungalungiswa kuthebhu ethi Izilungiselelo Zenjini.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Ifayela olikhethile alibonakali njengefayela lefonti elivumelekile.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Susa ifonti esetshenzisiwe</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Sebenzisa ifonti yangokwezifiso</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Phatha amamodeli e- Roblox angokwezifiso lapha.</value>
   </data>
@@ -1249,26 +1069,11 @@ Omunye umbhalo ungase ungahunyushelwa olimini oluncanyelwayo.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Humusha sonke isixhumi esibonakalayo se- Voidstrap kunoma yiluphi ulimi. Izinguqulo zomdabu zisetshenziswa kuqala, futhi umbhalo osele uhunyushwa bukhoma.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Humusha ngokuzenzakalela Discord RPCs</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Humusha ngokuzenzakalela umbhalo we- Discord Rich Presence usebenzisa ulimi olukhethiwe.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Vumela ukusetshenziswa kwezilimi ze- Roblox ezingasekelwe</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Isebenza kuphela emidlalweni eyethulwe kuwebhusayithi ye- Roblox .</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + I-UI entsha)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Ukunikezwa kanye Nezithombe</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Isixhumi esibonakalayo somsebenzisi kanye nesakhiwo</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Vumela i- Voidstrap ukuthi iphathe i- Fast Flags</value>
@@ -1278,15 +1083,6 @@ Omunye umbhalo ungase ungahunyushelwa olimini oluncanyelwayo.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Ikhwalithi ye-Anti-aliasing (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Khubaza imiphumela yangemva kokucubungula</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Khubaza ibha yesihloko yesikrini esigcwele</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Ivimba ukuthi ingabonisi noma nini lapho uhambisa igundane lakho phezulu esikrinini.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Ikhwalithi yokuma</value>
@@ -1303,41 +1099,12 @@ Omunye umbhalo ungase ungahunyushelwa olimini oluncanyelwayo.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Ileveli 3 (Ephezulu)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Khubaza izithunzi zomdlali</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Usayizi wefonti</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Inani elizenzakalelayo ngu-1. Lungisa uma usebenzisa ifonti yangokwezifiso.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Khubaza ukuthungwa kwendawo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Khubaza ukunyakaza kotshani</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>I-Voidstrap ayikwazi ukulanda i- Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>I-Roblox ayikwazi ukulandwa ngalesi sikhathi. Sicela ufunde ikhasi losizo elilandelayo ukuze uthole ulwazi olwengeziwe: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Ngenisa kusuka kufayela</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>I-JSON, TXT, namafayela we-Markdown</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Okufakiwe kwe-'{0}' akuvumelekile njengoba inani kufanele libe i-boolean (kungaba 'Iqiniso' noma 'Amanga')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Okufakiwe kokuthi '{0}' akuvumelekile njengoba inani kufanele libe inombolo</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Alikho ifayela lokungena elizobhalwa kulokhu kwethulwa ngoba i- Voidstrap ayikwazi ukubhalela kufolda kokuthi '{0}'</value>
@@ -1350,9 +1117,6 @@ Omunye umbhalo ungase ungahunyushelwa olimini oluncanyelwayo.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Okuzenzakalelayo Kwesistimu</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Okufakiwe kwe-'{0}' akuvumelekile njengoba isihlungi sendawo asifomethiwe kahle.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Isifaki se-Voidstrap</value>
@@ -1378,12 +1142,6 @@ Omunye umbhalo ungase ungahunyushelwa olimini oluncanyelwayo.</value>
 
 Le nqubo yokufaka izoshesha futhi ibe lula, futhi uzokwazi ukumisa noma yiziphi izilungiselelo ze- Voidstrapngemva kokufakwa.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Sicela uchofoze 'Okulandelayo' ukuze uqhubeke.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Uzama ukufaka inguqulo {0} ye- Voidstrap, kodwa inguqulo yakamuva etholakalayo ithi {1}. Ungathanda ukuyilanda?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Khetha ukuthi uzofaka kuphi</value>
@@ -1444,18 +1202,6 @@ Noma yini ekhiyiwe noma esetshenziswayo izohlanzwa ngokuzenzakalelayo uma isikhi
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Yethula i- Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Lungiselela izilungiselelo</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Unenkinga?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Bona i-Wiki ukuze uthole usizo</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Okwamanje awunaso isikhathi sokusebenza se- WebView2 esifakiwe. Ezinye izici ze- Roblox ngeke zisebenze kahle ngaphandle kwayo, njengohlelo lokusebenza lwedeskithophu. Ungathanda ukuyilanda manje?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>I-Voidstrap ayikwazanga ukudala izinqamuleli zedeskithophu kanye nemenyu yokuqala. Zama ukuwadala kamuva usebenzisa izilungiselelo.</value>
   </data>
@@ -1464,9 +1210,6 @@ Noma yini ekhiyiwe noma esetshenziswayo izohlanzwa ngokuzenzakalelayo uma isikhi
 
 Uma kungenjalo, sicela ubike lokhu okuhlukile kubanakekeli bale mfoloko. UNGABIki lokhu ezindabeni ze- GitHub ze-Voidstrap , njengoba lesi sakhiwo esingekho emthethweni.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Lezi izinqamuleli ezijwayelekile eziletha imenyu yokuqalisa enezinketho eziningi. Izinqamuleli zemisebenzi ethile zingadalwa kamuva kuzilungiselelo.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Lungiselela ukuthi i- Voidstrap yethulwa kanjani kalula.</value>
@@ -1508,9 +1251,6 @@ Uma kungenjalo, sicela ubike lokhu okuhlukile kubanakekeli bale mfoloko. UNGABIk
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Abahumushi</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Unezinguquko ezingalondoloziwe. Uqinisekile ukuthi ufuna ukuvala ngaphandle kokulondoloza?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Inguqulo ye- Voidstrap oyiyethulile indala kunenguqulo oyifakile njengamanje. Izinkinga ze-
 zingase zenzeke futhi izilungiselelo zakho zingashintshwa. Ukufaka kabusha kuyanconywa.
@@ -1518,14 +1258,6 @@ Uqinisekile ukuthi ufuna ukuqhubeka?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>I-Roblox yehlulekile ukwethulwa.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>I-Roblox iphahlazekile.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Ukuze uthole ulwazi mayelana nokuthi kungani lokhu kungenzeka nokuthi lokhu kungaxazululwa kanjani, sicela ufunde [lesi sihloko sosizo]({0}).
-
-Hlola ukuthi i- Roblox isebenza yini [nesiqalisi sangempela]({1}). Uma ingakwenzi, lokhu akuyona inkinga ye- Voidstrap . Uma kunjalo, bheka isihloko sosizo.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Ayikwazanga ukulayisha idatha ngenxa yephutha lenethiwekhi.</value>
@@ -1536,39 +1268,17 @@ Hlola ukuthi i- Roblox isebenza yini [nesiqalisi sangempela]({1}). Uma ingakwenz
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap abalandeli</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Laba ngabantu abasekele i- Voidstrap nge-Ko-fi. Ukubonga okukhulu kuwo wonke umuntu lapha!
-Wonke umuntu lapha ubalwa ngokwesithembiso sakhe sonke.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Izilungiselelo zakho azikwazanga ukulayishwa. Asethwe kabusha ekucushweni okuzenzakalelayo.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>I- Fast Flags yakho ayikwazanga ukulayishwa. Asethwe kabusha ekucushweni okuzenzakalelayo.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Umlando wegeyimu</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Joyina kabusha</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Igeyimu yakho yamanje ngeke ibonakale ebukhoneni bakho be- Discord ngoba kwenzeke iphutha ngesikhathi kulayishwa ulwazi lomdlalo.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Izinsuku zakho zokugcina ezingu-5 zomlando wegeyimu. Amanye amaseva angase angasatholakali.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Indawo yeseva ayikwazanga ukubuzwa. Kungenzeka ukuthi ujoyina imidlalo ngokushesha kakhulu.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Sicela uzame futhi emuva kwesikhathi.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Kulokhu kwethulwa, i- Roblox ngeke ihlolelwe ukuthuthukiswa, futhi izinguquko kumamodi ngeke zisetshenziswe.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Ngenxa yokuthi i- Roblox idinga ukufakwa noma ukuthuthukiswa, i- Voidstrap ayikwazi ukuqhubeka.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>I-Voidstrap ike yafakwa kule ndawo ngaphambili futhi isekhona, nokho isifaki asikwazi ukubhala phezu kwalokho okudala okusebenzisekayo. 
@@ -1611,24 +1321,6 @@ Sicela ususe i- Voidstrap.exe mathupha endaweni yokufaka noma uzame ukuqala kabu
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>I-Voidstrap ayikwazi ukubhalela ku- Windows Registry. I-antivirus cishe iyaphazamisa futhi ibangele izinkinga. Sicela uhlole ukuze uqiniseke ukuthi akukho lutho olungakhawulela ukusebenza kwe-Voidstrap .</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Nyanga zonke</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Okukodwa</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Lungiselela izinketho ezihlobene nokuziphatha kwe- Voidstrapngokwayo.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Nika amandla ukuthunyelwa kwezibalo ku- Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Akwaziwa futhi akukho okubi, thembisa. Ukuze uthole ulwazi mayelana nokuthi i- Voidstrap iqoqani nokuthi kungani, bheka [inqubomgomo yobumfihlo] ye- Voidstrap ({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Izibalo</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Setha kabusha yonke into kokumisiwe</value>
   </data>
@@ -1653,10 +1345,6 @@ Ungathanda ukunika amandla imodi yokuhlola?</value>
     <value>Faka</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Joyina iseva yethu ye-discord</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Izithonjana</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Ungathanda ukunika amandla imodi yokuhlola?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Izipele ze-Fast Flag</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Londoloza futhi ulayishe Izipele zefulegi ezisheshayo.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Umhleli we-Fast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Londoloza amafulegi amanje</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag Izipele</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Layisha</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Ikhansela ukuthuthukiswa kwe- Roblox .</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Ukusekelwa kwe-Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Ukuze usebenze kahle, ikhadi lemifanekiso elisekelwayo liyadingeka. I-
-Lesi sici sibalulekile ukuze ama-shader asebenze kahle.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Isiteshi</value>
@@ -1707,12 +1373,6 @@ Lesi sici sibalulekile ukuze ama-shader asebenze kahle.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Ngokwezifiso</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>I-Voidstrap izamile ukuthuthukisa i- Roblox kodwa ayikwazanga ngenxa yokuthi amafayela e- Roblox asasetshenziswa.
-
-Sicela uvale noma yiziphi izinhlelo zokusebenza okungenzeka zisebenzisa amafayela e- Roblox , bese uqalisa kabusha.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Ingobo yomlando ye-zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Sicela uvale noma yiziphi izinhlelo zokusebenza okungenzeka zisebenzisa amafayel
     <value>Thekelisa</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Thumela idatha yokuxilonga</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Qoqa ulwazi olungalayishwa ku-inthanethi ukuze uxazulule inkinga onayo.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap ukucushwa</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Wonke amalogi we- Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Kukhona okuthile okuvimbela i- Voidstrap ekuxhumekeni ku-inthanethi.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Ukuxhumeka kuphelelwe yisikhathi, okungase kubonise ukuxhumeka okubuthakathaka kwe-inthanethi noma i-firewall block.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Shintsha izilungiselelo zokusebenzisa nokufaka ze- Roblox &amp; Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Isiteshi</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Khetha isiteshi sokusebenza. Ungashintshi ngaphandle kokuthi wazi ukuthi wenzani.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Inguqulo</value>
@@ -1756,146 +1390,14 @@ Sicela uvale noma yiziphi izinhlelo zokusebenza okungenzeka zisebenzisa amafayel
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Ukuthuthukiswa kwe-Roblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Uma iklayenti le- Roblox likhutshaziwe ngeke lithuthukele enguqulweni entsha.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Iyalanda</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Isimo sokulanda se-Bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Shintsha iyunithi yezinhlamvu yokulanda. I- {0} igama lephakheji, i- {1} iwusayizi wamaphakheji alandiwe futhi i- {2} ingusayizi ophelele wamaphakheji.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Khubaza i-telemetry ye- Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Qaphela ukuthi lokhu kukhubaza kuphela enye i-telemetry ye- Roblox .</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Layisha kuqala</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Ilayisha Ngaphambili Iningi Lezinto kanye Namafonti (Isexwayiso: Ingase Yandise Isikhathi Sokulayisha!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Izingubo ezinezingqimba</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Vimbela izingubo ezinezingqimba ekunikezelweni kwezithombe zabanye abadlali.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Imodi Emnyama</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Yenza kusebenze ukufinyelela kwangaphambi kwesikhathi kwe-roblox kwe-DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>I-Telemetry</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Imodi Emnyama</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Layisha kuqala</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Isendlalelo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>I-Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Uma i- Roblox ivaliwe izosebenzisa ibha ephezulu endala.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Sula ama-FFlag amanje</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Lesi siteshi siphelelwe yisikhathi, futhi cishe asisabuyekezwa. Sicela usebenzise esinye isiteshi.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Isiteshi okuso njengamanje ({0}) siphelelwe yisikhathi, futhi kubonakala singasatholi izibuyekezo.\n
-Ungathanda ukushintshela esiteshini esimisiwe ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Isenzo sokushintsha isiteshi esizenzakalelayo</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>I-Roblox noma i- Voidstrap ingase izame ukushintsha isiteshi osithandayo.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Shintsha ngokuzenzakalelayo</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Yazisa njalo</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Ungalokothi ushintshe</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Susa iphutha</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Imenyu ye-Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Imenyu ye-Debloat Roblox enokuguquguquka ngokwezifiso</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Ukuthunyelwa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>Ukuguqula i-VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Inkinobho yempendulo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Isikhethi solimi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Inkinobho ye-Haptics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Ikhephu yefreyimu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Ukuhumusha ingxoxo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Ivumela ukukhubaza ukuguqula imodi ye-VR.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Ifihla inkinobho yokuthumela impendulo ngekhwalithi yokuhumusha.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Ikhubaza izici zempendulo ye-haptic, njengokudlidliza kwezilawuli.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>I-Roblox izama ukumisa isiteshi sakho ku- {0}, nokho isiteshi sakho samanje osithandayo yi- {1}.
-
-Ingabe ungathanda ukushintsha isiteshi osithandayo sibe i- {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Isusa okusethiwe ngaphambili kwe- FPS kumenyu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Ivumela abadlali ukuthi bakhubaze ukuhumusha kokusetshenziswa kubonwa.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Ikhubaza ukuhumusha okuzenzakalelayo kwemilayezo yengxoxo.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Isimo sefulegi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Bonisa amanani amafulegi ashiwo ngesikhathi sokusebenza. Ifulegi ngalinye lihlukaniswe ngokhefana.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Isitudiyo</value>
@@ -1921,20 +1423,8 @@ Ingabe ungathanda ukushintsha isiteshi osithandayo sibe i- {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Isikhathi</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Inguqulo hashi</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Phoqa i- Voidstrap ukulanda inguqulo ku-hashi ethile. Sicela ungashintshi uma ungazi ukuthi lokhu kwenzani.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Londoloza bese Wethula</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Ukuhlukaniswa kwe-ping</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Ithumela imininingwane ye-ping kukhonsoli ye- Roblox .</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Ukwethula kuhlulekile ngenxa yeklayenti elilahlekile.
@@ -1943,26 +1433,8 @@ Sicela unike amandla ukuthuthukiswa kwe- Roblox .</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Izingodo zabadlali</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Isiteshi esishiwo asikho noma siyimfihlo</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Isiteshi okuso njengamanje ({0}) manje sesivinjelwe ukusetshenziswa emphakathini. Manje usuzoba esiteshini esimisiwe ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Ilanda ulwazi lwakamuva lokuphakelwa, sicela ulinde...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Umlayezo</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Amalogi omlayezo</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Izibonisi ezisanda kuthunyelwa imilayezo ngabadlali.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Ukusekelwa kwe-Bloxshade kuyadingeka kuma-shader.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Siyabonga ngokusebenzisa i-Bloxshade ne- Voidstrap</value>
@@ -1991,12 +1463,6 @@ Sicela unike amandla ukuthuthukiswa kwe- Roblox .</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Izibuyekezo zakamuva nezimemezelo</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Ilayisha izindaba...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Imininingwane Yezindaba</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Sicela unike amandla ukuthuthukiswa kwe- Roblox .</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Ikhutshaziwe</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Ukusebenzisa okuzenzakalelayo kwe- Sober kushiya isilungiselelo ngaphansi kolawulo lwe- Sober . Ukukhipha okukhishiwe kubuyisela inani elenziwe ikhophi yasenqolobaneni ye- Voidstrap .</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Qedela ukugijima kokuqala kwe- Soberngaphambi kokusetha ukubhala ngaphezulu, bese uvala i- Soberngaphambi kokukushintsha. Izinguquko ezilondoloziwe zisebenza ngesikhathi esilandelayo lapho i- Soberiqala.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Iseshini nomsebenzi</value>
@@ -2038,18 +1498,6 @@ Sicela unike amandla ukuthuthukiswa kwe- Roblox .</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Ivala i- Sober ngemuva kokushiya okwenzayo.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Ivumela i- Sober ukuthi ishicilele umsebenzi wegeyimu nge- Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Inkinobho yokujoyina ye-Discord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Vumela i- Sober ifake inkinobho yokujoyina ku- Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Ukuhlanganiswa kwe-GameMode</value>
@@ -2083,12 +1531,6 @@ Sicela unike amandla ukuthuthukiswa kwe- Roblox .</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Ukusebenza</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Inkomba yendawo yeseva</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Ibonisa inkomba yendawo yeseva ye- Soberngenkathi idlala.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Imodi yokuthinta</value>
@@ -2171,9 +1613,6 @@ Sicela unike amandla ukuthuthukiswa kwe- Roblox .</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Susa ingemuva</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Khetha itimu esetshenziswa kuwo wonke amawindi e- Voidstrap .</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Enza ngendlela oyifisayo</value>
   </data>
@@ -2253,9 +1692,6 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Buyisela</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Vuselela</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Ifunda ama-adaptha enethiwekhi e- Windows ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Sebenzisa igama lesinqamuleli elivumelekile elingenawo ama-slash noma amagama wamafayela agodliwe.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Isinqamuleli esinaleli gama sesivele sikhona. Khetha igama elehlukile.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Khetha isithonjana sesinqamuleli</value>
@@ -2576,7 +2009,6 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Usayizi wefayela lokuhlaba umkhosi awuvumelekile</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Ifayela lefulegi lishintshile ngenkathi kufundwa</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Okokufaka kwefulegi kukhulu kakhulu</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Kuthekeliswe amafulegi e- {flags.Count} ku- {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Ukuthunyelwa Kuqediwe</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Iphutha ekukhipheni amafulegi:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Iphutha Lokukhipha</value></data>
@@ -2655,12 +2087,6 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Akwaziwa</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Ku-inthanethi</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Okungaxhunyiwe ku-inthanethi</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Kuhloliwe: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Umdlalo</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Indawo engaphansi</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Thola ezinye izindawo kulokhu kuzizwisa.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Layisha izindawo ezingaphansi</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Umdali kufanele avumele ukujoyina okuqondile. Ezinye izindawo ezingaphansi zidinga i-teleport yegeyimu.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Faka i-ID Yegeyimu ukuze ulayishe izindawo zayo ezingaphansi ngokuzenzakalela.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Phinda uvule le thebhu ukuze uzame futhi.</value></data>
@@ -2825,12 +2250,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Ngaphansi kwekhasi</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Isibonisi esibonakalayo esingu-240 Hz</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Izibuko isikrini esikhulu ngenkathi i- Roblox isebenza futhi isibuyisela lapho i- Roblox ivala. Isikrini esibonakalayo sigcina umkhawulo waso wokuvuselela.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Ulimi olukhulunywayo</value>
   </data>
@@ -2872,15 +2291,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Phambili</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>EKHAYA</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>I-LIBRARY</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>IZINDABA</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Bheka Izibuyekezo</value>
@@ -2998,9 +2408,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Khetha ukuthi Londoloza futhi Qalisa okufanele kuqale.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Gxumela kunoma yiliphi ikhasi noma isilungiselelo.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Sesha amakhasi nezilungiselelo</value>
@@ -3431,9 +2838,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Layisha okuningi</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Buyela kumaphekhi e-mod</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>nge</value>
   </data>
@@ -3445,9 +2849,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Faka isicelo kuma-Mods Ami</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Faka isicelo se- Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Faka isicelo seFleasion</value>
@@ -3470,14 +2871,8 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Ama-Mods ami</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Engeza imodi</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Vuselela uhlu</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Vula ifolda yelabhulali ye-mod</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Sesha ama-Mods...</value>
@@ -3485,23 +2880,14 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Engeza i-Mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Izenzo eziningi zemodi</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Vula Ilabhulali</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>NOMA</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Hudula imodi ukuze uguqule uhlelo lokusebenza</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Nika amandla noma vala lesi sitayela</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>I-ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Buka leli phakethe le-mod</value>
@@ -3557,9 +2943,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Bonisa</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Umbala wesikrini</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Ukugcwaliswa kwesikhala</value>
   </data>
@@ -3574,9 +2957,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Okubi kupholile, okuhle kuyafudumala.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Ukushelela namafreyimu</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>I-anti aliasing</value>
@@ -3617,15 +2997,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Ifaka umbala kabusha isikrini ukuze imibala ihlukaniseke kalula</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>I-Protanopia (bomvu/luhlaza)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>I-Deuteranopia (bomvu/luhlaza)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>I-Tritanopia (blue/yellow)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Amandla</value>
   </data>
@@ -3634,9 +3005,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Ibonisa ukuthi abantu abayizimpumputhe bayibona muphi umbala esikhundleni sokuyilungisa.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Kumathuluzi omdlalo</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Iwashi</value>
@@ -3968,12 +3336,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Hlanza</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Izilawuli zensiza</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Ukuhlela okuphephile nezilawuli zenkumbulo ze- Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU umkhawulo</value>
   </data>
@@ -3985,12 +3347,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Beka kuqala i- Roblox ngenkathi ugxilile</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Ukusetshenziswa kwensiza engemuva</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Gcina i- Roblox ne- Voidstrap ilula uma ingasebenzi</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Yehlisa izinsiza uma i- Roblox ingagxilile</value>
@@ -4111,12 +3467,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Iwindi legeyimu ye- Roblox lisigcwalisa kanjani isikrini sakho</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Imbondela ifihliwe esikrinini esigcwele esikhethekile</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Ikhesa yakho yegundane le- Windows nakho konke ukumbondela kufihliwe</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Idinga i- XWayland ku- Linux</value>
@@ -4289,12 +3639,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Engeza ku-Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Isishintshi se-akhawunti</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Dala, yenza ikhophi yasenqolobaneni, futhi ushintshe ama-akhawunti e- Roblox .</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Buka imidlalo osanda kuyidlala.</value>
   </data>
@@ -4345,9 +3689,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Ukujoyina umdlalo esipheqululini sakho kuvula i- Roblox ngokuqondile, futhi ukuyivula isuka ku- Voidstrap kuyayivala uma i- Roblox isiqalile. Imbondela kanye nakho konke okunye kugeyimu ye- Voidstrap isici sokuyeka ukusebenza.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Isibonisi kanye Nokulungiswa</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Khomba</value>
@@ -4736,9 +4077,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Buyisela konke okuncamelayo kokuzenzakalelayo.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Ifayela Lezilungiselelo</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Khiya ifayela lezilungiselelo</value>
   </data>
@@ -4903,30 +4241,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Izindaba zakamuva ze- Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Bona zonke izimemezelo ze- Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Hlola zonke izindaba</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Okusha kukhathalogi</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Bona yonke into entsha kukhathalogi ye- Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Buka Okuningi</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Ilayisha izinto zekhathalogi entsha...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Azikho izinto zekhathalogi entsha njengamanje.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Inomkhawulo</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Qhubeka Nokudlala</value>
@@ -5141,48 +4455,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Indawo</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Isishintshi se-Akhawunti ye-Roblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Ungene ngemvume njengo</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Engeza le akhawunti</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Phuma ngemvume</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Sesha ama-akhawunti alondoloziwe ngegama, inothi, noma i-ID yomsebenzisi</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Ngenisa ngekhukhi</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Ngenisa i-akhawunti kusuka kukhukhi layo .ROBLOSECURITY</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Namathisela inani eligcwele .ROBLOSECURITY, Namathisela kuphela amakhukhi owakho.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|ISEXWAYISO: UNGABI NGALOKHU...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>CURRENT</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Engeza inothi</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Shintsha</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Kopisha i-ID yomsebenzisi</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Susa i-akhawunti elondoloziwe</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>I-RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Vula Isihleli</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Hlela kolunye uhlelo. Ukulondoloza lapho kubuyekeza leli windi.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Isiqalisi</value>
   </data>
@@ -5501,17 +4770,11 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>UKULINGANA</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Uhlobo</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Abadlali abaningi</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Ukuvakasha</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Kwakhiwe</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Kubuyekeziwe</value>
@@ -5584,9 +4847,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Yethula umdlalo manje noma dala isinqamuleli sedeskithophu esisebenziseka kabusha</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Indawo oya kuyo</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Sebenzisa i-ID yendawo evela kumdlalo we- Roblox URL.</value>
@@ -5819,9 +5079,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Sesha ngegama legeyimu, umdali, noma i-ID yendawo...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Okulandwayo</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Kufakiwe</value>
   </data>
@@ -5846,9 +5103,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Ama-Addons</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>I-Fleasion, vula kokuthi Izandiso</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>I-RiShade, vula kokuthi Izandiso</value>
   </data>
@@ -5866,33 +5120,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Qinisekisa amafayela</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Amasethingi wami</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Ngenisa ukusetha ngaphambilini</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Khipha lokhu kusetha ngaphambilini</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Ngenisa i- ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Susa okusethiwe ngaphambilini okukhethiwe</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Yisho lokhu kubukeka ukuze ukulondoloze</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Vala yonke into</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Imfoloko ye-Corestrap elula kodwa ethuthukisiwe.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Ngiyabonga, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Abanikeli Abayinhloko</value>
@@ -6113,14 +5340,8 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Iyasebenza</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Usayizi Weseva</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Xoxa</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Izingxoxo</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Ilayisha izingxoxo zakho</value>
@@ -6133,9 +5354,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Izibuyekezo nezimemezelo ze- Voidstrap ezintsha zizovela lapha</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Funda kabanzi</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Ngaphambilini</value>
@@ -6290,15 +5508,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Okusalungiswa</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Amakhasi engeziwe aqoqwe ngaphansi kokuthi Okwengeziwe kubha eseceleni.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Hlela okungokwakho kwe- Robloxkuzilungiselelo zegeyimu.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Funda izindaba ze- Voidstrap , izibuyekezo nokuthunyelwe kwenkundla.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Inikeza ulwazi ngezici ze-FFlags.</value>
   </data>
@@ -6319,9 +5528,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Ukukhishwa, umthombo nezinkinga.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Bika ngokulondoloza</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Faka isicelo Kusuka</value>
@@ -6358,15 +5564,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Landa i-CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Hlunga:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Hlunga:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Kwesokunxele:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Sesha okuhlangenwe nakho</value>
@@ -6685,9 +5882,6 @@ Iphutha: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Imodi yokuhudula isikrini esibukhoma</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Hudula noma yiliphi ikhadi eliyimbondela ngqo kuwindi lomdlalo wakho. Cindezela u-Esc noma chofoza okuthi Kwenziwe uma usuqedile.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>I-Magnetic Snap</value>
   </data>
@@ -6760,9 +5954,6 @@ Iphutha: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>I-Crosshair</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>I-FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Amaphaneli eDokhu</value>
   </data>
@@ -6795,9 +5986,6 @@ Iphutha: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Dokha emaphethelweni esikrini</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Khetha ukuthi idokhi yeseshini iyaslayida isuka phansi noma ngaphezulu komdlalo.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Phansi</value>
@@ -6841,9 +6029,6 @@ Iphutha: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Igebe eliphakathi</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Umbala we-Reticle</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>I-offset emaphakathi evundlile</value>
   </data>
@@ -6852,18 +6037,6 @@ Iphutha: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>I-Crosshair yakamuva</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Bonisa i-HUD Yesizukulwane Sohlaka</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Ibonisa i- FPSyesikhathi sangempela, ozimele abakhiqiziwe, ne-telemetry yenjini emdlalweni.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Sebenzisa indawo ye-HUD yangokwezifiso</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Ivumela ukubeka ibhokisi le-telemetry ye-Frame Generation noma yikuphi esikrinini.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Phatha izindawo ezilondoloziwe kanye nezimo zokuphina kuwo wonke amawindi amathuluzi avulwe kudokhi yeseshini.</value>
@@ -7231,9 +6404,6 @@ Iphutha: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Ikhibhodi yangokwezifiso WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Khetha ifayela lomsindo le-.wav langokwezifiso ngokuchofoza izinkinobho</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Ivolumu yomsindo wekhibhodi</value>
   </data>
@@ -7254,9 +6424,6 @@ Iphutha: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Igundane langokwezifiso WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Khetha ifayela lomsindo le-.wav langokwezifiso ngokuchofoza kwegundane</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Ivolumu yomsindo wegundane</value>
@@ -7291,12 +6458,6 @@ Iphutha: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Dala, yenza ngendlela oyifisayo, futhi uhlele amatimu angokwezifiso embondela yezinkinobho zokhiye.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Itimu nokubukeka</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Izinketho zokubonisa nomsindo</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Itimu Yezinkinobho Zokhiye Ezintsha</value>
   </data>
@@ -7305,81 +6466,6 @@ Iphutha: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Izilawuli Zetimu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>I- JSONeluhlaza</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Faka i-Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Imibala namabhulashi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Ingemuva elingukhiye (Okuzenzakalelayo)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Ingemuva elingukhiye (Cindezelwe)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Umbala Wombhalo Wokhiye (Okuzenzakalelayo)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Umbala Wombhalo Obalulekile (Cindezelwe)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Umbala Wekhawunta ye-CPS (Okuzenzakalelayo)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Umbala Wekhawunta ye-CPS (Cindezelwe)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Umbala Womngcele Obalulekile</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Glow / Accent Umbala</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Ijometri &amp; Glow</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Ijiyomethri</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Ubukhulu bomngcele</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>I-Corner Radius</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Irediyasi ekhanyayo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Ukufiphala kokukhanya</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Imiphumela &amp; Ukuthayipha</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Ingilazi yangemuva / i-Acrylic</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Cindezela Isikali Squash</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Umndeni Wefonti</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Isisindo Sefonti</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Ukubuka kuqala okubukhoma okusebenzisanayo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Chofoza noma yimuphi ukhiye noma sebenzisa Ukulandelana Kokuhlola ukuze uhlole kuqala ukugqwayiza nomsindo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Ukulandelana Kokuhlola</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Buyela emuva</value>
@@ -7392,9 +6478,6 @@ Iphutha: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Sebenzisa I-System Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ACCENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Igama letimu alikwazi ukungabi nalutho.</value>
@@ -7423,23 +6506,8 @@ Iphutha: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Itimu enalelo gama isivele ikhona noma igama alivumelekile.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Izithombe Ngokwezifiso</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Isithombe Esingemuva Esibalulekile</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Isithombe sikakhiye ocindezelwe</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Ukunwetshwa Kwesithombe</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Ukufiphala Kwesithombe</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Ikhodi Yefomethi</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Engeza Ifayela Lesithombe</value>
@@ -7447,59 +6515,14 @@ Iphutha: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Vula Ifolda</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Faka Amazwibela</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Kucace</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Ikhodi ye- JSON evumelekile</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Iphutha le-syntax</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Ikhodi Yetimu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Keycap Customizer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Isithombe se-Kep</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Ucindezelwe isithombe sekhephu yokhiye</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Ububanzi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Ubude</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>I-Corner Radius</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Ilebula Ngokwezifiso</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Fihla ilebula</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Ulimi</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Ikhodi ihlazululwe ngempumelelo</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Iphutha le-syntax kukhodi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Faka Ikhodi</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>Ukukhishwa kwe-RiShade V2!</value>
@@ -7521,42 +6544,6 @@ Iphutha: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Vula Kuzandiso</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>I-NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Isebenzisa i- NVIDIA DLSS kumakhadi ezithombe e-RTX. Ukulanda kokuqala cishe ku-170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Ilanda amafayela e-DLSS, lokhu kungathatha iminithi...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>I-DLSS ifakiwe. Ilayisha ngesikhathi esilandelayo lapho i- RiShade iqala.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>I-DLSS isusiwe.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>I-DLSS ayikwazanga ukushintshwa: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>I-DLSS idinga ikhadi lemifanekiso le- NVIDIA RTX.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Isikhathi sokusebenza se-Roblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Khetha ukuthi i- Voidstrap iyisebenzisa kanjani i- Roblox ku- Linux. Ungashintsha noma nini kumenyu yenguqulo ye- Roblox .</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>I-Sober ne- Vinegar (kuyanconywa)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>I-Sober idlala inguqulo ye- Android ye- Roblox futhi i- Vinegar isebenzisa i- Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>I-Rosemary isebenzisa izinguqulo ze- macOS ze- Roblox ne- Roblox Studio. Yintsha futhi isahlolwa.</value>
@@ -7710,14 +6697,8 @@ Thumela lelo fayela kunoma ubani okusizayo. Imininingwane yomuntu efana negama l
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Ifayela elisekelayo alikwazanga ukudalwa: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>AMASEVA EZISEMELE</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Amaseva ayimfihlo</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Yonke iseva yangasese okungeyakho noma omenywe kuyo, ihlungwe ngomdlalo.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Ilayisha iziphakeli zakho eziyimfihlo</value>
@@ -7766,26 +6747,6 @@ Thumela lelo fayela kunoma ubani okusizayo. Imininingwane yomuntu efana negama l
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Amaseva: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Imodeli yokujula ye-AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Ilanda imodeli yokujula: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Imodeli yokujula isilungile. Isetshenziswa ngesikhathi esilandelayo lapho i- Roblox iqala.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Imodeli yokujula ayikwazanga ukulandwa: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Vula i-RiDepth ye- RiShade? Kuyimodeli yokujula kwe-AI eyenzelwe i- Roblox, kanye nemiphumela edinga ukujula, njengokuvaleka kwe-ambient, ukujula kwenkambu nokuboniswa, kubukeka kungcono kakhulu ngayo. I-
-
-Ilanda i- {0} MB. Uma wenqaba, isilinganiso esakhelwe ngaphakathi siyasetshenziswa. Ungakushintsha lokhu ngokuhamba kwesikhathi ekhasini le- RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Isebenzisa i-RiDepth ukuze uthole imiphumela enembe kakhudlwana. Isebenza ngesikhathi esilandelayo lapho i- Roblox iqala.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Umsindo</value>
@@ -7961,9 +6922,6 @@ Ilanda i- {0} MB. Uma wenqaba, isilinganiso esakhelwe ngaphakathi siyasetshenzis
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Ama-plugins we-Studio|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Buyela kuma-plugin</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Vula esitolo sabadali</value>
   </data>
@@ -7984,21 +6942,6 @@ Ilanda i- {0} MB. Uma wenqaba, isilinganiso esakhelwe ngaphakathi siyasetshenzis
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Khulisa</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Setha kusengaphambili</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Awekho ama-preset atholakele kufolda yokusetha ngaphambilini ye- RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Ukusetha ngaphambilini kusetshenzisiwe.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Ukusetha ngaphambilini kulondoloziwe. Isebenza ngesikhathi esilandelayo lapho i- RiShade iqala.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Lokhu kusetha ngaphambilini akukwazanga ukukhethwa.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Ukuphathwa kwe-akhawunti</value>
@@ -8177,20 +7120,11 @@ Ilanda i- {0} MB. Uma wenqaba, isilinganiso esakhelwe ngaphakathi siyasetshenzis
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Awekho amamephu afakiwe</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Ukhiye wembondela</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Ivula futhi ivale imenyu ye- ReShade ngenkathi udlala. Chofoza ibhokisi, bese ucindezela inkinobho.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Cindezela ukhiye, u-Esc uyakhansela</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>I-{0} isivele isetshenziswa olunye uhlelo lokusebenza.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Ilondoloziwe, imenyu ye- ReShade manje isivuleka ngokuthi {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Shicilela i-plugin</value>
@@ -8303,12 +7237,6 @@ Ilanda i- {0} MB. Uma wenqaba, isilinganiso esakhelwe ngaphakathi siyasetshenzis
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Ukushicilela kuhlulekile: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"Ukulawula umona wakho kukwenza ubone ukuthi ukukhanya komunye umuntu akukufihli okwakho."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Shintsha izithonjana</value>
   </data>
@@ -8357,35 +7285,11 @@ Ilanda i- {0} MB. Uma wenqaba, isilinganiso esakhelwe ngaphakathi siyasetshenzis
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Kwenziwe</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Ikhadi lakho lezithombe libuthakathaka kakhulu ukuthi lingasebenzisa i- RiShade ngokushelela. Ingabe ufuna ukuvula imodi yokusebenza ye- ReShade ? Imiphumela isebenza ngokushesha, futhi ungayivala noma kunini kwimbondela ye- ReShade .</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Xhuma i-AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Vumela noma yiluphi uhlelo lokusebenza lwe-AI olusekela i-MCP ukuthi lifunde futhi likuhlele lokhu ngesikhathi sangempela</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Xhuma noma yiluphi uhlelo lokusebenza lwe-AI olusekela i-MCP, njenge-Cursor, VS Code, Windsurf, noma i-LM Studio, ukuze ifunde futhi ihlele abahleli be- Voidstrap ngesikhathi sangempela.
-
-Engeza le seva kuzilungiselelo ze-MCP kuhlelo lwakho lokusebenza lwe-AI:
-
-{0}
-
-Gcina i- Voidstrap futhi umhleli evuliwe ngenkathi i-AI isebenza. Izinguquko zayo zibonakala ekubukeni kuqala khona manjalo futhi zibhalwa kuphela kudiski lapho ilondoloza.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Xhuma noma yiluphi uhlelo lokusebenza lwe-AI olusekela i-MCP, njenge-Cursor, VS Code, Windsurf, noma i-LM Studio, ukuze ifunde futhi ihlele abahleli be- Voidstrap ngesikhathi sangempela.
-
-Engeza le seva kuzilungiselelo ze-MCP kuhlelo lwakho lokusebenza lwe-AI (seluvele lukopishwe ebhodini lakho lokunamathisela):
-
-{0}
-
-Gcina i- Voidstrap futhi umhleli evuliwe ngenkathi i-AI isebenza. Izinguquko zayo zibonakala ekubukeni kuqala khona manjalo futhi zibhalwa kuphela kudiski lapho ilondoloza.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Xhuma ku- {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Khetha ukuthi yiluphi uhlelo lokusebenza lwe-AI ongaluxhuma ku- Voidstrap</value>
@@ -8598,9 +7502,6 @@ Gcina i- Voidstrap futhi umhleli evuliwe ngenkathi i-AI isebenza. Izinguquko zay
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Amamodi afakiwe</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Le mod ivuliwe kodwa ayizange ilayishe. Bona izinkinga ngezansi.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Izinkinga zakamuva</value>
   </data>
@@ -8672,9 +7573,6 @@ Gcina i- Voidstrap futhi umhleli evuliwe ngenkathi i-AI isebenza. Izinguquko zay
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>I- {0}/{1} elondoloziwe kanye namamodi alayishwe kabusha.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Izinguquko ezingalondoloziwe</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Amafasitelana emodi esebenzayo</value>
@@ -8770,9 +7668,6 @@ Gcina i- Voidstrap futhi umhleli evuliwe ngenkathi i-AI isebenza. Izinguquko zay
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Awekho amamodi afana nosesho lwakho.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>ngo @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Faka</value>
@@ -8939,9 +7834,6 @@ Faka noma kunjalo?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Amawebhusayithi exhumana nabo</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Amafayela</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Vula</value>
   </data>
@@ -8957,104 +7849,8 @@ Faka noma kunjalo?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Isebenzisa i-akhawunti yakho ye- Roblox (funda kuphela, akalokothi akubone ukungena kwakho ngemvume)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Ikhodi yohlelo lokusebenza lwe-Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Wonke amafayela omthombo we- Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Phequlula wonke amafolda nefayela lekhodi ye- Voidstrap . Ukuhlela kugcinwa njengekhophi ngaphansi kwefolda yakho yedatha ye- Voidstrap , uhlelo lokusebenza olusebenzayo alushintshi futhi alulokothi luphahlazeke kusukela ekuhleleni, futhi amakhophi athunyelwa ndawonye uma ufuna ukuwakha.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Sesha amagama namakhodi wefayela</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Sesha</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Phequlula amafayela</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Khipha konke</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Bhala isihlahla somthombo ogcwele, ngokuhlela kwakho, kufolda oyikhethayo</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Londoloza ikhophi</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Setha kabusha kokwangempela</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Khetha ifayela kwesokunxele ukuze ulifunde</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Lesi sakhiwo asiphethe uhlu lomthombo, sebenzisa ukwakheka okugcwele kwe- Voidstrap bese uyazama futhi</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Uhlu lomthombo alutholakali kulesi sakhiwo</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Ikhophi ehleliwe ilondoloziwe</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Amafayela e-{0} asuka kukhodi ye- Voidstrap , amakhophi ahleliwe e- {1} alondoloziwe</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Ifayela alifundekanga: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>Izinhlamvu ze-{0} {1} {2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, okwangempela kusuka kulesi sakhiwo</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, ikhombisa ikhophi yakho ehleliwe</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>I-{0} ilondolozwe njengekhophi ehleliwe, ukwakhiwa kabusha kuyadingeka ukuze uqalise lolu shintsho</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Uhlelo lokusebenza olusebenzayo luhlala lusebenzisa ikhodi yalo. Khipha konke futhi wakhe ifolda ethunyelwe ukuze uqalise ukuhlela kwakho.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Setha kabusha i- {0} ubuyele efayeleni langempela elisuka kulesi sakhiwo?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Thayipha okungenani izinhlamvu ezi-2 ukuze useshe</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>Imidlalo ye-{0} ye- {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Ukusesha akukwazanga ukusebenza: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Khetha ifolda ozokhiphela kuyo umthombo we- Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Kuthekeliswe amafayela e- {0} ku- {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Amafayela e- {0} athekeliswe. Vula ifolda manje?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Umthombo awukwazanga ukuthunyelwa ngaphandle: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Ifolda ayikwazanga ukuvulwa: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Ikhophi ayikwazanga ukulondolozwa: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Ikhodi Yohlelo Lokusebenza</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Phequlula futhi uhlele wonke amafayela omthombo we- Voidstrap ngaphakathi kohlelo lokusebenza</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Le mod ithatha indawo yamafayela amanye ama-mod anikwe amandla nawo athatha indawo yawo:
@@ -9075,26 +7871,11 @@ Amamodi agqagqene angenza i- Roblox ibukeke noma iziphathe ngendlela eyinqaba, k
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Ikhodi ye-Voidstrap Mod</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Wonke amafayela we- Voidstrap mod</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Phequlula futhi uhlele ikhodi yazo zonke izinhlobo ze- Voidstrap ezifakiwe. Izinguquko ezilondoloziwe zilayisha kabusha imodi ngokushesha.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>Amafayela e-{0} kuwo wonke ama- {1} mods</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Awekho ama- Voidstrap mods afakiwe okwamanje</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Ikhodi yeMod</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Phequlula futhi uhlele ikhodi yezinhlobo zakho ze- Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>I-{0} ilondoloziwe, imodeli ilayisha kabusha manje</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Ifayela</value>
@@ -9220,9 +8001,6 @@ Uyakuvumela?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Chofoza imitha yesivinini</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Ukukhanya okugqwayizayo</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Dala isinqamuleli sedeskithophu</value>
   </data>
@@ -9237,9 +8015,6 @@ Uyakuvumela?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Kopisha isixhumanisi somdlalo</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Isinqamuleli</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Phatha</value>
@@ -9646,9 +8421,6 @@ Uyakuvumela?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Ibonisa ukuthi bangaki abadlali kuseva yakho kuphrofayela yakho ye Discord.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Shintsha ukwakheka, imisindo, amamodeli namanye amafayela egeyimu ngawakho.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Ngenisa i ZIP</value>
   </data>
@@ -9657,9 +8429,6 @@ Uyakuvumela?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Engeza i mod, noma ungenise enamafolda e content, ExtraContent noma PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Ama mod aphezulu ohlwini ahamba phambili. Hudula i mod ukuze uyihlele kabusha.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Kusebenza ku</value>
@@ -10074,12 +8843,6 @@ Faka i-SteamVR manje?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Dlala noma ume kancane</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Bonisa izindaba zomdlalo uma uvula</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Ivula ngokuzenzakalelayo iphaneli yezindaba zomdlalo uma imbondela ivulwa.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Isiqhingi somculo</value>
   </data>
@@ -10319,9 +9082,6 @@ Faka i-SteamVR manje?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Vula futhi i Voidstrap ngemva kokuvalwa kwe Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Ibuyisela i Voidstrap ekhasini Lasekhaya uma uvala i Roblox, esikhundleni sokuphuma.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Ilayisense ye-GNU GPL 3.0</value>
@@ -10665,30 +9425,6 @@ Faka i-SteamVR manje?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Ukuhlanganiswa</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>I-Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Bonisa umsebenzi wakho we-Roblox ku-Discord. Ungalokothi ungene ngemvume ku-Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Bonisa igama lokuhlangenwe nakho</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Bonisa umuzwa wamanje esimweni sakho.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Bonisa isikhathi esidlulile</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Bonisa ukuthi iseshini inesikhathi esingakanani isebenza.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Inkinobho yokujoyina</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Vumela abangani bajoyine ulwazi lwakho lwamanje.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Ukusekelwa kwe-Fleasion</value>
   </data>
@@ -10787,9 +9523,6 @@ Faka i-SteamVR manje?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Ngokushesha</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Isebenzisa iklayenti le-Android Roblox ku-Linux x86_64 kanye ne-ARM64 nge-Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>I-Voidstrap ayikwazanga ukuqedela ukufaka kule ndawo.
@@ -11252,11 +9985,6 @@ Isibonelo:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>I-RiShade isebenzisa ipayipi layo le-shader ye-Vulkan ku-Mocktail ngaphandle kokuthinta ama-shader e-Roblox. I-Sober ayisekelwa.
-
-Vula i-RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>I-RiShade isebenzisa i-ReShade esemthethweni njengongqimba phezu kwe-Roblox. Ayikaze ifake lutho kuklayenti le-Roblox.
 
 Vula i-RiShade?</value>
   </data>
@@ -11869,9 +10597,6 @@ Vula i-RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Kuvulwe ku-{0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Futhi ngeke sikhohlwe abangani bakho: labo obajoyinile, nalabo abakujoyinile.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>I-ROBLOX YAKHO</value>
   </data>
@@ -11880,12 +10605,6 @@ Vula i-RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Kwazise. Hlanganyela nabo. Bajoyine ngaphandle kokuphawula.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>UMQAPHI</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Abangane ababili kuphela abathola ukusebenza kweqembu okuphezulu.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Idlala i-{0}</value>
@@ -11904,12 +10623,6 @@ Vula i-RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} imilayezo</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} ingxoxo</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>Izingxoxo ze-{0}</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>I-Avatar STYLE</value>

@@ -125,17 +125,8 @@
 
 Windows dia hangataka anao hanamafy ny famafana ny taratasy fanamarinana manaraka. Kitiho ny Eny hamita ny fanadiovana mba hitohizan'nyRoblox mandeha ara-dalàna.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap dia tsy afaka nanavao ho azy ho kinova {0}. Azafady havaozy amin'ny tanana izany amin'ny alàlan'ny fampidinana sy fampandehanana azy amin'ny tranokala.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox dia mandeha amin'izao fotoana izao, ary ny fandefasana ohatra hafa dia hanakatona azy. Tena te hanohy ny fandefasana ve ianao?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox dia mety hidina amin'izao fotoana izao. Jereo {0} raha mila fanazavana fanampiny.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Tsy azo natao ny fifandraisana, izay azo inoana fa manondro fifandraisana Internet ratsy na fanakanana firewall. Raha tsara ny fifandraisanao dia ataovy izay hahazoana antoka fa tsy manakana ny Voidstrapny antivirus-nao.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Tsy maintsy mametraka Voidstrap aloha ianao alohan'ny hanesorana azy.</value>
@@ -152,21 +143,9 @@ Windows dia hangataka anao hanamafy ny famafana ny taratasy fanamarinana manarak
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Mifandray amin'ny Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Mametraka {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Mametraka WebView2, andraso azafady...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Manomboka {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Fanavaozana ny {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Mahazo ny Voidstrapfarany ...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Miandry tranga hafa...</value>
@@ -186,14 +165,8 @@ Windows dia hangataka anao hanamafy ny famafana ny taratasy fanamarinana manarak
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>banga</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Mihazakazaka amin'ny lalao manokana</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>Lalao ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Auto mihidy rehefa mihidy ny lalao</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>TSOTRA</value>
@@ -218,9 +191,6 @@ Windows dia hangataka anao hanamafy ny famafana ny taratasy fanamarinana manarak
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} version {1} dia tsy tohana intsony</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} version {1} dia tsy fantatra</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} dia tsy afaka manan-janaka {1}</value>
@@ -337,9 +307,6 @@ Windows dia hangataka anao hanamafy ny famafana ny taratasy fanamarinana manarak
     <value>Tsy nahomby ny fametrahana bootstrapper manokana: {0}.
  Default amin'ny Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Tsy misy lohahevitra voafantina.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Hanova anarana</value>
   </data>
@@ -399,9 +366,6 @@ Windows dia hangataka anao hanamafy ny famafana ny taratasy fanamarinana manarak
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Sokafy ny rakitra log</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>SAMIHAFA</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Anarana</value>
   </data>
@@ -448,10 +412,6 @@ Windows dia hangataka anao hanamafy ny famafana ny taratasy fanamarinana manarak
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Toerana</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Toerana: {0}
-Tsindrio raha mila fanazavana fanampiny</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Mifandray amin'ny mpizara ho an'ny daholobe</value>
   </data>
@@ -467,23 +427,11 @@ Tsindrio raha mila fanazavana fanampiny</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Toerana {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Toerana {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Ireo mpizara{0} dia nojerena</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Havaozina</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Hampiditra mpizara bebe kokoa</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Afeno ireo mpizara feno</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Mitadiava tanàna, firenena na ID mpizara</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Ny ankamaroan'ny mpilalao</value>
@@ -496,9 +444,6 @@ Tsindrio raha mila fanazavana fanampiny</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>anjara</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>amin'izao fotoana izao</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Loading server public</value>
@@ -524,29 +469,8 @@ Tsindrio raha mila fanazavana fanampiny</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} mpilalao</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>TSY FANTATRA</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Lalao tsara indrindra</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Lalao tsara indrindra</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>voasakana</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Momba ny {0} ms avy aminao</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Ireo mpizara {0} hatreto</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} an'ny mpizara {1} hita</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Mamindra anao amin'ny {0}</value>
@@ -590,9 +514,6 @@ Tsindrio raha mila fanazavana fanampiny</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Eto ianao</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Lalao navigateur</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>FOANA</value>
   </data>
@@ -601,9 +522,6 @@ Tsindrio raha mila fanazavana fanampiny</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>karohy</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Mitadiava lalao Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Loading lalao</value>
@@ -614,20 +532,11 @@ Tsindrio raha mila fanazavana fanampiny</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Tsy misy lalao ankafizina voatahiry</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Mitadiava lalao Roblox amin'ny anarana</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Tsy misy lalao hita ho an'ny {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Tsy afaka mampiditra lalao</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>Lalao{0}</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>anjara</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Ampio Fast Flag</value>
@@ -856,17 +765,11 @@ Te hanavao ny kinova napetrakao amin'izao fotoana izao ve ianao?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Efa mandeha nyVoidstrap</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Azonao atao ny manao azy ho hafa, retro, na toy ny Robloxmihitsy aza.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Ampifandraiso ireo safidy hafa azo zahana.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Customization</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Tokony ho rakitra .ico misy habe 16px ka hatramin'ny 128px. Ataovy ho 'Custom' ny kisary hampiasaina azy.</value>
@@ -891,12 +794,6 @@ Te hanavao ny kinova napetrakao amin'izao fotoana izao ve ianao?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>matoanteny</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>TOPI-MASO</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Fidio ny fomba tokony hijerena azy. Tsy mihatra amin'ny Lova/Vista ny lohahevitra maizina.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Style</value>
@@ -925,9 +822,6 @@ Te hanavao ny kinova napetrakao amin'izao fotoana izao ve ianao?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Force Roblox reinstallation</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Manampia vaovao</value>
   </data>
@@ -936,13 +830,6 @@ Te hanavao ny kinova napetrakao amin'izao fotoana izao ve ianao?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>indray</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Mety hiteraka tsy fandriam-pahalemana na zavatra tsy ampoizina ny fampiasana amin'ny fomba diso izany.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Ampiasao amim-pitandremana.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Ny sasany amin'ireo saina ezahinao ampidirina dia efa manana sanda napetraka. Tianao hosoloina ny sandany ankehitriny miaraka amin'ireo voafaritry ny fanafarana?
@@ -954,14 +841,8 @@ Misy famaritana saina {0} mifanipaka:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Fafao voafantina</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Mitantana Fast Flagsanao manokana. Kitiho indroa ny tsanganana iray hanovana.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Export JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Ny fidirana ho an'ny '{0}' dia tsy manan-kery satria litera, tarehimarika ary tsipi-maso ihany no mety ahitana ny anarana</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Toa tsy mitombina ny JSON nampidirinao. Hamarino indroa ary andramo indray.
@@ -970,25 +851,14 @@ Fanazavana fanampiny:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Ny fidirana ho an'ny '{0}' dia tsy manan-kery satria ny anarana dia tsy maintsy manomboka amin'ny FFlag, DFInt, sns</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Nadika ho amin'ny solaitrabe.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Toa manafatra tefy tena lehibe ianao. Tokony hanafatra tefy izay azonao tsara ihany ianao. AZA mametaka an-jambany amin'ny fanamafisam-peo nataon'olon-kafa. Raha manohy ianao dia mety hiafara amin'ny olana momba ny fitoniana ary hahita fiovana tsy ampoizina.
-
-Tena te hanohy ve ianao?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>karohy</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Asehoy ny saina efa nomanina</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag Editor</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Hiverina</value>
@@ -1007,46 +877,11 @@ AZA mampiasa ity hanafatra "lisitra saina" lehibe nataon'ny olon-kafa izay mampa
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Mifehy ny fomba fanamboarana ny mari-pamantarana sy ny endri-javatra manokana Roblox .</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Mitantana Fast Flagsanao manokana. Ampiasao amim-pitandremana.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Mianara bebe kokoa momba ny Fast Flags, inona no ataon'ireo preset ireo, ary ny fomba fampiasana azy.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D fakan-tsary feno mampiasa Alt+Enter dia alefa amin'ny alàlan'ny default.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Dikan-tsakafo fandosirana tiana</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>NyRoblox dia mampihena ny kalitaon'ny famadihanao arakaraka ny fametahana ny fampisehoanao amin'ny Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Tehirizo ny kalitaon'ny famoahana miaraka amin'ny fanamafisam-peo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Apetraho amin'ny 0 ho an'ny default raha te-hampiasa ny Roblox's native framerate unlocker ianao.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>fetran'ny framerate</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Navadika tamin'ny [fohin'ny fitendry]({0}). Ampidiro id amin'ny vondrona misy anao.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Manafina GUI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Ny iray voafantina dia azo ampiasaina amin'ny lalao rehetra. [Tandremo fa mety hiteraka olana amin'ny jiro!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Teknolojia jiro tiana</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Fomba famandrihana</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Ny fisafidianana 'Tsia' dia tsy hiraharaha ity fampitandremana ity ary hanohy ny
     <value>Jereo ny fampahalalana momba ny fitantanana sy famoronana mods.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Mifidiana endritsoratra...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Ny haben'ny endritsoratra dia azo amboarina ao amin'ny tabilao Settings Engine.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Ny rakitra nofidinao dia toa tsy misy endri-tsoratra manan-kery.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Esory ny endritsoratra ampiharina</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Mampiasà endritsoratra manokana</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Tantano ny maody Roblox mahazatra eto.</value>
   </data>
@@ -1249,26 +1069,11 @@ Mety tsy adika amin'ny fiteny tiana ny lahatsoratra sasany.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Adikao amin'ny fiteny rehetra ny interface Voidstrap manontolo. Dikan-tenin'ny teratany no ampiasaina voalohany, ary ny lahatsoratra sisa dia nadika mivantana.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>RPC Discord Auto Translate</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Adikao ho azy ny lahatsoratra Discord Rich Presence amin'ny fampiasana ny fiteny voafantina.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Avelao hampiasa fiteny Roblox tsy tohanana</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Mihatra amin'ny lalao navoakan'ny tranokala Roblox ihany.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + UI Vaovao)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Fandikana sy sary</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>User Interface sy Layout</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Avelao ny Voidstrap hitantana ny Fast Flags</value>
@@ -1278,15 +1083,6 @@ Mety tsy adika amin'ny fiteny tiana ny lahatsoratra sasany.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Anti-aliasing kalitao (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Atsaharo ny vokatra aorian'ny fanodinana</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Atsaharo ny titlebar-ecran feno</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Manakana azy tsy hiseho isaky ny mamindra ny totozy eny an-tampon'ny efijery ianao.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>kalitaon'ny texture</value>
@@ -1303,41 +1099,12 @@ Mety tsy adika amin'ny fiteny tiana ny lahatsoratra sasany.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Ambaratonga 3 (Avo indrindra)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Atsaharo ny aloky ny mpilalao</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Haben'ny endritsoratra</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Ny sandan'ny default dia 1. Ahitsio raha mampiasa endri-tsoratra mahazatra ianao.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Atsaharo ny tontolon'ny tany</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Atsaharo ny hetsika bozaka</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap dia tsy afaka misintona Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Tsy azo alaina nyRoblox amin'izao fotoana izao. Vakio ity pejy fanampiana manaraka ity raha mila fanazavana fanampiny: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Manafatra avy amin'ny rakitra</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT ary Markdown rakitra</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Tsy mitombina ny fidirana ho an'ny '{0}' satria tsy maintsy boolean ny sandany (na 'Marina' na 'Diso')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Tsy mitombina ny fidirana ho an'ny '{0}' satria tsy maintsy isa ny sandany</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Tsy misy rakitra log hosoratana amin'ity fandefasana ity satria tsy afaka manoratra amin'ny lahatahiry ao amin'ny '{0}' ny Voidstrap .</value>
@@ -1350,9 +1117,6 @@ Mety tsy adika amin'ny fiteny tiana ny lahatsoratra sasany.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Default an'ny rafitra</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Tsy mitombina ny fidirana ho an'ny '{0}' satria tsy voalamina tsara ny sivana toerana.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>MpanamboatraVoidstrap</value>
@@ -1378,12 +1142,6 @@ Mety tsy adika amin'ny fiteny tiana ny lahatsoratra sasany.</value>
 
 Haingana sy tsotra ity fizotry ny fametrahana ity, ary azonao atao ny manitsy ny firafitry ny Voidstrapaorian'ny fametrahana azy.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Kitiho azafady ny 'Next' raha hanohy.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Miezaka mametraka kinova {0} an'ny Voidstrapianao, fa ny kinova farany misy dia {1}. Te-hisintona azy ve ianao?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Fidio ny toerana hametrahana azy</value>
@@ -1444,18 +1202,6 @@ Izay rehetra mihidy na ampiasaina dia hodiovina ho azy rehefa avoaka.</value>
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Alefaso ny Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Ampifanaraho ny fika</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Manana olana?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Jereo ny Wiki raha mila fanampiana</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Tsy manana ny WebView2 ianao amin'izao fotoana izao. Ny endri-javatra Roblox sasany dia tsy mandeha tsara raha tsy misy izany, toy ny fampiharana desktop. Te-hisintona azy izao ve ianao?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap dia tsy afaka namorona hitsin-dàlana ho an'ny menio Desktop sy Start. Andramo mamorona azy ireo any aoriana any amin'ny alàlan'ny fanovana.</value>
   </data>
@@ -1464,9 +1210,6 @@ Izay rehetra mihidy na ampiasaina dia hodiovina ho azy rehefa avoaka.</value>
 
 Raha tsy izany, azafady mba tatero amin'ny mpitazona an'ity fork ity ity tranga ity. AZA mitatitra izany amin'ny olan'ny GitHub an'nyVoidstrap , satria fananganana tsy ofisialy ity.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Ireo dia hitsin-dàlana ankapobe izay mitondra ny menio fandefasana safidy maro. Ny hitsin-dàlana ho an'ny fiasa manokana dia azo noforonina any aoriana any amin'ny toe-javatra.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Ampifanaraho ny fomba ahafahan'ny Voidstrap alefa mora foana.</value>
@@ -1508,9 +1251,6 @@ Raha tsy izany, azafady mba tatero amin'ny mpitazona an'ity fork ity ity tranga 
   <data name="About.Translators.Title" xml:space="preserve">
     <value>mpandika teny</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Manana fiovana tsy voatahiry ianao. Tena te hikatona ve ianao nefa tsy mitahiry?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Ny dikan-tenin'ny Voidstrap natombokao dia efa antitra noho ilay kinova napetrakao amin'izao fotoana izao. Mety hisy olana
 ary mety hovana ny fandrindranao. Aroso ny fametrahana indray.
@@ -1518,14 +1258,6 @@ Tena te hanohy ve ianao?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Tsy nahomby nyRoblox .</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Nianjera nyRoblox .</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Raha mila fanazavana momba ny antony mety hitrangan'izany sy ny fomba hamahana izany dia vakio azafady [ity lahatsoratra fanampiana ity]({0}).
-
-Jereo raha toa ny Roblox dia miasa amin'ny [ilay mpandefa tany am-boalohany]({1}). Raha tsy izany dia tsy olana Voidstrap ity. Raha izany no izy, dia jereo ny lahatsoratra fanampiana.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Tsy afaka mampiditra angona noho ny hadisoana tambazotra.</value>
@@ -1536,39 +1268,17 @@ Jereo raha toa ny Roblox dia miasa amin'ny [ilay mpandefa tany am-boalohany]({1}
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap mpanohana</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Ireo no olona nanohana ny Voidstrap tamin'ny alàlan'ny Ko-fi. Misaotra betsaka antsika rehetra eto!
-Ny olona tsirairay eto dia laharan'ny fanomezan-toky ankapobeny.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Tsy azo nalaina ny Settings anao. Naverina tamin'ny config default izy ireo.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Tsy azo nalaina ny Fast Flags -nao. Naverina tamin'ny config default izy ireo.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Tantaran'ny lalao</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>niaraka indray</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Ny lalaonao amin'izao fotoana izao dia tsy hiseho amin'ny fisian'ny Discord anao satria nisy hadisoana nitranga tamin'ny fampidirana ny mombamomba ny lalao.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>5 andro farany amin'ny tantaran'ny lalao. Mety tsy ho hita intsony ny mpizara sasany.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Tsy azo anontaniana ny toerana misy ny mpizara. Mety hanatevin-daharana lalao haingana loatra ianao.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Andramo indray rahatrizay.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Ho an'ity fandefasana ity, Roblox dia tsy hojerena raha misy fanavaozana, ary tsy hampiharina ny fanovana amin'ny mods.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Satria ny Roblox dia mila apetraka na manavao, Voidstrap dia tsy afaka manohy.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>NyVoidstrap dia efa napetraka teo amin'io toerana io taloha ary mbola misy, na izany aza, ny installer dia tsy afaka manonitra ny executable taloha. 
@@ -1611,24 +1321,6 @@ Azafady, esory amin'ny tananao ny Voidstrap.exe amin'ny toerana fametrahana na a
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap dia tsy afaka manoratra amin'ny rejisitra Windows . Ny antivirus dia mety hanelingelina sy miteraka olana. Azafady, jereo mba hahazoana antoka fa tsy misy zavatra mametra ny fiasan'nyVoidstrap .</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Isam-bolana</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>iray-eny</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Ampifandraiso ireo safidy mifandraika amin'ny fihetsik'i Voidstrap.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Alefaso ny fandefasana fanadihadiana amin'ny Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Tsy fantatra anarana ary tsy misy ratsy, mampanantena. Raha mila fanazavana momba ny zavatra angonin'ny Voidstrap sy ny antony, jereo ny [politikan'ny tsiambaratelo] ({0}) Voidstrap .</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analytics</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Avereno amin'ny default ny zava-drehetra</value>
   </data>
@@ -1653,10 +1345,6 @@ Te-handefa fomba fitsapana ve ianao?</value>
     <value>hametraka</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Miaraha aminay mpizara discord</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>sary Masina</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Te-handefa fomba fitsapana ve ianao?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag Backups</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Tehirizo sy ampidiro ny Backups saina haingana.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag Editor</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Tehirizo ny saina ankehitriny</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag Backups</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>entana</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Fanafoanana ny fanavaozana Roblox .</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Fanohanana Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Mba hahazoana fampisehoana tsara indrindra dia ilaina ny karatra grafika tohana.
-Ity endri-javatra ity dia tena ilaina ho an'ny shaders mba hiasa tsara.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>fantsona</value>
@@ -1707,12 +1373,6 @@ Ity endri-javatra ity dia tena ilaina ho an'ny shaders mba hiasa tsara.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>fanao</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>NyVoidstrap dia nanandrana nanatsara ny Roblox saingy tsy afaka satria mbola ampiasaina ny rakitra Roblox .
-
-Azafady, akatony ny rindranasa rehetra mety mampiasa ny rakitra Roblox , ary avereno indray.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Arisiva zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Azafady, akatony ny rindranasa rehetra mety mampiasa ny rakitra Roblox , ary ave
     <value>fanondranana</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Manondrana angona diagnostika</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Manangona fampahalalana azo alaina an-tserasera mba hamahana ny olana misy anao.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>AmpahanyVoidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Ireo singa mifandraika amin'ny Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Misy zavatra mety manakana ny Voidstrap tsy hifandray amin'ny Internet.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Tapitra ny fotoanan'ny fifandraisana, izay mety manondro fifandraisana Internet ratsy na fanakanana firewall.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Ovao ny firafitry ny fametrahana sy fametrahana ny Roblox &amp; Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>fantsona</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Safidio ny fantsona fandefasana. Aza miova raha tsy fantatrao izay ataonao.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Malagasy Bible</value>
@@ -1756,146 +1390,14 @@ Azafady, akatony ny rindranasa rehetra mety mampiasa ny rakitra Roblox , ary ave
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox fanavaozana</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Rehefa kilemaina ny mpanjifa Roblox dia tsy hivoatra amin'ny kinova vaovao.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Misintona</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Sata fampidinana Bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Hanova tady fampidinana. {0} dia anaran'ny fonosana, {1} dia haben'ny fonosana alaina ary {2} dia haben'ny fonosana.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Atsaharo ny telemetry Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Mariho fa ny sasany amin'ny telemetry Roblox ihany no manakana izany.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Preload</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Alefa aloha ny ankamaroan'ny Textures sy Fonts (Fampitandremana: Mety hampitombo ny fotoana fandefasana!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Akanjo misy sosona</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Sorohy ny akanjo misy sosona tsy hiseho amin'ny avatar'ny mpilalao hafa.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Mampihetsika ny DarkMode fidirana voalohany an'i roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetry</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Preload</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>sosona</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Rehefa sembana Roblox dia hampiasa bara ambony taloha.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Fadio ny FFlags ankehitriny</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Efa lany andro ity fantsona ity ary mety tsy havaozina intsony. Mampiasà fantsona hafa azafady.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Efa lany andro ny fantsona misy anao ({0}) ary toa tsy mahazo fanavaozana intsony.\n
-Te-hifindra amin'ny fantsona mahazatra ({1}) ve ianao?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Hetsika fanovana fantsona mandeha ho azy</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox na Voidstrap dia mety hanandrana hanova ny fantsona tianao.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Miova ho azy</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Alefaso foana</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Aza miova mihitsy</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Debug</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox Menu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Debloat Roblox menu miaraka amin'ny toggle mahazatra</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>fanapariahana</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR toggle</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>bokotra fanehoan-kevitra</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Mpifidy fiteny</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>bokotra Haptics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Framerate cap</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Dikanteny amin'ny chat</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Mamela ny manafoana ny toggle VR.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Manafina ny bokotra handefasana hevitra momba ny kalitaon'ny fandikan-teny.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Mamono ny endri-panehoan-kevitra haptic, toy ny vibration ho an'ny mpanara-maso.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox dia manandrana mametraka ny fantsonao amin'ny {0}, fa ny fantsona tianao indrindra dia {1}.
-
-Te hanova ny fantsona tianao ho {0}ve ianao?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Esory ny preset FPS amin'ny sakafo.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Mamela ny mpilalao hanaisotra ny fandikana ny interface.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Mamono ny fandikana mandeha ho azy ny hafatra amin'ny chat.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Fanjakana saina</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Asehoy ny sandan'ny saina voatondro mandritra ny fotoana fiasana. Misaraka faingo ny saina tsirairay.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
@@ -1921,20 +1423,8 @@ Te hanova ny fantsona tianao ho {0}ve ianao?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Time</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Hash an'ny dikan-teny</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Force Voidstrap hisintona dikan-teny avy amin'ny hash manokana. Aza ovaina azafady raha tsy fantatrao ny ataony.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Tehirizo ary Alefaso</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Fizarana ping</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Mandefa fampahalalana ping amin'ny antsipiriany amin'ny console Roblox .</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Tsy nahomby ny fandefasana noho ny mpanjifa tsy hita.
@@ -1943,26 +1433,8 @@ Azafady, avelao ny fanavaozana Roblox .</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Diarin'ny mpilalao</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Ny fantsona voatondro dia tsy misy na tsy miankina</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Ny fantsona misy anao amin'izao fotoana izao ({0}) dia voarara tsy ho azon'ny besinimaro. Ho eo amin'ny fantsona mahazatra ({1}) ianao izao.</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Maka ny vaovao farany momba ny fametrahana, andraso azafady...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>hAFATRA</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Diarin'ny hafatra</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Mampiseho hafatra nalefan'ny mpilalao vao haingana.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Ilaina ny fanohanana Bloxshade ho an'ny shaders.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Misaotra anao mampiasa Bloxshade miaraka amin'ny Voidstrap</value>
@@ -1991,12 +1463,6 @@ Azafady, avelao ny fanavaozana Roblox .</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Fanavaozana sy fanambarana farany</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Vaovao mamindra...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Vaovao antsipirihan'ny</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Azafady, avelao ny fanavaozana Roblox .</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>sembana</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Ny fampiasana Sober default dia mamela toerana eo ambany fifehezan'i Sober . Ny fanesorana ny override dia mamerina ny sanda izay notohanan'ny Voidstrap .</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Vitao ny hazakazaka voalohany nataon'i Soberalohan'ny hanitsiana ny override, avy eo akatony ny Soberalohan'ny hanovana azy. Mihatra ny fanovana voatahiry rehefa manomboka ny Sobermanaraka.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Fivoriana sy hetsika</value>
@@ -2038,18 +1498,6 @@ Azafady, avelao ny fanavaozana Roblox .</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Mikatona ny Sober rehefa avy nandao traikefa.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Avelao ny Sober hamoaka hetsika lalao amin'ny Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord bokotra fidirana</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Avelao ny Sober hampiditra bokotra miaraka amin'ny Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode fampidirana</value>
@@ -2083,12 +1531,6 @@ Azafady, avelao ny fanavaozana Roblox .</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Fampisehoana</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Tondro toerana misy ny mpizara</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Mampiseho Sober's tondro toerana mpizara eo am-pilalaovana.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Fomba fikasihana</value>
@@ -2171,9 +1613,6 @@ Azafady, avelao ny fanavaozana Roblox .</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Esory ny lafika</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Safidio ny lohahevitra ampiasaina amin'ny varavarankely Voidstrap rehetra.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Ataovy miavaka</value>
   </data>
@@ -2253,9 +1692,6 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Ampodio</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Havaozina</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Mamaky ny adaptatera tambajotra Windows ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Mampiasà anarana hitsin-dàlana manan-kery tsy misy tsipika na anaran-drakitra voatokana.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Efa misy ny hitsin-dàlana misy an'io anarana io. Mifidiana anarana hafa.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Mifidiana kisary hitsin-dàlana</value>
@@ -2576,7 +2009,6 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Tsy mety ny haben'ny rakitra saina</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Niova ny rakitra saina teo am-pamakiana azy</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Lehibe loatra ny fampidirana saina</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Saina {flags.Count} naondrana tany {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Vita ny fanondranana</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Hadisoana fanondranana saina:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Hadisoana tamin'ny fanondranana</value></data>
@@ -2655,12 +2087,6 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>TSY FANTATRA</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>-tserasera</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>ivelan'ny aterineto</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Voamarina: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Tapaka ny</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Subplace</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Mitadiava toerana hafa amin'ity traikefa ity.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Ampidiro ny subplaces</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Ny mpamorona dia tsy maintsy mamela ny fidirana mivantana. Ny subplaces sasany dia mitaky teleport amin'ny lalao.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Ampidiro ID lalao hampidirana ho azy ny solony.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Sokafy indray ity tabilao ity raha hanandrana indray.</value></data>
@@ -2825,12 +2250,6 @@ Inona no tianao hatao?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Eo ambanin'ny pejy</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz fampisehoana virtoaly</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Mitaratra ny efijery lehibe raha mandeha ny Roblox ary mamerina azy rehefa mihidy ny Roblox . Ny efijery ara-batana dia mitazona ny fetran'ny fanavaozana azy manokana.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Tenin-drazana</value>
   </data>
@@ -2872,15 +2291,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Mahereza</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>an-trano</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>-BOKIN'NY Vavolombelon'i Jehovah</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>NEWS</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Jereo ny Updates</value>
@@ -2998,9 +2408,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Safidio izay tokony hatomboka Save and Launch.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Mankanesa any amin'ny pejy na fika rehetra.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Fikarohana pejy sy kira</value>
@@ -3431,9 +2838,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Hampiditra bebe kokoa</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Hiverina any amin'ny modpacks</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>ny</value>
   </data>
@@ -3445,9 +2849,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Ampiharo amin'ny My Mods</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Mangataha Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Mangataha Fleasion</value>
@@ -3470,14 +2871,8 @@ Inona no tianao hatao?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Ny Mods</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Manampia mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Havaozy ny lisitra</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Sokafy ny fampirimana tranomboky mod</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Fikarohana Mods...</value>
@@ -3485,23 +2880,14 @@ Inona no tianao hatao?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Hanampy mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Hetsika mod bebe kokoa</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Hanokatra ny tranomboky</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>OR</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Tariho ny mod raha hanova ny filaharana</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Alefaso na esory ity mod ity</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Jereo ity fonosana mod ity</value>
@@ -3557,9 +2943,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>miseho</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Loko efijery</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Saturation</value>
   </data>
@@ -3574,9 +2957,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Mangatsiaka kokoa ny ratsy, mafana kokoa ny tsara.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Manalefaka sy frame</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Fanalamana sisiny</value>
@@ -3617,15 +2997,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Manova loko ny efijery mba ho mora avahana ny loko</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (mena/maitso)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (mena/maitso)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (manga/mavo)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>HERY</value>
   </data>
@@ -3634,9 +3005,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Mampiseho izay hitan'ny jamba miloko fa tsy manitsy.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Amin'ny fitaovana lalao</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>famantaranandro</value>
@@ -3968,12 +3336,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>MADIO</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Fanaraha-maso ny loharanon-karena</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Ny fandaharam-potoana azo antoka sy ny fanaraha-maso fahatsiarovana ho an'ny Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU fetra</value>
   </data>
@@ -3985,12 +3347,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Ataovy laharam-pahamehana ny Roblox raha mifantoka</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Fampiasana loharanon-karena</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Ataovy maivana kokoa ny Roblox sy Voidstrap rehefa tsy mavitrika izy ireo</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Ahena ny loharanon-karena rehefa tsy mifantoka ny Roblox</value>
@@ -4111,12 +3467,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Ahoana no namenoan'ny varavarankely lalao Roblox ny efijery anao</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Ny overlay dia miafina amin'ny efijery feno manokana</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Afenina ny cursor totozy Windows sy ny overlay rehetra</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Mila XWayland amin'ny Linux</value>
@@ -4289,12 +3639,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Ampio amin'ny Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Mpafindra kaonty</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Mamorona, avereno, ary ampifamadiho ny kaonty Roblox .</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Jereo ny lalao nataonao vao haingana.</value>
   </data>
@@ -4345,9 +3689,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Ny fidirana amin'ny lalao avy amin'ny navigateur dia manokatra mivantana ny Roblox , ary ny fandefasana avy amin'ny Voidstrap dia manidy azy rehefa manomboka ny Roblox . Ny overlay sy ny hafa rehetra amin'ny lalao Voidstrap dia mijanona tsy miasa.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Fampisehoana sy fanapahan-kevitra</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>FANTARO</value>
@@ -4736,9 +4077,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Avereno amin'ny default ny safidy rehetra.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Fikirakirana</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Hidio ny fisie</value>
   </data>
@@ -4903,30 +4241,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Vaovao farany Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Jereo ny fanambarana Roblox rehetra</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Tadiavo ny vaovao rehetra</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Vaovao ao amin'ny Catalog</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Jereo ny entana vaovao rehetra ao amin'ny katalaogy Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Jereo bebe kokoa</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Mampiditra entana katalaogy vaovao...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Tsy misy entana katalaogy vaovao amin'izao fotoana izao.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>voafetra</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Tohizo ny lalao</value>
@@ -5141,48 +4455,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Place</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Mpadika kaontyRoblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Niditra ho</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Ampio ity kaonty ity</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>hivoaka</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Karohy ny kaonty voatahiry amin'ny anarana, naoty, na ID mpampiasa</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Import amin'ny cookie</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Manafatra kaonty avy amin'ny cookie .ROBLOSECURITY azy</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Apetaho ny sanda .ROBLOSECURITY feno, Apetaho fotsiny ny cookies izay anananao.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|FAMPITANDREMANA: AZA IZANY...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>amin'izao fotoana izao</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Ampio naoty</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>jiro</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Adikao ny ID mpampiasa</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Esory ny kaonty voatahiry</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Hanokatra ny mpanova</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Ahitsio amin'ny programa hafa. Ny fitehirizana ao dia manavao ity varavarankely ity.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>mpandefa</value>
   </data>
@@ -5501,17 +4770,11 @@ Inona no tianao hatao?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>RATING</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Genre</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Max mpilalao</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>mitsidika</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>NAMORONA NY</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>VAOVAO</value>
@@ -5584,9 +4847,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Manomboha lalao izao na mamorona hitsin-dàlana desktop azo ampiasaina indray</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>toerana halehany</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Ampiasao ny ID toerana avy amin'ny lalao Roblox URL.</value>
@@ -5819,9 +5079,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Karoka amin'ny anaran'ny lalao, mpamorona, na ID toerana...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Downloads</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>nametraka</value>
   </data>
@@ -5846,9 +5103,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Addons</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, misokatra amin'ny Extensions</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, misokatra amin'ny Extensions</value>
   </data>
@@ -5866,33 +5120,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Hamarino ny rakitra</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Ny preset ko</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Manafatra preset</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Manondrana ity preset ity</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Manafatra ReShade ity</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Fafao ny preset voafantina</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Omeo anarana ity fijery ity mba hamonjena azy</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Vonoy ny zava-drehetra</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Fork Corestrap tsotra nefa mandroso.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Misaotra anao, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Mpandray anjara lehibe</value>
@@ -6113,14 +5340,8 @@ Inona no tianao hatao?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Active</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Haben'ny mpizara</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>hiresaka</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Internet</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Loading ny chats anao</value>
@@ -6133,9 +5354,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Hiseho eto ny fanavaozana sy fanambarana Voidstrap vaovao</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Hamaky bebe kokoa</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Vao maraina</value>
@@ -6290,15 +5508,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>volavolan-</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Pejy fanampiny mivondrona eo ambanin'ny More ao amin'ny sidebar.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Amboary ny an'ny Robloxamin'ny firafitry ny lalao.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Vakio ny vaovao Voidstrap , fanavaozana ary lahatsoratra forum.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Manome vaovao momba ny FFlags Features.</value>
   </data>
@@ -6319,9 +5528,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Famoahana, loharano ary olana.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Tatitra momba ny backup</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Ampiharo avy amin'ny</value>
@@ -6358,15 +5564,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Misintona CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Sort:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Sivana:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Ankavia:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Fikarohana traikefa</value>
@@ -6685,9 +5882,6 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Fomba fisintonana mivantana</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Tariho mivantana manerana ny varavarankelin'ny lalao izay karatra misy overlay. Tsindrio Esc na tsindrio Vita rehefa vita.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Snap magnetika</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Crosshair</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Takelaky ny dock</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Dock eran'ny sisiny</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Safidio raha miditra avy any ambany na ambony amin'ny lalao ny dock session.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>ambany</value>
@@ -6841,9 +6029,6 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>elanelana afovoany</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Loko reticle</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Offset afovoany mitsivalana</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Hamerina eo afovoany ny crosshair</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Asehoy ny Frame Generation HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Mampiseho FPSamin'ny fotoana tena izy, sary voaforona, ary telemetry maotera amin'ny lalao.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Ampiasao ny toerana HUD mahazatra</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Mamela ny fametrahana ny boaty telemetry Frame Generation na aiza na aiza eo amin'ny efijery.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Tantano ny toerana voatahiry sy ny toeran'ny pin isaky ny varavarankelin'ny fitaovana misokatra avy amin'ny dock session.</value>
@@ -7231,9 +6404,6 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Kitendry manokana WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Mifidiana rakitra audio .wav mahazatra ho an'ny kitiho fanalahidy</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Haben'ny feon'ny klavier</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>WAV totozy mahazatra</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Mifidiana rakitra audio .wav mahazatra ho an'ny kitiho totozy</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Ny feon'ny totozy</value>
@@ -7291,12 +6458,6 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Mamorona, amboary ary kitiho ny lohahevitra manokana ho an'ny fametahana fanendry.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Lohahevitra &amp; Fisehoana</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Safidy fampisehoana &amp; feo</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Lohahevitra Keystrokes Vaovao</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Fanaraha-maso ny lohahevitra</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Ampiharo Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Loko &amp; borosy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Ambadiky ny bokotra (default)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Key Background (voatsindry)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Loko soratra fototra (Default)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Loko soratra fototra (voatsindry)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Lokon'ny mpanisa CPS (default)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS Counter Color (voatsindry)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Loko Border Key</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Loko manjelanjelatra / Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Endrika sy hazavana</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>rafitsary</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Hatevin'ny sisin-tany</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Boriborin'ny zoro</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Fanitarana ny hazavana</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Fahamatevin'ny hazavana</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Effects &amp; typography</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Glass / Acrylic</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Habetsahan'ny fanerena</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Fianakaviana endri-tsoratra</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Lanja sora-baventy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Preview mivantana mivantana</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Kitiho izay fanalahidy na ampiasao ny filaharan'ny fitsapana mba hijerena sary mihetsika sy feo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Filaharan'ny fitsapana</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>hiverina</value>
@@ -7392,9 +6478,6 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Ampiasao ny System Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>lantom-peony</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Tsy azo foanana ny anaran'ny lohahevitra.</value>
@@ -7423,23 +6506,8 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Efa misy ny lohahevitra misy io anarana io na tsy mety ny anarana.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Sary manokana</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Sary fototra fototra</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Sary fanalahidy voatsindry</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Fanitarana ny sary</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Opacity sary</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Handamina ny kaody</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Hanampy rakitra sary</value>
@@ -7447,59 +6515,14 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Sokafy ny lahatahiry</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Ampidiro Snippet</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Mazava</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Kaody JSON manankery</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Error syntax</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Lohahevitra Code</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Keycap Customizer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Sary Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Sary Keycap voatsindry</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>sakany</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>hahavony</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Boriborin'ny zoro</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Label manokana</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Afeno Label</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Fiteny</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Nahomby ny kaody</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Error syntax amin'ny code</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Ampiharo Code</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>FamoahanaRiShade V2!</value>
@@ -7521,42 +6544,6 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Hiverina any amin'ny Extensions</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Mampiasa NVIDIA DLSS amin'ny karatra sary RTX. Ny fampidinana voalohany dia manodidina ny 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Rehefa misintona ireo rakitra DLSS dia mety haharitra iray minitra izany...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS dia napetraka. Ampidirina amin'ny manaraka manomboka ny RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>Nesorina ny DLSS.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>Tsy azo ovaina ny DLSS: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>Mila karatra sary NVIDIA RTX ny DLSS.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>AmpahanyRoblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Fidio ny fomba fiasan'ny Voidstrap Roblox amin'ny Linux. Azonao atao ny mifamadika amin'ny fotoana rehetra avy amin'ny menio kinova Roblox .</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober sy Vinegar (recommended)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober dia milalao ny Android dikan- Roblox ary Vinegar mandeha Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary dia mitantana ny macOS dikan- Roblox sy Roblox Studio. Vaovao izy io ary mbola andrana.</value>
@@ -7710,14 +6697,8 @@ Alefaso any amin'izay manampy anao io rakitra io. Ny antsipirian'ny tena manokan
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Tsy azo noforonina ny rakitra fanohanana: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>SERVER tsy miankina</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Mpizara tsy miankina</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Ny mpizara manokana rehetra anananao na nasainao, nalahatra araka ny lalao.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Mametraka ny lohamilinao manokana</value>
@@ -7766,26 +6747,6 @@ Alefaso any amin'izay manampy anao io rakitra io. Ny antsipirian'ny tena manokan
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Mpizara: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Modely lalina AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Misintona ny maodely lalina: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Efa vonona ny modely lalina. Ampiasaina amin'ny manaraka manomboka ny Roblox .</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Tsy azo alaina ny maodely lalina: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Alefaso ny RiDepth ho an'ny RiShade? Modely halalin'ny AI natao ho an'ny Robloxizy io, ary ny vokatra mila halalinina, toy ny fanakanana manodidina, ny halalin'ny saha ary ny fisaintsainana, dia mijery tsara kokoa miaraka aminy.
-
-Misintona {0} MB. Raha mandà ianao, dia ny tombantombana namboarina no ampiasaina. Azonao atao ny manova izany any aoriana any amin'ny pejy RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Mampiasa RiDepth mba hahazoana vokatra lalina kokoa. Mihatra amin'ny fotoana manaraka manomboka ny Roblox .</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>MISAINA</value>
@@ -7961,9 +6922,6 @@ Misintona {0} MB. Raha mandà ianao, dia ny tombantombana namboarina no ampiasai
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studio plugins|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Hiverina any amin'ny plugins</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Sokafy amin'ny fivarotana Mpamorona</value>
   </data>
@@ -7984,21 +6942,6 @@ Misintona {0} MB. Raha mandà ianao, dia ny tombantombana namboarina no ampiasai
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Ampitomboina araka izay</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Preset</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Tsy misy preset hita ao amin'ny lahatahiry preset RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Napetraka mialoha.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Voatahiry mialoha. Mihatra amin'ny fotoana manaraka manomboka ny RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Tsy azo nofantenana ity preset ity.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Fitantanana kaonty</value>
@@ -8177,20 +7120,11 @@ Misintona {0} MB. Raha mandà ianao, dia ny tombantombana namboarina no ampiasai
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Tsy misy sarintany napetraka</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>lakile overlay</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Manokatra sy manidy ny sakafo ReShade rehefa milalao ianao. Kitiho ny boaty, ary tsindrio ny fanalahidy iray.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Tsindrio fanalahidy iray, Esc hanafoana</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} dia efa ampiasain'ny fampiharana hafa.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Voatahiry, misokatra miaraka amin'ny {0}ny menu ReShade .</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Hamoaka plugin</value>
@@ -8303,12 +7237,6 @@ Misintona {0} MB. Raha mandà ianao, dia ny tombantombana namboarina no ampiasai
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Tsy nahomby ny famoahana: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"Ny fifehezana ny fahasarotam-piaronao dia mahatonga anao hahatsapa fa tsy manjavozavo ny fahazavan'ny hafa."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Ampifamadiho ny kisary</value>
   </data>
@@ -8357,35 +7285,11 @@ Misintona {0} MB. Raha mandà ianao, dia ny tombantombana namboarina no ampiasai
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>hatao</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Malemy loatra ny karatrao ka tsy afaka mandeha tsara ny RiShade . Te-hamelona ny maodely fampisehoana ReShade ve ianao? Ny vokatra dia mihazakazaka haingana kokoa, ary azonao atao ny mamono azy amin'ny fotoana rehetra ao amin'ny overlay ReShade .</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Connect AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Avelao izay fampiharana AI manohana ny MCP hamaky sy hanitsy izany amin'ny fotoana tena izy</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Ampifandraiso izay rindranasa AI izay manohana ny MCP, toy ny Cursor, VS Code, Windsurf, na LM Studio, mba hahafahany mamaky sy manitsy ny mpanonta Voidstrap amin'ny fotoana tena izy.
-
-Ampio ity mpizara ity amin'ny kiran'ny MCP ao amin'ny fampiharana AI anao:
-
-{0}
-
-Tazony misokatra ny Voidstrap sy ny mpanonta rehefa miasa ny AI. Miseho eo amin'ny preview avy hatrany ny fanovana azy ary soratana ao anaty kapila rehefa mitahiry.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Ampifandraiso izay rindranasa AI izay manohana ny MCP, toy ny Cursor, VS Code, Windsurf, na LM Studio, mba hahafahany mamaky sy manitsy ny mpanonta Voidstrap amin'ny fotoana tena izy.
-
-Ampio ity mpizara ity amin'ny kiran'ny MCP ao amin'ny rindranasa AI-nao (efa adika amin'ny solaitrabenao):
-
-{0}
-
-Tazony misokatra ny Voidstrap sy ny mpanonta rehefa miasa ny AI. Miseho eo amin'ny preview avy hatrany ny fanovana azy ary soratana ao anaty kapila rehefa mitahiry.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Ireo singa mifandraika amin'ny {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Fidio izay fampiharana AI hifandraisana amin'ny Voidstrap</value>
@@ -8598,9 +7502,6 @@ Tazony misokatra ny Voidstrap sy ny mpanonta rehefa miasa ny AI. Miseho eo amin'
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Mods napetraka</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Ity mod ity dia mandeha fa tsy mandeha. Jereo ireo olana etsy ambany.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Olana vao haingana</value>
   </data>
@@ -8672,9 +7573,6 @@ Tazony misokatra ny Voidstrap sy ny mpanonta rehefa miasa ny AI. Miseho eo amin'
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Voatahiry {0}/{1} ary naverina naverina.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Fiovana tsy voatahiry</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Takelaka mod mavitrika</value>
@@ -8770,9 +7668,6 @@ Tazony misokatra ny Voidstrap sy ny mpanonta rehefa miasa ny AI. Miseho eo amin'
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Tsy misy mods mifanaraka amin'ny fikarohanao.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>avy @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>hametraka</value>
@@ -8939,9 +7834,6 @@ Apetraka ihany?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Tranonkala ifandraisany</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>rakitra</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Alefaso</value>
   </data>
@@ -8957,104 +7849,8 @@ Apetraka ihany?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Mampiasa ny kaontinao Roblox (vakiana fotsiny, tsy mahita ny fidiranao mihitsy)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap App Code</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Ny rakitra loharano Voidstrap tsirairay</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Tsidiho ny lahatahiry sy rakitra rehetra amin'ny kaody Voidstrap . Ny fanitsiana dia tehirizina ho dika mitovy eo ambanin'ny lahatahiry data Voidstrap anao, tsy miova na oviana na oviana ny fampiharana mihazakazaka ary tsy midona amin'ny fanovana, ary miaraka aondrana ireo kopia rehefa te-hanorina azy ireo ianao.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Karohy ny anaran'ny rakitra sy ny kaody</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>karohy</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Hijery rakitra</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Export daholo</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Soraty ao anaty lahatahiry nofidinao ny hazo loharano feno, miaraka amin'ny fanovana nataonao</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Tehirizo kopia</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Avereno amin'ny voalohany</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Mifidiana rakitra eo ankavia hamakiana azy</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Ity fananganana ity dia tsy mitondra ny lisitry ny loharano, manaova fanamboarana feno Voidstrap ary andramo indray</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Tsy misy ny lisitry ny loharano amin'ity fananganana ity</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Voatahiry ny kopia novaina</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} rakitra avy amin'ny Voidstrap kaody, {1} novaina kopia voatahiry</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Tsy azo novakiana ilay rakitra: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} tarehin-tsoratra{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, tany am-boalohany avy amin'ity fananganana ity</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, mampiseho ny kopian'ny fanovana nataonao</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>Ny{0} dia voatahiry ho dika mitovy, ilaina ny fananganana indray mba hampandehanana ity fanovana ity</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Ny fampiharana mandeha dia mampiasa ny kaody azy manokana. Aondrana daholo ary amboary ny lahatahiry naondrana mba hampandehanana ny fanovanao.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Avereno indray ny {0} amin'ny rakitra tany am-boalohany avy amin'ity fananganana ity?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Soraty ny tarehin-tsoratra 2 farafahakeliny mba hikaroka</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} mifanandrify amin'ny {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Tsy afaka nandeha ny fikarohana: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Misafidiana lahatahiry hanondranana ny loharano Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Naondranana rakitra {0} tany amin'ny {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>{0} rakitra naondrana. Sokafy izao ny lahatahiry?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Tsy azo naondrana ny loharano: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Tsy azo nosokafana ny lahatahiry: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Tsy azo tehirizina ilay dika: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>App Code</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Mikaroka sy manova ny rakitra loharano Voidstrap rehetra ao anatin'ny fampiharana</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Ity mod ity dia manolo ny rakitra izay nosoloan'ny mods hafa koa:
@@ -9075,26 +7871,11 @@ Ny mods mifanipaka dia mety hahatonga ny Roblox hijery na hanao fihetsika hafaha
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Kaodin'ny mod Voidstrap</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Ny rakitra mod Voidstrap tsirairay</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Mikaroka sy manova ny kaody amin'ny mod Voidstrap rehetra napetraka. Avereno avy hatrany ny fanovana voatahiry.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} rakitra manerana ny {1} mods</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Tsy misy mods Voidstrap napetraka</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Kaodin'ny mod</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Mikaroka sy manova ny kaody Voidstrap mods anao</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} voavonjy, ny mod dia mamerina izao</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>rakitra</value>
@@ -9220,9 +8001,6 @@ Avelao izany?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Tsindrio ny hafainganam-pandeha metatra</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Hazavana mihetsika</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Hamorona fanafohezana eo amin'ny birao</value>
@@ -9238,9 +8016,6 @@ Avelao izany?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Mandika ny rohy lalao</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Fanafohezana</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Hitantana</value>
@@ -9647,9 +8422,6 @@ Avelao izany?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Asehony ao amin ny mombamomba anao Discord ny isan ny mpilalao ao amin ny mpizara anao.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Soloy ny endrika, feo, modely ary rakitra lalao hafa amin ny anao manokana.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Hampiditra ZIP</value>
   </data>
@@ -9658,9 +8430,6 @@ Avelao izany?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Manampia mod, na ampidiro izay misy lahatahiry content, ExtraContent na PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Ny mod ambony kokoa ao amin ny lisitra no laharam-pahamehana. Sintony ny mod hanovana ny filaharany.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Mihatra amin</value>
@@ -10075,12 +8844,6 @@ Hametraka SteamVR izao?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Milalao na miato</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Asehoy ny vaovao momba ny lalao rehefa sokafana</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Manokatra ho azy ny tontonana vaovaon’ny lalao rehefa misokatra ny overlay.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Nosy mozika</value>
   </data>
@@ -10320,9 +9083,6 @@ Hametraka SteamVR izao?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Sokafy indray ny Voidstrap rehefa mihidy ny Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Mamerina ny Voidstrap amin'ny pejy fandraisana rehefa manidy ny Roblox ianao, fa tsy mivoaka.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL 3.0 License</value>
@@ -10666,30 +9426,6 @@ Hametraka SteamVR izao?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integrations</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Asehoy ny hetsika Roblox anao ao amin'ny Discord. Aza miditra amin'ny Discord mihitsy.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Asehoy ny anaran'ny traikefa</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Asehoy amin'ny sata misy anao ny traikefa ankehitriny.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Asehoy ny fotoana lany</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Asehoy ny halavan'ny fotoam-pivoriana.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>bokotra Ampidiro</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Avelao ny namana hanatevin-daharana ny traikefanao amin'izao fotoana izao.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion fanohanana</value>
   </data>
@@ -10788,9 +9524,6 @@ Hametraka SteamVR izao?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>avy hatrany</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Mampandeha ny mpanjifa Android Roblox amin'ny Linux x86_64 sy ARM64 amin'ny Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap tsy nahavita ny fametrahana ity toerana ity.{0}
@@ -11251,11 +9984,6 @@ Ohatra:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>Mampiasa ny fantsona shader Vulkan-ny ao amin'ny Mocktail ny RiShade nefa tsy mikitika ny shader an'ny Roblox. Tsy tohanana ny Sober.
-
-Alefa ve ny RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>Mampandeha ny ReShade ofisialy ho sosona eo ambonin'ny Roblox ny RiShade. Tsy mampiditra na inona na inona ao amin'ny mpanjifa Roblox mihitsy izy.
 
 Alefa ve ny RiShade?</value>
   </data>
@@ -11868,9 +10596,6 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Voahidy amin'ny {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Ary tsy azonay hadinoina ny namanao: ireo nanatevin-daharana anao, ary ireo niaraka taminao.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>NY ROBLOX</value>
   </data>
@@ -11879,12 +10604,6 @@ Alefa ve ny RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Ankafizo izy ireo. Miaraha amin'izy ireo. Miaraha amin'izy ireo tsy misy loha.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>SIDEKICK</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Namana roa ihany no niaina fiaraha-miasa ambony indrindra.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Milalao {0}</value>
@@ -11903,12 +10622,6 @@ Alefa ve ny RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>Ireo singa mifandraika amin'ny {0:N0}{1}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>Vidin'ny {0}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>Ireo singa mifandraika amin'ny {0}</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>STYLE AVATAR</value>

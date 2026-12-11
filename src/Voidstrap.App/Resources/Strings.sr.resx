@@ -125,17 +125,8 @@
 
 Windows ће тражити да потврдите брисање сертификата следеће. Кликните на Да да бисте завршили чишћење Roblox наставља да ради нормално.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap није било могуће аутоматски ажурирати на верзију {0}. Ажурирајте га ручно преузимањем и покретањем са веб локације.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox тренутно ради, а покретање друге инстанце ће је затворити. Да ли сте сигурни да желите да наставите са покретањем?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox можда је тренутно доле. Видите {0} за више информација.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Веза није могла да се успостави, што вероватно указује на лошу интернет везу или блокаду заштитног зида. Ако је ваша веза у реду, уверите се да ваш антивирусни програм не блокира Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Прво морате инсталирати Voidstrap пре деинсталирања.</value>
@@ -152,21 +143,9 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Повезивање са Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Инсталирање {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Инсталирање WebView2, молим сачекајте...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Почиње {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Надоградња {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Добијате најновије Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Чекају се други примери...</value>
@@ -186,14 +165,8 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Празно</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Трчите на одређеној игри</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ИД игре</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Аутоматско затварање када се игра затвори</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Симпле</value>
@@ -218,9 +191,6 @@ Windows ће тражити да потврдите брисање сертиф�
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} верзија {1} више није подржан</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} верзија {1} није признато</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} не може имати дете од {1}</value>
@@ -337,9 +307,6 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Није успело подешавање прилагођеног покретача: {0}.
  Подразумевано течно.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Није изабрана прилагођена тема.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Преименуј</value>
   </data>
@@ -399,9 +366,6 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Отворите датотеку евиденције</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Разно</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Име</value>
   </data>
@@ -448,10 +412,6 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Локација</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Локација: {0}
-Кликните за више информација</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Повезано са јавним сервером</value>
   </data>
@@ -467,23 +427,11 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Место {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0}  • Место {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} сервери су скенирани</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Освежи</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Учитајте више сервера</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Сакриј пуне сервере</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Претражите ИД града, земље или сервера</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Већина играча</value>
@@ -496,9 +444,6 @@ Windows ће тражити да потврдите брисање сертиф�
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Придружите се</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Цуррент</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Учитавање јавних сервера</value>
@@ -524,29 +469,8 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} играчи</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Пинг {0} мс, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Непознато</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Најбољи меч</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Најбољи меч</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Блокирано</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Абоут {0} мс од вас</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Лоцатед {0} сервери до сада</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} оф {1} смештени сервери</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Пребацујем вас на {0}</value>
@@ -590,9 +514,6 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Ви сте овде</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Претраживач игара</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Настави</value>
   </data>
@@ -601,9 +522,6 @@ Windows ће тражити да потврдите брисање сертиф�
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Тражи</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Тражи Roblox игрице</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Учитавање игара</value>
@@ -614,20 +532,11 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Нема сачуваних омиљених игара</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Потражите а Roblox игра по имену</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Нису пронађене игре за {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Није могуће учитати игре</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} играње</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Придружите се</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Додај Fast Flag</value>
@@ -856,17 +765,11 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap већ ради</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Можете учинити да изгледа другачије, ретро или чак исто Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Боотстраппер</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Конфигуришите друге разне прилагодљиве опције.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Прилагођавање</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Мора да буде .ицо датотека више величина са величинама од 16 до 128 пиксела. Поставите икону као „Прилагођену“ да бисте је користили.</value>
@@ -891,12 +794,6 @@ Windows ће тражити да потврдите брисање сертиф�
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Икона</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Преглед</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Изаберите како би требало да изгледа. Тамна тема се не односи на Легаци/Виста.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Стил</value>
@@ -925,9 +822,6 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Форце Roblox поновна инсталација</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Боотстраппер</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Додај ново</value>
   </data>
@@ -936,13 +830,6 @@ Windows ће тражити да потврдите брисање сертиф�
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Назад</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Злоупотреба овога може довести до нестабилности или неочекиваних ствари.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Користите са опрезом.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Неке од заставица које покушавате да увезете већ имају постављене вредности. Да ли желите да замените њихове тренутне вредности онима дефинисаним у увозу?
@@ -954,14 +841,8 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Избриши изабрано</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Управљајте својим Fast Flags. Двапут кликните на колону за уређивање.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Извоз JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Унос за '{0}' није валидан јер име може да садржи само слова, бројеве и доње црте</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Тхе JSON који сте унели изгледа да није валидно. Проверите још једном и покушајте поново.
@@ -970,25 +851,14 @@ Windows ће тражити да потврдите брисање сертиф�
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Унос за '{0}' није важеће јер име мора да почиње са ФФлаг, ДФИнт, итд</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Копирано у међуспремник.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Чини се да увозите веома велику конфигурацију. Требало би да увозите само конфигурације које у потпуности разумете. НЕМОЈТЕ слепо лепити конфигурације које су направили други људи. Ако наставите, врло је вероватно да ћете наићи на проблеме са стабилношћу и наићи на неочекиване промене.
-
-Да ли сте сигурни да желите да наставите?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Тражи</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Прикажи унапред постављене заставице</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag Едитор</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Иди назад</value>
@@ -1007,46 +877,11 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Контролишите колико конкретно Roblox параметри и карактеристике мотора су конфигурисани.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Управљајте својим Fast Flags. Користите са опрезом.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Сазнајте више о Fast Flags, шта раде ове унапред подешене поставке и како их користити.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D ексклузивни цео екран коришћењем Алт+Ентер је подразумевано омогућен.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Жељена верзија менија за излаз</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox смањује квалитет вашег приказивања у зависности од тога како је ваш екран увећан Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Очувајте квалитет рендеровања помоћу скалирања екрана</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Подесите на 0 за подразумеване вредности ако желите да користите Robloxизворни програм за откључавање брзине кадрова.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Ограничење броја кадрова</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Укључено са [тастерским пречицама]({0}). Унесите ИД групе у којој се налазите.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Сакривање ГУИ-ја</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Изабрани ће бити укључен у свим играма. [Пазите, може изазвати проблеме са осветљењем!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Пожељна технологија осветљења</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Режим рендеровања</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Погледајте информације о управљању и креирању модова.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Изаберите фонт...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Величина фонта се може подесити на картици Подешавања мотора.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Чини се да датотека коју сте изабрали није важећа датотека фонта.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Уклони примењени фонт</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Користите прилагођени фонт</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Управљајте прилагођеним Roblox модови овде.</value>
   </data>
@@ -1249,26 +1069,11 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Преведи цео Voidstrap интерфејс на било ком језику. Прво се користе изворни преводи, а преостали текст се преводи уживо.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Ауто Транслате Discord РПЦс</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Ауто-транслате Discord Rich Presence текст користећи изабрани језик.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Дозволи коришћење неподржаног Roblox језика</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Односи се само на игре покренуте из Roblox вебсите.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023. (В4 + ново корисничко сучеље)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Рендеринг анд Грапхицс</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Кориснички интерфејс и распоред</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Дозволи Voidstrap управљати Fast Flags</value>
@@ -1278,15 +1083,6 @@ Windows ће тражити да потврдите брисање сертиф�
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Квалитет анти-алиасинга (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Онемогућите ефекте накнадне обраде</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Онемогућите насловну траку преко целог екрана</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Спречава да се приказује кад год померите миш на врх екрана.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Квалитет текстуре</value>
@@ -1303,41 +1099,12 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>3. ниво (највиши)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Онемогућите сенке плејера</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Величина фонта</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Подразумевана вредност је 1. Подесите ако користите прилагођени фонт.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Онемогућите текстуре терена</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Онемогућите кретање траве</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap није у могућности да преузме Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox није могуће преузети у овом тренутку. Молимо прочитајте следећу страницу помоћи за више информација: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Увези из датотеке</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, ТКСТ и Маркдовн датотеке</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Унос за '{0}' није важеће јер вредност мора бити логички (или 'тачно' или 'нетачно')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Унос за '{0}' није важеће јер вредност мора бити број</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>За ово покретање неће бити записана датотека евиденције јер Voidstrap не може да пише у фасциклу на адреси '{0}'</value>
@@ -1350,9 +1117,6 @@ Windows ће тражити да потврдите брисање сертиф�
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Систем Дефаулт</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Унос за '{0}' није важеће јер филтер места није правилно форматиран.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap Инсталлер</value>
@@ -1378,12 +1142,6 @@ Windows ће тражити да потврдите брисање сертиф�
 
 Овај процес инсталације ће бити брз и једноставан, а ви ћете моћи да конфигуришете било који од њих Voidstrap'с подешавања након инсталације.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Кликните на „Даље“ да бисте наставили.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Покушавате да инсталирате верзију {0} оф Voidstrap, али најновија доступна верзија је {1}. Да ли желите да га преузмете?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Изаберите где желите да инсталирате</value>
@@ -1444,18 +1202,6 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Покрени Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Конфигуришите подешавања</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Имате проблем?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Погледајте Вики за помоћ</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Тренутно немате WebView2 рунтиме инсталиран. Неки Roblox функције неће радити исправно без њега, као што је десктоп апликација. Да ли желите да га преузмете сада?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap није могао да направи пречице за радну површину и мени Старт. Покушајте да их креирате касније кроз подешавања.</value>
   </data>
@@ -1464,9 +1210,6 @@ Roblox ће се инсталирати када га покренете са Vo
 
 Ако није, онда молимо пријавите овај изузетак одржаваоцима ове виљушке. НЕМОЈТЕ пријавити ово Voidstrap'с GitHub проблема, јер је ово незванична верзија.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Ово су опште пречице које отварају мени за покретање са више опција. Пречице за одређене функције могу се креирати касније у подешавањима.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Конфигуришите како Voidstrap може се лако покренути.</value>
@@ -1508,9 +1251,6 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Преводиоци</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Имате несачуване промене. Да ли сте сигурни да желите да затворите без чувања?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Верзија од Voidstrap коју сте покренули је старија од верзије коју сте тренутно инсталирали.
 Могу се појавити проблеми и ваша подешавања могу бити промењена. Препоручује се поновна инсталација.
@@ -1518,14 +1258,6 @@ Roblox ће се инсталирати када га покренете са Vo
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox није успео да се покрене.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox се срушио.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>За информације о томе зашто се то може десити и како се то може решити, прочитајте [овај чланак помоћи]({0}).
-
-Проверите да ли Roblox ради са [оригиналним покретачем]({1}). Ако није, онда ово није а Voidstrap питање. Ако јесте, погледајте чланак помоћи.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Није могуће учитати податке због мрежне грешке.</value>
@@ -1536,39 +1268,17 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap присталице</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Ово су људи који су подржали Voidstrap преко Ко-фи. Велико хвала свима овде!
-Свака особа овде је рангирана према укупном обећању.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Ваша подешавања нису могла да се учитају. Они су враћени на подразумевану конфигурацију.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Твоје Fast Flags није могао да се учита. Они су враћени на подразумевану конфигурацију.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Историја игре</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Поново се придружите</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Ваша тренутна игра се неће приказати на вашем Discord присуство јер је дошло до грешке при учитавању информација о игри.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Ваших последњих 5 дана историје игара. Неки сервери можда више нису доступни.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Није могуће поставити упит за локацију сервера. Можда се пребрзо придружујете игрицама.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Покушајте поново касније.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>За ово лансирање, Roblox неће бити проверене за надоградње, а промене у модовима неће бити примењене.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Јер Roblox треба инсталирати или надоградити, Voidstrap не може наставити.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap је раније инсталиран на ову локацију и још увек је присутан, међутим инсталатер не може да препише стари извршни фајл. 
@@ -1611,24 +1321,6 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap није у стању да пише на Windows Регистри. Антивирус вероватно омета и изазива проблеме. Проверите да не постоји ништа што би ограничавало Voidstrap'с оператион.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Месечно</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Једнократно</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Конфигуришите опције везане за Voidstrapсамог понашања.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Омогући слање аналитике на Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Анонимно је и ништа зло, обећавам. За увид у шта Voidstrap сакупља и зашто, види Voidstrap'с [политика приватности]({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Аналитика</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Вратите све на подразумеване вредности</value>
   </data>
@@ -1653,10 +1345,6 @@ Roblox ће се инсталирати када га покренете са Vo
     <value>Инсталирај</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Придружите се нашем дискорд серверу</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Иконе</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag Резервне копије</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Сачувајте и учитајте брзе резервне копије са ознаком.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag Едитор</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Сачувајте тренутне заставице</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>ФФлаг Бацкупс</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Учитај</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Отказивање Roblox надоградити.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Блоксхаде подршка</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>За оптималне перформансе потребна је подржана графичка картица.
-Ова функција је неопходна за правилно функционисање сејдера.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Канал</value>
@@ -1707,12 +1373,6 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Цустом</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap покушао да надогради Roblox али не може јер Roblox'с фајлови су и даље у употреби.
-
-Затворите све апликације које можда користите Roblox'с датотеке и поново покрените.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Зип архива</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Roblox ће се инсталирати када га покренете са Vo
     <value>Извоз</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Извезите дијагностичке податке</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Прикупите информације које се могу отпремити на мрежи да бисте решили проблем који имате.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap конфигурацију</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Све Voidstrap трупаца</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Нешто вероватно спречава Voidstrap од повезивања на интернет.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Временско ограничење везе је истекло, што може указивати на лошу интернет везу или блокирање заштитног зида.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Промените подешавања за примену и инсталацију за Roblox &amp; Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Канал</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Изаберите канал за имплементацију. Не мењајте се осим ако не знате шта радите.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Версион</value>
@@ -1756,146 +1390,14 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>ВерсионГуид</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox надоградње</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Када је онемогућен Roblox клијент неће надоградити на новију верзију.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Преузимање</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Статус преузимања Боотстраппер-а</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Промените стринг за преузимање. {0} је назив пакета, {1} је преузета величина пакета и {2} је укупна величина пакета.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Онемогући Roblox телеметрија</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Имајте на уму да ово онемогућава само неке од Roblox телеметрија.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Прелоад</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Претходно учитава већину текстура и фонтова (Упозорење: може повећати време учитавања!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Вишеслојна одећа</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Спречите вишеслојну одећу да се приказује на аватарима других играча.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>ДаркМоде</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Активира Роблок-ов рани приступ ДаркМоде</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Телеметрија</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>ДаркМоде</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Прелоад</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Слојевито</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Цхроме кориснички интерфејс</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Када је онемогућен Roblox користиће стару горњу шипку.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Обриши тренутне ФФлагове</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Овај канал је застарео и вероватно се више не ажурира. Користите други канал.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Канал на којем сте тренутно ({0}) је застарео и изгледа да више не прима ажурирања.\n
-Да ли желите да пређете на подразумевани канал ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Акција аутоматске промене канала</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox или Voidstrap може покушати да промени жељени канал.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Промени аутоматски</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Увек брзи</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Никад се не мењај</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Отклањање грешака</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox Мени</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Деблоат Roblox мени са прилагођеним прекидачима</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Деплоимент</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>ВР прекидач</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Дугме за повратне информације</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Бирач језика</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Хаптичко дугме</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Капац за број кадрова</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Цхат превод</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Омогућава да се онемогући пребацивање ВР режима.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Сакрива дугме за слање повратних информација о квалитету превода.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Онемогућава функције додирне повратне информације, као што су вибрације за контролере.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox покушава да подеси ваш канал на {0}, међутим ваш тренутни жељени канал јесте {1}.
-
-Да ли желите да промените свој жељени канал на {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Уклања FPS унапред подешене поставке из менија.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Омогућава играчима да онемогуће превод интерфејса.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Онемогућава аутоматски превод порука ћаскања.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Држава заставе</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Прикажи вредности наведених заставица током времена извршавања. Свака застава је одвојена зарезом.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Студио</value>
@@ -1921,20 +1423,8 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="Common.Time" xml:space="preserve">
     <value>Време</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Верзија хеш</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Форце Voidstrap да преузмете верзију са одређеног хеша. Немојте се мењати ако немате појма шта ово ради.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Сачувај и покрени</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Пинг бреакдовн</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Шаље детаљне информације о пингу на Roblox конзола.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Покретање није успело због несталог клијента.
@@ -1943,26 +1433,8 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Дневници играча</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Наведени канал или не постоји или је приватан</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Канал на којем сте тренутно ({0}) је сада забрањено за јавну употребу. Сада ћете бити на подразумеваном каналу ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Преузимање најновијих информација о примени, сачекајте...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Порука</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Дневници порука</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Приказује недавно послане поруке од стране играча.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Блоксхаде подршка је потребна за схадере.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Хвала вам што користите Блоксхаде са Voidstrap</value>
@@ -1991,12 +1463,6 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Најновија ажурирања и најаве</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Учитавање вести...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Детаљи вести</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Roblox ће се инсталирати када га покренете са Vo
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Онемогућено</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Користите Sober подразумевано оставља поставку испод Sober'с цонтрол. Уклањањем замене враћа се вредност која Voidstrap направљена резервна копија.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Заврши Sober'с прво покретање пре подешавања замени, а затим затвори Sober пре него што их промените. Сачуване промене се примењују следећи пут Sober почиње.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Сесија и активност</value>
@@ -2038,18 +1498,6 @@ Roblox ће се инсталирати када га покренете са Vo
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Затвара се Sober након остављања искуства.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Летс Sober објави активност игре кроз Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord дугме за придруживање</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Летс Sober укључите дугме за придруживање Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>ГамеМоде интеграција</value>
@@ -2083,12 +1531,6 @@ Roblox ће се инсталирати када га покренете са Vo
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Перформансе</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Индикатор локације сервера</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Сховс Soberиндикатор локације сервера током играња.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Режим додира</value>
@@ -2171,9 +1613,6 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Уклони позадину</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Изаберите тему која се користи у сваком Voidstrap прозор.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Прилагодите</value>
   </data>
@@ -2253,9 +1692,6 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Ресторе</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Освежи</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Читање Windows мрежни адаптери...</value>
   </data>
@@ -2312,9 +1748,6 @@ Roblox ће се инсталирати када га покренете са Vo
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Користите важеће име пречице без косих црта или резервисаних имена датотека.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Пречица са овим именом већ постоји. Изаберите друго име.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Изаберите икону пречице</value>
@@ -2576,7 +2009,6 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Величина датотеке заставице је неважећа</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Датотека заставице се променила док се читала</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Унос заставице је превелик</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Извезено {flags.Count} заставе да {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Извоз је завршен</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Грешка при извозу заставица:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Екпорт Еррор</value></data>
@@ -2655,12 +2087,6 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Непознато</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Онлине</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Оффлине</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Проверено: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Игра</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Подместо</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Пронађите друга места у овом искуству.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Учитајте подместа</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Креатор мора да дозволи директно спајање. Нека подместа захтевају телепорт у игри.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Унесите ИД игре да бисте аутоматски учитали њена подместа.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Поново отворите ову картицу да бисте покушали поново.</value></data>
@@ -2825,12 +2250,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Испод странице</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Виртуелни дисплеј од 240 Хз</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Пресликава главни екран док Roblox покреће и обнавља када Roblox затвара. Физички екран задржава сопствену границу освежавања.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Нативе Лангуаге</value>
   </data>
@@ -2872,15 +2291,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Напред</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>ХОМЕ</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>БИБЛИОТЕКА</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>ВЕСТИ</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Проверите ажурирања</value>
@@ -2998,9 +2408,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Изаберите шта Сачувај и покрени треба да почне.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Скочите на било коју страницу или подешавање.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Странице за претрагу и подешавања</value>
@@ -3431,9 +2838,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Учитај више</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Назад на мод пакете</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>би</value>
   </data>
@@ -3445,9 +2849,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Примени на Моје модификације</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Пријавите се за Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Пријавите се за Флеасион</value>
@@ -3470,14 +2871,8 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Ми Модс</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Додајте мод</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Освежите листу</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Отворите фасциклу библиотеке модова</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Тражи модове...</value>
@@ -3485,23 +2880,14 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Адд Мод</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Више мод акција</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Отворите библиотеку</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>ИЛИ</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Превуците мод да бисте променили редослед примене</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Омогућите или онемогућите овај мод</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ИД:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Погледајте овај пакет модова</value>
@@ -3557,9 +2943,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Дисплаи</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Боја екрана</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Сатуратион</value>
   </data>
@@ -3574,9 +2957,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Негативно је хладније, позитивно је топлије.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Заглађивање и оквири</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Анти алиасинг</value>
@@ -3617,15 +2997,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Промени боју екрана тако да се боје лакше разликују</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Протанопија (црвена/зелена)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Деутеранопија (црвена/зелена)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>тританопија (плаво/жуто)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Снага</value>
   </data>
@@ -3634,9 +3005,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Показује шта људи слепи за боје виде уместо да то исправља.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>У алатима за игре</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Сат</value>
@@ -3968,12 +3336,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Чисто</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Контроле ресурса</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Сигурно планирање и контроле меморије за Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU лимит</value>
   </data>
@@ -3985,12 +3347,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Одредите приоритете Roblox док је фокусиран</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Коришћење позадинских ресурса</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Задржи Roblox и Voidstrap лакши када нису активни</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Смањите ресурсе када Roblox није фокусиран</value>
@@ -4111,12 +3467,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Како је Roblox прозор игре испуњава ваш екран</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Преклапања су скривена у ексклузивном целом екрану</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Твоје Windows курсор миша и сваки прекривач су скривени</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Потребе XWayland на Linux</value>
@@ -4289,12 +3639,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Додај у Стеам</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Промена налога</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Креирајте, направите резервну копију и пребаците се Roblox рачуни.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Погледајте игре које сте недавно играли.</value>
   </data>
@@ -4345,9 +3689,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Отвара се придруживање игри из вашег претраживача Roblox директно и покретање из Voidstrap затвори га једном Roblox почиње. Прекривачи и сваки други у игри Voidstrap функција престаје да ради.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Дисплеј и резолуција</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Идентификовати</value>
@@ -4736,9 +4077,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Вратите сва подешавања на подразумевана.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Датотека поставки</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Закључај датотеку подешавања</value>
   </data>
@@ -4903,30 +4241,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Најновије Roblox Вести</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Види сваки Roblox најава</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Истражите све вести</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Ново у каталогу</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Погледајте сваку нову ставку на Roblox каталог</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Види више</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Учитавање нових ставки каталога...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Тренутно нема нових артикала из каталога.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Ограничено</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Настави са играњем</value>
@@ -5141,48 +4455,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Место</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox Аццоунт Свитцхер</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Пријављен као</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Додајте овај налог</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Одјави се</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Претражите сачуване налоге по имену, белешци или ИД-у корисника</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Увези помоћу колачића</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Увезите налог из његовог колачића .РОБЛОСЕЦУРИТИ</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Налепите пуну вредност .РОБЛОСЕЦУРИТИ, налепите само колачиће које поседујете.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|УПОЗОРЕЊЕ: НЕ ДЕЛИ ОВО...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>ЦУРРЕНТ</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Додајте белешку</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Свитцх</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Копирајте ИД корисника</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Уклони сачувани налог</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>РоРевиев</value>
   </data>
@@ -5354,9 +4626,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Отворите Едитор</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Уредите у другом програму. Чување тамо ажурира овај прозор.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Лаунцхер</value>
   </data>
@@ -5501,17 +4770,11 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>РАТИНГ</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Жанр</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Макс играча</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Посете</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Цреатед</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Ажурирано</value>
@@ -5584,9 +4847,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Покрените игру одмах или направите пречицу на радној површини за вишекратну употребу</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Одредиште</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Користите ИД места из Roblox игра URL.</value>
@@ -5819,9 +5079,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Претражујте по имену игре, креатору или ИД-у места...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Преузимања</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Инсталиран</value>
   </data>
@@ -5846,9 +5103,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Аддонс</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Флеасион, отворите у Екстензијама</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, отворите у Екстензијама</value>
   </data>
@@ -5866,33 +5120,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Провери датотеке</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Моја унапред подешена</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Увезите унапред подешену вредност</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Извезите ово унапред подешено</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Увоз а ReShade ини</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Избришите изабрано унапред подешено</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Именујте овај изглед да бисте га сачували</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Искључите све</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Једноставна, али напредна Блокстрап виљушка.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Хвала ти, Ерик</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Главни сарадници</value>
@@ -6113,14 +5340,8 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Активан</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Величина сервера</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Ћаскање</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Ћаскања</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Учитавање ваших ћаскања</value>
@@ -6133,9 +5354,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Ново Voidstrap ажурирања и најаве ће се појавити овде</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Прочитајте више</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Раније</value>
@@ -6290,15 +5508,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Нацрт</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Додатне странице груписане под Више на бочној траци.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Уреди Robloxје сопствени у подешавањима игре.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Читај Voidstrap вести, ажурирања и постови на форуму.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Пружа информације о ФФлагс функцијама.</value>
   </data>
@@ -6319,9 +5528,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Издања, извор и проблеми.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Извештај о резервној копији</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Аппли Фром</value>
@@ -6358,15 +5564,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Преузмите ЦСВ</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>сортирај:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Филтер:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>лево:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Искуства претраживања</value>
@@ -6685,9 +5882,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Режим превлачења екрана уживо</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Превуците било коју преклапајућу картицу директно преко прозора игре. Притисните Есц или кликните Готово када завршите.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Магнетиц Снап</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Цроссхаир</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>ФрамеГен ХУД</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Доцк Панелс</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Доцк ивица екрана</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Одаберите да ли се прикључна станица за сесију увлачи са дна или врха игре.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Дно</value>
@@ -6841,9 +6029,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Централни јаз</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Боја кончанице</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Хоризонтално померање центра</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Рецентер Цроссхаир</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Прикажи ХУД за генерисање оквира</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Приказује реално време FPS, генерисани оквири и телеметрија мотора у игри.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Користите прилагођену позицију ХУД-а</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Омогућава постављање оквира за телеметрију за генерисање оквира било где на екрану.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Управљајте сачуваним позицијама и стањима пин-ова за сваки прозор алата који се отвара са прикључне станице за сесију.</value>
@@ -7231,9 +6404,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Прилагођена тастатура ВАВ</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Изаберите прилагођену .вав аудио датотеку за кликове на тастере</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Јачина звука тастатуре</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Прилагођени миш ВАВ</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Изаберите прилагођену .вав аудио датотеку за кликове мишем</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Јачина звука миша</value>
@@ -7291,12 +6458,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Креирајте, прилагодите и уредите прилагођене теме за преклапање тастера.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Тема и изглед</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Опције екрана и звука</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Нев Кеистрокес Тхеме</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Контроле теме</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Сирова JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Аппли Рав JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Боје и четке</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Позадина кључа (подразумевано)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Позадина тастера (притиснута)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Боја кључног текста (подразумевано)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Боја текста тастера (притиснута)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Боја ЦПС бројача (подразумевано)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>ЦПС бројач у боји (притиснут)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Боја ивице тастера</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Боја сјаја/акцента</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Геометрија и сјај</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Геометрија</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Бордер Тхицкнесс</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Цорнер Радиус</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Радијус сјаја</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Глов Опацити</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Ефекти и типографија</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Позадина стакло / акрил</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Притисните Скуасх Сцале</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Фонт Фамили</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Тежина фонта</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Интерактивни преглед уживо</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Кликните на било који тастер или користите Тест Секуенце да прегледате анимације и звук</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Тест Секуенце</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Врати</value>
@@ -7392,9 +6478,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Користите системски нагласак</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>АКЦЕНТ</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Назив теме не може бити празан.</value>
@@ -7423,23 +6506,8 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Тема са тим именом већ постоји или је име неважеће.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Прилагођене слике</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Кључна позадинска слика</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Притиснута слика кључа</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Имаге Стретцх</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Прозирност слике</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Формат Цоде</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Додајте датотеку слике</value>
@@ -7447,59 +6515,14 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Отворите фасциклу</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Уметни исечак</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Јасно</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Валид JSON код</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Синтаксичка грешка</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Тхеме Цоде</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Кеицап Цустомизер</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Кеицап</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Кеицап Имаге</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Притиснута тастатура Слика</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Ширина</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Висина</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Цорнер Радиус</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Цустом Лабел</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Сакриј ознаку</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Језик</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Код је успешно анализиран</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Синтаксичка грешка у коду</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Примени код</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade В2 Релеасе!</value>
@@ -7521,42 +6544,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Отворите у додацима</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA ДЛСС</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Користи NVIDIA ДЛСС на РТКС графичким картицама. Прво преузимање је око 170 МБ.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Преузимање ДЛСС датотека, ово може потрајати минут...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>ДЛСС је инсталиран. Учитава се следећи пут RiShade почиње.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>ДЛСС је уклоњен.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>ДЛСС није могао да се промени: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>ДЛСС треба ан NVIDIA РТКС графичка картица.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox рунтиме</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Одаберите како Voidstrap трчи Roblox на Linux. Можете се пребацити у било ком тренутку са Roblox мени верзија.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober и Vinegar (препоручено)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober плаис тхе Android верзија Roblox и Vinegar трчи Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary покреће тхе macOS верзије Roblox и Roblox Studio. Ново је и још увек експериментално.</value>
@@ -7710,14 +6697,8 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Није могуће креирати датотеку подршке: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>ПРИВАТНИ СЕРВЕРИ</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Приватни сервери</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Сваки приватни сервер који поседујете или на који сте позвани, сортиран по игрици.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Учитавање ваших приватних сервера</value>
@@ -7766,26 +6747,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Сервери: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>АИ модел дубине</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Преузимање модела дубине: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Модел дубине је спреман. Следећи пут се користи Roblox почиње.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Није могуће преузети модел дубине: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Укључите РиДептх за RiShade? То је АИ модел дубине направљен за Roblox, а ефекти којима је потребна дубина, као што су амбијентална оклузија, дубина поља и рефлексије, изгледају много боље са њим.
-
-Преузима се {0} МБ. Ако одбијете, користи се уграђена процена. Ово можете променити касније на RiShade страница.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Користи РиДептх за прецизније ефекте дубине. Примењује се следећи пут Roblox почиње.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Звук</value>
@@ -7961,9 +6922,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Студио додаци|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Назад на додатке</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Отворите у продавници за креаторе</value>
   </data>
@@ -7984,21 +6942,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Максимизирајте</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Пресет</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Нема унапред подешених поставки у RiShade фолдер за унапред подешене поставке.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Пресет је примењен.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Пресет је сачуван. Примењује се следећи пут RiShade почиње.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Ово унапред подешено није било могуће изабрати.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Управљање налогом</value>
@@ -8177,20 +7120,11 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Нема инсталираних мапа</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Тастер за преклапање</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Отвара и затвара ReShade мени док играте. Кликните на поље, а затим притисните тастер.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Притисните тастер, Есц се поништава</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} већ користи друга апликација.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Спасен, тхе ReShade мени се сада отвара са {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Додатак за објављивање</value>
@@ -8303,12 +7237,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Објављивање није успело: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>„Контрола своје љубоморе чини да схватите да туђе светло не пригушује ваше.</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Мииамото Мусасхи</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Замените иконе</value>
   </data>
@@ -8357,35 +7285,11 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Готово</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Ваша графичка картица је преслаба за покретање RiShade глатко. Да ли желите да укључите ReShade режим перформанси? Ефекти раде брже и можете га искључити у било ком тренутку у ReShade преклапање.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Повежите АИ</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Нека било која АИ апликација која подржава МЦП чита и уређује ово у реалном времену</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Повежите било коју АИ апликацију која подржава МЦП, као што је Цурсор, ВС Цоде, Виндсурф или ЛМ Студио, тако да може да чита и уређује Voidstrap уредници у реалном времену.
-
-Додајте овај сервер у МЦП подешавања у вашој АИ апликацији:
-
-{0}
-
-Задржи Voidstrap а едитор отворен док АИ ради. Његове промене се одмах приказују у прегледу и записују се на диск само када се сачува.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Повежите било коју АИ апликацију која подржава МЦП, као што је Цурсор, ВС Цоде, Виндсурф или ЛМ Студио, тако да може да чита и уређује Voidstrap уредници у реалном времену.
-
-Додајте овај сервер у МЦП подешавања у вашој АИ апликацији (већ копирано у ваш међуспремник):
-
-{0}
-
-Задржи Voidstrap а едитор отворен док АИ ради. Његове промене се одмах приказују у прегледу и записују се на диск само када се сачува.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Повежите се са {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Одаберите на коју АИ апликацију да се повежете Voidstrap</value>
@@ -8598,9 +7502,6 @@ Voidstrap модови могу променити како Voidstrap ради �
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Инсталирани модови</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Овај мод је укључен, али се није учитао. Погледајте проблеме у наставку.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Недавни проблеми</value>
   </data>
@@ -8672,9 +7573,6 @@ Voidstrap модови могу променити како Voidstrap ради �
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Сачувано {0}/{1} и поново учитани модови.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Несачуване промене</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Активни мод панели</value>
@@ -8770,9 +7668,6 @@ Voidstrap модови могу променити како Voidstrap ради �
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Ниједан мод не одговара вашој претрази.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>од @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Инсталирај</value>
@@ -8939,9 +7834,6 @@ Voidstrap проверава сваку датотеку у односу на б
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Веб локације које контактира</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Фајлови</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Укључи</value>
   </data>
@@ -8957,104 +7849,8 @@ Voidstrap проверава сваку датотеку у односу на б
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Користи ваше Roblox налог (само за читање, никада не види вашу пријаву)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap Апп Цоде</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Сваки Voidstrap изворни фајл</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Прегледајте сваку фасциклу и датотеку Voidstrap код. Измене се чувају као копија под вашим Voidstrap фолдер података, покренута апликација се никада не мења и никада не пада након уређивања, а копије се извозе заједно када желите да их направите.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Претражите називе датотека и код</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Тражи</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Прегледајте датотеке</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Извези све</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Напишите комплетно стабло извора, са вашим изменама, у фасциклу коју одаберете</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Сачувај копију</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Ресетујте на оригинал</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Изаберите датотеку са леве стране да бисте је прочитали</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Ова верзија не садржи изворну листу, покрените пуну верзију Voidstrap и покушајте поново</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Листа извора није доступна у овој верзији</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Измењена копија је сачувана</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} датотеке из Voidstrap код, {1} уређене копије сачуване</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Датотека није могла да се прочита: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} ликова{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, оригинал из ове градње</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, приказује вашу уређену копију</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0}  сачувана као уређена копија, потребна је реконструкција да би се покренула ова промена</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Покренута апликација наставља да користи сопствени код. Извезите све и направите извезени фолдер да бисте покренули уређивање.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Ресетуј {0} назад на оригиналну датотеку из ове верзије?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Унесите најмање 2 знака за претрагу</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} одговара за {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Претрага није могла да се покрене: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Изаберите фасциклу за извоз Voidstrap извор у</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Извезено {0} датотеке за {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Извезено {0} датотеке. Отворите фасциклу сада?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Извор није могао да се извезе: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Није могуће отворити фолдер: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Није могуће сачувати копију: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Апп Цоде</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Прегледајте и уредите сваки Voidstrap изворну датотеку унутар апликације</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Овај мод замењује датотеке које други омогућени модови такође замењују:
@@ -9075,26 +7871,11 @@ Voidstrap проверава сваку датотеку у односу на б
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap Мод Цоде</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Сваки Voidstrap мод фајл</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Прегледајте и уредите код сваког инсталираног Voidstrap мод. Сачуване промене одмах поново учитавају мод.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} датотеке преко {1} модс</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>бр Voidstrap модови су још инсталирани</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Мод Цоде</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Прегледајте и уредите свој код Voidstrap модс</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} сачуван, мод се сада поново учитава</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Филе</value>
@@ -9220,9 +8001,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Кликните на мерач брзине</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Анимирани сјај</value>
-  </data>
 
 <data name="Library.CreateShortcut" xml:space="preserve">
   <value>Направи пречицу на радној површини</value>
@@ -9238,9 +8016,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
 </data>
 <data name="Library.CopyGameLink" xml:space="preserve">
   <value>Копирај везу игре</value>
-</data>
-<data name="Library.Shortcut" xml:space="preserve">
-  <value>Пречица</value>
 </data>
 <data name="Library.Manage" xml:space="preserve">
   <value>Управљај</value>
@@ -9647,9 +8422,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Приказује на твом Discord профилу колико је играча на твом серверу.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Замени текстуре, звукове, моделе и друге датотеке игре својим.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Увези ZIP</value>
   </data>
@@ -9658,9 +8430,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Додај мод или увези мод који садржи фасцикле content, ExtraContent или PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Модови више на листи имају предност. Превуци мод да промениш редослед.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Примењује се на</value>
@@ -10075,12 +8844,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Пусти или паузирај</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Прикажи вести игре при отварању</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Аутоматски отвара панел са вестима игре када се преклоп отвори.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Музичко острво</value>
   </data>
@@ -10320,9 +9083,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Поново отвори Voidstrap након затварања Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Враћа Voidstrap на почетну страницу када затворите Roblox, уместо да изађе.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL лиценца 3.0</value>
@@ -10666,30 +9426,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Интегратионс</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Дисцорд Рицх Пресенце</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Покажите своју Роблок активност у Дисцорд-у. Никада се не пријављује у Дисцорд.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Прикажи назив искуства</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Прикажите тренутно искуство у свом статусу.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Прикажи протекло време</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Прикажите колико дуго је сесија трајала.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Дугме за придруживање</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Дозволите пријатељима да се придруже вашем тренутном искуству.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Флеасион суппорт</value>
   </data>
@@ -10788,9 +9524,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Одмах</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Покреће КСПХ1Кс КСПХ3Кс клијент на КСПХ4Кс КСПХ2Кс и КСПХ5Кс до КСПХ0Кс</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Воидстрап није могао да заврши инсталацију на овој локацији.
@@ -11253,11 +9986,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade користи свој Vulkan цевовод шејдера у Mocktail-у без мењања Roblox шејдера. Sober није подржан.
-
-Омогућити RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade покреће званични ReShade као слој преко Roblox-а. Никада ништа не убацује у Roblox клијент.
 
 Омогућити RiShade?</value>
   </data>
@@ -11870,9 +10598,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Откључано на {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>И не можемо заборавити ваше пријатеље: оне којима сте се придружили, и оне који су вам се придружили.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ВАШ РОБЛОКС</value>
   </data>
@@ -11881,12 +10606,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Негујте их. Забавите се са њима. Придружите им се без обзира.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>СИДЕКИЦК</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Само два другара доживљавају врхунски тимски рад.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Игра се {0}</value>
@@ -11905,12 +10624,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} порука</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} ћаскање</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} ћаскања</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>АВАТАР СТИЛ</value>

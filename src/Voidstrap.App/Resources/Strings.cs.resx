@@ -125,17 +125,8 @@
 
 Windows Vás dále požádá o potvrzení odstranění certifikátu. Klikněte na Yes, abyste dokončili čištění a Roblox nadále fungoval normálně.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap nebyl schopen se automaticky aktualizovat na verzi {0}. Prosím aktualizujte ručně stažením a spuštěním z webové stránky.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox už běží, a spouštění další objektů se roblox zavře. Opravdu chcete pokračovat se spuštění?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox může být právě teď mimo provoz. Další informace viz {0}.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Nelze navázat připojení, což pravděpodobně naznačuje špatné připojení k internetu nebo firewall block. Pokud je připojení v pořádku, ujistěte se, že váš antivirus neblokuje Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>První si musíš nainstalovat Voidstrap než odinstaluješ.</value>
@@ -152,21 +143,9 @@ Windows Vás dále požádá o potvrzení odstranění certifikátu. Klikněte n
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Připojování do Robloxu...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Instaluje se {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Instaluje se WebView2, vyčkejte prosím...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Startuje se {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Aktualizuje se {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Získávání nejnovější verze Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Čeká se na ostatní objekty...</value>
@@ -180,14 +159,8 @@ Windows Vás dále požádá o potvrzení odstranění certifikátu. Klikněte n
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Prázdný</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Spustit v konkrétní hře</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ID hry</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Automaticky zavřít při ukončení hry</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Jednoduchý</value>
@@ -209,9 +182,6 @@ Windows Vás dále požádá o potvrzení odstranění certifikátu. Klikněte n
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Verze {0} {1} již není podporována</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Verze {0} {1} není rozpoznána</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} nemůže mít potomka {1}</value>
@@ -328,9 +298,6 @@ Windows Vás dále požádá o potvrzení odstranění certifikátu. Klikněte n
     <value>Nepodařilo se nastavit vlastní bootstrapper: {0}.
  Vrácení na Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Není vybrán žádný vlastní motiv.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Přejmenovat</value>
   </data>
@@ -384,9 +351,6 @@ Windows Vás dále požádá o potvrzení odstranění certifikátu. Klikněte n
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Otevřít soubor log</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Rozmanitý</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Jméno</value>
   </data>
@@ -430,10 +394,6 @@ Windows Vás dále požádá o potvrzení odstranění certifikátu. Klikněte n
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Lokace</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Lokace: {0}
-Klikněte pro více informací</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Připojeno k veřejnému serveru</value>
   </data>
@@ -449,23 +409,11 @@ Klikněte pro více informací</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Místo {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0}  •  Místo {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Prohledáno serverů: {0}</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Obnovit</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Načíst další servery</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Skrýt plné servery</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Hledat město, zemi nebo ID serveru</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Nejvíce hráčů</value>
@@ -478,9 +426,6 @@ Klikněte pro více informací</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Připojit se</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Aktuální</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Načítání veřejných serverů</value>
@@ -506,26 +451,8 @@ Klikněte pro více informací</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>Hráčů: {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Neznámé</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Nejlepší shoda</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Nejlepší shoda</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Blokováno</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Asi {0} ms od vás</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Zatím nalezeno serverů: {0}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>Nalezeno {0} z {1} serverů</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Přesouvání na {0}</value>
@@ -569,9 +496,6 @@ Klikněte pro více informací</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Jste tady</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Prohlížeč her</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Pokračovat</value>
   </data>
@@ -580,9 +504,6 @@ Klikněte pro více informací</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Hledat</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Hledat hry Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Načítání her</value>
@@ -593,20 +514,11 @@ Klikněte pro více informací</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Nejsou uloženy žádné oblíbené hry</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Vyhledejte hru Roblox podle názvu</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Pro {0} nebyly nalezeny žádné hry</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Hry se nepodařilo načíst</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>Hraje: {0}</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Připojit se</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Přidat Fast Flag</value>
@@ -787,14 +699,8 @@ Chcete nainstalovanou verzi aktualizovat?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap již běží</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Můžete tomu změnit vzhled, aby to vypadalo jinak, retro, nebo prostě jako Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Konfigurovat jiné různé nastavení.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Přizpůsobení</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Musí být multi-size .ico soubor s velikostí 16px do 128px. Nastav ikonu jako "Přizpůsobit" aby se použili.</value>
@@ -819,12 +725,6 @@ Chcete nainstalovanou verzi aktualizovat?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Ikona</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Náhled</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Vybrat jak by to mělo vypadat. Tmavé téma se neaplikuje na Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Styl</value>
@@ -862,13 +762,6 @@ Chcete nainstalovanou verzi aktualizovat?</value>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Zpět</value>
   </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Zneužití toho se může vést k nestabilitě nebo něčemu neočekávanému.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Použijte s pozorností.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Některé vlajky, které se pokoušíte importovat už mají danou hodnotu. Chcete je přepsat těmi definovanými v importu?
 
@@ -879,14 +772,8 @@ Jsou tu {0} konfliktních vlajkových definicí:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Smazat vybrané</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Spravuj své vlastní Fast Flags. Pro úpravu dvakrát klikni na sloupec.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Exportovat JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Záznam pro '{0}' není platný, protože název může obsahovat pouze písmena, čísla a podtržítka</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Ten JSON, který jste vložili není platný. Zkontrolujte ho a zkuste to znovu.
@@ -895,25 +782,14 @@ Více informací:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Záznam pro '{0}' není platný, protože název musí začínat FFlag, DFInt atd</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Kopírováno do schránky.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Vypadá, že se pokoušíte importovat velmi velkou konfiguraci. Měli by jste jen importovat konfigurace, kterým plně rozumíte. Slepě nevkládejte konfigurace udělané ostatními. Pokud budete pokračovat, velmi pravděpodobně skončíte s problémy stability a setkáte se s nečekanými změnami.
-
-Jste si jisti, že chcete pokračovat?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Hledat</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Ukázat přednastavené vlajky</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Rychlý editor příznaků</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Jít zpět</value>
@@ -932,46 +808,11 @@ NEPOUŽÍVEJTE tohle aby jste importovali velké "Fast flags" listy udělané os
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Kontrolujte, jak jsou nakonfigurovány konkrétní parametry a funkce motoru Roblox.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Spravujte své vlastní Fast Flags. Používejte s opatrností.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Zjistěte více o Fast Flags, k čemu tyto předvolby slouží a jak se používá.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Exkluzivní celá obrazovka Direct3D pomocí Alt+Enter je ve výchozím nastavení zapnutá.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Vybraná verze escape nabídky</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox snižuje vaší renderovací grafiku podle velikosti displeje Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Zachovat kvalitu renderování s měřítkem zobrazení</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Nastavte na 0 pro výchozí, pokud chcete používat nativní Fps unlocker v Robloxu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Limit frekvence</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Přepíná se [klávesovými zkratkami]({0}). Zadejte ID skupiny, ve které jste.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Povolit možnost skrýt GUI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Vybraná volba bude povinně aktivována ve všech hrách. [Pozor, může způsobit problémy s osvětlením!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Preferovaná technologie osvětlení</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Režim renderování</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>Nastavení enginu</value>
@@ -1080,21 +921,6 @@ Při výběru 'Ne' bude toto varování ignorováno a bude pokračovat v instala
     <value>Podívejte se na informace o správě a vytváření modů.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Vyberte font...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Velikost písma může být změněna v nastavení enginu.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Soubor, který jste vybrali, zřejmě není platným souborem fontu.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Odstranit aplikovaný font</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Použít vlastní písmo</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Spravujte své vlastní Roblox modifikace zde.</value>
   </data>
@@ -1174,26 +1000,11 @@ Některé texty nemusí být přeloženy do zvoleného jazyka.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Přeložte celé rozhraní Voidstrap do libovolného jazyka. Nejdříve se použijí vestavěné překlady a zbývající text se překládá průběžně.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Automaticky překládat Discord RPC</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Automaticky překládá text Discord Rich Presence do zvoleného jazyka.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Povolit používání jazyků nepodporovaných Robloxem</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Platí pouze když je Roblox spustěn webovou stránkou.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (Verze 4 + Nové Uživatelské rozhrání)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Vykreslování a Grafika</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Uživatelské Rozhrání a rozložení</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Dovolit Voidstrap spravovat Fast Flags</value>
@@ -1203,15 +1014,6 @@ Některé texty nemusí být přeloženy do zvoleného jazyka.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Vyhlazovací kvalita (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Vypnout efekty následného zpracování</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Vypnout titulní lištu na celé obrazovce</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Zastaví zobrazování titulní lišty, když se myš přesune na horní část obrazovky.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Kvalita textury</value>
@@ -1228,41 +1030,12 @@ Některé texty nemusí být přeloženy do zvoleného jazyka.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Úroveň 3 (Nejvštší)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Vypnout stíny hráčů</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Velikost písma</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Výchozí hodnota je 1. Upravte, pokud používáte vlastní písmo.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Vypnout terénové textury</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Vypnout pohyb trávy</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap nemůže stáhnout Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox nemůže být v tuto dobu nainstalovaný. Prosím přečtěte si tuto stránku pro pomoc a více informací: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Importovat ze souboru</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>soubory JSON</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Záznam pro '{0}' není platný, protože hodnota musí být logická (buď 'True' nebo 'False')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Záznam pro '{0}' není platný, protože hodnota musí být číslo</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Žádný log soubor nebude zapsán pro toto spuštění, protože Voidstrap nemůže zapisovat do složky v '{0}'</value>
@@ -1275,9 +1048,6 @@ Některé texty nemusí být přeloženy do zvoleného jazyka.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Dle nastavení systému</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Položka '{0}' není platná, protože "place filter" nemá správný formát.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Instalátor Voidstrapu</value>
@@ -1303,12 +1073,6 @@ Některé texty nemusí být přeloženy do zvoleného jazyka.</value>
 
 Instalace bude rychlá a jednoduchá a po ní si můžete upravit libovolné nastavení Voidstrapu.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Pro pokračování klikněte na tlačítko 'Další'.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Pokoušíte se nainstalovat verzi {0} Voidstrapu, ale nejnovější dostupná verze je {1}. Chcete ji stáhnout?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Vyberte, kam chcete nainstalovat</value>
@@ -1369,18 +1133,6 @@ Vše, co je zamčené nebo používané, se automaticky vyčistí, jakmile se uv
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Spustit Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Nakonfigurovat nastavení</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Máte problém?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Pro pomoc se podívejte na Wiki</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Nemáte momentálně nainstalovaný WebView2 runtime. Různé funkce Robloxu nebudou bez něj fungovat správně, jako například desktopová aplikace. Chcete jej nyní stáhnout?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap nebyl schopen vytvořit zkratky na ploše a v menu Start. Zkuste je vytvořit později v nastavení.</value>
   </data>
@@ -1389,9 +1141,6 @@ Vše, co je zamčené nebo používané, se automaticky vyčistí, jakmile se uv
 
 Pokud ne, pak prosím nahlaste tento error správcům této forky. NENAHLAŠUJTE tuto chybu do GitHub repozitáře Voidstrapu, protože toto je neoficiální build.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Tohle jsou obecné zkratky, které zobrazí spouštěcí nabídku s vícemi možnostmi. Zkratky pro konkrétní funkce mohou být vytvořeny později v nastavení.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Nakonfigurujte, jak může být Voidstrap snadno spuštěn.</value>
@@ -1433,9 +1182,6 @@ Pokud ne, pak prosím nahlaste tento error správcům této forky. NENAHLAŠUJTE
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Překladatelé</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Máte neuložené změny. Opravdu chcete ukončit bez uložení?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Verze Voidstrapu, kterou jste spustili, je starší než ta, kterou máte právě nainstalovanou.
 Mohou nastat problémy a vaše nastavení mohou být změněny. Doporučuje se přeinstalovat.
@@ -1443,14 +1189,6 @@ Opravdu chcete pokračovat?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox se nepodařilo spustit.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox spadl.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Pro informace o tom, proč k tomu může docházet a jak to lze vyřešit, si přečtěte [tento článek s nápovědou]({0}).
-
-Zkontrolujte, zda Roblox funguje [s původním spouštěčem]({1}). Pokud nefunguje, problém není způsoben Voidstrapm. Pokud ano, podívejte se na článek s nápovědou.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Nepodařilo se načíst data kvůli chybám internetové sítě.</value>
@@ -1461,39 +1199,17 @@ Zkontrolujte, zda Roblox funguje [s původním spouštěčem]({1}). Pokud nefung
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Podporovatelé</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Tohle jsou lidé, kteří podpořili Voidstrap skrz Ko-fi. Velký dík všem zde!
-Každá osoba je zařazena podle celkového závazku.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Nezdařilo se načíst vaše nastavení. Byly obnoveny na výchozí konfiguraci.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Nezdařily se načíst vaše fast flagy. Byly obnoveny na výchozí konfiguraci.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Herní historie</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Znovu se připojit</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Tvoje aktuální hra se nezobrazí na tvém Discord profilu, protože došlo k chybě při načítání informací o hře.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Historie her je zaznamenána pouze pro tuto relaci Robloxu. Hry se zde objeví, když je opustíte nebo se teleportujete na jiný server. Nebudete schopni se zpátky připojit na všechny servery.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Nepodařilo se získat polohu serveru. Možná se připojujete do her příliš rychle.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Zkuste to prosím později.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Pro toto spuštění nebude Roblox kontrolován pro aktualizace a změny v módech nebudou aplikovány.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Jelikož Roblox musí být nainstalován nebo potřebuje aktualizaci, Voidstrap nemůže pokračovat.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap byl nainstalován na toto místo a je stále přítomen, ale instalátor nemůže přepsat starý.exe soubor. 
@@ -1536,24 +1252,6 @@ Prosím manuálně smažte Voidstrap.exe z instalačního místa nebo zkuste res
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap není schopen zapisovat do registru Windows. Antivirus pravděpodobně zasahuje a způsobuje problémy. Prosím zkontrolujte, zda nemáte nic, co by omezilo funkci Voidstrapu.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Měsíčně</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Jednorázově</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Konfigurace možností souvisejících se samotným chováním Voidstrapu.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Povolit odesílání analytiky</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Je to anonymní a nic zlého, přísaháme. Pokud vás zajímá co sbíráme a proč, podívejte se na naše [zásady ochrany osobních údajů]({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analytika</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Obnovit vše na výchozí</value>
   </data>
@@ -1578,41 +1276,15 @@ Chcete zapnout testovací režim?</value>
     <value>Instalovat</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Připojte se k našemu Discord serveru</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Ikony</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
-  </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Zálohy Fast Flag</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Ukládejte a načítejte zálohy Fast Flag.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Editor Fast Flags</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Uložit aktuální flags</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>Zálohy FFlag</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Načíst</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Rušení aktualizace Robloxu.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Podpora Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Pro optimální výkon je vyžadována podporovaná grafická karta.
-Tato funkce je nezbytná pro správné fungování shaderů.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kanál</value>
@@ -1626,12 +1298,6 @@ Tato funkce je nezbytná pro správné fungování shaderů.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Vlastní</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap se pokusil aktualizovat Roblox, ale nemůže, protože soubory Robloxu jsou stále používány.
-
-Zavřete všechny aplikace, které mohou používat soubory Robloxu, a znovu spusťte.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Archiv Zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1640,175 +1306,20 @@ Zavřete všechny aplikace, které mohou používat soubory Robloxu, a znovu spu
     <value>Exportovat</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Exportovat diagnostická data</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Shromáždi informace, které lze nahrát online k řešení tvého problému.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Konfigurace Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Všechny záznamy Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Něco pravděpodobně brání Voidstrapu připojení k internetu.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Vypršel časový limit připojení, což může znamenat špatné připojení k internetu nebo zablokování brány firewall.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Změňte nastavení nasazení a instalace pro Roblox a Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Kanál</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Vyberte kanál nasazení. Neměňte ho, pokud nevíte, co děláte.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Verze</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Aktualizace Robloxu</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Pokud je vypnuto, Roblox klient se nebude aktualizovat na novější verzi.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Stahování</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Stav stahování bootstrapperu</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Změnit text stahování. {0} je název balíčku, {1} je velikost stažených balíčků a {2} je celková velikost balíčků.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Zakázat telemetrii Robloxu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Pamatujte, že tato funkce vypíná pouze část telemetrie Robloxu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Předběžné načítání</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Předem načte většinu textur a fontů (Upozornění: může prodloužit dobu načítání!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Vrstvené oblečení</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Zabraňuje vykreslování vrstveného oblečení na avatarech ostatních hráčů.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Tmavý režim</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Aktivuje experimentální DarkMode Robloxu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetrie</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Tmavý režim</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Předběžné načítání</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Vrstvené</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Pokud je vypnuto, Roblox bude používat starou horní lištu.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Vymazat aktuální FFlags</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Tento kanál je zastaralý a pravděpodobně se již neaktualizuje. Použijte jiný kanál.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Kanál, který právě používáte ({0}), je zastaralý a zdá se, že již nedostává aktualizace.\n
-Chcete přepnout na výchozí kanál ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Akce automatické změny kanálu</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox nebo Voidstrap se může pokusit změnit váš preferovaný kanál.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Změnit automaticky</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Vždy se ptát</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Nikdy neměnit</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Ladění</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Menu Robloxu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Vyčistěte menu Robloxu vlastními přepínači</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Nasazení</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>Přepínač VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Tlačítko zpětné vazby</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Volba jazyka</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Tlačítko haptiky</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Limit FPS</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Překlad chatu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Umožňuje vypnout přepínač VR režimu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Skryje tlačítko pro odeslání zpětné vazby ohledně kvality překladu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Vypne funkce haptické zpětné vazby, jako jsou vibrace ovladačů.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox se pokouší nastavit váš kanál na {0}, ale váš aktuální preferovaný kanál je {1}.
-
-Chcete přepnout svůj preferovaný kanál na {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Odebere přednastavené FPS z menu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Umožňuje hráčům vypnout překlad rozhraní.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Vypne automatický překlad chatových zpráv.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Stav flagu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Zobrazí hodnoty zadaných flagů během běhu. Každý flag je oddělen čárkou.</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Záznamy hráčů</value>
@@ -1828,20 +1339,8 @@ Chcete přepnout svůj preferovaný kanál na {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Čas</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Hash verze</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Vynutit, aby Voidstrap stáhl verzi z konkrétního hashe. Pokud nevíte, co to dělá, neměňte to.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Uložit a spustit</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Rozpis pingu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Posílá podrobné informace o pingu do konzole Robloxu.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Spuštění selhalo kvůli chybějícímu klientovi.
@@ -1850,26 +1349,8 @@ Chcete přepnout svůj preferovaný kanál na {0}?</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Záznamy hráčů</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Zadaný kanál buď neexistuje, nebo je soukromý</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Kanál, který právě používáte ({0}), je nyní omezen pro veřejné použití. Budete přepnuti na výchozí kanál ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Načítání nejnovějších informací o nasazení, prosím čekejte...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Zpráva</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Záznamy zpráv</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Zobrazuje nedávno odeslané zprávy od hráčů.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Pro shadery je vyžadována podpora Bloxshade.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Děkujeme, že používáte Bloxshade s Voidstrap</value>
@@ -1898,12 +1379,6 @@ Chcete přepnout svůj preferovaný kanál na {0}?</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Nejnovější aktualizace a oznámení</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Načítání novinek...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Podrobnosti novinky</value>
-  </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Nastavte linuxová prostředí, se kterými Voidstrap spouští Roblox. Sober spouští přehrávač, Vinegar spouští Studio. Voidstrap mění pouze možnosti, které výslovně přepíšete.</value>
   </data>
@@ -1915,12 +1390,6 @@ Chcete přepnout svůj preferovaný kanál na {0}?</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Vypnuto</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Použít výchozí hodnotu Sober ponechá nastavení pod správou Sober. Odebráním přepsání se obnoví hodnota, kterou Voidstrap zálohoval.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Před nastavením přepsání dokončete první spuštění Sober a před jejich změnou Sober zavřete. Uložené změny se použijí při příštím spuštění Sober.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Relace a aktivita</value>
@@ -1942,15 +1411,6 @@ Chcete přepnout svůj preferovaný kanál na {0}?</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Zavře Sober po opuštění zážitku.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Umožní Sober zobrazovat herní aktivitu přes Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Tlačítko připojení na Discordu</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Umožní Sober přidat do Discord Rich Presence tlačítko pro připojení.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Integrace GameMode</value>
@@ -1984,12 +1444,6 @@ Chcete přepnout svůj preferovaný kanál na {0}?</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Výkon</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Ukazatel umístění serveru</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Během hraní zobrazuje ukazatel umístění serveru Sober.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Dotykový režim</value>
@@ -2072,9 +1526,6 @@ Chcete přepnout svůj preferovaný kanál na {0}?</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Odebrat pozadí</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Vyberte motiv používaný ve všech oknech Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Přizpůsobit</value>
   </data>
@@ -2148,9 +1599,6 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Obnovit</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Obnovit</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Čtení síťových adaptérů Windows...</value>
   </data>
@@ -2207,9 +1655,6 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Použijte platný název zástupce bez lomítek a rezervovaných názvů souborů.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Zástupce s tímto názvem již existuje. Zvolte jiný název.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Vyberte ikonu zástupce</value>
@@ -2631,9 +2076,6 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   <data name="FlagSearch.Message15" xml:space="preserve">
     <value>Vstup flagů je příliš velký</value>
   </data>
-  <data name="FlagSearch.Message16" xml:space="preserve">
-    <value>Exportováno {flags.Count} flagů do {dialog.FileName}</value>
-  </data>
   <data name="FlagSearch.Message17" xml:space="preserve">
     <value>Export dokončen</value>
   </data>
@@ -2782,9 +2224,6 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   </data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve">
     <value>Najděte další místa v tomto zážitku.</value>
-  </data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve">
-    <value>Načíst podmísta</value>
   </data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve">
     <value>Tvůrce musí povolit přímé připojení. Některá podmísta vyžadují teleport ve hře.</value>
@@ -3018,12 +2457,6 @@ Co chcete udělat?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Pod stránkou</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Virtuální displej 240 Hz</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Zrcadlí hlavní obrazovku, dokud běží Roblox, a po zavření Robloxu ji obnoví. Fyzická obrazovka si zachová vlastní limit obnovovací frekvence.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Výchozí jazyk</value>
   </data>
@@ -3065,15 +2498,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Vpřed</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>DOMŮ</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>KNIHOVNA</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>NOVINKY</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Zkontrolovat aktualizace</value>
@@ -3191,9 +2615,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Vyberte, co má spustit tlačítko Uložit a spustit.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Přejděte na libovolnou stránku nebo nastavení.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Hledat stránky a nastavení</value>
@@ -3624,9 +3045,6 @@ Co chcete udělat?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Načíst další</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Zpět na balíčky modů</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>   od </value>
   </data>
@@ -3638,9 +3056,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Použít v Moje mody</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Použít pro Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Použít pro Fleasion</value>
@@ -3663,14 +3078,8 @@ Co chcete udělat?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Moje mody</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Přidat mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Obnovit seznam</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Otevřít složku knihovny modů</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Hledat mody...</value>
@@ -3678,23 +3087,14 @@ Co chcete udělat?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Přidat mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Další akce modu</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Otevřít knihovnu</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>NEBO</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Přetažením změníte pořadí použití</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Zapnout nebo vypnout tento mod</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>   ID: </value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Zobrazit tento balíček modů</value>
@@ -3750,9 +3150,6 @@ Co chcete udělat?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Zobrazení</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Barva obrazovky</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Sytost</value>
   </data>
@@ -3767,9 +3164,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Záporná hodnota je chladnější, kladná teplejší.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Vyhlazování a snímky</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Vyhlazování hran</value>
@@ -3810,15 +3204,6 @@ Co chcete udělat?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Přebarví obrazovku, aby se barvy daly snáze rozlišit</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopie (červená/zelená)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopie (červená/zelená)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopie (modrá/žlutá)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Síla</value>
   </data>
@@ -3827,9 +3212,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Ukáže, co vidí barvoslepí lidé, místo opravy.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Nástroje ve hře</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Hodiny</value>
@@ -4161,12 +3543,6 @@ Co chcete udělat?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Vyčistit</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Řízení prostředků</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Bezpečné plánování a řízení paměti pro Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Limit CPU pro Roblox</value>
   </data>
@@ -4178,12 +3554,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Upřednostnit aktivní Roblox</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Využití prostředků na pozadí</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Odlehčit Roblox a Voidstrap, když nejsou aktivní</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Omezit prostředky, když Roblox není aktivní</value>
@@ -4304,12 +3674,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Jak okno hry Roblox vyplní obrazovku</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Překryvy jsou v exkluzivním režimu celé obrazovky skryté</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Kurzor Windows a všechny překryvy jsou skryté</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Vyžaduje XWayland v Linuxu</value>
@@ -4482,12 +3846,6 @@ Co chcete udělat?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Přidat do Steamu</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Přepínač účtů</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Vytvářejte, zálohujte a přepínejte účty Roblox.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Zobrazit nedávno hrané hry.</value>
   </data>
@@ -4538,9 +3896,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Připojení ke hře z prohlížeče otevře Roblox přímo a při spuštění z Voidstrap se zavře, jakmile Roblox naběhne. Překryvy a všechny ostatní funkce Voidstrap ve hře přestanou fungovat.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Displej a rozlišení</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Identifikovat</value>
@@ -4929,9 +4284,6 @@ Co chcete udělat?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Obnoví všechny předvolby na výchozí hodnoty.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Soubor nastavení</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Zamknout soubor nastavení</value>
   </data>
@@ -5096,30 +4448,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Nejnovější zprávy Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Zobrazit všechna oznámení Robloxu</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Prozkoumat všechny zprávy</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Novinky v katalogu</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Zobrazit všechny nové položky v katalogu Robloxu</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Zobrazit více</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Načítání nových položek katalogu...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Momentálně žádné nové položky v katalogu.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Limitovaná</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Pokračovat ve hraní</value>
@@ -5334,48 +4662,6 @@ Co chcete udělat?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Místo</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Přepínač účtů Roblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Přihlášen jako</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Přidat tento účet</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Odhlásit se</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Hledat uložené účty podle jména, poznámky nebo ID uživatele</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Importovat pomocí cookie</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Importovat účet z jeho cookie .ROBLOSECURITY</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Vložte celou hodnotu .ROBLOSECURITY. Vkládejte jen vlastní cookie.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|WARNING: DO NOT SHARE THIS...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>AKTUÁLNÍ</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Přidat poznámku</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Přepnout</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Kopírovat ID uživatele</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Odebrat uložený účet</value>
-  </data>
   <data name="Ui.Misc.ClickToChangeThisColour" xml:space="preserve">
     <value>Kliknutím změníte tuto barvu</value>
   </data>
@@ -5498,9 +4784,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Otevřít editor</value>
-  </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Upravte v jiném programu. Uložení tam aktualizuje toto okno.</value>
   </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Spouštěč</value>
@@ -5646,17 +4929,11 @@ Co chcete udělat?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>HODNOCENÍ</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Žánr</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Max. hráčů</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Návštěvy</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Vytvořeno</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Aktualizováno</value>
@@ -5729,9 +5006,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Spusťte hru hned nebo vytvořte opakovaně použitelného zástupce na ploše</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Cíl</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Použijte place ID z adresy URL hry na Robloxu.</value>
@@ -5964,9 +5238,6 @@ Co chcete udělat?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Hledat podle názvu hry, tvůrce nebo place ID...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Stažené</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Nainstalováno</value>
   </data>
@@ -5991,9 +5262,6 @@ Co chcete udělat?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Doplňky</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, otevřít v Rozšířeních</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, otevřít v Rozšířeních</value>
   </data>
@@ -6011,33 +5279,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Ověřit soubory</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Moje předvolby</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Importovat předvolbu</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Exportovat tuto předvolbu</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Importovat ini ReShade</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Smazat vybranou předvolbu</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Pojmenujte tento vzhled a uložte ho</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Vypnout vše</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Jednoduchý, a přesto pokročilý fork Corestrapu.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Děkujeme, Eriku</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Hlavní přispěvatelé</value>
@@ -6258,14 +5499,8 @@ Co chcete udělat?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Aktivní</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Velikost serveru</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Chat</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Chaty</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Načítání vašich chatů</value>
@@ -6278,9 +5513,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Zde se zobrazí nové aktualizace a oznámení Voidstrap</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Číst dál</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Dříve</value>
@@ -6435,15 +5667,6 @@ Co chcete udělat?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Koncept</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Další stránky seskupené pod Více v postranním panelu.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Upravit vlastní herní nastavení Robloxu.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Čtěte novinky, aktualizace a příspěvky z fóra Voidstrap.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Informace o FFlags a funkcích.</value>
   </data>
@@ -6464,9 +5687,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Vydání, zdrojový kód a hlášení.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Nahlásit u zálohy</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Použít z</value>
@@ -6503,15 +5723,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Stáhnout CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Řadit:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Filtr:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Odešli: </value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Hledat zážitky</value>
@@ -6878,9 +6089,6 @@ Chyba: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Režim živého tažení po obrazovce</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Přetáhněte libovolnou kartu přímo přes okno hry. Po dokončení stiskněte Esc nebo klikněte na Hotovo.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Magnetické přichycení</value>
   </data>
@@ -6953,9 +6161,6 @@ Chyba: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Zaměřovač</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>Panel FrameGen</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Panely doku</value>
   </data>
@@ -6988,9 +6193,6 @@ Chyba: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Okraj obrazovky doku</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Vyberte zda se dok relace vysune ze spodního nebo horního okraje hry.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Dole</value>
@@ -7034,9 +6236,6 @@ Chyba: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Středová mezera</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Barva zaměřovače</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Vodorovný posun středu</value>
   </data>
@@ -7045,18 +6244,6 @@ Chyba: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Vycentrovat zaměřovač</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Zobrazit Frame Generation HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Zobrazuje živé FPS, generované snímky a telemetrii enginu ve hře.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Použít vlastní polohu HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Umožňuje umístit pole telemetrie generování snímků kamkoli na obrazovku.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Spravujte uložené polohy a připnutí pro každé okno nástroje otevřené z doku relace.</value>
@@ -7385,9 +6572,6 @@ Chyba: {0}</value>
   <data name="Common.OK" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
     <value>Roblox (~2014)</value>
   </data>
@@ -7439,9 +6623,6 @@ Chyba: {0}</value>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
     <value>OpenGL</value>
   </data>
@@ -7451,9 +6632,6 @@ Chyba: {0}</value>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Uživatelské rozhraní Chrome</value>
-  </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
   </data>
@@ -7462,9 +6640,6 @@ Chyba: {0}</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Střízlivý</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Neshoda bohatá přítomnost</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -7477,12 +6652,6 @@ Chyba: {0}</value>
   </data>
   <data name="FlagSearch.Label29" xml:space="preserve">
     <value>Ctrl+A</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Online</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Offline</value>
   </data>
   <data name="Ui.OverlayStudio.LayerKeystrokes" xml:space="preserve">
     <value>Stisky kláves</value>
@@ -7541,9 +6710,6 @@ Chyba: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Vlastní klávesnice WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Vyberte vlastní zvukový soubor .wav pro klíčová kliknutí</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Hlasitost zvuku klávesnice</value>
   </data>
@@ -7564,9 +6730,6 @@ Chyba: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Vlastní myš WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Vyberte vlastní zvukový soubor .wav pro kliknutí myší</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Hlasitost zvuku myši</value>
@@ -7601,12 +6764,6 @@ Chyba: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Vytvářejte, přizpůsobujte a upravujte vlastní motivy pro překrytí úhozů.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Téma a vzhled</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Možnosti zobrazení a zvuku</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Nové téma úhozů</value>
   </data>
@@ -7615,81 +6772,6 @@ Chyba: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Ovládání motivu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Surový JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Použít nezpracovaný JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Barvy a štětce</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Pozadí klíče (výchozí)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Pozadí kláves (stisknuto)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Barva textu klíče (výchozí)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Barva textu kláves (stisknuto)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Barva počítadla CPS (výchozí)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Barva počítadla CPS (stisknuto)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Barva ohraničení klíče</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Barva záře / přízvuku</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometrie a záře</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometrie</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Tloušťka okraje</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Poloměr rohu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Poloměr záře</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Krytí záře</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Efekty a typografie</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Pozadí Sklo / Akryl</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Stiskněte Squash Scale</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Rodina písem</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Tloušťka písma</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Interaktivní živý náhled</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Klikněte na libovolnou klávesu nebo použijte Testovací sekvenci pro náhled animací a zvuku</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Testovací sekvence</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Vrátit zpět</value>
@@ -7702,9 +6784,6 @@ Chyba: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Použijte System Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>AKCENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Název motivu nemůže být prázdný.</value>
@@ -7733,23 +6812,8 @@ Chyba: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Motiv s tímto názvem již existuje nebo je název neplatný.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Vlastní obrázky</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Klíčový obrázek na pozadí</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Obrázek stisknuté klávesy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Roztažení obrázku</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Neprůhlednost obrazu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Kód formátu</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Přidat soubor obrázku</value>
@@ -7757,59 +6821,14 @@ Chyba: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Otevřete složku</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Vložte úryvek</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Jasný</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Platný kód JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Chyba syntaxe</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Tématický kód</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Úprava kláves</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Klíčenka</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Obrázek klávesy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Obrázek stisknuté klávesy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Šířka</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Výška</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Poloměr rohu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Vlastní štítek</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Skrýt štítek</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Jazyk</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Kód byl úspěšně analyzován</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Chyba syntaxe v kódu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Použít kód</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>Vydání RiShade V2!</value>
@@ -7831,42 +6850,6 @@ Chyba: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Otevřít v Rozšířeních</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Používá NVIDIA DLSS na grafických kartách RTX. První stažení má asi 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Stahují se soubory DLSS, může to trvat minutu...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS je nainstalováno. Načte se při příštím spuštění RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS bylo odebráno.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS nelze změnit: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS vyžaduje grafickou kartu NVIDIA RTX.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Běhové prostředí Roblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Zvolte, jak má Voidstrap spouštět Roblox v systému Linux. Přepnout můžete kdykoli v nabídce verze Roblox.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober a Vinegar (doporučeno)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober spouští verzi Roblox pro Android a Vinegar spouští Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary spouští verze Roblox a Roblox Studio pro macOS. Je nový a stále experimentální.</value>
@@ -8020,14 +7003,8 @@ Pošlete tento soubor tomu, kdo vám pomáhá. Osobní údaje, jako je uživatel
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Soubor pro podporu se nepodařilo vytvořit: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>SOUKROMÉ SERVERY</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Soukromé servery</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Všechny soukromé servery, které vlastníte nebo do kterých jste byli pozváni, seřazené podle hry.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Načítání vašich soukromých serverů</value>
@@ -8076,26 +7053,6 @@ Pošlete tento soubor tomu, kdo vám pomáhá. Osobní údaje, jako je uživatel
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Servery: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Model hloubky s AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Stahování modelu hloubky: {0} %</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Model hloubky je připraven. Použije se při příštím spuštění Roblox.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Model hloubky se nepodařilo stáhnout: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Zapnout RiDepth pro RiShade? Je to AI model hloubky vytvořený pro Roblox a efekty, které potřebují hloubku, jako ambient occlusion, hloubka ostrosti a odrazy, s ním vypadají mnohem lépe.
-
-Stáhne se {0} MB. Pokud odmítnete, použije se vestavěný odhad. Později to můžete změnit na stránce RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Používá RiDepth pro přesnější efekty hloubky. Projeví se při příštím spuštění Robloxu.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Zvuk</value>
@@ -8271,9 +7228,6 @@ Stáhne se {0} MB. Pokud odmítnete, použije se vestavěný odhad. Později to 
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Pluginy Studia|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Zpět na pluginy</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Otevřít v Creator Store</value>
   </data>
@@ -8294,21 +7248,6 @@ Stáhne se {0} MB. Pokud odmítnete, použije se vestavěný odhad. Později to 
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Maximalizovat</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Předvolba</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Ve složce předvoleb RiShade nebyly nalezeny žádné předvolby.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Předvolba byla použita.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Předvolba byla uložena. Použije se při příštím spuštění RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Tuto předvolbu nelze vybrat.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Správce účtů</value>
@@ -8487,20 +7426,11 @@ Stáhne se {0} MB. Pokud odmítnete, použije se vestavěný odhad. Později to 
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Nejsou nainstalovány žádné mapy</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Klávesa překryvu</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Otevírá a zavírá nabídku ReShade během hraní. Klikněte na pole a stiskněte klávesu.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Stiskněte klávesu, Esc zruší</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} už používá jiná aplikace.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Uloženo, nabídka ReShade se nyní otevírá klávesou {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Publikovat plugin</value>
@@ -8613,12 +7543,6 @@ Stáhne se {0} MB. Pokud odmítnete, použije se vestavěný odhad. Později to 
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Publikování selhalo: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>„Když ovládnete svou žárlivost, uvědomíte si, že cizí světlo to vaše nezastíní.“</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Vyměnit ikony</value>
   </data>
@@ -8667,35 +7591,11 @@ Stáhne se {0} MB. Pokud odmítnete, použije se vestavěný odhad. Později to 
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Hotovo</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Vaše grafická karta je příliš slabá na plynulý běh RiShade. Chcete zapnout výkonnostní režim ReShade? Efekty poběží rychleji a kdykoli ho můžete vypnout v překryvu ReShade.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Připojit AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Umožněte libovolné aplikaci AI s podporou MCP číst a upravovat tento obsah v reálném čase</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Připojte libovolnou aplikaci AI, která podporuje MCP, například Cursor, VS Code, Windsurf nebo LM Studio, aby mohla číst a upravovat editory Voidstrap v reálném čase.
-
-Přidejte tento server do nastavení MCP ve své aplikaci AI:
-
-{0}
-
-Během práce AI ponechte Voidstrap i editor otevřené. Změny se okamžitě projeví v náhledu a na disk se zapíší až při uložení.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Připojte libovolnou aplikaci AI, která podporuje MCP, například Cursor, VS Code, Windsurf nebo LM Studio, aby mohla číst a upravovat editory Voidstrap v reálném čase.
-
-Přidejte tento server do nastavení MCP ve své aplikaci AI (již zkopírováno do schránky):
-
-{0}
-
-Během práce AI ponechte Voidstrap i editor otevřené. Změny se okamžitě projeví v náhledu a na disk se zapíší až při uložení.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Připojit k {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Vyberte aplikaci AI, kterou chcete připojit k Voidstrapu</value>
@@ -8908,9 +7808,6 @@ Módy Voidstrap mohou měnit fungování aplikace Voidstrap i její nastavení. 
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Nainstalované módy</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Tento mód je zapnutý, ale nenačetl se. Podívejte se na problémy níže.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Nedávné problémy</value>
   </data>
@@ -8982,9 +7879,6 @@ Módy Voidstrap mohou měnit fungování aplikace Voidstrap i její nastavení. 
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Uloženo {0}/{1} a mody byly znovu načteny.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Neuložené změny</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Aktivní panely modů</value>
@@ -9080,9 +7974,6 @@ Módy Voidstrap mohou měnit fungování aplikace Voidstrap i její nastavení. 
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Hledání neodpovídají žádné mody.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>od @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Instalovat</value>
@@ -9249,9 +8140,6 @@ Přesto nainstalovat?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Weby, které kontaktuje</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Soubory</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Zapnout</value>
   </data>
@@ -9267,104 +8155,8 @@ Přesto nainstalovat?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Používá Váš účet Roblox (jen čtení, nikdy nevidí Vaše přihlášení)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Zdrojovy kod Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Kazdy zdrojovy soubor Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Prochazejte kazdou slozku a soubor zdrojoveho kodu Voidstrap. Upravy se ukladaji jako kopie do vasi datove slozky Voidstrap, spoustena aplikace se nikdy nemeni a nikdy nespadne kvuli uprave, a kopie se exportuji spolecne, kdyz je chcete sestavit.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Hledat nazvy souboru a kod</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Hledat</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Prochazet soubory</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Exportovat vse</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Zapsat kompletni strom zdroju s vasimi upravami do zvolene slozky</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Ulozit kopii</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Obnovit na original</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Vyberte soubor vlevo pro jeho precteni</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Toto sestaveni neobsahuje seznam zdroju, provedte kompletni sestaveni Voidstrap a zkuste to znovu</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Seznam zdroju neni v tomto sestaveni k dispozici</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Ulozena upravena kopie</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} souboru z kodu Voidstrap, {1} ulozenych upravenych kopii</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Soubor se nepodarilo precist: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} znaku{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, original z tohoto sestaveni</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, zobrazuje vasi upravenou kopii</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0}  ulozeno jako upravena kopie, pro spusteni teto zmeny je vyzadovano nove sestaveni</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Spoustena aplikace stale pouziva svuj vlastni kod. Exportujte vse a sestavte exportovanou slozku pro spusteni vasich uprav.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Obnovit {0} na puvodni soubor z tohoto sestaveni?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Zadejte alespon 2 znaky pro vyhledavani</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} vysledku pro {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Vyhledavani selhalo: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Vyberte slozku pro export zdrojovych souboru Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Exportovano {0} souboru do {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Exportovano {0} souboru. Otevrit slozku nyni?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Zdrojove soubory se nepodarilo exportovat: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Slozku se nepodarilo otevrit: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Kopii se nepodarilo ulozit: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Kod aplikace</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Prochazet a upravovat kazdy zdrojovy soubor Voidstrap primo v aplikaci</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Tento mod nahrazuje soubory, ktere nahrazuji i jine povolene mody:
@@ -9385,26 +8177,11 @@ Prekryvajici se mody mohou zpusobit zvlastni vzhled nebo chovani Robloxu, ale ne
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Kód modů Voidstrap</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Všechny soubory modů Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Procházejte a upravujte kód všech nainstalovaných modů Voidstrap. Uložené změny mod ihned znovu načtou.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} souborů v {1} modech</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Zatím nejsou nainstalovány žádné mody Voidstrap</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Kód modů</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Procházejte a upravujte kód svých modů Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} uloženo, mod se znovu načítá</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Soubor</value>
@@ -9530,9 +8307,6 @@ Povolit?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Měřič rychlosti klikání</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Animovaná záře</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Vytvořit zástupce na ploše</value>
   </data>
@@ -9547,9 +8321,6 @@ Povolit?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Zkopírovat odkaz na hru</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Zástupce</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Spravovat</value>
@@ -9956,9 +8727,6 @@ Povolit?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Zobrazí na Vašem profilu Discord, kolik hráčů je na Vašem serveru.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Nahraďte textury, zvuky, modely a další soubory hry vlastními.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Importovat ZIP</value>
   </data>
@@ -9967,9 +8735,6 @@ Povolit?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Přidejte mod nebo importujte mod se složkami content, ExtraContent či PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Mody výše v seznamu mají přednost. Pořadí změníte přetažením modu.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Platí pro</value>
@@ -10384,12 +9149,6 @@ Nainstalovat SteamVR nyní?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Přehrát nebo pozastavit</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Zobrazit novinky hry při otevření</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Při otevření překryvu automaticky otevře panel s novinkami hry.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Hudební ostrůvek</value>
   </data>
@@ -10629,9 +9388,6 @@ Nainstalovat SteamVR nyní?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Znovu otevřít Voidstrap po zavření Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Po zavření Roblox se Voidstrap místo ukončení vrátí na domovskou stránku.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Licence GNU GPL 3.0</value>
@@ -10975,30 +9731,6 @@ Nainstalovat SteamVR nyní?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integrace</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Neshoda bohatá přítomnost</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Ukažte svou aktivitu Roblox ve službě Discord. Nikdy se nepřihlašujte do Discordu.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Zobrazit název zážitku</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Zobrazte aktuální zkušenost ve svém stavu.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Zobrazit uplynulý čas</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Zobrazte, jak dlouho relace běží.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>tlačítko připojit</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Umožněte přátelům připojit se k vaší aktuální zkušenosti.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Podpora blešení</value>
   </data>
@@ -11097,9 +9829,6 @@ Nainstalovat SteamVR nyní?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Bezprostřední</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Spouští klienta Android Roblox na Linux x86_64 a ARM64 až Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap nemohl dokončit instalaci do tohoto umístění.{0}
@@ -11560,11 +10289,6 @@ Příklad:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade používá svůj Vulkan shaderový řetězec v Mocktailu, aniž by měnil shadery Robloxu. Sober není podporován.
-
-Zapnout RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade spouští oficiální ReShade jako překryv nad Robloxem. Nikdy nic nevkládá do klienta Robloxu.
 
 Zapnout RiShade?</value>
   </data>
@@ -12177,9 +10901,6 @@ Zapnout RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Odemčeno na {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>A nemůžeme zapomenout na vaše přátele: na ty, ke kterým jste se přidali, a na ty, kteří se přidali k vám.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>VÁŠ ROBLOX</value>
   </data>
@@ -12188,12 +10909,6 @@ Zapnout RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Važte si jich. Večírek s nimi. Připojte se k nim bez upozornění.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>POMOCNÍK</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Jen dva kamarádi zažívají špičkovou týmovou práci.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Přehrává se {0}</value>
@@ -12212,12 +10927,6 @@ Zapnout RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>Zprávy {0:N0}{1}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>Chat {0}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} chaty</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>STYL AVATARŮ</value>

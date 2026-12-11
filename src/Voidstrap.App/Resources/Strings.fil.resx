@@ -125,17 +125,8 @@
 
 Susunod, hihilingin ng Windows na kumpirmahin mo ang pagbura ng certificate. I-click ang Yes para matapos ang paglilinis at patuloy na gumana nang normal ang Roblox.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Hindi nagkukusang nag update ang Voidstrap sa version {0}. Pakiusap na i-update mo ng manu-mano sa pag-download at pagtakbo nito sa website.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Nakabukas pa rin ang Roblox, at ang pag-launch ng iba pang instance ay isasarado ito. Sigurado ka bang gusto mong ituloy ang pag-launch?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Maaring down ngayon ang Roblox. Tignan dito sa {0} para sa ibang impormasyon.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Hindi makagawa ng connection, ibig sabihin nito ay mahina ang internet connection o isang firewall block. Kapag ang iyong connection ay ayos, i-ensure na ang iyong antivirus ay hindi binablock ang Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Kailangan mo munang i-install ang Voidstrap bago mo ito i-uninstall.</value>
@@ -152,21 +143,9 @@ Susunod, hihilingin ng Windows na kumpirmahin mo ang pagbura ng certificate. I-c
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Kumukonekta sa Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Ini-install ang {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Ini-install ang WebView2, maghintay...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Sinisimulan ang {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Mag-uupgrade ng {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Kinukuha ang latest Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Naghihintay ng ibang instances...</value>
@@ -176,12 +155,6 @@ Susunod, hihilingin ng Windows na kumpirmahin mo ang pagbura ng certificate. I-c
   </data>
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Blanko</value>
-  </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Patakbuhin sa partikular na laro</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Awtomatikong magsara kapag nag-close ang game</value>
   </data>
   <data name="CustomTheme.Errors.InvalidRoot" xml:space="preserve">
     <value>Hindi {0} ang theme XML root</value>
@@ -200,9 +173,6 @@ Susunod, hihilingin ng Windows na kumpirmahin mo ang pagbura ng certificate. I-c
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Hindi na sinusuportahan ang bersyon {0} {1}</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Hindi kilala ang bersyon {0} {1}</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>Ang {0} ay hindi maaaring magkaroon ng child na {1}</value>
@@ -313,9 +283,6 @@ Susunod, hihilingin ng Windows na kumpirmahin mo ang pagbura ng certificate. I-c
     <value>Nabigong i-setup ang custom bootstrapper: {0}.
  Babalik sa Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Walang napiling custom theme.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Palitan ang pangalan</value>
   </data>
@@ -369,9 +336,6 @@ Susunod, hihilingin ng Windows na kumpirmahin mo ang pagbura ng certificate. I-c
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>I-buksan ang log file</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Iba pa</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Pangalan</value>
   </data>
@@ -415,10 +379,6 @@ Susunod, hihilingin ng Windows na kumpirmahin mo ang pagbura ng certificate. I-c
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Lokasyon</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Lokasyon: {0}
-Pindutin para sa marami pang impormasyon</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Nakakonekta na sa publikong server</value>
   </data>
@@ -428,20 +388,11 @@ Pindutin para sa marami pang impormasyon</value>
   <data name="ContextMenu.ServerInformation.Type" xml:space="preserve">
     <value>Uri</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} server ang na-scan</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>I-refresh</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Mag-load ng mas maraming server</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Itago ang mga punong server</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Maghanap ng lungsod, bansa o server ID</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Pinakamaraming player</value>
@@ -454,9 +405,6 @@ Pindutin para sa marami pang impormasyon</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Sumali</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Kasalukuyan</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Nilo-load ang mga pampublikong server</value>
@@ -482,26 +430,8 @@ Pindutin para sa marami pang impormasyon</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} player</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Hindi alam</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Pinakamahusay na tugma</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Pinakamahusay na tugma</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Naka-block</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Mga {0} ms ang layo sa iyo</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>{0} server na ang na-trace sa ngayon</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} sa {1} server ang na-trace</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Inililipat ka sa {0}</value>
@@ -554,9 +484,6 @@ Pindutin para sa marami pang impormasyon</value>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Maghanap</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Maghanap ng mga laro sa Roblox</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Nilo-load ang mga laro</value>
   </data>
@@ -566,20 +493,11 @@ Pindutin para sa marami pang impormasyon</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Walang naka-save na paboritong laro</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Maghanap ng laro sa Roblox ayon sa pangalan</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Walang nahanap na laro para sa {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Hindi ma-load ang mga laro</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} ang naglalaro</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Sumali</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Maglagay ng Fast Flag</value>
@@ -715,14 +633,8 @@ Gusto mo bang i upgrade ang kasalukuyang naka install na bersyon?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Ang Voidstrap ay kasalukuyang tumatakbo</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Maaari mong gawin itong magmukhang iba, retro, o kahit na tulad lamang ng Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Ipasadya ang ibang miscellaneous customisable options na pagpipilian.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Pagpapasadya</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Dapat isang multi-size na .ico file na may mga size mula 16px hanggang 128px. Itakda ang Icon bilang 'Custom' upang magamit ito.</value>
@@ -744,9 +656,6 @@ Gusto mo bang i upgrade ang kasalukuyang naka install na bersyon?</value>
   </data>
   <data name="Menu.Appearance.Icon.Description" xml:space="preserve">
     <value>Pumili kung anong icon ang dapat gamitin.</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Piliin kung ano ang magiging hitsura nito. Ang madilim na tema ay hindi nalalapat sa Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Estilo</value>
@@ -784,13 +693,6 @@ Gusto mo bang i upgrade ang kasalukuyang naka install na bersyon?</value>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Balik</value>
   </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Ang maling paggamit nito ay maaring magdulot ng instability o hindi inaasahang bagay.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Gamitin na may pag-iingat.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>May nakatakda nang value ang ilan sa mga flag na sinusubukan mong i import. Gusto mo bang palitan ang kasalukuyang value nila ng mga nasa import?
 
@@ -801,14 +703,8 @@ May {0} na nagkakasalungat na flag:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Tanggalin ang naka-select</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>I-Manage ang iyong sariling FastFlags. I-Double click ang column upang ma-edit.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>I-export ang JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Ang pangalan ng flag na '{0}' ay hindi tama sapagkat ang pangalan ay dapat naglalaman lang ng mga letra, numero, at underscores</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Ang JSON na iyong nilagay ay hindi wasto. Tiyakin ulit at subukan ulit
@@ -817,25 +713,14 @@ Karagdagang impormasyon:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Ang pangalan ng flag na '{0}' ay hindi tama sapagkat ang pangalan ay dapat nagsisimula sa FFlag, DFInt, atbp</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Na copy sa clipboard.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Mukhang nagi-import ka nag sobrang laking configuration. Dapat mag-i-import ka lamang ng mga configuration na naiintindihan mo. HUWAG ka bulag mag paste ng configuration na gawa ng ibang tao. Kung itutuloy mo, malamang na magkakaroon ka ng mga isyu sa katatagan at makakaranas ng hindi inaasahang pagbago
-
-Sigurado ka bang gusto mo magtuloy?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Hanapin</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Ipakita ang preset flags</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag editor</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Bumalik</value>
@@ -854,43 +739,11 @@ HUWAG gagamitin ito upang mag-import ng mga malalaking "flag lists" na gawa ng i
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>I-Control kung paano na-configure ang mga espesipikong parameter at feature ng Roblox engine.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>I-Manage ang iyong Fast Flags. Gamitin nang may pag-iingat.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Mas matuto pa sa Fast Flags, kung ano ang ginagawa ng mga preset na ito, at kung paano gamitin ang mga ito.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Naka enable bilang default ang Direct3D exclusive fullscreen gamit ang Alt+Enter.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Bersyon ng escape menu na naayon sa iyong panlasa</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Ang Roblox ay binabawasan ang iyong rendering quality depende sa gaanong laki ang display sa Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Pangalagaan ang rendering quality kasama ang display scaling</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Ilagay sa 0 para sa defaults pag ikaw ay gusto gamitin ang native framerate unlocker ng Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Framerate Limit</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Pinapalitan gamit ang [mga keyboard shortcut]({0}). Ilagay ang ID ng isang group na kasali ka.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Paganahin ang kakayahang itago ang mga GUIs</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Ang napili ay ang magiging default lighting sa lahat ng laro. [Babala, maaring magdulot ng isyu sa lighting!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Gustong lighting technology</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>Engine Settings</value>
@@ -999,21 +852,6 @@ Ang pagpili ng 'Hindi' ay hindi papansinin ang babalang ito at itutuloy ang pag-
     <value>Tignan ang impormasyon tungkol sa pag-manage at paglikha ng mods.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Piliin ang font...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Ang Font size ay pwede ibago sa Engine Settings tab.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Ang pinili mo na file ay hindi wasto na font file.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Itanggal ang inilagay na font</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Gamitin ang custom font</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>I-Manage ang mga custom na Roblox mods dito.</value>
   </data>
@@ -1093,26 +931,11 @@ Maaaring hindi pa naisasalin ang ilang teksto sa napili mong wika.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Isalin ang buong interface ng Voidstrap sa kahit anong wika. Unang ginagamit ang mga built in na salin, at ang natitirang teksto ay isinasalin nang live.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Awtomatikong isalin ang Discord RPC</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Awtomatikong isinasalin ang teksto ng Discord Rich Presence sa napiling wika.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Payagan ang paggamit ng mga hindi suportadong wika sa Roblox</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Ito ay gagana lang sa mga laro na-launch gamit ang Roblox website.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + bagong UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Rendering at Graphics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>User Interface at Layout</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Payagin ang Voidstrap na i-manage ang Fast Flags</value>
@@ -1123,15 +946,6 @@ Maaaring hindi pa naisasalin ang ilang teksto sa napili mong wika.</value>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Kalidad ng anti-aliasing (MSAA)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>I-disable ang post-processing effects</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>I-disable ang full-screen titlebar</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Hindi siya ipinapakita pag ginalaw mo ang iyong mouse sa tuktok ng screen.</value>
-  </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Quality ng texture</value>
   </data>
@@ -1141,41 +955,12 @@ Maaaring hindi pa naisasalin ang ilang teksto sa napili mong wika.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Level 3 (Pinakamataas)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>I-disable ang player shadows</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Laki ng font</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Ang default value nito ay 1. I-adjust ito pag gumagamit ng custom font.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>I-disable ang terrain textures</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>I-disable ang galaw ng damo</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Hindi maka-download ng Roblox ang Voidstrap</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Hindi ma-download ang Roblox ngayon oras na ito. Basahin ang following help page para sa idadag na impormasyon: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>I-Import galing sa file</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>Mga JSON files</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Ang entry para sa '{0}' ay hindi tama sapagkat ang value ay dapat isang boolean (maging 'True' o 'False')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Ang entry para sa '{0}' ay hindi tama sapagkat ang value ay dapat isang numero</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Walang magagawang log file para sa launch na ito dahil ang Voidstrap ay hindi makapag-gawa nito sa folder na '{0}'</value>
@@ -1185,9 +970,6 @@ Maaaring hindi pa naisasalin ang ilang teksto sa napili mong wika.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>System default</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Ang entry na {0} ay hindi tama dahil ang place filter ay hindi naka-format ng maayos.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap installer</value>
@@ -1213,12 +995,6 @@ Maaaring hindi pa naisasalin ang ilang teksto sa napili mong wika.</value>
 
 Mabilis at simple ang pag install, at maaari mong i configure ang anumang setting ng Voidstrap pagkatapos nito.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Paki click ang 'Next' upang magpatuloy.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Sinubukan mong i-install ang version {0} ng Voidstrap, pero ang latest version ay {1}. Gusto mo ba itong i-download?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Piliin kung saan i-install</value>
@@ -1279,18 +1055,6 @@ Ang anumang naka lock o ginagamit ay awtomatikong lilinisin kapag na release na 
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>I-launch ang Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>I-configure ang mga setting</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Nagkaroon kang issue?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Tumingin sa Wiki para magtanong</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Hindi mo pa nainstall ang WebView2 runtime. Hindi gagana ng maayos ang mga Roblox features kung wala pa yan, katulad ng desktop app. Gusto mong I-download ito ngayon?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Hindi kaya ng Voidstrap na gumawa ng shortcuts para sa Desktop at Start Menu. Subukan mong gawin ito sa ibang pagkakataon sa mga settings.</value>
   </data>
@@ -1299,9 +1063,6 @@ Ang anumang naka lock o ginagamit ay awtomatikong lilinisin kapag na release na 
 
 Kung hindi, I-report mo itong eksepsyon sa maintainers ng fork nito. HUWAG mong i-report ito sa GitHub issues ng Voidstrap, dahil ito ang unofficial build.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Ito ang mga pangkalahatang mga shortcuts na ilabas ang multi-choice launch menu. Ang mga shortcuts para sa mga tiyak na functions ay magagawa din sa susunod sa loob ng settings.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>I-configure kung paano madaling i-launch ang Voidstrap.</value>
@@ -1343,9 +1104,6 @@ Kung hindi, I-report mo itong eksepsyon sa maintainers ng fork nito. HUWAG mong 
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Tagapagsalin</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Meron kang nabago at hindi pa naka-save. Sigurado ka bang gusto mo isara nang hindi naka-save?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Ang version ng Voidstrap na nabuksan mo ay mas matanda kaysa sa version na install mo ngayon.
 Mayroong issues na mangyayari at yung settings mo ay maiiba. Ang pag-reinstall ay rekomendado.
@@ -1353,14 +1111,6 @@ Sigurado kang gusto mo bang ituloy?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Nabigo ang Roblox sa pag-launch.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Nag-crash ang Roblox.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Para sa impormasyon kung bakit ito nangyayari at kung paano ito ayusin, pakibasa po [ng help article]({0})
-
-Tingnan kung nagana ang Roblox gamit ang [original launcher]({1}). Kapag hindi, ito ay hindi problema ng Voidstrap. Kapag nagana, pakitingin sa help article.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Hindi makapag load ng data dahil sa network error.</value>
@@ -1371,39 +1121,17 @@ Tingnan kung nagana ang Roblox gamit ang [original launcher]({1}). Kapag hindi, 
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Mga Tagasupporta</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Ito ang mga taong sumuporta sa Voidstrap sa pamamagitan ng Ko-fi. Maraming salamat sa inyong lahat!
-Nakaayos ang bawat isa ayon sa kabuuan ng kanilang suporta.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Ang settings mo ay hindi makaload. Naka-reset na sa dating pagsasaayos.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Ang FastFlags mo ay hindi makaload. Naka-reset na sa dating pagsasaayos.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Kasaysayan ng laro</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Sumali ulit</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Ang laro mo ngayon ay hindi makikita sa iyong Discord presence dahil may naganap na error sa pagloload ng impormasyon sa laro.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Ang Game History ay nakarecord lamang para sa Roblox session mo ngayon. Ang mga laro ay nakalitaw dito kapag nakaalis ka o magteleport ka sa kanila. Hindi lahat ng servers ay rejoinable.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Ang server location ay hindi makapagusisa. Baka nagjoin ka ng mga laro na masyong mabilis.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Pakisubukang muli mamaya.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Para sa launch nito, hindi makatingin ang Roblox para sa mga upgrades, at mga pagkakaiba sa mods ay hindi ilalapat.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Dahil kailangan ng Roblox na maginstall o magupgrade, hindi makapagtuloy ang Voidstrap.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Ang Voidstrap ay naka install sa isang lokasyon dati at andito pa rin, pero hindi ma-overwrite ng installer ang dating executable.
@@ -1446,24 +1174,6 @@ Pakialisin mismo ang Voidstrap.exe sa install location o subukan mong i-restart 
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Hindi makapagsulat sa Windows Registry ang Voidstrap. Malamang ang antivirus ay nakialam at nagdudulot ng mga isyu. Pakitignan para sigurado na walang anumang bagay na pumipigil sa operasyon ng Voidstrap.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Buwanan</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Isang beses</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>I-configure ang mga option na nanuugnay sa pag-uugali ng Voidstrap mismo.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>I-enable ang pag-send ng analitiko</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Ito ay anonima lang at walang masama, promise. Para sa insight na anong kinokolekta namin at bakit, tignan mo ang aming [privacy policy]({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analitika</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>I-balik lahat sa default</value>
   </data>
@@ -1488,28 +1198,9 @@ Gusto mo bang i-enable ang "Test Mode"?</value>
     <value>I-install</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Sumali sa aming Discord server</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Mga icon</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
-  </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag backup</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>I-save at i-load ang Fast Flag Backups.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag editor</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>I-save ang kasalukuyang flags</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag backup</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>I-load</value>
@@ -1517,168 +1208,27 @@ Gusto mo bang i-enable ang "Test Mode"?</value>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Kinakansela ang pag-upgrade ng Roblox.</value>
   </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Suporta sa Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Para sa pinakamainam na performance, kailangan ng suportadong graphics card.
-Mahalaga ang feature na ito para sa wastong paggana ng shaders.</value>
-  </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>I-launch ang Roblox Studio</value>
   </data>
   <data name="Dialog.Exception.Version" xml:space="preserve">
     <value>Bersyon {0}</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Sinubukan ng Voidstrap mag-upgrade ng Roblox pero hindi kaya kasi ginagamit pa ang mga file ng Roblox.
-
-Isarado muna ang kahit anong application na maaaring gamitin ang mga file ng Roblox, at mag relaunch.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="Common.Export" xml:space="preserve">
     <value>I-export</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>I-export ang diagnostic data</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>I-gather ang impormasyon na pwedeng I-upload online para ma-troubleshoot ang iyong nararanasan na problema.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Configuration ng Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Lahat ng Voidstrap logs</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Maaaring may pumipigil sa Voidstrap na kumonekta sa internet.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Nag-time out ang koneksyon, na maaaring senyales ng mahinang internet o pagharang ng firewall.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Baguhin ang deployment at installation settings ng Roblox at Voidstrap.</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Pumili ng deployment channel. Huwag baguhin maliban kung alam mo ang ginagawa mo.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Bersyon</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Mga upgrade ng Roblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Kapag naka-disable, hindi mag-uupgrade ang Roblox client sa mas bagong bersyon.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Dina-download</value>
   </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Status ng download ng bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Palitan ang downloading string. {0} ay package name, {1} ay laki ng downloaded packages at {2} ay kabuuang laki ng packages.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>I-disable ang Roblox telemetry</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Pansin: na-disable lang nito ang bahagi ng Roblox telemetry.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Pinapagana ang preload sa karamihan ng textures at fonts (Babala: Maaaring lumawak ang loading time!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Pinipigilan ang layered clothing na mag-render sa avatars ng ibang mga manlalaro.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Dark mode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>I-activate ang early access DarkMode ng Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Dark mode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Kapag naka-disable, gagamitin ng Roblox ang lumang top bar.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Burahin ang Kasalukuyang FFlags</value>
-  </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Ang channel na ito ay luma na at malamang hindi na ina-update. Mangyaring gumamit ng ibang channel.</value>
-  </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Ang channel na kasalukuyan mong ginagamit ({0}) ay luma na at mukhang hindi na tumatanggap ng mga update.\n
-Gusto mo bang lumipat sa default channel ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Aksyon sa awtomatikong pagpapalit ng channel</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Maaaring subukan ng Roblox o Voidstrap na palitan ang iyong ginustong channel.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Awtomatikong baguhin</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Laging itanong</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Huwag palitan</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox menu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>I-debloat ang Roblox menu gamit ang custom toggles</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Pagpili ng wika</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Haptic button</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Limitasyon ng frame rate</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Pagsasalin ng chat</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Pinapayagang i-disable ang VR mode toggle.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Itinatago ang button para sa pagsusumite ng feedback sa translation quality.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Hindi pinapayagan ang haptic feedback features, gaya ng vibrations para sa controller.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Sinusubukan ng Roblox na itakda ang iyong channel sa {0}, pero ang kasalukuyan mong gustong channel ay {1}.
-
-Gusto mo bang palitan ang iyong gustong channel sa {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Inaalis ang FPS presets sa menu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Pinapayagan ang mga manlalaro na i-disable ang interface translation.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Hindi pinapayagan ang automatic translation ng chat messages.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Status ng flag</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Ipakita ang values ng specified flags habang tumatakbo. Bawat flag ay comma separated.</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Mga log ng player</value>
@@ -1695,17 +1245,8 @@ Gusto mo bang palitan ang iyong gustong channel sa {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Oras</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Pilitin ang Voidstrap na mag-download ng bersyon mula sa partikular na hash. Huwag baguhin kung hindi mo alam ang ginagawa nito.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>I-save at ilunsad</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Breakdown ng ping</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Nagpapadala ng detalyadong ping information sa Roblox console.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Hindi nailunsad dahil sa nawawalang client.
@@ -1714,26 +1255,8 @@ Gusto mo bang palitan ang iyong gustong channel sa {0}?</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Mga log ng player</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Hindi umiiral o pribado ang itinukoy na channel</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Ang channel na kasalukuyan mong ginagamit ({0}) ay limitado na para sa pampublikong paggamit. Mapupunta ka na sa default channel ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Kinukuha ang pinakabagong deploy info, mangyaring maghintay...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Mensahe</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Mga log ng mensahe</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Ipinapakita ang mga kamakailang mensahe ng mga manlalaro.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Kailangan ng Bloxshade support para sa shaders.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Salamat sa paggamit ng Bloxshade kasama ang Voidstrap</value>
@@ -1762,12 +1285,6 @@ Gusto mo bang palitan ang iyong gustong channel sa {0}?</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Pinakabagong mga update at anunsyo</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Niloload ang mga balita...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Mga Detalye ng Balita</value>
-  </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>I-configure ang mga Linux runtime na ginagamit ng Voidstrap para ilunsad ang Roblox. Ang Sober ang nagpapatakbo ng player, ang Vinegar ang nagpapatakbo ng Studio. Binabago lang ng Voidstrap ang mga opsyon na tahasan mong pinalitan.</value>
   </data>
@@ -1779,12 +1296,6 @@ Gusto mo bang palitan ang iyong gustong channel sa {0}?</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Naka-disable</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Sa Gamitin ang default ng Sober, si Sober ang nagkokontrol sa setting. Ang pag-alis ng override ay nagbabalik sa halagang na-back up ng Voidstrap.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Tapusin muna ang unang pagtakbo ng Sober bago mag-set ng mga override, pagkatapos ay isara ang Sober bago baguhin ang mga ito. Magkakabisa ang mga na-save na pagbabago sa susunod na pagbukas ng Sober.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Session at aktibidad</value>
@@ -1806,15 +1317,6 @@ Gusto mo bang palitan ang iyong gustong channel sa {0}?</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Isinasara ang Sober pagkatapos umalis sa isang karanasan.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Pinapayagan ang Sober na ipakita ang aktibidad sa laro sa pamamagitan ng Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Join button sa Discord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Pinapayagan ang Sober na magdagdag ng join button sa Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Integration ng GameMode</value>
@@ -1839,12 +1341,6 @@ Gusto mo bang palitan ang iyong gustong channel sa {0}?</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Balanced" xml:space="preserve">
     <value>Balanse</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Indicator ng lokasyon ng server</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Ipinapakita ang indicator ng lokasyon ng server ng Sober habang naglalaro.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Description" xml:space="preserve">
     <value>Pinipili kung paano iniuulat ng Sober ang suporta sa touch input.</value>
@@ -1911,9 +1407,6 @@ Gusto mo bang palitan ang iyong gustong channel sa {0}?</value>
   </data>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Alisin ang background</value>
-  </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Piliin ang temang ginagamit sa lahat ng window ng Voidstrap.</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>I-customize</value>
@@ -1988,9 +1481,6 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Ibalik</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>I-refresh</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Binabasa ang mga network adapter ng Windows...</value>
   </data>
@@ -2044,9 +1534,6 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Gumamit ng wastong pangalan ng shortcut na walang slash o nakareserbang pangalan ng file.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>May shortcut na sa pangalang ito. Pumili ng ibang pangalan.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Pumili ng icon ng shortcut</value>
@@ -2447,9 +1934,6 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="FlagSearch.Message15" xml:space="preserve">
     <value>Masyadong malaki ang flag input</value>
   </data>
-  <data name="FlagSearch.Message16" xml:space="preserve">
-    <value>Na-export ang {flags.Count} flag sa {dialog.FileName}</value>
-  </data>
   <data name="FlagSearch.Message17" xml:space="preserve">
     <value>Tapos ang export</value>
   </data>
@@ -2592,9 +2076,6 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   </data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve">
     <value>Maghanap ng ibang place sa karanasang ito.</value>
-  </data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve">
-    <value>I-load ang mga subplace</value>
   </data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve">
     <value>Dapat payagan ng creator ang direktang pagsali. May mga subplace na kailangan ng teleport sa loob ng laro.</value>
@@ -2813,12 +2294,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Sa ilalim ng pahina</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz na virtual display</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Mini-mirror ang pangunahing screen habang tumatakbo ang Roblox at ibinabalik ito kapag nagsara ang Roblox. Nananatili sa sariling refresh limit ang pisikal na screen.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Orihinal na wika</value>
   </data>
@@ -2860,15 +2335,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Pasulong</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>HOME</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>LIBRARY</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>BALITA</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Tingnan kung may update</value>
@@ -2986,9 +2452,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Piliin kung ano ang bubuksan ng I-save at ilunsad.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Pumunta sa kahit anong page o setting.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Maghanap ng mga page at setting</value>
@@ -3419,9 +2882,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Mag-load pa</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Bumalik sa mga mod pack</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>   ni </value>
   </data>
@@ -3433,9 +2893,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Ilapat sa Aking mga mod</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Ilapat para sa Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Ilapat para sa Fleasion</value>
@@ -3458,14 +2915,8 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Aking mga mod</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Magdagdag ng mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>I-refresh ang listahan</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Buksan ang folder ng mod library</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Maghanap ng mod...</value>
@@ -3473,23 +2924,14 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Magdagdag ng mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Iba pang aksyon sa mod</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Buksan ang library</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>O</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>I-drag ang mod para baguhin ang pagkakasunod ng paglalapat</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>I-enable o i-disable ang mod na ito</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>   ID: </value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Tingnan ang mod pack na ito</value>
@@ -3545,9 +2987,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Display</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Kulay ng screen</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Saturation</value>
   </data>
@@ -3562,9 +3001,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Mas malamig ang negatibo, mas mainit ang positibo.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Pagpapakinis at mga frame</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Anti aliasing</value>
@@ -3605,15 +3041,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Binabago ang kulay ng screen para mas madaling makilala ang mga kulay</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (pula/berde)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (pula/berde)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (asul/dilaw)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Lakas</value>
   </data>
@@ -3622,9 +3049,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Ipinapakita kung ano ang nakikita ng mga taong color blind sa halip na itama ito.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Mga tool sa laro</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Orasan</value>
@@ -3956,12 +3380,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Linisin</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Kontrol ng resources</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Ligtas na scheduling at kontrol ng memory para sa Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>CPU limit ng Roblox</value>
   </data>
@@ -3973,12 +3391,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Unahin ang Roblox habang naka focus</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Paggamit ng resources sa background</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Pagaanin ang Roblox at Voidstrap kapag hindi aktibo</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Bawasan ang resources kapag hindi naka focus ang Roblox</value>
@@ -4099,12 +3511,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Paano pinupuno ng window ng laro ng Roblox ang screen mo</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Nakatago ang mga overlay sa exclusive fullscreen</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Nakatago ang Windows mouse cursor mo at lahat ng overlay</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Kailangan ng XWayland sa Linux</value>
@@ -4277,12 +3683,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Idagdag sa Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Pagpalit ng account</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Gumawa, mag back up, at magpalit ng mga Roblox account.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Tingnan ang mga larong kamakailan mong nilaro.</value>
   </data>
@@ -4333,9 +3733,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Ang pagsali sa laro mula sa browser ay direktang nagbubukas ng Roblox, at ang paglunsad mula sa Voidstrap ay nagsasara rito kapag nagsimula na ang Roblox. Hihinto ang mga overlay at lahat ng iba pang feature ng Voidstrap sa laro.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Display at resolution</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Tukuyin</value>
@@ -4724,9 +4121,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Ibalik ang lahat ng kagustuhan sa default.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Settings file</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>I lock ang settings file</value>
   </data>
@@ -4891,30 +4285,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Pinakabagong balita ng Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Tingnan ang bawat anunsyo ng Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Tuklasin ang lahat ng balita</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Bago sa Catalog</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Tingnan ang bawat bagong item sa Roblox catalog</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Tingnan pa</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Nilo-load ang mga bagong item sa catalog...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Walang bagong item sa catalog ngayon.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Limitado</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Ituloy ang paglalaro</value>
@@ -5129,48 +4499,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Lugar</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Pagpalit ng Account sa Roblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Naka sign in bilang</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Idagdag ang account na ito</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Mag sign out</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Maghanap ng naka save na account ayon sa pangalan, tala, o user ID</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Mag import gamit ang cookie</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Mag import ng account mula sa .ROBLOSECURITY cookie nito</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Mag paste ng buong .ROBLOSECURITY value. I paste lang ang cookie na sa iyo.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|WARNING: DO NOT SHARE THIS...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>KASALUKUYAN</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Magdagdag ng tala</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Lumipat</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Kopyahin ang user ID</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Alisin ang naka save na account</value>
-  </data>
   <data name="Ui.Misc.ClickToChangeThisColour" xml:space="preserve">
     <value>I click para palitan ang kulay na ito</value>
   </data>
@@ -5293,9 +4621,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Buksan ang editor</value>
-  </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>I edit sa ibang program. Ina update ang window na ito kapag nag save doon.</value>
   </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Launcher</value>
@@ -5441,17 +4766,11 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>MARKA</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Uri</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Max na player</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Mga bisita</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Ginawa</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Na update</value>
@@ -5524,9 +4843,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Maglunsad ng laro ngayon o gumawa ng magagamit muli na desktop shortcut</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Destinasyon</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Gamitin ang place ID mula sa URL ng laro sa Roblox.</value>
@@ -5759,9 +5075,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Maghanap ayon sa pangalan ng laro, gumawa, o place ID...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Mga download</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Naka install</value>
   </data>
@@ -5786,9 +5099,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Mga addon</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, buksan sa Extensions</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, buksan sa Extensions</value>
   </data>
@@ -5806,33 +5116,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>I verify ang mga file</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Mga preset ko</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Mag import ng preset</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>I export ang preset na ito</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Mag import ng ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Burahin ang napiling preset</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Pangalanan ang itsurang ito para i save</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Patayin lahat</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Isang simple pero advanced na fork ng Corestrap.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Salamat, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Pangunahing kontribyutor</value>
@@ -6053,14 +5336,8 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Aktibo</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Laki ng server</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Chat</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Mga chat</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Nilo load ang mga chat mo</value>
@@ -6073,9 +5350,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Lalabas dito ang mga bagong update at anunsyo ng Voidstrap</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Magbasa pa</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Mas maaga</value>
@@ -6230,15 +5504,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Draft</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Mga dagdag na page na nakagrupo sa Higit pa sa sidebar.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>I edit ang sariling in game na setting ng Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Basahin ang balita, update, at post sa forum ng Voidstrap.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Impormasyon tungkol sa FFlags at mga feature.</value>
   </data>
@@ -6259,9 +5524,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Mga release, source, at issue.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Iulat sa backup</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Ilapat mula sa</value>
@@ -6298,15 +5560,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>I download ang CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Ayusin:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Salain:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Umalis: </value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Maghanap ng experience</value>
@@ -6673,9 +5926,6 @@ Error: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Mode ng Live na Paghila sa Screen</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Hilain ang anumang overlay card direkta sa bintana ng laro. Pindutin ang Esc o Done kapag tapos na.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Magnetikong Snap</value>
   </data>
@@ -6748,9 +5998,6 @@ Error: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Panudla</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>HUD ng FrameGen</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Mga Panel ng Dock</value>
   </data>
@@ -6783,9 +6030,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Gilid ng screen ng dock</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Piliin kung ang session dock ay lalabas mula sa ibaba o itaas ng laro.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Ibaba</value>
@@ -6829,9 +6073,6 @@ Error: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Gitnang agwat</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Kulay ng tutukan</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Pahalang na offset sa gitna</value>
   </data>
@@ -6840,18 +6081,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Igitna Muli ang Crosshair</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Ipakita ang Frame Generation HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Nagpapakita ng real time FPS, nabuong frames, at telemetry sa laro.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Gumamit ng custom na posisyon ng HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Nagbibigay daan na ilagay ang Frame Generation box kahit saan sa screen.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Pamahalaan ang nakasave na posisyon at pin state ng bawat tool window mula sa session dock.</value>
@@ -7201,15 +6430,6 @@ Error: {0}</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Lugar {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Lugar {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Browser ng laro</value>
-  </data>
   <data name="Common.Custom" xml:space="preserve">
     <value>Pasadya</value>
   </data>
@@ -7309,15 +6529,6 @@ Error: {0}</value>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Icon</value>
   </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Silipin</value>
-  </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Mode ng pag-render</value>
-  </data>
   <data name="Enums.FlagPresets.TextureQuality.Level1" xml:space="preserve">
     <value>Antas 1</value>
   </data>
@@ -7342,41 +6553,11 @@ Error: {0}</value>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip na archive</value>
   </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Channel</value>
-  </data>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Paunang pag-load</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Layered na damit</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetry</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Paunang pag-load</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>May patong</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>I-debug</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Deployment</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>Pag-toggle ng VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Pindutan ng feedback</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
@@ -7387,14 +6568,8 @@ Error: {0}</value>
   <data name="Common.Username" xml:space="preserve">
     <value>Username</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>bersyon hash</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Matino</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
   </data>
   <data name="Menu.Sober.HiDpi.Title" xml:space="preserve">
     <value>Mataas na DPI scaling</value>
@@ -7455,12 +6630,6 @@ Error: {0}</value>
   </data>
   <data name="FlagSearch.Label42" xml:space="preserve">
     <value>Katayuan</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Online</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Offline</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
     <value>Hanggang {0}</value>
@@ -7540,9 +6709,6 @@ Error: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Custom na keyboard WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Pumili ng custom na .wav audio file para sa mga pangunahing pag-click</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Dami ng tunog ng keyboard</value>
   </data>
@@ -7563,9 +6729,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Custom na mouse WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Pumili ng custom na .wav audio file para sa mga pag-click ng mouse</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Dami ng tunog ng mouse</value>
@@ -7600,12 +6763,6 @@ Error: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Gumawa, mag-customize, at mag-edit ng mga custom na tema para sa overlay ng mga keystroke.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Tema at Hitsura</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Mga Opsyon sa Display at Tunog</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Bagong Keystrokes na Tema</value>
   </data>
@@ -7614,81 +6771,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Mga Kontrol sa Tema</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Raw na JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Ilapat ang Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Mga Kulay at Brushes</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Background ng Key (Default)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Key Background (Pinindot)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Kulay ng Key Text (Default)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Kulay ng Key Text (Pinindot)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Kulay ng CPS Counter (Default)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Kulay ng CPS Counter (Pinindot)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Kulay ng Key Border</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Kulay ng Glow / Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometry at Glow</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Hugis</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Kapal ng Border</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Radius ng Sulok</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Radius ng Glow</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Opacity ng Liwanag</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Mga Epekto at Typography</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Backdrop na Salamin / Acrylic</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Pindutin ang Squash Scale</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Pamilya ng Font</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Timbang ng Font</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Interactive na Live Preview</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>I-click ang anumang key o gamitin ang Test Sequence para i-preview ang mga animation at tunog</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Pagkakasunod-sunod ng Pagsubok</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Ibalik</value>
@@ -7701,9 +6783,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Gamitin ang System Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ACCENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Hindi maaaring walang laman ang pangalan ng tema.</value>
@@ -7732,23 +6811,8 @@ Error: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Umiiral na ang isang tema na may ganoong pangalan o hindi wasto ang pangalan.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Mga Custom na Larawan</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Pangunahing Larawan sa Background</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Pindutin ang Key Image</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>I-stretch ng Larawan</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Opacity ng Larawan</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>I-format ang Code</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Magdagdag ng File ng Larawan</value>
@@ -7756,59 +6820,14 @@ Error: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Buksan ang Folder</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Ipasok ang Snippet</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Maaliwalas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Wastong JSON code</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Mali sa syntax</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Code ng Tema</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Pag-customize ng Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Larawan ng Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Pindutin ang Keycap na Larawan</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Lapad</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>taas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Radius ng Sulok</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Custom na Label</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Itago ang Label</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Wika</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Matagumpay na na-parse ang code</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Syntax error sa code</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Ilapat ang Code</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>Inilabas na ang RiShade V2!</value>
@@ -7830,42 +6849,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Buksan sa Extensions</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Gumagamit ng NVIDIA DLSS sa mga RTX graphics card. Mga 170 MB ang unang download.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Dina-download ang mga file ng DLSS, maaaring tumagal ito nang isang minuto...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>Naka-install na ang DLSS. Maglo-load ito sa susunod na pagsisimula ng RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>Inalis na ang DLSS.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>Hindi mabago ang DLSS: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>Kailangan ng DLSS ng NVIDIA RTX na graphics card.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Runtime ng Roblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Piliin kung paano patatakbuhin ng Voidstrap ang Roblox sa Linux. Maaari mo itong palitan anumang oras sa menu ng bersyon ng Roblox.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober at Vinegar (inirerekomenda)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Pinapatakbo ng Sober ang Android na bersyon ng Roblox at pinapatakbo ng Vinegar ang Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Pinapatakbo ng Rosemary ang mga macOS na bersyon ng Roblox at Roblox Studio. Bago pa ito at eksperimental pa.</value>
@@ -8019,14 +7002,8 @@ Ipadala mo ang file na iyon sa tumutulong sa iyo. Inalis dito ang mga personal n
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Hindi magawa ang support file: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>MGA PRIVATE SERVER</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Mga private server</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Bawat private server na pagmamay-ari mo o kung saan ka inimbitahan, nakaayos ayon sa laro.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Nilo-load ang iyong mga private server</value>
@@ -8075,26 +7052,6 @@ Ipadala mo ang file na iyon sa tumutulong sa iyo. Inalis dito ang mga personal n
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Mga server: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI depth model</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Dina-download ang depth model: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Handa na ang depth model. Gagamitin ito sa susunod na pagbukas ng Roblox.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Hindi ma-download ang depth model: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>I-on ang RiDepth para sa RiShade? Isa itong AI depth model na ginawa para sa Roblox, at mas maganda ang hitsura ng mga effect na nangangailangan ng depth, gaya ng ambient occlusion, depth of field at reflections, kapag ginamit ito.
-
-Magda-download ito ng {0} MB. Kung tatanggihan mo, gagamitin ang built in na tantiya. Mababago mo ito mamaya sa pahina ng RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Gumagamit ng RiDepth para sa mas tumpak na depth effects. Magagamit sa susunod na pagbukas mo ng Roblox.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Tunog</value>
@@ -8270,9 +7227,6 @@ Magda-download ito ng {0} MB. Kung tatanggihan mo, gagamitin ang built in na tan
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Mga plugin ng Studio|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Bumalik sa mga plugin</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Buksan sa Creator Store</value>
   </data>
@@ -8293,21 +7247,6 @@ Magda-download ito ng {0} MB. Kung tatanggihan mo, gagamitin ang built in na tan
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>I-maximize</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Preset</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Walang nakitang preset sa presets folder ng RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Nailapat ang preset.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Na-save ang preset. Gagamitin ito sa susunod na pagsisimula ng RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Hindi mapili ang preset na ito.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Tagapamahala ng account</value>
@@ -8486,20 +7425,11 @@ Magda-download ito ng {0} MB. Kung tatanggihan mo, gagamitin ang built in na tan
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Walang naka-install na mapa</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Key ng overlay</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Binubuksan at isinasara ang ReShade menu habang naglalaro ka. I-click ang kahon, pagkatapos ay pindutin ang isang key.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Pindutin ang isang key, kinakansela ng Esc</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>Ginagamit na ng ibang app ang {0}.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Na-save, bumubukas na ngayon ang ReShade menu gamit ang {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>I-publish ang plugin</value>
@@ -8612,12 +7542,6 @@ Magda-download ito ng {0} MB. Kung tatanggihan mo, gagamitin ang built in na tan
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Hindi na-publish: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>“Kapag kontrolado mo ang iyong inggit, mauunawaan mo na hindi pinalalabo ng liwanag ng iba ang liwanag mo.”</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Palitan ang mga icon</value>
   </data>
@@ -8666,35 +7590,11 @@ Magda-download ito ng {0} MB. Kung tatanggihan mo, gagamitin ang built in na tan
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Tapos na</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Masyadong mahina ang graphics card mo para patakbuhin nang maayos ang RiShade. Gusto mo bang i-on ang performance mode ng ReShade? Mas bibilis ang mga effect, at puwede mo itong i-off anumang oras sa ReShade overlay.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Ikonekta ang AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Hayaan ang anumang AI app na sumusuporta sa MCP na basahin at i-edit ito nang real time</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Ikonekta ang anumang AI app na sumusuporta sa MCP, gaya ng Cursor, VS Code, Windsurf, o LM Studio, para mabasa at ma-edit nito ang mga editor ng Voidstrap nang real time.
-
-Idagdag ang server na ito sa mga setting ng MCP sa iyong AI app:
-
-{0}
-
-Panatilihing nakabukas ang Voidstrap at ang editor habang gumagawa ang AI. Agad na makikita sa preview ang mga pagbabago nito at isusulat lang sa disk kapag nag-save ito.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Ikonekta ang anumang AI app na sumusuporta sa MCP, gaya ng Cursor, VS Code, Windsurf, o LM Studio, para mabasa at ma-edit nito ang mga editor ng Voidstrap nang real time.
-
-Idagdag ang server na ito sa mga setting ng MCP sa iyong AI app (nakopya na sa iyong clipboard):
-
-{0}
-
-Panatilihing nakabukas ang Voidstrap at ang editor habang gumagawa ang AI. Agad na makikita sa preview ang mga pagbabago nito at isusulat lang sa disk kapag nag-save ito.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Ikonekta sa {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Piliin kung aling AI app ang ikokonekta sa Voidstrap</value>
@@ -8907,9 +7807,6 @@ Kayang baguhin ng mga mod ng Voidstrap kung paano gumagana ang Voidstrap at ang 
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Mga naka-install na mod</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Naka-on ang mod na ito pero hindi ito nag-load. Tingnan ang mga problema sa ibaba.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Mga kamakailang problema</value>
   </data>
@@ -8981,9 +7878,6 @@ Kayang baguhin ng mga mod ng Voidstrap kung paano gumagana ang Voidstrap at ang 
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Na-save ang {0}/{1} at na-reload ang mga mod.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>May hindi pa na-save na pagbabago</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Mga aktibong mod pane</value>
@@ -9079,9 +7973,6 @@ Kayang baguhin ng mga mod ng Voidstrap kung paano gumagana ang Voidstrap at ang 
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Walang mod na tumutugma sa hinanap mo.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>ni @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>I-install</value>
@@ -9248,9 +8139,6 @@ I-install pa rin?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Mga website na kinokontak nito</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Mga file</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>I-on</value>
   </data>
@@ -9266,104 +8154,8 @@ I-install pa rin?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Ginagamit ang Roblox account mo (pagbasa lang, hindi nakikita ang login mo)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap App Code</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Bawat source file ng Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>I browse ang bawat folder at file ng Voidstrap source code. Ang mga pag edit ay nai save bilang kopya sa ilalim ng iyong Voidstrap data folder, ang tumatakbong app ay hindi nagbabago at hindi kailanman nagka crash dahil sa pag edit, at ang mga kopya ay sabay na ine export kapag nais mong i build ang mga ito.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Maghanap ng mga pangalan ng file at code</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Maghanap</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>I browse ang mga file</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>I export lahat</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Isulat ang buong source tree kasama ang iyong mga pagbabago sa folder na pipiliin mo</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>I save ang kopya</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Ibalik sa orihinal</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Pumili ng file sa kaliwa upang basahin ito</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Hindi dala ng build na ito ang listahan ng source, mag build nang buo ng Voidstrap at subukan muli</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Hindi available ang listahan ng source sa build na ito</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Nai save ang na edit na kopya</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} mga file mula sa Voidstrap code, {1} na edit na kopya ang nai save</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Hindi mabasa ang file: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} mga character{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, orihinal mula sa build na ito</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, ipinapakita ang iyong na edit na kopya</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0}  nai save bilang na edit na kopya, kailangan ng rebuild upang patakbuhin ang pagbabagong ito</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Patuloy na ginagamit ng tumatakbong app ang sarili nitong code. I export ang lahat at i build ang na export na folder upang patakbuhin ang iyong pagbabago.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Ibalik ang {0} sa orihinal na file mula sa build na ito?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Mag type ng hindi bababa sa 2 character para maghanap</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} mga tugma para sa {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Hindi maitakbo ang paghahanap: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Pumili ng folder kung saan i e export ang Voidstrap source</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Na export ang {0} mga file sa {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Na export ang {0} mga file. Buksan ang folder ngayon?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Hindi ma export ang source: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Hindi mabuksan ang folder: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Hindi mai save ang kopya: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Code ng App</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>I browse at i edit ang bawat Voidstrap source file sa loob ng app</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Pinapalitan ng mod na ito ang mga file na pinapalitan din ng iba pang naka enable na mod:
@@ -9384,26 +8176,11 @@ Ang magkakapatong na mod ay maaaring magdulot ng kakaibang hitsura o gawi sa Rob
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Code ng mga Voidstrap Mod</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Lahat ng file ng Voidstrap mod</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>I-browse at i-edit ang code ng bawat naka-install na Voidstrap mod. Agad na nire-reload ng mga na-save na pagbabago ang mod.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} file sa {1} mod</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Wala pang naka-install na Voidstrap mod</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Code ng Mod</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>I-browse at i-edit ang code ng iyong mga Voidstrap mod</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>Na-save ang {0}, nire-reload na ang mod</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>File</value>
@@ -9529,9 +8306,6 @@ Payagan ba?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Sukatan ng bilis ng pag-click</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Animated na liwanag</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Gumawa ng desktop shortcut</value>
   </data>
@@ -9546,9 +8320,6 @@ Payagan ba?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Kopyahin ang link ng laro</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Shortcut</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Pamahalaan</value>
@@ -9955,9 +8726,6 @@ Payagan ba?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Ipinapakita sa iyong Discord profile kung ilang player ang nasa server mo.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Palitan ang mga texture, tunog, modelo at iba pang file ng laro ng sarili mo.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Mag import ng ZIP</value>
   </data>
@@ -9966,9 +8734,6 @@ Payagan ba?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Magdagdag ng mod, o mag import ng isang may folder na content, ExtraContent o PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Inuuna ang mga mod na mas mataas sa listahan. I drag ang mod para ayusin ang pagkakasunod.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Para sa</value>
@@ -10383,12 +9148,6 @@ I-install ang SteamVR ngayon?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>I-play o i-pause</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Ipakita ang balita ng laro sa pagbukas</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Awtomatikong binubuksan ang panel ng balita ng laro kapag bumukas ang overlay.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Isla ng musika</value>
   </data>
@@ -10628,9 +9387,6 @@ I-install ang SteamVR ngayon?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Buksan muli ang Voidstrap pagkasara ng Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Ibinabalik ang Voidstrap sa Home page kapag isinara mo ang Roblox, sa halip na lumabas.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Lisensya ng GNU GPL 3.0</value>
@@ -10974,30 +9730,6 @@ I-install ang SteamVR ngayon?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Mga pagsasama</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Ipakita ang iyong aktibidad sa Roblox sa Discord. Huwag kailanman magsa-sign in sa Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Ipakita ang pangalan ng karanasan</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Ipakita ang kasalukuyang karanasan sa iyong katayuan.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Ipakita ang lumipas na oras</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Ipakita kung gaano katagal tumatakbo ang session.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Button na sumali</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Hayaan ang mga kaibigan na sumali sa iyong kasalukuyang karanasan.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Suporta sa fleasion</value>
   </data>
@@ -11096,9 +9828,6 @@ I-install ang SteamVR ngayon?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Agad-agad</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Pinapatakbo ang Android Roblox client sa Linux x86_64 at ARM64 hanggang Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Hindi natapos ng Voidstrap ang pag-install sa lokasyong ito.{0}
@@ -11559,11 +10288,6 @@ Halimbawa:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>Ginagamit ng RiShade ang Vulkan shader pipeline nito sa Mocktail nang hindi ginagalaw ang mga shader ng Roblox. Hindi suportado ang Sober.
-
-I-enable ang RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>Pinapatakbo ng RiShade ang opisyal na ReShade bilang overlay sa ibabaw ng Roblox. Hindi ito kailanman nag-iinject ng anuman sa Roblox client.
 
 I-enable ang RiShade?</value>
   </data>
@@ -12176,9 +10900,6 @@ I-enable ang RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Na-unlock sa {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>At hindi namin makakalimutan ang iyong mga kaibigan: ang mga sinalihan mo, at ang mga sumama sa iyo.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>IYONG ROBLOX</value>
   </data>
@@ -12187,12 +10908,6 @@ I-enable ang RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Pahalagahan mo sila. Party up kasama sila. Sumali sa kanila nang walang ulo.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>SIDEKICK</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Dalawang magkakaibigan lang ang nakakaranas ng peak teamwork.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Nagpe-play ng {0}</value>
@@ -12211,12 +10926,6 @@ I-enable ang RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} na mga mensahe</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} chat</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} chat</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>ESTILO NG AVATAR</value>

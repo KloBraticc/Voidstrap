@@ -125,17 +125,8 @@
 
 Windows sizdan keyingi sertifikatni o'chirishni tasdiqlashingizni so'raydi.Roblox normal ishlashi uchun tozalashni tugatish uchun Ha tugmasini bosing.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap avtomatik ravishda {0}versiyasiga yangilana olmadi. Iltimos, uni veb-saytdan yuklab olish va ishga tushirish orqali qo'lda yangilang.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox hozirda ishlamoqda va boshqa namunani ishga tushirish uni yopadi. Ishga tushirishni davom ettirmoqchimisiz?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox hozir ishlamay qolishi mumkin. Qo'shimcha ma'lumot uchun {0} ga qarang.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Ulanishni amalga oshirib bo‘lmadi, bu internet aloqasi yomon yoki xavfsizlik devori bloklanganligini ko‘rsatadi. Agar ulanishingiz yaxshi bo'lsa, antivirusingiz Voidstrapni bloklamaganligiga ishonch hosil qiling.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>O'chirishdan oldin Voidstrap ni o'rnatishingiz kerak.</value>
@@ -152,21 +143,9 @@ Windows sizdan keyingi sertifikatni o'chirishni tasdiqlashingizni so'raydi.Roblo
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Robloxga ulanmoqda...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>{product}o'rnatilmoqda...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>WebView2oʻrnatilmoqda, kuting...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>{product}boshlanmoqda...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>{product}yangilanmoqda...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Oxirgi Voidstrapolinmoqda...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Boshqa holatlar kutilmoqda...</value>
@@ -186,14 +165,8 @@ Windows sizdan keyingi sertifikatni o'chirishni tasdiqlashingizni so'raydi.Roblo
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Bo'sh</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Muayyan o'yinda yuguring</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>O'yin identifikatori</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>O'yin yopilganda avtomatik yopiladi</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Oddiy</value>
@@ -218,9 +191,6 @@ Windows sizdan keyingi sertifikatni o'chirishni tasdiqlashingizni so'raydi.Roblo
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} versiyasi {1} endi qo‘llab-quvvatlanmaydi</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} versiyasi {1} tan olinmagan</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} {1}farzandiga ega bo'lishi mumkin emas</value>
@@ -337,9 +307,6 @@ Windows sizdan keyingi sertifikatni o'chirishni tasdiqlashingizni so'raydi.Roblo
     <value>Maxsus yuklash dasturini o‘rnatib bo‘lmadi: {0}.
  standarti Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Hech qanday maxsus mavzu tanlanmagan.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Nomini o'zgartirish</value>
   </data>
@@ -399,9 +366,6 @@ Windows sizdan keyingi sertifikatni o'chirishni tasdiqlashingizni so'raydi.Roblo
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Jurnal faylini oching</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Turli xil</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Ism</value>
   </data>
@@ -448,10 +412,6 @@ Windows sizdan keyingi sertifikatni o'chirishni tasdiqlashingizni so'raydi.Roblo
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Joylashuv</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Joylashuv: {0}
-Qo'shimcha ma'lumot olish uchun bosing</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Umumiy serverga ulangan</value>
   </data>
@@ -467,23 +427,11 @@ Qo'shimcha ma'lumot olish uchun bosing</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>{0}joylashtiring</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • {1}-ni joylashtiring</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} serverlari skanerlandi</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Yangilash</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Ko'proq serverlarni yuklang</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>To'liq serverlarni yashirish</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Shahar, mamlakat yoki server identifikatorini qidiring</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Ko'pchilik o'yinchilar</value>
@@ -496,9 +444,6 @@ Qo'shimcha ma'lumot olish uchun bosing</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Qo'shilish</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Hozirgi</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Umumiy serverlar yuklanmoqda</value>
@@ -524,29 +469,8 @@ Qo'shimcha ma'lumot olish uchun bosing</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} o'yinchilari</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Noma'lum</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Eng yaxshi o'yin</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Eng yaxshi o'yin</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Bloklangan</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Sizdan taxminan {0} milodiy</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Hozirgacha joylashgan {0} serverlari</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} of {1} serverlari joylashgan</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Sizni {0}ga o'tkazmoqda</value>
@@ -590,9 +514,6 @@ Qo'shimcha ma'lumot olish uchun bosing</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Siz bu yerdasiz</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>O'yin brauzeri</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Davom eting</value>
   </data>
@@ -601,9 +522,6 @@ Qo'shimcha ma'lumot olish uchun bosing</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Qidiruv</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Roblox o'yinlarini qidiring</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>O'yinlar yuklanmoqda</value>
@@ -614,20 +532,11 @@ Qo'shimcha ma'lumot olish uchun bosing</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Sevimli oʻyinlar saqlanmadi</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Roblox o'yinini nomi bilan qidiring</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>{0}uchun oʻyinlar topilmadi</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Oʻyinlarni yuklab boʻlmadi</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} o'ynayapti</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Qo'shilish</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Fast Flagqo'shing</value>
@@ -856,17 +765,11 @@ Hozirda o'rnatilgan versiyangizni yangilamoqchimisiz?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap allaqachon ishlamoqda</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Siz uni boshqacha, retro yoki hatto Robloxkabi ko'rsatishingiz mumkin.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Boshqa turli xil moslashtirilgan variantlarni sozlang.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Moslashtirish</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>16px dan 128px gacha boʻlgan koʻp oʻlchamli .ico fayli boʻlishi kerak. Belgini ishlatish uchun uni "Maxsus" qilib o'rnating.</value>
@@ -891,12 +794,6 @@ Hozirda o'rnatilgan versiyangizni yangilamoqchimisiz?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Belgi</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Ko‘rib chiqish</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>U qanday ko'rinishini tanlang. Toʻq mavzu Legacy/Vista uchun qoʻllanilmaydi.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Uslub</value>
@@ -925,9 +822,6 @@ Hozirda o'rnatilgan versiyangizni yangilamoqchimisiz?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Roblox-ni qayta o'rnatishga majburlash</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Yangi qo'shing</value>
   </data>
@@ -936,13 +830,6 @@ Hozirda o'rnatilgan versiyangizni yangilamoqchimisiz?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Orqaga</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Buni noto'g'ri ishlatish beqarorlikka yoki kutilmagan hodisalarga olib kelishi mumkin.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Ehtiyotkorlik bilan foydalaning.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Import qilmoqchi bo'lgan ba'zi bayroqlar allaqachon belgilangan qiymatlarga ega. Ularning joriy qiymatlarini importda belgilangan qiymatlar bilan qayta yozmoqchimisiz?
@@ -954,14 +841,8 @@ Hozirda o'rnatilgan versiyangizni yangilamoqchimisiz?</value>
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Tanlangan oʻchirish</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>O'zingizning Fast Flagsni boshqaring. Tahrirlash uchun ustunni ikki marta bosing.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>JSONeksporti</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>“{0}” yozuvi noto‘g‘ri, chunki nomda faqat harflar, raqamlar va pastki chiziq bo‘lishi mumkin</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Siz kiritgan JSON haqiqiy emas. Iltimos, uni ikki marta tekshiring va qaytadan urining.
@@ -970,25 +851,14 @@ Qo'shimcha ma'lumot:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>"{0}" yozuvi haqiqiy emas, chunki ism FFlag, DFInt va boshqalar bilan boshlanishi kerak</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Buferga nusxalandi.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Siz juda katta konfiguratsiyani import qilyapsiz. Siz faqat o'zingiz tushunadigan konfiguratsiyalarni import qilishingiz kerak. Boshqa odamlar tomonidan yaratilgan konfiguratsiyalarni ko'r-ko'rona joylashtirmang. Agar davom etsangiz, siz barqarorlik bilan bog'liq muammolarga duch kelishingiz va kutilmagan o'zgarishlarga duch kelishingiz mumkin.
-
-Davom etishni xohlaysizmi?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Qidiruv</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Oldindan o'rnatilgan bayroqlarni ko'rsatish</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag muharriri</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Ortga qaytish</value>
@@ -1007,46 +877,11 @@ Bundan unumdorlikni yaxshilashga va'da beradigan boshqa odamlar tomonidan tuzilg
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Roblox dvigatelining o'ziga xos parametrlari va xususiyatlari qanday tuzilganligini boshqaring.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>O'zingizning Fast Flagsni boshqaring. Ehtiyotkorlik bilan foydalaning.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Fast Flagshaqida ko'proq bilib oling, bu oldindan o'rnatilgan sozlamalar nima va ulardan qanday foydalanish kerak.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Alt+Enter tugmalari yordamidaDirect3D eksklyuziv toʻliq ekran sukut boʻyicha yoqilgan.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Afzal escape menyu versiyasi</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox sizning displeyingiz Windowsda qanday masshtablanganiga qarab renderlash sifatini pasaytiradi.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Displeyni masshtablash bilan renderlash sifatini saqlang</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Agar siz Robloxning mahalliy kadrlar tezligini blokdan chiqarish vositasidan foydalanmoqchi bo‘lsangiz, standart sozlamalar uchun 0 ni o‘rnating.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Kadr tezligi chegarasi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>[Klaviatura yorliqlari] ({0}) bilan almashtirildi. Siz ishtirok etgan guruhning identifikatorini kiriting.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUI-larni yashirish</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Tanlangan biri barcha o'yinlarda majburiy ravishda yoqiladi. [Ehtiyot bo'ling, yorug'lik muammosiga olib kelishi mumkin!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Afzal yoritish texnologiyasi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Renderlash rejimi</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Tavsiya etilgan joyga o'zgartirishni xohlaysizmi?
     <value>Modlarni boshqarish va yaratish haqida ma'lumotni ko'ring.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Shriftni tanlang...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Shrift o'lchamini Dvigatel sozlamalari ko'rinishida sozlash mumkin.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Siz tanlagan fayl yaroqli shrift fayli emas.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Amaldagi shriftni olib tashlang</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Maxsus shriftdan foydalaning</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Maxsus Roblox modlarini shu yerda boshqaring.</value>
   </data>
@@ -1249,26 +1069,11 @@ Ba'zi matnni afzal tilga tarjima qilib bo'lmaydi.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Butun Voidstrap interfeysini istalgan tilga tarjima qiling. Avval mahalliy tarjimalardan foydalaniladi, qolgan matn esa jonli tarjima qilinadi.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Discord RPC-larini avtomatik tarjima qilish</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Tanlangan til yordamida Discord Rich Presence matnini avtomatik tarjima qiling.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Qo'llab-quvvatlanmaydigan Roblox tillaridan foydalanishga ruxsat bering</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Faqat Roblox veb-saytidan ishga tushirilgan o'yinlar uchun amal qiladi.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + yangi foydalanuvchi interfeysi)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Renderlash va grafika</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Foydalanuvchi interfeysi va tartibi</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Voidstrap-ga Fast Flags-ni boshqarishga ruxsat bering</value>
@@ -1278,15 +1083,6 @@ Ba'zi matnni afzal tilga tarjima qilib bo'lmaydi.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Anti-aliasing sifati (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Qayta ishlashdan keyingi effektlarni o'chiring</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>To'liq ekranli sarlavha panelini o'chirib qo'ying</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Sichqonchani ekranning yuqori qismiga olib borganingizda uni ko'rsatishni to'xtatadi.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Tekstura sifati</value>
@@ -1303,41 +1099,12 @@ Ba'zi matnni afzal tilga tarjima qilib bo'lmaydi.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>3-darajali (Eng yuqori)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>O'yinchi soyalarini o'chirib qo'ying</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Shrift hajmi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Standart qiymat 1. Agar maxsus shriftdan foydalansangiz, sozlang.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Tuproq teksturalarini o'chirib qo'ying</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>O't harakatini o'chirib qo'ying</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap Robloxni yuklab bo'lmadi</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>HozirdaRoblox yuklab bo‘lmaydi. Qo'shimcha ma'lumot olish uchun quyidagi yordam sahifasini o'qing: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Fayldan import qilish</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT va Markdown fayllari</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>“{0}” yozuvi noto‘g‘ri, chunki qiymat mantiqiy bo‘lishi kerak (“To‘g‘ri” yoki “Yolg‘on”)</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>“{0}” yozuvi haqiqiy emas, chunki qiymat raqam boʻlishi kerak</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Bu ishga tushirish uchun hech qanday jurnal fayli yozilmaydi, chunki Voidstrap "{0}" papkasiga yoza olmaydi.</value>
@@ -1350,9 +1117,6 @@ Ba'zi matnni afzal tilga tarjima qilib bo'lmaydi.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Tizim standarti</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>“{0}” yozuvi noto‘g‘ri, chunki joy filtri to‘g‘ri formatlanmagan.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap o'rnatuvchi</value>
@@ -1378,12 +1142,6 @@ Ba'zi matnni afzal tilga tarjima qilib bo'lmaydi.</value>
 
 Ushbu o'rnatish jarayoni tez va sodda bo'ladi va siz o'rnatishdan so'ng Voidstrapning istalgan sozlamalarini sozlashingiz mumkin bo'ladi.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Davom etish uchun “Keyingi” tugmasini bosing.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Siz Voidstrapning {0} versiyasini o'rnatmoqchisiz , lekin eng so'nggi versiyasi {1}. Uni yuklab olishni xohlaysizmi?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Qayerga o'rnatishni tanlang</value>
@@ -1444,18 +1202,6 @@ Qulflangan yoki ishlatilayotgan har qanday narsa chiqarilgandan keyin avtomatik 
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Roblox-ni ishga tushiring</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Sozlamalarni sozlang</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Muammo bormi?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Yordam uchun Wiki-ga qarang</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Sizda hozirda WebView2 ish vaqti oʻrnatilmagan. Ba'zi Roblox xususiyatlari, masalan, ish stoli ilovasisiz to'g'ri ishlamaydi. Uni hozir yuklab olishni xohlaysizmi?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap Ish stoli va Boshlash menyusi uchun yorliqlarni yarata olmadi. Keyinroq sozlamalar orqali ularni yaratishga harakat qiling.</value>
   </data>
@@ -1464,9 +1210,6 @@ Qulflangan yoki ishlatilayotgan har qanday narsa chiqarilgandan keyin avtomatik 
 
 Agar yo'q bo'lsa, iltimos, ushbu vilkaning texnik xizmatchilariga ushbu istisno haqida xabar bering. Bu haqdaVoidstrap ning GitHub muammolari haqida xabar bermang, chunki bu norasmiy tuzilishdir.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Bular ko'p tanlovli ishga tushirish menyusini ochadigan umumiy yorliqlardir. Muayyan funksiyalar uchun yorliqlar keyinroq sozlamalarda yaratilishi mumkin.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Voidstrap qanday oson ishga tushirilishini sozlang.</value>
@@ -1508,9 +1251,6 @@ Agar yo'q bo'lsa, iltimos, ushbu vilkaning texnik xizmatchilariga ushbu istisno 
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Tarjimonlar</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Sizda saqlanmagan oʻzgarishlar bor. Haqiqatan ham saqlamasdan yopmoqchimisiz?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Siz ishga tushirgan Voidstrap versiyasi hozir o‘rnatgan versiyadan eskiroq.
 bilan bog‘liq muammolar yuzaga kelishi va sozlamalaringiz o‘zgartirilishi mumkin. Qayta o'rnatish tavsiya etiladi.
@@ -1518,14 +1258,6 @@ Davom etishni xohlaysizmi?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ishga tushmadi.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox halokatga uchradi.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Nima uchun bu sodir bo'lishi mumkinligi va buni qanday hal qilish mumkinligi haqida ma'lumot olish uchun, iltimos, [ushbu yordam maqolasini] o'qing ({0}).
-
- Roblox [asl ishga tushirgich] ({1}) bilan ishlashini tekshiring. Agar shunday bo'lmasa, bu Voidstrap muammosi emas. Agar shunday bo'lsa, yordam maqolasiga qarang.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Tarmoq xatosi tufayli maʼlumotlarni yuklab boʻlmadi.</value>
@@ -1536,39 +1268,17 @@ Davom etishni xohlaysizmi?</value>
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap tarafdorlari</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Bular Ko-fi orqali Voidstrap-ni qo'llab-quvvatlagan odamlardir. Bu yerdagi barchaga katta rahmat!
-Bu yerda har bir kishi umumiy garoviga ko‘ra tartiblangan.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Sozlamalaringizni yuklab bo‘lmadi. Ular standart konfiguratsiyaga qaytarildi.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Fast Flags yuklanmadi. Ular standart konfiguratsiyaga qaytarildi.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>O'yin tarixi</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Qayta qo'shiling</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Joriy oʻyiningiz Discord mavjudligida koʻrinmaydi, chunki oʻyin maʼlumotlarini yuklashda xatolik yuz berdi.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Oxirgi 5 kunlik oʻyin tarixingiz. Ba'zi serverlar endi mavjud bo'lmasligi mumkin.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Server joylashuvini so‘rab bo‘lmadi. Siz oʻyinlarga juda tez qoʻshilayotgan boʻlishingiz mumkin.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Keyinroq qayta urinib ko‘ring.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Ushbu ishga tushirish uchun Roblox yangilanishlar uchun tekshirilmaydi va modlarga o'zgartirishlar qo'llanilmaydi.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Roblox o'rnatilishi yoki yangilanishi kerakligi sababli, Voidstrap davom eta olmaydi.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap bu joyga avval oʻrnatilgan va hozir ham mavjud, biroq oʻrnatuvchi eski bajariladigan faylni qayta yoza olmaydi. 
@@ -1611,24 +1321,6 @@ Iltimos, Voidstrap.exe -ni o'rnatish joyidan qo'lda o'chirib tashlang yoki tizim
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap Windows registriga yoza olmaydi. Antivirus xalaqit berishi va muammolarni keltirib chiqarishi mumkin.Voidstrap ishlashini cheklaydigan hech narsa yoʻqligiga ishonch hosil qiling.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Oylik</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Bir martalik</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Voidstrapxatti-harakati bilan bog'liq variantlarni sozlang.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Voidstrapga tahlillarni yuborishni yoqish</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Bu anonim va hech qanday yomon narsa yo'q, va'da bering. Voidstrap nima va nima uchun to‘plashi haqida bilish uchun Voidstrap ning [maxfiylik siyosati]({0}) ga qarang.</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analitika</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Hammasini standart sozlamalarga qaytaring</value>
   </data>
@@ -1653,10 +1345,6 @@ Test rejimini yoqmoqchimisiz?</value>
     <value>O'rnatish</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Discord serverimizga qo'shiling</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Belgilar</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Test rejimini yoqmoqchimisiz?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag zaxira nusxalari</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Tezkor zaxira nusxalarini saqlang va yuklang.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag muharriri</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Joriy bayroqlarni saqlang</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag zaxira nusxalari</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Yuklash</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox yangilanishi bekor qilinmoqda.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade qo'llab-quvvatlash</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Optimal ishlash uchun qo'llab-quvvatlanadigan grafik karta talab qilinadi.
-Bu xususiyat shaderlarning to‘g‘ri ishlashi uchun zarur.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kanal</value>
@@ -1707,12 +1373,6 @@ Bu xususiyat shaderlarning to‘g‘ri ishlashi uchun zarur.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Maxsus</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap Roblox-ni yangilashga urindi, lekin buni qila olmadi, chunki Roblox fayllari hali ham ishlatilmoqda.
-
- Roblox fayllaridan foydalanayotgan barcha ilovalarni yoping va qayta ishga tushiring.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip arxivi</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Bu xususiyat shaderlarning to‘g‘ri ishlashi uchun zarur.</value>
     <value>Eksport</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Diagnostika ma'lumotlarini eksport qilish</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Muammoni hal qilish uchun onlayn yuklanishi mumkin bo'lgan ma'lumotlarni to'plang.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap konfiguratsiyasi</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Barcha Voidstrap jurnallari</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Nimadir Voidstrap internetga ulanishiga xalaqit berayotgandir.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Ulanish vaqti tugadi, bu yomon internet aloqasi yoki xavfsizlik devori bloklanganligini ko'rsatishi mumkin.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Roblox &amp; Voidstrapuchun joylashtirish va o'rnatish sozlamalarini o'zgartiring.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Kanal</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>O'rnatish kanalini tanlang. Nima qilayotganingizni bilmaguningizcha o'zgarmang.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Versiya</value>
@@ -1756,146 +1390,14 @@ Bu xususiyat shaderlarning to‘g‘ri ishlashi uchun zarur.</value>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox yangilanishlari</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Roblox mijozi o'chirilgan bo'lsa, yangi versiyaga o'tmaydi.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Yuklab olinmoqda</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Bootstrapper yuklash holati</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Yuklab olish qatorini o'zgartiring. {0} - paket nomi, {1} - yuklab olingan paketlar hajmi va {2} - paketlarning umumiy hajmi.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Roblox telemetriyasini o'chiring</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>E'tibor bering, bu faqat Roblox telemetriyasining ayrimlarini o'chirib qo'yadi.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Oldindan yuklash</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Ko'pgina teksturalar va shriftlarni oldindan yuklaydi (Ogohlantirish: Yuklash vaqtini oshirishi mumkin!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Qatlamli kiyim</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Qatlamli kiyimlar boshqa oʻyinchilarning avatarlarida koʻrsatilishini oldini oling.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Roblox-ning DarkMode-ga erta kirishini faollashtiradi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetriya</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Oldindan yuklash</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Qatlamli</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Roblox o'chirilganida eski yuqori paneldan foydalanadi.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Joriy FF belgilarini tozalash</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Bu kanal eskirgan va endi yangilanmaydi. Iltimos, boshqa kanaldan foydalaning.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Siz hozir bo‘lgan kanal ({0}) eskirgan va endi yangilanishlarni olmaganga o‘xshaydi.\n
-Standart kanalga ({1}) o'tishni xohlaysizmi?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Kanalni avtomatik o'zgartirish harakati</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox yoki Voidstrap afzal ko'rgan kanalingizni o'zgartirishga urinishi mumkin.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Avtomatik o'zgartirish</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Har doim shoshilinch</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Hech qachon o'zgarmang</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Nosozliklarni tuzatish</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox menyusi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Roblox menyusini maxsus almashtirishlar bilan o'chirib tashlang</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Joylashtirish</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR o'tish tugmasi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Fikr-mulohaza tugmasi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Til selektori</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Haptika tugmasi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Kadr tezligi chegarasi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Chat tarjimasi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>VR rejimini almashtirishni o'chirishga imkon beradi.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Tarjima sifati haqida fikr-mulohaza yuborish tugmachasini yashiradi.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Kontrollerlar uchun tebranishlar kabi haptik aloqa funksiyalarini o‘chirib qo‘yadi.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox kanalingizni {0}ga sozlashga harakat qilmoqda, ammo hozirgi afzal ko'rgan kanalingiz {1}.
-
-O'zingiz yoqtirgan kanalni {0}ga o'tkazmoqchimisiz?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>FPS sozlamalarini menyudan olib tashlaydi.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>O'yinchilarga interfeys tarjimasini o'chirishga ruxsat beradi.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Chat xabarlarini avtomatik tarjima qilishni o'chiradi.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Bayroq davlati</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Ish vaqti davomida belgilangan bayroqlarning qiymatlarini ko'rsatish. Har bir bayroq vergul bilan ajratilgan.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studiya</value>
@@ -1921,20 +1423,8 @@ O'zingiz yoqtirgan kanalni {0}ga o'tkazmoqchimisiz?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Vaqt</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Versiya xesh</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Voidstrap versiyasini maxsus xeshdan yuklab olishga majburlang. Agar bu nima qilishini bilmasangiz, iltimos, o'zgartirmang.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Saqlash va ishga tushirish</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Ping buzilishi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Roblox konsoliga batafsil ping ma'lumotlarini yuboradi.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Mijoz yo'qligi sababli ishga tushirilmadi.
@@ -1943,26 +1433,8 @@ Iltimos, Roblox yangilanishlarini yoqing.</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>O'yinchi jurnallari</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Belgilangan kanal mavjud emas yoki shaxsiy</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Siz hozir bo‘lgan kanal ({0}) endi umumiy foydalanishdan cheklandi. Endi siz standart kanalda bo'lasiz ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Eng soʻnggi joylashtirish maʼlumotlari olinmoqda, kuting...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Xabar</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Xabar jurnallari</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>O'yinchilar tomonidan yaqinda yuborilgan xabarlarni ko'rsatadi.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Shaderlar uchun Bloxshade yordami talab qilinadi.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Voidstrapbilan Bloxshade-dan foydalanganingiz uchun tashakkur</value>
@@ -1991,12 +1463,6 @@ Iltimos, Roblox yangilanishlarini yoqing.</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Eng so'nggi yangilanishlar va e'lonlar</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Yangiliklar yuklanmoqda...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Yangiliklar tafsilotlari</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Iltimos, Roblox yangilanishlarini yoqing.</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>O'chirilgan</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Sober standartidan foydalanish Sober boshqaruvi ostidagi sozlamani qoldiradi. Qayta belgilashni olib tashlash Voidstrap zaxiralangan qiymatni tiklaydi.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Soberning birinchi ishini bekor qilishni o'rnatishdan oldin tugating, keyin ularni o'zgartirishdan oldin Soberni yoping. Saqlangan o'zgarishlar Soberkeyingi ishga tushganda qo'llaniladi.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessiya va faoliyat</value>
@@ -2038,18 +1498,6 @@ Iltimos, Roblox yangilanishlarini yoqing.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Tajribadan chiqqandan keyin Sober ni yopadi.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Sober ga Discord Rich Presenceorqali o'yin faoliyatini nashr qilish imkonini beradi.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord qo'shilish tugmasi</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Sober-ga Discord Rich Presence-ga qo'shilish tugmachasini kiritish imkonini beradi.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode integratsiyasi</value>
@@ -2083,12 +1531,6 @@ Iltimos, Roblox yangilanishlarini yoqing.</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Ishlash</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Server joylashuvi ko'rsatkichi</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>O‘yin paytida Soberserverining joylashuvi ko‘rsatkichini ko‘rsatadi.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Sensor rejimi</value>
@@ -2171,9 +1613,6 @@ Iltimos, Roblox yangilanishlarini yoqing.</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Fonni olib tashlash</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Har bir Voidstrap oynasida ishlatiladigan mavzuni tanlang.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Moslashtiring</value>
   </data>
@@ -2253,9 +1692,6 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Qayta tiklash</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Yangilash</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Windows tarmoq adapterlari o‘qilmoqda...</value>
   </data>
@@ -2312,9 +1748,6 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Egri chiziqsiz yoki zaxiralangan fayl nomlarisiz yaroqli yorliq nomidan foydalaning.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Bunday nomli yorliq allaqachon mavjud. Boshqa nom tanlang.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Yorliq belgisini tanlang</value>
@@ -2576,7 +2009,6 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Bayroq fayli hajmi noto‘g‘ri</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>O'qilayotgan vaqtda bayroq fayli o'zgardi</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Bayroqcha kiritish juda katta</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>{flags.Count} bayroqlari {dialog.FileName}ga eksport qilindi</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Eksport tugallandi</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Bayroqlarni eksport qilishda xatolik yuz berdi:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Eksport xatosi</value></data>
@@ -2655,12 +2087,6 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Noma'lum</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Onlayn</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Oflayn</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Tekshirildi: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>O'yin</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Subjoy</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Ushbu tajribada boshqa joylarni toping.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Pastki joylarni yuklang</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Yaratuvchi to'g'ridan-to'g'ri ulanishga ruxsat berishi kerak. Ba'zi subplaces o'yin teleportini talab qiladi.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>O'yin identifikatorini kiriting va uning pastki joylarini avtomatik ravishda yuklang.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Qayta urinib ko'rish uchun ushbu varaqni qayta oching.</value></data>
@@ -2825,12 +2250,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Sahifa ostida</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz virtual displey</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Roblox ishlayotgan paytda asosiy ekranni aks ettiradi va Roblox yopilganda uni tiklaydi. Jismoniy ekran o'zining yangilanish chegarasini saqlaydi.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Mahalliy til</value>
   </data>
@@ -2872,15 +2291,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Oldinga</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>UY</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>KUTUBXONA</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>YANGILIKLAR</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Yangilanishlarni tekshiring</value>
@@ -2998,9 +2408,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Saqlash va ishga tushirish nimani boshlashini tanlang.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Istalgan sahifaga yoki sozlamalarga o'ting.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Qidiruv sahifalari va sozlamalari</value>
@@ -3431,9 +2838,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Ko'proq yuklash</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Mod paketlariga qaytish</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>tomonidan</value>
   </data>
@@ -3445,9 +2849,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Modlarimga murojaat qiling</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Voidstrapuchun ariza bering</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Fleasion uchun ariza berish</value>
@@ -3470,14 +2871,8 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Mening modlarim</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Mod qo'shing</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Roʻyxatni yangilang</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Mod kutubxonasi papkasini oching</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Modlarni qidirish...</value>
@@ -3485,23 +2880,14 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Mod qo'shing</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Ko'proq mod harakatlari</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Kutubxonani oching</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>YOKI</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Qo'llash tartibini o'zgartirish uchun modni torting</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Ushbu rejimni yoqing yoki o'chiring</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Ushbu mod to'plamini ko'ring</value>
@@ -3557,9 +2943,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Displey</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Ekran rangi</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>To'yinganlik</value>
   </data>
@@ -3574,9 +2957,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Salbiy - sovuqroq, ijobiy - issiqroq.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Silliqlash va ramkalar</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Qirralarni silliqlash</value>
@@ -3617,15 +2997,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Ranglarni ajratish osonroq bo'lishi uchun ekranni qayta ranglaydi</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopiya (qizil/yashil)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deyteranopiya (qizil/yashil)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopiya (ko'k / sariq)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Kuch</value>
   </data>
@@ -3634,9 +3005,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Ko'r odamlar uni tuzatishdan ko'ra qanday rangni ko'rishini ko'rsatadi.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>O'yin vositalarida</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Soat</value>
@@ -3968,12 +3336,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Toza</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Resurs nazorati</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Robloxuchun xavfsiz rejalashtirish va xotira boshqaruvlari</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU chegarasi</value>
   </data>
@@ -3985,12 +3347,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Fokuslanganda Roblox ga ustunlik bering</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Fon resurslaridan foydalanish</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Roblox va Voidstrap faol bo'lmaganda engilroq tuting</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Roblox diqqat markazida bo'lmaganda resurslarni kamaytiring</value>
@@ -4111,12 +3467,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Roblox o'yin oynasi ekraningizni qanday to'ldiradi</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Qoplamalar eksklyuziv to'liq ekranda yashiringan</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Sizning Windows sichqoncha kursori va har bir qoplama yashiringan</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Linuxda XWayland kerak</value>
@@ -4289,12 +3639,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Steam-ga qo'shing</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Hisob almashtirgich</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Roblox hisoblarini yarating, zaxiralang va almashtiring.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Yaqinda oʻynagan oʻyinlaringizni koʻring.</value>
   </data>
@@ -4345,9 +3689,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Brauzeringizdan oʻyinga qoʻshilish toʻgʻridan-toʻgʻri Roblox-ni ochadi va Voidstrap-dan ishga tushirish Roblox ishga tushirilgach, uni yopadi. Voidstrap o'yinidagi qoplamalar va boshqa barcha funksiyalar ishlashni to'xtatadi.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Displey va rezolyutsiya</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Aniqlash</value>
@@ -4736,9 +4077,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Barcha afzalliklarni sukut bo'yicha tiklang.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Sozlamalar fayli</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Sozlamalar faylini qulflash</value>
   </data>
@@ -4903,30 +4241,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Eng so'nggi Roblox yangiliklari</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Har bir Roblox e'lonini ko'ring</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Barcha yangiliklarni o'rganing</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Katalogda yangi</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Roblox katalogidagi har bir yangi mahsulotni ko'ring</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Batafsil</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Yangi katalog elementlari yuklanmoqda...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Hozirda yangi katalog ob'ektlari yo'q.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Cheklangan</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Oʻynashda davom eting</value>
@@ -5141,48 +4455,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Joy</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox hisob almashtirgich</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>sifatida kirgan</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Ushbu hisobni qo'shing</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>tizimdan chiqish</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Saqlangan hisoblarni ism, eslatma yoki foydalanuvchi identifikatori bo'yicha qidiring</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Cookie orqali import qilish</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Hisobni uning .ROBLOSECURITY cookie faylidan import qiling</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Toʻliq .ROBLOSECURITY qiymatini joylashtiring, faqat sizga tegishli cookie-fayllarni joylashtiring.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|OGOHLANTIRISH: BUNI BAGASHMANG...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>HOZIRGI</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Eslatma qo'shing</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Oʻzgartirish</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Foydalanuvchi identifikatoridan nusxa oling</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Saqlangan hisobni olib tashlang</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Tahrirlovchini oching</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Boshqa dasturda tahrirlang. U yerga saqlash ushbu oynani yangilaydi.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Launcher</value>
   </data>
@@ -5501,17 +4770,11 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>REYTING</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Janr</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Maksimal o'yinchilar</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Tashriflar</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Yaratilgan</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Yangilangan</value>
@@ -5584,9 +4847,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Hozir oʻyinni ishga tushiring yoki qayta foydalanish mumkin boʻlgan ish stoli yorligʻini yarating</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Manzil</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Roblox o'yinidagi joy identifikatoridan foydalaning URL.</value>
@@ -5819,9 +5079,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Oʻyin nomi, yaratuvchisi yoki joy identifikatori boʻyicha qidiring...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Yuklashlar</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Oʻrnatilgan</value>
   </data>
@@ -5846,9 +5103,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Qo'shimchalar</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, kengaytmalarda oching</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, kengaytmalarda oching</value>
   </data>
@@ -5866,33 +5120,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Fayllarni tekshiring</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Mening sozlamalarim</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Oldindan o'rnatilganni import qiling</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Ushbu oldindan sozlamani eksport qiling</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>ReShade ini import qiling</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Tanlangan oldindan o'rnatishni o'chiring</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Saqlash uchun ushbu ko'rinishga nom bering</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Hamma narsani o'chiring</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Oddiy, ammo ilg'or Corestrap vilka.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Rahmat, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Asosiy ishtirokchilar</value>
@@ -6113,14 +5340,8 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Faol</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Server hajmi</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Chat</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Suhbatlar</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Chatlaringiz yuklanmoqda</value>
@@ -6133,9 +5354,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Yangi Voidstrap yangilanishlari va eʼlonlari shu yerda koʻrsatiladi</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Ko'proq o'qish</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Avvalroq</value>
@@ -6290,15 +5508,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Qoralama</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Qo'shimcha sahifalar yon paneldagi Ko'proq ostida guruhlangan.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>O'yin sozlamalarida Robloxni o'zgartiring.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Voidstrap yangiliklari, yangilanishlari va forum xabarlarini o'qing.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>FFlags xususiyatlari haqida ma'lumot beradi.</value>
   </data>
@@ -6319,9 +5528,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Relizlar, manbalar va muammolar.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Zaxira haqida hisobot</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Kimdan murojaat qilish</value>
@@ -6358,15 +5564,6 @@ Nima qilishni xohlaysiz?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>CSV-ni yuklab oling</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Saralash:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Filtr:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Chap:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Tajribalarni qidirish</value>
@@ -6685,9 +5882,6 @@ xatosi: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Jonli ekranni tortish rejimi</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Har qanday qoplamali kartani toʻgʻridan-toʻgʻri oʻyin oynasi boʻylab sudrab olib boring. Esc tugmasini bosing yoki tugagach Bajarildi tugmasini bosing.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Magnit snap</value>
   </data>
@@ -6760,9 +5954,6 @@ xatosi: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Krossheyr</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Dok panellari</value>
   </data>
@@ -6795,9 +5986,6 @@ xatosi: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Dok ekranining chekkasi</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Seans dock o'yinning past yoki yuqori qismidan kirishini tanlang.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Pastki</value>
@@ -6841,9 +6029,6 @@ xatosi: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Markaziy bo'shliq</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Retikula rangi</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Gorizontal markazdan siljish</value>
   </data>
@@ -6852,18 +6037,6 @@ xatosi: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Crosshairni yangilang</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Frame Generation HUD-ni ko'rsatish</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Oʻyinda real vaqtda FPS, yaratilgan kadrlar va dvigatel telemetriyasini koʻrsatadi.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Maxsus HUD pozitsiyasidan foydalaning</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Frame Generation telemetriya qutisini ekranning istalgan joyiga joylashtirish imkonini beradi.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Seans dockidan ochilgan har bir asbob oynasi uchun saqlangan pozitsiyalar va pin holatini boshqaring.</value>
@@ -7231,9 +6404,6 @@ xatosi: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Maxsus klaviatura WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Tugmalarni bosish uchun maxsus .wav audio faylini tanlang</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Klaviatura ovoz balandligi</value>
   </data>
@@ -7254,9 +6424,6 @@ xatosi: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Maxsus sichqoncha WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Sichqonchani bosish uchun maxsus .wav audio faylini tanlang</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Sichqoncha ovoz balandligi</value>
@@ -7291,12 +6458,6 @@ xatosi: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Klaviatura bosish uchun maxsus mavzularni yarating, sozlang va tahrirlang.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Mavzu va tashqi ko'rinish</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Displey va ovoz parametrlari</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Yangi tugma bosish mavzusi</value>
   </data>
@@ -7305,81 +6466,6 @@ xatosi: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Mavzuni boshqarish</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Xom JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Raw JSON-ni qo'llang</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Ranglar va cho'tkalar</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Asosiy fon (standart)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Asosiy fon (bosilgan)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Kalit matn rangi (standart)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Kalit matn rangi (bosilgan)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS hisoblagich rangi (standart)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS hisoblagich rangi (bosilgan)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Asosiy chegara rangi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Yorqinlik / Urg'u rangi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometriya va porlash</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometriya</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Chegara qalinligi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Burchak radiusi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Yoritish radiusi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Yorqin shaffoflik</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Effektlar va tipografiya</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Fon Shisha / Akril</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Squash shkalasini bosing</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Shriftlar oilasi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Shrift vazni</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Interaktiv jonli ko‘rish</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Har qanday tugmachani bosing yoki animatsiya va ovozni oldindan ko'rish uchun Test Sequence-dan foydalaning</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Sinov ketma-ketligi</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Orqaga qaytarish</value>
@@ -7392,9 +6478,6 @@ xatosi: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>System Accent-dan foydalaning</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ACCENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Mavzu nomi boʻsh boʻlishi mumkin emas.</value>
@@ -7423,23 +6506,8 @@ xatosi: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Bunday nomli mavzu allaqachon mavjud yoki nomi yaroqsiz.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Maxsus rasmlar</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Asosiy fon rasmi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Bosilgan tugma tasviri</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Tasvirni uzaytirish</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Tasvirning shaffofligi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Kodni formatlash</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Rasm faylini qo'shish</value>
@@ -7447,59 +6515,14 @@ xatosi: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Jildni ochish</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Snippetni kiritish</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Toza</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Yaroqli JSON kodi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Sintaksis xatosi</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Mavzu kodi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Klaviatura uchun moslashtiruvchi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Klaviatura tugmasi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Klaviatura tasviri</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Klaviatura tugmasi bosilgan rasm</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Kengligi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Balandligi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Burchak radiusi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Maxsus yorliq</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Yorliqni yashirish</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Til</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Kod muvaffaqiyatli tahlil qilindi</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Koddagi sintaksis xatosi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Kodni qo'llash</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 chiqarilishi!</value>
@@ -7521,42 +6544,6 @@ xatosi: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Kengaytmalarda oching</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>RTX grafik kartalarida NVIDIA DLSS dan foydalanadi. Birinchi yuklab olish taxminan 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>DLSS fayllari yuklab olinmoqda, bu bir daqiqa vaqt olishi mumkin...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS o'rnatilgan. U keyingi safar RiShade ishga tushganda yuklanadi.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS o'chirildi.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS-ni o'zgartirib bo'lmadi: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS uchun NVIDIA RTX grafik kartasi kerak.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox ish vaqti</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Voidstrap Linuxda Roblox qanday ishlashini tanlang. Istalgan vaqtda Roblox versiyasi menyusidan o'tishingiz mumkin.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober va Vinegar (tavsiya etiladi)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober Roblox ning Android versiyasini o'ynaydi va Vinegar Roblox Studiobilan ishlaydi.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary Roblox va Roblox Studioning macOS versiyalarida ishlaydi. Bu yangi va hali ham eksperimental.</value>
@@ -7710,14 +6697,8 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Yordam faylini yaratib bo‘lmadi: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>XUSUSIY SERVERLAR</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Shaxsiy serverlar</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Sizga tegishli bo'lgan yoki taklif qilingan har bir shaxsiy server o'yin bo'yicha tartiblangan.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Shaxsiy serverlaringiz yuklanmoqda</value>
@@ -7766,26 +6747,6 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Serverlar: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI chuqurligi modeli</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Chuqurlik modeli yuklab olinmoqda: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Chuqurlik modeli tayyor. U keyingi safar Roblox ishga tushirilganda ishlatiladi.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Chuqurlik modelini yuklab bo‘lmadi: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>RiShadeuchun RiDepth yoqilsinmi? Bu Robloxuchun yaratilgan sun'iy intellektning chuqurligi modeli bo'lib, chuqurlikka muhtoj bo'lgan effektlar, masalan, atrof-muhit okklyuziyasi, maydon chuqurligi va ko'zgular u bilan ancha yaxshi ko'rinadi.
-
- {0} MB yuklab oladi. Agar rad etsangiz, o'rnatilgan smetadan foydalaniladi. Buni keyinroq RiShadesahifasida o'zgartirishingiz mumkin.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Aniqroq chuqurlik effektlari uchun RiDepth-dan foydalanadi. Roblox keyingi ishga tushganda amal qiladi.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Ovoz</value>
@@ -7961,9 +6922,6 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>studiya plaginlari|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Plaginlarga qaytish</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Ijodkorlar doʻkonida oching</value>
   </data>
@@ -7984,21 +6942,6 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Maksimallashtirish</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Oldindan oʻrnatilgan</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade oldindan o'rnatilgan jildida oldindan sozlamalar topilmadi.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Oldindan oʻrnatilgan.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Oldindan belgilandi. U keyingi safar RiShade ishga tushganda amal qiladi.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Bu oldindan sozlamani tanlab boʻlmadi.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Hisobni boshqarish</value>
@@ -8177,20 +7120,11 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Hech qanday xarita oʻrnatilmagan</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Overlay kaliti</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Oʻynaganingizda ReShade menyusini ochadi va yopadi. Qutini bosing, keyin tugmani bosing.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Tugmachani bosing, Esc bekor qiladi</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} allaqachon boshqa ilova tomonidan foydalanilgan.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Saqlangan, ReShade menyusi endi {0}bilan ochiladi.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Plaginni nashr qilish</value>
@@ -8303,12 +7237,6 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Nashr qilinmadi: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"O'z rashkingizni nazorat qilish sizni boshqa birovning nuri siznikini xira qilmasligini tushunib yetadi."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Belgilarni almashtirish</value>
   </data>
@@ -8357,35 +7285,11 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Bajarildi</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Sizning grafik kartangiz RiShade muammosiz ishlashi uchun juda zaif. ReShade ishlash rejimini yoqmoqchimisiz? Effektlar tezroq ishlaydi va uni istalgan vaqtda ReShade qoplamasida o‘chirib qo‘yishingiz mumkin.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>AIni ulang</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>MCP-ni qo'llab-quvvatlaydigan har qanday AI ilovasiga buni real vaqtda o'qish va tahrirlashga ruxsat bering</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Cursor, VS Code, Windsurf yoki LM Studio kabi MCP-ni qo'llab-quvvatlaydigan har qanday AI ilovasini ulang, shunda u real vaqtda Voidstrap muharrirlarini o'qishi va tahrir qilishi mumkin.
-
-Ushbu serverni AI ilovangizdagi MCP sozlamalariga qo'shing:
-
-{0}
-
-AI ishlayotgan vaqtda Voidstrap va muharrirni ochiq saqlang. Uning o'zgarishlari darhol oldindan ko'rishda ko'rinadi va faqat saqlanganida diskka yoziladi.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Cursor, VS Code, Windsurf yoki LM Studio kabi MCP-ni qo'llab-quvvatlaydigan har qanday AI ilovasini ulang, shunda u real vaqtda Voidstrap muharrirlarini o'qishi va tahrir qilishi mumkin.
-
-Ushbu serverni AI ilovangizdagi MCP sozlamalariga qo'shing (allaqachon buferingizga ko'chirilgan):
-
-{0}
-
-AI ishlayotgan vaqtda Voidstrap va muharrirni ochiq saqlang. Uning o'zgarishlari darhol oldindan ko'rishda ko'rinadi va faqat saqlanganida diskka yoziladi.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>{0}ga ulaning</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Voidstrapga ulanish uchun qaysi AI ilovasini tanlang</value>
@@ -8598,9 +7502,6 @@ AI ishlayotgan vaqtda Voidstrap va muharrirni ochiq saqlang. Uning o'zgarishlari
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>O'rnatilgan modlar</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Ushbu mod yoqilgan, lekin yuklanmadi. Quyidagi muammolarni ko'ring.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>So'nggi muammolar</value>
   </data>
@@ -8672,9 +7573,6 @@ AI ishlayotgan vaqtda Voidstrap va muharrirni ochiq saqlang. Uning o'zgarishlari
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>{0}/{1} saqlangan va modlar qayta yuklangan.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Saqlanmagan o'zgarishlar</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Faol rejim panellari</value>
@@ -8770,9 +7668,6 @@ AI ishlayotgan vaqtda Voidstrap va muharrirni ochiq saqlang. Uning o'zgarishlari
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Qidiruvingizga hech qanday mod mos kelmaydi.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>@{0}tomonidan</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>O'rnatish</value>
@@ -8939,9 +7834,6 @@ Baribir o'rnatasizmi?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>U aloqada bo'lgan veb-saytlar</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Fayllar</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Yoqish; ishga tushirish</value>
   </data>
@@ -8957,104 +7849,8 @@ Baribir o'rnatasizmi?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Roblox hisobingizdan foydalanadi (faqat o'qish, loginingizni hech qachon ko'rmaydi)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap ilova kodi</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Har bir Voidstrap manba fayli</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Voidstrap kodining har bir jild va faylini ko'rib chiqing. Tahrirlar nusxa sifatida Voidstrap maʼlumotlar jildida saqlanadi, ishlayotgan ilova hech qachon oʻzgarmaydi va tahrirdan hech qachon ishdan chiqmaydi va siz ularni yaratmoqchi boʻlganingizda nusxalar birgalikda eksport qilinadi.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Fayl nomlari va kodini qidiring</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Qidiruv</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Fayllarni ko'rib chiqish</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Hammasini eksport qiling</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>To'liq manba daraxtini tahrirlaringiz bilan siz tanlagan papkaga yozing</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Nusxasini saqlang</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Asl holatiga qaytaring</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>O'qish uchun chap tarafdagi faylni tanlang</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Bu tuzilma manbalar roʻyxatini oʻz ichiga olmaydi, Voidstrap toʻliq tuzilishini ishga tushiring va qaytadan urinib koʻring</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Ushbu tuzilmada manbalar roʻyxati mavjud emas</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Tahrirlangan nusxa saqlandi</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Voidstrap kodidan{0} fayllari, {1} tahrirlangan nusxalari saqlangan</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Faylni oʻqib boʻlmadi: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} belgilar{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, ushbu tuzilishdan asl</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, tahrirlangan nusxangizni ko'rsating</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} tahrirlangan nusxa sifatida saqlangan, bu o‘zgarishni amalga oshirish uchun qayta qurish kerak</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Ishlayotgan ilova o'z kodidan foydalanishda davom etadi. Tahrirlashni amalga oshirish uchun hammasini eksport qiling va eksport qilingan jildni yarating.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>{0} ushbu tuzilishdagi asl faylga qaytarilsinmi?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Qidirish uchun kamida 2 ta belgi kiriting</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} {1}uchun mos keladi</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Qidiruv bajarilmadi: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Voidstrap manbasini eksport qilish uchun jildni tanlang</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>{0} fayllari {1}-ga eksport qilindi</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Eksport qilingan {0} fayllari. Jildni hozir ochingmi?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Manbani eksport qilib bo‘lmadi: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Jildni ochib bo‘lmadi: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Nusxani saqlab bo‘lmadi: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Ilova kodi</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Ilova ichidagi har bir Voidstrap manba faylini ko‘rib chiqing va tahrirlang</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Bu mod boshqa yoqilgan modlar oʻrnini bosadigan fayllarni almashtiradi:
@@ -9075,26 +7871,11 @@ Bir-biriga oʻxshash modlar Roblox ni gʻalati koʻrinishi yoki oʻzini tutishi 
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap mod kodi</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Har bir Voidstrap mod fayli</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Har bir o'rnatilgan Voidstrap modining kodini ko'rib chiqing va tahrirlang. Saqlangan o'zgarishlar modni darhol qayta yuklang.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{1} modlaridagi{0} fayllari</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Voidstrap modlari hali o'rnatilmagan</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Mod kodi</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Voidstrap modlaringiz kodini ko'rib chiqing va tahrirlang</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} saqlandi, mod endi qayta yuklanadi</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Fayl</value>
@@ -9220,9 +8001,6 @@ Ruxsat berasizmi?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Tezlik o'lchagichni bosing</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Animatsiyalangan porlash</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Ish stoli yorlig‘ini yaratish</value>
   </data>
@@ -9237,9 +8015,6 @@ Ruxsat berasizmi?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>O‘yin havolasini nusxalash</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Yorliq</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Boshqarish</value>
@@ -9646,9 +8421,6 @@ Ruxsat berasizmi?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Serveringizda nechta o‘yinchi borligini Discord profilingizda ko‘rsatadi.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Tekstura, tovush, model va boshqa o‘yin fayllarini o‘zingiznikiga almashtiring.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>ZIP import qilish</value>
   </data>
@@ -9657,9 +8429,6 @@ Ruxsat berasizmi?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Mod qo‘shing yoki content, ExtraContent yoki PlatformContent jildlari bor modni import qiling.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Ro‘yxatda yuqoridagi modlar ustuvor. Tartibni o‘zgartirish uchun modni torting.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Qo‘llaniladi</value>
@@ -10074,12 +8843,6 @@ SteamVR hozir o'rnatilsinmi?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>O'ynang yoki pauza qiling</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Ochilganda o‘yin yangiliklarini ko‘rsatish</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Qatlam ochilganda o‘yin yangiliklari panelini avtomatik ochadi.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Musiqa oroli</value>
   </data>
@@ -10319,9 +9082,6 @@ SteamVR hozir o'rnatilsinmi?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Roblox yopilgandan keyin Voidstrap qayta ochilsin</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Roblox yopilganda Voidstrap chiqish o'rniga Bosh sahifaga qaytadi.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL litsenziyasi 3.0</value>
@@ -10665,30 +9425,6 @@ SteamVR hozir o'rnatilsinmi?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integratsiyalar</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Discord-da Roblox faoliyatingizni ko'rsating. Discord-ga hech qachon kirmaydi.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Tajriba nomini ko'rsatish</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Joriy tajribani statusingizda ko'rsating.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>O'tgan vaqtni ko'rsatish</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Seans qancha vaqt ishlayotganini ko'rsating.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Qo'shilish tugmasi</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Do'stlaringizga hozirgi tajribangizga qo'shilishiga ruxsat bering.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion qo'llab-quvvatlash</value>
   </data>
@@ -10787,9 +9523,6 @@ SteamVR hozir o'rnatilsinmi?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Darhol</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Android Roblox mijozini Linux x86_64 va ARM64 orqali Mocktail da ishga tushiradi</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap bu joyga oʻrnatib boʻlmadi.
@@ -11252,11 +9985,6 @@ Misol:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade Roblox sheyderlariga tegmasdan Mocktail'da o'zining Vulkan sheyder konveyeridan foydalanadi. Sober qo'llab-quvvatlanmaydi.
-
-RiShade yoqilsinmi?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade rasmiy ReShade'ni Roblox ustida qatlam sifatida ishga tushiradi. U Roblox mijoziga hech qachon hech narsa kiritmaydi.
 
 RiShade yoqilsinmi?</value>
   </data>
@@ -11869,9 +10597,6 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>{0:MMM d, yyyy} da qulfdan chiqarilgan</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Va biz sizning do'stlaringizni unuta olmaymiz: siz qo'shilganlar va sizga qo'shilganlar.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>SIZNING ROBLOX</value>
   </data>
@@ -11880,12 +10605,6 @@ RiShade yoqilsinmi?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Ularni qadrlang. Ular bilan bayram qiling. Ularga bosh ko'tarmasdan qo'shiling.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>YORDAMCHI</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Ikki do'st jamoaviy ishning eng yuqori darajasini boshdan kechirmoqda.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>{0} ijro etilmoqda</value>
@@ -11904,12 +10623,6 @@ RiShade yoqilsinmi?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} xabarlari</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} chat</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} chatlari</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>AVATAR USLUBI</value>

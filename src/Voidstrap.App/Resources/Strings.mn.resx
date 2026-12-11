@@ -125,17 +125,8 @@
 
 Windows танаас дараагийн гэрчилгээг устгахыг баталгаажуулахыг хүсэх болно.Roblox хэвийн ажиллахын тулд цэвэрлэгээг дуусгахын тулд Тийм гэснийг товшино уу.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap {0}хувилбар руу автоматаар шинэчлэх боломжгүй байна. Үүнийг вэбсайтаас татаж аваад ажиллуулж гараар шинэчилнэ үү.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox одоогоор ажиллаж байгаа бөгөөд өөр жишээ ажиллуулснаар үүнийг хаах болно. Та үргэлжлүүлэхдээ итгэлтэй байна уу?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox яг одоо унтарсан байж магадгүй. Дэлгэрэнгүй мэдээллийг {0} -ээс үзнэ үү.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Холболт хийгдэж чадсангүй. Энэ нь интернетийн холболт муу эсвэл галт ханыг блоклосон байж болзошгүй. Хэрэв таны холболт сайн байгаа бол таны антивирус Voidstrap-г хаагаагүй эсэхийг шалгана уу.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Та эхлээд устгахаасаа өмнө Voidstrap-г суулгах ёстой.</value>
@@ -152,21 +143,9 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Roblox-д холбогдож байна...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>{product}суулгаж байна...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>WebView2суулгаж байна, түр хүлээнэ үү...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>{product}эхэлж байна...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>{product}-г сайжруулж байна ...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Хамгийн сүүлийн үеийн Voidstrap-г авч байна ...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Бусад тохиолдлуудыг хүлээж байна ...</value>
@@ -186,14 +165,8 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Хоосон</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Тодорхой тоглоом дээр гүйх</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>Тоглоомын ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Тоглоом хаагдах үед автоматаар хаагдана</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Энгийн</value>
@@ -218,9 +191,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} хувилбар {1} цаашид дэмжигдэхгүй</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} хувилбар {1} танигдаагүй байна</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} {1}хүүхэдтэй байж болохгүй</value>
@@ -337,9 +307,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
     <value>Тусгай ачаалагчийг тохируулж чадсангүй: {0}.
  өгөгдмөлөөс Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Сонгосон загвар байхгүй.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Нэрээ өөрчлөх</value>
   </data>
@@ -399,9 +366,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Бүртгэлийн файлыг нээх</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Төрөл бүрийн</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Нэр</value>
   </data>
@@ -448,10 +412,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Байршил</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Байршил: {0}
-Дэлгэрэнгүй мэдээллийг дарна уу</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Нийтийн серверт холбогдсон</value>
   </data>
@@ -467,23 +427,11 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>{0}байрлуул</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • {1}-г байрлуул</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} серверүүдийг сканнердсан</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Сэргээх</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Илүү олон сервер ачаална уу</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Бүрэн серверүүдийг нуух</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Хот, улс эсвэл серверийн ID-г хайх</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Ихэнх тоглогчид</value>
@@ -496,9 +444,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Нэгдэх</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Одоогийн</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Нийтийн серверүүдийг ачаалж байна</value>
@@ -524,29 +469,8 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} тоглогчид</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Тодорхойгүй</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Шилдэг тоглолт</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Шилдэг тоглолт</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Блоклосон</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Танаас {0} ms-ийн тухай</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Одоогоор {0} серверүүд байрладаг</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{1} серверүүдийн{0} байрладаг</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Таныг {0}руу шилжүүлж байна</value>
@@ -590,9 +514,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Та энд байна</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Тоглоомын хөтөч</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Үргэлжлүүлэх</value>
   </data>
@@ -601,9 +522,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Хайх</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Roblox тоглоом хайх</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Тоглоомыг ачаалж байна</value>
@@ -614,20 +532,11 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Дуртай тоглоом хадгалагдаагүй</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Roblox тоглоомыг нэрээр нь хайж олоорой</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>{0}-д зориулсан тоглоом олдсонгүй</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Тоглоомыг ачаалж чадсангүй</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} тоглож байна</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Нэгдэх</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Fast Flagнэмнэ үү</value>
@@ -856,17 +765,11 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap аль хэдийн ажиллаж байна</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Та үүнийг өөр, чимэг, эсвэл бүр Robloxшиг харагдуулж болно.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Ачаалагч</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Өөр өөр өөр сонголтуудыг тохируулна уу.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Тохируулга</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>16px-128px хэмжээтэй олон хэмжээтэй .ico файл байх ёстой. Үүнийг ашиглахын тулд дүрсийг "Захиалгат" болгож тохируулна уу.</value>
@@ -891,12 +794,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Дүрс</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Урьдчилан үзэх</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Энэ нь хэрхэн харагдах ёстойг сонго. Харанхуй загвар нь Legacy/Vista-д хамаарахгүй.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Загвар</value>
@@ -925,9 +822,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Roblox-г хүчээр дахин суулгана уу</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Ачаалагч</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Шинэ нэмэх</value>
   </data>
@@ -936,13 +830,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Буцах</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Үүнийг буруугаар ашиглах нь тогтворгүй байдал эсвэл гэнэтийн зүйл тохиолдоход хүргэдэг.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Болгоомжтой хэрэглээрэй.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Таны импортлох гэж буй зарим тугнууд аль хэдийн тогтоосон утгатай байна. Та тэдгээрийн одоогийн утгыг импортод тодорхойлсон утгуудтай дарж бичихийг хүсэж байна уу?
@@ -954,14 +841,8 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Сонгосон устгах</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Fast Flags-ээ өөрөө удирдаарай. Засахын тулд багана дээр давхар товшино уу.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>JSONэкспортлох</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Нэр нь зөвхөн үсэг, тоо, доогуур зураас агуулсан байж болох тул '{0}'-ын оруулга хүчингүй</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Таны оруулсан JSON хүчингүй байна. Үүнийг дахин шалгаад дахин оролдоно уу.
@@ -970,25 +851,14 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Нэр нь FFlag, DFInt гэх мэтээр эхлэх ёстой тул '{0}'-ын оруулга буруу байна</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Түр санах ой руу хуулсан.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Та маш том тохиргоог импортлож байгаа бололтой. Та зөвхөн бүрэн ойлгосон тохиргоогоо импортлох ёстой. Бусад хүмүүсийн хийсэн тохиргоонд сохроор бүү оруулаарай. Хэрэв та үргэлжлүүлбэл тогтвортой байдлын асуудал үүсч, гэнэтийн өөрчлөлтүүдтэй тулгарах болно.
-
-Та үргэлжлүүлэхдээ итгэлтэй байна уу?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Хайх</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Урьдчилан тохируулсан тугуудыг харуулах</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag редактор</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Буцах</value>
@@ -1007,46 +877,11 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Roblox хөдөлгүүрийн тодорхой параметрүүд болон функцуудыг хэрхэн тохируулахыг хянах.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Fast Flags-ээ өөрөө удирдаарай. Болгоомжтой хэрэглээрэй.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Fast Flags, эдгээр урьдчилан тохируулгууд юу хийдэг, тэдгээрийг хэрхэн ашиглах талаар нэмэлт мэдээлэл аваарай.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Alt+Enter ашигланDirect3D онцгой бүтэн дэлгэцийг анхдагчаар идэвхжүүлсэн.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Зугтах цэсийн хувилбар</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox нь таны дэлгэцийг Windows-д хэрхэн томруулж байгаагаас шалтгаалан дүрслэх чанарыг бууруулдаг.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Дэлгэцийн масштабыг ашиглан дүрслэх чанарыг хадгал</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Хэрэв та Roblox-н фрэймийн хурд тайлагчийг ашиглахыг хүсвэл анхдагч тохиргоог 0 болгож тохируулна уу.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Хүрээний хурдны хязгаар</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>[Гарын товчлол]({0})-р сэлгэсэн. Өөрийн байгаа бүлгийн id-г оруулна уу.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUI-г нууж байна</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Сонгосон нэгийг нь бүх тоглоомонд хүчээр идэвхжүүлнэ. [Анхаарах, гэрэлтүүлгийн асуудал үүсгэж болзошгүй!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Гэрэлтүүлгийн технологийг илүүд үздэг</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Тайлбарлах горим</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
     <value>Модуудыг удирдах, үүсгэх талаарх мэдээллийг харна уу.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Фонт сонгох...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Үсгийн хэмжээг "Хөдөлгүүрийн тохиргоо" таб дээрээс тохируулж болно.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Таны сонгосон файл буруу фонт файл биш байна.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Хэрэглэсэн фонтыг устгана уу</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Захиалгат фонт ашиглах</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Захиалгат Roblox горимуудыг эндээс удирдаарай.</value>
   </data>
@@ -1249,26 +1069,11 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Voidstrap интерфейсийг бүхэлд нь дурын хэл рүү орчуулаарай. Эх сурвалжийн орчуулгыг эхлээд ашиглаж, үлдсэн текстийг шууд орчуулна.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Discord RPC-г автоматаар орчуулах</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Сонгосон хэлийг ашиглан Discord Rich Presence текстийг автоматаар орчуулах.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Дэмжигдээгүй Roblox хэлийг ашиглахыг зөвшөөрөх</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Зөвхөн Roblox вэбсайтаас гаргасан тоглоомуудад хамаарна.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Шинэ UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Рендер ба график</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Хэрэглэгчийн интерфейс ба зохион байгуулалт</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Voidstrap-д Fast Flags-г удирдахыг зөвшөөрнө үү</value>
@@ -1278,15 +1083,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Хагархайн эсрэг чанар (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Боловсруулалтын дараах эффектүүдийг идэвхгүй болгох</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Бүтэн дэлгэцийн гарчгийн мөрийг идэвхгүй болгох</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Дэлгэцийн дээд хэсэгт хулганаа зөөх бүрт үүнийг харуулахыг зогсооно.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Бүтцийн чанар</value>
@@ -1303,41 +1099,12 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Түвшин 3 (Хамгийн өндөр)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Тоглогчийн сүүдрийг идэвхгүй болгох</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Фонтын хэмжээ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Өгөгдмөл утга нь 1. Хэрэв та захиалгат фонт ашигладаг бол тохируулна уу.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Газар нутгийн бүтцийг идэвхгүй болгох</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Өвсний хөдөлгөөнийг идэвхгүй болгох</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap Roblox-г татаж авах боломжгүй байна</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox-г одоогоор татаж авах боломжгүй. Дэлгэрэнгүй мэдээллийг дараах тусламжийн хуудсыг уншина уу: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Файлаас импортлох</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT болон Markdown файлууд</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Утга нь логик ('Үнэн' эсвэл 'Худал') байх ёстой тул '{0}'-ын оруулга хүчингүй байна.</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Утга нь тоо байх ёстой тул '{0}'-ын оруулга буруу байна</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Voidstrap '{0}' хавтас руу бичих боломжгүй тул энэ эхлүүлэхэд бүртгэлийн файл бичихгүй.</value>
@@ -1350,9 +1117,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Системийн өгөгдмөл</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Газрын шүүлтүүр буруу форматлагдсан тул '{0}'-ын оруулга хүчингүй байна.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap суулгагч</value>
@@ -1378,12 +1142,6 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
 
 Энэхүү суулгах процесс нь хурдан бөгөөд хялбар байх бөгөөд суулгасны дараа та Voidstrap-ийн аль нэг тохиргоог тохируулах боломжтой болно.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Үргэлжлүүлэхийн тулд "Дараах" дээр дарна уу.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Та Voidstrap-ийн {0} хувилбарыг суулгахыг оролдож байгаа боловч хамгийн сүүлийн хувилбар нь {1}байна. Та үүнийг татаж авахыг хүсч байна уу?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Хаана суулгахаа сонгоно уу</value>
@@ -1444,18 +1202,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Roblox-г ажиллуул</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Тохиргоог тохируулах</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Асуудалтай байна уу?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Тусламж авахыг хүсвэл Викиг үзнэ үү</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Та одоогоор WebView2 ажиллах цагийг суулгаагүй байна. Ширээний програм гэх мэт зарим Roblox функцууд үүнгүйгээр зөв ажиллахгүй. Та үүнийг одоо татаж авахыг хүсч байна уу?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap нь Desktop болон Start цэсэнд товчлол үүсгэж чадсангүй. Дараа нь тохиргоогоор дамжуулан тэдгээрийг үүсгэж үзнэ үү.</value>
   </data>
@@ -1464,9 +1210,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
 
 Хэрэв тийм биш бол энэ салаа засварлагчдад энэ үл хамаарах зүйлийг мэдэгдэнэ үү. ҮүнийгVoidstrap -ийн GitHub асуудалд бүү мэдэгдээрэй, учир нь энэ нь албан бус хувилбар юм.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Эдгээр нь олон сонголттой эхлүүлэх цэсийг гаргах ерөнхий товчлолууд юм. Тодорхой функцүүдийн товчлолыг дараа нь тохиргооноос үүсгэж болно.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Voidstrap-г хэрхэн амархан эхлүүлэхийг тохируулна уу.</value>
@@ -1508,9 +1251,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Орчуулагчид</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Танд хадгалагдаагүй өөрчлөлтүүд байна. Та хадгалахгүйгээр хаахдаа итгэлтэй байна уу?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Таны эхлүүлсэн Voidstrap хувилбар нь таны суулгасан хувилбараас хуучин байна.
 Асуудал үүсч, таны тохиргоо өөрчлөгдсөн байж болзошгүй. Дахин суулгахыг зөвлөж байна.
@@ -1518,14 +1258,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox эхлүүлж чадсангүй.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox осолдсон.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Яагаад ийм зүйл болж байгаа болон үүнийг хэрхэн шийдвэрлэх талаар мэдээлэл авахыг хүсвэл [энэ тусламжийн нийтлэлийг]({0}) уншина уу.
-
- Roblox нь [анхны эхлүүлэгч]({1})-тай ажиллаж байгаа эсэхийг шалгана уу. Хэрэв тийм биш бол энэ нь Voidstrap-ийн асуудал биш юм. Хэрэв тийм бол тусламжийн нийтлэлийг үзнэ үү.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Сүлжээний алдааны улмаас өгөгдлийг ачаалж чадсангүй.</value>
@@ -1536,39 +1268,17 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap дэмжигчид</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Эдгээр нь Voidstrap-г Ko-fi-ээр дамжуулан дэмжсэн хүмүүс юм. Энд байгаа бүх хүмүүст маш их баярлалаа!
-Энд байгаа хүн бүр нийт амлалтаараа эрэмблэгдсэн байдаг.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Таны тохиргоог ачаалж чадсангүй. Тэдгээрийг анхдагч тохиргоонд дахин тохируулсан.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Таны Fast Flags -г ачаалж чадсангүй. Тэдгээрийг анхдагч тохиргоонд дахин тохируулсан.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Тоглоомын түүх</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Дахин нэгдэх</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Тоглоомын мэдээллийг ачаалах үед алдаа гарсан тул таны одоогийн тоглоом Discord дээр харагдахгүй.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Таны сүүлийн 5 өдрийн тоглоомын түүх. Зарим серверүүд ажиллахаа больсон байж магадгүй.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Серверийн байршлыг асууж чадсангүй. Та тоглоомд хэтэрхий хурдан нэгдэж магадгүй.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Дараа дахин оролдоно уу.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Энэ эхлүүлэхийн тулд Roblox-д шинэчлэлт хийхгүй, мөн горимд хийсэн өөрчлөлтийг хэрэгжүүлэхгүй.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Roblox-г суулгах эсвэл шинэчлэх шаардлагатай тул Voidstrap-г үргэлжлүүлэх боломжгүй.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap-г өмнө нь энэ байршилд суулгасан бөгөөд одоо ч байгаа боловч суулгагч хуучин гүйцэтгэгдэх файлыг дарж бичих боломжгүй. 
@@ -1611,24 +1321,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap нь Windows бүртгэлд бичих боломжгүй байна. Антивирус нь саад учруулж, асуудал үүсгэж болзошгүй.Voidstrap-ийн ажиллагааг хязгаарлах зүйл байхгүй эсэхийг шалгана уу.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Сар бүр</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Нэг удаагийн</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Voidstrap-ийн зан төлөвтэй холбоотой сонголтуудыг тохируулна уу.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Voidstrapруу аналитик илгээхийг идэвхжүүлнэ үү</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Энэ нь нэргүй бөгөөд ямар ч муу зүйл байхгүй, амлаж байна. Voidstrap юу цуглуулдаг, яагаад цуглуулдаг талаар мэдэхийн тулд Voidstrap-н [нууцлалын бодлого]({0})-ийг үзнэ үү.</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Аналитик</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Бүх зүйлийг өгөгдмөл рүү дахин тохируулна уу</value>
   </data>
@@ -1653,10 +1345,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
     <value>Суулгах</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Манай discord серверт нэгдээрэй</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Дүрсүүд</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag нөөцлөлт</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Хурдан туг нөөцлөлтийг хадгалж, ачаална уу.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag редактор</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Одоогийн тугуудыг хадгалах</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag нөөцлөлт</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Ачаалал</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox шинэчлэлтийг цуцалж байна.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade дэмжлэг</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Хамгийн оновчтой гүйцэтгэлийн хувьд дэмжигдсэн график карт шаардлагатай.
-Энэ функц нь шэйдерүүдийг зөв ажиллуулахад зайлшгүй шаардлагатай.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Суваг</value>
@@ -1707,12 +1373,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Захиалгат</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap нь Roblox-г шинэчлэх гэж оролдсон боловч Roblox-н файлууд ашиглагдаж байгаа тул чадахгүй байна.
-
- Roblox-н файлуудыг ашиглаж байгаа аливаа программыг хааж, дахин ажиллуулна уу.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip архив</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
     <value>Экспорт</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Оношлогооны өгөгдлийг экспортлох</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Танд тулгараад байгаа асуудлыг шийдвэрлэхийн тулд онлайнаар байршуулах боломжтой мэдээллийг цуглуул.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap тохиргоо</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Бүх Voidstrap бүртгэлүүд</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Ямар нэг зүйл Voidstrap-г интернетэд холбогдоход саад болж байна.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Холболтын хугацаа дууссан бөгөөд энэ нь интернетийн холболт муу эсвэл галт ханыг блоклосон байгааг илтгэнэ.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Roblox &amp; Voidstrap-ийн байршуулалт болон суулгалтын тохиргоог өөрчлөх.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Суваг</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Байршуулах сувгийг сонгоно уу. Юу хийж байгаагаа мэдэхгүй л бол бүү өөрчлөөрэй.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Хувилбар</value>
@@ -1756,146 +1390,14 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox шинэчлэлтүүд</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Идэвхгүй болсон үед Roblox үйлчлүүлэгч шинэ хувилбар руу шинэчлэхгүй.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Татаж байна</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Ачаалагч татаж авах төлөв</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Татаж авах мөрийг өөрчлөх. {0} нь багцын нэр, {1} нь татаж авсан багцын хэмжээ, {2} нь багцын нийт хэмжээ юм.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Roblox телеметрийг идэвхгүй болгох</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Энэ нь зөвхөн Roblox телеметрийн заримыг идэвхгүй болгож байгааг анхаарна уу.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Урьдчилан ачаалах</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Ихэнх бүтэц, фонтыг урьдчилан ачаалдаг (Анхааруулга: Ачаалах хугацааг уртасгаж болзошгүй!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Давхардсан хувцас</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Давхардсан хувцасыг бусад тоглогчдын аватар дээр буулгахаас сэргийлнэ үү.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Roblox-ийн DarkMode-н эрт хандалтыг идэвхжүүлдэг</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Телеметр</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Урьдчилан ачаалах</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Давхаргатай</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Идэвхгүй болсон үед Roblox хуучин дээд мөрийг ашиглана.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Одоогийн FFlag-г арилгах</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Энэ суваг хуучирсан тул шинэчлэгдэхээ больсон бололтой. Өөр суваг ашиглана уу.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Таны одоо ашиглаж байгаа суваг ({0}) хуучирсан бөгөөд шинэчлэлт хүлээн авахаа больсон бололтой.\n
-Та үндсэн суваг руу ({1}) шилжихийг хүсэж байна уу?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Сувгийг автоматаар өөрчлөх үйлдэл</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox эсвэл Voidstrap таны сонгосон сувгийг өөрчлөхийг оролдож магадгүй.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Автоматаар өөрчлөх</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Үргэлж шуурхай</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Хэзээ ч өөрчлөгдөхгүй</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Дибаг хийх</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox цэс</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Roblox цэсийг өөрчлөн сэлгэх боломжтой</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Байрлуулалт</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR солих</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Санал хүсэлтийн товчлуур</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Хэл сонгогч</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Хаптик товчлуур</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Хүрээний хурдны хязгаар</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Чат орчуулга</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>VR горимыг идэвхгүй болгохыг зөвшөөрнө.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Орчуулгын чанарын талаар санал хүсэлт илгээх товчлуурыг нууна.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Хянагчдад зориулсан чичиргээ зэрэг мэдрэгчтэй санал хүсэлтийн функцуудыг идэвхгүй болгодог.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox таны сувгийг {0}болгон тохируулахыг оролдож байгаа хэдий ч таны одоогийн сонгосон суваг {1}байна.
-
-Та дуртай сувгаа {0}руу солимоор байна уу?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>FPS -ийн урьдчилан тохируулгыг цэснээс устгана.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Тоглогчид интерфэйсийн орчуулгыг идэвхгүй болгохыг зөвшөөрдөг.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Чат мессежийн автомат орчуулгыг идэвхгүй болгодог.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Төрийн далбаа</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Ажиллах үед заасан тугуудын утгыг харуулах. Туг бүр таслалаар тусгаарлагдсан байна.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Студи</value>
@@ -1921,20 +1423,8 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="Common.Time" xml:space="preserve">
     <value>Цаг хугацаа</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Хувилбарын хэш</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Voidstrap-г тодорхой хэшээс хувилбарыг татаж авахыг албадах. Хэрэв та энэ нь юу болохыг мэдэхгүй байгаа бол өөрчлөх хэрэггүй.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Хадгалаад ажиллуулна уу</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Пинг задаргаа</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Ping-ийн дэлгэрэнгүй мэдээллийг Roblox консол руу илгээдэг.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Үйлчлүүлэгч алга болсон тул эхлүүлж чадсангүй.
@@ -1943,26 +1433,8 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Тоглогчийн бүртгэл</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Заасан суваг байхгүй эсвэл хувийн байна</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Таны одоо ашиглаж байгаа сувгийг ({0}) олон нийтэд ашиглахыг хориглосон байна. Та одоо анхдагч суваг ({1}) дээр байх болно.</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Хамгийн сүүлийн үеийн байршуулалтын мэдээллийг авч байна, түр хүлээнэ үү...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Мессеж</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Мессежийн бүртгэлүүд</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Тоглогчдын саяхан илгээсэн мессежүүдийг харуулна.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Shader-ийн хувьд Bloxshade-ийн дэмжлэг шаардлагатай.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Bloxshade-г Voidstrap-тэй хамт ашигласанд баярлалаа</value>
@@ -1991,12 +1463,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Хамгийн сүүлийн үеийн шинэчлэлтүүд болон зарлалууд</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Мэдээ ачаалж байна...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Мэдээний дэлгэрэнгүй мэдээлэл</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Идэвхгүй</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Sober-г өгөгдмөлөөр ашиглах нь Sober-ийн хяналтан дор тохиргоог үлдээдэг. Хүчингүй болгосныг устгаснаар Voidstrap-ийн нөөцөлсөн утгыг сэргээнэ.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Sober-ийн эхний гүйлтийг хүчингүй болгохын өмнө дуусгаад дараа нь өөрчлөхийн өмнө Sober-г хаа. Хадгалсан өөрчлөлтүүд дараагийн удаа Soberэхлэхэд хэрэгжинэ.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Хурал ба үйл ажиллагаа</value>
@@ -2038,18 +1498,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Туршлагыг орхисны дараа Sober-г хаадаг.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Sober-д тоглоомын үйл ажиллагааг Discord Rich Presence-ээр дамжуулан нийтлэхийг зөвшөөрнө үү.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord нэгдэх товчлуур</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Sober-д нэгдэх товчлуурыг Discord Rich Presence-д оруулахыг зөвшөөрнө үү.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Тоглоомын горимыг нэгтгэх</value>
@@ -2083,12 +1531,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Гүйцэтгэл</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Серверийн байршлын үзүүлэлт</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Тоглож байх үед Soberсерверийн байршлын заагчийг харуулна.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Мэдрэгч горим</value>
@@ -2171,9 +1613,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Арын дэвсгэрийг арилгах</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Voidstrap цонх бүрт хэрэглэгддэг сэдвийг сонгоно уу.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Тохируулах</value>
   </data>
@@ -2253,9 +1692,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Сэргээх</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Сэргээх</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Windows сүлжээний адаптеруудыг уншиж байна...</value>
   </data>
@@ -2312,9 +1748,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Талуур зураасгүй эсвэл нөөц файлын нэргүй хүчинтэй товчлолын нэрийг ашиглана уу.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Ийм нэртэй товчлол аль хэдийн байна. Өөр нэр сонгоно уу.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Товчлолын дүрсийг сонгоно уу</value>
@@ -2576,7 +2009,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Туг файлын хэмжээ буруу байна</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Туг файлыг уншиж байх үед өөрчлөгдсөн</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Тугны оролт хэт том байна</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>{flags.Count} тугуудыг {dialog.FileName}руу экспортолсон</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Экспорт дууссан</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Тугуудыг экспортлоход алдаа гарлаа:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Экспортын алдаа</value></data>
@@ -2655,12 +2087,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Тодорхойгүй</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Онлайн</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Офлайн</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Шалгасан: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Тоглоом</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Дэд газар</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Энэ туршлагаас бусад газруудыг олоорой.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Дэд газруудыг ачаалах</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Зохиогч нь шууд нэгдэхийг зөвшөөрөх ёстой. Зарим дэд газрууд тоглоомын телепорт шаарддаг.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Дэд газруудыг автоматаар ачаалахын тулд Тоглоомын ID-г оруулна уу.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Дахин оролдохын тулд энэ табыг дахин нээнэ үү.</value></data>
@@ -2825,12 +2250,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Хуудасны доор</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Гц виртуал дэлгэц</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Roblox ажиллаж байх үед үндсэн дэлгэцийг тусгаж, Roblox хаагдах үед дэлгэцийг сэргээнэ. Физик дэлгэц нь өөрийн сэргээх хязгаарыг хадгалдаг.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Төрөлх хэл</value>
   </data>
@@ -2872,15 +2291,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Урагшаа</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>ГЭР</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>НОМЫН САН</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>МЭДЭЭ</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Шинэчлэлтүүдийг шалгана уу</value>
@@ -2998,9 +2408,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Хадгалах болон эхлүүлэх функцийг юу эхлэхийг сонгоно уу.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Дурын хуудас эсвэл тохиргоо руу очно уу.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Хуудас болон тохиргоог хайх</value>
@@ -3431,9 +2838,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Илүү их ачаална уу</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Модны багц руу буцах</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>by</value>
   </data>
@@ -3445,9 +2849,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Миний Mods-д хэрэглээрэй</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Voidstrap-д өргөдөл гаргах</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Fleasion-д өргөдөл гаргах</value>
@@ -3470,14 +2871,8 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Миний моднууд</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Мод нэмнэ үү</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Жагсаалтыг шинэчилнэ үү</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Mod номын сангийн хавтсыг нээнэ үү</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Мод хайх...</value>
@@ -3485,23 +2880,14 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Мод нэмэх</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Илүү олон горимын үйлдэл</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Номын сан нээх</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>ЭСВЭЛ</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Хэрэглэх дарааллыг өөрчлөхийн тулд mod-г чирнэ үү</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Энэ горимыг идэвхжүүлэх эсвэл идэвхгүй болгох</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Энэ загварын багцыг үзнэ үү</value>
@@ -3557,9 +2943,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Дэлгэц</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Дэлгэцийн өнгө</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Ханалт</value>
   </data>
@@ -3574,9 +2957,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Сөрөг нь илүү хүйтэн, эерэг нь илүү дулаан байдаг.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Гөлгөр болон хүрээ</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Ирмэг зөөлрүүлэх</value>
@@ -3617,15 +2997,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Дэлгэцийг дахин өнгийг нь ялгахад хялбар болгодог</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Протанопи (улаан/ногоон)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Дейтеранопи (улаан/ногоон)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Тританопи (цэнхэр/шар)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Хүч чадал</value>
   </data>
@@ -3634,9 +3005,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Үүнийг засч залруулахаас илүүтэй ямар өнгийн харалган хүмүүс хардаг болохыг харуулж байна.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Тоглоомын хэрэгсэлд</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Цаг</value>
@@ -3968,12 +3336,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Цэвэр</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Нөөцийн хяналт</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Roblox-д зориулсан аюулгүй хуваарь, санах ойн хяналт</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU хязгаар</value>
   </data>
@@ -3985,12 +3347,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Анхаарал төвлөрч байхдаа Roblox-г чухалчил</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Суурь нөөцийн ашиглалт</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Roblox болон Voidstrap-г идэвхгүй байгаа үед нь асаагаарай</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Roblox анхаарлаа төвлөрүүлээгүй үед нөөцийг багасгах</value>
@@ -4111,12 +3467,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Roblox тоглоомын цонх таны дэлгэцийг хэрхэн дүүргэдэг вэ</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Давхаргыг онцгой бүтэн дэлгэцээр нуусан</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Таны Windows хулганы курсор болон бүх давхаргыг нуусан байна</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Linuxдээр XWayland хэрэгтэй</value>
@@ -4289,12 +3639,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Steam-д нэмнэ үү</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Бүртгэл шилжүүлэгч</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Roblox бүртгэл үүсгэх, нөөцлөх, солих.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Саяхан тоглосон тоглоомоо үзээрэй.</value>
   </data>
@@ -4345,9 +3689,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Хөтөчөөсөө тоглоомд нэгдсэнээр Roblox шууд нээгдэж, Voidstrap-ээс эхлүүлснээр Roblox эхлэхэд хаагдана. Voidstrap тоглоомын давхаргууд болон бусад бүх функцууд ажиллахаа болино.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Дэлгэц ба нягтрал</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Тодорхойлох</value>
@@ -4736,9 +4077,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Бүх тохиргоог өгөгдмөл болгож сэргээнэ үү.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Тохиргооны файл</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Тохиргооны файлыг түгжих</value>
   </data>
@@ -4903,30 +4241,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Хамгийн сүүлийн үеийн Roblox мэдээ</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Roblox зарлал бүрийг харна уу</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Бүх мэдээг судлаарай</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Каталогт шинээр ирлээ</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Roblox каталог дээрх шинэ зүйл бүрийг хараарай</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Илүү ихийг үзнэ үү</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Шинэ каталогийн зүйлсийг ачаалж байна...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Одоогоор каталогийн шинэ зүйл алга.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Хязгаарлагдмал</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Үргэлжлүүлэн тоглох</value>
@@ -5141,48 +4455,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Газар</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox Дансны шилжүүлэгч</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Нэвтэрсэн</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Энэ бүртгэлийг нэмнэ үү</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Гарах</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Хадгалсан бүртгэлүүдийг нэр, тэмдэглэл эсвэл хэрэглэгчийн ID-аар хайх</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Күүки ашиглан импортлох</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>.ROBLOSECURITY күүкигээсээ бүртгэл импортлох</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Бүтэн .ROBLOSECURITY утгыг буулгана уу. Зөвхөн өөрийн эзэмшдэг күүкиг буулгана уу.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|АНХААРУУЛГА: ЭНЭ ХУВААЛЦАХГҮЙ...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>ОДОО</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Тэмдэглэл нэмнэ үү</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Солих</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Хэрэглэгчийн ID-г хуулах</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Хадгалсан бүртгэлийг устгана уу</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Редакторыг нээх</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Өөр програм дээр засварлах. Тэнд хадгалснаар энэ цонх шинэчлэгдэнэ.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Эхлүүлэгч</value>
   </data>
@@ -5501,17 +4770,11 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>ҮНЭЛГЭЭ</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Төрөл</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Макс тоглогчид</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Айлчлал</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Үүсгэсэн</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Шинэчлэгдсэн</value>
@@ -5584,9 +4847,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Одоо тоглоом эхлүүлэх эсвэл дахин ашиглах боломжтой ширээний товчлол үүсгэ</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Очих газар</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Roblox тоглоомын URLгазрын ID-г ашиглана уу.</value>
@@ -5819,9 +5079,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Тоглоомын нэр, бүтээгч эсвэл газрын ID-аар хайх...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Татаж авсан зүйлс</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Суулгасан</value>
   </data>
@@ -5846,9 +5103,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Нэмэлтүүд</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, Өргөтгөлүүд дотор нээлттэй</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, Өргөтгөлүүд дотор нээгдэнэ</value>
   </data>
@@ -5866,33 +5120,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Файлуудыг шалгах</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Миний урьдчилан тохируулгууд</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Урьдчилсан тохиргоог импортлох</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Энэ урьдчилан тохируулгыг экспортлох</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>ReShade ini импортлох</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Сонгосон урьдчилсан тохиргоог устгана уу</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Үүнийг хадгалахын тулд энэ дүр төрхийг нэрлээрэй</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Бүгдийг унтраа</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Энгийн хэрнээ дэвшилтэт Corestrap сэрээ.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Баярлалаа, Эрик</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Үндсэн хувь нэмэр оруулагчид</value>
@@ -6113,14 +5340,8 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Идэвхтэй</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Серверийн хэмжээ</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Чатлах</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Чат</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Таны чатуудыг ачаалж байна</value>
@@ -6133,9 +5354,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Шинэ Voidstrap шинэчлэлтүүд болон зарлалууд энд харагдах болно</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Дэлгэрэнгүй уншина уу</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Өмнө нь</value>
@@ -6290,15 +5508,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Ноорог</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Нэмэлт хуудсуудыг хажуугийн цэсний "Дэлгэрэнгүй" хэсэгт бүлэглэсэн.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Тоглоомын тохиргоон дотроос Roblox-г өөрчилнө үү.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Voidstrap мэдээ, шинэчлэлт, форумын нийтлэлүүдийг уншина уу.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>FFlags онцлогуудын талаар мэдээлэл өгдөг.</value>
   </data>
@@ -6319,9 +5528,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Хувилбарууд, эх сурвалж, асуудлууд.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Нөөцлөлтийн талаар мэдээлэх</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Хэнээс өргөдөл гаргах</value>
@@ -6358,15 +5564,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>CSV татаж авах</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Эрэмбэлэх:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Шүүлтүүр:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Зүүн:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Туршлага хайх</value>
@@ -6685,9 +5882,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Шууд дэлгэц чирэх горим</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Дурын картыг тоглоомын цонхон дээр шууд чирнэ үү. Дуусмагц Esc товчийг дарах эсвэл Done дээр дарна уу.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Соронзон хаалт</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Crosshair</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Док самбар</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Док дэлгэцийн ирмэг</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Сеансын док нь тоглоомын доороос эсвэл дээрээс гулсах эсэхийг сонгоно уу.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Доод талд</value>
@@ -6841,9 +6029,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Төвийн цоорхой</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Торлог өнгө</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Хэвтээ төвийн офсет</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Crosshair-г дахин төвлөрүүл</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Frame Generation HUD харуулах</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Тоглоомын бодит цагийн FPS, үүсгэсэн фреймүүд болон хөдөлгүүрийн телеметрийг харуулна.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Тусгай HUD байрлалыг ашиглана уу</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Frame Generation телеметрийн хайрцгийг дэлгэцийн хаана ч байрлуулахыг зөвшөөрдөг.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Сеансын док дээрээс нээгдсэн хэрэгслийн цонх бүрийн хадгалсан байрлал, зүү төлөвийг удирдаарай.</value>
@@ -7231,9 +6404,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Тусгай гар WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Түлхүүр товшихын тулд захиалгат .wav аудио файлыг сонгоно уу</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Гарны дууны хэмжээ</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Тусгай хулгана WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Хулганаар товшихын тулд тусгай .wav аудио файлыг сонгоно уу</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Хулганы дууны хэмжээ</value>
@@ -7291,12 +6458,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Товчлуурын давхцалд зориулсан тусгай загвар үүсгэх, өөрчлөх, засах боломжтой.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Сэдэв ба харагдах байдал</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Дэлгэц ба дууны сонголтууд</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Шинэ товчлуурын сэдэв</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Сэдвийн удирдлага</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Түүхий JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Raw JSONхэрэглэнэ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Өнгө ба сойз</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Түлхүүр дэвсгэр (Өгөгдмөл)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Түлхүүр дэвсгэр (дарсан)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Гол текстийн өнгө (Өгөгдмөл)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Гол текстийн өнгө (дарсан)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS тоолуурын өнгө (Өгөгдмөл)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS тоолуурын өнгө (дарсан)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Гол хүрээний өнгө</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Гэрэлтэх / Өргөлтийн өнгө</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Геометр ба Гэрэл</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Геометр</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Хилийн зузаан</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Булангийн радиус</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Гэрэлтэх радиус</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Гэрэлтэх тунгалаг байдал</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Эффект ба хэвлэх</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Арын дэвсгэр Шилэн / Акрил</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Сквош масштабыг дарна уу</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Фонтын гэр бүл</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Фонтын жин</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Интерактив шууд үзэх</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Дурын товчлуур дээр дарж эсвэл Test Sequence ашиглан хөдөлгөөнт дүрс, дууг урьдчилан харах боломжтой</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Туршилтын дараалал</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Буцах</value>
@@ -7392,9 +6478,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Системийн өргөлтийг ашиглах</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ACCENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Загварын нэр хоосон байж болохгүй.</value>
@@ -7423,23 +6506,8 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Ийм нэртэй загвар аль хэдийн байгаа эсвэл нэр нь буруу байна.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Захиалгат зургууд</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Гол дэвсгэр зураг</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Дарсан товчлуурын зураг</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Зургийн сунгалт</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Зургийн тунгалаг байдал</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Формат код</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Зургийн файл нэмэх</value>
@@ -7447,59 +6515,14 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Фолдер нээх</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Хэсэг оруулах</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Тодорхой</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Хүчинтэй JSON код</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Синтакс алдаа</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Сэдвийн код</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Товчлуурын тохируулагч</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Товчлуурын товчлуур</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Товчлуурын зураг</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Дарсан товчлуурын зураг</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Өргөн</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Өндөр</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Булангийн радиус</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Тусгай шошго</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Шошгыг нуух</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Хэл</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Кодыг амжилттай задлан шинжиллээ</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Кодын синтакс алдаа</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Код хэрэглэх</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 хувилбар!</value>
@@ -7521,42 +6544,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Өргөтгөлүүд дээр нээнэ үү</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>RTX график карт дээр NVIDIA DLSS ашигладаг. Эхний татаж авах хэмжээ нь ойролцоогоор 170 MB юм.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>DLSS файлуудыг татаж авахад нэг минут зарцуулагдана...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS суулгасан байна. Энэ нь дараагийн удаа RiShade эхлэхэд ачаалагдана.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS устгагдсан.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS-г өөрчлөх боломжгүй: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS-д NVIDIA RTX график карт хэрэгтэй.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox ажиллах хугацаа</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Voidstrap Linuxдээр Roblox-г хэрхэн ажиллуулахыг сонгоно уу. Та Roblox хувилбарын цэснээс хүссэн үедээ шилжиж болно.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober ба Vinegar (санал болгож байна)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober нь Roblox-ийн Android хувилбарыг тоглодог бол Vinegar нь Roblox Studio-г ажиллуулдаг.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary нь Roblox болон Roblox Studio-ийн macOS хувилбаруудыг ажиллуулдаг. Энэ нь шинэ бөгөөд туршилтын хэвээр байна.</value>
@@ -7710,14 +6697,8 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Туслах файлыг үүсгэж чадсангүй: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>ХУВИЙН СЕРВЕРҮҮД</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Хувийн серверүүд</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Таны эзэмшдэг эсвэл урьсан хувийн сервер бүрийг тоглоомоор ангилсан.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Таны хувийн серверүүдийг ачаалж байна</value>
@@ -7766,26 +6747,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Серверүүд: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI гүний загвар</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Гүн загварыг татаж байна: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Гүнзгий загвар бэлэн боллоо. Энэ нь дараагийн удаа Roblox эхлэхэд ашиглагддаг.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Гүн загварыг татаж авах боломжгүй: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>RiShade-д зориулсан RiDepth-г асаах уу? Энэ нь Roblox-д зориулагдсан хиймэл оюун ухааны гүний загвар бөгөөд орчны түгжрэл, талбайн гүн, тусгал зэрэг гүн шаардлагатай эффектүүд нь үүнтэй илүү сайн харагддаг.
-
-Энэ нь {0} MB татаж авдаг. Хэрэв та татгалзвал, тооцоолсон тооцоог ашиглана. Та үүнийг дараа нь RiShadeхуудаснаас өөрчилж болно.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Илүү нарийвчлалтай гүн нөлөө үзүүлэхийн тулд RiDepth ашигладаг. Roblox дараагийн удаа эхлэхэд хэрэгжинэ.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Дуу</value>
@@ -7961,9 +6922,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studio залгаасууд|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Plugins-руу буцах</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Зохиогчийн дэлгүүрт нээнэ үү</value>
   </data>
@@ -7984,21 +6942,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Томруулах</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Урьдчилан тохируулсан</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade урьдчилан тохируулсан хавтсанд ямар ч урьдчилан тохируулга олдсонгүй.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Урьдчилан тохируулсан.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Урьдчилсан тохиргоог хадгалсан. Энэ нь дараагийн удаа RiShade эхлэхэд хэрэгжинэ.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Энэ урьдчилан тохируулгыг сонгож чадсангүй.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Дансны удирдлага</value>
@@ -8177,20 +7120,11 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Газрын зураг суулгаагүй байна</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Давхардсан түлхүүр</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Таныг тоглож байх үед ReShade цэсийг нээж хаадаг. Хайрцаг дээр товшоод, дараа нь товчлуурыг дарна уу.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Товч дарвал Esc цуцлагдана</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} -г өөр апп ашиглаж байна.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Хадгалсан, ReShade цэс одоо {0}-ээр нээгдэнэ.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Plugin нийтлэх</value>
@@ -8303,12 +7237,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Нийтэлж чадсангүй: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"Атаархлаа дарах нь хэн нэгний гэрэл таныхыг бүдгэрүүлдэггүйг ухаардаг."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Миямото Мусаши</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Дүрсүүдийг солих</value>
   </data>
@@ -8357,35 +7285,11 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Дууслаа</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Таны график карт RiShade -г хэвийн ажиллуулахад хэтэрхий сул байна. Та ReShade гүйцэтгэлийн горимыг асаахыг хүсэж байна уу? Эффектүүд илүү хурдан ажилладаг бөгөөд та үүнийг ReShade давхардлаас хүссэн үедээ унтрааж болно.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>AI-г холбоно уу</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>MCP-ийг дэмждэг аливаа хиймэл оюун ухааны программыг бодит цаг хугацаанд уншиж, засварлахыг зөвшөөрнө үү</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Cursor, VS Code, Windsurf, эсвэл LM Studio гэх мэт MCP-ийг дэмждэг аливаа хиймэл оюун ухааны программыг холбосноор Voidstrap редакторуудыг бодит цаг хугацаанд уншиж, засах боломжтой.
-
-Энэ серверийг өөрийн AI програмын MCP тохиргоонд нэмнэ үү:
-
-{0}
-
-AI ажиллаж байх хооронд Voidstrap болон засварлагчийг нээлттэй байлга. Өөрчлөлтүүд нь урьдчилан үзэхэд шууд харагдах бөгөөд зөвхөн хадгалсан үед л дискэнд бичигдэнэ.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Cursor, VS Code, Windsurf, эсвэл LM Studio гэх мэт MCP-ийг дэмждэг аливаа хиймэл оюун ухааны программыг холбосноор Voidstrap редакторуудыг бодит цаг хугацаанд уншиж, засах боломжтой.
-
-Энэ серверийг өөрийн AI програмын MCP тохиргоонд нэмнэ үү (таны санах ойд аль хэдийн хуулсан):
-
-{0}
-
-AI ажиллаж байх хооронд Voidstrap болон засварлагчийг нээлттэй байлга. Өөрчлөлтүүд нь урьдчилан үзэхэд шууд харагдах бөгөөд зөвхөн хадгалсан үед л дискэнд бичигдэнэ.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>{0}-д холбогдоно уу</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Voidstrap-д ямар AI програмыг холбохыг сонгоно уу</value>
@@ -8598,9 +7502,6 @@ AI ажиллаж байх хооронд Voidstrap болон засварла�
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Суулгасан горимууд</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Энэ горим асаалттай байгаа боловч ачаалагдаагүй байна. Доорх асуудлуудыг харна уу.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Сүүлийн үеийн асуудлууд</value>
   </data>
@@ -8672,9 +7573,6 @@ AI ажиллаж байх хооронд Voidstrap болон засварла�
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>{0}/{1} -г хадгалж, дахин ачаалсан загварууд.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Хадгалагдаагүй өөрчлөлтүүд</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Идэвхтэй горимын цонхнууд</value>
@@ -8770,9 +7668,6 @@ AI ажиллаж байх хооронд Voidstrap болон засварла�
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Таны хайлтад тохирох загвар байхгүй байна.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>@{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Суулгах</value>
@@ -8939,9 +7834,6 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Түүний харилцдаг вэб сайтууд</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Файлууд</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Асаах</value>
   </data>
@@ -8957,104 +7849,8 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Таны Roblox акаунтыг ашигладаг (зөвхөн унших, таны нэвтрэлтийг хэзээ ч харахгүй)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap програмын код</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Voidstrap эх файл бүр</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Voidstrap кодын хавтас, файл бүрийг харна уу. Засваруудыг таны Voidstrap өгөгдлийн хавтсанд хуулбар хэлбэрээр хадгалдаг бөгөөд ажиллаж байгаа програм нь хэзээ ч өөрчлөгддөггүй, засвар хийснээс хойш хэзээ ч гацдаггүй бөгөөд хуулбарыг бүтээхийг хүсвэл хамт экспортлоно.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Файлын нэр, код хайх</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Хайх</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Файлуудыг үзэх</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Бүгдийг экспортлох</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Бүрэн эхийн модыг өөрийн засвартай хамт сонгосон хавтас руугаа бичнэ үү</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Хуулбарыг хадгалах</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Эх рүү нь дахин тохируулна уу</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Уншихын тулд зүүн талд байгаа файлыг сонгоно уу</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Энэ бүтэц нь эх сурвалжийн жагсаалтыг агуулдаггүй, Voidstrap-ийн бүрэн хувилбарыг ажиллуулаад дахин оролдоно уу</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Энэ хувилбарт эх сурвалжийн жагсаалт байхгүй байна</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Зассан хуулбарыг хадгалсан</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Voidstrap кодын{0} файлууд, {1} засварласан хуулбарууд хадгалагдсан</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Файлыг уншиж чадсангүй: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} тэмдэгт{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, энэ бүтээцээс эх</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, таны засварласан хуулбарыг харуулж байна</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} нь засварласан хуулбар хэлбэрээр хадгалагдсан тул энэ өөрчлөлтийг ажиллуулахын тулд дахин бүтээх шаардлагатай</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Ажиллаж байгаа програм нь өөрийн кодыг үргэлжлүүлэн ашигладаг. Засвараа ажиллуулахын тулд бүгдийг экспортлож, экспортолсон хавтас үүсгэнэ үү.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>{0} -г энэ хувилбараас анхны файл руу буцаан тохируулах уу?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Хайхын тулд дор хаяж 2 тэмдэгт бичнэ үү</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} нь {1}-тэй таарч байна</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Хайлтыг ажиллуулж чадсангүй: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Voidstrap эх сурвалжийг экспортлох хавтас сонгоно уу</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>{0} файлуудыг {1}руу экспортолсон</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>{0} файлуудыг экспортолсон. Фолдерыг одоо нээх үү?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Эх сурвалжийг экспортлох боломжгүй: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Фолдерыг нээж чадсангүй: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Хуулбарыг хадгалах боломжгүй: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Апп код</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Апп доторх Voidstrap эх файл бүрийг үзэж, засаарай</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Энэ мод нь бусад идэвхжүүлсэн модулиудын орлуулдаг файлуудыг орлуулдаг:
@@ -9075,26 +7871,11 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap горимын код</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Voidstrap mod файл бүр</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Суулгасан Voidstrap горим бүрийн кодыг үзэж, засварлана уу. Хадгалсан өөрчлөлтүүд горимыг даруй дахин ачаална.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{1} mods дээрх{0} файлууд</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Одоогоор Voidstrap мод суулгаагүй байна</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Мод код</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Voidstrap загварынхаа кодыг үзэж, засварлана уу</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} хадгалагдсан, одоо мод дахин ачаалагдана</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Файл</value>
@@ -9220,9 +8001,6 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Хурд хэмжигч дээр дарна уу</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Хөдөлгөөнт гэрэл</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Ажлын талбайд түүвэр үүсгэх</value>
@@ -9238,9 +8016,6 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Тоглоомын холбоос хуулах</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Түүвэр</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Удирдах</value>
@@ -9647,9 +8422,6 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Таны серверт хэдэн тоглогч байгааг Discord профайл дээр тань харуулна.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Бүтэц, дуу, загвар болон тоглоомын бусад файлыг өөрийнхөөрөө солино уу.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>ZIP импортлох</value>
   </data>
@@ -9658,9 +8430,6 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Мод нэмэх эсвэл content, ExtraContent, PlatformContent хавтастай мод импортлоно уу.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Жагсаалтын дээд талын модууд давуу эрхтэй. Дарааллыг өөрчлөхийн тулд модыг чирнэ үү.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Хамаарах</value>
@@ -10075,12 +8844,6 @@ SteamVR-г одоо суулгах уу?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Тоглуулах эсвэл түр зогсоох</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Нээхэд тоглоомын мэдээ харуулах</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Давхарга нээгдэх үед тоглоомын мэдээний самбарыг автоматаар нээнэ.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Хөгжмийн арал</value>
   </data>
@@ -10320,9 +9083,6 @@ SteamVR-г одоо суулгах уу?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Roblox хаагдсаны дараа Voidstrap дахин нээх</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Roblox хаахад Voidstrap гарахын оронд Нүүр хуудсанд буцаж ирнэ.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL лиценз 3.0</value>
@@ -10666,30 +9426,6 @@ SteamVR-г одоо суулгах уу?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Интеграци</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Discord дээр Roblox үйл ажиллагаагаа харуул. Discord-д хэзээ ч нэвтэрдэггүй.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Туршлагын нэрийг харуулах</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Өөрийн статус дахь одоогийн туршлагыг харуул.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Өнгөрсөн хугацааг харуулах</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Сеанс хэр удаан ажиллаж байгааг харуулах.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Нэгдэх товчлуур</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Найзуудаа одоогийн туршлагадаа нэгдэхийг зөвшөөр.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion дэмжлэг</value>
   </data>
@@ -10788,9 +9524,6 @@ SteamVR-г одоо суулгах уу?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Шууд</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Android Roblox клиентийг Linux x86_64 болон ARM64 дээр Mocktail-ээр ажиллуулдаг</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap-г энэ байршилд суулгаж дуусгаж чадсангүй.
@@ -11253,11 +9986,6 @@ SteamVR-г одоо суулгах уу?</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade нь Roblox-ийн шэйдерт хүрэлгүйгээр Mocktail дээр өөрийн Vulkan шэйдерийн дамжлагыг ашиглана. Sober дэмжигдэхгүй.
-
-RiShade-ийг идэвхжүүлэх үү?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade нь албан ёсны ReShade-ийг Roblox-ийн дээр давхарга болгон ажиллуулна. Энэ нь Roblox клиент рүү юу ч оруулдаггүй.
 
 RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
@@ -11870,9 +10598,6 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>{0:MMM d, yyyy} дээр түгжээг тайлсан</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Мөн бид таны найзуудыг мартаж чадахгүй: таны нэгдсэн хүмүүс, тантай нэгдсэн хүмүүс.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ТАНЫ РОБЛОКС</value>
   </data>
@@ -11881,12 +10606,6 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Тэднийг эрхэмлэ. Тэдэнтэй үдэшлэг зохио. Тэдэнтэй нэгдээрэй.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>ТУСЛАХ</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Багаар ажиллах оргил үеийг мэдэрсэн хоёрхон найз.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>{0} тоглож байна</value>
@@ -11905,12 +10624,6 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} мессежүүд</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} чат</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} чатууд</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>АВАТАР ХЭВ МАЯГ</value>

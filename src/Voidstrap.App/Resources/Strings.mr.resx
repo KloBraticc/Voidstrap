@@ -125,17 +125,8 @@
 
 Windows तुम्हाला पुढे प्रमाणपत्र हटवण्याची पुष्टी करण्यास सांगेल. क्लीनअप पूर्ण करण्यासाठी होय वर क्लिक करा जेणेकरूनRoblox सामान्यपणे चालू राहील.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap आवृत्ती {0}वर स्वयंचलितपणे अद्यतनित करण्यात अक्षम आहे. कृपया वेबसाइटवरून डाउनलोड करून आणि चालवून ते व्यक्तिचलितपणे अद्यतनित करा.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox सध्या चालू आहे, आणि दुसरे उदाहरण लाँच केल्याने ते बंद होईल. तुमची खात्री आहे की तुम्ही लाँच करणे सुरू ठेवू इच्छिता?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox सध्या खाली असू शकते. अधिक माहितीसाठी {0} पहा.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>कनेक्शन केले जाऊ शकले नाही, जे कदाचित खराब इंटरनेट कनेक्शन किंवा फायरवॉल ब्लॉक दर्शवते. तुमचे कनेक्शन ठीक असल्यास, कृपया खात्री करा की तुमचा अँटीव्हायरस Voidstrapब्लॉक करत नाही.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>विस्थापित करण्यापूर्वी तुम्ही प्रथम Voidstrap स्थापित करणे आवश्यक आहे.</value>
@@ -152,21 +143,9 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Robloxशी कनेक्ट करत आहे...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>{product}स्थापित करत आहे...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>WebView2स्थापित करत आहे, कृपया प्रतीक्षा करा...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>{product}सुरू करत आहे...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>{product}अपग्रेड करत आहे...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>नवीनतम Voidstrapमिळवत आहे...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>इतर प्रसंगांची वाट पाहत आहे...</value>
@@ -186,14 +165,8 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>कोरा</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>विशिष्ट खेळावर धावा</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>गेम आयडी</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>खेळ बंद झाल्यावर स्वयं बंद</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>साधे</value>
@@ -218,9 +191,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} आवृत्ती {1} यापुढे समर्थित नाही</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} आवृत्ती {1} ओळखली जात नाही</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} ला {1}चे मूल असू शकत नाही</value>
@@ -337,9 +307,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
     <value>सानुकूल बूटस्ट्रॅपर सेटअप करण्यात अयशस्वी: {0}.
  डिफॉल्टिंग टू फ्लुएंट.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>कोणतीही सानुकूल थीम निवडली नाही.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>नाव बदला</value>
   </data>
@@ -399,9 +366,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>लॉग फाइल उघडा</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>नानाविध</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>नाव</value>
   </data>
@@ -448,10 +412,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>स्थान</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>स्थान: {0}
-अधिक माहितीसाठी क्लिक करा</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>सार्वजनिक सर्व्हरशी कनेक्ट केलेले</value>
   </data>
@@ -467,23 +427,11 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>{0}ठेवा</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • {1}ठेवा</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} सर्व्हर स्कॅन केले</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>रिफ्रेश करा</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>अधिक सर्व्हर लोड करा</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>पूर्ण सर्व्हर लपवा</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>शहर, देश किंवा सर्व्हर आयडी शोधा</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>बहुतेक खेळाडू</value>
@@ -496,9 +444,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>सामील व्हा</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>चालू</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>सार्वजनिक सर्व्हर लोड करत आहे</value>
@@ -524,29 +469,8 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} खेळाडू</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>पिंग {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>अज्ञात</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>सर्वोत्तम सामना</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>सर्वोत्तम सामना</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>अवरोधित</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>तुमच्याकडून {0} ms</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>आतापर्यंत {0} सर्व्हर शोधले आहेत</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{1} सर्व्हरचे{0} स्थित</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>तुम्हाला {0}वर हलवत आहे</value>
@@ -590,9 +514,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>आपण येथे आहात</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>गेम ब्राउझर</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>चालू ठेवा</value>
   </data>
@@ -601,9 +522,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>शोधा</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Roblox खेळ शोधा</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>गेम लोड करत आहे</value>
@@ -614,20 +532,11 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>कोणतेही आवडते गेम सेव्ह केले नाहीत</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>नावाने Roblox गेम शोधा</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>{0}साठी कोणतेही गेम आढळले नाहीत</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>गेम लोड करू शकलो नाही</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} खेळत आहे</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>सामील व्हा</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Fast Flagजोडा</value>
@@ -856,17 +765,11 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap आधीच चालू आहे</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>तुम्ही ते वेगळे, रेट्रो किंवा अगदी Robloxसारखे बनवू शकता.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>बूटस्ट्रॅपर</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>इतर विविध सानुकूल पर्याय कॉन्फिगर करा.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>सानुकूलन</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>16px ते 128px आकारांसह बहु-आकाराची .ico फाइल असणे आवश्यक आहे. आयकॉन वापरण्यासाठी 'कस्टम' म्हणून सेट करा.</value>
@@ -891,12 +794,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>चिन्ह</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>पूर्वावलोकन</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>ते कसे दिसावे ते निवडा. गडद थीम लेगसी/व्हिस्टा वर लागू होत नाही.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>शैली</value>
@@ -925,9 +822,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Roblox पुनर्स्थापना सक्ती करा</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>बूटस्ट्रॅपर</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>नवीन जोडा</value>
   </data>
@@ -936,13 +830,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>मागे</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>याचा गैरवापर केल्यास अस्थिरता किंवा अनपेक्षित गोष्टी घडू शकतात.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>सावधगिरीने वापरा.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>तुम्ही आयात करण्याचा प्रयत्न करत असलेल्या काही ध्वजांची आधीच मूल्ये सेट केलेली आहेत. तुम्ही त्यांची वर्तमान मूल्ये आयात मध्ये परिभाषित केलेल्या मूल्यांसह अधिलिखित करू इच्छिता?
@@ -954,14 +841,8 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>निवडलेले हटवा</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>तुमचे स्वतःचे Fast Flagsव्यवस्थापित करा. संपादित करण्यासाठी स्तंभावर डबल क्लिक करा.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>JSONनिर्यात करा</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>'{0}' ची नोंद वैध नाही कारण नावात फक्त अक्षरे, संख्या आणि अंडरस्कोअर असू शकतात</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>तुम्ही प्रविष्ट केलेला JSON वैध असल्याचे दिसत नाही. कृपया ते दोनदा तपासा आणि पुन्हा प्रयत्न करा.
@@ -970,25 +851,14 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>'{0}' ची एंट्री वैध नाही कारण नाव FFlag, DFInt इ. ने सुरू झाले पाहिजे.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>क्लिपबोर्डवर कॉपी केले.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>तुम्ही खूप मोठे कॉन्फिगरेशन इंपोर्ट करत असल्याचे दिसत आहे. तुम्ही केवळ तुम्हाला पूर्णपणे समजत असलेल्या कॉन्फिगरेशन इंपोर्ट करत असल्यास. इतर लोकांनी बनवलेल्या कॉन्फिगरेशनमध्ये आंधळेपणाने पेस्ट करू नका. तुम्ही सुरू ठेवल्यास, तुम्हाला स्थिरतेच्या समस्या आणि अनपेक्षित बदलांचा सामना करावा लागेल.
-
-तुम्हाला खात्री आहे की तुम्ही सुरू ठेवू इच्छिता?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>शोधा</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>प्रीसेट ध्वज दाखवा</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag संपादक</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>परत जा</value>
@@ -1007,46 +877,11 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>विशिष्ट Roblox इंजिन पॅरामीटर्स आणि वैशिष्ट्ये कशी कॉन्फिगर केली जातात ते नियंत्रित करा.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>तुमचे स्वतःचे Fast Flagsव्यवस्थापित करा. सावधगिरीने वापरा.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Fast Flagsबद्दल अधिक जाणून घ्या, हे प्रीसेट काय करतात आणि ते कसे वापरायचे.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Alt+Enter वापरूनDirect3D अनन्य फुलस्क्रीन बाय डीफॉल्ट सक्षम आहे.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>एस्केप मेनू आवृत्तीला प्राधान्य</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox तुमचा डिस्प्ले Windowsमध्ये कसा स्केल केला जातो यावर अवलंबून तुमची रेंडरिंग गुणवत्ता कमी करते.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>प्रदर्शन स्केलिंगसह प्रस्तुतीकरण गुणवत्ता जतन करा</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>तुम्हाला Robloxचे मूळ फ्रेमरेट अनलॉकर वापरायचे असल्यास डीफॉल्टसाठी 0 वर सेट करा.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>फ्रेमरेट मर्यादा</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>[कीबोर्ड शॉर्टकट] ({0}) सह टॉगल केले. तुम्ही ज्या गटात आहात त्याचा इनपुट आयडी.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUI लपवत आहे</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>निवडलेला एक सर्व गेममध्ये सक्तीने सक्षम केला जाईल. [सावध राहा, प्रकाश समस्या उद्भवू शकतात!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>प्राधान्य प्रकाश तंत्रज्ञान</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>प्रस्तुतीकरण मोड</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
     <value>मोड व्यवस्थापित करणे आणि तयार करणे याबद्दल माहिती पहा.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>फॉन्ट निवडा...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>इंजिन सेटिंग्ज टॅबमध्ये फॉन्ट आकार समायोजित केला जाऊ शकतो.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>तुम्ही निवडलेली फाइल वैध फॉन्ट फाइल असल्याचे दिसत नाही.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>लागू केलेला फॉन्ट काढा</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>सानुकूल फॉन्ट वापरा</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>येथे कस्टम Roblox मोड व्यवस्थापित करा.</value>
   </data>
@@ -1249,26 +1069,11 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>संपूर्ण Voidstrap इंटरफेस कोणत्याही भाषेत अनुवादित करा. मूळ भाषांतरे प्रथम वापरली जातात आणि उर्वरित मजकूर थेट अनुवादित केला जातो.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>ऑटो भाषांतर Discord RPCs</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>निवडलेली भाषा वापरून Discord Rich Presence मजकूर स्वयं-अनुवाद करा.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>असमर्थित Roblox भाषा वापरण्याची परवानगी द्या</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>केवळ Roblox वेबसाइटवरून लॉन्च केलेल्या गेमवर लागू होते.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + नवीन UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>प्रस्तुतीकरण आणि ग्राफिक्स</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>वापरकर्ता इंटरफेस आणि लेआउट</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Voidstrap ला Fast Flagsव्यवस्थापित करण्यास अनुमती द्या</value>
@@ -1278,15 +1083,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>अँटी-अलायझिंग गुणवत्ता (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>पोस्ट-प्रोसेसिंग प्रभाव अक्षम करा</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>पूर्ण-स्क्रीन शीर्षकपट्टी अक्षम करा</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>जेव्हा तुम्ही तुमचा माउस स्क्रीनच्या शीर्षस्थानी हलवता तेव्हा ते दर्शविण्यापासून थांबवते.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>पोत गुणवत्ता</value>
@@ -1303,41 +1099,12 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>स्तर 3 (सर्वोच्च)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>प्लेअर शॅडो अक्षम करा</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>फॉन्ट आकार</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>डीफॉल्ट मूल्य 1 आहे. तुम्ही सानुकूल फॉन्ट वापरत असल्यास समायोजित करा.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>भूप्रदेश पोत अक्षम करा</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>गवत गती अक्षम करा</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap Robloxडाउनलोड करण्यात अक्षम आहे</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>यावेळीRoblox डाउनलोड केले जाऊ शकत नाही. अधिक माहितीसाठी कृपया खालील मदत पृष्ठ वाचा: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>फाइलमधून आयात करा</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT आणि मार्कडाउन फाइल्स</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>'{0}' ची नोंद वैध नाही कारण मूल्य बुलियन असणे आवश्यक आहे (एकतर 'True' किंवा 'False')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>'{0}' ची नोंद वैध नाही कारण मूल्य संख्या असणे आवश्यक आहे</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>या लॉन्चसाठी कोणतीही लॉग फाइल लिहिली जाणार नाही कारण Voidstrap '{0}' वरील फोल्डरवर लिहू शकत नाही.</value>
@@ -1350,9 +1117,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>सिस्टम डीफॉल्ट</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>'{0}' ची एंट्री वैध नाही कारण ठिकाण फिल्टर योग्यरित्या फॉरमॅट केलेला नाही.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap इंस्टॉलर</value>
@@ -1378,12 +1142,6 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
 
 ही इन्स्टॉलेशन प्रक्रिया जलद आणि सोपी असेल आणि इंस्टॉलेशननंतर तुम्ही Voidstrapची कोणतीही सेटिंग्ज कॉन्फिगर करू शकाल.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>कृपया सुरू ठेवण्यासाठी 'पुढील' क्लिक करा.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>तुम्ही Voidstrapची {0} आवृत्ती स्थापित करण्याचा प्रयत्न करत आहात, परंतु नवीनतम आवृत्ती उपलब्ध {1}आहे. आपण ते डाउनलोड करू इच्छिता?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>कुठे स्थापित करायचे ते निवडा</value>
@@ -1444,18 +1202,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Robloxलाँच करा</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>सेटिंग्ज कॉन्फिगर करा</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>समस्या येत आहे?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>मदतीसाठी विकी पहा</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>तुमच्याकडे सध्या WebView2 रनटाइम इंस्टॉल केलेला नाही. काही Roblox वैशिष्ट्ये त्याशिवाय योग्यरित्या कार्य करणार नाहीत, जसे की डेस्कटॉप ॲप. तुम्हाला ते आता डाउनलोड करायचे आहे का?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap डेस्कटॉप आणि स्टार्ट मेनूसाठी शॉर्टकट तयार करण्यात अक्षम आहे. नंतर सेटिंग्जद्वारे ते तयार करण्याचा प्रयत्न करा.</value>
   </data>
@@ -1464,9 +1210,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
 
 नसल्यास, कृपया या काट्याच्या देखभाल करणाऱ्यांना या अपवादाची तक्रार करा.Voidstrap च्या GitHub समस्यांकडे याची तक्रार करू नका, कारण ही एक अनधिकृत बिल्ड आहे.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>हे सामान्य शॉर्टकट आहेत जे बहु-निवड लाँच मेनू आणतात. विशिष्ट कार्यांसाठी शॉर्टकट नंतर सेटिंग्जमध्ये तयार केले जाऊ शकतात.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Voidstrap सहजपणे कसे लॉन्च केले जाऊ शकते ते कॉन्फिगर करा.</value>
@@ -1508,9 +1251,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="About.Translators.Title" xml:space="preserve">
     <value>अनुवादक</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>तुमच्याकडे जतन न केलेले बदल आहेत. तुमची खात्री आहे की तुम्ही सेव्ह न करता बंद करू इच्छिता?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>तुम्ही लॉन्च केलेली Voidstrap ची आवृत्ती तुम्ही सध्या स्थापित केलेल्या आवृत्तीपेक्षा जुनी आहे.
 समस्या येऊ शकतात आणि तुमच्या सेटिंग्ज बदलल्या जाऊ शकतात. पुन्हा स्थापित करण्याची शिफारस केली जाते.
@@ -1518,14 +1258,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox लाँच करण्यात अयशस्वी.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox क्रॅश झाला आहे.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>हे का होत आहे आणि याचे निराकरण कसे केले जाऊ शकते याबद्दल माहितीसाठी, कृपया [हा मदत लेख]({0}) वाचा.
-
- Roblox [मूळ लाँचर] ({1}) सह कार्य करते का ते तपासा. तसे नसल्यास, ही Voidstrap समस्या नाही. तसे असल्यास, मदत लेख पहा.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>नेटवर्क त्रुटीमुळे डेटा लोड करू शकलो नाही.</value>
@@ -1536,39 +1268,17 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap समर्थक</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>हे असे लोक आहेत ज्यांनी Ko-fi द्वारे Voidstrap चे समर्थन केले आहे. येथे सर्वांचे मनःपूर्वक आभार!
-येथील प्रत्येक व्यक्तीला त्यांच्या एकूण प्रतिज्ञानुसार रँक केले जाते.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>तुमची सेटिंग्ज लोड करता आली नाहीत. ते डीफॉल्ट कॉन्फिगरेशनवर रीसेट केले गेले आहेत.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>तुमचा Fast Flags लोड करता आला नाही. ते डीफॉल्ट कॉन्फिगरेशनवर रीसेट केले गेले आहेत.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>खेळ इतिहास</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>पुन्हा सामील व्हा</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>तुमचा वर्तमान गेम तुमच्या Discord उपस्थितीवर दिसणार नाही कारण गेम माहिती लोड करताना त्रुटी आली.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>तुमचा खेळाचा शेवटचा ५ दिवसांचा इतिहास. काही सर्व्हर यापुढे उपलब्ध नसतील.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>सर्व्हर स्थानाची चौकशी करता आली नाही. तुम्ही कदाचित खूप लवकर गेममध्ये सामील होत असाल.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>कृपया नंतर पुन्हा प्रयत्न करा.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>या लॉन्चसाठी, Roblox अपग्रेडसाठी तपासले जाणार नाही आणि मोड्समधील बदल लागू केले जाणार नाहीत.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>कारण Roblox स्थापित करणे किंवा अपग्रेड करणे आवश्यक आहे, Voidstrap सुरू ठेवू शकत नाही.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap पूर्वी या स्थानावर स्थापित केले गेले आहे आणि अजूनही आहे, तथापि इंस्टॉलर जुने एक्झिक्युटेबल अधिलिखित करू शकत नाही. 
@@ -1611,24 +1321,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap Windows रजिस्ट्रीला लिहू शकत नाही. अँटीव्हायरस कदाचित हस्तक्षेप करत आहे आणि समस्या निर्माण करत आहे. कृपयाVoidstrap चे ऑपरेशन प्रतिबंधित करणारे काहीही नाही याची खात्री करण्यासाठी तपासा.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>मासिक</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>एकच</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Voidstrapच्या वर्तनाशी संबंधित पर्याय कॉन्फिगर करा.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Voidstrapवर विश्लेषणे पाठवणे सक्षम करा</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>हे निनावी आहे आणि काहीही वाईट नाही, वचन. Voidstrap काय गोळा करते आणि का याच्या अंतर्दृष्टीसाठी, Voidstrap चे [गोपनीयता धोरण]({0}) पहा.</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>विश्लेषण</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>सर्व काही डीफॉल्टवर रीसेट करा</value>
   </data>
@@ -1653,10 +1345,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
     <value>स्थापित करा</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>आमच्या डिस्कॉर्ड सर्व्हरमध्ये सामील व्हा</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>चिन्हे</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag बॅकअप</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>जलद ध्वज बॅकअप जतन करा आणि लोड करा.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag संपादक</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>वर्तमान ध्वज जतन करा</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag बॅकअप</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>लोड</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox अपग्रेड रद्द करत आहे.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade समर्थन</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>इष्टतम कामगिरीसाठी, समर्थित ग्राफिक्स कार्ड आवश्यक आहे.
-हे वैशिष्ट्य शेडर्ससाठी योग्यरित्या कार्य करण्यासाठी आवश्यक आहे.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>चॅनेल</value>
@@ -1707,12 +1373,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>सानुकूल</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap ने Roblox अपग्रेड करण्याचा प्रयत्न केला परंतु Roblox च्या फाईल्स अजूनही वापरात असल्यामुळे करू शकत नाही.
-
-कृपया Roblox च्या फायली वापरत असलेले कोणतेही अनुप्रयोग बंद करा आणि पुन्हा लाँच करा.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>झिप संग्रह</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
     <value>निर्यात करा</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>डायग्नोस्टिक डेटा एक्सपोर्ट करा</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>तुम्हाला येत असलेल्या समस्येचे निवारण करण्यासाठी ऑनलाइन अपलोड करता येणारी माहिती गोळा करा.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap कॉन्फिगरेशन</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>सर्व Voidstrap लॉग</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>कदाचित काहीतरी Voidstrap ला इंटरनेटशी कनेक्ट होण्यापासून प्रतिबंधित करत आहे.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>कनेक्शन कालबाह्य झाले, जे खराब इंटरनेट कनेक्शन किंवा फायरवॉल ब्लॉक दर्शवू शकते.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Roblox आणि Voidstrapसाठी तैनाती आणि स्थापना सेटिंग्ज बदला.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>चॅनेल</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>उपयोजन चॅनेल निवडा. तुम्ही काय करत आहात हे कळल्याशिवाय बदलू नका.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>आवृत्ती</value>
@@ -1756,146 +1390,14 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox सुधारणा</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>अक्षम केल्यावर Roblox क्लायंट नवीन आवृत्तीवर श्रेणीसुधारित होणार नाही.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>डाउनलोड करत आहे</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>बूटस्ट्रॅपर डाउनलोडिंग स्थिती</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>डाउनलोडिंग स्ट्रिंग बदला. {0} हे पॅकेजचे नाव आहे, {1} हे पॅकेजचा आकार आहे आणि {2} हे पॅकेजचे एकूण आकार आहे.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Roblox टेलिमेट्री अक्षम करा</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>लक्षात ठेवा हे फक्त काही Roblox टेलिमेट्री अक्षम करते.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>प्रीलोड करा</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>बहुतेक टेक्सचर आणि फॉन्ट प्रीलोड करते (चेतावणी: लोडिंग वेळ वाढू शकते!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>स्तरित कपडे</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>स्तरित कपडे इतर खेळाडूंच्या अवतारांवर प्रस्तुत करण्यापासून प्रतिबंधित करा.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>डार्कमोड</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>roblox चा लवकर प्रवेश डार्कमोड सक्रिय करते</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>टेलीमेट्री</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>डार्कमोड</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>प्रीलोड करा</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>स्तरित</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>अक्षम केल्यावर Roblox जुना टॉप बार वापरेल.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>वर्तमान FFlags साफ करा</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>हे चॅनल कालबाह्य झाले आहे आणि कदाचित यापुढे अपडेट केले जाणार नाही. कृपया दुसरे चॅनेल वापरा.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>तुम्ही सध्या ({0}) वर असलेले चॅनल कालबाह्य झाले आहे आणि यापुढे अद्यतने प्राप्त होत नसल्याचे दिसते.\n
-तुम्हाला डीफॉल्ट चॅनेल ({1}) वर स्विच करायचे आहे का?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>स्वयंचलित चॅनेल बदल क्रिया</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox किंवा Voidstrap तुमचे पसंतीचे चॅनेल बदलण्याचा प्रयत्न करू शकतात.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>आपोआप बदला</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>नेहमी तत्पर</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>कधीही बदलू नका</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>डीबग करा</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox मेनू</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>सानुकूल टॉगलसह डीब्लोट Roblox मेनू</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>तैनाती</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR टॉगल</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>फीडबॅक बटण</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>भाषा निवडक</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>हॅप्टिक्स बटण</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>फ्रेमरेट कॅप</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>चॅट भाषांतर</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>VR मोड टॉगल अक्षम करण्याची अनुमती देते.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>भाषांतर गुणवत्तेवर फीडबॅक सबमिट करण्यासाठी बटण लपवते.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>हॅप्टिक फीडबॅक वैशिष्ट्ये अक्षम करते, जसे की कंट्रोलरसाठी कंपन.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox तुमचे चॅनल {0}वर सेट करण्याचा प्रयत्न करत आहे, तथापि तुमचे सध्याचे प्राधान्य असलेले चॅनेल {1}आहे.
-
-तुम्हाला तुमच्या पसंतीचे चॅनल {0}वर स्विच करायचे आहे का?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>मेनूमधून FPS प्रीसेट काढून टाकते.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>खेळाडूंना इंटरफेस भाषांतर अक्षम करण्याची अनुमती देते.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>चॅट संदेशांचे स्वयंचलित भाषांतर अक्षम करते.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>ध्वज राज्य</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>रनटाइम दरम्यान निर्दिष्ट ध्वजांची मूल्ये दर्शवा. प्रत्येक ध्वज स्वल्पविरामाने विभक्त केला आहे.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>स्टुडिओ</value>
@@ -1921,20 +1423,8 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="Common.Time" xml:space="preserve">
     <value>वेळ</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>आवृत्ती हॅश</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Voidstrap ला विशिष्ट हॅशवरून आवृत्ती डाउनलोड करण्याची सक्ती करा. हे काय करते याची आपल्याला कल्पना नसल्यास कृपया बदलू नका.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>जतन करा आणि लाँच करा</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>पिंग ब्रेकडाउन</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Roblox कन्सोलवर तपशीलवार पिंग माहिती पाठवते.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>गहाळ क्लायंटमुळे लॉन्च करणे अयशस्वी झाले.
@@ -1943,26 +1433,8 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>खेळाडू नोंदी</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>निर्दिष्ट चॅनेल एकतर अस्तित्वात नाही किंवा खाजगी आहे</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>तुम्ही सध्या ({0}) वर असलेले चॅनेल आता सार्वजनिक वापरापासून प्रतिबंधित केले आहे. तुम्ही आता डीफॉल्ट चॅनेलवर असाल ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>नवीनतम उपयोजन माहिती आणत आहे, कृपया प्रतीक्षा करा...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>संदेश</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>संदेश नोंदी</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>खेळाडूंनी अलीकडे पाठवलेले संदेश प्रदर्शित करते.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>शेडर्ससाठी ब्लॉक्सशेड समर्थन आवश्यक आहे.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Voidstrapसह Bloxshade वापरल्याबद्दल धन्यवाद</value>
@@ -1991,12 +1463,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>नवीनतम अद्यतने आणि घोषणा</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>बातम्या लोड करत आहे...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>बातम्या तपशील</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>अक्षम</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Sober वापरा डीफॉल्ट Sober च्या नियंत्रणाखाली सेटिंग सोडते. ओव्हरराइड काढल्याने Voidstrap बॅकअप घेतलेले मूल्य पुनर्संचयित होते.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>ओव्हरराइड सेट करण्यापूर्वी Soberचे पहिले रन पूर्ण करा, नंतर ते बदलण्यापूर्वी Soberबंद करा. जतन केलेले बदल पुढील वेळी Soberसुरू झाल्यावर लागू होतील.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>सत्र आणि क्रियाकलाप</value>
@@ -2038,18 +1498,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>अनुभव सोडल्यानंतर Sober बंद करते.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Sober ला Discord Rich Presenceद्वारे गेम क्रियाकलाप प्रकाशित करू द्या.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord जॉइन बटण</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Sober ला Discord Rich Presenceमध्ये जॉईन बटण समाविष्ट करू द्या.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>गेममोड एकत्रीकरण</value>
@@ -2083,12 +1531,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>कामगिरी</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>सर्व्हर स्थान सूचक</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>प्ले करताना Soberचे सर्व्हर स्थान निर्देशक दाखवते.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>स्पर्श मोड</value>
@@ -2171,9 +1613,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>पार्श्वभूमी काढा</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>प्रत्येक Voidstrap विंडोमध्ये वापरलेली थीम निवडा.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>सानुकूलित करा</value>
   </data>
@@ -2253,9 +1692,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="Mtu.Restore" xml:space="preserve">
     <value>पुनर्संचयित करा</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>रिफ्रेश करा</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Windows नेटवर्क अडॅप्टर वाचत आहे...</value>
   </data>
@@ -2312,9 +1748,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>कोणतेही स्लॅश किंवा आरक्षित फाइल नावांसह वैध शॉर्टकट नाव वापरा.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>या नावाचा शॉर्टकट आधीपासून अस्तित्वात आहे. वेगळे नाव निवडा.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>शॉर्टकट चिन्ह निवडा</value>
@@ -2576,7 +2009,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="FlagSearch.Message13" xml:space="preserve"><value>ध्वजांकित फाइल आकार अवैध आहे</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>ध्वजांकित फाइल वाचत असताना बदलली</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>ध्वज इनपुट खूप मोठा आहे</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>{flags.Count} ध्वज {dialog.FileName}वर निर्यात केले</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>निर्यात पूर्ण</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>झेंडे निर्यात करताना त्रुटी:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>निर्यात त्रुटी</value></data>
@@ -2655,12 +2087,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>अज्ञात</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>ऑनलाइन</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>ऑफलाइन</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>तपासले: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Roblox तुम्ही पहिल्यांदाVoidstrap सह लॉ�
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>खेळ</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>सबप्लेस</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>या अनुभवातील इतर ठिकाणे शोधा.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>सबप्लेस लोड करा</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>निर्मात्याने थेट सामील होण्याची परवानगी दिली पाहिजे. काही सबप्लेसना इन गेम टेलीपोर्ट आवश्यक आहे.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>त्याचे सबप्लेस स्वयंचलितपणे लोड करण्यासाठी गेम आयडी प्रविष्ट करा.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>पुन्हा प्रयत्न करण्यासाठी हा टॅब पुन्हा उघडा.</value></data>
@@ -2825,12 +2250,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>पृष्ठाखाली</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz आभासी प्रदर्शन</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Roblox चालू असताना मुख्य स्क्रीन मिरर करते आणि Roblox बंद झाल्यावर रिस्टोअर करते. भौतिक स्क्रीन स्वतःची रिफ्रेश मर्यादा ठेवते.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>मूळ भाषा</value>
   </data>
@@ -2872,15 +2291,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>पुढे</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>घर</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>लायब्ररी</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>बातम्या</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>अद्यतनांसाठी तपासा</value>
@@ -2998,9 +2408,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>सेव्ह आणि लॉन्च काय सुरू करायचे ते निवडा.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>कोणत्याही पृष्ठावर किंवा सेटिंगवर जा.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>पृष्ठे आणि सेटिंग्ज शोधा</value>
@@ -3431,9 +2838,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>अधिक लोड करा</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>मोड पॅक वर परत</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>द्वारे</value>
   </data>
@@ -3445,9 +2849,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>My Mods वर लागू करा</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Voidstrapसाठी अर्ज करा</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Fleasion साठी अर्ज करा</value>
@@ -3470,14 +2871,8 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>माझे Mods</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>एक मोड जोडा</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>यादी रिफ्रेश करा</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>मोड लायब्ररी फोल्डर उघडा</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>मोड शोधा...</value>
@@ -3485,23 +2880,14 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>मोड जोडा</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>अधिक आधुनिक क्रिया</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>लायब्ररी उघडा</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>किंवा</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>लागू ऑर्डर बदलण्यासाठी मोड ड्रॅग करा</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>हा मोड सक्षम किंवा अक्षम करा</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>आयडी:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>हा मोड पॅक पहा</value>
@@ -3557,9 +2943,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>डिस्प्ले</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>स्क्रीन रंग</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>संपृक्तता</value>
   </data>
@@ -3574,9 +2957,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>नकारात्मक थंड आहे, सकारात्मक आहे उबदार.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>स्मूथिंग आणि फ्रेम्स</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>अँटी अलियासिंग</value>
@@ -3617,15 +2997,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>स्क्रीन पुन्हा रंगवते जेणेकरून रंग वेगळे सांगणे सोपे होईल</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>प्रोटानोपिया (लाल/हिरवा)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (लाल/हिरवा)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>ट्रायटॅनोपिया (निळा/पिवळा)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ताकद</value>
   </data>
@@ -3634,9 +3005,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>ते दुरुस्त करण्याऐवजी रंग अंध लोकांना काय दिसते ते दर्शविते.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>गेम टूल्समध्ये</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>घड्याळ</value>
@@ -3968,12 +3336,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>स्वच्छ</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>संसाधन नियंत्रणे</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Robloxसाठी सुरक्षित शेड्युलिंग आणि मेमरी नियंत्रणे</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU मर्यादा</value>
   </data>
@@ -3985,12 +3347,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>लक्ष केंद्रित करताना Roblox ला प्राधान्य द्या</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>पार्श्वभूमी संसाधन वापर</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Roblox आणि Voidstrap सक्रिय नसताना हलके ठेवा</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>जेव्हा Roblox अनफोकस केलेले असते तेव्हा संसाधने कमी करा</value>
@@ -4111,12 +3467,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Roblox गेम विंडो तुमची स्क्रीन कशी भरते</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>आच्छादन अनन्य फुलस्क्रीनमध्ये लपलेले आहेत</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>तुमचा Windows माउस कर्सर आणि प्रत्येक आच्छादन लपलेले आहे</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Linuxवर XWayland आवश्यक आहे</value>
@@ -4289,12 +3639,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>स्टीममध्ये जोडा</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>खाते स्विचर</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Roblox खाती तयार करा, बॅकअप घ्या आणि स्विच करा.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>तुम्ही अलीकडे खेळलेले गेम पहा.</value>
   </data>
@@ -4345,9 +3689,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>तुमच्या ब्राउझरवरून गेममध्ये सामील होणे थेट Roblox उघडते आणि Voidstrap वरून लॉन्च केल्याने Roblox सुरू झाल्यावर तो बंद होतो. Voidstrap गेममधील आच्छादन आणि इतर सर्व वैशिष्ट्ये कार्य करणे थांबवतात.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>डिस्प्ले आणि रिझोल्यूशन</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>ओळखा</value>
@@ -4736,9 +4077,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>सर्व प्राधान्ये डीफॉल्टवर पुनर्संचयित करा.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>सेटिंग्ज फाइल</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>सेटिंग्ज फाइल लॉक करा</value>
   </data>
@@ -4903,30 +4241,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>नवीनतम Roblox बातम्या</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>प्रत्येक Roblox घोषणा पहा</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>सर्व बातम्या एक्सप्लोर करा</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>कॅटलॉगवर नवीन</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Roblox कॅटलॉगवर प्रत्येक नवीन आयटम पहा</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>अधिक पहा</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>नवीन कॅटलॉग आयटम लोड करत आहे...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>सध्या कोणतेही नवीन कॅटलॉग आयटम नाहीत.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>मर्यादित</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>खेळणे सुरू ठेवा</value>
@@ -5141,48 +4455,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>ठिकाण</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox खाते स्विचर</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>म्हणून साइन इन केले</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>हे खाते जोडा</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>साइन आउट करा</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>नाव, टीप किंवा वापरकर्ता आयडी द्वारे सेव्ह केलेली खाती शोधा</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>कुकीद्वारे आयात करा</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>त्याच्या .ROBLOSEURITY कुकीमधून खाते आयात करा</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>संपूर्ण .ROBLOSECURITY मूल्य पेस्ट करा, फक्त तुमच्या मालकीच्या कुकीज पेस्ट करा.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|चेतावणी: हे शेअर करू नका...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>चालू</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>एक टीप जोडा</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>स्विच करा</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>वापरकर्ता आयडी कॉपी करा</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>जतन केलेले खाते काढा</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>संपादक उघडा</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>दुसऱ्या प्रोग्राममध्ये संपादित करा. तेथे सेव्ह केल्याने ही विंडो अपडेट होते.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>लाँचर</value>
   </data>
@@ -5501,17 +4770,11 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>रेटिंग</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>शैली</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>कमाल खेळाडू</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>भेटी</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>तयार केले</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>अपडेट केले</value>
@@ -5584,9 +4847,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>आता गेम लाँच करा किंवा पुन्हा वापरता येणारा डेस्कटॉप शॉर्टकट तयार करा</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>गंतव्यस्थान</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Roblox गेम URLमधील ठिकाण आयडी वापरा.</value>
@@ -5819,9 +5079,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>गेमचे नाव, निर्माता किंवा ठिकाण आयडी द्वारे शोधा...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>डाउनलोड</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>स्थापित केले</value>
   </data>
@@ -5846,9 +5103,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>ॲडऑन्स</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, विस्तार मध्ये उघडा</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, विस्तारांमध्ये उघडा</value>
   </data>
@@ -5866,33 +5120,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>फाइल्स सत्यापित करा</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>माझे प्रीसेट</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>प्रीसेट आयात करा</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>हे प्रीसेट निर्यात करा</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>एक ReShade ini आयात करा</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>निवडलेला प्रीसेट हटवा</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>या लुकला सेव्ह करण्यासाठी नाव द्या</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>सर्वकाही बंद करा</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>एक साधा पण प्रगत Corestrap काटा.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>धन्यवाद, एरिक</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>मुख्य योगदानकर्ते</value>
@@ -6113,13 +5340,7 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>सक्रिय</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>सर्व्हर आकार</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>गप्पा</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
     <value>गप्पा</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
@@ -6133,9 +5354,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>नवीन Voidstrap अद्यतने आणि घोषणा येथे दिसतील</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>अधिक वाचा</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>तत्पूर्वी</value>
@@ -6290,15 +5508,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>मसुदा</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>साइडबारमध्ये अधिक अंतर्गत गटबद्ध केलेली अतिरिक्त पृष्ठे.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>गेम सेटिंग्जमध्ये Robloxचे स्वतःचे संपादित करा.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Voidstrap बातम्या, अद्यतने आणि फोरम पोस्ट वाचा.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>FFlags वैशिष्ट्यांबद्दल माहिती प्रदान करते.</value>
   </data>
@@ -6319,9 +5528,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>प्रकाशन, स्रोत आणि समस्या.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>बॅकअपवर अहवाल द्या</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>पासून अर्ज करा</value>
@@ -6358,15 +5564,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>CSV डाउनलोड करा</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>क्रमवारी लावा:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>फिल्टर:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>डावीकडे:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>अनुभव शोधा</value>
@@ -6685,9 +5882,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>थेट स्क्रीन ड्रॅग मोड</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>कोणतेही आच्छादन कार्ड थेट तुमच्या गेम विंडोवर ड्रॅग करा. Esc दाबा किंवा पूर्ण झाल्यावर पूर्ण क्लिक करा.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>चुंबकीय स्नॅप</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>क्रॉसहेअर</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>फ्रेमजेन एचयूडी</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>डॉक पटल</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>डॉक स्क्रीन धार</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>सत्र डॉक गेमच्या तळाशी किंवा शीर्षस्थानी स्लाइड करते की नाही ते निवडा.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>तळ</value>
@@ -6841,9 +6029,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>मध्यभागी अंतर</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>जाळीदार रंग</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>क्षैतिज केंद्र ऑफसेट</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>क्रॉसशेअरच्या मध्यभागी</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>फ्रेम जनरेशन HUD दाखवा</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>गेममध्ये रिअल टाइम FPS, व्युत्पन्न केलेल्या फ्रेम्स आणि इंजिन टेलीमेट्री प्रदर्शित करते.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>सानुकूल HUD स्थिती वापरा</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>फ्रेम जनरेशन टेलीमेट्री बॉक्स स्क्रीनवर कुठेही ठेवण्याची अनुमती देते.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>सेशन डॉकमधून उघडलेल्या प्रत्येक टूल विंडोसाठी जतन केलेल्या पोझिशन्स आणि पिन स्थिती व्यवस्थापित करा.</value>
@@ -7231,9 +6404,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>सानुकूल कीबोर्ड WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>की क्लिकसाठी सानुकूल .wav ऑडिओ फाइल निवडा</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>कीबोर्ड आवाज आवाज</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>सानुकूल माउस WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>माउस क्लिकसाठी सानुकूल .wav ऑडिओ फाइल निवडा</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>माऊसचा आवाज आवाज</value>
@@ -7291,12 +6458,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>कीस्ट्रोक आच्छादनासाठी सानुकूल थीम तयार करा, सानुकूलित करा आणि संपादित करा.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>थीम आणि स्वरूप</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>प्रदर्शन आणि आवाज पर्याय</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>नवीन कीस्ट्रोक्स थीम</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>थीम नियंत्रणे</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>कच्चा JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>रॉ JSONलागू करा</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>रंग आणि ब्रशेस</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>मुख्य पार्श्वभूमी (डीफॉल्ट)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>मुख्य पार्श्वभूमी (दाबलेली)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>मुख्य मजकूर रंग (डीफॉल्ट)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>मुख्य मजकूर रंग (दाबलेला)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS काउंटर रंग (डीफॉल्ट)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS काउंटर कलर (दाबलेला)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>की बॉर्डर रंग</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>चमक / उच्चारण रंग</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>भूमिती आणि चमक</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>भूमिती</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>सीमा जाडी</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>कोपरा त्रिज्या</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>ग्लो त्रिज्या</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>ग्लो अपारदर्शकता</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>प्रभाव आणि टायपोग्राफी</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>पार्श्वभूमी ग्लास / ऍक्रेलिक</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>स्क्वॅश स्केल दाबा</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>फॉन्ट कुटुंब</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>फॉन्ट वजन</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>परस्पर थेट पूर्वावलोकन</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>ॲनिमेशन आणि आवाजाचे पूर्वावलोकन करण्यासाठी कोणत्याही की क्लिक करा किंवा चाचणी क्रम वापरा</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>चाचणी क्रम</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>परत करा</value>
@@ -7392,9 +6478,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>सिस्टम ॲक्सेंट वापरा</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ॲक्सेंट</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>थीमचे नाव रिक्त असू शकत नाही.</value>
@@ -7423,23 +6506,8 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>त्या नावाची थीम आधीपासून अस्तित्वात आहे किंवा नाव अवैध आहे.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>सानुकूल प्रतिमा</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>मुख्य पार्श्वभूमी प्रतिमा</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>दाबली की प्रतिमा</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>प्रतिमा ताणणे</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>प्रतिमा अपारदर्शकता</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>स्वरूप कोड</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>प्रतिमा फाइल जोडा</value>
@@ -7447,59 +6515,14 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>फोल्डर उघडा</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>स्निपेट घाला</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>साफ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>वैध JSON कोड</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>वाक्यरचना त्रुटी</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>थीम कोड</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>कीकॅप कस्टमायझर</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>कीकॅप</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>कीकॅप प्रतिमा</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>कीकॅप प्रतिमा दाबली</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>रुंदी</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>उंची</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>कोपरा त्रिज्या</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>सानुकूल लेबल</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>लेबल लपवा</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>भाषा</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>कोड यशस्वीरित्या पार्स केले</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>कोडमध्ये वाक्यरचना त्रुटी</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>कोड लागू करा</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 रिलीज!</value>
@@ -7521,42 +6544,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>विस्तारांमध्ये उघडा</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>RTX ग्राफिक्स कार्डवर NVIDIA DLSS वापरते. प्रथम डाउनलोड सुमारे 170 MB आहे.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>DLSS फायली डाउनलोड करत आहे, यास एक मिनिट लागू शकतो...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS स्थापित आहे. पुढील वेळी RiShade सुरू झाल्यावर ते लोड होते.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS काढले होते.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS बदलता आले नाही: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS ला NVIDIA RTX ग्राफिक्स कार्ड आवश्यक आहे.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox रनटाइम</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Voidstrap Linuxवर Roblox कसे चालते ते निवडा. तुम्ही Roblox आवृत्ती मेनूमधून कधीही स्विच करू शकता.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober आणि Vinegar (शिफारस केलेले)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober Roblox ची Android आवृत्ती प्ले करते आणि Vinegar Roblox Studioचालवते.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary Roblox आणि Roblox Studioच्या macOS आवृत्त्या चालवते. हे नवीन आणि अजूनही प्रयोगशील आहे.</value>
@@ -7710,14 +6697,8 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>समर्थन फाइल तयार करणे शक्य नाही: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>खाजगी सर्व्हर</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>खाजगी सर्व्हर</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>तुमच्या मालकीचा किंवा आमंत्रित केलेला प्रत्येक खाजगी सर्व्हर, गेमनुसार क्रमवारी लावलेला.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>तुमचे खाजगी सर्व्हर लोड करत आहे</value>
@@ -7766,26 +6747,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>सर्व्हर: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>एआय डेप्थ मॉडेल</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>खोलीचे मॉडेल डाउनलोड करत आहे: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>खोलीचे मॉडेल तयार आहे. पुढील वेळी Roblox सुरू झाल्यावर त्याचा वापर केला जातो.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>खोलीचे मॉडेल डाउनलोड केले जाऊ शकत नाही: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>RiShadeसाठी RiDepth चालू करायचे? हे Robloxसाठी बनवलेले AI डेप्थ मॉडेल आहे, आणि इफेक्ट्स ज्यांना खोलीची आवश्यकता आहे, जसे की सभोवतालची अडथळे, फील्डची खोली आणि प्रतिबिंब, त्यासह खूप चांगले दिसतात.
-
-हे {0} MB डाउनलोड करते. तुम्ही नकार दिल्यास, अंगभूत अंदाज वापरला जातो. तुम्ही हे नंतर RiShadeपृष्ठावर बदलू शकता.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>अधिक अचूक खोली प्रभावांसाठी RiDepth वापरते. पुढील वेळी Roblox सुरू झाल्यावर लागू होते.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>आवाज</value>
@@ -7961,9 +6922,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>स्टुडिओ प्लगइन|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>प्लगइनवर परत जा</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>क्रिएटर स्टोअरवर उघडा</value>
   </data>
@@ -7984,21 +6942,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>जास्तीत जास्त करा</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>प्रीसेट</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade प्रीसेट फोल्डरमध्ये कोणतेही प्रीसेट आढळले नाहीत.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>प्रीसेट लागू केले.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>प्रीसेट सेव्ह केला. पुढील वेळी RiShade सुरू झाल्यावर ते लागू होते.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>हा प्रीसेट निवडता आला नाही.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>खाते व्यवस्थापन</value>
@@ -8177,20 +7120,11 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>कोणतेही नकाशे स्थापित केलेले नाहीत</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>आच्छादन की</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>तुम्ही खेळता तेव्हा ReShade मेनू उघडतो आणि बंद करतो. बॉक्सवर क्लिक करा, नंतर एक की दाबा.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>एक कळ दाबा, Esc रद्द करते</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} आधीच दुसऱ्या ॲपद्वारे वापरलेले आहे.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>सेव्ह केलेले, ReShade मेनू आता {0}सह उघडेल.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>प्लगइन प्रकाशित करा</value>
@@ -8303,12 +7237,6 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>प्रकाशन अयशस्वी: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"तुमच्या मत्सरावर नियंत्रण ठेवल्याने तुम्हाला याची जाणीव होते की दुसऱ्याचा प्रकाश तुमचा प्रकाश कमी करत नाही."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>मियामोटो मुसाशी</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>स्वॅप चिन्ह</value>
   </data>
@@ -8357,35 +7285,11 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>झाले</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>तुमचे ग्राफिक्स कार्ड RiShade सहजतेने चालवण्यासाठी खूप कमकुवत आहे. तुम्हाला ReShade परफॉर्मन्स मोड चालू करायचा आहे का? प्रभाव जलद चालतात आणि तुम्ही ते ReShade आच्छादनामध्ये कधीही बंद करू शकता.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>AI कनेक्ट करा</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>MCP ला सपोर्ट करणाऱ्या कोणत्याही AI ॲपला हे रिअल टाइममध्ये वाचू आणि संपादित करू द्या</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>कर्सर, व्हीएस कोड, विंडसर्फ किंवा एलएम स्टुडिओ सारख्या MCP ला समर्थन देणारे कोणतेही AI ॲप कनेक्ट करा, जेणेकरून ते रिअल टाइममध्ये Voidstrap संपादक वाचू आणि संपादित करू शकेल.
-
-हा सर्व्हर तुमच्या AI ॲपमधील MCP सेटिंग्जमध्ये जोडा:
-
-{0}
-
-AI काम करत असताना Voidstrap आणि संपादक उघडा ठेवा. त्याचे बदल त्वरित पूर्वावलोकनामध्ये दिसतात आणि जेव्हा ते जतन केले जातात तेव्हाच डिस्कवर लिहिले जातात.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>कर्सर, व्हीएस कोड, विंडसर्फ किंवा एलएम स्टुडिओ सारख्या MCP ला समर्थन देणारे कोणतेही AI ॲप कनेक्ट करा, जेणेकरून ते रिअल टाइममध्ये Voidstrap संपादक वाचू आणि संपादित करू शकेल.
-
-हा सर्व्हर तुमच्या AI ॲपमधील MCP सेटिंग्जमध्ये जोडा (आधीच तुमच्या क्लिपबोर्डवर कॉपी केलेला):
-
-{0}
-
-AI काम करत असताना Voidstrap आणि संपादक उघडे ठेवा. त्याचे बदल त्वरित पूर्वावलोकनामध्ये दिसतात आणि जेव्हा ते जतन केले जातात तेव्हाच डिस्कवर लिहिले जातात.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>{0}शी कनेक्ट करा</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>कोणते AI ॲप Voidstrapशी कनेक्ट करायचे ते निवडा</value>
@@ -8598,9 +7502,6 @@ AI काम करत असताना Voidstrap आणि संपादक
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>स्थापित मोड्स</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>हा मोड चालू आहे पण लोड झाला नाही. खालील समस्या पहा.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>अलीकडील समस्या</value>
   </data>
@@ -8672,9 +7573,6 @@ AI काम करत असताना Voidstrap आणि संपादक
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>जतन केलेले {0}/{1} आणि रीलोड केलेले मोड.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>जतन न केलेले बदल</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>ॲक्टिव्ह मोड पॅनेस</value>
@@ -8770,9 +7668,6 @@ AI काम करत असताना Voidstrap आणि संपादक
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>कोणतेही मोड तुमच्या शोधाशी जुळत नाहीत.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>@{0}द्वारे</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>स्थापित करा</value>
@@ -8939,9 +7834,6 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>ते संपर्क वेबसाइट</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>फाईल्स</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>चालू करा</value>
   </data>
@@ -8957,104 +7849,8 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>तुमचे Roblox खाते वापरते (केवळ वाचा, तुमचे लॉगिन कधीही पाहत नाही)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap ॲप कोड</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>प्रत्येक Voidstrap स्त्रोत फाइल</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Voidstrap कोडचे प्रत्येक फोल्डर आणि फाइल ब्राउझ करा. संपादने तुमच्या Voidstrap डेटा फोल्डर अंतर्गत कॉपी म्हणून सेव्ह केली जातात, चालू असलेले ॲप कधीही बदलत नाही आणि संपादनातून कधीही क्रॅश होत नाही आणि जेव्हा तुम्हाला त्या तयार करायच्या असतील तेव्हा कॉपी एकत्र निर्यात केल्या जातात.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>फाइल नावे आणि कोड शोधा</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>शोधा</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>फाइल्स ब्राउझ करा</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>सर्व निर्यात करा</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>तुम्ही निवडलेल्या फोल्डरमध्ये तुमच्या संपादनांसह संपूर्ण स्रोत वृक्ष लिहा</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>प्रत जतन करा</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>मूळवर रीसेट करा</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>ती वाचण्यासाठी डावीकडील फाइल निवडा</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>या बिल्डमध्ये स्त्रोत सूची नाही, Voidstrap ची संपूर्ण बिल्ड चालवा आणि पुन्हा प्रयत्न करा</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>या बिल्डमध्ये स्त्रोत सूची अनुपलब्ध आहे</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>संपादित प्रत जतन केली</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Voidstrap कोडमधील{0} फाइल्स, {1} संपादित केलेल्या प्रती जतन केल्या आहेत</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>फाइल वाचता आली नाही: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} वर्ण{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, या बिल्डमधील मूळ</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, तुमची संपादित प्रत दाखवत आहे</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} संपादित प्रत म्हणून जतन केले, हा बदल चालविण्यासाठी पुनर्बांधणी आवश्यक आहे</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>चालणारे ॲप स्वतःचा कोड वापरत राहते. सर्व निर्यात करा आणि तुमचे संपादन चालविण्यासाठी निर्यात केलेले फोल्डर तयार करा.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>या बिल्डमधून {0} पुन्हा मूळ फाइलवर रीसेट करायचे?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>शोधण्यासाठी किमान 2 वर्ण टाइप करा</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} {1}साठी जुळते</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>शोध चालू शकला नाही: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Voidstrap स्त्रोत एक्सपोर्ट करण्यासाठी फोल्डर निवडा</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>{0} फायली {1}वर निर्यात केल्या</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>{0} फायली निर्यात केल्या. आता फोल्डर उघडायचे?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>स्त्रोत निर्यात करणे शक्य नाही: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>फोल्डर उघडता आले नाही: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>प्रत जतन करता आली नाही: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>ॲप कोड</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>ॲपमधील प्रत्येक Voidstrap स्त्रोत फाइल ब्राउझ करा आणि संपादित करा</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>हा मोड फायली पुनर्स्थित करतो ज्या इतर सक्षम मोड देखील बदलतात:
@@ -9075,26 +7871,11 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap मोड कोड</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>प्रत्येक Voidstrap मोड फाइल</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>प्रत्येक स्थापित Voidstrap मोडचा कोड ब्राउझ करा आणि संपादित करा. जतन केलेले बदल लगेच मोड रीलोड करा.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} फायली {1} मोडवर</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>अद्याप कोणतेही Voidstrap मोड स्थापित केलेले नाहीत</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>मोड कोड</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>तुमच्या Voidstrap मोड्सचा कोड ब्राउझ करा आणि संपादित करा</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} जतन केले, मॉड आता रीलोड होते</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>फाईल</value>
@@ -9220,9 +8001,6 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>स्पीड मीटरवर क्लिक करा</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>ॲनिमेटेड चमक</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>डेस्कटॉप शॉर्टकट तयार करा</value>
@@ -9238,9 +8016,6 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>गेम लिंक कॉपी करा</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>शॉर्टकट</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>व्यवस्थापित करा</value>
@@ -9647,9 +8422,6 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>तुमच्या सर्व्हरवर किती खेळाडू आहेत ते तुमच्या Discord प्रोफाइलवर दाखवते.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>टेक्स्चर, आवाज, मॉडेल आणि इतर गेम फाइल्स तुमच्या स्वतःच्या फाइल्सनी बदला.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>ZIP आयात करा</value>
   </data>
@@ -9658,9 +8430,6 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>मॉड जोडा, किंवा content, ExtraContent किंवा PlatformContent फोल्डर असलेला मॉड आयात करा.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>यादीत वर असलेल्या मॉड्सना प्राधान्य मिळते. क्रम बदलण्यासाठी मॉड ओढा.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>लागू होते</value>
@@ -10075,12 +8844,6 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>खेळा किंवा विराम द्या</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>उघडताना गेम बातम्या दाखवा</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>ओव्हरले उघडल्यावर गेम बातम्यांचे पॅनेल आपोआप उघडते.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>म्युझिक आयलंड</value>
   </data>
@@ -10320,9 +9083,6 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Roblox बंद झाल्यानंतर Voidstrap पुन्हा उघडा</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Roblox बंद केल्यावर Voidstrap बाहेर पडण्याऐवजी होम पेजवर परत येते.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL परवाना 3.0</value>
@@ -10666,30 +9426,6 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>एकत्रीकरण</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>डिसॉर्ड रिच प्रेझेन्स</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>तुमची Roblox क्रियाकलाप Discord मध्ये दाखवा. Discord मध्ये कधीही साइन इन करू नका.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>अनुभवाचे नाव दाखवा</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>तुमच्या स्थितीमध्ये वर्तमान अनुभव प्रदर्शित करा.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>गेलेली वेळ दाखवा</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>सत्र किती काळ चालू आहे ते प्रदर्शित करा.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>सामील व्हा बटण</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>मित्रांना तुमच्या वर्तमान अनुभवात सामील होऊ द्या.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion समर्थन</value>
   </data>
@@ -10788,9 +9524,6 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>तात्काळ</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Android Roblox क्लायंट Linux x86_64 आणि Mocktail द्वारे ARM64 वर चालवतो</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap या स्थानावर स्थापित करणे पूर्ण करू शकले नाही.{0}
@@ -11251,11 +9984,6 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade, Roblox शेडरना स्पर्श न करता Mocktail वर आपली Vulkan शेडर पाइपलाइन वापरते. Sober समर्थित नाही.
-
-RiShade सुरू करायचे?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade अधिकृत ReShade ला Roblox वर ओव्हरले म्हणून चालवते. ते Roblox क्लायंटमध्ये कधीही काहीही इंजेक्ट करत नाही.
 
 RiShade सुरू करायचे?</value>
   </data>
@@ -11868,9 +10596,6 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>{0:MMM d, yyyy} वर अनलॉक केले</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>आणि आम्ही तुमच्या मित्रांना विसरू शकत नाही: ज्यांना तुम्ही सामील झालात आणि जे तुमच्यात सामील झाले आहेत.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>तुमचा रॉब्लॉक्स</value>
   </data>
@@ -11879,12 +10604,6 @@ RiShade सुरू करायचे?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>त्यांची काळजी घ्या. त्यांच्यासोबत पार्टी करा. हेड अप न करता त्यांच्यात सामील व्हा.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>साइडकिक</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>फक्त दोन मित्र शिखर टीमवर्क अनुभवत आहेत.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>{0} प्ले करत आहे</value>
@@ -11903,12 +10622,6 @@ RiShade सुरू करायचे?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} संदेश</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} चॅट</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} गप्पा</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>अवतार शैली</value>

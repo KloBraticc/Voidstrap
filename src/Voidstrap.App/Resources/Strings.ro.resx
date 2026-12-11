@@ -125,17 +125,8 @@
 
 Apoi Windows îți va cere să confirmi ștergerea certificatului. Apasă Yes pentru a finaliza curățarea, astfel încât Roblox să funcționeze în continuare normal.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap nu a putut actualiza automat la versiunea {0}. Vă rugăm să îl actualizați manual descărcând-ul și rulând-ul de pe site.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox rulează în acest moment, și lansând o altă instanță îl va închide. Ești sigur că vrei să continui lansarea?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox poate să fie în mentenanță acum. Vezi {0} pentru mai multe informații.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Nu s-a putut realiza conexiunea, ceea ce poate indica o conexiune slabă la internet sau un blocaj firewall. Dacă aveți o conexiune în regulă, vă rugăm să vă asigurați că antivirusul nu blochează Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Trebuie să instalați Voidstrap înainte de a îl dezinstala.</value>
@@ -152,21 +143,9 @@ Apoi Windows îți va cere să confirmi ștergerea certificatului. Apasă Yes pe
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Se conectează la Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>{product} se instalează...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>WebView2 se instalează, vă rugam să așteptați...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>{product} se pornește...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>{product} se actualizează...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Se obține cel mai nou Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Așteptând pentru celelalte instanțe...</value>
@@ -180,14 +159,8 @@ Apoi Windows îți va cere să confirmi ștergerea certificatului. Apasă Yes pe
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Gol</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Rulează într-un joc anume</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ID joc</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Închide automat când se închide jocul</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Simplu</value>
@@ -209,9 +182,6 @@ Apoi Windows îți va cere să confirmi ștergerea certificatului. Apasă Yes pe
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Versiunea {0} {1} nu mai este suportată</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Versiunea {0} {1} nu este recunoscută</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} nu poate avea un copil {1}</value>
@@ -328,9 +298,6 @@ Apoi Windows îți va cere să confirmi ștergerea certificatului. Apasă Yes pe
     <value>Configurarea bootstrapperului personalizat a eșuat: {0}.
  Revin la Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Nicio temă personalizată selectată.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Redenumește</value>
   </data>
@@ -384,9 +351,6 @@ Apoi Windows îți va cere să confirmi ștergerea certificatului. Apasă Yes pe
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Deschide fișierul de jurnal</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Diverse</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Nume</value>
   </data>
@@ -430,10 +394,6 @@ Apoi Windows îți va cere să confirmi ștergerea certificatului. Apasă Yes pe
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Locație</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Situat în {0}
-Apasă pentru mai multe informații</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Conectat la un server public</value>
   </data>
@@ -449,23 +409,11 @@ Apasă pentru mai multe informații</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Loc {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0}  •  Loc {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} servere scanate</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Reîmprospătează</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Încarcă mai multe servere</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Ascunde serverele pline</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Caută oraș, țară sau ID server</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Cei mai mulți jucători</value>
@@ -478,9 +426,6 @@ Apasă pentru mai multe informații</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Intră</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Curent</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Se încarcă serverele publice</value>
@@ -506,26 +451,8 @@ Apasă pentru mai multe informații</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} jucători</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Necunoscut</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Cea mai bună potrivire</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Cea mai bună potrivire</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Blocat</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>La aproximativ {0} ms de tine</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>{0} servere localizate până acum</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} din {1} servere localizate</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Te mutăm pe {0}</value>
@@ -569,9 +496,6 @@ Apasă pentru mai multe informații</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Ești aici</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Browser de jocuri</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Continuă</value>
   </data>
@@ -580,9 +504,6 @@ Apasă pentru mai multe informații</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Caută</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Caută jocuri Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Se încarcă jocurile</value>
@@ -593,20 +514,11 @@ Apasă pentru mai multe informații</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Niciun joc favorit salvat</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Caută un joc Roblox după nume</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Nu s-au găsit jocuri pentru {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Nu s-au putut încărca jocurile</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} joacă</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Intră</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Adaugă Fast Flag</value>
@@ -787,17 +699,11 @@ Doriți să actualizați versiunea instalată în prezent?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap rulează deja</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Poți să-l faci să arate diferit, tradițional sau chiar ca în Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Inițializator</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Configurați alte opțiuni diverse care pot fi personalizate.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Personalizare</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Trebuie să fie un fișier .ico multidimensional cu dimensiuni cuprinse între 16px și 128px. Setați pictograma ca fiind „Personalizat” pentru a o utiliza.</value>
@@ -822,12 +728,6 @@ Doriți să actualizați versiunea instalată în prezent?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Pictogramă</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Previzualizare</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Alegeți cum ar trebui să arate. Tema întunecată nu se aplică la Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Stil</value>
@@ -856,9 +756,6 @@ Doriți să actualizați versiunea instalată în prezent?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Forțați reinstalarea Roblox</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Comportament</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Adaugă nou</value>
   </data>
@@ -867,13 +764,6 @@ Doriți să actualizați versiunea instalată în prezent?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Înapoi</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Utilizarea greșită poate duce la instabilitate sau la evenimente neașteptate.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Folosește cu prudență.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Unele Flag-uri pe care încercați să le importați au deja valori stabilite. Doriți să le înlocuiți valorile actuale cu cele definite în cadrul importului?
@@ -885,14 +775,8 @@ Există {0} definiții contradictorii ale flagurilor:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Șterge selectat</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Gestionați-vă propriile Fast Flags. Faceți dublu clic pe o coloană pentru a o edita.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Exportă JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Intrarea pentru „{0}” nu este validă deoarece numele poate conține numai litere, numere si sublinieri</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>JSON-ul pe care l-ați introdus nu pare a fi valid. Vă rugăm să verificați și să încercați din nou.
@@ -901,25 +785,14 @@ Mai multe informații:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Intrarea pentru „{0}” nu este validă deoarece numele trebuie să înceapă cu FFlag, DFInt, etc</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Copiat în clipboard.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Se pare că importați o configurație foarte mare. Ar trebui să importați numai configurații pe care le înțelegeți pe deplin. NU introduceți pe nevăzute configurații realizate de alte persoane. Dacă veți continua, este foarte probabil să vă confruntați cu probleme de stabilitate și să vă confruntați cu schimbări neașteptate.
-
-Ești sigur că vrei sa continui?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Caută</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Afișează presetări</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Editor de Fast Flag-uri</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Înapoi</value>
@@ -938,46 +811,11 @@ NU folosiți acest editor pentru a importa „liste de flag-uri” făcute de al
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Controlați modul în care sunt configurați parametrii și caracteristicile specifice ale sistemului Roblox.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Gestionați-vă propriile Fast Flags. Folosiți cu prudență.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Aflați mai multe despre Fast Flags, ce fac aceste presetări și cum să le folosiți.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Ecranul complet exclusiv Direct3D folosind Alt+Enter este activat implicit.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Versiunea preferată a meniului de escape</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox reduce calitatea de randare după modul în care afișajul dvs. este dimensionat în Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Păstrează calitatea redării cu scalarea afișajului</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Setați la 0 pentru setările implicite dacă doriți să utilizați deblocarea nativă a framerate-ului Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Limită de FPS</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Se comută cu [comenzi rapide de la tastatură]({0}). Introdu ID ul unui grup din care faci parte.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Permite capacitatea de a ascunde GUI-uri</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Opțiunea aleasă va fi forțat în toate jocurile. [Atenție, pot cauza probleme de iluminare!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Tehnologie de iluminat preferată</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Modul de rendering</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>Setările Engine-ului</value>
@@ -1086,21 +924,6 @@ Selectarea „Nu” va ignora acest avertisment și va continua instalarea.</val
     <value>Vezi informații despre utilizarea și crearea de mod-uri.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Alege un font...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Mărimea fontului poate fi ajustată în tab-ul Setările Engine-ului.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Fișierul ales nu pare să fie un fișier font valid.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Șterge fontul aplicat</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Folosește font customizat</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Gestionați modurile personalizate Roblox aici.</value>
   </data>
@@ -1180,26 +1003,11 @@ Unele texte s ar putea să nu fie traduse în limba aleasă.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Tradu întreaga interfață Voidstrap în orice limbă. Mai întâi se folosesc traducerile integrate, iar restul textului este tradus în timp real.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Tradu automat RPC Discord</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Traduce automat textul Discord Rich Presence în limba selectată.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Permiteți folosirea limbilor Roblox nesuportate</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Se aplică numai jocurilor lansate de pe site-ul Roblox.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + UI Nou)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Randare și grafică</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Interfața de utilizator și Model</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Permiteți Voidstrap să gestioneze Fast Flag-urile</value>
@@ -1209,15 +1017,6 @@ Unele texte s ar putea să nu fie traduse în limba aleasă.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Calitatea anti-aliasing (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Dezactivați efectele de post-procesare</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Dezactivați bara de titlu full-screen</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Oprește afișarea acestuia ori de câte ori mutați mouse-ul în partea de sus a ecranului.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Calitate de textură</value>
@@ -1234,41 +1033,12 @@ Unele texte s ar putea să nu fie traduse în limba aleasă.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Nivelul 3 (Cel mai ridicat)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Dezactivați umbrele jucătorului</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Dimensiunea fontului</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Valoarea implicită este 1. Ajustați dacă folosiți un font customizat.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Dezactivați texturile terenului</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Dezactivează mișcarea ierbii</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap nu poate să descarce Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox nu poate fi descărcat în acest moment. Vă rugăm să citiți următoarea pagină de ajutor pentru mai multe informații: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Importă din fișier</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>Fișiere JSON</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Intrarea pentru „{0}” nu este validă deoarece valoarea trebuie să fie un boolean (fie „True” sau „False”)</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Intrarea pentru „{0}” nu este validă, deoarece valoarea trebuie să fie un număr</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Nu va fi scris niciun fișier jurnal pentru această lansare deoarece Voidstrap nu poate scrie în folderul de la „{0}”</value>
@@ -1281,9 +1051,6 @@ Unele texte s ar putea să nu fie traduse în limba aleasă.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Prestabilit de sistem</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Intrarea pentru '{0}' nu este validă deoarece filtrul de loc nu este formatat corect.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Instalatorul Voidstrap</value>
@@ -1309,12 +1076,6 @@ Unele texte s ar putea să nu fie traduse în limba aleasă.</value>
 
 Instalarea va fi rapidă și simplă, iar după aceea poți configura oricare dintre setările Voidstrap.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Vă rugăm să faceți clic pe "Înainte" pentru a continua.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Încerci să instalezi versiunea {0} de Voidstrap, dar ultima versiune disponibilă este {1}. Dorești să o descarci?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Alege unde să instalezi</value>
@@ -1375,18 +1136,6 @@ Tot ce este blocat sau în uz va fi curățat automat imediat ce este eliberat.<
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Lansează Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Configurează setările</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Aveți o problemă?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Vezi Wiki-ul pentru ajutor</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>În prezent, nu ai instalat runtime-ul WebView2. Unele funcții Roblox nu vor funcționa corect fără acesta, cum ar fi aplicația de desktop. Vrei să-l descarci acum?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap nu a putut crea comenzi rapide pentru Desktop și meniul de Pornire. Încearcă să le creezi mai târziu în setări.</value>
   </data>
@@ -1395,9 +1144,6 @@ Tot ce este blocat sau în uz va fi curățat automat imediat ce este eliberat.<
 
 Dacă nu, atunci vă rugăm să raportați această excepție deținătorilor acestei bifurcații. NU raportați acest lucru pe problemele GitHub ale Voidstrap-ului, deoarece acesta este un element neoficial.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Acestea sunt comenzi rapide generale care afișează un meniu de lansare cu mai multe opțiuni. Comenzile rapide pentru funcții specifice pot fi create ulterior în setări.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Configurați cum Voidstrap poate fi lansat rapid.</value>
@@ -1436,9 +1182,6 @@ Dacă nu, atunci vă rugăm să raportați această excepție deținătorilor ac
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Traducători</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Aveți modificări nesalvate. Sigur doriți să închideți fără să salvați?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Versiunea Voidstrap pe care ați lansat-o este mai veche decât versiunea instalată în prezent.
 Pot apărea probleme și setările dumneavoastră pot fi modificate. Se recomandă o reinstalare.
@@ -1446,14 +1189,6 @@ Sunteți sigur că doriți să continuați?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Lansarea Roblox a eșuat.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox s-a prăbușit.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Pentru informații despre motivul pentru care acest lucru se poate întâmpla și cum poate fi rezolvat, vă rugăm să citiți [acest articol pentru ajutor]({0}).
-
-Verifică dacă Roblox funcționează cu [launcher-ul original]({1}). Dacă nu, atunci aceasta nu este o problemă legată de Voidstrap. Dacă funcționează, consultă articolul pentru ajutor.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Nu s-au putut încărca date din cauza unei erori de rețea.</value>
@@ -1464,39 +1199,17 @@ Verifică dacă Roblox funcționează cu [launcher-ul original]({1}). Dacă nu, 
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Susținători</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Acestea sunt persoanele care au susținut Voidstrap prin Ko-fi. Un mare mulțumesc tuturor celor de aici!  
-Fiecare persoană este clasată în funcție de contribuția totală.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Setările tale nu au putut fi încărcate. Acestea au fost restabilite la configurația implicită.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Fast Flag-urile tale nu au putut fi încărcate. Acestea au fost restabilite la configurația implicită.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Istoricul jocurilor</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Reîntoarceți</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Jocul tău curent nu va apărea pe prezența ta Discord pentru că a apărut o eroare la încărcarea informațiilor jocului.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Istoricul jocurilor este înregistrat doar pentru sesiunea curentă Roblox. Jocurile vor apărea aici pe măsură ce le părăsiți sau vă teleportați în interiorul lor. Nu în toate serverele veți putea să vă reîntoarceți.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Locația serverului nu a putut fi solicitată. Este posibil să vă alăturați jocurilor prea repede.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Vă rugăm să încercați mai târziu.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Pentru această lansare, Roblox nu va fi verificat pentru actualizări, iar modificările la mod-uri nu vor fi aplicate.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Deoarece Roblox trebuie instalat sau actualizat, Voidstrap nu poate continua.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap a fost instalat în această locație înainte și este încă prezent, dar instalatorul nu poate suprascrie vechiul executabil. 
@@ -1539,24 +1252,6 @@ Vă rugăm să ștergeți manual Voidstrap.exe din locația de instalare sau să
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap nu poate scrie în Registrul Windows. Un antivirus probabil interferă și cauzează probleme. Vă rugăm să verificați pentru a vă asigura că nu există nimic care să restricționeze funcționarea Voidstrap.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Lunar</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Unic</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Configurați opțiunile legate de comportamentul Voidstrap-ului.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Activează trimiterea de date analitice</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Este anonimă și fără inteții rele, vă promitem. Pentru a vedea ce colectăm și de ce, vedeți [politica noastră de confidențialitate]({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analitică</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Resetează totul la valorile implicite</value>
   </data>
@@ -1581,41 +1276,15 @@ Doriți să activați modul de testare?</value>
     <value>Instalează</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Alătură-te serverului nostru Discord</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Pictograme</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
-  </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Backup-uri Fast Flag</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Salvează și încarcă backup-uri Fast Flag.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Editor Fast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Salvează flag-urile actuale</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>Backup-uri FFlag</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Încarcă</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Se anulează actualizarea Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Suport Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Pentru performanță optimă este necesar un placă grafică suportată.
-Această funcție este esențială pentru funcționarea corectă a shaderelor.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Canal</value>
@@ -1629,12 +1298,6 @@ Această funcție este esențială pentru funcționarea corectă a shaderelor.</
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Personalizat</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap a încercat să actualizeze Roblox, dar nu poate fiindcă fișierele Roblox sunt în folosință.
-
-Vă rugăm să închideți orice aplicație care poate folosi fișierele Roblox, și să relansați.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Arhivă Zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1643,175 +1306,20 @@ Vă rugăm să închideți orice aplicație care poate folosi fișierele Roblox,
     <value>Exportă</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Exportă date de diagnostic</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Adună informații care pot fi încărcate online pentru a rezolva o problemă.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Configurație Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Toate jurnalele Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Este posibil ca ceva să împiedice Voidstrap să se conecteze la internet.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Conexiunea a expirat, ceea ce ar putea indica o conexiune slabă la internet sau un firewall care împiedică accesul.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Modifică setările de implementare și instalare pentru Roblox și Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Canal</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Alege canalul de implementare. Nu îl schimba decât dacă știi ce faci.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Versiune</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Actualizări Roblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Când este dezactivat, clientul Roblox nu se va actualiza la o versiune mai nouă.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Se descarcă</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Status descărcare bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Schimbă șirul de descărcare. {0} este numele pachetului, {1} este dimensiunea pachetelor descărcate și {2} este dimensiunea totală a pachetelor.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Dezactivează telemetria Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Notă: aceasta dezactivează doar o parte din telemetria Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Preîncărcare</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Preîncarcă majoritatea texturilor și fonturilor (Avertisment: poate crește timpul de încărcare!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Îmbrăcăminte stratificată</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Împiedică afișarea hainelor stratificate pe avatarurile altor jucători.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Mod întunecat</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Activează DarkMode-ul de acces timpuriu Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetrie</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Mod întunecat</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Preîncărcare</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Stratificat</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Când este dezactivat, Roblox va folosi vechea bară de sus.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Șterge FFlag-urile actuale</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Acest canal este învechit și probabil nu mai este actualizat. Te rugăm să folosești alt canal.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Canalul pe care îl folosești în prezent ({0}) este învechit și se pare că nu mai primește actualizări.\n
-Dorești să comuți la canalul implicit ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Acțiune la schimbarea automată a canalului</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox sau Voidstrap ar putea încerca să-ți schimbe canalul preferat.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Schimbă automat</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Întreabă mereu</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Nu schimba niciodată</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Depanare</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Meniu Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Curăță meniul Roblox cu comutatoare personalizate</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Implementare</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>Comutator VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Buton de feedback</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Selector de limbă</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Buton haptics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Limită framerate</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Traducere chat</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Permite dezactivarea comutatorului modului VR.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Ascunde butonul pentru trimiterea feedback-ului despre calitatea traducerii.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Dezactivează funcțiile de feedback haptic, precum vibrațiile pentru controlere.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox încearcă să îți seteze canalul la {0}, însă canalul tău preferat actual este {1}.
-
-Dorești să schimbi canalul preferat la {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Elimină presetările FPS din meniu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Permite jucătorilor să dezactiveze traducerea interfeței.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Dezactivează traducerea automată a mesajelor de chat.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Stare flag</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Afișează valorile flag-urilor specificate la runtime. Fiecare flag este separat prin virgulă.</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Jurnale jucători</value>
@@ -1831,20 +1339,8 @@ Dorești să schimbi canalul preferat la {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Timp</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Hash versiune</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Forțează Voidstrap să descarce versiunea de la un hash specific. Te rugăm să nu modifici dacă nu știi ce face.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Salvează și lansează</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Detalii ping</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Trimite informații detaliate de ping în consola Roblox.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Lansarea a eșuat din cauza lipsei clientului.
@@ -1853,26 +1349,8 @@ Dorești să schimbi canalul preferat la {0}?</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Jurnale jucători</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Canalul specificat nu există sau este privat</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Canalul pe care îl folosești în prezent ({0}) a fost restricționat de la utilizarea publică. Vei fi acum pe canalul implicit ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Se preiau cele mai recente informații de implementare, te rugăm să aștepți...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Mesaj</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Jurnale mesaje</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Afișează mesajele recente trimise de jucători.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Pentru shadere este necesar suportul Bloxshade.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Mulțumim că folosești Bloxshade cu Voidstrap</value>
@@ -1901,12 +1379,6 @@ Dorești să schimbi canalul preferat la {0}?</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Cele mai noi actualizări și anunțuri</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Se încarcă știrile...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Detalii știre</value>
-  </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Configurează mediile Linux cu care Voidstrap lansează Roblox. Sober rulează playerul, Vinegar rulează Studio. Voidstrap modifică doar opțiunile pe care le suprascrii explicit.</value>
   </data>
@@ -1918,12 +1390,6 @@ Dorești să schimbi canalul preferat la {0}?</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Dezactivat</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Folosește valoarea implicită Sober lasă setarea sub controlul Sober. Eliminarea unei suprascrieri restaurează valoarea salvată de Voidstrap.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Finalizează prima rulare Sober înainte de a seta suprascrieri, apoi închide Sober înainte de a le modifica. Modificările salvate se aplică la următoarea pornire Sober.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesiune și activitate</value>
@@ -1945,15 +1411,6 @@ Dorești să schimbi canalul preferat la {0}?</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Închide Sober după ce părăsești o experiență.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Permite Sober să afișeze activitatea din joc prin Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Buton de intrare Discord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Permite Sober să adauge un buton de intrare în Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Integrare GameMode</value>
@@ -1987,12 +1444,6 @@ Dorești să schimbi canalul preferat la {0}?</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Performanță</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Indicator locație server</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Afișează indicatorul locației serverului Sober în timpul jocului.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Mod tactil</value>
@@ -2075,9 +1526,6 @@ Dorești să schimbi canalul preferat la {0}?</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Elimină fundalul</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Alege tema folosită în toate ferestrele Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Personalizează</value>
   </data>
@@ -2151,9 +1599,6 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Restaurează</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Reîmprospătează</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Se citesc adaptoarele de rețea Windows...</value>
   </data>
@@ -2210,9 +1655,6 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Folosește un nume de scurtătură valid, fără bare oblice sau nume de fișiere rezervate.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Există deja o scurtătură cu acest nume. Alege alt nume.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Alege o pictogramă pentru scurtătură</value>
@@ -2634,9 +2076,6 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   <data name="FlagSearch.Message15" xml:space="preserve">
     <value>Intrarea de flaguri este prea mare</value>
   </data>
-  <data name="FlagSearch.Message16" xml:space="preserve">
-    <value>{flags.Count} flaguri exportate în {dialog.FileName}</value>
-  </data>
   <data name="FlagSearch.Message17" xml:space="preserve">
     <value>Export finalizat</value>
   </data>
@@ -2782,9 +2221,6 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   </data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve">
     <value>Găsește celelalte locuri din această experiență.</value>
-  </data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve">
-    <value>Încarcă sublocurile</value>
   </data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve">
     <value>Creatorul trebuie să permită intrarea directă. Unele sublocuri necesită o teleportare în joc.</value>
@@ -3018,12 +2454,6 @@ Ce vrei să faci?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Sub pagină</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Afișaj virtual de 240 Hz</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Oglindește ecranul principal cât timp rulează Roblox și îl restaurează când Roblox se închide. Ecranul fizic își păstrează propria limită de reîmprospătare.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Limba originală</value>
   </data>
@@ -3065,15 +2495,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Înainte</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>ACASĂ</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>BIBLIOTECĂ</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>NOUTĂȚI</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Caută actualizări</value>
@@ -3191,9 +2612,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Alege ce să pornească Salvează și pornește.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Sari la orice pagină sau setare.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Caută pagini și setări</value>
@@ -3624,9 +3042,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Încarcă mai multe</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Înapoi la pachetele de moduri</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>   de </value>
   </data>
@@ -3638,9 +3053,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Aplică în Modurile mele</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Aplică pentru Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Aplică pentru Fleasion</value>
@@ -3663,14 +3075,8 @@ Ce vrei să faci?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Modurile mele</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Adaugă un mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Reîmprospătează lista</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Deschide folderul bibliotecii de moduri</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Caută moduri...</value>
@@ -3678,23 +3084,14 @@ Ce vrei să faci?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Adaugă mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Mai multe acțiuni pentru mod</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Deschide biblioteca</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>SAU</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Trage modul pentru a schimba ordinea de aplicare</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Activează sau dezactivează acest mod</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>   ID: </value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Vezi acest pachet de moduri</value>
@@ -3750,9 +3147,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Afișare</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Culoarea ecranului</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Saturație</value>
   </data>
@@ -3767,9 +3161,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Negativ este mai rece, pozitiv este mai cald.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Netezire și cadre</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Anti-aliasing</value>
@@ -3810,15 +3201,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Recolorează ecranul ca să deosebești mai ușor culorile</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopie (roșu/verde)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopie (roșu/verde)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopie (albastru/galben)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Intensitate</value>
   </data>
@@ -3827,9 +3209,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Arată ce văd persoanele daltoniste în loc să corecteze.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Instrumente în joc</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Ceas</value>
@@ -4161,12 +3540,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Curăță</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Controlul resurselor</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Planificare și control al memoriei sigure pentru Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Limită CPU pentru Roblox</value>
   </data>
@@ -4178,12 +3551,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Prioritizează Roblox în prim plan</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Utilizarea resurselor în fundal</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Fă Roblox și Voidstrap mai ușoare când nu sunt active</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Redu resursele când Roblox nu e în prim plan</value>
@@ -4304,12 +3671,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Cum umple fereastra jocului Roblox ecranul</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Suprapunerile sunt ascunse în ecran complet exclusiv</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Cursorul Windows și toate suprapunerile sunt ascunse</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Necesită XWayland pe Linux</value>
@@ -4482,12 +3843,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Adaugă în Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Comutator de conturi</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Creează, salvează și schimbă conturi Roblox.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Vezi jocurile jucate recent.</value>
   </data>
@@ -4538,9 +3893,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Intrarea într un joc din browser deschide Roblox direct, iar pornirea din Voidstrap îl închide după ce Roblox pornește. Suprapunerile și toate celelalte funcții Voidstrap din joc nu mai funcționează.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Afișaj și rezoluție</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Identifică</value>
@@ -4929,9 +4281,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Readu toate preferințele la valorile implicite.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Fișier de setări</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Blochează fișierul de setări</value>
   </data>
@@ -5096,30 +4445,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Ultimele știri Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Vezi toate anunțurile Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Explorează toate știrile</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Nou în catalog</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Vezi toate obiectele noi din catalogul Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Vezi mai mult</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Se încarcă obiectele noi din catalog...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Nu există obiecte noi în catalog acum.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Limitat</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Continuă să joci</value>
@@ -5334,48 +4659,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Loc</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Comutator de conturi Roblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Conectat ca</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Adaugă acest cont</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Deconectare</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Caută conturile salvate după nume, notă sau ID de utilizator</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Importă prin cookie</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Importă un cont din cookie ul său .ROBLOSECURITY</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Lipește o valoare .ROBLOSECURITY completă. Lipește doar cookie uri care îți aparțin.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|WARNING: DO NOT SHARE THIS...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>CURENT</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Adaugă o notă</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Schimbă</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Copiază ID ul de utilizator</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Elimină contul salvat</value>
-  </data>
   <data name="Ui.Misc.ClickToChangeThisColour" xml:space="preserve">
     <value>Apasă pentru a schimba această culoare</value>
   </data>
@@ -5498,9 +4781,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Deschide editorul</value>
-  </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Editează în alt program. Salvarea acolo actualizează această fereastră.</value>
   </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Lansator</value>
@@ -5646,17 +4926,11 @@ Ce vrei să faci?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>EVALUARE</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Gen</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Jucători max.</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Vizite</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Creat</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Actualizat</value>
@@ -5729,9 +5003,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Pornește un joc acum sau creează o scurtătură reutilizabilă pe desktop</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Destinație</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Folosește place ID ul din URL ul jocului Roblox.</value>
@@ -5964,9 +5235,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Caută după numele jocului, creator sau place ID...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Descărcări</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Instalat</value>
   </data>
@@ -5991,9 +5259,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Suplimente</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, deschide în Extensii</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, deschide în Extensii</value>
   </data>
@@ -6011,33 +5276,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Verifică fișierele</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Presetările mele</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Importă o presetare</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Exportă această presetare</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Importă un ini ReShade</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Șterge presetarea selectată</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Denumește acest aspect ca să l salvezi</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Dezactivează tot</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Un fork Corestrap simplu, dar avansat.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Mulțumim, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Contribuitori principali</value>
@@ -6258,14 +5496,8 @@ Ce vrei să faci?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Activ</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Mărimea serverului</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Chat</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Conversații</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Se încarcă conversațiile tale</value>
@@ -6278,9 +5510,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Noile actualizări și anunțuri Voidstrap vor apărea aici</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Citește mai mult</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Mai devreme</value>
@@ -6435,15 +5664,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Ciornă</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Pagini suplimentare grupate sub Mai mult în bara laterală.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Editează setările din joc ale Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Citește știri, actualizări și postări de pe forumul Voidstrap.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Informații despre FFlags și funcții.</value>
   </data>
@@ -6464,9 +5684,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Lansări, cod sursă și probleme.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Raportează la copia de rezervă</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Aplică din</value>
@@ -6503,15 +5720,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Descarcă CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Sortează:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Filtru:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Au ieșit: </value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Caută experiențe</value>
@@ -6878,9 +6086,6 @@ Eroare: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Mod de tragere live pe ecran</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Trage orice card direct peste fereastra jocului. Apasă Esc sau Gata când ai terminat.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Aliniere magnetică</value>
   </data>
@@ -6953,9 +6158,6 @@ Eroare: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Țintă</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>HUD FrameGen</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Panouri dock</value>
   </data>
@@ -6988,9 +6190,6 @@ Eroare: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Marginea ecranului pentru dock</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Alege dacă dockul de sesiune glisează din partea de jos sau de sus a jocului.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Jos</value>
@@ -7034,9 +6233,6 @@ Eroare: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Spațiu central</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Culoarea reticulului</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Decalaj orizontal centru</value>
   </data>
@@ -7045,18 +6241,6 @@ Eroare: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Recentrează ținta</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Afișează HUD generare cadre</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Afișează FPS în timp real, cadre generate și telemetrie în joc.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Folosește poziție HUD personalizată</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Permite plasarea casetei de telemetrie oriunde pe ecran.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Gestionează pozițiile salvate și fixarea pentru fiecare fereastră deschisă din dock.</value>
@@ -7385,9 +6569,6 @@ Eroare: {0}</value>
   <data name="Common.OK" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
     <value>Roblox (~2014)</value>
   </data>
@@ -7448,9 +6629,6 @@ Eroare: {0}</value>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Interfața de utilizare Chrome</value>
-  </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
   </data>
@@ -7459,9 +6637,6 @@ Eroare: {0}</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Treaz</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Prezență bogată în discord</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -7477,12 +6652,6 @@ Eroare: {0}</value>
   </data>
   <data name="ContextMenu.GameHistory.Public" xml:space="preserve">
     <value>Public</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Online</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Offline</value>
   </data>
   <data name="Ui.OverlayStudio.LayerKeystrokes" xml:space="preserve">
     <value>Apăsări de taste</value>
@@ -7541,9 +6710,6 @@ Eroare: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Tastatură personalizată WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Selectați un fișier audio .wav personalizat pentru clicuri de taste</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Volumul sunetului tastaturii</value>
   </data>
@@ -7564,9 +6730,6 @@ Eroare: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Mouse personalizat WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Selectați un fișier audio .wav personalizat pentru clicuri de mouse</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Volumul sunetului mouse-ului</value>
@@ -7601,12 +6764,6 @@ Eroare: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Creați, personalizați și editați teme personalizate pentru suprapunerea apăsărilor de taste.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Temă și aspect</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Opțiuni de afișare și sunet</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Noua temă de apăsări de taste</value>
   </data>
@@ -7615,81 +6772,6 @@ Eroare: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Controale temei</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>JSON brut</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Aplicați JSON brut</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Culori și pensule</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Fundal cheie (implicit)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Fundal cheie (apăsată)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Culoare text cheie (implicit)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Culoarea textului tastei (apăsată)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Culoarea contorului CPS (implicit)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Culoarea contorului CPS (apăsată)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Culoarea marginii cheii</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Culoare strălucitoare / Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometrie și strălucire</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometrie</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Grosimea chenarului</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Raza de colț</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Raza de strălucire</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Opacitatea strălucirii</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Efecte și tipografie</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Sticla de fundal/acrilic</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Apăsați Squash Scale</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Familia de fonturi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Greutatea fontului</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Previzualizare interactivă în direct</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Faceți clic pe orice tastă sau utilizați Secvența de testare pentru a previzualiza animațiile și sunetul</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Secvență de testare</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Reveniți</value>
@@ -7702,9 +6784,6 @@ Eroare: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Utilizați System Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ACCENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Numele temei nu poate fi gol.</value>
@@ -7733,23 +6812,8 @@ Eroare: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>O temă cu acest nume există deja sau numele este nevalid.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Imagini personalizate</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Imagine de fundal cheie</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Imagine tastă apăsată</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Întindere imagine</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Opacitatea imaginii</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Format cod</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Adăugați fișier imagine</value>
@@ -7757,59 +6821,14 @@ Eroare: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Deschideți folderul</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Inserați fragmentul</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Clar</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Cod JSON valid</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Eroare de sintaxă</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Cod temă</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Personalizator Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Tastatura</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Imagine Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Imagine apăsată cu tastatura</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>lățime</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Înălțime</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Raza de colț</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Etichetă personalizată</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Ascunde eticheta</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Limba</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Codul a fost analizat cu succes</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Eroare de sintaxă în cod</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Aplica cod</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 a fost lansat!</value>
@@ -7831,42 +6850,6 @@ Eroare: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Deschide în Extensii</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Folosește NVIDIA DLSS pe plăcile video RTX. Prima descărcare are aproximativ 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Se descarcă fișierele DLSS, poate dura un minut...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS este instalat. Se va încărca la următoarea pornire a RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS a fost eliminat.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS nu a putut fi modificat: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS necesită o placă video NVIDIA RTX.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Mediu de rulare Roblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Alege cum rulează Voidstrap Roblox pe Linux. Poți schimba oricând din meniul versiunii Roblox.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober și Vinegar (recomandat)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober rulează versiunea Android a Roblox, iar Vinegar rulează Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary rulează versiunile macOS ale Roblox și Roblox Studio. Este nou și încă experimental.</value>
@@ -8020,14 +7003,8 @@ Trimite acest fișier persoanei care te ajută. Datele personale, cum ar fi nume
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Fișierul de asistență nu a putut fi creat: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>SERVERE PRIVATE</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Servere private</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Fiecare server privat pe care îl deții sau la care ai fost invitat, sortat după joc.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Se încarcă serverele tale private</value>
@@ -8076,26 +7053,6 @@ Trimite acest fișier persoanei care te ajută. Datele personale, cum ar fi nume
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Servere: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Model de adâncime AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Se descarcă modelul de adâncime: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Modelul de adâncime este gata. Va fi folosit la următoarea pornire Roblox.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Modelul de adâncime nu a putut fi descărcat: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Activezi RiDepth pentru RiShade? Este un model de adâncime cu IA creat pentru Roblox, iar efectele care au nevoie de adâncime, precum ocluzia ambientală, adâncimea câmpului și reflexiile, arată mult mai bine cu el.
-
-Se descarcă {0} MB. Dacă refuzi, se folosește estimarea integrată. Poți schimba asta mai târziu pe pagina RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Folosește RiDepth pentru efecte de adâncime mai precise. Se aplică la următoarea pornire a Roblox.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Sunet</value>
@@ -8271,9 +7228,6 @@ Se descarcă {0} MB. Dacă refuzi, se folosește estimarea integrată. Poți sch
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Pluginuri Studio|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Înapoi la pluginuri</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Deschide în Creator Store</value>
   </data>
@@ -8294,21 +7248,6 @@ Se descarcă {0} MB. Dacă refuzi, se folosește estimarea integrată. Poți sch
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Maximizare</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Presetare</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Nu s-au găsit presetări în folderul de presetări RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Presetare aplicată.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Presetare salvată. Se aplică la următoarea pornire a RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Această presetare nu a putut fi selectată.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Manager de conturi</value>
@@ -8487,20 +7426,11 @@ Se descarcă {0} MB. Dacă refuzi, se folosește estimarea integrată. Poți sch
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Nicio hartă instalată</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Tasta overlay</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Deschide și închide meniul ReShade în timp ce joci. Dă clic pe casetă, apoi apasă o tastă.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Apasă o tastă, Esc anulează</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} este deja folosită de altă aplicație.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Salvat, meniul ReShade se deschide acum cu {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Publică pluginul</value>
@@ -8613,12 +7543,6 @@ Se descarcă {0} MB. Dacă refuzi, se folosește estimarea integrată. Poți sch
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Publicarea a eșuat: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>„Când îți controlezi gelozia, îți dai seama că lumina altcuiva nu o estompează pe a ta.”</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Schimbă pictogramele</value>
   </data>
@@ -8667,35 +7591,11 @@ Se descarcă {0} MB. Dacă refuzi, se folosește estimarea integrată. Poți sch
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Gata</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Placa ta video este prea slabă pentru a rula RiShade fluid. Vrei să activezi modul de performanță ReShade? Efectele vor rula mai rapid și îl poți dezactiva oricând din suprapunerea ReShade.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Conectează AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Permite oricărei aplicații AI care acceptă MCP să citească și să editeze acest conținut în timp real</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Conectează orice aplicație AI care acceptă MCP, cum ar fi Cursor, VS Code, Windsurf sau LM Studio, astfel încât să poată citi și edita editoarele Voidstrap în timp real.
-
-Adaugă acest server în setările MCP din aplicația ta AI:
-
-{0}
-
-Păstrează Voidstrap și editorul deschise în timp ce AI-ul lucrează. Modificările sale apar imediat în previzualizare și sunt scrise pe disc doar atunci când salvează.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Conectează orice aplicație AI care acceptă MCP, cum ar fi Cursor, VS Code, Windsurf sau LM Studio, astfel încât să poată citi și edita editoarele Voidstrap în timp real.
-
-Adaugă acest server în setările MCP din aplicația ta AI (deja copiat în clipboard):
-
-{0}
-
-Păstrează Voidstrap și editorul deschise în timp ce AI-ul lucrează. Modificările sale apar imediat în previzualizare și sunt scrise pe disc doar atunci când salvează.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Conectare la {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Alege aplicația AI pe care o conectezi la Voidstrap</value>
@@ -8908,9 +7808,6 @@ Modurile Voidstrap pot schimba modul în care funcționează Voidstrap și setă
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Moduri instalate</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Acest mod este activat, dar nu s-a încărcat. Vezi problemele de mai jos.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Probleme recente</value>
   </data>
@@ -8982,9 +7879,6 @@ Modurile Voidstrap pot schimba modul în care funcționează Voidstrap și setă
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>S-a salvat {0}/{1} și s-au reîncărcat modurile.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Modificări nesalvate</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Panouri de mod active</value>
@@ -9080,9 +7974,6 @@ Modurile Voidstrap pot schimba modul în care funcționează Voidstrap și setă
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Niciun mod nu se potrivește căutării.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>de @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Instalează</value>
@@ -9249,9 +8140,6 @@ NU îl instala decât dacă ai încredere în @{2}. Doar verificările automate 
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Site-uri pe care le contactează</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Fișiere</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Pornește</value>
   </data>
@@ -9267,104 +8155,8 @@ NU îl instala decât dacă ai încredere în @{2}. Doar verificările automate 
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Folosește contul tău Roblox (doar citire, nu vede niciodată autentificarea)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Codul sursa Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Fiecare fisier sursa Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Exploreaza fiecare folder si fisier din codul sursa Voidstrap. Modificarile sunt salvate ca o copie in folderul de date Voidstrap, aplicatia activa nu se schimba si nu se blocheaza din cauza editiilor, iar copiile sunt exportate impreuna cand doresti sa le compilezi.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Cauta nume de fisiere si cod</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Cauta</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Exploreaza fisiere</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Exporta tot</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Scrie intregul arbore de surse cu modificarile tale intr un folder la alegere</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Salveaza copia</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Reseteaza la original</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Alege un fisier din stanga pentru a l citi</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Aceasta versiune nu contine lista surselor, compileaza complet Voidstrap si incearca din nou</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Lista surselor nu este disponibila in aceasta versiune</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Copie modificata salvata</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} fisiere din codul Voidstrap, {1} copii modificate salvate</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Fisierul nu a putut fi citit: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} caractere{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, original din aceasta versiune</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, afisand copia ta modificata</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0}  salvat ca o copie modificata, este necesara o recompilare pentru a rula modificarea</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Aplicatia activa continua sa foloseasca propriul cod. Exporta tot si compileaza folderul exportat pentru a rula modificarile.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Resetezi {0} la fisierul original din aceasta versiune?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Introdu cel putin 2 caractere pentru a cauta</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} potriviri pentru {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Cautarea nu a putut rula: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Alege un folder pentru exportul surselor Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>S au exportat {0} fisiere in {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>S au exportat {0} fisiere. Deschizi folderul acum?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Sursele nu au putut fi exportate: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Folderul nu a putut fi deschis: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Copia nu a putut fi salvata: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Cod aplicatie</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Exploreaza si editeaza fiecare fisier sursa Voidstrap direct in aplicatie</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Acest mod inlocuieste fisiere pe care si alte moduri active le inlocuiesc:
@@ -9385,26 +8177,11 @@ Modurile care se suprapun pot face Roblox sa aiba un aspect neobisnuit, dar aces
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Codul modurilor Voidstrap</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Toate fișierele modurilor Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Răsfoiește și editează codul fiecărui mod Voidstrap instalat. Modificările salvate reîncarcă imediat modul.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} fișiere în {1} moduri</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Nu există încă moduri Voidstrap instalate</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Codul modurilor</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Răsfoiește și editează codul modurilor tale Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} salvat, modul se reîncarcă</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Fișier</value>
@@ -9530,9 +8307,6 @@ Permiți?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Măsurător viteză de clic</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Strălucire animată</value>
-  </data>
 
 <data name="Library.CreateShortcut" xml:space="preserve">
   <value>Creează comandă rapidă pe desktop</value>
@@ -9548,9 +8322,6 @@ Permiți?</value>
 </data>
 <data name="Library.CopyGameLink" xml:space="preserve">
   <value>Copiază linkul jocului</value>
-</data>
-<data name="Library.Shortcut" xml:space="preserve">
-  <value>Comandă rapidă</value>
 </data>
 <data name="Library.Manage" xml:space="preserve">
   <value>Gestionează</value>
@@ -9957,9 +8728,6 @@ Permiți?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Arată pe profilul tău Discord câți jucători sunt pe serverul tău.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Înlocuiește texturi, sunete, modele și alte fișiere ale jocului cu ale tale.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Importă ZIP</value>
   </data>
@@ -9968,9 +8736,6 @@ Permiți?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Adaugă un mod sau importă unul care conține dosarele content, ExtraContent sau PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Modurile mai sus în listă au prioritate. Trage un mod ca să schimbi ordinea.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Se aplică pentru</value>
@@ -10385,12 +9150,6 @@ Instalați SteamVR acum?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Redați sau întrerupeți</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Afișează știrile jocului la deschidere</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Deschide automat panoul cu știrile jocului când se deschide suprapunerea.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Insulă muzicală</value>
   </data>
@@ -10630,9 +9389,6 @@ Instalați SteamVR acum?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Redeschide Voidstrap după închiderea Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Readuce Voidstrap pe pagina principală când închizi Roblox, în loc să se închidă.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Licență GNU GPL 3.0</value>
@@ -10976,30 +9732,6 @@ Instalați SteamVR acum?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integrari</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Prezență bogată în discord</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Arată-ți activitatea Roblox în Discord. Nu vă conectați niciodată la Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Afișați numele experienței</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Afișați experiența curentă în starea dvs.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Afișați timpul scurs</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Afișați cât timp a rulat sesiunea.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Butonul de alăturare</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Permiteți prietenilor să se alăture experienței dvs. actuale.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Sprijin pentru purici</value>
   </data>
@@ -11098,9 +9830,6 @@ Instalați SteamVR acum?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Imediat</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Rulează clientul Android Roblox pe Linux x86_64 și ARM64 prin Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap nu a putut finaliza instalarea în această locație.{0}
@@ -11561,11 +10290,6 @@ Exemplu:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade folosește propriul pipeline de shadere Vulkan în Mocktail fără a modifica shaderele Roblox. Sober nu este acceptat.
-
-Activezi RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade rulează ReShade oficial ca suprapunere peste Roblox. Nu injectează niciodată nimic în clientul Roblox.
 
 Activezi RiShade?</value>
   </data>
@@ -12178,9 +10902,6 @@ Activezi RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Deblocat pe {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Și nu-ți putem uita prietenii: cei la care te-ai alăturat și cei care ți s-au alăturat.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ROBLOX-UL DVS</value>
   </data>
@@ -12189,12 +10910,6 @@ Activezi RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Prețuiește-le. Petreceți cu ei. Alăturați-vă lor fără un avertisment.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>TOVARASUL</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Doar doi prieteni care se confruntă cu lucrul în echipă de vârf.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Se redă {0}</value>
@@ -12213,12 +10928,6 @@ Activezi RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>Mesaje {0:N0}{1}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>Chat {0}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>Chat-uri {0}</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>STIL AVATAR</value>

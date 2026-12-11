@@ -125,17 +125,8 @@
 
 Windows அடுத்ததாக சான்றிதழை நீக்குவதை உறுதிப்படுத்தும்படி கேட்கும். சுத்தம் செய்வதை முடிக்க ஆம் என்பதைக் கிளிக் செய்யவும், இதனால்Roblox சாதாரணமாக இயங்கும்.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap ஆனது {0}பதிப்பிற்கு தானாக புதுப்பிக்க முடியவில்லை. இணையதளத்தில் இருந்து பதிவிறக்கம் செய்து இயக்குவதன் மூலம் அதை கைமுறையாக புதுப்பிக்கவும்.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox தற்போது இயங்குகிறது, மற்றொரு நிகழ்வைத் தொடங்கினால் அது மூடப்படும். நிச்சயமாகத் தொடங்க விரும்புகிறீர்களா?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox இப்போது செயலிழந்திருக்கலாம். மேலும் தகவலுக்கு {0} ஐப் பார்க்கவும்.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>இணைப்பை உருவாக்க முடியவில்லை, இது மோசமான இணைய இணைப்பு அல்லது ஃபயர்வால் ப்ளாக்கைக் குறிக்கிறது. உங்கள் இணைப்பு நன்றாக இருந்தால், உங்கள் வைரஸ் தடுப்பு Voidstrapஐத் தடுக்கவில்லை என்பதை உறுதிப்படுத்தவும்.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>நிறுவல் நீக்குவதற்கு முன் Voidstrap ஐ நிறுவ வேண்டும்.</value>
@@ -152,21 +143,9 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Robloxஉடன் இணைக்கிறது...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>{product}ஐ நிறுவுகிறது...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>WebView2ஐ நிறுவுகிறது, காத்திருக்கவும்...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>{product}தொடங்குகிறது...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>{product}ஐ மேம்படுத்துகிறது...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>சமீபத்திய Voidstrapஐப் பெறுகிறது...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>மற்ற நிகழ்வுகளுக்காக காத்திருக்கிறேன்...</value>
@@ -186,14 +165,8 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>வெற்று</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>ஒரு குறிப்பிட்ட விளையாட்டில் இயக்கவும்</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>விளையாட்டு ஐடி</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>விளையாட்டு முடிவடையும் போது தானாக மூடவும்</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>எளிமையானது</value>
@@ -218,9 +191,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} பதிப்பு {1} இனி ஆதரிக்கப்படாது</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} பதிப்பு {1} அங்கீகரிக்கப்படவில்லை</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} {1}இன் குழந்தை பெற முடியாது</value>
@@ -337,9 +307,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
     <value>தனிப்பயன் பூட்ஸ்ட்ராப்பரை அமைப்பதில் தோல்வி: {0}.
  சரளமாக இயல்புநிலை.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>தனிப்பயன் தீம் எதுவும் தேர்ந்தெடுக்கப்படவில்லை.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>மறுபெயரிடவும்</value>
   </data>
@@ -399,9 +366,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>பதிவு கோப்பைத் திறக்கவும்</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>இதர</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>பெயர்</value>
   </data>
@@ -448,10 +412,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>இடம்</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>இடம்: {0}
-மேலும் தகவலுக்கு கிளிக் செய்யவும்</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>பொது சேவையகத்துடன் இணைக்கப்பட்டுள்ளது</value>
   </data>
@@ -467,23 +427,11 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>{0}வைக்கவும்</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • இடம் {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} சேவையகங்கள் ஸ்கேன் செய்யப்பட்டன</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>புதுப்பிக்கவும்</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>மேலும் சேவையகங்களை ஏற்றவும்</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>முழு சேவையகங்களையும் மறை</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>நகரம், நாடு அல்லது சர்வர் ஐடியைத் தேடுங்கள்</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>பெரும்பாலான வீரர்கள்</value>
@@ -496,9 +444,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>சேருங்கள்</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>தற்போதைய</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>பொது சேவையகங்களை ஏற்றுகிறது</value>
@@ -524,29 +469,8 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} வீரர்கள்</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>பிங் {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>தெரியவில்லை</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>சிறந்த போட்டி</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>சிறந்த போட்டி</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>தடுக்கப்பட்டது</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>உங்களிடமிருந்து சுமார் {0} ms</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>இதுவரை அமைந்துள்ள {0} சேவையகங்கள்</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{1} சேவையகங்களின்{0} அமைந்துள்ளது</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>உங்களை {0}க்கு நகர்த்துகிறது</value>
@@ -590,9 +514,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>நீங்கள் இங்கே இருக்கிறீர்கள்</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>விளையாட்டு உலாவி</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>தொடரவும்</value>
   </data>
@@ -601,9 +522,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>தேடு</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Roblox கேம்களைத் தேடுங்கள்</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>கேம்களை ஏற்றுகிறது</value>
@@ -614,20 +532,11 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>பிடித்த கேம்கள் எதுவும் சேமிக்கப்படவில்லை</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>பெயர் மூலம் Roblox கேமைத் தேடுங்கள்</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>{0}க்கான கேம்கள் எதுவும் இல்லை</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>கேம்களை ஏற்ற முடியவில்லை</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} விளையாடுகிறது</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>சேருங்கள்</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Fast Flagஐச் சேர்க்கவும்</value>
@@ -856,17 +765,11 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap ஏற்கனவே இயங்குகிறது</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>நீங்கள் அதை வித்தியாசமாகவும், ரெட்ரோவாகவும் அல்லது Robloxபோலவும் செய்யலாம்.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>பூட்ஸ்ட்ராப்பர்</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>பிற தனிப்பயனாக்கக்கூடிய விருப்பங்களை உள்ளமைக்கவும்.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>தனிப்பயனாக்கம்</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>16px முதல் 128px அளவுகள் கொண்ட பல அளவு .ico கோப்பாக இருக்க வேண்டும். ஐகானைப் பயன்படுத்த 'தனிப்பயன்' என அமைக்கவும்.</value>
@@ -891,12 +794,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>ஐகான்</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>முன்னோட்டம்</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>அது எப்படி இருக்க வேண்டும் என்பதை தேர்வு செய்யவும். டார்க் தீம் லெகசி/விஸ்டாவுக்குப் பொருந்தாது.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>உடை</value>
@@ -925,9 +822,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Roblox மறு நிறுவலை கட்டாயப்படுத்தவும்</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>பூட்ஸ்ட்ராப்பர்</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>புதியதைச் சேர்க்கவும்</value>
   </data>
@@ -936,13 +830,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>மீண்டும்</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>இதை தவறாகப் பயன்படுத்துவது நிலையற்ற தன்மை அல்லது எதிர்பாராத விஷயங்கள் நடக்க வழிவகுக்கும்.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>எச்சரிக்கையுடன் பயன்படுத்தவும்.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>நீங்கள் இறக்குமதி செய்ய முயற்சிக்கும் சில கொடிகள் ஏற்கனவே மதிப்புகளை அமைத்துள்ளன. அவற்றின் தற்போதைய மதிப்புகளை இறக்குமதியில் வரையறுக்கப்பட்டுள்ளவற்றுடன் மேலெழுத விரும்புகிறீர்களா?
@@ -954,14 +841,8 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>தேர்ந்தெடுக்கப்பட்டதை நீக்கு</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>உங்கள் சொந்த Fast Flagsஐ நிர்வகிக்கவும். திருத்த ஒரு நெடுவரிசையை இருமுறை கிளிக் செய்யவும்.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>ஏற்றுமதி JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>'{0}' க்கான உள்ளீடு செல்லுபடியாகாது, ஏனெனில் பெயரில் எழுத்துக்கள், எண்கள் மற்றும் அடிக்கோடுகள் மட்டுமே இருக்க வேண்டும்.</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>நீங்கள் உள்ளிட்ட JSON சரியானதாகத் தெரியவில்லை. அதை இருமுறை சரிபார்த்து மீண்டும் முயற்சிக்கவும்.
@@ -970,25 +851,14 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>பெயர் FFlag, DFInt போன்றவற்றுடன் தொடங்க வேண்டும் என்பதால் '{0}' க்கான உள்ளீடு செல்லுபடியாகாது.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>நீங்கள் மிகப் பெரிய உள்ளமைவை இறக்குமதி செய்வதாகத் தெரிகிறது. நீங்கள் முழுமையாக புரிந்து கொண்ட கட்டமைப்புகளை மட்டுமே இறக்குமதி செய்ய வேண்டும். பிறரால் உருவாக்கப்பட்ட உள்ளமைவுகளில் கண்மூடித்தனமாக ஒட்ட வேண்டாம். நீங்கள் தொடர்ந்தால், நீங்கள் ஸ்திரத்தன்மை சிக்கல்களுடன் முடிவடையும் மற்றும் எதிர்பாராத மாற்றங்களை சந்திப்பீர்கள்.
-
-நிச்சயமாக தொடர விரும்புகிறீர்களா?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>தேடு</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>முன்னமைக்கப்பட்ட கொடிகளைக் காட்டு</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag எடிட்டர்</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>திரும்பி போ</value>
@@ -1007,46 +877,11 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>குறிப்பிட்ட Roblox இன்ஜின் அளவுருக்கள் மற்றும் அம்சங்கள் எவ்வாறு கட்டமைக்கப்படுகின்றன என்பதைக் கட்டுப்படுத்தவும்.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>உங்கள் சொந்த Fast Flagsஐ நிர்வகிக்கவும். எச்சரிக்கையுடன் பயன்படுத்தவும்.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Fast Flags, இந்த முன்னமைவுகள் என்ன செய்கின்றன மற்றும் அவற்றை எவ்வாறு பயன்படுத்துவது என்பதைப் பற்றி மேலும் அறிக.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Alt+Enter ஐப் பயன்படுத்திDirect3D பிரத்தியேக முழுத்திரை முன்னிருப்பாக இயக்கப்பட்டது.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>விருப்பமான எஸ்கேப் மெனு பதிப்பு</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Windowsஇல் உங்கள் காட்சி எவ்வாறு அளவிடப்படுகிறது என்பதைப் பொறுத்துRoblox உங்கள் ரெண்டரிங் தரத்தைக் குறைக்கிறது.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>காட்சி அளவீடு மூலம் ரெண்டரிங் தரத்தைப் பாதுகாக்கவும்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Robloxஇன் நேட்டிவ் ஃப்ரேம்ரேட் அன்லாக்கரைப் பயன்படுத்த விரும்பினால், இயல்புநிலைக்கு 0 என அமைக்கவும்.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>பிரேமரேட் வரம்பு</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>[விசைப்பலகை குறுக்குவழிகள்]({0}) உடன் நிலைமாற்றப்பட்டது. நீங்கள் இருக்கும் குழுவின் உள்ளீடு ஐடி.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUIகளை மறைக்கிறது</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>தேர்ந்தெடுக்கப்பட்ட ஒன்று அனைத்து கேம்களிலும் கட்டாயம் இயக்கப்படும். [ஜாக்கிரதை, லைட்டிங் சிக்கல்கள் ஏற்படலாம்!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>விருப்பமான லைட்டிங் தொழில்நுட்பம்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>ரெண்டரிங் பயன்முறை</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
     <value>மோட்களை நிர்வகித்தல் மற்றும் உருவாக்குதல் பற்றிய தகவலைப் பார்க்கவும்.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>எழுத்துருவை தேர்வு செய்யவும்...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>என்ஜின் அமைப்புகள் தாவலில் எழுத்துரு அளவை சரிசெய்யலாம்.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>நீங்கள் தேர்ந்தெடுத்த கோப்பு சரியான எழுத்துருக் கோப்பாகத் தெரியவில்லை.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>பயன்படுத்தப்பட்ட எழுத்துருவை அகற்று</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>தனிப்பயன் எழுத்துருவைப் பயன்படுத்தவும்</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>தனிப்பயன் Roblox மோட்களை இங்கே நிர்வகிக்கவும்.</value>
   </data>
@@ -1249,26 +1069,11 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>முழு Voidstrap இடைமுகத்தையும் எந்த மொழியிலும் மொழிபெயர்க்கவும். பூர்வீக மொழிபெயர்ப்புகள் முதலில் பயன்படுத்தப்படுகின்றன, மீதமுள்ள உரை நேரடியாக மொழிபெயர்க்கப்படுகிறது.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Discord RPCகள் தானியங்கு மொழிபெயர்ப்பு</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>தேர்ந்தெடுக்கப்பட்ட மொழியைப் பயன்படுத்தி Discord Rich Presence உரையைத் தானாக மொழிபெயர்க்கவும்.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>ஆதரிக்கப்படாத Roblox மொழிகளைப் பயன்படுத்த அனுமதிக்கவும்</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Roblox இணையதளத்தில் தொடங்கப்படும் கேம்களுக்கு மட்டுமே பொருந்தும்.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + புதிய UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>ரெண்டரிங் மற்றும் கிராபிக்ஸ்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>பயனர் இடைமுகம் மற்றும் தளவமைப்பு</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Fast Flagsஐ நிர்வகிக்க Voidstrap ஐ அனுமதிக்கவும்</value>
@@ -1278,15 +1083,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>மாற்று மாற்று தரம் (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>பிந்தைய செயலாக்க விளைவுகளை முடக்கு</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>முழுத்திரை தலைப்புப்பட்டியை முடக்கு</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>உங்கள் சுட்டியை திரையின் மேல் நோக்கி நகர்த்தும்போது அது காட்டப்படுவதைத் தடுக்கிறது.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>அமைப்பு தரம்</value>
@@ -1303,41 +1099,12 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>நிலை 3 (உயர்ந்த)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>பிளேயர் நிழல்களை முடக்கு</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>எழுத்துரு அளவு</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>இயல்புநிலை மதிப்பு 1. தனிப்பயன் எழுத்துருவைப் பயன்படுத்தினால் அதைச் சரிசெய்யவும்.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>நிலப்பரப்பு அமைப்புகளை முடக்கு</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>புல் இயக்கத்தை முடக்கு</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap ஆல் Robloxஐப் பதிவிறக்க முடியவில்லை</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox ஐ இப்போது பதிவிறக்கம் செய்ய முடியாது. மேலும் தகவலுக்கு பின்வரும் உதவிப் பக்கத்தைப் படிக்கவும்: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>கோப்பிலிருந்து இறக்குமதி</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT மற்றும் மார்க் டவுன் கோப்புகள்</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>'{0}' க்கான உள்ளீடு செல்லுபடியாகாது, ஏனெனில் மதிப்பு பூலியனாக இருக்க வேண்டும் ('உண்மை' அல்லது 'தவறு')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>மதிப்பு ஒரு எண்ணாக இருக்க வேண்டும் என்பதால் '{0}'க்கான உள்ளீடு செல்லுபடியாகாது</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Voidstrap '{0}' இல் உள்ள கோப்புறையில் எழுத முடியாததால், இந்த வெளியீட்டிற்கு பதிவு கோப்பு எதுவும் எழுதப்படாது.</value>
@@ -1350,9 +1117,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>கணினி இயல்புநிலை</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>இட வடிப்பான் சரியாக வடிவமைக்கப்படாததால் '{0}'க்கான உள்ளீடு செல்லாது.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap நிறுவி</value>
@@ -1378,12 +1142,6 @@ Windows அடுத்ததாக சான்றிதழை நீக்க�
 
 இந்த நிறுவல் செயல்முறை விரைவாகவும் எளிமையாகவும் இருக்கும், மேலும் நிறுவிய பின் Voidstrapஇன் அமைப்புகளில் ஏதேனும் ஒன்றை நீங்கள் கட்டமைக்க முடியும்.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>தொடர, 'அடுத்து' என்பதைக் கிளிக் செய்யவும்.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Voidstrapஇன் {0} பதிப்பை நிறுவ முயற்சிக்கிறீர்கள், ஆனால் சமீபத்திய பதிப்பு {1}ஆகும். நீங்கள் அதைப் பதிவிறக்க விரும்புகிறீர்களா?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>எங்கு நிறுவ வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</value>
@@ -1444,18 +1202,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Robloxஐ துவக்கவும்</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>அமைப்புகளை உள்ளமைக்கவும்</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>சிக்கல் உள்ளதா?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>உதவிக்கு விக்கியைப் பார்க்கவும்</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>உங்களிடம் தற்போது WebView2 இயக்க நேரம் நிறுவப்படவில்லை. டெஸ்க்டாப் பயன்பாடு போன்ற சில Roblox அம்சங்கள் இது இல்லாமல் சரியாக இயங்காது. இப்போது பதிவிறக்கம் செய்ய விரும்புகிறீர்களா?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>டெஸ்க்டாப் மற்றும் ஸ்டார்ட் மெனுவிற்கான குறுக்குவழிகளைVoidstrap ஆல் உருவாக்க முடியவில்லை. அமைப்புகளின் மூலம் அவற்றை உருவாக்க முயற்சிக்கவும்.</value>
   </data>
@@ -1464,9 +1210,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
 
 இல்லையெனில், இந்த ஃபோர்க்கைப் பராமரிப்பவர்களுக்கு இந்த விதிவிலக்கைப் புகாரளிக்கவும்.Voidstrap இன் GitHub சிக்கல்களுக்கு இதைப் புகாரளிக்க வேண்டாம், ஏனெனில் இது அதிகாரப்பூர்வமற்ற உருவாக்கம்.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>இவை பல தேர்வு வெளியீட்டு மெனுவைக் கொண்டு வரும் பொதுவான குறுக்குவழிகள். குறிப்பிட்ட செயல்பாடுகளுக்கான குறுக்குவழிகளை அமைப்புகளில் பின்னர் உருவாக்கலாம்.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Voidstrap ஐ எவ்வாறு உடனடியாக தொடங்கலாம் என்பதை உள்ளமைக்கவும்.</value>
@@ -1508,9 +1251,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="About.Translators.Title" xml:space="preserve">
     <value>மொழிபெயர்ப்பாளர்கள்</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>உங்களிடம் சேமிக்கப்படாத மாற்றங்கள் உள்ளன. சேமிக்காமல் மூட விரும்புகிறீர்களா?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>நீங்கள் அறிமுகப்படுத்திய Voidstrap இன் பதிப்பு நீங்கள் தற்போது நிறுவிய பதிப்பை விட பழையது.
 சிக்கல்கள் ஏற்படலாம் மற்றும் உங்கள் அமைப்புகள் மாற்றப்படலாம். மீண்டும் நிறுவ பரிந்துரைக்கப்படுகிறது.
@@ -1518,14 +1258,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox தொடங்குவதில் தோல்வி.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox செயலிழந்தது.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>இது ஏன் நிகழ்கிறது மற்றும் இதை எவ்வாறு தீர்க்கலாம் என்பது பற்றிய தகவலுக்கு, [இந்த உதவிக் கட்டுரை]({0}) படிக்கவும்.
-
- Roblox [அசல் துவக்கி]({1}) உடன் செயல்படுகிறதா எனச் சரிபார்க்கவும். அது இல்லையென்றால், இது Voidstrap பிரச்சினை அல்ல. அவ்வாறு இருந்தால், உதவிக் கட்டுரையைப் பார்க்கவும்.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>நெட்வொர்க் பிழை காரணமாக தரவை ஏற்ற முடியவில்லை.</value>
@@ -1536,39 +1268,17 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap ஆதரவாளர்கள்</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Ko-fi மூலம் Voidstrap ஐ ஆதரித்தவர்கள் இவர்கள். இங்குள்ள அனைவருக்கும் ஒரு பெரிய நன்றி!
-இங்குள்ள ஒவ்வொரு நபரும் அவர்களின் ஒட்டுமொத்த உறுதிமொழியின்படி தரப்படுத்தப்பட்டுள்ளனர்.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>உங்கள் அமைப்புகளை ஏற்ற முடியவில்லை. அவை இயல்புநிலை உள்ளமைவுக்கு மீட்டமைக்கப்பட்டுள்ளன.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>உங்கள் Fast Flags ஐ ஏற்ற முடியவில்லை. அவை இயல்புநிலை உள்ளமைவுக்கு மீட்டமைக்கப்பட்டுள்ளன.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>விளையாட்டு வரலாறு</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>மீண்டும் சேரவும்</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>கேம் தகவலை ஏற்றும்போது பிழை ஏற்பட்டதால் உங்கள் தற்போதைய கேம் Discord முன்னிலையில் காட்டப்படாது.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>உங்களின் கடந்த 5 நாள் கேம் வரலாறு. சில சர்வர்கள் இனி கிடைக்காமல் போகலாம்.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>சேவையக இருப்பிடத்தை வினவ முடியவில்லை. நீங்கள் மிக விரைவாக கேம்களில் சேரலாம்.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>பிறகு முயற்சிக்கவும்.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>இந்த வெளியீட்டிற்கு, மேம்படுத்தல்களுக்காக Roblox சரிபார்க்கப்படாது, மேலும் மோட்களில் மாற்றங்கள் பயன்படுத்தப்படாது.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Roblox நிறுவப்பட வேண்டும் அல்லது மேம்படுத்தப்பட வேண்டும் என்பதால், Voidstrap ஐ தொடர முடியாது.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap இந்த இடத்திற்கு முன்பே நிறுவப்பட்டது மற்றும் இன்னும் உள்ளது, இருப்பினும் நிறுவி பழைய இயங்கக்கூடியதை மேலெழுத முடியாது. 
@@ -1611,24 +1321,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap ஆல் Windows பதிவேட்டில் எழுத முடியவில்லை. ஒரு வைரஸ் தடுப்பு குறுக்கிட்டு சிக்கல்களை ஏற்படுத்தலாம்.Voidstrap இன் செயல்பாட்டைக் கட்டுப்படுத்தும் எதுவும் இல்லை என்பதை உறுதிப்படுத்தவும்.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>மாதாந்திர</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>ஒருமுறை</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Voidstrapஇன் நடத்தை தொடர்பான விருப்பங்களை உள்ளமைக்கவும்.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Voidstrapக்கு பகுப்பாய்வுகளை அனுப்புவதை இயக்கு</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>இது அநாமதேயமானது மற்றும் தீமை எதுவும் இல்லை, வாக்குறுதி. Voidstrap என்ன சேகரிக்கிறது மற்றும் ஏன், Voidstrap இன் [தனியுரிமைக் கொள்கை]({0}) ஐப் பார்க்கவும்.</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>பகுப்பாய்வு</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>எல்லாவற்றையும் இயல்புநிலைக்கு மீட்டமைக்கவும்</value>
   </data>
@@ -1653,10 +1345,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
     <value>நிறுவவும்</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>எங்கள் டிஸ்கார்ட் சர்வரில் சேரவும்</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>சின்னங்கள்</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag காப்புப்பிரதிகள்</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>வேகமான கொடி காப்புப்பிரதிகளைச் சேமித்து ஏற்றவும்.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag எடிட்டர்</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>தற்போதைய கொடிகளை சேமிக்கவும்</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag காப்புப்பிரதிகள்</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ஏற்றவும்</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox மேம்படுத்தலை ரத்துசெய்கிறது.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade ஆதரவு</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>சிறந்த செயல்திறனுக்காக, ஆதரிக்கப்படும் கிராபிக்ஸ் அட்டை தேவை.
-ஷேடர்கள் சரியாகச் செயல்பட இந்த அம்சம் அவசியம்.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>சேனல்</value>
@@ -1707,12 +1373,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>தனிப்பயன்</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap Roblox ஐ மேம்படுத்த முயற்சித்தது ஆனால் Roblox இன் கோப்புகள் இன்னும் பயன்பாட்டில் உள்ளதால் முடியவில்லை.
-
- Roblox இன் கோப்புகளைப் பயன்படுத்தும் ஏதேனும் பயன்பாடுகளை மூடிவிட்டு, மீண்டும் தொடங்கவும்.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>ஜிப் காப்பகம்</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
     <value>ஏற்றுமதி</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>கண்டறியும் தரவை ஏற்றுமதி செய்யவும்</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>நீங்கள் எதிர்கொள்ளும் சிக்கலைத் தீர்க்க ஆன்லைனில் பதிவேற்றக்கூடிய தகவலைச் சேகரிக்கவும்.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap உள்ளமைவு</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>அனைத்து Voidstrap பதிவுகள்</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Voidstrap இணையத்துடன் இணைப்பதை ஏதோ ஒன்று தடுக்கலாம்.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>இணைப்பு நேரம் முடிந்தது, இது மோசமான இணைய இணைப்பு அல்லது ஃபயர்வால் ப்ளாக்கைக் குறிக்கலாம்.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Roblox &amp; Voidstrapக்கான வரிசைப்படுத்தல் மற்றும் நிறுவல் அமைப்புகளை மாற்றவும்.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>சேனல்</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>வரிசைப்படுத்தல் சேனலைத் தேர்ந்தெடுக்கவும். நீங்கள் என்ன செய்கிறீர்கள் என்று உங்களுக்குத் தெரியாவிட்டால் மாறாதீர்கள்.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>பதிப்பு</value>
@@ -1756,146 +1390,14 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>பதிப்பு வழிகாட்டி</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox மேம்படுத்தல்கள்</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>முடக்கப்பட்டால் Roblox கிளையன்ட் புதிய பதிப்பிற்கு மேம்படுத்தப்படாது.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>பதிவிறக்குகிறது</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>பூட்ஸ்ட்ராப்பர் பதிவிறக்கம் நிலை</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>பதிவிறக்கும் சரத்தை மாற்றவும். {0} என்பது தொகுப்பு பெயர், {1} என்பது பதிவிறக்கம் செய்யப்பட்ட தொகுப்புகளின் அளவு மற்றும் {2} என்பது தொகுப்புகளின் மொத்த அளவு.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Roblox டெலிமெட்ரியை முடக்கு</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>இது சில Roblox டெலிமெட்ரியை மட்டும் முடக்குகிறது என்பதை நினைவில் கொள்ளவும்.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>முன்கூட்டியே ஏற்றவும்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>பெரும்பாலான அமைப்புகளையும் எழுத்துருக்களையும் முன்கூட்டியே ஏற்றுகிறது (எச்சரிக்கை: ஏற்றும் நேரத்தை அதிகரிக்கலாம்!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>அடுக்கு ஆடை</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>மற்ற வீரர்களின் அவதாரங்களில் அடுக்கு ஆடைகளை வழங்குவதைத் தடுக்கவும்.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>ரோப்லாக்ஸின் ஆரம்ப அணுகல் டார்க்மோடை செயல்படுத்துகிறது</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>டெலிமெட்ரி</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>முன்கூட்டியே ஏற்றவும்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>அடுக்கு</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Roblox முடக்கப்பட்டால் பழைய மேல் பட்டியைப் பயன்படுத்தும்.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>தற்போதைய FFLags ஐ அழிக்கவும்</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>இந்த சேனல் காலாவதியானது, இனி புதுப்பிக்கப்படாது. தயவுசெய்து வேறு சேனலைப் பயன்படுத்தவும்.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>நீங்கள் தற்போது உள்ள சேனல் ({0}) காலாவதியானது மற்றும் இனி புதுப்பிப்புகளைப் பெறவில்லை என்று தோன்றுகிறது.\n
-இயல்புநிலை சேனலுக்கு ({1}) மாற விரும்புகிறீர்களா?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>தானியங்கி சேனல் மாற்ற நடவடிக்கை</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox அல்லது Voidstrap உங்களுக்கு விருப்பமான சேனலை மாற்ற முயற்சிக்கலாம்.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>தானாக மாற்றவும்</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>எப்போதும் அவசரம்</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>ஒருபோதும் மாறாதே</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>பிழைத்திருத்தம்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox மெனு</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>தனிப்பயன் நிலைமாற்றங்களுடன் Roblox மெனுவை நீக்கவும்</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>வரிசைப்படுத்தல்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR நிலைமாற்றம்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>கருத்து பொத்தான்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>மொழி தேர்வாளர்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>ஹாப்டிக்ஸ் பொத்தான்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>பிரேமரேட் தொப்பி</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>அரட்டை மொழிபெயர்ப்பு</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>VR பயன்முறை மாற்றத்தை முடக்க அனுமதிக்கிறது.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>மொழிபெயர்ப்புத் தரம் பற்றிய கருத்தைச் சமர்ப்பிப்பதற்கான பொத்தானை மறைக்கிறது.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>கன்ட்ரோலர்களுக்கான அதிர்வுகள் போன்ற ஹாப்டிக் பின்னூட்ட அம்சங்களை முடக்குகிறது.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox உங்கள் சேனலை {0}க்கு அமைக்க முயற்சிக்கிறது, இருப்பினும் உங்கள் தற்போதைய விருப்பமான சேனல் {1}ஆகும்.
-
-நீங்கள் விரும்பும் சேனலை {0}க்கு மாற்ற விரும்புகிறீர்களா?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>மெனுவிலிருந்து FPS முன்னமைவுகளை நீக்குகிறது.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>இடைமுக மொழிபெயர்ப்பை முடக்க பிளேயர்களை அனுமதிக்கிறது.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>அரட்டை செய்திகளின் தானியங்கி மொழிபெயர்ப்பை முடக்குகிறது.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>கொடி மாநிலம்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>இயக்க நேரத்தில் குறிப்பிட்ட கொடிகளின் மதிப்புகளைக் காட்டு. ஒவ்வொரு கொடியும் கமாவால் பிரிக்கப்பட்டுள்ளது.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>ஸ்டுடியோ</value>
@@ -1921,20 +1423,8 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="Common.Time" xml:space="preserve">
     <value>நேரம்</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>பதிப்பு ஹாஷ்</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>குறிப்பிட்ட ஹாஷிலிருந்து பதிப்பைப் பதிவிறக்க Voidstrap ஐ கட்டாயப்படுத்தவும். இது என்ன செய்வது என்று உங்களுக்குத் தெரியாவிட்டால் தயவுசெய்து மாற்ற வேண்டாம்.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>சேமித்து துவக்கவும்</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>பிங் முறிவு</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Roblox கன்சோலுக்கு விரிவான பிங் தகவலை அனுப்புகிறது.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>கிளையன்ட் இல்லாததால், துவக்க முடியவில்லை.
@@ -1943,26 +1433,8 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>பிளேயர் பதிவுகள்</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>குறிப்பிட்ட சேனல் இல்லை அல்லது தனிப்பட்டது</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>நீங்கள் தற்போது உள்ள சேனல் ({0}) இப்போது பொது பயன்பாட்டிலிருந்து கட்டுப்படுத்தப்பட்டுள்ளது. நீங்கள் இப்போது இயல்புநிலை சேனலில் இருப்பீர்கள் ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>சமீபத்திய வரிசைப்படுத்தல் தகவலைப் பெறுகிறது, காத்திருக்கவும்...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>செய்தி</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>செய்தி பதிவுகள்</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>பிளேயர்கள் சமீபத்தில் அனுப்பிய செய்திகளைக் காட்டுகிறது.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>ஷேடர்களுக்கு Bloxshade ஆதரவு தேவை.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Voidstrapஉடன் Bloxshade ஐப் பயன்படுத்தியதற்கு நன்றி</value>
@@ -1991,12 +1463,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>சமீபத்திய புதுப்பிப்புகள் மற்றும் அறிவிப்புகள்</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>செய்திகளை ஏற்றுகிறது...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>செய்தி விவரங்கள்</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>முடக்கப்பட்டது</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Sober ஐப் பயன்படுத்துவது இயல்புநிலை Sober இன் கட்டுப்பாட்டின் கீழ் ஒரு அமைப்பை விட்டுவிடும். மேலெழுதலை அகற்றுவது Voidstrap காப்புப் பிரதி எடுத்த மதிப்பை மீட்டெடுக்கிறது.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>மேலெழுதலை அமைப்பதற்கு முன் Soberஇன் முதல் ஓட்டத்தை முடிக்கவும், பின்னர் அவற்றை மாற்றும் முன் Soberஐ மூடவும். சேமித்த மாற்றங்கள் அடுத்த முறை Soberதொடங்கும் போது பொருந்தும்.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>அமர்வு மற்றும் செயல்பாடு</value>
@@ -2038,18 +1498,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>ஒரு அனுபவத்தை விட்டு வெளியேறிய பிறகு Sober ஐ மூடுகிறது.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Discord Rich Presenceமூலம் கேம் செயல்பாட்டை Sober வெளியிடலாம்.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord சேர் பொத்தான்</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Sober ஆனது Discord Rich Presenceஇல் ஒரு சேர பொத்தானை சேர்க்கலாம்.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>கேம்மோட் ஒருங்கிணைப்பு</value>
@@ -2083,12 +1531,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>செயல்திறன்</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>சேவையக இருப்பிட காட்டி</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>விளையாடும்போது Soberஇன் சர்வர் இருப்பிடக் குறிகாட்டியைக் காட்டுகிறது.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>தொடு முறை</value>
@@ -2171,9 +1613,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>பின்னணியை அகற்று</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>ஒவ்வொரு Voidstrap சாளரத்திலும் பயன்படுத்தப்படும் தீம் ஒன்றைத் தேர்ந்தெடுக்கவும்.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>தனிப்பயனாக்கு</value>
   </data>
@@ -2253,9 +1692,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="Mtu.Restore" xml:space="preserve">
     <value>மீட்டமை</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>புதுப்பிக்கவும்</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Windows நெட்வொர்க் அடாப்டர்களைப் படிக்கிறது...</value>
   </data>
@@ -2312,9 +1748,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>சரிவுகள் அல்லது ஒதுக்கப்பட்ட கோப்பு பெயர்கள் இல்லாத சரியான குறுக்குவழி பெயரைப் பயன்படுத்தவும்.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>இந்தப் பெயரில் குறுக்குவழி ஏற்கனவே உள்ளது. வேறு பெயரைத் தேர்ந்தெடுக்கவும்.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>ஷார்ட்கட் ஐகானைத் தேர்ந்தெடுக்கவும்</value>
@@ -2576,7 +2009,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="FlagSearch.Message13" xml:space="preserve"><value>கொடி கோப்பு அளவு தவறானது</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>படிக்கும் போது கொடி கோப்பு மாறியது</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>கொடி உள்ளீடு மிகவும் பெரியது</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>{flags.Count} கொடிகள் {dialog.FileName}க்கு ஏற்றுமதி செய்யப்பட்டது</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>ஏற்றுமதி முடிந்தது</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>கொடிகளை ஏற்றுமதி செய்வதில் பிழை:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>ஏற்றுமதி பிழை</value></data>
@@ -2655,12 +2087,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>தெரியவில்லை</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>ஆன்லைன்</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>ஆஃப்லைன்</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>சரிபார்க்கப்பட்டது: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>விளையாட்டு</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>துணை இடம்</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>இந்த அனுபவத்தில் மற்ற இடங்களைக் கண்டறியவும்.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>துணை இடங்களை ஏற்றவும்</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>படைப்பாளி நேரடியாக இணைவதை அனுமதிக்க வேண்டும். சில துணை இடங்களுக்கு இன் கேம் டெலிபோர்ட் தேவைப்படுகிறது.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>கேம் ஐடியை உள்ளிடவும், அதன் துணை இடங்களை தானாக ஏற்றவும்.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>மீண்டும் முயற்சிக்க இந்தத் தாவலைத் திறக்கவும்.</value></data>
@@ -2825,12 +2250,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>பக்கத்தின் கீழ்</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 ஹெர்ட்ஸ் மெய்நிகர் காட்சி</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Roblox இயங்கும் போது பிரதான திரையை பிரதிபலிக்கிறது மற்றும் Roblox மூடப்படும் போது அதை மீட்டமைக்கிறது. இயற்பியல் திரை அதன் சொந்த புதுப்பிப்பு வரம்பை வைத்திருக்கிறது.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>தாய்மொழி</value>
   </data>
@@ -2872,15 +2291,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>முன்னோக்கி</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>வீடு</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>நூலகம்</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>செய்திகள்</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>புதுப்பிப்புகளைச் சரிபார்க்கவும்</value>
@@ -2998,9 +2408,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>எதைச் சேமித்து துவக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>எந்தப் பக்கம் அல்லது அமைப்பிற்கும் செல்லவும்.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>பக்கங்கள் மற்றும் அமைப்புகளைத் தேடுங்கள்</value>
@@ -3431,9 +2838,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>மேலும் ஏற்றவும்</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>மோட் பேக்குகளுக்குத் திரும்பு</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>மூலம்</value>
   </data>
@@ -3445,9 +2849,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>My Modsக்கு விண்ணப்பிக்கவும்</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Voidstrapக்கு விண்ணப்பிக்கவும்</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>ஃப்ளேஷனுக்கு விண்ணப்பிக்கவும்</value>
@@ -3470,14 +2871,8 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>என் மோட்ஸ்</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>ஒரு மோட் சேர்க்கவும்</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>பட்டியலைப் புதுப்பிக்கவும்</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>மோட் லைப்ரரி கோப்புறையைத் திறக்கவும்</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>தேடல் முறைகள்...</value>
@@ -3485,23 +2880,14 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>மோட் சேர்க்கவும்</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>மேலும் மோட் செயல்கள்</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>நூலகத்தைத் திற</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>அல்லது</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>பயன்பாட்டு வரிசையை மாற்ற, மோடை இழுக்கவும்</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>இந்த மோடை இயக்கவும் அல்லது முடக்கவும்</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ஐடி:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>இந்த மோட் பேக்கைப் பார்க்கவும்</value>
@@ -3557,9 +2943,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>காட்சி</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>திரை நிறம்</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>செறிவு</value>
   </data>
@@ -3574,9 +2957,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>எதிர்மறை குளிர்ச்சியானது, நேர்மறை வெப்பமானது.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>மென்மையாக்குதல் மற்றும் சட்டங்கள்</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>மாற்றுப்பெயர் எதிர்ப்பு</value>
@@ -3617,15 +2997,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>திரையை மீண்டும் வண்ணமயமாக்குகிறது, எனவே வண்ணங்களை வேறுபடுத்துவது எளிதாக இருக்கும்</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>புரோட்டானோபியா (சிவப்பு/பச்சை)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>டியூட்டரனோபியா (சிவப்பு/பச்சை)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>ட்ரைடானோபியா (நீலம்/மஞ்சள்)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>வலிமை</value>
   </data>
@@ -3634,9 +3005,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>நிற குருடர்கள் அதைத் திருத்துவதை விட என்ன பார்க்கிறார்கள் என்பதைக் காட்டுகிறது.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>விளையாட்டு கருவிகளில்</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>கடிகாரம்</value>
@@ -3968,12 +3336,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>சுத்தமான</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>வள கட்டுப்பாடுகள்</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Robloxக்கான பாதுகாப்பான திட்டமிடல் மற்றும் நினைவக கட்டுப்பாடுகள்</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU வரம்பு</value>
   </data>
@@ -3985,12 +3347,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>கவனம் செலுத்தும்போது Roblox க்கு முன்னுரிமை கொடுங்கள்</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>பின்னணி வள பயன்பாடு</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Roblox மற்றும் Voidstrap செயலில் இல்லாத போது அவற்றை இலகுவாக வைத்திருங்கள்</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Roblox கவனம் செலுத்தாதபோது ஆதாரங்களைக் குறைக்கவும்</value>
@@ -4111,12 +3467,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Roblox கேம் சாளரம் உங்கள் திரையை எவ்வாறு நிரப்புகிறது</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>மேலடுக்குகள் பிரத்தியேக முழுத்திரையில் மறைக்கப்பட்டுள்ளன</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>உங்கள் Windows மவுஸ் கர்சரும் ஒவ்வொரு மேலோட்டமும் மறைக்கப்பட்டுள்ளன</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Linuxஇல் XWayland தேவை</value>
@@ -4289,12 +3639,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>நீராவியில் சேர்க்கவும்</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>கணக்கு மாற்றி</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Roblox கணக்குகளை உருவாக்கவும், காப்புப் பிரதி எடுக்கவும் மற்றும் மாற்றவும்.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>நீங்கள் சமீபத்தில் விளையாடிய கேம்களைப் பார்க்கவும்.</value>
   </data>
@@ -4345,9 +3689,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>உங்கள் உலாவியில் இருந்து ஒரு கேமில் சேர்வது Roblox நேரடியாக திறக்கும், மேலும் Voidstrap இலிருந்து தொடங்குவது Roblox தொடங்கியவுடன் அதை மூடும். கேம் Voidstrap அம்சத்தில் உள்ள மேலடுக்குகள் மற்றும் மற்ற அனைத்தும் வேலை செய்வதை நிறுத்துகின்றன.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>காட்சி மற்றும் தீர்மானம்</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>அடையாளம் காணவும்</value>
@@ -4736,9 +4077,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>அனைத்து விருப்பங்களையும் இயல்புநிலைக்கு மீட்டமைக்கவும்.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>அமைப்புகள் கோப்பு</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>பூட்டு அமைப்புகள் கோப்பை</value>
   </data>
@@ -4903,30 +4241,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>சமீபத்திய Roblox செய்திகள்</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>ஒவ்வொரு Roblox அறிவிப்பையும் பார்க்கவும்</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>அனைத்து செய்திகளையும் ஆராயுங்கள்</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>பட்டியலில் புதியது</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Roblox அட்டவணையில் ஒவ்வொரு புதிய உருப்படியையும் பார்க்கவும்</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>மேலும் பார்க்கவும்</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>புதிய பட்டியல் உருப்படிகளை ஏற்றுகிறது...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>இப்போது புதிய பட்டியல் உருப்படிகள் எதுவும் இல்லை.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>வரையறுக்கப்பட்டவை</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>விளையாடுவதைத் தொடரவும்</value>
@@ -5141,48 +4455,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>இடம்</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox கணக்கு மாற்றி</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>என உள்நுழைந்துள்ளார்</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>இந்தக் கணக்கைச் சேர்க்கவும்</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>வெளியேறு</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>பெயர், குறிப்பு அல்லது பயனர் ஐடி மூலம் சேமிக்கப்பட்ட கணக்குகளைத் தேடுங்கள்</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>குக்கீ மூலம் இறக்குமதி</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>அதன் .ROBLOSECURITY குக்கீயிலிருந்து ஒரு கணக்கை இறக்குமதி செய்யவும்</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>முழு .ROBLOSECURITY மதிப்பை ஒட்டவும், உங்களுக்குச் சொந்தமான குக்கீகளை மட்டும் ஒட்டவும்.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|எச்சரிக்கை: இதைப் பகிர வேண்டாம்...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>தற்போதைய</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>குறிப்பைச் சேர்க்கவும்</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>மாறவும்</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>பயனர் ஐடியை நகலெடுக்கவும்</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>சேமித்த கணக்கை அகற்று</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>எடிட்டரைத் திறக்கவும்</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>மற்றொரு நிரலில் திருத்தவும். அங்கு சேமிப்பது இந்த சாளரத்தை புதுப்பிக்கிறது.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>துவக்கி</value>
   </data>
@@ -5501,17 +4770,11 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>மதிப்பீடு</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>வகை</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>அதிகபட்ச வீரர்கள்</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>வருகைகள்</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>உருவாக்கப்பட்டது</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>புதுப்பிக்கப்பட்டது</value>
@@ -5584,9 +4847,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>இப்போது ஒரு விளையாட்டைத் தொடங்கவும் அல்லது மீண்டும் பயன்படுத்தக்கூடிய டெஸ்க்டாப் குறுக்குவழியை உருவாக்கவும்</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>இலக்கு</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Roblox கேம் URLஇலிருந்து இட ஐடியைப் பயன்படுத்தவும்.</value>
@@ -5819,9 +5079,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>கேம் பெயர், உருவாக்கியவர் அல்லது இடத்தின் ஐடி மூலம் தேடவும்...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>பதிவிறக்கங்கள்</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>நிறுவப்பட்டது</value>
   </data>
@@ -5846,9 +5103,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>துணை நிரல்கள்</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>ஃப்ளேஷன், நீட்டிப்புகளில் திறக்கவும்</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, நீட்டிப்புகளில் திறக்கவும்</value>
   </data>
@@ -5866,33 +5120,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>கோப்புகளை சரிபார்க்கவும்</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>எனது முன்னமைவுகள்</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>முன்னமைவை இறக்குமதி செய்யவும்</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>இந்த முன்னமைவை ஏற்றுமதி செய்யவும்</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>ReShade ini ஐ இறக்குமதி செய்யவும்</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>தேர்ந்தெடுக்கப்பட்ட முன்னமைவை நீக்கவும்</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>அதைச் சேமிக்க இந்த தோற்றத்தைப் பெயரிடவும்</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>எல்லாவற்றையும் அணைக்கவும்</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>ஒரு எளிய ஆனால் மேம்பட்ட Corestrap ஃபோர்க்.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>நன்றி, எரிக்</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>முக்கிய பங்களிப்பாளர்கள்</value>
@@ -6113,14 +5340,8 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>செயலில்</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>சேவையக அளவு</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>அரட்டை</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>அரட்டைகள்</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>உங்கள் அரட்டைகளை ஏற்றுகிறது</value>
@@ -6133,9 +5354,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>புதிய Voidstrap புதுப்பிப்புகள் மற்றும் அறிவிப்புகள் இங்கே காண்பிக்கப்படும்</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>மேலும் படிக்கவும்</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>முன்னதாக</value>
@@ -6290,15 +5508,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>வரைவு</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>பக்கப்பட்டியில் மேலும் என்பதன் கீழ் கூடுதல் பக்கங்கள் தொகுக்கப்பட்டுள்ளன.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>விளையாட்டு அமைப்புகளில் Robloxஇன் சொந்தத்தைத் திருத்தவும்.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Voidstrap செய்திகள், புதுப்பிப்புகள் மற்றும் மன்ற இடுகைகளைப் படிக்கவும்.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>FFlags அம்சங்கள் பற்றிய தகவலை வழங்குகிறது.</value>
   </data>
@@ -6319,9 +5528,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>வெளியீடுகள், ஆதாரங்கள் மற்றும் சிக்கல்கள்.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>காப்புப்பிரதி பற்றிய அறிக்கை</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>இருந்து விண்ணப்பிக்கவும்</value>
@@ -6358,15 +5564,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>CSV ஐப் பதிவிறக்கவும்</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>வரிசைப்படுத்து:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>வடிகட்டி:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>இடது:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>தேடல் அனுபவங்கள்</value>
@@ -6685,9 +5882,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>நேரடி திரை இழுக்கும் முறை</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>உங்கள் கேம் சாளரத்தின் குறுக்கே எந்த மேலடுக்கு அட்டையையும் நேரடியாக இழுக்கவும். Esc ஐ அழுத்தவும் அல்லது முடிந்ததும் முடிந்தது என்பதைக் கிளிக் செய்யவும்.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>காந்த ஸ்னாப்</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>குறுக்குவெட்டு</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>டாக் பேனல்கள்</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>டாக் திரை விளிம்பு</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>செஷன் டாக் விளையாட்டின் கீழிருந்து அல்லது மேலிருந்து சரிய வேண்டுமா என்பதைத் தேர்வுசெய்யவும்.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>கீழே</value>
@@ -6841,9 +6029,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>மைய இடைவெளி</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>ரெட்டிகல் நிறம்</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>கிடைமட்ட மையம் ஆஃப்செட்</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Crosshair ஐ மீண்டும் மையப்படுத்து</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>ஃபிரேம் ஜெனரேஷன் HUDஐக் காட்டு</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>நிகழ்நேர FPS, உருவாக்கப்பட்ட பிரேம்கள் மற்றும் கேமில் எஞ்சின் டெலிமெட்ரி ஆகியவற்றைக் காட்டுகிறது.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>தனிப்பயன் HUD நிலையைப் பயன்படுத்தவும்</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>ஃபிரேம் ஜெனரேஷன் டெலிமெட்ரி பெட்டியை திரையில் எங்கும் வைக்க அனுமதிக்கிறது.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>அமர்வு கப்பல்துறையிலிருந்து திறக்கப்படும் ஒவ்வொரு கருவி சாளரத்திற்கும் சேமிக்கப்பட்ட நிலைகள் மற்றும் பின் நிலைகளை நிர்வகிக்கவும்.</value>
@@ -7231,9 +6404,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>தனிப்பயன் விசைப்பலகை WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>முக்கிய கிளிக்குகளுக்கு தனிப்பயன் .wav ஆடியோ கோப்பைத் தேர்ந்தெடுக்கவும்</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>விசைப்பலகை ஒலி அளவு</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>தனிப்பயன் சுட்டி WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>மவுஸ் கிளிக்குகளுக்கு தனிப்பயன் .wav ஆடியோ கோப்பைத் தேர்ந்தெடுக்கவும்</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>சுட்டி ஒலி அளவு</value>
@@ -7291,12 +6458,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>விசை அழுத்த மேலடுக்கிற்கான தனிப்பயன் தீம்களை உருவாக்கவும், தனிப்பயனாக்கவும் மற்றும் திருத்தவும்.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>தீம் &amp; தோற்றம்</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>காட்சி &amp; ஒலி விருப்பங்கள்</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>புதிய கீஸ்ட்ரோக்ஸ் தீம்</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>தீம் கட்டுப்பாடுகள்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>ரா JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Raw JSONஐப் பயன்படுத்தவும்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>நிறங்கள் மற்றும் தூரிகைகள்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>முக்கிய பின்னணி (இயல்புநிலை)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>முக்கிய பின்னணி (அழுத்தப்பட்டது)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>முக்கிய உரை நிறம் (இயல்புநிலை)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>முக்கிய உரை நிறம் (அழுத்தப்பட்டது)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS கவுண்டர் நிறம் (இயல்புநிலை)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS கவுண்டர் நிறம் (அழுத்தப்பட்டது)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>முக்கிய பார்டர் நிறம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>பளபளப்பு / உச்சரிப்பு நிறம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>ஜியோமெட்ரி &amp; க்ளோ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>வடிவியல்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>பார்டர் தடிமன்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>மூலை ஆரம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>ஒளிரும் ஆரம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>ஒளிர்வு ஒளிபுகா</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>விளைவுகள் &amp; அச்சுக்கலை</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>பின்னணி கண்ணாடி / அக்ரிலிக்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>ஸ்குவாஷ் அளவை அழுத்தவும்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>எழுத்துரு குடும்பம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>எழுத்துரு எடை</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>ஊடாடும் நேரடி முன்னோட்டம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>எந்த விசையையும் கிளிக் செய்யவும் அல்லது அனிமேஷன் மற்றும் ஒலியை முன்னோட்டமிட சோதனை வரிசையைப் பயன்படுத்தவும்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>சோதனை வரிசை</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>திரும்பவும்</value>
@@ -7392,9 +6478,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>கணினி உச்சரிப்பைப் பயன்படுத்தவும்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>உச்சரிப்பு</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>தீம் பெயர் காலியாக இருக்கக்கூடாது.</value>
@@ -7423,23 +6506,8 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>அந்தப் பெயரைக் கொண்ட தீம் ஏற்கனவே உள்ளது அல்லது பெயர் தவறானது.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>தனிப்பயன் படங்கள்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>முக்கிய பின்னணி படம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>அழுத்தப்பட்ட முக்கிய படம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>பட நீட்சி</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>படத்தின் ஒளிபுகாநிலை</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>வடிவமைப்பு குறியீடு</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>படக் கோப்பைச் சேர்க்கவும்</value>
@@ -7447,59 +6515,14 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>கோப்புறையைத் திறக்கவும்</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>துணுக்கைச் செருகவும்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>தெளிவு</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>செல்லுபடியாகும் JSON குறியீடு</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>தொடரியல் பிழை</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>தீம் குறியீடு</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>கீகேப் கஸ்டமைசர்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>கீகேப்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>கீகேப் படம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>அழுத்தப்பட்ட கீகேப் படம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>அகலம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>உயரம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>மூலை ஆரம்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>தனிப்பயன் லேபிள்</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>லேபிளை மறை</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>மொழி</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>குறியீடு வெற்றிகரமாக பாகுபடுத்தப்பட்டது</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>குறியீட்டில் தொடரியல் பிழை</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>குறியீட்டைப் பயன்படுத்தவும்</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 வெளியீடு!</value>
@@ -7521,42 +6544,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>நீட்டிப்புகளில் திறக்கவும்</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>RTX கிராபிக்ஸ் கார்டுகளில் NVIDIA DLSSஐப் பயன்படுத்துகிறது. முதல் பதிவிறக்கம் சுமார் 170 எம்பி ஆகும்.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>DLSS கோப்புகளைப் பதிவிறக்குகிறது, இதற்கு ஒரு நிமிடம் ஆகலாம்...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS நிறுவப்பட்டுள்ளது. அடுத்த முறை RiShade தொடங்கும் போது இது ஏற்றப்படும்.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS அகற்றப்பட்டது.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS ஐ மாற்ற முடியவில்லை: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSSக்கு NVIDIA RTX கிராபிக்ஸ் கார்டு தேவை.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox இயக்க நேரம்</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Voidstrap Linuxஇல் Roblox ஐ எவ்வாறு இயக்குகிறது என்பதைத் தேர்வுசெய்யவும். Roblox பதிப்பு மெனுவிலிருந்து எந்த நேரத்திலும் மாறலாம்.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober மற்றும் Vinegar (பரிந்துரைக்கப்படுகிறது)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober Roblox இன் Android பதிப்பை இயக்குகிறது மற்றும் Vinegar Roblox Studioஐ இயக்குகிறது.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary Roblox மற்றும் Roblox Studioஇன் macOS பதிப்புகளை இயக்குகிறது. இது புதியது மற்றும் இன்னும் சோதனையானது.</value>
@@ -7710,14 +6697,8 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>ஆதரவு கோப்பை உருவாக்க முடியவில்லை: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>தனியார் சேவையகங்கள்</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>தனியார் சேவையகங்கள்</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>உங்களுக்குச் சொந்தமான அல்லது அழைக்கப்பட்ட ஒவ்வொரு தனிப்பட்ட சேவையகமும் விளையாட்டின்படி வரிசைப்படுத்தப்பட்டது.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>உங்கள் தனிப்பட்ட சேவையகங்களை ஏற்றுகிறது</value>
@@ -7766,26 +6747,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>சேவையகங்கள்: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI ஆழம் மாதிரி</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>ஆழமான மாதிரியைப் பதிவிறக்குகிறது: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>ஆழமான மாதிரி தயாராக உள்ளது. இது அடுத்த முறை Roblox தொடங்கும் போது பயன்படுத்தப்படும்.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>ஆழமான மாதிரியைப் பதிவிறக்க முடியவில்லை: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>RiShadeக்கு RiDepth ஐ இயக்கவா? இது Robloxக்காக உருவாக்கப்பட்ட AI டெப்த் மாடலாகும், மேலும் ஆழம் தேவைப்படும் சுற்றுப்புற அடைப்பு, புலத்தின் ஆழம் மற்றும் பிரதிபலிப்பு போன்ற விளைவுகள் மிகவும் சிறப்பாக இருக்கும்.
-
-இது {0} MB ஐப் பதிவிறக்குகிறது. நீங்கள் மறுத்தால், உள்ளமைக்கப்பட்ட மதிப்பீடு பயன்படுத்தப்படும். இதை நீங்கள் பின்னர் RiShadeபக்கத்தில் மாற்றலாம்.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>மிகவும் துல்லியமான ஆழமான விளைவுகளுக்கு RiDepth ஐப் பயன்படுத்துகிறது. அடுத்த முறை Roblox தொடங்கும் போது பொருந்தும்.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>ஒலி</value>
@@ -7961,9 +6922,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>ஸ்டுடியோ செருகுநிரல்கள்|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>செருகுநிரல்களுக்குத் திரும்பு</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>கிரியேட்டர் ஸ்டோரில் திறக்கவும்</value>
   </data>
@@ -7984,21 +6942,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>அதிகப்படுத்து</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>முன்னமைவு</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade முன்னமைவுகள் கோப்புறையில் முன்னமைவுகள் எதுவும் இல்லை.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>முன்னமைவு பயன்படுத்தப்பட்டது.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>முன்னமைவு சேமிக்கப்பட்டது. அடுத்த முறை RiShade தொடங்கும் போது இது பொருந்தும்.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>இந்த முன்னமைவைத் தேர்ந்தெடுக்க முடியவில்லை.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>கணக்கு மேலாண்மை</value>
@@ -8177,20 +7120,11 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>வரைபடங்கள் எதுவும் நிறுவப்படவில்லை</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>மேலடுக்கு விசை</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>நீங்கள் விளையாடும்போது ReShade மெனுவைத் திறந்து மூடுகிறது. பெட்டியைக் கிளிக் செய்து, ஒரு விசையை அழுத்தவும்.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>விசையை அழுத்தவும், Esc ரத்துசெய்யும்</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} ஏற்கனவே மற்றொரு ஆப்ஸால் பயன்படுத்தப்படுகிறது.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>சேமிக்கப்பட்டது, ReShade மெனு இப்போது {0}உடன் திறக்கிறது.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>செருகுநிரலை வெளியிடவும்</value>
@@ -8303,12 +7237,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>வெளியிடுவதில் தோல்வி: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"உங்கள் பொறாமையைக் கட்டுப்படுத்துவது, வேறொருவரின் ஒளி உங்கள் ஒளியை மங்கச் செய்யாது என்பதை நீங்கள் உணர முடியும்."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>மியாமோட்டோ முசாஷி</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>ஐகான்களை மாற்றவும்</value>
   </data>
@@ -8357,35 +7285,11 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>முடிந்தது</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>RiShade ஐ சீராக இயக்க முடியாத அளவுக்கு உங்கள் கிராபிக்ஸ் கார்டு பலவீனமாக உள்ளது. ReShade செயல்திறன் பயன்முறையை இயக்க விரும்புகிறீர்களா? விளைவுகள் வேகமாக இயங்கும், ReShade மேலடுக்கில் எந்த நேரத்திலும் நீங்கள் அதை அணைக்கலாம்.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>AI ஐ இணைக்கவும்</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>MCP ஐ ஆதரிக்கும் எந்த AI ஆப்ஸும் இதை நிகழ்நேரத்தில் படிக்கவும் திருத்தவும் அனுமதிக்கவும்</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>கர்சர், விஎஸ் கோட், விண்ட்சர்ஃப் அல்லது எல்எம் ஸ்டுடியோ போன்ற MCP ஐ ஆதரிக்கும் எந்த AI பயன்பாட்டையும் இணைக்கவும், இதனால் Voidstrap எடிட்டர்களை நிகழ்நேரத்தில் படிக்கவும் திருத்தவும் முடியும்.
-
-உங்கள் AI பயன்பாட்டில் உள்ள MCP அமைப்புகளில் இந்தச் சேவையகத்தைச் சேர்க்கவும்:
-
-{0}
-
-AI வேலை செய்யும் போது Voidstrap மற்றும் எடிட்டரைத் திறந்து வைக்கவும். அதன் மாற்றங்கள் முன்னோட்டத்தில் உடனடியாகக் காண்பிக்கப்படும், அது சேமிக்கும் போது மட்டுமே வட்டில் எழுதப்படும்.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>கர்சர், விஎஸ் கோட், விண்ட்சர்ஃப் அல்லது எல்எம் ஸ்டுடியோ போன்ற MCP ஐ ஆதரிக்கும் எந்த AI பயன்பாட்டையும் இணைக்கவும், இதனால் Voidstrap எடிட்டர்களை நிகழ்நேரத்தில் படிக்கவும் திருத்தவும் முடியும்.
-
-உங்கள் AI பயன்பாட்டில் உள்ள MCP அமைப்புகளில் இந்தச் சேவையகத்தைச் சேர்க்கவும் (ஏற்கனவே உங்கள் கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது):
-
-{0}
-
- Voidstrap மற்றும் AI வேலை செய்யும் போது எடிட்டரைத் திறந்து வைக்கவும். அதன் மாற்றங்கள் முன்னோட்டத்தில் உடனடியாகக் காண்பிக்கப்படும் மற்றும் அது சேமிக்கும் போது மட்டுமே வட்டில் எழுதப்படும்.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>{0}உடன் இணைக்கவும்</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Voidstrapஉடன் இணைக்கும் AI பயன்பாட்டைத் தேர்வுசெய்யவும்</value>
@@ -8598,9 +7502,6 @@ AI வேலை செய்யும் போது Voidstrap மற்று�
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>நிறுவப்பட்ட மோட்ஸ்</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>இந்த மோட் இயக்கத்தில் உள்ளது ஆனால் ஏற்றப்படவில்லை. கீழே உள்ள சிக்கல்களைக் காண்க.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>சமீபத்திய பிரச்சனைகள்</value>
   </data>
@@ -8672,9 +7573,6 @@ AI வேலை செய்யும் போது Voidstrap மற்று�
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>சேமிக்கப்பட்ட {0}/{1} மற்றும் ரீலோட் செய்யப்பட்ட மோட்ஸ்.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>சேமிக்கப்படாத மாற்றங்கள்</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>செயலில் உள்ள மோட் பேனல்கள்</value>
@@ -8770,9 +7668,6 @@ AI வேலை செய்யும் போது Voidstrap மற்று�
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>உங்கள் தேடலுக்கு எந்த மோட்களும் பொருந்தவில்லை.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>@{0}மூலம்</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>நிறுவவும்</value>
@@ -8939,9 +7834,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>அது தொடர்பு கொள்ளும் இணையதளங்கள்</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>கோப்புகள்</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>இயக்கவும்</value>
   </data>
@@ -8957,104 +7849,8 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>உங்கள் Roblox கணக்கைப் பயன்படுத்துகிறது (படிக்க மட்டும், உங்கள் உள்நுழைவை ஒருபோதும் பார்க்க முடியாது)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap பயன்பாட்டுக் குறியீடு</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>ஒவ்வொரு Voidstrap மூல கோப்பு</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Voidstrap குறியீட்டின் ஒவ்வொரு கோப்புறையையும் கோப்பையும் உலாவவும். திருத்தங்கள் உங்கள் Voidstrap தரவுக் கோப்புறையின் கீழ் நகலாகச் சேமிக்கப்படும், இயங்கும் ஆப்ஸ் ஒருபோதும் மாறாது மற்றும் திருத்தத்திலிருந்து செயலிழக்காது, மேலும் நீங்கள் அவற்றை உருவாக்க விரும்பும் போது பிரதிகள் ஒன்றாக ஏற்றுமதி செய்யப்படும்.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>கோப்பு பெயர்கள் மற்றும் குறியீட்டைத் தேடுங்கள்</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>தேடு</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>கோப்புகளை உலாவவும்</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>அனைத்தையும் ஏற்றுமதி செய்</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>முழு மூல மரத்தையும், உங்கள் திருத்தங்களுடன், நீங்கள் தேர்ந்தெடுக்கும் கோப்புறையில் எழுதவும்</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>நகலை சேமிக்கவும்</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>அசல் நிலைக்கு மீட்டமைக்கவும்</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>அதைப் படிக்க இடதுபுறத்தில் ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>இந்த உருவாக்கமானது மூலப் பட்டியலைக் கொண்டிருக்கவில்லை, Voidstrap இன் முழு கட்டமைப்பை இயக்கி மீண்டும் முயற்சிக்கவும்</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>இந்த உருவாக்கத்தில் மூலப் பட்டியல் கிடைக்கவில்லை</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>திருத்தப்பட்ட நகல் சேமிக்கப்பட்டது</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Voidstrap குறியீட்டிலிருந்து{0} கோப்புகள், {1} திருத்தப்பட்ட பிரதிகள் சேமிக்கப்பட்டன</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>கோப்பைப் படிக்க முடியவில்லை: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} எழுத்துகள்{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, இந்த கட்டமைப்பிலிருந்து அசல்</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, உங்கள் திருத்தப்பட்ட நகலைக் காட்டுகிறது</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} திருத்தப்பட்ட நகலாக சேமிக்கப்பட்டது, இந்த மாற்றத்தை இயக்க, மீண்டும் உருவாக்க வேண்டும்</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>இயங்கும் பயன்பாடு அதன் சொந்த குறியீட்டைப் பயன்படுத்துகிறது. உங்கள் திருத்தத்தை இயக்க, அனைத்தையும் ஏற்றுமதி செய்து, ஏற்றுமதி செய்யப்பட்ட கோப்புறையை உருவாக்கவும்.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>இந்தக் கட்டமைப்பிலிருந்து அசல் கோப்பிற்கு {0} ஐ மீட்டமைக்கவா?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>தேடுவதற்கு குறைந்தது 2 எழுத்துகளை உள்ளிடவும்</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{1}க்கான{0} பொருந்தும்</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>தேடலை இயக்க முடியவில்லை: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Voidstrap மூலத்தை ஏற்றுமதி செய்ய ஒரு கோப்புறையைத் தேர்வு செய்யவும்</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>{0} கோப்புகள் {1}க்கு ஏற்றுமதி செய்யப்பட்டது</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>ஏற்றுமதி செய்யப்பட்ட {0} கோப்புகள். கோப்புறையை இப்போது திறக்கவா?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>மூலத்தை ஏற்றுமதி செய்ய முடியவில்லை: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>கோப்புறையைத் திறக்க முடியவில்லை: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>நகலை சேமிக்க முடியவில்லை: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>பயன்பாட்டுக் குறியீடு</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>பயன்பாட்டில் உள்ள ஒவ்வொரு Voidstrap மூலக் கோப்பையும் உலாவவும் திருத்தவும்</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>மற்ற இயக்கப்பட்ட மோட்களும் மாற்றியமைக்கும் கோப்புகளை இந்த மோட் மாற்றுகிறது:
@@ -9075,26 +7871,11 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap மோட் குறியீடு</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>ஒவ்வொரு Voidstrap மோட் கோப்பு</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>நிறுவப்பட்ட ஒவ்வொரு Voidstrap mod இன் குறியீட்டையும் உலாவவும் திருத்தவும். சேமித்த மாற்றங்கள் உடனடியாக மோடை மீண்டும் ஏற்றவும்.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{1} மோட்ஸ் முழுவதும்{0} கோப்புகள்</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Voidstrap மோட்கள் இன்னும் நிறுவப்படவில்லை</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>மோட் குறியீடு</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>உங்கள் Voidstrap மோட்களின் குறியீட்டை உலாவவும் திருத்தவும்</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} சேமிக்கப்பட்டது, மோட் இப்போது மீண்டும் ஏற்றப்படுகிறது</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>கோப்பு</value>
@@ -9220,9 +8001,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>வேக மீட்டரைக் கிளிக் செய்யவும்</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>அனிமேஷன் பிரகாசம்</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>டெஸ்க்டாப் குறுக்குவழியை உருவாக்கு</value>
   </data>
@@ -9237,9 +8015,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>விளையாட்டு இணைப்பை நகலெடு</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>குறுக்குவழி</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>நிர்வகி</value>
@@ -9646,9 +8421,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>உங்கள் சேவையகத்தில் எத்தனை வீரர்கள் உள்ளனர் என்பதை உங்கள் Discord சுயவிவரத்தில் காட்டும்.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>டெக்ஸ்சர், ஒலி, மாடல் மற்றும் பிற கேம் கோப்புகளை உங்கள் சொந்தக் கோப்புகளால் மாற்றுங்கள்.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>ZIP இறக்குமதி</value>
   </data>
@@ -9657,9 +8429,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>ஒரு மோடைச் சேர்க்கவும், அல்லது content, ExtraContent அல்லது PlatformContent கோப்புறைகள் உள்ள மோடை இறக்குமதி செய்யவும்.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>பட்டியலில் மேலே உள்ள மோட்களுக்கு முன்னுரிமை. வரிசையை மாற்ற மோடை இழுக்கவும்.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>பொருந்தும்</value>
@@ -10074,12 +8843,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>விளையாடவும் அல்லது இடைநிறுத்தவும்</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>திறக்கும்போது விளையாட்டு செய்திகளைக் காட்டு</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>மேலடுக்கு திறக்கும்போது விளையாட்டு செய்திப் பலகத்தைத் தானாகத் திறக்கும்.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>மியூசிக் தீவு</value>
   </data>
@@ -10319,9 +9082,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Roblox மூடிய பிறகு Voidstrap ஐ மீண்டும் திறக்கவும்</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Roblox ஐ மூடும்போது Voidstrap வெளியேறுவதற்குப் பதிலாக முகப்புப் பக்கத்திற்குத் திரும்பும்.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL உரிமம் 3.0</value>
@@ -10665,30 +9425,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>ஒருங்கிணைப்புகள்</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>டிஸ்கார்ட் ரிச் பிரசன்ஸ்</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>டிஸ்கார்டில் உங்கள் Roblox செயல்பாட்டைக் காட்டு. டிஸ்கார்டில் ஒருபோதும் உள்நுழைய வேண்டாம்.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>அனுபவத்தின் பெயரைக் காட்டு</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>தற்போதைய அனுபவத்தை உங்கள் நிலையில் காட்டவும்.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>கழிந்த நேரத்தைக் காட்டு</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>அமர்வு எவ்வளவு நேரம் இயங்குகிறது என்பதைக் காட்டு.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>சேர் பொத்தான்</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>உங்கள் தற்போதைய அனுபவத்தில் நண்பர்களுடன் சேரட்டும்.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>பிளவு ஆதரவு</value>
   </data>
@@ -10787,9 +9523,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>உடனடியாக</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Android Roblox கிளையண்டை Linux x86_64 மற்றும் ARM64 இல் Mocktail மூலம் இயக்குகிறது</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap இந்த இடத்தில் நிறுவுவதை முடிக்க முடியவில்லை.{0}
@@ -11250,11 +9983,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade, Roblox ஷேடர்களைத் தொடாமல் Mocktail-இல் தனது Vulkan ஷேடர் பைப்லைனைப் பயன்படுத்துகிறது. Sober ஆதரிக்கப்படவில்லை.
-
-RiShade-ஐ இயக்கவா?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade அதிகாரப்பூர்வ ReShade-ஐ Roblox-இன் மேல் மேலடுக்காக இயக்குகிறது. இது Roblox கிளையண்டில் எதையும் செலுத்துவதில்லை.
 
 RiShade-ஐ இயக்கவா?</value>
   </data>
@@ -11867,9 +10595,6 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>{0:MMM d, yyyy} இல் திறக்கப்பட்டது</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>உங்கள் நண்பர்களை எங்களால் மறக்க முடியாது: நீங்கள் இணைந்தவர்கள் மற்றும் உங்களுடன் இணைந்தவர்கள்.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>உங்கள் ராப்லாக்ஸ்</value>
   </data>
@@ -11878,12 +10603,6 @@ RiShade-ஐ இயக்கவா?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>அவர்களை போற்றுங்கள். அவர்களுடன் பார்ட்டி. தயக்கமின்றி அவர்களுடன் சேருங்கள்.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>பக்கவாட்டு</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>இரண்டு நண்பர்கள் மட்டுமே சிறந்த குழுப்பணியை அனுபவிக்கின்றனர்.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>{0} விளையாடுகிறது</value>
@@ -11902,12 +10621,6 @@ RiShade-ஐ இயக்கவா?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} செய்திகள்</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} அரட்டை</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} அரட்டைகள்</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>அவதார் ஸ்டைல்</value>

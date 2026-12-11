@@ -125,17 +125,8 @@
 
 次に Windows から証明書の削除を確認するよう求められます。Yes をクリックしてクリーンアップを完了すると、Roblox は引き続き正常に動作します。</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap {0}への自動更新に失敗しました。Webサイトから手動でインストールしてください。</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Robloxは現在実行中です。新しくゲームを開く場合、もとのゲームは終了します。本当に開きますか？</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Robloxにサーバー障害が発生している可能性があります。{0}より詳細な情報を確認できます。</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>接続できませんでした。これは、インターネット接続が不安定、またはファイアウォールによるブロックが原因の可能性があります。接続に問題がない場合は、ウイルス対策ソフトがVoidstrapをブロックしていないか確認してください。</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Voidstrapをアンインストールする前に、インストールする必要があります。</value>
@@ -152,21 +143,9 @@
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Robloxに接続中...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>{product}をインストール中...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>WebView2をインストール中です。しばらくお待ち下さい...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>{product}を開始中...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>{product}を更新中...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Voidstrapの最新版を取得中...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>他のインスタンスを待機中...</value>
@@ -180,14 +159,8 @@
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>空白</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>特定のゲームで実行</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ゲーム ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>ゲーム終了時に自動的に閉じる</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>シンプル</value>
@@ -209,9 +182,6 @@
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} のバージョン {1} はサポートされなくなりました</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} のバージョン {1} は認識されません</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} は {1} を子要素として持てません</value>
@@ -328,9 +298,6 @@
     <value>カスタムブートストラッパーの設定に失敗しました: {0}.
  Fluent にデフォルト設定します。</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>カスタムテーマが選択されていません。</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>名前を変更</value>
   </data>
@@ -384,9 +351,6 @@
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>ログファイルを開く</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>その他</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>名前</value>
   </data>
@@ -430,10 +394,6 @@
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>地域</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>サーバー地域: {0}
-クリックして詳細を表示</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>公開サーバーに接続しました</value>
   </data>
@@ -449,23 +409,11 @@
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>プレイス {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0}  •  プレイス {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} 件のサーバーをスキャンしました</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>更新</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>さらにサーバーを読み込む</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>満員のサーバーを隠す</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>都市、国、サーバー ID で検索</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>プレイヤーが多い順</value>
@@ -478,9 +426,6 @@
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>参加</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>現在</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>公開サーバーを読み込んでいます</value>
@@ -506,29 +451,8 @@
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} 人</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms、FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>不明</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>最適</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>最適</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>ブロック済み</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>あなたから約 {0} ms</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>これまでに {0} 件のサーバーを特定しました</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{1} 件中 {0} 件のサーバーを特定しました</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>{0} に移動しています</value>
@@ -572,9 +496,6 @@
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>ここにいます</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>ゲームブラウザー</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>続きから</value>
   </data>
@@ -583,9 +504,6 @@
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>検索</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Roblox のゲームを検索</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>ゲームを読み込んでいます</value>
@@ -596,20 +514,11 @@
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>お気に入りのゲームは保存されていません</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>名前で Roblox のゲームを検索</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>{0} に一致するゲームは見つかりませんでした</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>ゲームを読み込めませんでした</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} 人がプレイ中</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>参加</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>FastFlagを追加</value>
@@ -802,17 +711,11 @@
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrapはすでに実行中です</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>見た目を変えてレトロにしたり、Roblox風にしたりできます。</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>カスタムランチャー</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>その他の設定を変更できます。</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>カスタマイズ</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>16px~128pxのマルチサイズ.ico形式を指定できます。(アイコンを"カスタム"にすることで使用できます)</value>
@@ -837,12 +740,6 @@
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>アイコン</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>プレビュー</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>見た目を変えることができます。"レガシー"と"Vista"はダークモードに対応していません。</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>スタイル</value>
@@ -871,9 +768,6 @@
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Robloxの強制再インストール</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>カスタムランチャー</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>追加</value>
   </data>
@@ -882,13 +776,6 @@
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>戻る</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>使用方法を誤ると不安定になったり、予期せぬ事態につながることがあります。</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>注意して使用してください。</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>インポートしたFlagはすでに追加されています。インポートしたFlagの値で上書きしますか？
@@ -900,14 +787,8 @@
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>選択内容を削除</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>FastFlagを管理できます。ダブルクリックで編集できます。</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>JSONをエクスポート</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>このFlag名「{0}」は無効です。Flag名には文字や数字、アンダーバーのみが含まれます。</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>入力したJSONは正しくありません。確認ののち、再度お試しください。
@@ -916,25 +797,14 @@
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>このFlag名「{0}」は無効です。Flag名は"FFlag"や"DFInt"などから始まる必要があります。</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>クリップボードにコピーしました。</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>非常に大きな設定をインポートしようとしているようです。完全に理解している設定だけをインポートしてください。他人が作った設定をむやみに貼り付けないでください。続行すると、動作が不安定になったり予期しない変更が起きたりする可能性が非常に高くなります。
-
-本当に続行しますか？</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>検索</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>プリセットを表示</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>FastFlagエディタ</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>戻る</value>
@@ -953,46 +823,11 @@
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Robloxエンジンのパラメーターや機能を変更できます。</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>FastFlagを管理できます。この機能の使用は危険が伴います。</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>FastFlagについて</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Alt+Enter による Direct3D の排他的フルスクリーンは既定で有効になっています。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Robloxメニュー画面を変更</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>RobloxはWindowsのスケール設定に基づき画面解像度を下げることがあります。</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>ディスプレイのスケール設定時に解像度を維持する</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>0に設定することでRoblox標準のフレームレート開放機能を利用できます。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>フレームレート上限</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>[キーボードショートカット]({0}) で切り替えます。参加しているグループの ID を入力してください。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUIを非表示にする機能を有効にする</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>すべてのゲームで強制的に設定されます。[照明の描画に問題が発生する可能性があります。]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Lighting technologyを選択</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>レンダラーの変更</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>エンジン設定</value>
@@ -1101,21 +936,6 @@
     <value>Modの管理と作成の詳細情報を確認できます。</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>フォントを選択...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>フォントサイズは「エンジン設定」タブで調整できます。</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>選択したファイルは有効なフォントファイルではありません。</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>フォントをもとに戻す</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>カスタムフォントを使う</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>RobloxのModを管理できます。</value>
   </data>
@@ -1195,26 +1015,11 @@
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Voidstrap のインターフェース全体を任意の言語に翻訳します。組み込みの翻訳を優先し、残りのテキストはリアルタイムで翻訳されます。</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Discord RPC を自動翻訳</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Discord Rich Presence のテキストを選択した言語に自動で翻訳します。</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Robloxで非対応の言語を使用する</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>RobloxのWebサイトから起動した場合のみ適用されます。</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (Ver. 4+新UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>レンダリングとグラフィック</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>UIとレイアウト</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>FastFlagの編集を有効にする</value>
@@ -1224,15 +1029,6 @@
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>アンチエイリアス品質 (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>ポストプロセスエフェクトを無効にする</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>フルスクリーンでのタイトルバーを無効にする</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>画面上部にカーソルを動かした際に表示されなくなります。</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>テクスチャ品質</value>
@@ -1249,41 +1045,12 @@
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>レベル3 (最高)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>プレイヤーの影を非表示にする</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>フォントサイズ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>デフォルトは1です。カスタムフォントを使用する際に設定してください。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>地形テクスチャを無効にする</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>草の動きを無効化</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Robloxをダウンロードできませんでした</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>現時点ではRobloxをダウンロードできません。こちらのヘルプ記事から詳細を確認してください。{0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>ファイルをインポートする</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSONファイル</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>値が無効です。このFlag「{0}」の値は真偽値である必要があります。("True"または"False")</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>値が無効です。このFlag「{0}」の値は数字である必要があります。</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>現在"{0}"フォルダに書き込むことができないため、ログファイルは保存されません。</value>
@@ -1296,9 +1063,6 @@
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>システム標準</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>値が無効です。このFlag「{0}」のプレースフィルターが正しく入力されていません。</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrapインストーラー</value>
@@ -1324,12 +1088,6 @@
 
 インストールはすぐに簡単に終わります。インストール後は Voidstrap のどの設定も変更できます。</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>続けるには「次へ」‪を押してください。</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>現在Voidstrap {0}をインストールしようとしていますが、最新版は{1}です。最新版をダウンロードしますか？</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>インストール先を選択</value>
@@ -1390,18 +1148,6 @@ Roblox は、初めて Voidstrap で起動したときにインストールさ�
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Robloxを起動</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>設定を変更する</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>問題がありますか？</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Wikiでヘルプを確認できます</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>現在、WebView2のランタイムがインストールされていません。デスクトップアプリなどのRobloxの一部機能が動作しない可能性があります。今すぐダウンロードしますか？</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>デスクトップまたはスタートメニューにショートカットを作ることができませんでした。しばらくしてから再度お試しください。</value>
   </data>
@@ -1410,9 +1156,6 @@ Roblox は、初めて Voidstrap で起動したときにインストールさ�
 
 ない場合は、このフォークのメンテナーにこの例外を報告してください。これは非公式ビルドのため、Voidstrap の GitHub Issues には報告しないでください。</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>これらは複数の起動方法を選べるメニューを開く一般的なショートカットです。特定の機能用のショートカットは、後で設定から作成できます。</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Voidstrapを簡単に起動する方法を設定できます。</value>
@@ -1454,9 +1197,6 @@ Roblox は、初めて Voidstrap で起動したときにインストールさ�
   <data name="About.Translators.Title" xml:space="preserve">
     <value>翻訳者</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>未保存の変更があります。保存せずに閉じますか？</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>起動したVoidstrapは、インストールされているVoidstrapよりも古いバージョンです。
 問題が発生したり、設定が変更されるおそれがあります。再インストールをおすすめします。
@@ -1464,14 +1204,6 @@ Roblox は、初めて Voidstrap で起動したときにインストールさ�
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Robloxの起動に失敗しました。</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Robloxがクラッシュしました。</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>このエラーが発生する理由や解決方法については、[ヘルプ記事]({0})をお読みください。 
-
-Robloxが[正規のランチャー]({1})で動作するか確認してください。それでも動作しない場合は、このエラーはVoidstrapが原因ではありません。正規のランチャーで動作する場合は、ヘルプ記事をご覧ください。</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>ネットワークエラーにより、データの読み込みに失敗しました。</value>
@@ -1482,39 +1214,17 @@ Robloxが[正規のランチャー]({1})で動作するか確認してくださ�
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>支援</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Ko-fi を通じて Voidstrap を支援してくださった方々です。皆さんに心から感謝します！
-各支援者は支援総額の順に並んでいます。</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>設定の読み込みに失敗しました。デフォルト設定にリセットされます。</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>FastFlagの読み込みに失敗しました。デフォルト設定にリセットされます。</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>ゲーム履歴</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>再参加</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>ゲーム情報の読み込みに失敗しました。現在プレイ中のゲームはDiscordのプロフィールに表示されません。</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>ゲーム履歴はRobloxの起動から終了までにプレイしたゲームのみ記録されます。ゲームから退出したり、ゲーム内でのテレポートの後に表示されます。すべてのサーバーに再参加できるわけではありません。</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>サーバー地域の取得に失敗しました。短時間でのゲームに参加しすぎの可能性があります。</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>再度お試しください。</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>この起動では、Robloxのアップデートを確認せず、Modの変更も適用されません。</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>続けるにはRobloxのインストールまたはアップデートが必要です。</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrapはすでにこの場所にインストールされていますが、古いプログラムに上書きすることができませんでした。
@@ -1557,24 +1267,6 @@ Robloxが[正規のランチャー]({1})で動作するか確認してくださ�
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Windowsレジストリに書き込むことができません。ウイルス対策ソフトが干渉している可能性があります。 Voidstrapの動作を制限するものがないか確認してください。</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>定期支援</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>一回払い</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Voidstrapの動作に関する設定を変更できます。</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>使用状況と診断情報を送信</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>匿名かつ悪意のない用途で使用されます。収集する内容とその理由は、[プライバシーポリシー]({0})を確認してください。</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>使用状況と診断情報</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>すべてをデフォルトにリセットする</value>
   </data>
@@ -1599,41 +1291,15 @@ Robloxが[正規のランチャー]({1})で動作するか確認してくださ�
     <value>インストール</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Discord サーバーに参加</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>アイコン</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
-  </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag バックアップ</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Fast Flag のバックアップを保存・読み込みします。</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag エディタ</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>現在のフラグを保存</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag バックアップ</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>読み込み</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox のアップグレードをキャンセルしています。</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade サポート</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>最適なパフォーマンスのため、対応グラフィックスカードが必要です。
-この機能はシェーダーが正常に動作するために不可欠です。</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>チャンネル</value>
@@ -1647,12 +1313,6 @@ Robloxが[正規のランチャー]({1})で動作するか確認してくださ�
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>カスタム</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Robloxのアプリファイルが使用中のため、Robloxを更新できませんでした。
-
-Robloxのアプリファイルを使用している可能性のあるアプリを閉じて、もう一度お試しください。</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>zip 形式</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1661,175 +1321,20 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
     <value>エクスポート</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>診断データをエクスポート</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>問題のトラブルシューティングのためにオンラインにアップロードできる情報を収集します。</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap 設定</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>すべての Voidstrap ログ</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>何らかの原因でVoidstrapはインターネット接続を制限されています。</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>インターネット接続がタイムアウトしました。インターネット回線が不安定、またはファイアウォールによるブロックの可能性があります。</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Roblox と Voidstrap のデプロイとインストールの設定を変更します。</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>チャンネル</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>デプロイチャンネルを選択します。内容を理解していない場合は変更しないでください。</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>バージョン</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox を更新</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>無効にすると、Roblox クライアントは新しいバージョンにアップグレードされません。</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>ダウンロード中</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>ブートストラッパーのダウンロード状態</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>ダウンロード文字列を変更します。{0} はパッケージ名、{1} はダウンロード済みパッケージのサイズ、{2} はパッケージの合計サイズです。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Roblox テレメトリを無効化</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>注意: これは Roblox テレメトリの一部のみを無効にします。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>プリロード</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>ほとんどのテクスチャとフォントをプリロードします（警告: 読み込み時間が長くなる可能性があります！）</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>レイヤード衣装</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>他のプレイヤーのアバターにレイヤード衣装がレンダリングされるのを防ぎます。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>ダークモード</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Roblox の早期アクセス DarkMode を有効化</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>テレメトリー</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>ダークモード</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>プリロード</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>レイヤード</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>無効にすると、Roblox は古いトップバーを使用します。</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>現在の FFlag をクリア</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>このチャンネルは古く、おそらく更新されていません。別のチャンネルを使用してください。</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>現在使用中のチャンネル ({0}) は古く、アップデートを受け取っていないようです。\n
-デフォルトチャンネル ({1}) に切り替えますか？</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>自動チャンネル変更の動作</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox や Voidstrap が優先チャンネルを変更しようとする場合があります。</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>自動的に変更</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>毎回確認</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>変更しない</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>デバッグ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox メニュー</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>カスタムトグルで Roblox メニューを軽量化</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>デプロイ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR 切替</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>フィードバックボタン</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>言語セレクタ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>ハプティックボタン</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>フレームレート上限</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>チャット翻訳</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>VR モード切替を無効にできるようにします。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>翻訳品質に関するフィードバックを送信するボタンを非表示にします。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>コントローラの振動など、ハプティックフィードバック機能を無効にします。</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox があなたのチャンネルを {0} に設定しようとしていますが、現在の優先チャンネルは {1} です。
-
-優先チャンネルを {0} に変更しますか？</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>メニューから FPS プリセットを削除します。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>プレイヤーがインターフェイス翻訳を無効にできるようにします。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>チャットメッセージの自動翻訳を無効にします。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>フラグの状態</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>指定したフラグの値を実行時に表示します。フラグはカンマ区切りです。</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>スタジオ</value>
@@ -1852,20 +1357,8 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   <data name="Common.Time" xml:space="preserve">
     <value>時間</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>バージョンハッシュ</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Voidstrap に特定のハッシュからバージョンをダウンロードさせます。動作が分からない場合は変更しないでください。</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>保存して起動</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>ping 内訳</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>詳細な ping 情報を Roblox コンソールに送信します。</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>クライアントが見つからないため起動に失敗しました。
@@ -1874,26 +1367,8 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>プレイヤーログ</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>指定されたチャンネルは存在しないか、非公開です</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>現在使用中のチャンネル ({0}) は一般利用が制限されました。デフォルトチャンネル ({1}) に切り替わります。</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>最新のデプロイ情報を取得中、お待ちください...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>メッセージ</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>メッセージログ</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>プレイヤーが最近送信したメッセージを表示します。</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>シェーダーには Bloxshade のサポートが必要です。</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Voidstrap で Bloxshade をご利用いただきありがとうございます</value>
@@ -1922,12 +1397,6 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>最新のアップデートとお知らせ</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>ニュースを読み込んでいます...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>ニュースの詳細</value>
-  </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Voidstrap が Roblox を起動する際に使う Linux ランタイムを設定します。Sober はプレイヤーを、Vinegar は Studio を実行します。Voidstrap は明示的に上書きしたオプションだけを変更します。</value>
   </data>
@@ -1939,12 +1408,6 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>無効</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Sober の既定値を使用すると、設定は Sober が管理します。上書きを解除すると Voidstrap がバックアップした値に戻ります。</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>上書きを設定する前に Sober の初回起動を完了し、変更する前に Sober を閉じてください。保存した変更は次回 Sober を起動したときに反映されます。</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>セッションとアクティビティ</value>
@@ -1966,15 +1429,6 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>エクスペリエンスから退出した後に Sober を閉じます。</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Sober が Discord Rich Presence でゲーム内のアクティビティを表示できるようにします。</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord の参加ボタン</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Sober が Discord Rich Presence に参加ボタンを追加できるようにします。</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode 連携</value>
@@ -2008,12 +1462,6 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>パフォーマンス</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>サーバー位置インジケーター</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>プレイ中に Sober のサーバー位置インジケーターを表示します。</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>タッチモード</value>
@@ -2096,9 +1544,6 @@ Robloxのアプリファイルを使用している可能性のあるアプリ�
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>背景を削除</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>すべての Voidstrap ウィンドウで使うテーマを選択します。</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>カスタマイズ</value>
   </data>
@@ -2172,9 +1617,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="Mtu.Restore" xml:space="preserve">
     <value>元に戻す</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>更新</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Windows のネットワークアダプターを読み込んでいます...</value>
   </data>
@@ -2231,9 +1673,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>スラッシュや予約済みのファイル名を含まない有効なショートカット名を使用してください。</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>同じ名前のショートカットが既にあります。別の名前を選択してください。</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>ショートカットのアイコンを選択</value>
@@ -2655,9 +2094,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="FlagSearch.Message15" xml:space="preserve">
     <value>Flag の入力が大きすぎます</value>
   </data>
-  <data name="FlagSearch.Message16" xml:space="preserve">
-    <value>{flags.Count} 件の Flag を {dialog.FileName} にエクスポートしました</value>
-  </data>
   <data name="FlagSearch.Message17" xml:space="preserve">
     <value>エクスポート完了</value>
   </data>
@@ -2750,12 +2186,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>不明</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>オンライン</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>オフライン</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>確認日時: {0}</value>
   </data>
@@ -2812,9 +2242,6 @@ VNG で使用するすべてのアカウントでグローバル版アプリへ�
   </data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve">
     <value>このエクスペリエンス内の別のプレイスを見つけます。</value>
-  </data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve">
-    <value>サブプレイスを読み込む</value>
   </data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve">
     <value>作成者が直接参加を許可している必要があります。一部のサブプレイスはゲーム内テレポートが必要です。</value>
@@ -3048,12 +2475,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>ページの下</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz 仮想ディスプレイ</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Roblox の実行中はメイン画面をミラーリングし、Roblox を閉じると元に戻します。物理画面は自身のリフレッシュレートの上限を維持します。</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>元の言語</value>
   </data>
@@ -3095,15 +2516,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>進む</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>ホーム</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>ライブラリ</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>ニュース</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>アップデートを確認</value>
@@ -3221,9 +2633,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>保存して起動で何を起動するかを選択します。</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>任意のページや設定に移動できます。</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>ページと設定を検索</value>
@@ -3654,9 +3063,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>さらに読み込む</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Mod パックに戻る</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>   作成者 </value>
   </data>
@@ -3668,9 +3074,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>マイ Mod に適用</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Voidstrap 用に適用</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Fleasion 用に適用</value>
@@ -3693,14 +3096,8 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>マイ Mod</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Mod を追加</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>一覧を更新</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Mod ライブラリのフォルダーを開く</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Mod を検索...</value>
@@ -3708,23 +3105,14 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Mod を追加</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>その他の Mod 操作</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>ライブラリを開く</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>または</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>ドラッグして適用順を変更</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>この Mod を有効または無効にする</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>   ID: </value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>この Mod パックを表示</value>
@@ -3780,9 +3168,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>表示</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>画面の色</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>彩度</value>
   </data>
@@ -3797,9 +3182,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>マイナスで寒色、プラスで暖色になります。</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>スムージングとフレーム</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>アンチエイリアス</value>
@@ -3840,15 +3222,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>色を見分けやすくするよう画面の色を調整します</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>1 型色覚 (赤/緑)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>2 型色覚 (赤/緑)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>3 型色覚 (青/黄)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>強さ</value>
   </data>
@@ -3857,9 +3230,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>補正する代わりに、色覚の特性がある人の見え方を表示します。</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>ゲーム内ツール</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>時計</value>
@@ -4191,12 +3561,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>消去</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>リソース制御</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Roblox の安全なスケジューリングとメモリ制御</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox の CPU 上限</value>
   </data>
@@ -4208,12 +3572,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>フォーカス中の Roblox を優先</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>バックグラウンドのリソース使用</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>非アクティブ時に Roblox と Voidstrap を軽くする</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Roblox が非フォーカスのときにリソースを減らす</value>
@@ -4334,12 +3692,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Roblox のゲームウィンドウが画面をどう占めるか</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>排他的全画面ではオーバーレイが非表示になります</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Windows のマウスカーソルとすべてのオーバーレイが非表示になります</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Linux では XWayland が必要です</value>
@@ -4512,12 +3864,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Steam に追加</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>アカウント切り替え</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Roblox アカウントの作成、バックアップ、切り替えを行います。</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>最近プレイしたゲームを表示します。</value>
   </data>
@@ -4568,9 +3914,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>ブラウザーからゲームに参加すると Roblox が直接開き、Voidstrap から起動すると Roblox の起動後に Voidstrap は終了します。オーバーレイやゲーム内のその他の Voidstrap 機能は動作しなくなります。</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>ディスプレイと解像度</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>識別</value>
@@ -4959,9 +4302,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>すべての設定を既定に戻します。</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>設定ファイル</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>設定ファイルをロック</value>
   </data>
@@ -5126,30 +4466,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>最新の Roblox ニュース</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Roblox のすべてのお知らせを見る</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>すべてのニュースを見る</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>カタログの新着</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Roblox カタログのすべての新着アイテムを見る</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>もっと見る</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>カタログの新着アイテムを読み込み中...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>現在カタログに新着アイテムはありません。</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>限定</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>プレイを続ける</value>
@@ -5364,48 +4680,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>場所</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox アカウント切り替え</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>サインイン中</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>このアカウントを追加</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>サインアウト</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>名前、メモ、ユーザー ID で保存済みアカウントを検索</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Cookie でインポート</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>.ROBLOSECURITY Cookie からアカウントをインポート</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>.ROBLOSECURITY の値を全体ごと貼り付けてください。自分の Cookie だけを貼り付けてください。</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|WARNING: DO NOT SHARE THIS...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>現在</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>メモを追加</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>切り替え</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>ユーザー ID をコピー</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>保存済みアカウントを削除</value>
-  </data>
   <data name="Ui.Misc.ClickToChangeThisColour" xml:space="preserve">
     <value>クリックしてこの色を変更</value>
   </data>
@@ -5528,9 +4802,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>エディターを開く</value>
-  </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>別のプログラムで編集します。そちらで保存するとこのウィンドウが更新されます。</value>
   </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>ランチャー</value>
@@ -5676,17 +4947,11 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>評価</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>ジャンル</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>最大プレイヤー数</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>訪問数</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>作成日</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>更新日</value>
@@ -5759,9 +5024,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>今すぐゲームを起動するか、再利用できるデスクトップショートカットを作成します</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>移動先</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Roblox ゲームの URL にある place ID を使用してください。</value>
@@ -5994,9 +5256,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>ゲーム名、作成者、place ID で検索...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>ダウンロード</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>インストール済み</value>
   </data>
@@ -6021,9 +5280,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>アドオン</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion、拡張機能で開く</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade、拡張機能で開く</value>
   </data>
@@ -6041,33 +5297,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>ファイルを検証</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>マイプリセット</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>プリセットをインポート</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>このプリセットをエクスポート</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>ReShade の ini をインポート</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>選択したプリセットを削除</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>この見た目に名前を付けて保存</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>すべてオフにする</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>シンプルながら高機能な Corestrap のフォーク。</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>ありがとう、Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>主な貢献者</value>
@@ -6288,13 +5517,7 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>アクティブ</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>サーバーの規模</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>チャット</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
     <value>チャット</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
@@ -6308,9 +5531,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Voidstrap の新しいアップデートやお知らせがここに表示されます</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>続きを読む</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>以前</value>
@@ -6465,15 +5685,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>下書き</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>サイドバーの その他 にまとめられた追加ページ。</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Roblox 自身のゲーム内設定を編集します。</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Voidstrap のニュース、アップデート、フォーラム投稿を読む。</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>FFlags と機能に関する情報。</value>
   </data>
@@ -6494,9 +5705,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>リリース、ソース、Issue。</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>バックアップで報告</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>適用元</value>
@@ -6533,15 +5741,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>CSV をダウンロード</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>並べ替え:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>フィルター:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>退出: </value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>エクスペリエンスを検索</value>
@@ -6908,9 +6107,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>ライブ画面ドラッグモード</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>ゲームウィンドウ上でカードを直接ドラッグして配置します。完了したら Esc キーを押すか完了をクリックしてください。</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>マグネットスナップ</value>
   </data>
@@ -6983,9 +6179,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>クロスヘア</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen 表示</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>ドックパネル</value>
   </data>
@@ -7018,9 +6211,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>ドックの表示端</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>セッションドックをゲーム画面の下部と上部のどちらからスライド表示するか選択します。</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>下部</value>
@@ -7064,9 +6254,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>中央ギャップ</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>レティクル色</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>水平オフセット</value>
   </data>
@@ -7075,18 +6262,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>中央に戻す</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>フレーム生成 HUD を表示</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>リアルタイム FPS、生成フレーム数、エンジン統計をゲーム内に表示します。</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>カスタム HUD 位置を使用</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>フレーム生成テレメトリを画面上の任意の位置に配置できるようにします。</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>セッションドックから開く各ツールウィンドウの保存位置とピン留め状態を管理します。</value>
@@ -7460,17 +6635,11 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>バージョンガイド</value>
   </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
     <value>ロブロックススタジオ</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>シラフ</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord のリッチなプレゼンス</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>ロブロックス VNG</value>
@@ -7541,9 +6710,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>カスタムキーボードWAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>キークリック用のカスタム .wav オーディオ ファイルを選択します</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>キーボード音量</value>
   </data>
@@ -7564,9 +6730,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>カスタムマウスWAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>マウスクリック用のカスタム .wav オーディオ ファイルを選択します</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>マウスの音量</value>
@@ -7601,12 +6764,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>キーストローク オーバーレイのカスタム テーマを作成、カスタマイズ、編集します。</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>テーマと外観</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>ディスプレイとサウンドのオプション</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>新しいキーストロークのテーマ</value>
   </data>
@@ -7615,81 +6772,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>テーマコントロール</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>生のJSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>生の JSON を適用する</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>カラーとブラシ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>キーの背景 (デフォルト)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>キーの背景（押されたとき）</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>キーのテキストの色 (デフォルト)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>キー文字色（押下時）</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS カウンターの色 (デフォルト)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPSカウンターカラー（押下時）</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>キーの枠線の色</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>グロー/アクセントカラー</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>幾何学模様と輝き</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>ジオメトリ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>枠線の太さ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>コーナー半径</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>グロー半径</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>グローの不透明度</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>エフェクトとタイポグラフィー</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>背景ガラス/アクリル</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>プレススカッシュスケール</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>フォントファミリー</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>フォントの太さ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>インタラクティブなライブプレビュー</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>任意のキーをクリックするか、テスト シーケンスを使用してアニメーションとサウンドをプレビューします</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>テストシーケンス</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>元に戻す</value>
@@ -7702,9 +6784,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>システムアクセントを使用する</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>アクセント</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>テーマ名を空にすることはできません。</value>
@@ -7733,23 +6812,8 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>その名前のテーマがすでに存在するか、名前が無効です。</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>カスタムイメージ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>主要な背景画像</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>押されたキーの画像</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>画像のストレッチ</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>画像の不透明度</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>フォーマットコード</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>画像ファイルの追加</value>
@@ -7757,59 +6821,14 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>フォルダーを開く</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>スニペットの挿入</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>クリア</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>有効なJSONコード</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>構文エラー</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>テーマコード</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>キーキャップカスタマイザー</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>キーキャップ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>キーキャップの画像</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>押されたキーキャップの画像</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>幅</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>高さ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>コーナー半径</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>カスタムラベル</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>ラベルを隠す</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>言語</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>コードは正常に解析されました</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>コードの構文エラー</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>コードを適用する</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 リリース！</value>
@@ -7831,42 +6850,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>拡張機能で開く</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>RTX グラフィックカードで NVIDIA DLSS を使用します。初回のダウンロードは約 170 MB です。</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>DLSS のファイルをダウンロードしています。1 分ほどかかる場合があります...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS をインストールしました。次に RiShade を起動したときに読み込まれます。</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS を削除しました。</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS を変更できませんでした: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS には NVIDIA RTX グラフィックカードが必要です。</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox の実行環境</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Linux で Voidstrap が Roblox を実行する方法を選択してください。Roblox のバージョンメニューからいつでも切り替えられます。</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober と Vinegar (推奨)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober は Android 版の Roblox を、Vinegar は Roblox Studio を実行します。</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary は macOS 版の Roblox と Roblox Studio を実行します。新しく、まだ試験的です。</value>
@@ -8020,14 +7003,8 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>サポート用ファイルを作成できませんでした: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>プライベートサーバー</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>プライベートサーバー</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>あなたが所有している、または招待されたすべてのプライベートサーバーをゲームごとに表示します。</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>プライベートサーバーを読み込んでいます</value>
@@ -8076,26 +7053,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>サーバー: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI 深度モデル</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>深度モデルをダウンロードしています: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>深度モデルの準備ができました。次に Roblox を起動したときに使われます。</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>深度モデルをダウンロードできませんでした: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>RiShade で RiDepth を有効にしますか？Roblox 専用に作られた AI 深度モデルで、アンビエントオクルージョン、被写界深度、反射など深度を必要とするエフェクトがずっときれいに見えます。
-
-ダウンロードサイズは {0} MB です。断った場合は内蔵の推定が使われます。この設定は後で RiShade ページから変更できます。</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>RiDepth を使って奥行き効果をより正確にします。次回 Roblox を起動したときに適用されます。</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>サウンド</value>
@@ -8271,9 +7228,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studio プラグイン|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>プラグイン一覧に戻る</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Creator Store で開く</value>
   </data>
@@ -8294,21 +7248,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>最大化</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>プリセット</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade のプリセットフォルダーにプリセットが見つかりません。</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>プリセットを適用しました。</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>プリセットを保存しました。次回 RiShade の起動時に適用されます。</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>このプリセットを選択できませんでした。</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>アカウント管理</value>
@@ -8487,20 +7426,11 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>インストール済みのマップはありません</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>オーバーレイのキー</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>プレイ中に ReShade メニューを開閉します。ボックスをクリックしてからキーを押してください。</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>キーを押してください。Esc でキャンセルします</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} はすでに別のアプリで使用されています。</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>保存しました。ReShade メニューは {0} で開くようになりました。</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>プラグインを公開</value>
@@ -8613,12 +7543,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>公開に失敗しました: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>「嫉妬を抑えると、他人の光が自分の光を曇らせることはないと気づきます。」</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>宮本武蔵</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>アイコンを差し替え</value>
   </data>
@@ -8667,35 +7591,11 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>完了</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>お使いのグラフィックカードは RiShade を快適に動かすには性能が不足しています。ReShade のパフォーマンスモードをオンにしますか？エフェクトが速く動作するようになり、ReShade のオーバーレイからいつでもオフにできます。</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>AIを接続</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>MCPに対応したAIアプリからリアルタイムで読み取りと編集ができるようにします</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Cursor、VS Code、Windsurf、LM Studioなど、MCPに対応したAIアプリを接続すると、Voidstrapのエディターをリアルタイムで読み取りおよび編集できます。
-
-お使いのAIアプリのMCP設定に次のサーバーを追加してください:
-
-{0}
-
-AIの作業中はVoidstrapとエディターを開いたままにしてください。変更内容はすぐにプレビューへ反映され、保存したときにのみディスクへ書き込まれます。</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Cursor、VS Code、Windsurf、LM Studioなど、MCPに対応したAIアプリを接続すると、Voidstrapのエディターをリアルタイムで読み取りおよび編集できます。
-
-お使いのAIアプリのMCP設定に次のサーバーを追加してください（クリップボードにコピー済みです）:
-
-{0}
-
-AIの作業中はVoidstrapとエディターを開いたままにしてください。変更内容はすぐにプレビューへ反映され、保存したときにのみディスクへ書き込まれます。</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>{0} に接続</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Voidstrap に接続する AI アプリを選択してください</value>
@@ -8908,9 +7808,6 @@ Voidstrap Mod は Voidstrap の動作や設定を変更できます。信頼で�
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>インストール済みの Mod</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>この Mod は有効ですが、読み込まれませんでした。下の問題を確認してください。</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>最近の問題</value>
   </data>
@@ -8982,9 +7879,6 @@ Voidstrap Mod は Voidstrap の動作や設定を変更できます。信頼で�
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>{0}/{1} を保存し、Mod を再読み込みしました。</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>未保存の変更</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>アクティブな Mod ペイン</value>
@@ -9080,9 +7974,6 @@ Voidstrap Mod は Voidstrap の動作や設定を変更できます。信頼で�
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>検索に一致する Mod はありません。</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>作成者 @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>インストール</value>
@@ -9249,9 +8140,6 @@ Voidstrap はインストール前にすべてのファイルをライブラリ�
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>接続するウェブサイト</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>ファイル</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>オンにする</value>
   </data>
@@ -9267,104 +8155,8 @@ Voidstrap はインストール前にすべてのファイルをライブラリ�
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Roblox アカウントを使用 (読み取り専用、ログイン情報は見えません)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap アプリコード</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Voidstrap の全ソースファイル</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Voidstrap の全フォルダーとファイルを参照します。編集内容は Voidstrap データフォルダー配下にコピーとして保存され、実行中のアプリが変更されたり編集によってクラッシュすることはありません。ビルドする際はまとめてエクスポートされます。</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>ファイル名とコードを検索</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>検索</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>ファイルを参照</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>すべてエクスポート</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>編集内容を含めた完全なソースツリーを選択したフォルダーに出力します</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>コピーを保存</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>オリジナルに戻す</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>左側のファイルを選択して開きます</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>このビルドにはソースリストが含まれていません。Voidstrap をフルビルドしてから再試行してください</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>このビルドではソースリストを利用できません</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>編集済みコピーを保存しました</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Voidstrap コードの {0} 個のファイル、{1} 個の編集済みコピーを保存</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>ファイルを読み込めませんでした: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} 文字{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>、このビルドのオリジナル</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>、編集済みコピーを表示中</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0}  を編集済みコピーとして保存しました。変更を反映するには再ビルドが必要です</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>実行中のアプリは引き続き自身のコードを使用します。編集を反映するには、すべてエクスポートしてビルドしてください。</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>{0} をこのビルドのオリジナルファイルに戻しますか？</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>検索するには2文字以上入力してください</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{1} の一致 {0} 件</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>検索を実行できませんでした: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Voidstrap ソースのエクスポート先フォルダーを選択</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>{0} 個のファイルを {1} にエクスポートしました</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>{0} 個のファイルをエクスポートしました。フォルダーを開きますか？</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>ソースをエクスポートできませんでした: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>フォルダーを開くことができませんでした: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>コピーを保存できませんでした: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>アプリコード</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>アプリ内で Voidstrap の各ソースファイルを参照および編集</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>この Mod は、他の有効な Mod も置き換えているファイルを変更します:
@@ -9385,26 +8177,11 @@ Mod の重複により Roblox の表示や動作に異常が生じる場合が�
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap Mod のコード</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>すべての Voidstrap Mod ファイル</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>インストール済みの Voidstrap Mod のコードを閲覧、編集できます。保存すると Mod がすぐに再読み込みされます。</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{1} 個の Mod に {0} 個のファイル</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Voidstrap Mod はまだインストールされていません</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Mod コード</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Voidstrap Mod のコードを閲覧、編集します</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} を保存しました。Mod を再読み込みしています</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>ファイル</value>
@@ -9530,9 +8307,6 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>クリック速度メーター</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>アニメーショングロー</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>デスクトップにショートカットを作成</value>
@@ -9548,9 +8322,6 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>ゲームリンクをコピー</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>ショートカット</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>管理</value>
@@ -9957,9 +8728,6 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>サーバーにいるプレイヤー数を Discord プロフィールに表示します。</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>テクスチャ、サウンド、モデルなどのゲームファイルを自分のものに置き換えます。</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>ZIP をインポート</value>
   </data>
@@ -9968,9 +8736,6 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>MOD を追加するか、content、ExtraContent、PlatformContent フォルダーを含む MOD をインポートしてください。</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>リストの上にある MOD が優先されます。ドラッグして並べ替えられます。</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>適用先</value>
@@ -10385,12 +9150,6 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>再生または一時停止</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>開いたときにゲームニュースを表示</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>オーバーレイを開いたときにゲームニュースパネルを自動で開きます。</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>ミュージックアイランド</value>
   </data>
@@ -10630,9 +9389,6 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Roblox を閉じた後に Voidstrap を再度開く</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Roblox を閉じると、Voidstrap は終了せずにホームページに戻ります。</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL ライセンス 3.0</value>
@@ -10976,30 +9732,6 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>統合</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord のリッチなプレゼンス</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Discord で Roblox アクティビティを表示します。 Discord には決してサインインしないでください。</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>エクスペリエンス名を表示</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>現在のステータスをステータスに表示します。</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>経過時間を表示する</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>セッションの実行時間を表示します。</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>参加ボタン</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>友達にあなたの現在の体験に参加してもらいましょう。</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>フリーサポート</value>
   </data>
@@ -11098,9 +9830,6 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>すぐに</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Android Roblox クライアントを Linux x86_64 および ARM64 から Mocktail 上で実行します</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap はこの場所へのインストールを完了できませんでした。{0}
@@ -11561,11 +10290,6 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade は Roblox のシェーダーに手を加えずに、Mocktail で独自の Vulkan シェーダーパイプラインを使用します。Sober には対応していません。
-
-RiShade を有効にしますか?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade は公式の ReShade を Roblox の上にオーバーレイとして実行します。Roblox クライアントには何も注入しません。
 
 RiShade を有効にしますか?</value>
   </data>
@@ -12178,9 +10902,6 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>{0:MMM d, yyyy}でロック解除されました</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>そして、私たちはあなたの友達、あなたが参加した人たち、そしてあなたに加わった人たちを忘れることはできません。</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>あなたのROBLOX</value>
   </data>
@@ -12189,12 +10910,6 @@ RiShade を有効にしますか?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>それらを大切にしてください。彼らと一緒にパーティーをしましょう。何も考えずに参加しましょう。</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>サイドキック</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>最高のチームワークを経験しているたった 2 人の友人。</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>{0}をプレイ中</value>
@@ -12213,12 +10928,6 @@ RiShade を有効にしますか?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} メッセージ</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} チャット</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} チャット</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>アバタースタイル</value>

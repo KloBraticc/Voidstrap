@@ -125,17 +125,8 @@
 
 Далі Windows попросить Вас підтвердити видалення сертифіката. Натисніть Yes, щоб завершити очищення і Roblox і надалі працював у звичайному режимі.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap не зміг автоматично оновитися до версії {0}. Будь ласка, оновіть його вручну, завантаживши та запустивши з вебсайту.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox вже запущено, і запуск нового сеансу призведе до його завершення. Ви впевнені, що хочете продовжити запуск?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox може зараз не працювати. Дивіться {0} для отримання додаткової інформації.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Не вдалося встановити з'єднання, що, ймовірно, свідчить про погане інтернет з'єднання або блокування брандмауером. Якщо ваше з'єднання в нормі, переконайтеся, що ваш антивірус не блокує Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Ви маєте спочатку встановити Voidstrap, перед його видаленням.</value>
@@ -152,21 +143,9 @@
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Підключаємося до Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Встановлюємо {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Встановлення WebView2, будь ласка, зачекайте...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Запуск {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Оновлюємо {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Отримання останньої версії Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Чекаємо на інші інстанції...</value>
@@ -180,14 +159,8 @@
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Порожній</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Запускати у певній грі</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ID гри</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Автоматично закривати, коли гра закривається</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Простий</value>
@@ -209,9 +182,6 @@
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Версія {0} {1} більше не підтримується</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Версія {0} {1} не розпізнана</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} не може мати нащадка {1}</value>
@@ -328,9 +298,6 @@
     <value>Не вдалося налаштувати кастомний bootstrapper: {0}.
  Повертаюсь до Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Кастомну тему не вибрано.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Перейменувати</value>
   </data>
@@ -387,9 +354,6 @@
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Відкрити файл журналу</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Інше</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Ім'я</value>
   </data>
@@ -436,10 +400,6 @@
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Локація</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Місцеперебування: {0}
-Натисніть для отримання додаткової інформації</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Під'єднано до публічного сервера</value>
   </data>
@@ -455,23 +415,11 @@
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Місце {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0}  •  Місце {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Проскановано серверів: {0}</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Оновити</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Завантажити більше серверів</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Сховати заповнені сервери</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Пошук за містом, країною або ID сервера</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Найбільше гравців</value>
@@ -484,9 +432,6 @@
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Приєднатися</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Поточний</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Завантаження публічних серверів</value>
@@ -512,29 +457,8 @@
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>Гравців: {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Пінг {0} мс, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Невідомо</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Найкращий збіг</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Найкращий збіг</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Заблоковано</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Приблизно {0} мс від Вас</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Знайдено серверів: {0}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>Знайдено {0} з {1} серверів</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Переміщуємо Вас на {0}</value>
@@ -578,9 +502,6 @@
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Ви тут</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Оглядач ігор</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Продовжити</value>
   </data>
@@ -589,9 +510,6 @@
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Пошук</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Пошук ігор Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Завантаження ігор</value>
@@ -602,20 +520,11 @@
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Немає збережених обраних ігор</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Знайдіть гру Roblox за назвою</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Ігор за запитом {0} не знайдено</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Не вдалося завантажити ігри</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>Грають: {0}</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Приєднатися</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Додати Fast Flag</value>
@@ -805,17 +714,11 @@
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap вже запущений</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Ви можете зробити його інакшим, ретро або навіть просто як Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Завантажник</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Налаштування інших додаткових параметрів.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Персоналізація</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Має бути різнорозмірний файл у форматі .ico з розмірами від 16px до 128px. Встановіть Іконку як "Користувацький", щоб використовувати його.</value>
@@ -840,12 +743,6 @@
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Іконка</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Перегляд</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Виберіть, як воно має виглядати. Темна тема не застосовується до Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Стиль</value>
@@ -874,9 +771,6 @@
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Примусово перевстановити Roblox</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Завантажник</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Додати новий FastFlag</value>
   </data>
@@ -885,13 +779,6 @@
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Назад</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Зловживання цим може призвести до нестабільності або несподіванок.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Застосовуйте з обережністю.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Деякі з FastFlags, які ви намагаєтеся імпортувати, вже мають встановлені значення. Хочете замінити їхні поточні значення новими значеннями, визначеними під час імпорту?
@@ -903,14 +790,8 @@
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Видалити вибране</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Керуйте своїми власними Fast Flags. Двічі клацніть стовпець для редагування.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Експорт JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Запис для '{0}' є недійсним, оскільки назва може містити лише літери, цифри та знаки підкреслення</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Введений Вами JSON, схоже, недійсний. Перевірте його ще раз і спробуйте знову.
@@ -919,25 +800,14 @@
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Запис для '{0}' є недійсним, оскільки назва має починатися з FFlag, DFInt тощо</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Скопійовано до буфера обміну.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Схоже, ви імпортуєте дуже велику конфігурацію. Імпортуйте лише ті конфігурації, які ви повністю розумієте. НЕ вставляйте наосліп конфігурації, створені іншими людьми. Це може спричинити проблеми зі стабільністю та неочікувані зміни.
-
-Ви впевнені, що хочете продовжити?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Пошук</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Показати встановлені FastFlags</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Налаштування Fast Flags</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Повернутись</value>
@@ -956,46 +826,11 @@
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Керуйте налаштуванням певних параметрів і функцій двигуна Roblox.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Керуйте власними Fast Flag-ами. Використовуйте з обережністю.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Дізнайтеся більше про Fast Flag-и, що вони роблять і як ними користуватися.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Ексклюзивний повноекранний режим Direct3D через Alt+Enter увімкнено за замовчуванням.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Бажана версія меню Escape</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox знижує вам якість рендерингу залежного від вашого масштабування дисплея в Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Зберегти якість рендерингу при масштабуванні дисплея</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Поставте 0, якщо хочете використовувати розблокування частоти кадрів від Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Обмеження частоти кадрів</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Перемикається [клавіатурними скороченнями]({0}). Введіть ID групи, у якій Ви перебуваєте.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Увімкнути можливість приховування інтерфейсу</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Вибраний варіант буде ввімкнено в усіх іграх. [Увага, можуть бути проблеми з освітленням!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Бажана технологія освітлення</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Режим рендерингу</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>Налаштування движка</value>
@@ -1104,21 +939,6 @@
     <value>Дивіться інформацію про керування та створення модифікацій.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Оберіть шрифт...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Розмір шрифту можна змінити на вкладці "Налаштування движка".</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Вибраний вами файл не є правильним файлом шрифту.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Видалити застосований шрифт</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Застосувати користувацький шрифт</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Керуйте власними модами Roblox тут.</value>
   </data>
@@ -1198,26 +1018,11 @@
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Перекладіть увесь інтерфейс Voidstrap будь-якою мовою. Спершу використовуються вбудовані переклади, а решта тексту перекладається на льоту.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Автоматично перекладати Discord RPC</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Автоматично перекладає текст Discord Rich Presence вибраною мовою.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Дозволити використовувати не підтримувану мову в Roblox</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Застосовується тільки тоді, коли гру запущено з сайту Roblox.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Новий Iнтерфейс)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Графіка та рендеринг</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Інтерфейс і макет</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Дозволити Voidstrap налаштовувати Fast Flags</value>
@@ -1227,15 +1032,6 @@
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Якість згладжування (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Вимкнути ефекти постобробки</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Вимкнути заголовок повноекранного режиму</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Зупиняє це показуватись, коли ви в самому верху рухаєте мишу.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Якість текстур</value>
@@ -1252,41 +1048,12 @@
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Рівень 3 (Найвищий)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Вимкнути тінь гравців</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Розмір шрифту</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Типовим значенням є 1. Налаштуйте, якщо у вас користувацький шрифт.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Вимкнути текстури навколишнього світу</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Вимкнути рух трави</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap не може завантажити Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Зараз Roblox неможливо завантажити. Будь ласка, прочитайте ось цю сторінку для додаткової інформації: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Імпорт з файлу</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>Файли JSON</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Введення '{0}' є недійсним, оскільки значення має бути логічним (або 'True', або 'False')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Запис для '{0}' є недійсним, оскільки значення має бути числом</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Для цього запуску не буде записано жодного лог-файлу, оскільки Voidstrap не може записувати в папку за адресою '{0}'</value>
@@ -1299,9 +1066,6 @@
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>За замовчуванням системи</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Запис для '{0}' недійсний, оскільки фільтр місця неправильно відформатований.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Установник Voidstrap</value>
@@ -1327,12 +1091,6 @@
 
 Встановлення буде швидким і простим, а після нього Ви зможете налаштувати будь які параметри Voidstrap.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Будь ласка, натисніть "Далі", щоб продовжити.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Ви намагаєтеся встановити версію {0} Voidstrap, але доступна остання версія {1}. Бажаєте завантажити її?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Виберіть місце встановлення</value>
@@ -1393,18 +1151,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Запустити Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Налаштування параметрів</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Виникла проблема?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Для довідки, зверніться до Wiki</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>У вас наразі не встановлено середовище виконання WebView2. Деякі функції Roblox не працюватимуть належним чином без нього, такі як настільний додаток. Бажаєте завантажити його зараз?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap не вдалося створити ярлики для Робочого столу та меню Пуск. Спробуйте створити їх пізніше через налаштування.</value>
   </data>
@@ -1413,9 +1159,6 @@ Roblox ще не встановлено; це станеться, коли ви 
 
 Якщо ні, то, будь ласка, повідомте про цей виняток супровідникам цієї збірки. НЕ повідомляйте про це на GitHub Voidstrap, оскільки це неофіційна збірка.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Це загальні ярлики, які відкривають меню запуску з кількома варіантами. Ярлики для конкретних функцій можна створити пізніше в налаштуваннях.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Налаштуйте, як можна легко запустити Voidstrap.</value>
@@ -1457,9 +1200,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Автори перекладів</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>У вас є незбережені зміни. Ви впевнені, що хочете закрити без збереження?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Версія Voidstrap, яку ви запустили, старіша за версію, яку ви наразі маєте встановленою.
 Можуть виникнути проблеми, і ваші налаштування можуть бути змінені. Рекомендується перевстановлення.
@@ -1467,14 +1207,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Не вдалося запустити Roblox.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox аварійно завершив роботу.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Ви можете пошукати інформацію чому це відбувається і як це можна вирішити в цьому допоміжному посібнику({0}).
-
-Перевірте, чи працює Roblox з оригінальним лаунчером({1}). Якщо так, тоді перегляньте посібник. Якщо ні, тоді це не проблема Voidstrap.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Не вдалося завантажити дані через помилку мережі.</value>
@@ -1485,39 +1217,17 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Підтримка</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Це люди, які підтримали Voidstrap грошима через сервіс Ko-fi. Велике вам всім дякую!
-Кожна людина тут аранжована за загальною сумою донатів.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Ваші налаштування не вдалося завантажити. Вони були скинуті до стандартної конфігурації.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Ваші Fast Flags не вдалося завантажити. Вони були скинуті до стандартної конфігурації.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Історія ігор</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Повторно приєднатися</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Ваша поточна гра не буде відображатися у вашому статусі Discord, оскільки сталася помилка при завантаженні інформації про гру.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Історія ігор записується лише для вашої поточної сесії Roblox. Ігри з’являться тут, коли ви покинете їх або телепортуєтеся в них. Не всі сервери будуть доступні для повторного приєднання.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Місцеперебування сервера не вдалося визначити. Можливо, ви надто швидко приєднуєтесь до ігор.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Будь ласка, спробуйте пізніше.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Для цього запуску Roblox не буде перевірятися на оновлення, і зміни до модів не будуть застосовані.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Оскільки Roblox потрібно встановити або оновити, Voidstrap не може продовжити.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap вже був встановлений у цьому місці та все ще присутній, однак установник не може перезаписати старий виконуваний файл.
@@ -1560,24 +1270,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap не може записати до реєстру Windows. Ймовірно, антивірус заважає і викликає проблеми. Будь ласка, перевірте, щоб переконатися, що немає нічого, що обмежує роботу Voidstrap.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Щомісячно</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Одноразово</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Налаштуйте параметри, пов'язані з поведінкою самого Voidstrap.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Увімкнути надсилання аналітики</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Це анонімно і нічого злого, обіцяємо. Щоб дізнатися, що ми збираємо і чому, ознайомтеся з нашою [політикою конфіденційності]({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Аналітика</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Скинути все до стандартних значень</value>
   </data>
@@ -1602,41 +1294,15 @@ Roblox ще не встановлено; це станеться, коли ви 
     <value>Встановити</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Приєднуйтесь до нашого Discord-сервера</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Іконки</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
-  </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Резервні копії Fast Flag</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Зберігайте та завантажуйте резервні копії Fast Flag.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Редактор Fast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Зберегти поточні flags</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>Резервні копії FFlag</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Завантажити</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Скасування оновлення Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Підтримка Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Для оптимальної продуктивності потрібна підтримувана відеокарта.
-Ця функція необхідна для правильної роботи шейдерів.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Канал</value>
@@ -1650,12 +1316,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Свій</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap намагався оновити Roblox, але не може, тому що файли Roblox все ще у використанні.
-
-Будь ласка, закрийте застосунки, які можуть використовувати файли Roblox і перезапустіться.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Архів Zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1664,175 +1324,20 @@ Roblox ще не встановлено; це станеться, коли ви 
     <value>Експорт</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Експорт діагностичних даних</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Зберіть інформацію, яку можна завантажити онлайн для усунення проблеми.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Конфігурація Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Усі журнали Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Ймовірно, щось заважає Voidstrap приєднатися до інтернету.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Час з'єднання вичерпано, що може вказувати на погане інтернет-з'єднання або блокування брандмауером.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Змініть параметри розгортання та встановлення Roblox і Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Канал</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Виберіть канал розгортання. Не змінюйте його, якщо не знаєте, що робите.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Версія</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Оновлення Roblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Коли вимкнено, клієнт Roblox не оновлюватиметься до нової версії.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Завантаження</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Статус завантаження bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Змінити рядок завантаження. {0} - назва пакета, {1} - розмір завантажених пакетів, а {2} - загальний розмір пакетів.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Вимкнути телеметрію Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Примітка: це вимикає лише частину телеметрії Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Попереднє завантаження</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Попередньо завантажує більшість текстур і шрифтів (Увага: може збільшити час завантаження!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Шаруватий одяг</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Запобігає рендерингу багатошарового одягу на аватарах інших гравців.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Темний режим</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Активує ранній доступ до DarkMode Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Телеметрія</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Темний режим</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Попереднє завантаження</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Шаруватий</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Коли вимкнено, Roblox використовуватиме стару верхню панель.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Очистити поточні FFlags</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Цей канал застарів і, ймовірно, більше не оновлюється. Будь ласка, використовуйте інший канал.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Канал, який ви зараз використовуєте ({0}), застарів і, схоже, більше не отримує оновлень.\n
-Бажаєте перейти на канал за замовчуванням ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Дія при автоматичній зміні каналу</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox або Voidstrap можуть спробувати змінити ваш бажаний канал.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Змінювати автоматично</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Завжди питати</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Ніколи не змінювати</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Налагодження</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Меню Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Спростіть меню Roblox за допомогою користувацьких перемикачів</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Розгортання</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>Перемикач VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Кнопка відгуку</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Вибір мови</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Кнопка вібрації</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Ліміт частоти кадрів</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Переклад чату</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Дозволяє вимкнути перемикач режиму VR.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Приховує кнопку для надсилання відгуків про якість перекладу.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Вимикає функції тактильної відповіді, такі як вібрація контролерів.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox намагається встановити ваш канал на {0}, однак ваш поточний бажаний канал - {1}.
-
-Бажаєте змінити бажаний канал на {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Видаляє пресети FPS з меню.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Дозволяє гравцям вимикати переклад інтерфейсу.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Вимикає автоматичний переклад повідомлень чату.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Стан flag</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Показувати значення вказаних flag під час виконання. Кожен flag розділяється комою.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Студія</value>
@@ -1855,20 +1360,8 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="Common.Time" xml:space="preserve">
     <value>Час</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Хеш версії</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Примусити Voidstrap завантажити версію з певного хешу. Не змінюйте, якщо не знаєте, що це робить.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Зберегти й запустити</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Розклад пінгу</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Надсилає детальну інформацію про пінг у консоль Roblox.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Запуск не вдався через відсутність клієнта.
@@ -1877,26 +1370,8 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Журнали гравців</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Вказаний канал не існує або є приватним</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Канал, який ви зараз використовуєте ({0}), тепер обмежений для загального використання. Тепер ви будете на каналі за замовчуванням ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Отримання найновішої інформації про розгортання, зачекайте...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Повідомлення</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Журнали повідомлень</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Показує нещодавно надіслані повідомлення гравців.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Для шейдерів потрібна підтримка Bloxshade.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Дякуємо, що використовуєте Bloxshade із Voidstrap</value>
@@ -1925,12 +1400,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Останні оновлення та оголошення</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Завантаження новин...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Деталі новини</value>
-  </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Налаштуйте середовища Linux, у яких Voidstrap запускає Roblox. Sober запускає плеєр, Vinegar запускає Studio. Voidstrap змінює лише ті параметри, які Ви явно перевизначите.</value>
   </data>
@@ -1942,12 +1411,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Вимкнено</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Використовувати типове значення Sober залишає параметр під керуванням Sober. Видалення перевизначення відновлює значення, яке зберіг Voidstrap.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Завершіть перший запуск Sober, перш ніж задавати перевизначення, і закрийте Sober перед їх зміною. Збережені зміни застосуються під час наступного запуску Sober.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Сеанс і активність</value>
@@ -1969,15 +1432,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Закриває Sober після виходу з гри.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Дозволяє Sober показувати ігрову активність через Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Кнопка приєднання Discord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Дозволяє Sober додавати кнопку приєднання в Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Інтеграція з GameMode</value>
@@ -2011,12 +1465,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Продуктивність</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Індикатор розташування сервера</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Показує індикатор розташування сервера Sober під час гри.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Сенсорний режим</value>
@@ -2099,9 +1547,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Прибрати фон</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Виберіть тему для всіх вікон Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Налаштувати</value>
   </data>
@@ -2175,9 +1620,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Відновити</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Оновити</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Читання мережевих адаптерів Windows...</value>
   </data>
@@ -2234,9 +1676,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Використовуйте допустиму назву ярлика без скісних рисок і зарезервованих імен файлів.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Ярлик із такою назвою вже існує. Виберіть іншу назву.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Виберіть іконку ярлика</value>
@@ -2658,9 +2097,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="FlagSearch.Message15" xml:space="preserve">
     <value>Дані прапорців завеликі</value>
   </data>
-  <data name="FlagSearch.Message16" xml:space="preserve">
-    <value>Експортовано {flags.Count} прапорців до {dialog.FileName}</value>
-  </data>
   <data name="FlagSearch.Message17" xml:space="preserve">
     <value>Експорт завершено</value>
   </data>
@@ -2753,12 +2189,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Невідомо</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>У мережі</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Не в мережі</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Перевірено: {0}</value>
   </data>
@@ -2815,9 +2245,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   </data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve">
     <value>Знайдіть інші місця в цій грі.</value>
-  </data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve">
-    <value>Завантажити підмісця</value>
   </data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve">
     <value>Автор має дозволити пряме приєднання. Для деяких підмісць потрібен телепорт у грі.</value>
@@ -3051,12 +2478,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Під сторінкою</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Віртуальний дисплей 240 Гц</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Дублює головний екран, поки працює Roblox, і відновлює його після закриття Roblox. Фізичний екран зберігає власне обмеження частоти оновлення.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Мова оригіналу</value>
   </data>
@@ -3098,15 +2519,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Вперед</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>ГОЛОВНА</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>БІБЛІОТЕКА</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>НОВИНИ</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Перевірити оновлення</value>
@@ -3224,9 +2636,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Виберіть, що запускатиме кнопка Зберегти і запустити.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Перейдіть до будь-якої сторінки чи налаштування.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Пошук сторінок і налаштувань</value>
@@ -3657,9 +3066,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Завантажити ще</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Назад до наборів модів</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>   від </value>
   </data>
@@ -3671,9 +3077,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Застосувати в Мої моди</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Застосувати для Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Застосувати для Fleasion</value>
@@ -3696,14 +3099,8 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Мої моди</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Додати мод</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Оновити список</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Відкрити папку бібліотеки модів</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Пошук модів...</value>
@@ -3711,23 +3108,14 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Додати мод</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Інші дії з модом</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Відкрити бібліотеку</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>АБО</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Перетягніть мод, щоб змінити порядок застосування</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Увімкнути або вимкнути цей мод</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>   ID: </value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Переглянути цей набір модів</value>
@@ -3783,9 +3171,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Екран</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Колір екрана</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Насиченість</value>
   </data>
@@ -3800,9 +3185,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Від'ємне значення холодніше, додатне тепліше.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Згладжування та кадри</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Згладжування</value>
@@ -3843,15 +3225,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Перефарбовує екран, щоб кольори було легше розрізняти</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Протанопія (червоний/зелений)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Дейтеранопія (червоний/зелений)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Тританопія (синій/жовтий)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Сила</value>
   </data>
@@ -3860,9 +3233,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Показує, що бачать люди з дальтонізмом, замість корекції.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Інструменти в грі</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Годинник</value>
@@ -4194,12 +3564,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Очистити</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Керування ресурсами</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Безпечне планування та керування пам'яттю для Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Ліміт ЦП для Roblox</value>
   </data>
@@ -4211,12 +3575,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Пріоритет Roblox у фокусі</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Використання ресурсів у фоні</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Полегшувати Roblox і Voidstrap, коли вони неактивні</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Зменшувати ресурси, коли Roblox не у фокусі</value>
@@ -4337,12 +3695,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Як вікно гри Roblox заповнює екран</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Оверлеї приховано в ексклюзивному повноекранному режимі</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Курсор Windows і всі оверлеї приховано</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Потрібен XWayland у Linux</value>
@@ -4515,12 +3867,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Додати до Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Перемикач акаунтів</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Створюйте, зберігайте та перемикайте акаунти Roblox.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Переглянути нещодавно зіграні ігри.</value>
   </data>
@@ -4571,9 +3917,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Вхід у гру з браузера відкриває Roblox напряму, а під час запуску з Voidstrap він закривається одразу після старту Roblox. Оверлеї та всі інші функції Voidstrap у грі перестають працювати.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Екран і роздільність</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Визначити</value>
@@ -4962,9 +4305,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Повернути всі параметри до типових.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Файл налаштувань</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Заблокувати файл налаштувань</value>
   </data>
@@ -5129,30 +4469,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Останні новини Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Усі оголошення Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Переглянути всі новини</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Нове в каталозі</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Усі нові предмети в каталозі Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Показати більше</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Завантаження нових предметів каталогу...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Зараз нових предметів у каталозі немає.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Лімітований</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Продовжити гру</value>
@@ -5367,48 +4683,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Місце</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Перемикач акаунтів Roblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Ви ввійшли як</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Додати цей акаунт</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Вийти</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Пошук збережених акаунтів за іменем, нотаткою або ID користувача</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Імпорт за cookie</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Імпортувати акаунт за його cookie .ROBLOSECURITY</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Вставте повне значення .ROBLOSECURITY. Вставляйте лише власні cookie.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|WARNING: DO NOT SHARE THIS...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>ПОТОЧНИЙ</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Додати нотатку</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Перемкнути</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Копіювати ID користувача</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Видалити збережений акаунт</value>
-  </data>
   <data name="Ui.Misc.ClickToChangeThisColour" xml:space="preserve">
     <value>Натисніть, щоб змінити цей колір</value>
   </data>
@@ -5531,9 +4805,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Відкрити редактор</value>
-  </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Редагуйте в іншій програмі. Збереження там оновлює це вікно.</value>
   </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Запуск</value>
@@ -5679,17 +4950,11 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>РЕЙТИНГ</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Жанр</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Макс. гравців</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Відвідування</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Створено</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Оновлено</value>
@@ -5762,9 +5027,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Запустіть гру зараз або створіть ярлик на робочому столі</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Призначення</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Використовуйте place ID з URL гри Roblox.</value>
@@ -5997,9 +5259,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Пошук за назвою гри, автором або place ID...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Завантаження</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Встановлено</value>
   </data>
@@ -6024,9 +5283,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Доповнення</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, відкрити в розширеннях</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, відкрити в розширеннях</value>
   </data>
@@ -6044,33 +5300,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Перевірити файли</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Мої пресети</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Імпорт пресета</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Експорт цього пресета</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Імпорт ini ReShade</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Видалити вибраний пресет</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Назвіть цей вигляд, щоб зберегти його</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Вимкнути все</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Простий, але просунутий форк Corestrap.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Дякуємо, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Головні учасники</value>
@@ -6291,14 +5520,8 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Активно</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Розмір сервера</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Чат</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Чати</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Завантаження Ваших чатів</value>
@@ -6311,9 +5534,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Тут з'являтимуться нові оновлення й оголошення Voidstrap</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Читати далі</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Раніше</value>
@@ -6468,15 +5688,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Чернетка</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Додаткові сторінки, згруповані в розділі Ще на бічній панелі.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Редагувати власні ігрові налаштування Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Читайте новини, оновлення й дописи форуму Voidstrap.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Відомості про FFlags і функції.</value>
   </data>
@@ -6497,9 +5708,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Випуски, вихідний код і задачі.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Повідомити в резервній копії</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Застосувати з</value>
@@ -6536,15 +5744,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Завантажити CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Сортування:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Фільтр:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Вийшли: </value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Пошук досвідів</value>
@@ -6911,9 +6110,6 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Режим живого перетягування</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Перетягніть будь яку картку просто поверх вікна гри. Натисніть Esc або Готово після завершення.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Магнітна прив'язка</value>
   </data>
@@ -6986,9 +6182,6 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Приціл</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>Панель FrameGen</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Панелі дока</value>
   </data>
@@ -7021,9 +6214,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Край екрана для дока</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Виберіть звідки виїжджає док сесії: знизу чи зверху вікна гри.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Знизу</value>
@@ -7067,9 +6257,6 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Центральний проміжок</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Колір прицілу</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Горизонтальне зміщення</value>
   </data>
@@ -7078,18 +6265,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Центрувати приціл</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Показувати HUD генерації кадрів</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Відображає реальний FPS, згенеровані кадри та телеметрію рушія в грі.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Власна позиція HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Дозволяє розмістити блок телеметрії генерації кадрів у будь якому місці екрана.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Керуйте збереженими позиціями та закріпленням для кожного вікна з дока сесії.</value>
@@ -7460,17 +6635,11 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Інтерфейс Chrome</value>
-  </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
     <value>Студія Roblox</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Тверезий</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -7541,9 +6710,6 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Спеціальна клавіатура WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Виберіть спеціальний аудіофайл .wav для натискання клавіш</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Гучність звуку клавіатури</value>
   </data>
@@ -7564,9 +6730,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Спеціальна миша WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Виберіть спеціальний аудіофайл .wav для клацання мишею</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Гучність звуку миші</value>
@@ -7601,12 +6764,6 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Створюйте, налаштовуйте та редагуйте власні теми для накладення клавіш.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Тема та зовнішній вигляд</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Параметри дисплея та звуку</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Нова тема натискання клавіш</value>
   </data>
@@ -7615,81 +6772,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Елементи керування темою</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Необроблений JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Застосувати Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Кольори та пензлі</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Фон клавіш (за замовчуванням)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Фон клавіш (натиснута)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Ключовий колір тексту (за замовчуванням)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Колір тексту клавіш (натиснута)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Колір лічильника CPS (за замовчуванням)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Колір лічильника CPS (натиснуто)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Колір межі клавіш</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Колір сяйва / акценту</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Геометрія та світіння</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Геометрія</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Товщина кордону</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Радіус кута</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Радіус світіння</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Непрозорість світіння</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Ефекти та типографіка</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Задник скло / акрил</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Натисніть Сквош Scale</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Сімейство шрифтів</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Товщина шрифту</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Інтерактивний попередній перегляд</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Натисніть будь-яку клавішу або скористайтеся тестовою послідовністю, щоб переглянути анімацію та звук</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Послідовність випробувань</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Повернути</value>
@@ -7702,9 +6784,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Використовуйте системний акцент</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>АКЦЕНТ</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Назва теми не може бути пустою.</value>
@@ -7733,23 +6812,8 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Тема з такою назвою вже існує або назва недійсна.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Користувацькі зображення</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Ключове фонове зображення</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Зображення натиснутої клавіші</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Розтягування зображення</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Непрозорість зображення</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Код формату</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Додати файл зображення</value>
@@ -7757,59 +6821,14 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Відкрити папку</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Вставити фрагмент</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>ясно</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Дійсний код JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Синтаксична помилка</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Код теми</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Налаштування клавіш</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Клавіатура</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Зображення клавіші</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Зображення натиснутої клавіші</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Ширина</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Висота</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Радіус кута</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Спеціальна мітка</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Приховати мітку</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Мова</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Код успішно проаналізовано</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Синтаксична помилка в коді</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Застосувати код</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>Вийшов RiShade V2!</value>
@@ -7831,42 +6850,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Відкрити в Розширеннях</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Використовує NVIDIA DLSS на відеокартах RTX. Перше завантаження близько 170 МБ.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Завантаження файлів DLSS, це може тривати хвилину...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS встановлено. Він завантажиться під час наступного запуску RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS видалено.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>Не вдалося змінити DLSS: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>Для DLSS потрібна відеокарта NVIDIA RTX.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Середовище запуску Roblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Виберіть, як Voidstrap запускає Roblox у Linux. Ви можете перемкнутися будь-коли в меню версії Roblox.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober і Vinegar (рекомендовано)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober запускає версію Roblox для Android, а Vinegar запускає Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary запускає версії Roblox і Roblox Studio для macOS. Він новий і поки експериментальний.</value>
@@ -8020,14 +7003,8 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Не вдалося створити файл для підтримки: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>ПРИВАТНІ СЕРВЕРИ</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Приватні сервери</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Усі приватні сервери, якими Ви володієте або куди Вас запросили, за іграми.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Завантаження Ваших приватних серверів</value>
@@ -8076,26 +7053,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Сервери: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Модель глибини ШІ</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Завантаження моделі глибини: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Модель глибини готова. Її буде використано під час наступного запуску Roblox.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Не вдалося завантажити модель глибини: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Увімкнути RiDepth для RiShade? Це модель глибини на основі ШІ, створена для Roblox, і ефекти, яким потрібна глибина, як-от ambient occlusion, глибина різкості та віддзеркалення, виглядають із нею набагато краще.
-
-Розмір завантаження {0} МБ. Якщо Ви відмовитеся, буде використано вбудовану оцінку. Ви можете змінити це пізніше на сторінці RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Використовує RiDepth для точніших ефектів глибини. Застосовується під час наступного запуску Roblox.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Звук</value>
@@ -8271,9 +7228,6 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Плагіни Studio|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Назад до плагінів</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Відкрити в Creator Store</value>
   </data>
@@ -8294,21 +7248,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Розгорнути</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Пресет</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>У папці пресетів RiShade немає пресетів.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Пресет застосовано.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Пресет збережено. Його буде застосовано під час наступного запуску RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Не вдалося вибрати цей пресет.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Менеджер облікових записів</value>
@@ -8487,20 +7426,11 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Немає встановлених карт</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Клавіша оверлея</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Відкриває та закриває меню ReShade під час гри. Натисніть на поле, а потім натисніть клавішу.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Натисніть клавішу, Esc скасовує</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} вже використовується іншою програмою.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Збережено, меню ReShade тепер відкривається клавішею {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Опублікувати плагін</value>
@@ -8613,12 +7543,6 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Не вдалося опублікувати: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>«Контролюючи свої заздрощі, Ви розумієте, що чуже світло не затьмарює Ваше».</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Міямото Мусасі</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Заміна значків</value>
   </data>
@@ -8667,35 +7591,11 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Готово</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Ваша відеокарта надто слабка для плавної роботи RiShade. Увімкнути режим продуктивності ReShade? Ефекти працюватимуть швидше, а вимкнути його можна будь-коли в оверлеї ReShade.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Підключити ШІ</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Дозволити будь-якому застосунку ШІ з підтримкою MCP читати й редагувати це в реальному часі</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Підключіть будь-який застосунок ШІ з підтримкою MCP, наприклад Cursor, VS Code, Windsurf або LM Studio, щоб він міг читати й редагувати редактори Voidstrap у реальному часі.
-
-Додайте цей сервер до налаштувань MCP у Вашому застосунку ШІ:
-
-{0}
-
-Тримайте Voidstrap і редактор відкритими, поки ШІ працює. Його зміни одразу відображаються в попередньому перегляді й записуються на диск лише після збереження.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Підключіть будь-який застосунок ШІ з підтримкою MCP, наприклад Cursor, VS Code, Windsurf або LM Studio, щоб він міг читати й редагувати редактори Voidstrap у реальному часі.
-
-Додайте цей сервер до налаштувань MCP у Вашому застосунку ШІ (уже скопійовано до буфера обміну):
-
-{0}
-
-Тримайте Voidstrap і редактор відкритими, поки ШІ працює. Його зміни одразу відображаються в попередньому перегляді й записуються на диск лише після збереження.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Підключити до {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Виберіть застосунок ШІ для підключення до Voidstrap</value>
@@ -8908,9 +7808,6 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Встановлені моди</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Цей мод увімкнено, але він не завантажився. Перегляньте проблеми нижче.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Нещодавні проблеми</value>
   </data>
@@ -8982,9 +7879,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Збережено {0}/{1}, моди перезавантажено.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Незбережені зміни</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Активні панелі модів</value>
@@ -9080,9 +7974,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Немає модів, що відповідають запиту.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>автор @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Встановити</value>
@@ -9249,9 +8140,6 @@ Voidstrap перед встановленням звіряє кожен файл
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Сайти, до яких звертається</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Файли</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Увімкнути</value>
   </data>
@@ -9267,104 +8155,8 @@ Voidstrap перед встановленням звіряє кожен файл
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Використовує Ваш обліковий запис Roblox (лише читання, вхід не бачить)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Вихідний код Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Кожен вихідний файл Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Переглядайте кожну папку та файл вихідного коду Voidstrap. Зміни зберігаються як копія в папці даних Voidstrap, запущена програма ніколи не змінюється і не аварійно завершує роботу через редагування, а копії експортуються разом, коли ви забажаєте їх зібрати.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Пошук імен файлів і коду</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Пошук</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Огляд файлів</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Експортувати все</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Записати повне дерево коду з вашими змінами у вибрану папку</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Зберегти копію</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Скинути до оригіналу</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Виберіть файл ліворуч, щоб прочитати його</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Ця збірка не містить списку вихідних файлів, виконайте повну збірку Voidstrap і спробуйте знову</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Список вихідних файлів недоступний у цій збірці</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Збережено відредаговану копію</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} файлів із коду Voidstrap, {1} збережених відредагованих копій</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Не вдалося прочитати файл: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} символів{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, оригінал із цієї збірки</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, відображається ваша змінена копія</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0}  збережено як змінену копію, для запуску цієї зміни потрібна повторна збірка</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Запущена програма продовжує використовувати власний код. Експортуйте все та зберіть експортовану папку, щоб запустити свої зміни.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Скинути {0} до оригінального файлу з цієї збірки?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Введіть принаймні 2 символи для пошуку</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} збігів для {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Не вдалося виконати пошук: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Виберіть папку для експорту вихідного коду Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Експортовано {0} файлів до {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Експортовано {0} файлів. Відкрити папку зараз?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Не вдалося експортувати вихідний код: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Не вдалося відкрити папку: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Не вдалося зберегти копію: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Код програми</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Перегляд і редагування кожного вихідного файлу Voidstrap безпосередньо в програмі</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Цей мод замінює файли, які також замінюються іншими ввімкненими модами:
@@ -9385,26 +8177,11 @@ Voidstrap перед встановленням звіряє кожен файл
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Код модів Voidstrap</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Усі файли модів Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Переглядайте та редагуйте код кожного встановленого мода Voidstrap. Збережені зміни одразу перезавантажують мод.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>Файлів: {0}, модів: {1}</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Моди Voidstrap ще не встановлено</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Код модів</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Переглядайте та редагуйте код Ваших модів Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} збережено, мод перезавантажується</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Файл</value>
@@ -9530,9 +8307,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Вимірювач швидкості кліків</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Анімоване сяйво</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Створити ярлик на робочому столі</value>
   </data>
@@ -9547,9 +8321,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Копіювати посилання на гру</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Ярлик</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Керувати</value>
@@ -9956,9 +8727,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Показує у Вашому профілі Discord, скільки гравців на Вашому сервері.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Замінюйте текстури, звуки, моделі та інші файли гри своїми.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Імпорт ZIP</value>
   </data>
@@ -9967,9 +8735,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Додайте мод або імпортуйте мод із папками content, ExtraContent чи PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Моди вище в списку мають пріоритет. Перетягніть мод, щоб змінити порядок.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Застосовується до</value>
@@ -10384,12 +9149,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Відтворення або пауза</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Показувати новини гри під час відкриття</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Автоматично відкриває панель новин гри, коли відкривається оверлей.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Музичний острів</value>
   </data>
@@ -10629,9 +9388,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Відкривати Voidstrap знову після закриття Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Коли Ви закриваєте Roblox, Voidstrap повертається на Головну сторінку замість виходу.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Ліцензія GNU GPL 3.0</value>
@@ -10975,30 +9731,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Інтеграції</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Покажіть свою активність Roblox у Discord. Ніколи не входьте в Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Показати назву досвіду</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Відображайте поточний досвід у своєму статусі.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Показати час, що минув</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Відображення тривалості сеансу.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Кнопка приєднатися</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Дозвольте друзям приєднатися до вашого поточного досвіду.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Підтримка від утечі</value>
   </data>
@@ -11097,9 +9829,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>негайно</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Запускає клієнт Android Roblox на Linux x86_64 і ARM64 через Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap не вдалося завершити встановлення в цьому місці.{0}
@@ -11560,11 +10289,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade використовує свій конвеєр шейдерів Vulkan у Mocktail, не змінюючи шейдери Roblox. Sober не підтримується.
-
-Увімкнути RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade запускає офіційний ReShade як оверлей поверх Roblox. Він ніколи нічого не впроваджує в клієнт Roblox.
 
 Увімкнути RiShade?</value>
   </data>
@@ -12177,9 +10901,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Розблоковано на {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>І ми не можемо забути ваших друзів: тих, до яких ви приєдналися, і тих, які приєдналися до вас.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ВАШ РОБЛОКС</value>
   </data>
@@ -12188,12 +10909,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Бережіть їх. Вечірка з ними. Приєднуйтеся до них без хедз-апу.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>ПОРУЧНИК</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Лише двоє друзів, які відчувають пік командної роботи.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Грає {0}</value>
@@ -12212,12 +10927,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} повідомлення</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} чат</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>Чати {0}</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>СТИЛЬ АВАТАР</value>

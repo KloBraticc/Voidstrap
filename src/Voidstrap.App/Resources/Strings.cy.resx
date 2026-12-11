@@ -125,17 +125,8 @@
 
 ByddWindows yn gofyn ichi gadarnhau dileu'r dystysgrif nesaf. Cliciwch Ydw i orffen y glanhau fel bodRoblox yn rhedeg fel arfer.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Nid oeddVoidstrap yn gallu diweddaru'n awtomatig i fersiwn {0}. Diweddarwch ef â llaw trwy ei lawrlwytho a'i redeg o'r wefan.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>MaeRoblox yn rhedeg ar hyn o bryd, a bydd lansio enghraifft arall yn ei gau. Ydych chi'n siŵr eich bod am barhau i lansio?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Efallai bodRoblox i lawr ar hyn o bryd. Gweler {0} am ragor o wybodaeth.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Ni ellid gwneud cysylltiad, sy'n debygol o ddangos cysylltiad rhyngrwyd gwael neu floc wal dân. Os yw'ch cysylltiad yn iawn, sicrhewch nad yw'ch gwrthfeirws yn rhwystro Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Rhaid i chi osod Voidstrap yn gyntaf cyn dadosod.</value>
@@ -152,21 +143,9 @@ ByddWindows yn gofyn ichi gadarnhau dileu'r dystysgrif nesaf. Cliciwch Ydw i orf
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Yn cysylltu â Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Gosod {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Wrth osod WebView2, arhoswch...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Yn dechrau {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Wrthi'n uwchraddio {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Cael y Voidstrapdiweddaraf ...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Aros am achosion eraill...</value>
@@ -186,14 +165,8 @@ ByddWindows yn gofyn ichi gadarnhau dileu'r dystysgrif nesaf. Cliciwch Ydw i orf
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Gwag</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Rhedeg ar gêm benodol</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ID gêm</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Cau'n awtomatig pan fydd y gêm yn cau</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Syml</value>
@@ -218,9 +191,6 @@ ByddWindows yn gofyn ichi gadarnhau dileu'r dystysgrif nesaf. Cliciwch Ydw i orf
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Nid yw fersiwn{0} {1} yn cael ei gefnogi mwyach</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Nid yw fersiwn{0} {1} yn cael ei gydnabod</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>Ni all{0} gael plentyn o {1}</value>
@@ -337,9 +307,6 @@ ByddWindows yn gofyn ichi gadarnhau dileu'r dystysgrif nesaf. Cliciwch Ydw i orf
     <value>Wedi methu gosod bootstrapper personol: {0}.
  Rhagosodol i Rhugl.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Dim thema wedi'i haddasu wedi'i dewis.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Ailenwi</value>
   </data>
@@ -399,9 +366,6 @@ ByddWindows yn gofyn ichi gadarnhau dileu'r dystysgrif nesaf. Cliciwch Ydw i orf
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Agor ffeil log</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Amrywiol</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Enw</value>
   </data>
@@ -448,10 +412,6 @@ ByddWindows yn gofyn ichi gadarnhau dileu'r dystysgrif nesaf. Cliciwch Ydw i orf
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Lleoliad</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Lleoliad: {0}
-Cliciwch am fwy o wybodaeth</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Wedi'i gysylltu â gweinydd cyhoeddus</value>
   </data>
@@ -467,23 +427,11 @@ Cliciwch am fwy o wybodaeth</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Lle {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Rhowch {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Sganio gweinyddion{0}</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Adnewyddu</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Llwytho mwy o weinyddion</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Cuddio gweinyddwyr llawn</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Chwilio dinas, gwlad neu ID gweinydd</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Rhan fwyaf o chwaraewyr</value>
@@ -496,9 +444,6 @@ Cliciwch am fwy o wybodaeth</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Ymuno</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Cyfredol</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Wrthi'n llwytho gweinyddion cyhoeddus</value>
@@ -524,29 +469,8 @@ Cliciwch am fwy o wybodaeth</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>Chwaraewyr{0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Anhysbys</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Gêm orau</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Gêm orau</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Wedi'i rwystro</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Am {0} ms oddi wrthych</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Wedi lleoli gweinyddwyr {0} hyd yn hyn</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} o weinyddion {1} wedi'u lleoli</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Eich symud i {0}</value>
@@ -590,9 +514,6 @@ Cliciwch am fwy o wybodaeth</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Rydych chi yma</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Porwr gêm</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Parhau</value>
   </data>
@@ -601,9 +522,6 @@ Cliciwch am fwy o wybodaeth</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Chwiliwch</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Chwilio gemau Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Llwytho gemau</value>
@@ -614,20 +532,11 @@ Cliciwch am fwy o wybodaeth</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Dim hoff gemau wedi'u harbed</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Chwiliwch am gêm Roblox yn ôl enw</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Ni ddarganfuwyd unrhyw gemau ar gyfer {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Methu llwytho gemau</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} yn chwarae</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Ymuno</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Ychwanegu Fast Flag</value>
@@ -856,17 +765,11 @@ Hoffech chi uwchraddio eich fersiwn sydd wedi'i gosod ar hyn o bryd?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>MaeVoidstrap eisoes yn rhedeg</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Gallwch chi wneud iddo edrych yn wahanol, yn retro, neu hyd yn oed yn union fel Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Ffurfweddu opsiynau amrywiol eraill y gellir eu haddasu.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Addasu</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Rhaid iddo fod yn ffeil .ico aml-maint gyda meintiau 16px i 128px. Gosod Icon fel 'Custom' i'w ddefnyddio.</value>
@@ -891,12 +794,6 @@ Hoffech chi uwchraddio eich fersiwn sydd wedi'i gosod ar hyn o bryd?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Eicon</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Rhagolwg</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Dewiswch sut y dylai edrych. Nid yw thema dywyll yn berthnasol i Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Arddull</value>
@@ -925,9 +822,6 @@ Hoffech chi uwchraddio eich fersiwn sydd wedi'i gosod ar hyn o bryd?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Gorfodi ailosod Roblox</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Ychwanegu newydd</value>
   </data>
@@ -936,13 +830,6 @@ Hoffech chi uwchraddio eich fersiwn sydd wedi'i gosod ar hyn o bryd?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Yn ol</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Gall camddefnyddio hyn arwain at ansefydlogrwydd neu bethau annisgwyl yn digwydd.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Defnyddiwch yn ofalus.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Mae gan rai o'r baneri rydych chi'n ceisio eu mewnforio werthoedd penodol yn barod. Hoffech chi drosysgrifo eu gwerthoedd cyfredol gyda'r rhai a ddiffinnir yn y mewnforio?
@@ -954,14 +841,8 @@ Mae yna ddiffiniadau baner sy'n gwrthdaro {0} :
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Dileu a ddewiswyd</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Rheoli eich Fast Flagseich hun. Cliciwch ddwywaith ar golofn i'w golygu.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Allforio JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Nid yw'r cofnod ar gyfer '{0}' yn ddilys gan mai dim ond llythrennau, rhifau a thanlinellau y gall yr enw eu cynnwys</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Nid yw'n ymddangos bod yr JSON a roesoch yn ddilys. Gwiriwch ef ddwywaith a rhowch gynnig arall arni.
@@ -970,25 +851,14 @@ Mwy o wybodaeth:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Nid yw'r cofnod ar gyfer '{0}' yn ddilys gan fod rhaid i'r enw ddechrau gyda FFlag, DFInt, ac ati</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Wedi'i gopïo i'r clipfwrdd.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Mae'n ymddangos eich bod yn mewnforio cyfluniad mawr iawn. Dim ond ffurfweddau rydych chi'n eu deall yn iawn y dylech chi fod yn mewnforio. PEIDIWCH â gludo cyfluniadau a wneir gan bobl eraill yn ddall. Os byddwch chi'n parhau, mae'n debygol iawn y byddwch chi'n wynebu problemau sefydlogrwydd ac yn dod ar draws newidiadau annisgwyl.
-
-Ydych chi'n siŵr eich bod am barhau?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Chwiliwch</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Dangos baneri rhagosodedig</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>GolygyddFast Flag</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Ewch yn ôl</value>
@@ -1007,46 +877,11 @@ PEIDIWCH â defnyddio hwn i fewnforio "rhestrau baner" mawr a wneir gan bobl era
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Rheoli sut mae paramedrau a nodweddion injan Roblox penodol wedi'u ffurfweddu.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Rheoli eich Fast Flagseich hun. Defnyddiwch yn ofalus.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Dysgwch fwy am Fast Flags, beth mae'r rhagosodiadau hyn yn ei wneud, a sut i'w defnyddio.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Mae sgrin lawn unigrywDirect3D gan ddefnyddio Alt + Enter wedi'i galluogi yn ddiofyn.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Fersiwn dewislen dianc a ffefrir</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>MaeRoblox yn lleihau eich ansawdd rendro yn dibynnu ar sut mae eich arddangosfa wedi'i graddio yn Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Cadw ansawdd rendro gyda graddio arddangos</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Gosodwch i 0 ar gyfer rhagosodiadau os ydych chi am ddefnyddio datgloydd ffrâm brodorol Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Terfyn ffrâm</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Wedi'i gyfuno â [llwybrau byr bysellfwrdd]({0}). ID mewnbwn grŵp rydych chi ynddo.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Cuddio GUIs</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Bydd yr un a ddewisir yn cael ei alluogi ym mhob gêm. [Byddwch yn ofalus, gall achosi problemau goleuo!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Y dechnoleg goleuo a ffefrir</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Modd rendro</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Bydd dewis 'Na' yn anwybyddu'r rhybudd hwn ac yn parhau â'r gosodiad.</value>
     <value>Gweler y wybodaeth am reoli a chreu mods.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Dewiswch ffont...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Gellir addasu maint y ffont yn y tab Gosodiadau Engine.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Nid yw'n ymddangos bod y ffeil rydych chi wedi'i dewis yn ffeil ffont ddilys.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Dileu ffont cymhwysol</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Defnyddiwch ffont personol</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Rheoli mods Roblox personol yma.</value>
   </data>
@@ -1249,26 +1069,11 @@ Efallai na fydd rhai testun yn cael ei gyfieithu i'r iaith a ffafrir.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Cyfieithwch y rhyngwyneb Voidstrap cyfan i unrhyw iaith. Defnyddir cyfieithiadau brodorol yn gyntaf, a chyfieithir y testun sy'n weddill yn fyw.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Cyfieithu'n Awtomatig Discord RPCs</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Cyfieithu testun Discord Rich Presence yn awtomatig gan ddefnyddio'r iaith a ddewiswyd.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Caniatáu defnyddio ieithoedd Roblox nad ydynt yn cael eu cynnal</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Dim ond yn berthnasol i gemau a lansiwyd o wefan Roblox .</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + UI Newydd)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Rendro a Graffeg</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Rhyngwyneb Defnyddiwr a Chynllun</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Caniatáu i Voidstrap reoli Fast Flags</value>
@@ -1278,15 +1083,6 @@ Efallai na fydd rhai testun yn cael ei gyfieithu i'r iaith a ffafrir.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Ansawdd gwrth-aliasing (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Analluogi effeithiau ôl-brosesu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Analluogi bar teitl sgrin lawn</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Ei atal rhag dangos pryd bynnag y byddwch yn symud eich llygoden i frig y sgrin.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Ansawdd gwead</value>
@@ -1303,41 +1099,12 @@ Efallai na fydd rhai testun yn cael ei gyfieithu i'r iaith a ffafrir.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Lefel 3 (Uchaf)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Analluogi cysgodion chwaraewr</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Maint y ffont</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Y gwerth diofyn yw 1. Addaswch os ydych chi'n defnyddio ffont wedi'i deilwra.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Analluogi gweadau tir</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Analluogi mudiant glaswellt</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Nid ywVoidstrap yn gallu lawrlwytho Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Ni ellir lawrlwythoRoblox ar hyn o bryd. Darllenwch y dudalen gymorth ganlynol am ragor o wybodaeth: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Mewnforio o ffeil</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>FfeiliauJSON, TXT, a Markdown</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Nid yw'r cofnod ar gyfer '{0}' yn ddilys gan fod rhaid i'r gwerth fod yn boolean (naill ai 'Gwir' neu 'Anghywir')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Nid yw'r cofnod ar gyfer '{0}' yn ddilys gan fod yn rhaid i'r gwerth fod yn rhif</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Ni fydd ffeil log yn cael ei ysgrifennu ar gyfer y lansiad hwn oherwydd nid yw Voidstrap yn gallu ysgrifennu i'r ffolder yn '{0}'</value>
@@ -1350,9 +1117,6 @@ Efallai na fydd rhai testun yn cael ei gyfieithu i'r iaith a ffafrir.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>System ddiofyn</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Nid yw'r cofnod ar gyfer '{0}' yn ddilys gan nad yw'r hidlydd lle wedi'i fformatio'n gywir.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>GosodwrVoidstrap</value>
@@ -1378,12 +1142,6 @@ Efallai na fydd rhai testun yn cael ei gyfieithu i'r iaith a ffafrir.</value>
 
 Bydd y broses osod hon yn gyflym ac yn syml, a byddwch yn gallu ffurfweddu unrhyw un o osodiadau Voidstrapar ôl ei osod.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Cliciwch 'Nesaf' i barhau.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Rydych yn ceisio gosod fersiwn {0} o Voidstrap, ond y fersiwn diweddaraf sydd ar gael yw {1}. Hoffech chi ei lawrlwytho?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Dewiswch ble i osod</value>
@@ -1444,18 +1202,6 @@ Bydd unrhyw beth sy'n cael ei gloi neu sy'n cael ei ddefnyddio yn cael ei lanhau
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Lansio Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Ffurfweddu gosodiadau</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Cael problem?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Gweler y Wiki am help</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Ar hyn o bryd nid oes gennych yr amser rhedeg WebView2 wedi'i osod. Ni fydd rhai nodweddion Roblox yn gweithio'n iawn hebddo, fel yr app bwrdd gwaith. Hoffech chi ei lawrlwytho nawr?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Nid oeddVoidstrap yn gallu creu llwybrau byr ar gyfer y ddewislen Penbwrdd a Chychwyn. Ceisiwch eu creu yn nes ymlaen trwy'r gosodiadau.</value>
   </data>
@@ -1464,9 +1210,6 @@ Bydd unrhyw beth sy'n cael ei gloi neu sy'n cael ei ddefnyddio yn cael ei lanhau
 
 Os na, rhowch wybod am yr eithriad hwn i gynhalwyr y fforc hwn. PEIDIWCH â rhoi gwybod i faterion GitHub Voidstrap am hyn, gan mai adeilad answyddogol yw hwn.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Mae'r rhain yn llwybrau byr cyffredinol sy'n dod â dewislen lansio aml-ddewis i fyny. Gellir creu llwybrau byr ar gyfer swyddogaethau penodol yn ddiweddarach yn y gosodiadau.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Ffurfweddu sut y gellir lansio Voidstrap yn rhwydd.</value>
@@ -1508,9 +1251,6 @@ Os na, rhowch wybod am yr eithriad hwn i gynhalwyr y fforc hwn. PEIDIWCH â rhoi
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Cyfieithwyr</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Mae gennych newidiadau heb eu cadw. Ydych chi'n siŵr eich bod am gau heb arbed?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Mae'r fersiwn o Voidstrap rydych chi wedi'i lansio yn hŷn na'r fersiwn rydych chi wedi'i osod ar hyn o bryd.
 Gall problemau godi ac efallai y bydd eich gosodiadau'n cael eu newid. Argymhellir ailosod.
@@ -1518,14 +1258,6 @@ Ydych chi'n siŵr eich bod am barhau?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>MethoddRoblox â lansio.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>MaeRoblox wedi damwain.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>I gael gwybodaeth am pam y gallai hyn fod yn digwydd a sut y gellir datrys hyn, darllenwch [yr erthygl gymorth hon]({0}).
-
-Gwiriwch a yw Roblox yn gweithio gyda [y lansiwr gwreiddiol] ({1}). Os nad yw, yna nid yw hwn yn fater Voidstrap . Os ydyw, yna cyfeiriwch at yr erthygl gymorth.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Methu llwytho data oherwydd gwall rhwydwaith.</value>
@@ -1536,39 +1268,17 @@ Gwiriwch a yw Roblox yn gweithio gyda [y lansiwr gwreiddiol] ({1}). Os nad yw, y
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>CefnogwyrVoidstrap</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Dyma'r bobl sydd wedi cefnogi Voidstrap trwy Ko-fi. Diolch enfawr i bawb yma!
-Mae pob person yma yn cael ei raddio yn ôl eu haddewid cyffredinol.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Nid oedd modd llwytho eich Gosodiadau. Maent wedi cael eu hailosod i'r ffurfweddiad diofyn.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Nid oedd modd llwytho eich Fast Flags . Maent wedi cael eu hailosod i'r ffurfweddiad diofyn.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Hanes gêm</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Ailymuno</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Ni fydd eich gêm gyfredol yn dangos ar eich presenoldeb Discord oherwydd bod gwall wedi digwydd wrth lwytho gwybodaeth y gêm.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Eich 5 diwrnod olaf o hanes gêm. Mae'n bosibl na fydd rhai gweinyddion ar gael mwyach.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Nid oedd modd cwestiynu lleoliad y gweinydd. Efallai eich bod yn ymuno â gemau yn rhy gyflym.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Ceisiwch eto yn nes ymlaen.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Ar gyfer y lansiad hwn, ni fydd Roblox yn cael ei wirio am uwchraddiadau, ac ni fydd newidiadau i mods yn cael eu cymhwyso.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Oherwydd bod angen gosod neu uwchraddio Roblox , ni all Voidstrap barhau.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>MaeVoidstrap wedi'i osod yn y lleoliad hwn o'r blaen ac mae'n dal i fod yn bresennol, fodd bynnag ni all y gosodwr drosysgrifo'r hen weithredadwy. 
@@ -1611,24 +1321,6 @@ Dilëwch Voidstrap.exe â llaw o'r lleoliad gosod neu ceisiwch ailgychwyn eich s
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Nid ywVoidstrap yn gallu ysgrifennu at y Gofrestrfa Windows . Mae gwrthfeirws yn debygol o ymyrryd ac achosi problemau. Gwiriwch i wneud yn siŵr nad oes unrhyw beth a fyddai'n cyfyngu ar weithrediadVoidstrap .</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Yn fisol</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Untro</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Ffurfweddu opsiynau sy'n ymwneud ag ymddygiad Voidstrapei hun.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Galluogi anfon dadansoddeg i Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Mae'n ddienw a dim byd drwg, addewid. I gael cipolwg ar yr hyn y mae Voidstrap yn ei gasglu a pham, gweler [polisi preifatrwydd] Voidstrap ({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Dadansoddeg</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Ailosod popeth i ragosodiadau</value>
   </data>
@@ -1653,10 +1345,6 @@ Hoffech chi alluogi modd prawf?</value>
     <value>Gosod</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Ymunwch â'n gweinydd anghytgord</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Eiconau</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Hoffech chi alluogi modd prawf?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag Copïau Wrth Gefn</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Cadw a llwytho copïau wrth gefn baner cyflym.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>GolygyddFast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Cadw baneri cyfredol</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>Copïau wrth gefn FFlag</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Llwyth</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Canslo uwchraddio Roblox .</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Cefnogaeth Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>I gael y perfformiad gorau posibl, mae angen cerdyn graffeg â chymorth.
-Mae'r nodwedd hon yn hanfodol er mwyn i arlliwwyr weithio'n iawn.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Sianel</value>
@@ -1707,12 +1373,6 @@ Mae'r nodwedd hon yn hanfodol er mwyn i arlliwwyr weithio'n iawn.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Custom</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>CeisioddVoidstrap uwchraddio Roblox ond ni all oherwydd bod ffeiliau Roblox yn dal i gael eu defnyddio.
-
-Caewch unrhyw raglenni a allai fod yn defnyddio ffeiliau Roblox , ac ail-lansio.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Archif zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Caewch unrhyw raglenni a allai fod yn defnyddio ffeiliau Roblox , ac ail-lansio.
     <value>Allforio</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Allforio data diagnostig</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Casglwch wybodaeth y gellir ei lanlwytho ar-lein i ddatrys problem sydd gennych.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>CyfluniadVoidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Pob log Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Mae rhywbeth yn debygol o atal Voidstrap rhag cysylltu â'r rhyngrwyd.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Daeth y cysylltiad i ben, a allai ddangos cysylltiad rhyngrwyd gwael neu floc wal dân.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Newid gosodiadau lleoli a gosod ar gyfer Roblox &amp; Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Sianel</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Dewiswch sianel lleoli. Peidiwch â newid oni bai eich bod chi'n gwybod beth rydych chi'n ei wneud.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Fersiwn</value>
@@ -1756,146 +1390,14 @@ Caewch unrhyw raglenni a allai fod yn defnyddio ffeiliau Roblox , ac ail-lansio.
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>Canllaw Fersiwn</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>UwchraddioRoblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Pan fydd cleient Roblox anabl, ni fydd yn uwchraddio i fersiwn mwy diweddar.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Wrthi'n llwytho i lawr</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Statws llwytho i lawr Bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Newid llinyn llwytho i lawr. {0} yw enw'r pecyn, {1} yw maint pecynnau wedi'u llwytho i lawr a {2} yw cyfanswm maint y pecynnau.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Analluogi telemetreg Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Sylwch nad yw hyn ond yn analluogi rhywfaint o delemetreg Roblox .</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Rhaglwyth</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Yn Rhaglwytho'r rhan fwyaf o Weadau a Ffontiau (Rhybudd: Gall Gynyddu Amser Llwytho!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Dillad haenog</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Atal dillad haenog rhag rendrad ar avatars chwaraewyr eraill.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Modd Tywyll</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Yn actifadu mynediad cynnar roblox DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetreg</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Modd Tywyll</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Rhaglwyth</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Haenog</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>UI Chrome</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Pan fydd Roblox yn anabl bydd yn defnyddio hen far uchaf.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Clirio Fflagiau Cyfredol</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Mae'r sianel hon wedi dyddio, ac mae'n debygol nad yw'n cael ei diweddaru mwyach. Defnyddiwch sianel arall.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Mae'r sianel rydych arni ar hyn o bryd ({0}) wedi dyddio, ac mae'n ymddangos nad yw'n derbyn diweddariadau mwyach.\n
-Hoffech chi newid i'r sianel rhagosodedig ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Gweithred newid sianel yn awtomatig</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Efallai y byddRoblox neu Voidstrap yn ceisio newid eich sianel ddewisol.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Newid yn awtomatig</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Bob amser yn brydlon</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Peidiwch byth â newid</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Dadfygio</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>DewislenRoblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Debloat ddewislen Roblox gyda toglau arferiad</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Defnydd</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR togl</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Botwm adborth</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Dewisydd iaith</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Botwm Haptics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Cap ffrâm</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Cyfieithiad sgwrs</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Caniatáu i analluogi togl modd VR.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Yn cuddio'r botwm ar gyfer cyflwyno adborth ar ansawdd cyfieithu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Yn analluogi nodweddion adborth haptig, megis dirgryniadau ar gyfer rheolwyr.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>MaeRoblox yn ceisio gosod eich sianel i {0}, fodd bynnag y sianel sydd orau gennych ar hyn o bryd yw {1}.
-
-Hoffech chi newid eich sianel ddewisol i {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Yn tynnu rhagosodiadau FPS o'r ddewislen.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Caniatáu i chwaraewyr analluogi cyfieithu rhyngwyneb.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Yn analluogi cyfieithu awtomatig o negeseuon sgwrsio.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Cyflwr baner</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Dangos gwerthoedd baneri penodedig yn ystod amser rhedeg. Mae pob baner wedi'i gwahanu gan goma.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Stiwdio</value>
@@ -1921,20 +1423,8 @@ Hoffech chi newid eich sianel ddewisol i {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Amser</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>hash fersiwn</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Gorfodi Voidstrap i lawrlwytho fersiwn o hash penodol. Peidiwch â newid os nad oes gennych unrhyw syniad beth mae hyn yn ei wneud.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Cadw a Lansio</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Dadansoddiad ping</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Yn anfon gwybodaeth ping fanwl i'r consol Roblox .</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Wedi methu lansio oherwydd cleient coll.
@@ -1943,26 +1433,8 @@ Galluogwch uwchraddiadau Roblox .</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Logiau chwaraewr</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Nid yw'r sianel benodol yn bodoli neu mae'n breifat</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Mae'r sianel rydych chi arni ar hyn o bryd ({0}) bellach wedi'i chyfyngu rhag defnydd cyhoeddus. Byddwch nawr ar y sianel ddiofyn ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Wrth nôl y wybodaeth ddiweddaraf am y lleoliad, arhoswch...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Neges</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Logiau neges</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Yn dangos negeseuon a anfonwyd yn ddiweddar gan chwaraewyr.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Mae angen cefnogaeth Bloxshade ar gyfer shaders.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Diolch am ddefnyddio Bloxshade gyda Voidstrap</value>
@@ -1991,12 +1463,6 @@ Galluogwch uwchraddiadau Roblox .</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Diweddariadau a chyhoeddiadau diweddaraf</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Wrthi'n llwytho newyddion...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Manylion Newyddion</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Galluogwch uwchraddiadau Roblox .</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Anabl</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Mae defnyddio Sober rhagosodedig yn gadael gosodiad o dan reolaeth Sober . Mae dileu gwrthwneud yn adfer y gwerth y gwnaeth Voidstrap ei ategu.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Gorffen rhediad cyntaf Sobercyn gosod gwrthwneud, yna cau Sobercyn eu newid. Mae'r newidiadau a gadwyd yn berthnasol y tro nesaf y bydd Soberyn dechrau.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesiwn a gweithgaredd</value>
@@ -2038,18 +1498,6 @@ Galluogwch uwchraddiadau Roblox .</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Yn cau Sober ar ôl gadael profiad.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Yn gadael i Sober gyhoeddi gweithgaredd gêm trwy Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Botwm ymunoDiscord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Yn gadael i Sober gynnwys botwm ymuno yn Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Integreiddio GameMode</value>
@@ -2083,12 +1531,6 @@ Galluogwch uwchraddiadau Roblox .</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Perfformiad</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Dangosydd lleoliad gweinydd</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Yn dangos dangosydd lleoliad gweinydd Soberwrth chwarae.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Modd cyffwrdd</value>
@@ -2171,9 +1613,6 @@ Galluogwch uwchraddiadau Roblox .</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Dileu cefndir</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Dewiswch y thema a ddefnyddir ar draws pob ffenestr Voidstrap .</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Addasu</value>
   </data>
@@ -2253,9 +1692,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Adfer</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Adnewyddu</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Yn darllen addaswyr rhwydwaith Windows ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Defnyddiwch enw llwybr byr dilys heb unrhyw slaes nac enwau ffeiliau neilltuedig.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Mae llwybr byr gyda'r enw hwn eisoes yn bodoli. Dewiswch enw gwahanol.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Dewiswch eicon llwybr byr</value>
@@ -2576,7 +2009,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Mae maint ffeil y faner yn annilys</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Newidiodd y ffeil baner tra roedd yn cael ei darllen</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Mae mewnbwn y faner yn rhy fawr</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Wedi allforio baneri {flags.Count} i {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Allforio wedi'i Gwblhau</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Gwall wrth allforio baneri:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Gwall Allforio</value></data>
@@ -2655,12 +2087,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Anhysbys</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Ar-lein</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>All-lein</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Wedi'i wirio: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Teipiwch yr union ymadrodd a ddangosir isod i dderbyn y cyfyngiadau hyn a pharha
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Gêm</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Isle</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Dewch o hyd i'r lleoedd eraill yn y profiad hwn.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Llwytho is-leoedd</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Rhaid i'r crëwr ganiatáu uniadau uniongyrchol. Mae angen teleport mewn gêm ar rai is-fannau.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Rhowch ID Gêm i lwytho ei is-leoedd yn awtomatig.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Ailagorwch y tab hwn i geisio eto.</value></data>
@@ -2825,12 +2250,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>O dan dudalen</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Arddangosfa rithwir 240 Hz</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Yn adlewyrchu'r brif sgrin tra bod Roblox yn rhedeg ac yn ei adfer pan fydd Roblox yn cau. Mae'r sgrin gorfforol yn cadw ei therfyn adnewyddu ei hun.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Iaith Brodorol</value>
   </data>
@@ -2872,15 +2291,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Ymlaen</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>CARTREF</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>LLYFRGELL</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>NEWYDDION</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Gwiriwch am Ddiweddariadau</value>
@@ -2998,9 +2408,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Dewiswch beth ddylai Cadw a Lansio ddechrau.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Neidiwch i unrhyw dudalen neu osodiad.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Chwilio tudalennau a gosodiadau</value>
@@ -3431,9 +2838,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Llwytho mwy</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Yn ôl i becynnau mod</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>erbyn</value>
   </data>
@@ -3445,9 +2849,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Gwnewch gais i Fy Mods</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Gwnewch gais am Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Ymgeisiwch am Flesion</value>
@@ -3470,14 +2871,8 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Fy Mods</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Ychwanegu mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Adnewyddu'r rhestr</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Agorwch y ffolder llyfrgell mod</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Chwilio Mods...</value>
@@ -3485,23 +2880,14 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Ychwanegu Mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Mwy o gamau gweithredu mod</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Llyfrgell Agored</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>NEU</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Llusgwch mod i newid gorchymyn cymhwyso</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Galluogi neu analluogi'r mod hwn</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Gweld y pecyn mod hwn</value>
@@ -3557,9 +2943,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Arddangos</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Lliw sgrin</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Dirlawnder</value>
   </data>
@@ -3574,9 +2957,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Negyddol yn oerach, cadarnhaol yn gynhesach.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Llyfnu a fframiau</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Gwrth aliasing</value>
@@ -3617,15 +2997,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Yn ail-liwio'r sgrin fel bod lliwiau'n haws eu gwahaniaethu</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (coch/gwyrdd)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (coch/gwyrdd)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (glas/melyn)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Cryfder</value>
   </data>
@@ -3634,9 +3005,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Yn dangos pa liw mae pobl ddall yn ei weld yn hytrach na'i gywiro.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Mewn offer gêm</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Cloc</value>
@@ -3968,12 +3336,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Glan</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Rheolaethau adnoddau</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Amserlennu diogel a rheolaethau cof ar gyfer Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU terfyn</value>
   </data>
@@ -3985,12 +3347,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Blaenoriaethu Roblox tra'n canolbwyntio</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Defnydd o adnoddau cefndir</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Cadwch Roblox a Voidstrap yn ysgafnach pan nad ydynt yn weithredol</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Lleihau adnoddau pan nad yw Roblox yn canolbwyntio</value>
@@ -4111,12 +3467,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Sut mae ffenestr gêm Roblox yn llenwi'ch sgrin</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Mae troshaenau wedi'u cuddio mewn sgrin lawn unigryw</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Mae cyrchwr eich llygoden Windows a phob troshaen wedi'u cuddio</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Angen XWayland ar Linux</value>
@@ -4289,12 +3639,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Ychwanegu at Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Newidiwr cyfrif</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Creu, gwneud copi wrth gefn, a newid cyfrifon Roblox .</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Gweld gemau rydych chi wedi'u chwarae'n ddiweddar.</value>
   </data>
@@ -4345,9 +3689,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Mae ymuno â gêm o'ch porwr yn agor Roblox yn uniongyrchol, ac mae lansio o Voidstrap yn ei chau unwaith y bydd Roblox yn dechrau. Mae troshaenau a phob un arall yn nodwedd gêm Voidstrap yn rhoi'r gorau i weithio.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Arddangos a Datrys</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Adnabod</value>
@@ -4736,9 +4077,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Adfer pob dewis i ddiofyn.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Ffeil Gosodiadau</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Cloi ffeil gosodiadau</value>
   </data>
@@ -4903,30 +4241,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Newyddion diweddaraf Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Gweler pob cyhoeddiad Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Archwiliwch yr holl newyddion</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Newydd ar y Catalogue</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Gweler pob eitem newydd ar gatalog Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Gweld mwy</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Wrthi'n llwytho eitemau catalog newydd...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Dim eitemau catalog newydd ar hyn o bryd.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Cyfyngedig</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Parhewch i Chwarae</value>
@@ -5141,48 +4455,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Lle</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Cyfnewidiwr CyfrifRoblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Wedi llofnodi i mewn fel</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Ychwanegwch y cyfrif hwn</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Arwyddo allan</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Chwiliwch am gyfrifon sydd wedi'u cadw yn ôl enw, nodyn neu ID defnyddiwr</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Mewnforio trwy gwci</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Mewnforio cyfrif o'i gwci .ROBLOSECURITY</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Gludwch werth .ROBLOSECURITY llawn, gludwch y cwcis rydych yn berchen arnynt yn unig.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|RHYBUDD: PEIDIWCH Â RHANNU HYN...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>PRESENNOL</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Ychwanegu nodyn</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Switsh</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Copïo ID defnyddiwr</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Dileu cyfrif sydd wedi'i gadw</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoAdolygiad</value>
   </data>
@@ -5354,9 +4626,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Golygydd Agored</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Golygu mewn rhaglen arall. Mae cadw yno yn diweddaru'r ffenestr hon.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Lansiwr</value>
   </data>
@@ -5501,17 +4770,11 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>ARDRETHU</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Genre</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Chwaraewyr mwyaf</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Ymweliadau</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Wedi creu</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Wedi'i ddiweddaru</value>
@@ -5584,9 +4847,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Lansio gêm nawr neu greu llwybr byr bwrdd gwaith y gellir ei ailddefnyddio</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Cyrchfan</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Defnyddiwch yr ID lle o'r gêm Roblox URL.</value>
@@ -5819,9 +5079,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Chwilio yn ôl enw gêm, crëwr, neu ID lle...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Lawrlwythiadau</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Wedi'i osod</value>
   </data>
@@ -5846,9 +5103,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Addons</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Flesion, yn agored mewn Estyniadau</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, ar agor mewn Estyniadau</value>
   </data>
@@ -5866,33 +5120,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Dilysu ffeiliau</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Fy rhagosodiadau</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Mewnforio rhagosodiad</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Allforio'r rhagosodiad hwn</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Mewnforio ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Dileu'r rhagosodiad a ddewiswyd</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Enwch y wedd hon i'w chadw</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Trowch bopeth i ffwrdd</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Fforch Corestrap syml ond datblygedig.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Diolch, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Prif Gyfranwyr</value>
@@ -6113,14 +5340,8 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Actif</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Maint y Gweinydd</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Sgwrsio</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Sgyrsiau</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Wrthi'n llwytho eich sgyrsiau</value>
@@ -6133,9 +5354,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Bydd diweddariadau a chyhoeddiadau Voidstrap newydd yn ymddangos yma</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Darllen mwy</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Yn gynharach</value>
@@ -6290,15 +5508,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Drafft</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Tudalennau ychwanegol wedi'u grwpio o dan Mwy yn y bar ochr.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Golygu un Robloxei hun mewn gosodiadau gêm.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Darllenwch newyddion Voidstrap , diweddariadau a swyddi fforwm.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Yn darparu gwybodaeth am Nodweddion FFlags.</value>
   </data>
@@ -6319,9 +5528,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Datganiadau, ffynhonnell a materion.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Adroddiad ar gopi wrth gefn</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Ymgeisiwch Oddi</value>
@@ -6358,15 +5564,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Lawrlwythwch CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Trefnu:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Hidlo:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Chwith:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Profiadau chwilio</value>
@@ -6685,9 +5882,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Modd Llusgo Sgrin Fyw</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Llusgwch unrhyw gerdyn troshaen yn uniongyrchol ar draws eich ffenestr gêm. Pwyswch Esc neu cliciwch Wedi'i Wneud ar ôl gorffen.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Snap Magnetig</value>
   </data>
@@ -6760,9 +5954,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Croeswallt</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>HUD FrameGen</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Paneli Doc</value>
   </data>
@@ -6795,9 +5986,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Ymyl sgrin y doc</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Dewiswch a yw doc y sesiwn yn llithro i mewn o waelod neu frig y gêm.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Gwaelod</value>
@@ -6841,9 +6029,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Bwlch canol</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Lliw reticle</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Gwrthbwyso canol llorweddol</value>
   </data>
@@ -6852,18 +6037,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>y diweddar Crosshair</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Dangos HUD Generation Frame</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Yn arddangos FPSamser real, fframiau wedi'u cynhyrchu, a thelemetreg injan yn y gêm.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Defnyddiwch safle HUD arferol</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Yn caniatáu gosod y blwch telemetreg Frame Generation unrhyw le ar y sgrin.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Rheoli safleoedd sydd wedi'u cadw a chyflyrau pin ar gyfer pob ffenestr offer a agorwyd o'r doc sesiwn.</value>
@@ -7231,9 +6404,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>WAV bysellfwrdd personol</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Dewiswch ffeil sain .wav arferol ar gyfer cliciau bysellau</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Cyfaint sain bysellfwrdd</value>
   </data>
@@ -7254,9 +6424,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Custom llygoden WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Dewiswch ffeil sain .wav arferol ar gyfer cliciau llygoden</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Cyfaint sain llygoden</value>
@@ -7291,12 +6458,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Creu, addasu a golygu themâu wedi'u teilwra ar gyfer y troshaen trawiadau bysell.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Thema ac Ymddangosiad</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Opsiynau Arddangos a Sain</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Thema Trawiadau Bysell Newydd</value>
   </data>
@@ -7305,81 +6466,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Rheolaethau Thema</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>JSONamrwd</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Gwnewch gais Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Lliwiau a Brwshys</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Cefndir Allweddol (Diofyn)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Cefndir Allweddol (Wedi'i Wasgu)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Lliw Testun Allweddol (Diofyn)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Lliw Testun Allweddol (Wedi'i wasgu)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Lliw Cownter CPS (Diofyn)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Lliw cownter CPS (Wedi'i wasgu)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Lliw Ffin Allweddol</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Lliw Glow / Acen</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometreg a Glow</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometreg</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Trwch Ffin</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Radiws Cornel</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Radiws glow</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Glow Didreiddedd</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Effeithiau a Theipograffeg</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Gwydr Cefn / Acrylig</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Gwasgwch Graddfa Sboncen</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Teulu Ffont</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Pwysau Ffont</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Rhagolwg Byw Rhyngweithiol</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Cliciwch unrhyw fysell neu defnyddiwch Test Sequence i gael rhagolwg o animeiddiadau a sain</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Dilyniant Prawf</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Dychwelyd</value>
@@ -7392,9 +6478,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Defnyddiwch Acen System</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ACENIAD</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Ni all enw thema fod yn wag.</value>
@@ -7423,23 +6506,8 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Mae thema gyda'r enw hwnnw eisoes yn bodoli neu mae'r enw yn annilys.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Delweddau Custom</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Delwedd Gefndir Allweddol</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Delwedd Allwedd wedi'i Wasgu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Ymestyn Delwedd</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Didreiddedd Delwedd</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Fformat Cod</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Ychwanegu Ffeil Delwedd</value>
@@ -7447,59 +6515,14 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Agor Ffolder</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Mewnosod Tamaid</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Clir</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Cod JSON dilys</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Gwall cystrawen</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Cod Thema</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Addasydd Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Cap bysell</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Delwedd Cap bysell</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Delwedd Keycap wedi'i Wasgu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Lled</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Uchder</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Radiws Cornel</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Label Personol</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Cuddio Label</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Iaith</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Cod wedi'i ddosrannu'n llwyddiannus</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Gwall cystrawen yn y cod</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Cymhwyso Cod</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RhyddhadRiShade V2!</value>
@@ -7521,42 +6544,6 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Agor mewn Estyniadau</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Yn defnyddio NVIDIA DLSS ar gardiau graffeg RTX. Mae'r lawrlwythiad cyntaf tua 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Wrth lawrlwytho'r ffeiliau DLSS, gall hyn gymryd munud...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>Mae DLSS wedi'i osod. Mae'n llwytho y tro nesaf y bydd RiShade yn dechrau.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>Tynnwyd DLSS.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>Ni ellid newid DLSS: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>Mae angen cerdyn graffeg NVIDIA RTX ar DLSS.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Amser rhedegRoblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Dewiswch sut mae Voidstrap yn rhedeg Roblox ar Linux. Gallwch newid unrhyw bryd o ddewislen fersiwn Roblox .</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober a Vinegar (argymhellir)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>MaeSober yn chwarae fersiwn Android o Roblox ac mae Vinegar yn rhedeg Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>MaeRosemary yn rhedeg y fersiynau macOS o Roblox a Roblox Studio. Mae'n newydd ac yn dal i fod yn arbrofol.</value>
@@ -7710,14 +6697,8 @@ Anfonwch y ffeil honno at bwy bynnag sy'n eich helpu. Cafodd manylion personol f
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Nid oedd modd creu'r ffeil cymorth: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>GWEINIDOGION PREIFAT</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Gweinyddion preifat</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Pob gweinydd preifat yr ydych yn berchen arno neu y cawsoch wahoddiad iddo, wedi'i drefnu yn ôl gêm.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Wrthi'n llwytho eich gweinyddion preifat</value>
@@ -7766,26 +6747,6 @@ Anfonwch y ffeil honno at bwy bynnag sy'n eich helpu. Cafodd manylion personol f
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Gweinyddion: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Model dyfnder AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Lawrlwytho'r model dyfnder: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Mae'r model dyfnder yn barod. Fe'i defnyddir y tro nesaf y bydd Roblox yn dechrau.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Ni ellid lawrlwytho'r model dyfnder: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Trowch RiDepth ymlaen ar gyfer RiShade? Mae'n fodel dyfnder AI a wnaed ar gyfer Roblox, ac mae effeithiau sydd angen dyfnder, fel occlusion amgylchynol, dyfnder maes ac adlewyrchiadau, yn edrych yn llawer gwell ag ef.
-
-Mae'n llwytho i lawr {0} MB. Os byddwch yn gwrthod, defnyddir yr amcangyfrif adeiledig. Gallwch newid hyn yn nes ymlaen ar y dudalen RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Yn defnyddio RiDepth ar gyfer effeithiau dyfnder mwy cywir. Yn berthnasol y tro nesaf y bydd Roblox yn dechrau.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Sain</value>
@@ -7961,9 +6922,6 @@ Mae'n llwytho i lawr {0} MB. Os byddwch yn gwrthod, defnyddir yr amcangyfrif ade
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Ategion stiwdio|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Yn ôl i ategion</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Agor yn y Creator Store</value>
   </data>
@@ -7984,21 +6942,6 @@ Mae'n llwytho i lawr {0} MB. Os byddwch yn gwrthod, defnyddir yr amcangyfrif ade
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Mwyhau</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Rhagosodedig</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Ni chanfuwyd unrhyw ragosodiadau yn y ffolder rhagosodiadau RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Rhagosodiad wedi'i gymhwyso.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Rhagosodiad wedi'i gadw. Mae'n berthnasol y tro nesaf y bydd RiShade yn dechrau.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Nid oedd modd dewis y rhagosodiad hwn.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Rheoli cyfrifon</value>
@@ -8177,20 +7120,11 @@ Mae'n llwytho i lawr {0} MB. Os byddwch yn gwrthod, defnyddir yr amcangyfrif ade
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Dim mapiau wedi'u gosod</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Allwedd troshaen</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Yn agor ac yn cau'r ddewislen ReShade wrth i chi chwarae. Cliciwch y blwch, yna pwyswch allwedd.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Pwyswch allwedd, mae Esc yn canslo</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>Mae{0} eisoes yn cael ei ddefnyddio gan app arall.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Wedi'i gadw, mae'r ddewislen ReShade bellach yn agor gyda {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Cyhoeddi ategyn</value>
@@ -8303,12 +7237,6 @@ Mae'n llwytho i lawr {0} MB. Os byddwch yn gwrthod, defnyddir yr amcangyfrif ade
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Wedi methu cyhoeddi: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>“Mae rheoli eich cenfigen yn gwneud ichi sylweddoli nad yw golau rhywun arall yn pylu eich golau chi.”</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Cyfnewid eiconau</value>
   </data>
@@ -8357,35 +7285,11 @@ Mae'n llwytho i lawr {0} MB. Os byddwch yn gwrthod, defnyddir yr amcangyfrif ade
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Wedi'i wneud</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Mae'ch cerdyn graffeg yn rhy wan i redeg RiShade yn esmwyth. Ydych chi am droi modd perfformiad ReShade ymlaen? Mae'r effeithiau'n rhedeg yn gyflymach, a gallwch ei ddiffodd ar unrhyw adeg yn y troshaen ReShade .</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Cysylltwch AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Gadewch i unrhyw app AI sy'n cefnogi MCP ddarllen a golygu hwn mewn amser real</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Cysylltwch unrhyw app AI sy'n cefnogi MCP, fel Cursor, VS Code, Windsurf, neu LM Studio, fel y gall ddarllen a golygu golygyddion Voidstrap mewn amser real.
-
-Ychwanegwch y gweinydd hwn at y gosodiadau MCP yn eich app AI:
-
-{0}
-
-Cadwch Voidstrap a'r golygydd ar agor tra bod yr AI yn gweithio. Mae ei newidiadau yn ymddangos yn y rhagolwg ar unwaith a dim ond pan fydd yn arbed y cânt eu hysgrifennu ar ddisg.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Cysylltwch unrhyw app AI sy'n cefnogi MCP, fel Cursor, VS Code, Windsurf, neu LM Studio, fel y gall ddarllen a golygu golygyddion Voidstrap mewn amser real.
-
-Ychwanegwch y gweinydd hwn at y gosodiadau MCP yn eich ap AI (eisoes wedi'i gopïo i'ch clipfwrdd):
-
-{0}
-
-Cadwch Voidstrap a'r golygydd ar agor tra bod yr AI yn gweithio. Mae ei newidiadau yn ymddangos yn y rhagolwg ar unwaith a dim ond pan fydd yn arbed y cânt eu hysgrifennu ar ddisg.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Cysylltwch â {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Dewiswch pa ap AI i gysylltu â Voidstrap</value>
@@ -8598,9 +7502,6 @@ Cadwch Voidstrap a'r golygydd ar agor tra bod yr AI yn gweithio. Mae ei newidiad
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>mods wedi'u gosod</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Mae'r mod hwn ymlaen ond ni wnaeth lwytho. Gweler y problemau isod.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Problemau diweddar</value>
   </data>
@@ -8672,9 +7573,6 @@ Cadwch Voidstrap a'r golygydd ar agor tra bod yr AI yn gweithio. Mae ei newidiad
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Wedi cadw {0}/{1} a mods wedi'u hail-lwytho.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Newidiadau heb eu cadw</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Paenau mod gweithredol</value>
@@ -8770,9 +7668,6 @@ Cadwch Voidstrap a'r golygydd ar agor tra bod yr AI yn gweithio. Mae ei newidiad
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Nid oes unrhyw mods yn cyfateb i'ch chwiliad.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>gan @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Gosod</value>
@@ -8939,9 +7834,6 @@ Gosod beth bynnag?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Gwefannau y mae'n cysylltu â nhw</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Ffeiliau</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Trowch ymlaen</value>
   </data>
@@ -8957,104 +7849,8 @@ Gosod beth bynnag?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Yn defnyddio'ch cyfrif Roblox (darllen yn unig, byth yn gweld eich mewngofnodi)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Cod ApVoidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Pob ffeil ffynhonnell Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Porwch bob ffolder a ffeil o'r cod Voidstrap . Mae golygiadau'n cael eu cadw fel copi o dan eich ffolder data Voidstrap , nid yw'r ap rhedeg byth yn newid a byth yn gwrthdaro o olygiad, ac mae'r copïau'n cael eu hallforio gyda'i gilydd pan fyddwch chi am eu hadeiladu.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Chwilio enwau ffeiliau a chod</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Chwiliwch</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Pori ffeiliau</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Allforio i gyd</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Ysgrifennwch y goeden ffynhonnell lawn, gyda'ch golygiadau, i ffolder o'ch dewis</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Cadw copi</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Ailosod i'r gwreiddiol</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Dewiswch ffeil ar y chwith i'w darllen</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Nid yw'r adeiladwaith hwn yn cynnwys y rhestr ffynonellau, mae'n rhedeg adeiladwaith llawn o Voidstrap a rhowch gynnig arall arni</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Nid yw'r rhestr ffynonellau ar gael yn yr adeilad hwn</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Copi wedi'i olygu wedi'i gadw</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Ffeiliau{0} o'r cod Voidstrap , cadwyd copïau wedi'u golygu {1}</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Nid oedd modd darllen y ffeil: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} cymeriadau{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, gwreiddiol o'r adeilad hwn</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, yn dangos eich copi wedi'i olygu</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>Mae{0} wedi'i gadw fel copi wedi'i olygu, mae angen ei ailadeiladu i redeg y newid hwn</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Mae'r app rhedeg yn parhau i ddefnyddio ei god ei hun. Allforiwch y cyfan ac adeiladwch y ffolder wedi'i allforio i redeg eich golygiad.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Ailosod {0} yn ôl i'r ffeil wreiddiol o'r adeilad hwn?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Teipiwch o leiaf 2 nod i chwilio</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>Mae{0} yn cyfateb i {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Ni allai'r chwiliad redeg: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Dewiswch ffolder i allforio'r ffynhonnell Voidstrap iddo</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Wedi allforio ffeiliau {0} i {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Ffeiliau {0} wedi'u hallforio. Agor y ffolder nawr?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Nid oedd modd allforio'r ffynhonnell: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Nid oedd modd agor y ffolder: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Nid oedd modd cadw'r copi: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Cod Ap</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Pori a golygu pob ffeil ffynhonnell Voidstrap y tu mewn i'r app</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Mae'r mod hwn yn disodli ffeiliau y mae mods galluogi eraill hefyd yn eu disodli: Gall mods gorgyffwrdd
@@ -9075,26 +7871,11 @@ wneud i Roblox edrych neu ymddwyn yn rhyfedd, ond ni all hyn ddamwain Voidstrap.
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Cod ModVoidstrap</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Pob ffeil mod Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Pori a golygu cod pob mod Voidstrap sydd wedi'i osod. Mae newidiadau sydd wedi'u cadw yn ail-lwytho'r mod ar unwaith.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>Ffeiliau{0} ar draws mods {1}</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Nid oes unrhyw mods Voidstrap wedi'u gosod eto</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Cod Mod</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Pori a golygu cod eich mods Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>Arbedwyd{0} , mae'r mod yn ail-lwytho nawr</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Ffeil</value>
@@ -9220,9 +8001,6 @@ Caniatáu iddo?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Cliciwch ar y mesurydd cyflymder</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Glow animeiddiedig</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Creu llwybr byr ar y bwrdd gwaith</value>
   </data>
@@ -9237,9 +8015,6 @@ Caniatáu iddo?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Copio dolen y gêm</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Llwybr byr</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Rheoli</value>
@@ -9646,9 +8421,6 @@ Caniatáu iddo?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Yn dangos faint o chwaraewyr sydd ar eich gweinydd ar eich proffil Discord.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Amnewidiwch weadau, synau, modelau a ffeiliau gêm eraill gyda’ch rhai eich hun.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Mewnforio ZIP</value>
   </data>
@@ -9657,9 +8429,6 @@ Caniatáu iddo?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Ychwanegwch fodiwl, neu mewnforiwch un sy’n cynnwys ffolderi content, ExtraContent neu PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Mae modiau uwch yn y rhestr yn cael blaenoriaeth. Llusgwch fod i’w aildrefnu.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Yn berthnasol i</value>
@@ -10074,12 +8843,6 @@ Gosod SteamVR nawr?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Chwarae neu oedi</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Dangos newyddion y gêm wrth agor</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Yn agor panel newyddion y gêm yn awtomatig pan fydd y troshaen yn agor.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Ynys gerddoriaeth</value>
   </data>
@@ -10319,9 +9082,6 @@ Gosod SteamVR nawr?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Ailagor Voidstrap ar ôl i Roblox gau</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Yn dod â Voidstrap yn ôl ar y dudalen Hafan pan fyddi di'n cau Roblox, yn lle gadael.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Trwydded GNU GPL 3.0</value>
@@ -10665,30 +9425,6 @@ Gosod SteamVR nawr?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integreiddiadau</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Presenoldeb Cyfoethog Discord</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Dangoswch eich gweithgaredd Roblox yn Discord. Peidiwch byth ag arwyddo i mewn i Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Dangos enw profiad</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Arddangos y profiad presennol yn eich statws.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Dangos amser sydd wedi mynd heibio</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Dangoswch pa mor hir mae'r sesiwn wedi bod yn rhedeg.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Botwm ymuno</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Gadewch i ffrindiau ymuno â'ch profiad presennol.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Cefnogaeth chwain</value>
   </data>
@@ -10787,9 +9523,6 @@ Gosod SteamVR nawr?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Ar unwaith</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Yn rhedeg y cleient Android Roblox ar Linux x86_64 ac ARM64 trwy Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Ni allai Voidstrap orffen gosod i'r lleoliad hwn.{0}
@@ -11250,11 +9983,6 @@ Enghraifft:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>Mae RiShade yn defnyddio ei biblinell arlliwwyr Vulkan ar Mocktail heb gyffwrdd ag arlliwwyr Roblox. Nid yw Sober yn cael ei gefnogi.
-
-Galluogi RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>Mae RiShade yn rhedeg ReShade swyddogol fel troshaen ar ben Roblox. Nid yw byth yn chwistrellu dim i gleient Roblox.
 
 Galluogi RiShade?</value>
   </data>
@@ -11867,9 +10595,6 @@ Galluogi RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Wedi'i ddatgloi ar {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Ac ni allwn anghofio eich ffrindiau: y rhai y gwnaethoch ymuno â chi, a'r rhai a ymunodd â chi.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>EICH ROBLOX</value>
   </data>
@@ -11878,12 +10603,6 @@ Galluogi RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Coleddwch nhw. Parti i fyny gyda nhw. Ymunwch â nhw heb ben i fyny.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>SIDEKICK</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Dim ond dau ffrind sy'n profi gwaith tîm brig.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Chwarae {0}</value>
@@ -11902,12 +10621,6 @@ Galluogi RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} negeseuon</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>sgwrs {0}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} sgyrsiau</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>ARDDULL AVATAR</value>

@@ -125,17 +125,8 @@
 
 در مرحلهٔ بعد Windows از شما می‌خواهد حذف گواهی را تأیید کنید. روی Yes کلیک کنید تا پاک‌سازی تمام شود و Roblox به‌طور عادی به کار خود ادامه دهد.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>بلاکسترپ نتوانست خود را به صورت خودکار به نسخه {0} به روزرسانی کند. لطفاً با دانلود و اجرای آن از وب سایت، آن را به صورت دستی به روز کنید.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>روبلاکس در حال اجرا شدن است؛ و باز کردن دوباره آن باعث می‌شود که بسته شود. آیا می خواهید به باز کردن ادامه بدهید؟</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>ممکن است روبلاکس درحال حاضر دردسترس نباشد. {0} را ببینید برای اطلاعات بیشتر.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>اتصال برقرار نشد، که احتمالاً نشان دهنده اتصال ضعیف اینترنت یا بلاک بودن از فایروال است. اگر اتصال شما خوب است، لطفاً مطمئن شوید که آنتی ویروس شما بلاکسترپ را مسدود نمی کند.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>شما باید بلاکسترپ را نصب داشته باشید که بتواند آنرا حذف نصب کنید.</value>
@@ -152,21 +143,9 @@
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>در حال متصل شدن به Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>در حال نصب کردن {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>در حال نصب کردن WebView2؛ لطفاً صبر کنید...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>در حال شروع کردن {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>در حال به روز رسانی کردن {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>در حال گرفتن آخرین بلاکسترپ...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>در حال صبر کردن برای موارد دیگر...</value>
@@ -180,14 +159,8 @@
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>خالی</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>اجرا در یک بازی خاص</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>شناسه بازی</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>بستن خودکار هنگام بسته شدن بازی</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>ساده</value>
@@ -209,9 +182,6 @@
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>نسخه {0} {1} دیگر پشتیبانی نمی‌شود</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>نسخه {0} {1} شناسایی نشد</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} نمی‌تواند فرزند {1} داشته باشد</value>
@@ -328,9 +298,6 @@
     <value>راه‌اندازی bootstrapper سفارشی ناموفق بود: {0}.
  بازگشت به Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>هیچ تم سفارشی انتخاب نشده است.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>تغییر نام</value>
   </data>
@@ -387,9 +354,6 @@
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>باز کردن فایل لاگ</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>متفرقه</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>نام</value>
   </data>
@@ -436,10 +400,6 @@
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>مکان</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>مکان {0}
-برای اطلاعات بیشتر کلیک کنید</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>وصل شدید به سرور همگانی</value>
   </data>
@@ -455,23 +415,11 @@
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>مکان {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0}  •  مکان {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} سرور بررسی شد</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>تازه‌سازی</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>بارگیری سرورهای بیشتر</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>پنهان کردن سرورهای پر</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>جست‌وجوی شهر، کشور یا شناسهٔ سرور</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>بیشترین بازیکن</value>
@@ -484,9 +432,6 @@
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>پیوستن</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>فعلی</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>در حال بارگیری سرورهای عمومی</value>
@@ -512,29 +457,8 @@
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} بازیکن</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>پینگ {0} ms، FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>نامشخص</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>بهترین گزینه</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>بهترین گزینه</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>مسدود</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>حدود {0} ms از شما</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>تاکنون موقعیت {0} سرور مشخص شده است</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>موقعیت {0} از {1} سرور مشخص شد</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>در حال انتقال شما به {0}</value>
@@ -578,9 +502,6 @@
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>شما اینجا هستید</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>مرورگر بازی</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>ادامه</value>
   </data>
@@ -589,9 +510,6 @@
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>جست‌وجو</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>جست‌وجوی بازی‌های Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>در حال بارگیری بازی‌ها</value>
@@ -602,20 +520,11 @@
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>هیچ بازی موردعلاقه‌ای ذخیره نشده است</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>جست‌وجوی بازی‌های Roblox بر اساس نام</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>هیچ بازی‌ای برای {0} پیدا نشد</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>بارگیری بازی‌ها ممکن نشد</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} نفر در حال بازی</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>پیوستن</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>اضافه کردن فست فلگس</value>
@@ -826,17 +735,11 @@
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>بلاکس استرپ درحال حاضر باز است</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>شما می توانید آن را متفاوت، رترو یا حتی شبیه روبلاکس کنید.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>بوت استرپر</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>سایر گزینه های قابل تنظیم دیگر را پیکربندی کنید.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>شخصی سازی</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>باید یک فایل ico. چند اندازه با اندازه های 16 تا 128 پیکسل باشد. نماد را به عنوان "سفارشی" برای استفاده از آن تنظیم کنید.</value>
@@ -861,12 +764,6 @@
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>آیکون</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>پیش‌نمایش</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>انتخاب کنید که چگونه باشد. تم سیاه برای Legacy/Vista کار نمیکند.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>استایل</value>
@@ -895,9 +792,6 @@
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>مجبور به نصب مجدد روبلاکس</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>بوت استرپر</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>افزودن جدید</value>
   </data>
@@ -906,13 +800,6 @@
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>بازگشت</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>استفاده نادرست از این می تواند منجر به بی ثباتی یا اتفاقات غیرمنتظره شود.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>در استفاده کردن احتیاط کنید.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>برخی از پرچم‌هایی که می‌خواهید وارد کنید دارای مقادیر تنظیم شده‌اند. آیا می خواهید مقادیر فعلی آنها را با مقادیر تعریف شده بازنویسی کنید؟
@@ -924,14 +811,8 @@
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>حذف انتخاب شده‌‌‌‌‌‌ها</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>فست فلگس های خود را مدیریت کنید. برای ویرایش روی یک ستون دوبار کلیک کنید.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>وارد کردن JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>ورودی "{0}" معتبر نیست زیرا نام فقط می تواند شامل حروف، اعداد و زیرخط باشد</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>به نظر می رسد JSON که وارد کرده اید درست نیست. لطفاً دوباره آن را بررسی کنید و دوباره امتحان کنید.
@@ -940,25 +821,14 @@
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>ورودی "{0}" معتبر نیست زیرا نام آن باید با FFlag، DFInt و غیره شروع شود</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>کپی شد در کلیپ بورد.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>انگاری شما میخواهید مقدار زیادی کانفیگ وارد نرم‌افزار کنید. شم فقط باید کانفیگ های وارد کنید که کاملا باهاشون آشنا هستید. به هیچ عنوان بدون دیدن کانفیگ های دیگران را وارد نکنید. اگه میخواید ادامه دهید. شما به احتمال زیاد با مشکلات زیادی روبرو خواهید شد.
-
-آیا مطمئن هستید که ادامه دهید؟</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>جستجو</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>نمایش فلگ های از پیش تعیین شده</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>فست فلگ ادیتور</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>بازگشت</value>
@@ -977,46 +847,11 @@
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>نحوه پیکربندی پارامترها و ویژگی های موتور روبلاکس را کنترل کنید.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>مدیریت کردن فست فلگ های خودتان. با احتیاط استفاده کنید.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>درباره Fast Flags، کارهایی که انجام می دهند و نحوه استفاده از آنها را بیاموزید.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>تمام‌صفحه انحصاری Direct3D با Alt+Enter به‌طور پیش‌فرض فعال است.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>نسخه منوی ترجیحی</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>روبلاکس کمتر میکند کیفیت رندرینگ را بر نوع صفحه نمایش کوچک شده در ویندوز.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>حفظ کیفیت رندر با مقیاس بندی نمایشگر</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>اگر می‌خواهید از قفل‌کننده نرخ فریم روبلاکس استفاده کنید، به 0 به عنوان پیش فرض تنظیم کنید.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>حد نرخ فریم</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>با [میان‌برهای صفحه‌کلید]({0}) روشن و خاموش می‌شود. شناسه گروهی را که عضو آن هستید وارد کنید.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>فعال سازی قدرت پنهان گردن رابط کاربر گرافیکی</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>یکی را انتخاب کنید که در همه بازی ها به صورت مجبوری فعال باشید. [بدانید، باعث مشکلات نوری میشوید!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>تکنولوژی نور ترجیهی</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>مود رندر کردن</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>تنظیمات موتور</value>
@@ -1125,21 +960,6 @@
     <value>ببینید اطلاعان درباره مدیریت و ساختن ماد.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>انتخاب فونت...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>اندازه فونت را میتوانید در بخش موتور تنظیم کنید.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>فایلی که انتخاب کردید یک فایل درست فونت نیست.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>حذف فونت بکارداده شده</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>استفاده از فونت سفارشی</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>مدیریت کردن ماد های کاستوم روبلاکس در اینجا.</value>
   </data>
@@ -1219,26 +1039,11 @@
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>کل رابط Voidstrap را به هر زبانی ترجمه کنید. ابتدا ترجمه‌های داخلی استفاده می‌شوند و بقیهٔ متن به‌صورت زنده ترجمه می‌شود.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>ترجمهٔ خودکار Discord RPC</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>متن Discord Rich Presence را به‌طور خودکار به زبان انتخاب‌شده ترجمه می‌کند.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>اجازه استفاده از زبان های پشتیبانی نشده روبلاکس</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>فقط برو روی بازی های باز شده از روی سایت روبلاکس است.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (ورژن چهار + رابط کاربری جدید)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>رندر ها و گرافیک ها</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>رابط کاربری و چیدمان</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>اجازه بدید بلاکسترپ فست فلگس هارا مدیریت کند</value>
@@ -1248,15 +1053,6 @@
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>کیفیت ضد آلیاسینگ (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>افکت های پس از پردازش را غیرفعال کنید</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>غیرفعال کردن نوار عنوان فول اسکرین</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>متوقف کردن نمایان بودن منو که وقتی موستان را به بالا صفحه میبرید.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>کیفیت بافت</value>
@@ -1273,41 +1069,12 @@
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>لول سوم (بالاترین)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>غیرفعال کردن سایه های بازیکن</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>اندازه فونت</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>مقدار پیش فرض 1 است. تنظیم کنید در صورت استفاده از فونت سفارشی.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>غیرفعال کردن بافت های زمین</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>غیرفعال کردن حرکت چمن</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>بلاکس استرپ نمیتواند روبلاکس را دانلود کند</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>روبلاکس درحال حاضر نمیتواند بارگیری شود. لطفا با خواندن صفحه کمکی اطلاعات بیشتری درمورد این مشکل بدست بیاورید: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>وارد کردن از فایل</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>فایل های JSON</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>ورودی "{0}" معتبر نیست زیرا مقدار باید منطقی باشد ("True" و یا "False")</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>ورودی "{0}" معتبر نیست زیرا مقدار باید یک عدد باشد</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>هیچ لاگ فایلی برای این لانچ نوشتنه نخواهد شد زیرا بلاکسترپ نمیتواد در فولدر '{0}' فایل بنویسد</value>
@@ -1320,9 +1087,6 @@
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>پیش فرض سیستم</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>ورودی '{0}' معتبر نیست زیرا فیلتر مکان به درستی قالب بندی نشده است.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>نصب کننده بلاکسترپ</value>
@@ -1348,12 +1112,6 @@
 
 فرایند نصب سریع و ساده است و پس از نصب می‌توانید هر یک از تنظیمات Voidstrap را پیکربندی کنید.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>لطفا کلیک کنید "بعدی" برای ادامه دادن.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>شما درتلاش برای نصب نسخه {0} از بلاکسترپ هستید، ولی جدیدترین ورژن درحال حاضر {1} است. آیا مایل به دانلود هستید؟</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>انتخاب کنید کجا میخواهید نصب کنید</value>
@@ -1414,18 +1172,6 @@
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>بازکردن روبلاکس</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>پیکربندی تنظیمات ها</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>مشکلی دارید؟</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>ویکی رو ببینید جهت کمک</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>شما در حال حاضر ران تایم "WebView2" را نصب ندارید. بعضی از قابلیت های روبلاکس بدون آن درست کار نمیکنند. مثل برنامه دسکتاپ. آیا شما مایل هستید که همین الان آن را دانلود و نصب کنید؟</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>بلاکسترپ نتوانست یک میانبر برای دسکتاپ و صفحه شروع بسازد. تلاش کنید که آنها را بعدا از طریق تنظیمات بسازید.</value>
   </data>
@@ -1434,9 +1180,6 @@
 
 اگر نه، لطفاً این استثنا را به مدیرهای این فورک گزارش دهید. این مشکلات را در گیتهاب بلاکسترپ گزارش نکنید، زیرا این یک نسخه غیر رسمی است.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>اینها میانبرهای همگانی هستند که منوی راه‌اندازی چند گزینه ای را نشان می دهند. میانبرهایی برای عملکردهای خاص را می توان بعداً در تنظیمات ایجاد کرد.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>تنظیم کنید چگونه بلاکسترپ به راحتی باز شود.</value>
@@ -1478,9 +1221,6 @@
   <data name="About.Translators.Title" xml:space="preserve">
     <value>مترجمان</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>شما تغییرات ذخیره نشده دارید. آیا مطمئن که میخواهید بدون ذخیره کردن ببندید؟</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>نسخه بلاکسترپ که اکنون باز کرده اید از نسخه ای که نصب دارید قدیمی تر است.
 امکان دارد مشکلاتی به وجود بیاید و تنظیمات شما دچار اشکال شود. پیشنهاد میشود یک نصب مجدد انجام شود.
@@ -1488,14 +1228,6 @@
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>روبلاکس نتوانستد باز شود.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>روبلاکس کرش کرد.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>برای اطلاعات در مورد اینکه چرا ممکن است این اتفاق بیفتد و چگونه می توان آن را حل کرد، لطفاً [این مقاله راهنما] ({0}) را بخوانید.
-
-بررسی کنید آیا روبلاکس با [لانچر اصلی] ({1}) کار می‌کند یا خیر. اگر اینطور نیست، پس این یک مشکل بلاکسترپ نیست. اگر چنین بود، به مقاله راهنما مراجعه کنید.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>داده ها بخاطر یک مشکل در شبکه بارگیری نشدند.</value>
@@ -1506,39 +1238,17 @@
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>حامیان</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>اینها افرادی هستند که بلاکسترپ را از طریق Ko-fi حمایت کرده اند. یک تشکر گسترده از همه کسانی که در اینجا هستند!
-هر فردی در اینجا بر اساس تعهد کلی خود رتبه بندی می شود.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>تنظیمات شما بارگیری نشد. آنها به تنظیمات پیش فرض بازنشانی شده اند.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>فست فلگس شما بارگیری نشد. آنها به تنظیمات پیش فرض بازنشانی شده اند.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>تاریخچه بازی</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>دوباره ملحق شوید</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>بازی فعلی شما در حضور دیسکورد شما نشان داده نخواهد شد زیرا هنگام بارگیری اطلاعات بازی خطایی رخ داده است.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>تاریخچه بازی فقط برای همین نشست روبلاکس ضبط میشوند. بازی ها در این لیست وقتی از آنها خارج و یا تلپروت میشوید نمایان میشوند. همه سرورها قابل وارد شدن مجدد نخواهند بود.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>مکان سرور را نمی توان جستجو کرد. ممکن است بخاطر سریع وارد شدن به بازی ها باشد.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>لطفا بعدا دوباره تلاش کنید.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>برای این بازشدن، روبلاکس برای بروزرسانی بررسی نخواهد شد، و تغییرات در مود ها هم اعمال نخواهد شد.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>بخاطر اینکه روبلاکس نیازمند نصب شدن و یا آپدیت شدن است، بلاکسترپ نمیتواند ادامه دهد.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>بلاکسترپ قبلا در این مسیر نصب شده و هنوز در این مسیر وجود دارد، اما نصب کننده نمیتواند فایل اجرایی قدیمی را بازنویسی کند.
@@ -1581,24 +1291,6 @@
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>بلاکسترپ قادر به نوشتن در رجیستری ویندوز نیست. یک آنتی ویروس به احتمال زیاد درحال ایجاد تداخل است و درحال ایجاد مشکلات است. لطفاً بررسی کنید تا مطمئن شوید چیزی وجود ندارد که عملکرد بلاکسترپ را محدود کند.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>ماهیانه</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>یکبار</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>پیکربندی تنظیماتی به رفتار خود بلاکسترپ ربط دارد.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>فعال سازی ارسال تجزیه و تحلیل</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>این کار ناشناس است و هیچ چیز بدی نیست، قول میدهیم. برای اطلاعات بیشتر در مورد آنچه که جمع‌آوری می کنیم و چرا، به [خط مشی رازداری] ({0}) ما مراجعه کنید.</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>تجزیه و تحلیل ها</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>همه چیز را به حالت پیش فرض برگردانید</value>
   </data>
@@ -1623,41 +1315,15 @@
     <value>نصب</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>به سرور دیسکورد ما بپیوندید</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>آیکون ها</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
-  </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>پشتیبان‌های Fast Flag</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>ذخیره و بارگذاری نسخه‌های پشتیبان Fast Flag.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>ویرایشگر Fast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>ذخیره flag‌های فعلی</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>پشتیبان‌های FFlag</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>بارگذاری</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>لغو ارتقای Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>پشتیبانی از Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>برای عملکرد بهینه، یک کارت گرافیک پشتیبانی شده لازم است.
-این ویژگی برای عملکرد صحیح شیدرها ضروری است.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>کانال</value>
@@ -1671,12 +1337,6 @@
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>سفارشی</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>بلاکسترپ تلاش کرد که روبلاکس را بروزرسانی بکند اما نمی تواند زیرا فایل که های روبلاکس هنوز در حال استفاده هستند.
-
-لطفاً برنامه‌هایی را که ممکن است از فایل‌های روبلاکس استفاده می‌کنند ببندید و دوباره راه‌اندازی کنید.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>فایل فشرده Zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1685,34 +1345,8 @@
     <value>صدور</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>صدور داده های تشخیصی</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>برای مشکلی که دارید، اطلاعات عیب یابی را جمع‌آوری کنید که به صورت آنلاین آپلود شود.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>پیکربندی بلاکسترپ</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>تمامی لاگ های بلاکسترپ</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>ممکن است چیزی مانع اتصال Voidstrap به اینترنت شود.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>مهلت اتصال به پایان رسید؛ ممکن است اتصال اینترنت ضعیف باشد یا دیوارهٔ آتش آن را مسدود کرده باشد.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>تغییر تنظیمات استقرار و نصب Roblox و Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>کانال</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>کانال استقرار را انتخاب کنید. اگر نمی‌دانید چه می‌کنید، تغییر ندهید.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>نسخه</value>
@@ -1720,143 +1354,14 @@
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>شناسه نسخه</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>ارتقاهای Roblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>وقتی غیرفعال است، کلاینت Roblox به نسخه جدیدتر ارتقا پیدا نمی‌کند.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>در حال دانلود</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>وضعیت دانلود bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>تغییر متن دانلود. {0} نام بسته، {1} اندازه بسته‌های دانلود شده و {2} اندازه کل بسته‌ها است.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>غیرفعال کردن تله‌متری Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>توجه: این فقط بخشی از تله‌متری Roblox را غیرفعال می‌کند.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>بارگذاری اولیه</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>بیشتر بافت‌ها و فونت‌ها را از قبل بارگذاری می‌کند (هشدار: ممکن است زمان بارگذاری را افزایش دهد!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>لباس لایه‌ای</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>از رندر شدن لباس‌های لایه‌ای روی آواتارهای سایر بازیکنان جلوگیری می‌کند.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>حالت تیره</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>DarkMode دسترسی زودهنگام Roblox را فعال می‌کند</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>تله‌متری</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>حالت تیره</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>بارگذاری اولیه</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>لایه‌ای</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>وقتی غیرفعال است، Roblox از نوار بالای قدیمی استفاده می‌کند.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>پاک کردن FFlag‌های فعلی</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>این کانال قدیمی است و احتمالاً دیگر به‌روزرسانی نمی‌شود. لطفاً از کانال دیگری استفاده کنید.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>کانالی که در حال حاضر استفاده می‌کنید ({0}) قدیمی است و به نظر می‌رسد دیگر به‌روزرسانی دریافت نمی‌کند.\n
-آیا می‌خواهید به کانال پیش‌فرض ({1}) تغییر دهید؟</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>اقدام تغییر خودکار کانال</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox یا Voidstrap ممکن است سعی کنند کانال ترجیحی شما را تغییر دهند.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>تغییر خودکار</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>همیشه بپرس</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>هرگز تغییر نده</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>اشکال‌زدایی</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>منوی Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>منوی Roblox را با کلیدهای سفارشی پاکسازی کنید</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>استقرار</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>تغییر حالت VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>دکمه بازخورد</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>انتخابگر زبان</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>دکمه لمسی</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>محدودیت فریم‌ریت</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>ترجمه چت</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>اجازه می‌دهد تغییر حالت VR غیرفعال شود.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>دکمه ارسال بازخورد در مورد کیفیت ترجمه را پنهان می‌کند.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>ویژگی‌های بازخورد لمسی مانند ارتعاشات کنترلر را غیرفعال می‌کند.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox می‌خواهد کانال شما را روی {0} تنظیم کند، اما کانال ترجیحی فعلی شما {1} است.
-
-آیا می‌خواهید کانال ترجیحی خود را به {0} تغییر دهید؟</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>تنظیمات از پیش تعیین‌شده FPS را از منو حذف می‌کند.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>به بازیکنان اجازه می‌دهد ترجمه رابط را غیرفعال کنند.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>ترجمه خودکار پیام‌های چت را غیرفعال می‌کند.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>وضعیت Flag</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>نمایش مقادیر flag‌های مشخص شده هنگام اجرا. هر flag با کاما جدا می‌شود.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>استودیو</value>
@@ -1879,20 +1384,8 @@
   <data name="Common.Time" xml:space="preserve">
     <value>زمان</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>هش نسخه</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Voidstrap را مجبور کنید نسخه را از یک هش خاص دانلود کند. لطفاً اگر نمی‌دانید چه می‌کند، تغییر ندهید.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>ذخیره و اجرا</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>تفکیک پینگ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>اطلاعات دقیق پینگ را به کنسول Roblox ارسال می‌کند.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>راه‌اندازی به دلیل عدم وجود کلاینت ناموفق بود.
@@ -1901,26 +1394,8 @@
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>گزارش بازیکنان</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>کانال مشخص شده وجود ندارد یا خصوصی است</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>کانالی که در حال حاضر استفاده می‌کنید ({0}) از استفاده عمومی محدود شده است. اکنون در کانال پیش‌فرض ({1}) خواهید بود.</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>در حال دریافت آخرین اطلاعات استقرار، لطفاً صبر کنید...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>پیام</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>گزارش پیام‌ها</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>پیام‌های اخیر ارسال شده توسط بازیکنان را نمایش می‌دهد.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>برای شیدرها پشتیبانی Bloxshade لازم است.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>ممنون که Bloxshade را با Voidstrap استفاده می‌کنید</value>
@@ -1949,12 +1424,6 @@
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>آخرین به‌روزرسانی‌ها و اعلانات</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>در حال بارگذاری اخبار...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>جزئیات خبر</value>
-  </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>محیط‌های اجرای لینوکسی را که Voidstrap برای اجرای Roblox استفاده می‌کند پیکربندی کنید. Sober بازیکن را اجرا می‌کند و Vinegar استودیو را. Voidstrap فقط گزینه‌هایی را تغییر می‌دهد که شما صراحتاً جایگزین کرده‌اید.</value>
   </data>
@@ -1966,12 +1435,6 @@
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>غیرفعال</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>با استفاده از پیش‌فرض Sober، کنترل تنظیم در دست Sober است. حذف جایگزینی، مقداری را که Voidstrap پشتیبان گرفته بازمی‌گرداند.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>پیش از تعیین جایگزینی‌ها، اجرای نخست Sober را کامل کنید و سپس پیش از تغییر آن‌ها Sober را ببندید. تغییرات ذخیره‌شده در اجرای بعدی Sober اعمال می‌شوند.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>نشست و فعالیت</value>
@@ -1993,15 +1456,6 @@
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>پس از خروج از یک تجربه، Sober را می‌بندد.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>به Sober اجازه می‌دهد فعالیت بازی را از طریق Discord Rich Presence نمایش دهد.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>دکمهٔ پیوستن Discord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>به Sober اجازه می‌دهد دکمهٔ پیوستن را به Discord Rich Presence اضافه کند.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>یکپارچه‌سازی GameMode</value>
@@ -2035,12 +1489,6 @@
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>کارایی</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>نشانگر محل سرور</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>هنگام بازی، نشانگر محل سرور Sober را نمایش می‌دهد.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>حالت لمسی</value>
@@ -2123,9 +1571,6 @@
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>حذف پس‌زمینه</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>پوسته‌ای را که در همهٔ پنجره‌های Voidstrap استفاده می‌شود انتخاب کنید.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>سفارشی‌سازی</value>
   </data>
@@ -2199,9 +1644,6 @@
   <data name="Mtu.Restore" xml:space="preserve">
     <value>بازگردانی</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>تازه‌سازی</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>در حال خواندن آداپتورهای شبکهٔ ویندوز...</value>
   </data>
@@ -2258,9 +1700,6 @@
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>از نام میان‌بر معتبر بدون اسلش یا نام‌های رزروشدهٔ فایل استفاده کنید.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>میان‌بری با این نام از قبل وجود دارد. نام دیگری انتخاب کنید.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>انتخاب نماد میان‌بر</value>
@@ -2682,9 +2121,6 @@
   <data name="FlagSearch.Message15" xml:space="preserve">
     <value>ورودی Flag بیش از حد بزرگ است</value>
   </data>
-  <data name="FlagSearch.Message16" xml:space="preserve">
-    <value>{flags.Count} Flag به {dialog.FileName} صادر شد</value>
-  </data>
   <data name="FlagSearch.Message17" xml:space="preserve">
     <value>صدور کامل شد</value>
   </data>
@@ -2777,12 +2213,6 @@
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>نامشخص</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>آنلاین</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>آفلاین</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>بررسی‌شده: {0}</value>
   </data>
@@ -2839,9 +2269,6 @@
   </data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve">
     <value>مکان دیگری در این تجربه پیدا کنید.</value>
-  </data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve">
-    <value>بارگیری زیرمکان‌ها</value>
   </data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve">
     <value>سازنده باید پیوستن مستقیم را مجاز کرده باشد. برخی زیرمکان‌ها به انتقال درون بازی نیاز دارند.</value>
@@ -3075,12 +2502,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>زیر صفحه</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>نمایشگر مجازی 240 Hz</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>هنگام اجرای Roblox صفحهٔ اصلی را بازتاب می‌دهد و پس از بسته شدن Roblox آن را بازمی‌گرداند. صفحهٔ فیزیکی محدودیت نرخ تازه‌سازی خود را حفظ می‌کند.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>زبان اصلی</value>
   </data>
@@ -3122,15 +2543,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>جلو</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>خانه</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>کتابخانه</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>اخبار</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>بررسی به‌روزرسانی‌ها</value>
@@ -3248,9 +2660,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>انتخاب کنید ذخیره و اجرا چه چیزی را اجرا کند.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>به هر صفحه یا تنظیمی بروید.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>جست‌وجوی صفحه‌ها و تنظیمات</value>
@@ -3681,9 +3090,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>بارگذاری بیشتر</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>بازگشت به بسته‌های ماد</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>   از </value>
   </data>
@@ -3695,9 +3101,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>اعمال در مادهای من</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>اعمال برای Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>اعمال برای Fleasion</value>
@@ -3720,14 +3123,8 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>مادهای من</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>افزودن ماد</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>تازه‌سازی فهرست</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>باز کردن پوشهٔ کتابخانهٔ ماد</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>جست‌وجوی مادها...</value>
@@ -3735,23 +3132,14 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>افزودن ماد</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>کارهای بیشتر ماد</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>باز کردن کتابخانه</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>یا</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>برای تغییر ترتیب اعمال، ماد را بکشید</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>فعال یا غیرفعال کردن این ماد</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>   شناسه: </value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>مشاهدهٔ این بستهٔ ماد</value>
@@ -3807,9 +3195,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>نمایش</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>رنگ صفحه</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>اشباع</value>
   </data>
@@ -3824,9 +3209,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>منفی سردتر و مثبت گرم‌تر است.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>هموارسازی و فریم‌ها</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>ضدپلگی</value>
@@ -3867,15 +3249,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>رنگ صفحه را تغییر می‌دهد تا تشخیص رنگ‌ها آسان‌تر شود</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>پروتانوپی (قرمز/سبز)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>دوترانوپی (قرمز/سبز)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>تریتانوپی (آبی/زرد)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>شدت</value>
   </data>
@@ -3884,9 +3257,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>به‌جای اصلاح، آنچه افراد کوررنگ می‌بینند را نشان می‌دهد.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>ابزارهای درون بازی</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>ساعت</value>
@@ -4218,12 +3588,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>پاک کردن</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>کنترل منابع</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>زمان‌بندی و کنترل حافظه امن برای Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>محدودیت CPU برای Roblox</value>
   </data>
@@ -4235,12 +3599,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>اولویت دادن به Roblox در فوکوس</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>مصرف منابع در پس‌زمینه</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>سبک‌تر نگه داشتن Roblox و Voidstrap وقتی فعال نیستند</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>کاهش منابع وقتی Roblox در فوکوس نیست</value>
@@ -4361,12 +3719,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>پنجره بازی Roblox چگونه صفحه را پر می‌کند</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>روکش‌ها در تمام‌صفحه انحصاری پنهان هستند</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>نشانگر ماوس Windows و همه روکش‌ها پنهان هستند</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>در Linux به XWayland نیاز دارد</value>
@@ -4539,12 +3891,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>افزودن به Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>تعویض‌کننده حساب</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>حساب‌های Roblox را بسازید، پشتیبان بگیرید و تعویض کنید.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>بازی‌هایی را که اخیراً بازی کرده‌اید ببینید.</value>
   </data>
@@ -4595,9 +3941,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>پیوستن به بازی از مرورگر Roblox را مستقیم باز می‌کند و اجرا از Voidstrap پس از شروع Roblox آن را می‌بندد. روکش‌ها و همه قابلیت‌های دیگر Voidstrap در بازی کار نمی‌کنند.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>نمایشگر و وضوح</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>شناسایی</value>
@@ -4986,9 +4329,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>همه ترجیحات را به پیش‌فرض بازگردانید.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>فایل تنظیمات</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>قفل کردن فایل تنظیمات</value>
   </data>
@@ -5153,30 +4493,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>آخرین اخبار Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>دیدن همه اطلاعیه‌های Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>کاوش همه اخبار</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>جدید در کاتالوگ</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>دیدن همه آیتم‌های جدید کاتالوگ Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>دیدن بیشتر</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>در حال بارگذاری آیتم‌های جدید کاتالوگ...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>اکنون آیتم جدیدی در کاتالوگ نیست.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>محدود</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>ادامه بازی</value>
@@ -5391,48 +4707,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>مکان</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>تعویض‌کننده حساب Roblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>واردشده با</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>افزودن این حساب</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>خروج</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>جستجوی حساب‌های ذخیره‌شده با نام، یادداشت یا شناسه کاربر</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>وارد کردن با کوکی</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>وارد کردن حساب از کوکی .ROBLOSECURITY آن</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>یک مقدار کامل .ROBLOSECURITY بچسبانید. فقط کوکی‌های متعلق به خودتان را بچسبانید.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|WARNING: DO NOT SHARE THIS...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>فعلی</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>افزودن یادداشت</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>تعویض</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>کپی شناسه کاربر</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>حذف حساب ذخیره‌شده</value>
-  </data>
   <data name="Ui.Misc.ClickToChangeThisColour" xml:space="preserve">
     <value>برای تغییر این رنگ کلیک کنید</value>
   </data>
@@ -5555,9 +4829,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>باز کردن ویرایشگر</value>
-  </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>در برنامه دیگری ویرایش کنید. ذخیره در آنجا این پنجره را به‌روز می‌کند.</value>
   </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>اجراکننده</value>
@@ -5703,17 +4974,11 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>امتیاز</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>ژانر</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>حداکثر بازیکن</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>بازدیدها</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>ساخته‌شده</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>به‌روزشده</value>
@@ -5786,9 +5051,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>اکنون بازی را اجرا کنید یا یک میان‌بر قابل استفاده دوباره روی دسکتاپ بسازید</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>مقصد</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>از place ID در نشانی بازی Roblox استفاده کنید.</value>
@@ -6021,9 +5283,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>جستجو با نام بازی، سازنده یا place ID...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>دانلودها</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>نصب‌شده</value>
   </data>
@@ -6048,9 +5307,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>افزودنی‌ها</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion، باز کردن در افزونه‌ها</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade، باز کردن در افزونه‌ها</value>
   </data>
@@ -6068,33 +5324,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>بررسی فایل‌ها</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>پیش‌تنظیم‌های من</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>وارد کردن پیش‌تنظیم</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>صادر کردن این پیش‌تنظیم</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>وارد کردن ini از ReShade</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>حذف پیش‌تنظیم انتخاب‌شده</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>برای ذخیره این ظاهر نامی برایش بگذارید</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>خاموش کردن همه</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>یک انشعاب ساده اما پیشرفته از Corestrap.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>ممنون، Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>مشارکت‌کنندگان اصلی</value>
@@ -6315,14 +5544,8 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>فعال</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>اندازه سرور</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>گفتگو</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>گفتگوها</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>در حال بارگذاری گفتگوهای شما</value>
@@ -6335,9 +5558,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>به‌روزرسانی‌ها و اطلاعیه‌های جدید Voidstrap اینجا نمایش داده می‌شوند</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>بیشتر بخوانید</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>پیش‌تر</value>
@@ -6492,15 +5712,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>پیش‌نویس</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>صفحات اضافه که زیر بیشتر در نوار کناری گروه‌بندی شده‌اند.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>ویرایش تنظیمات درون‌بازی خود Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>اخبار، به‌روزرسانی‌ها و پست‌های انجمن Voidstrap را بخوانید.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>اطلاعاتی درباره FFlags و قابلیت‌ها.</value>
   </data>
@@ -6521,9 +5732,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>انتشارها، کد منبع و مشکلات.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>گزارش در پشتیبان</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>اعمال از</value>
@@ -6560,15 +5768,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>دانلود CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>مرتب‌سازی:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>فیلتر:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>خارج‌شده: </value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>جستجوی تجربه‌ها</value>
@@ -6935,9 +6134,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>حالت کشیدن زنده روی صفحه</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>هر کارت پوشش را مستقیما روی پنجره بازی بکشید. پس از پایان Esc یا انجام شد را بزنید.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>جذب مغناطیسی</value>
   </data>
@@ -7010,9 +6206,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>نشانه گر</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>نمای FrameGen</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>پنل های نوار</value>
   </data>
@@ -7045,9 +6238,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>لبه صفحه نوار نشست</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>انتخاب کنید نوار نشست از پایین یا بالای بازی باز شود.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>پایین</value>
@@ -7091,9 +6281,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>فاصله مرکز</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>رنگ نشانه گر</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>جابجایی افقی مرکز</value>
   </data>
@@ -7102,18 +6289,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>مرکز قرار دادن نشانه گر</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>نمایش نمای تولید فریم</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>نرخ فریم زنده و فریم های تولید شده و اطلاعات موتور را در بازی نشان می دهد.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>موقعیت سفارشی نمای فریم</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>امکان قرار دادن کادر اطلاعات تولید فریم در هر نقطه از صفحه را می دهد.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>موقعیت های ذخیره شده و وضعیت سنجاق هر پنجره ابزار نوار نشست را مدیریت کنید.</value>
@@ -7460,17 +6635,11 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>ولکان</value>
   </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>رابط کاربری کروم</value>
-  </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
     <value>استودیو Roblox</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>هوشیار</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -7541,9 +6710,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>صفحه کلید سفارشی WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>یک فایل صوتی wav. سفارشی برای کلیک های کلیدی انتخاب کنید</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>میزان صدای صفحه کلید</value>
   </data>
@@ -7564,9 +6730,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>WAV سفارشی ماوس</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>یک فایل صوتی wav. سفارشی برای کلیک ماوس انتخاب کنید</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>حجم صدای ماوس</value>
@@ -7601,12 +6764,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>ایجاد، سفارشی کردن و ویرایش تم های سفارشی برای همپوشانی ضربه های کلید.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>موضوع و ظاهر</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>گزینه های نمایش و صدا</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>تم جدید کلید</value>
   </data>
@@ -7615,81 +6772,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>کنترل های تم</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>JSON خام</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>JSON خام را اعمال کنید</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>رنگ ها و برس ها</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>پس‌زمینه کلید (پیش‌فرض)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>پس زمینه کلید (فشرده شده)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>رنگ متن کلید (پیش‌فرض)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>رنگ متن کلید (فشرده شده)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>رنگ شمارنده CPS (پیش‌فرض)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>رنگ شمارنده CPS (فشرده شده)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>رنگ حاشیه کلید</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>درخشش / رنگ برجسته</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>هندسه و درخشش</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>هندسه</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>ضخامت مرز</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>شعاع گوشه</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>شعاع درخشش</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>تیرگی درخشندگی</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>جلوه ها و تایپوگرافی</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>شیشه پس زمینه / اکریلیک</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Squash Scale را فشار دهید</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>خانواده فونت</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>وزن قلم</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>پیش نمایش زنده تعاملی</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>روی هر کلیدی کلیک کنید یا از Test Sequence برای پیش نمایش انیمیشن ها و صدا استفاده کنید</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>توالی تست</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>برگردانید</value>
@@ -7702,9 +6784,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>از System Accent استفاده کنید</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>لهجه</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>نام تم نمی تواند خالی باشد.</value>
@@ -7733,23 +6812,8 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>طرح زمینه با آن نام از قبل وجود دارد یا نام آن نامعتبر است.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>تصاویر سفارشی</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>تصویر پس زمینه کلید</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>تصویر کلید فشار داده شده است</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>کشش تصویر</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>کدورت تصویر</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>کد قالب</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>افزودن فایل تصویری</value>
@@ -7757,59 +6821,14 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>پوشه را باز کنید</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>درج قطعه</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>پاک کردن</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>کد JSON معتبر</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>خطای نحوی</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>کد تم</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>سفارشی‌سازی کلیدها</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>درپوش کلید</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>تصویر کلید</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>تصویر Keycap فشرده</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>عرض</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>ارتفاع</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>شعاع گوشه</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>برچسب سفارشی</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>پنهان کردن برچسب</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>زبان</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>کد با موفقیت تجزیه شد</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>خطای نحوی در کد</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>کد را اعمال کنید</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>انتشار RiShade V2!</value>
@@ -7831,42 +6850,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>باز کردن در افزونه‌ها</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>از NVIDIA DLSS روی کارت‌های گرافیک RTX استفاده می‌کند. اولین دانلود حدود ۱۷۰ مگابایت است.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>در حال دانلود فایل‌های DLSS، ممکن است یک دقیقه طول بکشد...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS نصب شد. دفعهٔ بعد که RiShade شروع شود بارگذاری می‌شود.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS حذف شد.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS قابل تغییر نبود: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS به کارت گرافیک NVIDIA RTX نیاز دارد.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>محیط اجرای Roblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>انتخاب کنید Voidstrap چگونه Roblox را در Linux اجرا کند. هر زمان بخواهید می‌توانید از منوی نسخهٔ Roblox آن را تغییر دهید.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober و Vinegar (پیشنهادی)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober نسخهٔ Android بازی Roblox را اجرا می‌کند و Vinegar برنامهٔ Roblox Studio را اجرا می‌کند.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary نسخه‌های macOS بازی Roblox و Roblox Studio را اجرا می‌کند. این ابزار جدید است و هنوز آزمایشی است.</value>
@@ -8020,14 +7003,8 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>فایل پشتیبانی ایجاد نشد: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>سرورهای خصوصی</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>سرورهای خصوصی</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>همه سرورهای خصوصی که مالک آن‌ها هستید یا به آن‌ها دعوت شده‌اید، مرتب‌شده بر اساس بازی.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>در حال بارگیری سرورهای خصوصی شما</value>
@@ -8076,26 +7053,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>سرورها: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>مدل عمق هوش مصنوعی</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>در حال دانلود مدل عمق: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>مدل عمق آماده است. در اجرای بعدی Roblox استفاده می‌شود.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>مدل عمق دانلود نشد: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>RiDepth برای RiShade روشن شود؟ این یک مدل عمق هوش مصنوعی است که برای Roblox ساخته شده و جلوه‌هایی که به عمق نیاز دارند، مانند انسداد محیطی، عمق میدان و بازتاب‌ها، با آن بسیار بهتر به نظر می‌رسند.
-
-حجم دانلود {0} مگابایت است. اگر رد کنید، تخمین داخلی استفاده می‌شود. می‌توانید بعداً این را در صفحه RiShade تغییر دهید.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>از RiDepth برای جلوه‌های عمق دقیق‌تر استفاده می‌کند. دفعه بعد که Roblox اجرا شود اعمال می‌شود.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>صدا</value>
@@ -8271,9 +7228,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>افزونه‌های Studio|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>بازگشت به افزونه‌ها</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>باز کردن در Creator Store</value>
   </data>
@@ -8294,21 +7248,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>بزرگ کردن</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>پیش‌تنظیم</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>هیچ پیش‌تنظیمی در پوشه پیش‌تنظیم‌های RiShade پیدا نشد.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>پیش‌تنظیم اعمال شد.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>پیش‌تنظیم ذخیره شد. دفعه بعد که RiShade اجرا شود اعمال می‌شود.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>این پیش‌تنظیم انتخاب نشد.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>مدیریت حساب‌ها</value>
@@ -8487,20 +7426,11 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>هیچ نقشه‌ای نصب نشده است</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>کلید پوشش</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>منوی ReShade را هنگام بازی باز و بسته می‌کند. روی کادر کلیک کنید و سپس یک کلید را فشار دهید.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>یک کلید را فشار دهید، Esc لغو می‌کند</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} از قبل توسط برنامه دیگری استفاده می‌شود.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>ذخیره شد، منوی ReShade اکنون با {0} باز می‌شود.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>انتشار افزونه</value>
@@ -8613,12 +7543,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>انتشار ناموفق بود: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>«وقتی حسادتتان را مهار کنید، درمی‌یابید که نور دیگران نور شما را کم‌فروغ نمی‌کند.»</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>میاموتو موساشی</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>تعویض آیکون‌ها</value>
   </data>
@@ -8667,35 +7591,11 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>انجام شد</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>کارت گرافیک شما برای اجرای روان RiShade ضعیف است. آیا می‌خواهید حالت کارایی ReShade را روشن کنید؟ جلوه‌ها سریع‌تر اجرا می‌شوند و هر زمان بخواهید می‌توانید آن را در لایهٔ ReShade خاموش کنید.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>اتصال هوش مصنوعی</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>اجازه دهید هر برنامه هوش مصنوعی پشتیبان MCP این بخش را به‌صورت زنده بخواند و ویرایش کند</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>هر برنامه هوش مصنوعی را که از MCP پشتیبانی می‌کند، مانند Cursor، VS Code، Windsurf یا LM Studio متصل کنید تا بتواند ویرایشگرهای Voidstrap را به‌صورت زنده بخواند و ویرایش کند.
-
-این سرور را به تنظیمات MCP در برنامه هوش مصنوعی خود اضافه کنید:
-
-{0}
-
-هنگام کار هوش مصنوعی، Voidstrap و ویرایشگر را باز نگه دارید. تغییرات آن بلافاصله در پیش‌نمایش نمایش داده می‌شوند و تنها زمانی که ذخیره کند روی دیسک نوشته می‌شوند.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>هر برنامه هوش مصنوعی را که از MCP پشتیبانی می‌کند، مانند Cursor، VS Code، Windsurf یا LM Studio متصل کنید تا بتواند ویرایشگرهای Voidstrap را به‌صورت زنده بخواند و ویرایش کند.
-
-این سرور را به تنظیمات MCP در برنامه هوش مصنوعی خود اضافه کنید (از قبل در کلیپ‌بورد شما کپی شده است):
-
-{0}
-
-هنگام کار هوش مصنوعی، Voidstrap و ویرایشگر را باز نگه دارید. تغییرات آن بلافاصله در پیش‌نمایش نمایش داده می‌شوند و تنها زمانی که ذخیره کند روی دیسک نوشته می‌شوند.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>اتصال به {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>برنامهٔ هوش مصنوعی را برای اتصال به Voidstrap انتخاب کنید</value>
@@ -8908,9 +7808,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>مادهای نصب‌شده</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>این ماد روشن است اما بارگذاری نشد. مشکلات زیر را ببینید.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>مشکلات اخیر</value>
   </data>
@@ -8982,9 +7879,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>{0}/{1} ذخیره شد و مادها دوباره بارگذاری شدند.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>تغییرات ذخیره‌نشده</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>پنل‌های فعال ماد</value>
@@ -9080,9 +7974,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>هیچ مادی با جستجوی شما مطابقت ندارد.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>از @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>نصب</value>
@@ -9249,9 +8140,6 @@ Voidstrap پیش از نصب هر فایل را با کتابخانه مقایس
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>وب‌سایت‌هایی که با آن‌ها ارتباط دارد</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>فایل‌ها</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>روشن کردن</value>
   </data>
@@ -9267,104 +8155,8 @@ Voidstrap پیش از نصب هر فایل را با کتابخانه مقایس
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>از حساب Roblox شما استفاده می‌کند (فقط خواندنی، ورود شما را نمی‌بیند)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>کد برنامه Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>تمام فایل های سورس Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>تمام پوشه ها و فایل های سورس کد Voidstrap را مرور کنید. ویرایش ها به عنوان یک نسخه در پوشه داده Voidstrap شما ذخیره می شوند، برنامه در حال اجرا هرگز تغییر نمی کند و با ویرایش ها دچار خرابی نمی شود، و هنگامی که بخواهید آن ها را بسازید نسخه ها با هم صادر می شوند.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>جستجوی نام فایل ها و کد</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>جستجو</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>مرور فایل ها</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>صادرات همه</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>نوشتن ساختار کامل سورس به همراه ویرایش های شما در پوشه انتخابی</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>ذخیره نسخه</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>بازنشانی به نسخه اصلی</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>یک فایل را از سمت چپ برای خواندن انتخاب کنید</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>این ساخت شامل فهرست سورس نیست، Voidstrap را کامل بسازید و دوباره امتحان کنید</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>فهرست سورس در این ساخت در دسترس نیست</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>نسخه ویرایش شده ذخیره شد</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} فایل از کد Voidstrap، تعداد {1} نسخه ویرایش شده ذخیره شد</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>خواندن فایل ناموفق بود: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} نویسه{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>، نسخه اصلی از این ساخت</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>، در حال نمایش نسخه ویرایش شده شما</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0}  به عنوان نسخه ویرایش شده ذخیره شد، برای اجرای این تغییر به بازسازی نیاز است</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>برنامه در حال اجرا همچنان از کد خود استفاده می کند. همه را صادر کرده و پوشه صادر شده را بسازید تا ویرایش شما اعمال شود.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>آیا می خواهید {0} به فایل اصلی این ساخت بازنشانی شود؟</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>حداقل 2 نویسه برای جستجو تایپ کنید</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} نتیجه منطبق برای {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>جستجو اجرا نشد: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>پوشه ای را برای صدور سورس Voidstrap انتخاب کنید</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>تعداد {0} فایل به {1} صادر شد</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>تعداد {0} فایل صادر شد. آیا پوشه اکنون باز شود؟</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>صادرات سورس ناموفق بود: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>باز کردن پوشه ناموفق بود: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>ذخیره نسخه ناموفق بود: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>کد برنامه</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>مرور و ویرایش تمام فایل های سورس Voidstrap در داخل برنامه</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>این ماد فایل هایی را جایگزین می کند که توسط سایر مادهای فعال نیز جایگزین شده اند:
@@ -9385,26 +8177,11 @@ Voidstrap پیش از نصب هر فایل را با کتابخانه مقایس
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>کد مادهای Voidstrap</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>همه فایل‌های مادهای Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>کد هر ماد نصب‌شده Voidstrap را مرور و ویرایش کنید. تغییرات ذخیره‌شده ماد را فوراً دوباره بارگذاری می‌کنند.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} فایل در {1} ماد</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>هنوز هیچ ماد Voidstrap نصب نشده است</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>کد مادها</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>کد مادهای Voidstrap خود را مرور و ویرایش کنید</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} ذخیره شد، ماد دوباره بارگذاری می‌شود</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>فایل</value>
@@ -9530,9 +8307,6 @@ Voidstrap برنامه‌ها، پوشه‌های دیگر و ورود شما ب
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>سنجش سرعت کلیک</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>درخشش متحرک</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>ایجاد میان‌بر در دسکتاپ</value>
   </data>
@@ -9547,9 +8321,6 @@ Voidstrap برنامه‌ها، پوشه‌های دیگر و ورود شما ب
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>کپی لینک بازی</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>میان‌بر</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>مدیریت</value>
@@ -9956,9 +8727,6 @@ Voidstrap برنامه‌ها، پوشه‌های دیگر و ورود شما ب
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>تعداد بازیکنان سرور شما را در نمایه Discord شما نشان می‌دهد.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>بافت‌ها، صداها، مدل‌ها و دیگر فایل‌های بازی را با فایل‌های خودتان جایگزین کنید.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>وارد کردن ZIP</value>
   </data>
@@ -9967,9 +8735,6 @@ Voidstrap برنامه‌ها، پوشه‌های دیگر و ورود شما ب
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>یک ماد اضافه کنید یا مادی را وارد کنید که پوشه‌های content، ExtraContent یا PlatformContent دارد.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>مادهای بالاتر در فهرست اولویت دارند. برای تغییر ترتیب، ماد را بکشید.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>اعمال روی</value>
@@ -10384,12 +9149,6 @@ SteamVR را الان نصب کنم؟</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>پخش یا مکث کنید</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>نمایش اخبار بازی هنگام باز شدن</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>هنگام باز شدن پوشش، پنل اخبار بازی را خودکار باز می‌کند.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>جزیره موسیقی</value>
   </data>
@@ -10629,9 +9388,6 @@ SteamVR را الان نصب کنم؟</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>باز کردن دوباره Voidstrap پس از بسته شدن Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>وقتی Roblox را می‌بندید، Voidstrap به‌جای خروج دوباره در صفحه اصلی نمایش داده می‌شود.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>مجوز GNU GPL 3.0</value>
@@ -10975,30 +9731,6 @@ SteamVR را الان نصب کنم؟</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>ادغام ها</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>فعالیت Roblox خود را در Discord نشان دهید. هرگز وارد Discord نشوید.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>نمایش نام تجربه</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>تجربه فعلی را در وضعیت خود نمایش دهید.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>نمایش زمان سپری شده</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>نمایش مدت زمان اجرای جلسه</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>دکمه عضویت</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>اجازه دهید دوستان به تجربه فعلی شما بپیوندند.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>پشتیبانی از فلسیون</value>
   </data>
@@ -11097,9 +9829,6 @@ SteamVR را الان نصب کنم؟</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>فوری</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>کلاینت Android Roblox را روی Linux x86_64 و ARM64 تا Mocktail اجرا می کند</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap نتوانست نصب را در این مکان به پایان برساند.{0}
@@ -11560,11 +10289,6 @@ SteamVR را الان نصب کنم؟</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade از خط لوله سایه‌زن Vulkan خود در Mocktail بدون تغییر سایه‌زن‌های Roblox استفاده می‌کند. Sober پشتیبانی نمی‌شود.
-
-RiShade فعال شود؟</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade نسخه رسمی ReShade را به‌صورت لایه‌ای روی Roblox اجرا می‌کند. هرگز چیزی را به کلاینت Roblox تزریق نمی‌کند.
 
 RiShade فعال شود؟</value>
   </data>
@@ -12177,9 +10901,6 @@ RiShade فعال شود؟</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>در {0:MMM d, yyyy} باز شد</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>و ما نمی توانیم دوستان شما را فراموش کنیم: آنهایی که به آنها پیوستید و کسانی که به شما پیوستند.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ROBLOX شما</value>
   </data>
@@ -12188,12 +10909,6 @@ RiShade فعال شود؟</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>آنها را گرامی بدارید. با آنها مهمانی کنید بدون سر به بالا به آنها بپیوندید.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>جانبی</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>فقط دو دوست اوج کار تیمی را تجربه می کنند.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>پخش {0}</value>
@@ -12212,12 +10927,6 @@ RiShade فعال شود؟</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>پیام های {0:N0}{1}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>چت {0}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>چت های {0}</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>سبک آواتار</value>

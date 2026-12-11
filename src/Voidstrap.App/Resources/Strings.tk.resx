@@ -125,17 +125,8 @@
 
 Windows indiki şahadatnamanyň öçürilendigini tassyklamagyňyzy soraýar. Arassalamany gutarmak üçin Hawa basyň, şonuň üçinRoblox kadaly işleýär.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap {0}wersiýasyna awtomatiki täzelenip bilmedi. Web sahypasyndan göçürip alyp, el bilen täzeläň.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox häzirki wagtda işleýär we başga bir mysal başlasa ony ýapar. Başlamagy dowam etdirmek isleýändigiňize ynanýarsyňyzmy?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox şu wagt aşak düşüp biler. Has giňişleýin maglumat üçin {0} serediň.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Baglanyşyk bolup bilmedi, bu internet birikmesiniň pesdigini ýa-da gorag diwarynyň blokuny görkezýär. Baglanyşygyňyz gowy bolsa, antiwirusyňyzyň Voidstrap-ni bloklamaýandygyna göz ýetiriň.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Aýyrmazdan ozal Voidstrap gurmaly.</value>
@@ -152,21 +143,9 @@ Windows indiki şahadatnamanyň öçürilendigini tassyklamagyňyzy soraýar. Ar
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Roblox-e birikmek ...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>{product}gurmak ...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>WebView2gurmak, garaşyň ...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>{product}başlamak ...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>{product}-i täzelemek ...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Iň soňky Voidstrapalmak ...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Beýleki ýagdaýlara garaşmak ...</value>
@@ -186,14 +165,8 @@ Windows indiki şahadatnamanyň öçürilendigini tassyklamagyňyzy soraýar. Ar
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Boş</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Belli bir oýunda ylga</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>Oýun belgisi</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Oýun ýapylanda awtomatik ýapyň</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Pleönekeý</value>
@@ -218,9 +191,6 @@ Windows indiki şahadatnamanyň öçürilendigini tassyklamagyňyzy soraýar. Ar
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} wersiýasy {1} indi goldanylmaýar</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} wersiýasy {1} tanalmaýar</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} -de {1}çagasy bolup bilmez</value>
@@ -337,9 +307,6 @@ Windows indiki şahadatnamanyň öçürilendigini tassyklamagyňyzy soraýar. Ar
     <value>Customörite bootstrapper gurup bilmedi: {0}.
  erkin gürlemek.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Customörite tema saýlanmady.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Adyny üýtgetmek</value>
   </data>
@@ -399,9 +366,6 @@ Windows indiki şahadatnamanyň öçürilendigini tassyklamagyňyzy soraýar. Ar
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Logurnal faýlyny açyň</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Dürli</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Ady</value>
   </data>
@@ -448,10 +412,6 @@ Windows indiki şahadatnamanyň öçürilendigini tassyklamagyňyzy soraýar. Ar
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Locationerleşýän ýeri</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Locationerleşýän ýeri: {0}
-Has giňişleýin maglumat üçin basyň</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Jemgyýetçilik serwerine birikdirildi</value>
   </data>
@@ -467,23 +427,11 @@ Has giňişleýin maglumat üçin basyň</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>{0}ýerleşdiriň</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • {1}ýerleşdiriň</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} serwerleri skanirlendi</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Täzele</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Has köp serwer ýükläň</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Doly serwerleri gizläň</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Şäher, ýurt ýa-da serwer ID-sini gözläň</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Oýunçylaryň köpüsi</value>
@@ -496,9 +444,6 @@ Has giňişleýin maglumat üçin basyň</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Goşul</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Häzirki</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Jemgyýetçilik serwerlerini ýüklemek</value>
@@ -524,29 +469,8 @@ Has giňişleýin maglumat üçin basyň</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} oýunçylary</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Näbelli</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Iň oňat oýun</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Iň oňat oýun</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Bloklandy</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Sizden takmynan {0} ms</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Şu wagta çenli {0} serwerleri ýerleşýär</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>Xerleşýän {1} serwerleriniň{0}</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Seni {0}-a geçirmek</value>
@@ -590,9 +514,6 @@ Has giňişleýin maglumat üçin basyň</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Sen şu ýerde</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Oýun brauzeri</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Dowam et</value>
   </data>
@@ -601,9 +522,6 @@ Has giňişleýin maglumat üçin basyň</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Gözlemek</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Roblox oýunlaryny gözläň</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Oýunlary ýüklemek</value>
@@ -614,20 +532,11 @@ Has giňişleýin maglumat üçin basyň</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Halaýan oýunlar ýatda saklanmady</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Ady boýunça Roblox oýuny gözläň</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>{0}üçin oýun tapylmady</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Oýun ýükläp bolmady</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} oýnamak</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Goşul</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Fast Flaggoşuň</value>
@@ -856,17 +765,11 @@ Häzirki gurnalan wersiýaňyzy täzelemek isleýärsiňizmi?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap eýýäm işleýär</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Ony başgaça, retro ýa-da edil Robloxýaly edip görkezip bilersiňiz.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Beýleki dürli düzülip bilinýän wariantlary sazlaň.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Özbaşdaklaşdyrma</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>16px-den 128px ululykdaky köp ölçegli .ico faýly bolmaly. Nyşanany ulanmak üçin 'omörite' edip düzüň.</value>
@@ -891,12 +794,6 @@ Häzirki gurnalan wersiýaňyzy täzelemek isleýärsiňizmi?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Nyşan</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Öňünden syn</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Görnüşini saýlaň. Garaňky tema Legacy / Vista-a degişli däl.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Stil</value>
@@ -925,9 +822,6 @@ Häzirki gurnalan wersiýaňyzy täzelemek isleýärsiňizmi?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Roblox täzeden gurmaga mejbur ediň</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Täze goşuň</value>
   </data>
@@ -936,13 +830,6 @@ Häzirki gurnalan wersiýaňyzy täzelemek isleýärsiňizmi?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Yzyna</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Muny nädogry ulanmak durnuksyzlyga ýa-da garaşylmadyk zatlara sebäp bolup biler.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Seresaplylyk bilen ulanyň.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Import etjek bolýan baýdaklaryňyzyň käbiri eýýäm bahalary kesgitledi. Häzirki bahalaryny importda kesgitlenen bahalar bilen ýazmak isleýärsiňizmi?
@@ -954,14 +841,8 @@ Häzirki gurnalan wersiýaňyzy täzelemek isleýärsiňizmi?</value>
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Saýlananlary poz</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Öz Fast Flags-i dolandyryň. Redaktirlemek üçin sütüne iki gezek basyň.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>JSONeksport ediň</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>'{0}' ýazgysy dogry däl, sebäbi adynda diňe harplar, sanlar we aşaky çyzyklar bolup biler</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Girizen JSON dogry däl ýaly. Iki gezek barlaň we gaýtadan synanyşyň.
@@ -970,25 +851,14 @@ Has giňişleýin maglumat:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>'{0}' ýazgysy dogry däl, sebäbi ady FFlag, DFInt we ş.m.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Paneli göçürildi.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Örän uly konfigurasiýa import edýän ýaly. Diňe doly düşünýän konfigurasiýalaryňyzy import etmeli. Beýleki adamlar tarapyndan düzülen konfigurasiýalara gözi bilen goýmaň. Dowam etseňiz, durnuklylyk meselesi bilen gutararsyňyz we garaşylmadyk üýtgeşmelere duçar bolarsyňyz.
-
-Dowam etmek isleýändigiňize ynanýarsyňyzmy?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Gözlemek</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Öňünden kesgitlenen baýdaklary görkeziň</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag redaktory</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Yzyňa dolan</value>
@@ -1007,46 +877,11 @@ Muny beýleki adamlar tarapyndan öndürilen ýa-da şuňa meňzeş uly "baýdak
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Roblox hereketlendirijiniň parametrleriniň we aýratynlyklarynyň näderejede düzülendigine gözegçilik ediň.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Öz Fast Flags-i dolandyryň. Seresaplylyk bilen ulanyň.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Fast Flags, bu deslapky zatlar näme we olary nähili ulanmalydygy barada has giňişleýin öwreniň.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Alt + Enter ulanyp,Direct3D aýratyn doly ekran işleýär.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Iň gowy görülýän menýu wersiýasy</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox , ekranyňyzyň Windows-de ulalmagyna baglylykda görkeziş hiliňizi peseldýär.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Ekranyň ulalmagy bilen görkeziş hilini saklaň</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Roblox-iň ýerli çarçuwaly gulpuny ulanmak isleseňiz, 0-a düzüň.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Çarçuwaly çäk</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>[Klawiatura gysga ýollary] ({0}) bilen birikdirildi. Girýän toparyňyzyň giriş ID-si.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUI-leri gizlemek</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Saýlananlaryň hemmesi ähli oýunlarda güýçli bolar. [Seresap boluň, yşyklandyryş meselesine sebäp bolup biler!] ({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Iň gowy görülýän yşyklandyryş tehnologiýasy</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Görkeziş tertibi</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Teklip edilýän ýere üýtgetmek isleýärsiňizmi?
     <value>Modleri dolandyrmak we döretmek barada maglumatlara serediň.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Şrift saýlaň ...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Şriftiň ölçegini “Motor sazlamalary” goýmasynda sazlap bolýar.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Saýlan faýlyňyz şrift faýly ýaly däl.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Ulanylan şrifti aýyryň</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Hususy şrift ulanyň</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Customörite Roblox modlaryny şu ýerde dolandyryň.</value>
   </data>
@@ -1249,26 +1069,11 @@ Käbir tekstleri ileri tutulýan dile terjime edip bolmaz.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Xhli Voidstrap interfeýsini islendik dile terjime ediň. Translationserli terjimeler ilki ulanylýar, galan tekst göni ýaýlymda terjime edilýär.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Discord RPC-leri awtomatiki terjime etmek</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Saýlanan dili ulanyp, Discord Rich Presence tekstini awtomatiki terjime ediň.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Goldanmaýan Roblox dillerini ulanmaga rugsat beriň</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Diňe Roblox web sahypasyndan başlanan oýunlara degişlidir.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Täze UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Görkeziş we grafika</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Ulanyjy interfeýsi we ýerleşişi</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Voidstrap-e Fast Flagsdolandyrmagyna rugsat beriň</value>
@@ -1278,15 +1083,6 @@ Käbir tekstleri ileri tutulýan dile terjime edip bolmaz.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Aliasiýa garşy hil (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Gaýtadan işlemegiň täsirini öçüriň</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Doly ekran sözbaşy panelini öçüriň</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Syçanjygyňyzy ekranyň ýokarsyna geçireniňizde görkezmegini bes edýär.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Dokumanyň hili</value>
@@ -1303,41 +1099,12 @@ Käbir tekstleri ileri tutulýan dile terjime edip bolmaz.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>3-nji dereje (iň ýokary)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Pleýer kölegelerini öçüriň</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Şriftiň ululygy</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Bellenen baha 1. Adaty şrift ulansaňyz sazlaň.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Ainer dokumalaryny öçüriň</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Ot hereketini öçüriň</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap Robloxgöçürip alyp bilmeýär</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox-ny şu wagt göçürip alyp bolmaýar. Has giňişleýin maglumat üçin aşakdaky kömek sahypasyny okaň: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Faýldan import</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT we Markdown faýllary</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>'{0}' ýazgysy dogry däl, sebäbi bahasy bir bolmaly ('True' ýa-da 'False')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>'{0}' ýazgysy dogry däl, sebäbi bahasy san bolmaly</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Bu başlangyç üçin hiç hili hasaba alyş faýly ýazylmaz, sebäbi Voidstrap '{0}' bukjasyna ýazyp bilmeýär.</value>
@@ -1350,9 +1117,6 @@ Käbir tekstleri ileri tutulýan dile terjime edip bolmaz.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Ulgam standarty</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Placeer süzgüji dogry formatlanmandygy sebäpli '{0}' ýazgysy dogry däl.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap Gurnaýjy</value>
@@ -1378,12 +1142,6 @@ Käbir tekstleri ileri tutulýan dile terjime edip bolmaz.</value>
 
 Bu gurnama prosesi çalt we ýönekeý bolar we gurnanyňyzdan soň Voidstrapsazlamalarynyň islendik birini düzüp bilersiňiz.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Dowam etmek üçin 'Indiki' düwmesine basmagyňyzy haýyş edýäris.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Voidstrap-iň {0} wersiýasyny gurnamaga synanyşýarsyňyz, ýöne iň soňky wersiýasy {1}. Göçürip almak isleýärsiňizmi?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Nirä gurmalydygyny saýlaň</value>
@@ -1444,18 +1202,6 @@ Gulplanan ýa-da ulanylýan islendik zat çykandan soň awtomatiki arassalanar.<
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Robloxişe giriziň</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Sazlamalary düzüň</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Mesele barmy?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Kömek üçin Wiki-e serediň</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Häzirki wagtda WebView2 iş wagty gurulmady. Käbir Roblox aýratynlyklary, iş stoly programmasy ýaly onsuz dogry işlemez. Indi göçürip almak isleýärsiňizmi?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap Iş stoly we Başlangyç menýusy üçin gysga ýollary döredip bilmedi. Olary sazlamalar arkaly soňrak döredip görüň.</value>
   </data>
@@ -1464,9 +1210,6 @@ Gulplanan ýa-da ulanylýan islendik zat çykandan soň awtomatiki arassalanar.<
 
 Eger ýok bolsa, bu çatryk saklaýanlara bu kadadan çykmany habar bermegiňizi haýyş edýäris. MunyVoidstrap -iň GitHub meselelerine habar bermäň, sebäbi bu resmi däl gurluş.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Bular köp saýlawly menýu açýan umumy gysga ýollar. Aýratyn funksiýalar üçin gysga ýollar sazlamalarda soň döredilip bilner.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Voidstrap-iň aňsatlyk bilen işe girizilip bilinjekdigini düzüň.</value>
@@ -1508,9 +1251,6 @@ Eger ýok bolsa, bu çatryk saklaýanlara bu kadadan çykmany habar bermegiňizi
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Terjimeler</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Saklanmadyk üýtgeşmeleriňiz bar. Tygşytlamazdan ýapmak isleýändigiňize ynanýarsyňyzmy?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Başlatan Voidstrap wersiýa, häzirki gurnan wersiýaňyzdan has köne.
 Meseleler bolup biler we sazlamalaryňyz üýtgedilip bilner. Gaýtadan gurmak maslahat berilýär.
@@ -1518,14 +1258,6 @@ Dowam etmek isleýändigiňize ynanýarsyňyzmy?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox işe girizip bilmedi.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox heläkçilige uçrady.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Munuň näme üçin bolup biljekdigi we muny nädip çözüp boljakdygy barada maglumat üçin [bu kömek makalasy] ({0}) okaň.
-
- Roblox [asyl işlediji] ({1}) bilen işleýändigini ýa-da ýokdugyny barlaň. Eger ýok bolsa, bu Voidstrap meselesi däl. Eger şeýle bolsa, kömek makalasyna serediň.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Tor ýalňyşlygy sebäpli maglumatlary ýükläp bolmady.</value>
@@ -1536,39 +1268,17 @@ Dowam etmek isleýändigiňize ynanýarsyňyzmy?</value>
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap tarapdarlary</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Bular Ko-fi arkaly Voidstrap-ni goldaýan adamlar. Bu ýerdäki hemmelere köp sag bolsun aýdýaryn!
-Bu ýerdäki her bir adam, umumy girewi boýunça tertipleşdirilýär.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Sazlamalaryňyzy ýükläp bolmady Olar deslapky konfigurasiýa düzüldi.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Fast Flags ýükläp bolmady Olar deslapky konfigurasiýa düzüldi.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Oýun taryhy</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Goşulyň</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Häzirki oýnuňyz, Discord barlygyňyzda görkezilmez, sebäbi oýun maglumatlary ýüklenende ýalňyşlyk ýüze çykdy.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Oýun taryhyňyzyň soňky 5 güni. Käbir serwerler indi elýeterli bolmazlygy mümkin.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Serweriň ýerleşýän ýerini sorap bolmaýar. Oýunlara gaty çalt goşulyp bilersiňiz.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Soňrak synanyşyň.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Bu başlangyç üçin Roblox täzelenmeler barlanmaz we modlara üýtgetmeler girizilmez.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Roblox gurulmaly ýa-da täzelenmeli bolany üçin, Voidstrap dowam edip bilmez.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Bu ýereVoidstrap öň gurlupdy we häzirem bar, ýöne gurnaýjy köne ýerine ýetirip bolýan zady ýazyp bilmeýär. 
@@ -1611,24 +1321,6 @@ Gurmak ýerinden Voidstrap.exe -i el bilen pozuň ýa-da ulgamyňyzy täzeden a�
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap Windows Hasaba alyş kitabyna ýazyp bilmeýär. Bir wirusa päsgel berýän we problema döredýän bolmagy ähtimal.Voidstrap-iň işini çäklendirip biljek zadyň ýokdugyna göz ýetiriň.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Aýlyk</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Bir gezeklik</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Voidstrap-iň özüni alyp barşy bilen baglanyşykly opsiýalary düzüň.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Analitikleri Voidstrap-e ibermäge mümkinçilik beriň</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Bu näbelli we erbet zat däl, söz ber. Voidstrap-iň nämäni ýygnaýandygy we näme üçin düşündirilmegi üçin Voidstrap-iň [gizlinlik syýasaty] ({0}) serediň.</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analitika</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Hemme zady deslapky görnüşe gaýtaryň</value>
   </data>
@@ -1653,10 +1345,6 @@ Synag re modeimini işletmek isleýärsiňizmi?</value>
     <value>Gurnama</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Diskord serwerimize goşulyň</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Nyşanlar</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Synag re modeimini işletmek isleýärsiňizmi?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag ätiýaçlyk nusgalary</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Çalt baýdak ätiýaçlyk nusgalaryny ýazdyryň we ýükläň.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag redaktory</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Häzirki baýdaklary ýazdyryň</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag ätiýaçlyk nusgalary</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Adük</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox täzelenmesini ýatyrmak.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade goldawy</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Iň amatly öndürijilik üçin goldanýan grafiki karta zerur.
-Bu aýratynlyk, kölegeleriň kadaly işlemegi üçin zerurdyr.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kanal</value>
@@ -1707,12 +1373,6 @@ Bu aýratynlyk, kölegeleriň kadaly işlemegi üçin zerurdyr.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Omörite</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap Roblox-i täzelemäge synanyşdy, ýöne edip bilmeýär, sebäbi Roblox faýllary henizem ulanylýar.
-
-, Roblox faýllaryny ulanyp bilýän islendik programmany ýapyň we täzeden işlediň.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip arhiwi</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Bu aýratynlyk, kölegeleriň kadaly işlemegi üçin zerurdyr.</value>
     <value>Eksport</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Kesel anyklaýyş maglumatlary eksport ediň</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Başdan geçirýän meseläňizi çözmek üçin onlaýn ýükläp boljak maglumatlary ýygnaň.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap konfigurasiýasy</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Xhli Voidstrap surnallary</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Bir zat, Voidstrap-iň internete birikmeginiň öňüni alýan bolsa gerek.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Baglanyşygyň wagty gutardy, bu nädogry internet birikmesini ýa-da gorag diwaryny görkezip biler.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Roblox &amp; Voidstrapüçin ýerleşdiriş we gurnama sazlamalaryny üýtgediň.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Kanal</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Gurnama kanalyny saýlaň. Näme edýändigiňizi bilmeseňiz üýtgetmäň.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Wersiýa</value>
@@ -1756,146 +1390,14 @@ Bu aýratynlyk, kölegeleriň kadaly işlemegi üçin zerurdyr.</value>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox täzelenmeleri</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Öçürilen Roblox müşderisi täze wersiýa täzelenmez.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Ingüklemek</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>“Bootstrapper” -iň göçürip alyş ýagdaýy</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Göçürip almak setirini üýtgediň. {0} paketiň ady, {1} bukjalaryň göwrümi we {2} paketleriň umumy ululygydyr.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Roblox telemetriýasyny öçüriň</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Üns beriň, bu diňe Roblox telemetriýasynyň käbirini öçürýär.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Öňünden ýüklemek</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Tekstleriň we şriftleriň köpüsini ýükleýär (Duýduryş: adingükleme wagtyny artdyryp biler!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Gatlak eşikler</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Gatnaşykly eşikleriň beýleki oýunçylaryň awatarlarynda görkezilmeginiň öňüni alyň.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Roblox-yň DarkMode-a ir girmegini işjeňleşdirýär</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetriýa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Öňünden ýüklemek</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Gatlak</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Öçürilende Roblox köne ýokarky paneli ulanar.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Häzirki baýdaklary arassalaň</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Bu kanal köne, indi täzelenmez. Başga bir kanal ulanyň.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Häzirki wagtda işleýän ({0}) kanalyňyz köne we indi täzelenmeleri almajak ýaly.\n
-Adaty kanala ({1}) geçmek isleýärsiňizmi?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Awtomatiki kanal üýtgetmek hereketi</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox ýa-da Voidstrap , halanýan kanalyňyzy üýtgetmäge synanyşyp biler.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Awtomatiki üýtgediň</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Elmydama gyssagly</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Hiç haçan üýtgeme</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Düzediş</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox menýusy</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Customörite üýtgetmeler bilen Roblox menýusyny öçüriň</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Gurnama</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR açmak</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Seslenme düwmesi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Dil saýlaýjy</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Haptics düwmesi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Çarçuwaly gapak</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Söhbet terjimesi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>VR re modeimini üýtgetmäge mümkinçilik berýär.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Terjimäniň hili barada pikir alyşmak üçin düwmäni gizleýär.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Dolandyryjylar üçin yrgyldy ýaly gysga seslenme aýratynlyklaryny öçürýär.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox kanalyňyzy {0}-e düzmäge synanyşýar, emma häzirki halaýan kanalyňyz {1}.
-
-Halanýan kanalyňyzy {0}-e geçirmek isleýärsiňizmi?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>FPS deslapky menýudan aýyrýar.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Oýunçylara interfeýs terjimesini öçürmäge mümkinçilik berýär.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Söhbet habarlarynyň awtomatiki terjimesini öçürýär.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Baýdak ýagdaýy</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Iş wagty görkezilen baýdaklaryň bahalaryny görkeziň. Her baýdak yzygiderli bölünýär.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studiýa</value>
@@ -1921,20 +1423,8 @@ Halanýan kanalyňyzy {0}-e geçirmek isleýärsiňizmi?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Wagt</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Wersiýa hash</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Belli bir hashden wersiýany göçürip almak üçin Voidstrap-i mejbur ediň. Munuň näme edýändigini bilmeýän bolsaňyz üýtgetmäň.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Saklamak we işe girizmek</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Ping döwülmegi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Roblox konsolyna jikme-jik maglumat iberýär.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Müşderiniň ýitmegi sebäpli işe başlamak şowsuz boldy.
@@ -1943,26 +1433,8 @@ Halanýan kanalyňyzy {0}-e geçirmek isleýärsiňizmi?</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Pleýer surnallary</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Görkezilen kanal ýok ýa-da şahsy däl</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Häzirki wagtda işleýän kanalyňyz ({0}) indi köpçüligiň ulanmagy çäklendirildi. Indi esasy kanalda ({1}) bolarsyňyz.</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Iň soňky ýerleşdiriş maglumatyny alyň, garaşyň ...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Habar</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Habar surnallary</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Playersakynda oýunçylar tarapyndan iberilen habarlary görkezýär.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>“Bloxshade” goldawy kölegeler üçin zerurdyr.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>“Bloxshade” -ni Voidstrapbilen ulananyňyz üçin sag boluň</value>
@@ -1991,12 +1463,6 @@ Halanýan kanalyňyzy {0}-e geçirmek isleýärsiňizmi?</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Iň soňky täzelenmeler we bildirişler</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Täzelikler ýüklenýär ...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Täzelikler</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Halanýan kanalyňyzy {0}-e geçirmek isleýärsiňizmi?</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Maýyp</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Sober ulanyň, Sober-iň gözegçiligi astynda sazlama goýýar. Artykmaç aýyrmak Voidstrap-iň ätiýaçlyk bahasyny dikeldýär.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Ilki bilen Sober-iň işlemegini tamamlaň, soňra üýtgetmezden ozal Soberýapyň. Saklanan üýtgeşmeler indiki gezek Soberbaşlanda ulanylýar.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessiýa we işjeňlik</value>
@@ -2038,18 +1498,6 @@ Halanýan kanalyňyzy {0}-e geçirmek isleýärsiňizmi?</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Tejribeden soň Sober ýapylýar.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Sober oýun işjeňligini Discord Rich Presencearkaly çap etmäge mümkinçilik berýär.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord birikmek düwmesi</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Sober-a Discord Rich Presence-de birleşmek düwmesini goşalyň.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>“GameMode” integrasiýasy</value>
@@ -2083,12 +1531,6 @@ Halanýan kanalyňyzy {0}-e geçirmek isleýärsiňizmi?</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Çykyş</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Serweriň ýerleşiş görkezijisi</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Oýnaýarka Soberserweriniň ýerleşiş görkezijisini görkezýär.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Duýgur tertibi</value>
@@ -2171,9 +1613,6 @@ Halanýan kanalyňyzy {0}-e geçirmek isleýärsiňizmi?</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Fony aýyryň</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Her Voidstrap penjiresinde ulanylýan mowzugy saýlaň.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Düzelt</value>
   </data>
@@ -2253,9 +1692,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Dikelt</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Täzele</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Windows tor adapterlerini okamak ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Çyzykly ýa-da ätiýaçlandyrylan faýl atlary bolmadyk dogry salgylanma adyny ulanyň.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Bu at bilen gysga ýol eýýäm bar. Başga at saýlaň.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Salgylanma nyşanyny saýlaň</value>
@@ -2576,7 +2009,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Baýdak faýlyň ölçegi nädogry</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Baýdak faýly okaýarka üýtgedi</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Baýdak giriş gaty uly</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>{flags.Count} baýdaklary {dialog.FileName}-e eksport edildi</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Eksport doly</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Baýdaklary eksport etmekde säwlik:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Eksport ýalňyşlygy</value></data>
@@ -2655,12 +2087,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Näbelli</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Onlaýn</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Oflayn</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Barlanyldy: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Oýun</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Çalyşma</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Bu tejribede beýleki ýerleri tapyň.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Suberleri ýükläň</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Dörediji göni birleşmäge rugsat bermeli. Käbir ýer bölekleri oýun teleportynda oýun talap edýär.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Onuň ýerlerini awtomatiki ýüklemek üçin Oýun ID-sini giriziň.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Gaýtadan synanyşmak üçin bu goýmany açyň.</value></data>
@@ -2825,12 +2250,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Sahypanyň aşagynda</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz wirtual displeý</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Roblox işleýän wagtynda esasy ekrany aýna edýär we Roblox ýapylanda dikeldýär. Fiziki ekran öz täzeleniş çägini saklaýar.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Nativeerli dil</value>
   </data>
@@ -2872,15 +2291,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Öňe</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>Öý</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>Kitaphana</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>HABARLAR</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Täzelenmeleri barlaň</value>
@@ -2998,9 +2408,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Saklamak we işe girizmek nämäni başlamalydygyny saýlaň.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Islendik sahypa ýa-da sazlama geçiň.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Sahypalary we sazlamalary gözläň</value>
@@ -3431,9 +2838,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Has köp ýükläň</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Mod paketlerine dolan</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>tarapyndan</value>
   </data>
@@ -3445,9 +2849,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Modlerime ýüz tutuň</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Voidstrapüçin ýüz tutuň</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Gaçmak üçin ýüz tutuň</value>
@@ -3470,14 +2871,8 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Modlerim</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Mod goşuň</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Sanawy täzeläň</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Mod kitaphanasynyň bukjasyny açyň</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Gözleg usullary ...</value>
@@ -3485,23 +2880,14 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Mod goşuň</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Has köp hereket</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Kitaphana açyň</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>ORA-DA</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Ulanyş tertibini üýtgetmek üçin mod süýräň</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Bu mody işlediň ýa-da öçüriň</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>Şahsyýetnamasy:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Bu mod paketini görüň</value>
@@ -3557,9 +2943,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Ekran</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Ekranyň reňki</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Dokma</value>
   </data>
@@ -3574,9 +2957,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Ativearamaz has salkyn, polo positiveitel ýyly bolýar.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Tekizlemek we çarçuwalar</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Garşylyga garşy</value>
@@ -3617,15 +2997,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Ekrany reňkleýär, şonuň üçin reňkleri aýyrmak aňsat</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopiýa (gyzyl / ýaşyl)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopiýa (gyzyl / ýaşyl)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopiýa (gök / sary)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Güýç</value>
   </data>
@@ -3634,9 +3005,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Körleriň düzedişini däl-de, haýsy reňkde görýändigini görkezýär.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Oýun gurallarynda</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Sagat</value>
@@ -3968,12 +3336,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Arassa</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Resurs gözegçiligi</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Robloxüçin ygtybarly meýilnama we ýat dolandyryşlary</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU çäk</value>
   </data>
@@ -3985,12 +3347,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Ünsüňizi jemläniňizde Roblox-i ileri tutuň</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Fon çeşmesini ulanmak</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Işlemeýän wagty Roblox we Voidstrap has ýeňil saklaň</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Roblox işlenmedik ýagdaýynda çeşmeleri azaldyň</value>
@@ -4111,12 +3467,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Roblox oýun penjiresiniň ekrany nädip doldurýandygy</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Örtükler aýratyn doly ekranda gizlenýär</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Syçanjygyň Windows kursory we her bir örtügi gizlenendir</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Linux-de XWayland gerek</value>
@@ -4289,12 +3639,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Bug goşuň</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Hasap kommutatory</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Roblox hasaplaryny dörediň, ätiýaçlaň we üýtgediň.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Recentlyakynda oýnan oýunlaryňyzy görüň.</value>
   </data>
@@ -4345,9 +3689,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Brauzeriňizden bir oýuna goşulmak göni Roblox açýar we Voidstrap-den başlamak Roblox başlansoň ýapylýar. Voidstrap oýnundaky örtükler we beýleki zatlar işlemegi bes edýär.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Ekran we çözgüt</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Tanaň</value>
@@ -4736,9 +4077,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Preferhli ileri tutmalary gaýtaryp beriň.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Sazlamalar faýly</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Sazlamalar faýlyny gulplaň</value>
   </data>
@@ -4903,30 +4241,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Iň soňky Roblox habarlary</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Her Roblox bildirişine serediň</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Newshli habarlary öwreniň</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Katalogda täze</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Roblox katalogyndaky her täze elemente serediň</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Has giňişleýin serediň</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Täze katalog elementlerini ýüklemek ...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Häzirki wagtda täze katalog elementleri ýok.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Çäkli</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Oýnamagy dowam etdiriň</value>
@@ -5141,48 +4455,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Placeeri</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox Hasap çalşygy</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Girdi</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Bu hasaby goşuň</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Hasabyňyzdan çykyň</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Saklanan hasaplary ady, belligi ýa-da ulanyjy şahsyýeti boýunça gözläň</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Gutapjyk bilen import ediň</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Hasabyny import ediň .ROBLOSECURITY gutapjygy</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Doly goýuň .ROBLOSECURITY bahasy, Diňe özüňizdäki gutapjyklary goýuň.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_ | DUNDURYŞ: BU Paýlaşmaň ...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>Häzirki döwür</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Bellik goşuň</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Geçmek</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Ulanyjy şahsyýetini göçüriň</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Saklanan hasaby aýyryň</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Redaktor açyň</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Başga bir programmada redaktirläň. Şol ýerde saklamak bu penjiräni täzeleýär.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Işlediji</value>
   </data>
@@ -5501,17 +4770,11 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>RATING</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Reanr</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Iň köp oýunçy</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Saparlar</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Döredildi</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Täzelendi</value>
@@ -5584,9 +4847,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Indi bir oýun açyň ýa-da gaýtadan ulanylýan iş stoly gysga ýoluny dörediň</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Niýetlenen ýer</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Roblox oýuny URL-den ýer belgisini ulanyň.</value>
@@ -5819,9 +5079,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Oýun ady, dörediji ýa-da ýer belgisi boýunça gözläň ...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>.Üklemeler</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Guruldy</value>
   </data>
@@ -5846,9 +5103,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Addons</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Gaçmak, giňeltmelerde açyk</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, giňeltmelerde açyň</value>
   </data>
@@ -5866,33 +5120,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Faýllary barlaň</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Öňünden bellänlerim</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Öňünden kesgitlenen zady import ediň</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Bu deslapky eksporty</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>ReShade ini import ediň</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Saýlanan deslapky poz</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Saklamak üçin bu görnüşiň adyny aýdyň</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Hemme zady öçür</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Simpleönekeý, ýöne ösen Corestrap çeňňegi.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Erik, sag bol</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Esasy goşant goşanlar</value>
@@ -6113,14 +5340,8 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Işjeň</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Serweriň ululygy</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Söhbet</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Söhbetler</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Söhbetleriňizi ýüklemek</value>
@@ -6133,9 +5354,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Täze Voidstrap täzelenmeleri we bildirişleri şu ýerde görkeziler</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Dowamyny oka</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Ozal</value>
@@ -6290,15 +5508,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Taslama</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Goşmaça sahypalar, gapdal paneldäki “More” -iň aşagyna bölünýär.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Roblox-iň oýun sazlamalarynda redaktirläň.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Voidstrap täzeliklerini, täzelenmeleri we forum ýazgylaryny okaň.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>FFlags aýratynlyklary barada maglumat berýär.</value>
   </data>
@@ -6319,9 +5528,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Çykar, çeşme we meseleler.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Uptiýaçlyk barada hasabat beriň</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Fromüz tutuň</value>
@@ -6358,15 +5564,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>CSV göçürip alyň</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Sort:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Süzgüç:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Çepde:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Tejribe gözläň</value>
@@ -6685,9 +5882,6 @@ roralňyşlyk: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Göni ekrany çekmek tertibi</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Islendik örtük kartasyny göni oýun penjiresine süýräň. Esc basyň ýa-da gutarandan soň oneerine ýetir düwmesine basyň.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Magnit Snap</value>
   </data>
@@ -6760,9 +5954,6 @@ roralňyşlyk: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Kreslo</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Dok panelleri</value>
   </data>
@@ -6795,9 +5986,6 @@ roralňyşlyk: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Dok ekranyň gyrasy</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Sessiýa dokunyň oýnuň aşagyndan ýa-da ýokarsyndan süýşýändigini saýlaň.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Aşakda</value>
@@ -6841,9 +6029,6 @@ roralňyşlyk: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Merkez boşlugy</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Retikulanyň reňki</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Gorizontal merkez ofset</value>
   </data>
@@ -6852,18 +6037,6 @@ roralňyşlyk: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Iň soňky kreslo</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Çarçuwaly nesil HUD görkez</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Oýunda hakyky wagt FPS, döredilen çarçuwalar we hereketlendiriji telemetri görkezilýär.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Hususy HUD ýagdaýyny ulanyň</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>“Frame Generation” telemetri gutusyny ekranyň islendik ýerine ýerleşdirmäge mümkinçilik berýär.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Sessiýa duralgasyndan açylan her gural penjiresi üçin saklanan pozisiýalary we pin ýagdaýlaryny dolandyryň.</value>
@@ -7231,9 +6404,6 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Customörite klawiatura WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Düwmelere basmak üçin adaty .wav ses faýly saýlaň</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Klawiaturanyň ses göwrümi</value>
   </data>
@@ -7254,9 +6424,6 @@ roralňyşlyk: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Syçanjygyň aýratyn WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Syçanjyga basmak üçin adaty .wav ses faýly saýlaň</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Syçanjygyň ses sesi</value>
@@ -7291,12 +6458,6 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Düwmeleriň üstüni ýapmak üçin ýörite mowzuklary dörediň, düzüň we redaktirläň.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Mowzuk we daşky görnüş</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Ekran we ses opsiýalary</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Täze düwmeler mowzugy</value>
   </data>
@@ -7305,81 +6466,6 @@ roralňyşlyk: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Mowzuk dolandyryşlary</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Çig JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Çig JSONulanyň</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Reňkler we çotgalar</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Esasy fon (Bellenilen)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Esasy maglumat (basyldy)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Esasy tekst reňki (Bellenilen)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Esasy tekst reňki (basylýar)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS hasaplaýjy reňk (Bellenilen)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS hasaplaýjy reňk (basylýar)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Esasy serhet reňki</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Owalpyldawuk / öwüşginli reňk</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometriýa we ýalpyldawuk</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometriýa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Serhet galyňlygy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Burç radiusy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Owagtylyk radiusy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Owagtylyk</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Effektler we tipografiýa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Fon aýna / akril</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Squash Scale basyň</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Şrift maşgalasy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Şrift agramy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Interaktiw göni syn</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Islendik düwmä basyň ýa-da animasiýalary we sesi öňünden görmek üçin Test yzygiderliligini ulanyň</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Synag yzygiderliligi</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Tersine</value>
@@ -7392,9 +6478,6 @@ roralňyşlyk: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Ulgam Accent ulanyň</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>AKSENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Tema ady boş bolup bilmez.</value>
@@ -7423,23 +6506,8 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Şol at bilen bir tema eýýäm bar ýa-da ady nädogry.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Omörite suratlar</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Esasy fon suraty</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Basylan esasy surat</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Suratyň uzalmagy</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Suratyň açyklygy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Format kody</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Surat faýly goşuň</value>
@@ -7447,59 +6515,14 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Papkany açyň</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Parçany salyň</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Arassala</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Dogry JSON kody</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Sintaksis säwligi</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Tema kody</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Düwmeleriň müşderisi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Düwmeler</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Düwmeleriň suraty</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Düwmeleriň basylmagy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Ini</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Boý</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Burç radiusy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Omörite bellik</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Belligi gizläň</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Dil</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Kod üstünlikli derňeldi</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Kodda sintaksis ýalňyşlygy</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Kod ulanyň</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 çykaryldy!</value>
@@ -7521,42 +6544,6 @@ roralňyşlyk: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Giňeldişlerde açyň</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>RTX grafiki kartalarynda NVIDIA DLSS ulanýar. Ilkinji göçürip almak takmynan 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>DLSS faýllaryny göçürip almak üçin bir minut gerek bolup biler ...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS guruldy. Indiki gezek RiShade başlanda ýükleýär.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS aýryldy.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS üýtgedilip bilinmedi: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS-e NVIDIA RTX grafiki karta gerek.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox iş wagty</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Nädip saýlaň Voidstrap ylgaýar Roblox üstünde Linux. Islän wagtyňyz geçip bilersiňiz Roblox wersiýa menýusy.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober we Vinegar (maslahat berilýär)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober Roblox-iň Android wersiýasyny oýnaýar, Vinegar bolsa Roblox Studioişleýär.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary , Roblox we Roblox Studio-iň macOS wersiýalaryny işledýär. Täze we henizem eksperimental.</value>
@@ -7710,14 +6697,8 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Goldaw faýly döredilip bilinmedi: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>Hususy hyzmatçylar</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Hususy serwerler</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Siziň eýeçiligiňizdäki ýa-da çagyrylan her bir hususy serwer, oýun boýunça tertiplenýär.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Şahsy serwerleriňizi ýüklemek</value>
@@ -7766,26 +6747,6 @@ roralňyşlyk: {0}</value>
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Serwerler: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI çuňlugy modeli</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Çuňluk modelini göçürip almak: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Çuňluk modeli taýýar. Indiki gezek Roblox başlanda ulanylýar.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Çuňluk modelini göçürip alyp bolmady: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>RiShadeüçin RiDepth açyň? Bu Robloxüçin öndürilen AI çuňlugy modeli we daşky gurşaw, meýdan çuňlugy we şöhlelenmeler ýaly çuňluga mätäç effektler onuň bilen has gowy görünýär.
-
- {0} MB göçürip alýar. Eger ýüz öwürseňiz, çaklamada gurlan ulanylýar. Muny soň RiShadesahypasynda üýtgedip bilersiňiz.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Has takyk çuňluk effektleri üçin RiDepth ulanýar. Indiki gezek Roblox başlanda ulanylýar.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Ses</value>
@@ -7961,9 +6922,6 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studiýa plaginleri|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Plaginlere dolan</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Dörediji dükanynda açyň</value>
   </data>
@@ -7984,21 +6942,6 @@ roralňyşlyk: {0}</value>
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Ulaltmak</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Öňünden bellemek</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade deslapky deslapky bukjasynda hiç hili deslapky deslapky tapylmady.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Öňünden kesgitlenen</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Öňünden bellendi Indiki gezek RiShade başlanda ulanylýar.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Bu deslapky saýlanyp bilinmedi</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Hasap dolandyryşy</value>
@@ -8177,20 +7120,11 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Kartalar gurulmady</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Gaplamak düwmesi</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Oýun edeniňizde ReShade menýusyny açýar we ýapýar. Gutyny basyň, soňra düwmä basyň.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Esc düwmesini basyň</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} eýýäm başga bir programma tarapyndan ulanylýar.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Saklanan, ReShade menýusy indi {0}bilen açylýar.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Plagini çap et</value>
@@ -8303,12 +7237,6 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Neşir etmek şowsuz: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"Gabanjaňlygyňy dolandyrmak, başga biriniň ýagtylygynyň seniň öçmeýändigine düşünýär."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miýamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Nyşanlary çalyşmak</value>
   </data>
@@ -8357,35 +7285,11 @@ roralňyşlyk: {0}</value>
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Boldy</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Grafiki kartaňyz, RiShade -ni rahat işletmek üçin gaty gowşak. ReShade öndürijilik re modeimini açmak isleýärsiňizmi? Effektler has çalt işleýär we ony islendik wagt ReShade örtüginde öçürip bilersiňiz.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>AI birikdiriň</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>MCP-ni goldaýan islendik AI programmasy muny hakyky wagtda okasyn we redaktirlesin</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Kursor, VS kody, Windsurf ýa-da LM studiýasy ýaly MCP-ni goldaýan islendik AI programmasyny birikdiriň, şonuň üçin Voidstrap redaktorlaryny hakyky wagtda okap we redaktirläp biler.
-
-Bu serweri AI programmaňyzdaky MCP sazlamalaryna goşuň:
-
-{0}
-
-AI işleýän wagty Voidstrap we redaktory açyk saklaň. Üýtgeşmeleri deslapky synda görkezilýär we diňe ýatda saklananda diske ýazylýar.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Kursor, VS kody, Windsurf ýa-da LM studiýasy ýaly MCP-ni goldaýan islendik AI programmasyny birikdiriň, şonuň üçin Voidstrap redaktorlaryny hakyky wagtda okap we redaktirläp biler.
-
-Bu serweri AI programmaňyzdaky MCP sazlamalaryna goşuň (eýýäm buferiňize göçürildi):
-
-{0}
-
-AI işleýän wagtynda Voidstrap we redaktory açyk saklaň. Üýtgeşmeleri deslapky synda görkezilýär we diňe ýatda saklananda diske ýazylýar.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>{0}-e birikdiriň</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Haýsy AI programmasyny Voidstrapbilen birikdirmelidigini saýlaň</value>
@@ -8598,9 +7502,6 @@ AI işleýän wagtynda Voidstrap we redaktory açyk saklaň. Üýtgeşmeleri des
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Gurlan modlar</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Bu mod işleýär, ýöne ýüklemedi. Aşakdaky meselelere serediň.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Soňky meseleler</value>
   </data>
@@ -8672,9 +7573,6 @@ AI işleýän wagtynda Voidstrap we redaktory açyk saklaň. Üýtgeşmeleri des
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>{0}/{1} tygşytlandy we täzeden ýüklendi.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Saklanmadyk üýtgeşmeler</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Işjeň mod paneller</value>
@@ -8770,9 +7668,6 @@ AI işleýän wagtynda Voidstrap we redaktory açyk saklaň. Üýtgeşmeleri des
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Hiç hili mod gözlegiňize gabat gelmeýär.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>@{0}tarapyndan</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Gurnama</value>
@@ -8939,9 +7834,6 @@ Her niçigem bolsa guruň?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Aragatnaşyk edýän web sahypalary</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Faýllar</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Işlediň</value>
   </data>
@@ -8957,104 +7849,8 @@ Her niçigem bolsa guruň?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Roblox hasabyňyzy ulanýar (diňe okaň, girişiňizi hiç haçan görmeýär)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap programma kody</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Her Voidstrap çeşme faýly</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Voidstrap kodunyň her bukjasyna we faýlyna göz aýlaň. Üýtgeşmeler Voidstrap maglumat bukjanyňyzyň göçürmesi hökmünde saklanýar, işleýän programma hiç haçan üýtgemeýär we hiç haçan redaktirlemeýär we nusgalary gurmak isleseňiz bilelikde eksport edilýär.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Faýl atlaryny we koduny gözläň</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Gözlemek</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Faýllara göz aýlaň</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Hemmesini eksport ediň</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Düzedişleriňiz bilen doly çeşme agajyny saýlan bukjanyňyza ýazyň</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Göçürmäni ýazdyryň</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Asyl nusgasyna gaýtaryň</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Okamak üçin çep tarapdaky bir faýly saýlaň</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Bu gurluş çeşme sanawyny götermeýär, Voidstrap-iň doly gurluşyny işledýär we gaýtadan synanyşyň</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Çeşme sanawy bu gurluşda elýeterli däl</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Redaktirlenen göçürme saklandy</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Voidstrap kodundan{0} faýllary, {1} redaktirlenen nusgalary saklandy</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Faýly okap bolmady: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} nyşanlary{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, asyl nusgasy</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, redaktirlenen göçürmäňizi görkezýär</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>Redaktirlenen göçürme hökmünde saklanan{0} , bu üýtgeşmäni amala aşyrmak üçin täzeden gurmak zerur</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Işleýän programma öz koduny ulanmagy dowam etdirýär. Hemmesini eksport ediň we redaktirlemegiňiz üçin eksport edilen bukjany guruň.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Bu gurluşdan {0} -i asyl faýla gaýtaryp beriň?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Gözlemek üçin azyndan 2 simwol ýazyň</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} {1}üçin gabat gelýär</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Gözleg bolup bilmedi: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Voidstrap çeşmesini eksport etmek üçin bukjany saýlaň</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>{0} faýllaryny {1}-a eksport etdi</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>{0} faýllary eksport edildi. Papkany indi açyňmy?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Çeşmesini eksport edip bolmady: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Papkany açyp bolmady: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Göçürip alyp bolmady: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Programma kody</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Programmanyň içindäki her Voidstrap çeşme faýlyna göz aýlaň we redaktirläň</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Bu mod, beýleki işjeňleşdirilen modlaryň hem çalşýan faýllaryny çalyşýar:
@@ -9075,26 +7871,11 @@ Gabat gelýän modlar Roblox görnüşini ýa-da üýtgeşik hereket edip biler,
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap Mod kody</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Her Voidstrap mod faýly</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Her gurlan Voidstrap moduň koduna göz aýlaň we redaktirläň. Saklanan üýtgeşmeler mody derrew täzeden açýar.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{1} modlary boýunça{0} faýllary</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Entek Voidstrap modlary gurulmady</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Mod kody</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Voidstrap modlaryňyzyň koduna göz aýlaň we redaktirläň</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} ýatda saklandy, mod indi täzeden ýüklenýär</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Faýl</value>
@@ -9220,9 +8001,6 @@ Rugsat beriň?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Tizlik ölçeýjisine basyň</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Animasiýa öwüşgini</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Iş stoly üçin gysga ýol döret</value>
   </data>
@@ -9237,9 +8015,6 @@ Rugsat beriň?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Oýun baglanyşygyny göçür</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Gysga ýol</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Dolandyr</value>
@@ -9646,9 +8421,6 @@ Rugsat beriň?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Serweriňizde näçe oýunçynyň bardygyny Discord profiliňizde görkezýär.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Teksturalary, sesleri, modelleri we beýleki oýun faýllaryny öz faýllaryňyz bilen çalyşyň.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>ZIP import et</value>
   </data>
@@ -9657,9 +8429,6 @@ Rugsat beriň?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Mod goşuň ýa-da content, ExtraContent ýa-da PlatformContent bukjalary bolan mody import ediň.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Sanawda ýokarda duran modlar ileri tutulýar. Tertibi üýtgetmek üçin mody süýräň.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Degişli</value>
@@ -10074,12 +8843,6 @@ Indi SteamVR guruň?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Oýna ýa-da duruz</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Açylanda oýun habarlaryny görkez</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Örtük açylanda oýun habarlary paneli awtomatik açylýar.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Saz adasy</value>
   </data>
@@ -10319,9 +9082,6 @@ Indi SteamVR guruň?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Roblox ýapylandan soň Voidstrap täzeden açylsyn</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Roblox ýapanyňyzda Voidstrap çykmagyň ýerine Baş sahypa gaýdyp gelýär.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL ygtyýarnamasy 3.0</value>
@@ -10665,30 +9425,6 @@ Indi SteamVR guruň?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integrasiýa</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Diskord baý barlyk</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>“Roblox” işjeňligiňizi “Discord” -da görkeziň. Hiç haçan Discord-a girmäň.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Tejribäniň adyny görkeziň</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Currentagdaýyňyzdaky häzirki tejribäni görkeziň.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Geçen wagty görkez</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Sessiýanyň näçe wagt işleýändigini görkeziň.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Goşmak düwmesi</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Dostlaryňyza häzirki tejribäňize goşulmaga rugsat beriň.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Gaçmak goldawy</value>
   </data>
@@ -10787,9 +9523,6 @@ Indi SteamVR guruň?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Derrew</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Android Roblox müşderisini Linux x86_64 we ARM64 arkaly Mocktail arkaly işleýär</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap bu ýere gurnamagy gutaryp bilmedi.{0}
@@ -11250,11 +9983,6 @@ Mysal:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade Roblox şeýderlerine degmezden Mocktail-de öz Vulkan şeýder liniýasyny ulanýar. Sober goldanmaýar.
-
-RiShade açylsynmy?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade resmi ReShade-i Roblox-yň üstünde örtük hökmünde işledýär. Ol Roblox müşderisine hiç haçan hiç zat goşmaýar.
 
 RiShade açylsynmy?</value>
   </data>
@@ -11867,9 +10595,6 @@ RiShade açylsynmy?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>{0:MMM d, yyyy}-de açyldy</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Dostlaryňyzy: goşulanlaryňyzy we size goşulanlary ýatdan çykaryp bilmeris.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ROBLOX</value>
   </data>
@@ -11878,12 +10603,6 @@ RiShade açylsynmy?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Olary gadyrlaň. Olar bilen oturylyşyk. Kellesiz olara goşulyň.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>ÝOLDAN ÇYKMAK</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Toparlaýyn işleşmegi başdan geçirýän diňe iki pals.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>{0} oýnamak</value>
@@ -11902,12 +10621,6 @@ RiShade açylsynmy?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} habarlary</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} söhbet</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} söhbetleri</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>Awatar stili</value>

@@ -125,17 +125,8 @@
 
 Windows తదుపరి ప్రమాణపత్రాన్ని తొలగించడాన్ని నిర్ధారించమని మిమ్మల్ని అడుగుతుంది. క్లీనప్ని పూర్తి చేయడానికి అవును క్లిక్ చేయండి, తద్వారాRoblox సాధారణంగా అమలవుతుంది.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap వెర్షన్ {0}కి స్వయంచాలకంగా అప్డేట్ చేయలేకపోయింది. దయచేసి వెబ్సైట్ నుండి డౌన్లోడ్ చేసి, అమలు చేయడం ద్వారా దీన్ని మాన్యువల్గా అప్డేట్ చేయండి.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox ప్రస్తుతం అమలవుతోంది మరియు మరొక ఉదాహరణను ప్రారంభించడం వలన అది మూసివేయబడుతుంది. మీరు లాంచ్ చేయడాన్ని ఖచ్చితంగా కొనసాగించాలనుకుంటున్నారా?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox ప్రస్తుతం డౌన్ కావచ్చు. మరింత సమాచారం కోసం {0} చూడండి.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>కనెక్షన్ చేయడం సాధ్యపడలేదు, ఇది పేలవమైన ఇంటర్నెట్ కనెక్షన్ లేదా ఫైర్వాల్ బ్లాక్ని సూచిస్తుంది. మీ కనెక్షన్ సరిగ్గా ఉంటే, దయచేసి మీ యాంటీవైరస్ Voidstrapని బ్లాక్ చేయడం లేదని నిర్ధారించుకోండి.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>అన్ఇన్స్టాల్ చేసే ముందు మీరు ముందుగా Voidstrap ని ఇన్స్టాల్ చేయాలి.</value>
@@ -152,21 +143,9 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Robloxకి కనెక్ట్ చేస్తోంది...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>{product}ని ఇన్స్టాల్ చేస్తోంది...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>WebView2ఇన్స్టాల్ చేస్తోంది, దయచేసి వేచి ఉండండి...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>{product}ప్రారంభిస్తోంది ...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>{product}ని అప్గ్రేడ్ చేస్తోంది...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>తాజా Voidstrapని పొందుతోంది...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>ఇతర సందర్భాల కోసం వేచి ఉంది...</value>
@@ -186,14 +165,8 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>ఖాళీ</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>నిర్దిష్ట గేమ్లో అమలు చేయండి</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>గేమ్ ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>గేమ్ ముగిసినప్పుడు స్వయంచాలకంగా మూసివేయబడుతుంది</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>సింపుల్</value>
@@ -218,9 +191,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} వెర్షన్ {1} ఇప్పుడు మద్దతు లేదు</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} వెర్షన్ {1} గుర్తించబడలేదు</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} కి {1}బిడ్డ ఉండకూడదు</value>
@@ -337,9 +307,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
     <value>అనుకూల బూట్స్ట్రాపర్ని సెటప్ చేయడంలో విఫలమైంది: {0}.
  ఫ్లూయెంట్కి డిఫాల్ట్ అవుతుంది.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>అనుకూల థీమ్ ఏదీ ఎంచుకోబడలేదు.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>పేరు మార్చండి</value>
   </data>
@@ -399,9 +366,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>లాగ్ ఫైల్ను తెరవండి</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>ఇతరాలు</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>పేరు</value>
   </data>
@@ -448,10 +412,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>స్థానం</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>స్థానం: {0}
-మరింత సమాచారం కోసం క్లిక్ చేయండి</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>పబ్లిక్ సర్వర్కి కనెక్ట్ చేయబడింది</value>
   </data>
@@ -467,23 +427,11 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>{0}ఉంచండి</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • {1}ఉంచండి</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} సర్వర్లు స్కాన్ చేయబడ్డాయి</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>రిఫ్రెష్ చేయండి</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>మరిన్ని సర్వర్లను లోడ్ చేయండి</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>పూర్తి సర్వర్లను దాచండి</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>నగరం, దేశం లేదా సర్వర్ IDని శోధించండి</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>చాలా మంది ఆటగాళ్ళు</value>
@@ -496,9 +444,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>చేరండి</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>ప్రస్తుత</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>పబ్లిక్ సర్వర్లను లోడ్ చేస్తోంది</value>
@@ -524,29 +469,8 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} ప్లేయర్లు</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>పింగ్ {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>తెలియదు</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>అత్యుత్తమ మ్యాచ్</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>అత్యుత్తమ మ్యాచ్</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>నిరోధించబడింది</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>మీ నుండి దాదాపు {0} ms</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>ఇప్పటివరకు ఉన్న {0} సర్వర్లు</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{1} సర్వర్లలో{0} కనుగొనబడింది</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>మిమ్మల్ని {0}కి తరలిస్తోంది</value>
@@ -590,9 +514,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>మీరు ఇక్కడ ఉన్నారు</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>గేమ్ బ్రౌజర్</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>కొనసాగించు</value>
   </data>
@@ -601,9 +522,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>శోధించండి</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Roblox గేమ్లను శోధించండి</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>గేమ్లను లోడ్ చేస్తోంది</value>
@@ -614,20 +532,11 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>ఇష్టమైన గేమ్లు ఏవీ సేవ్ చేయబడలేదు</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>పేరు ద్వారా Roblox గేమ్ కోసం శోధించండి</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>{0}కోసం గేమ్లు ఏవీ కనుగొనబడలేదు</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>గేమ్లను లోడ్ చేయడం సాధ్యపడలేదు</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} ప్లే అవుతోంది</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>చేరండి</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Fast Flagని జోడించండి</value>
@@ -856,17 +765,11 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap ఇప్పటికే అమలవుతోంది</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>మీరు దీన్ని విభిన్నంగా, రెట్రోలో లేదా Robloxలాగా కనిపించేలా చేయవచ్చు.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>బూట్స్ట్రాపర్</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>ఇతర ఇతర అనుకూలీకరించదగిన ఎంపికలను కాన్ఫిగర్ చేయండి.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>అనుకూలీకరణ</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>తప్పనిసరిగా 16px నుండి 128px పరిమాణాలతో బహుళ-పరిమాణ .ico ఫైల్ అయి ఉండాలి. చిహ్నాన్ని ఉపయోగించడానికి 'కస్టమ్'గా సెట్ చేయండి.</value>
@@ -891,12 +794,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>చిహ్నం</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>ప్రివ్యూ</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>అది ఎలా కనిపించాలో ఎంచుకోండి. డార్క్ థీమ్ లెగసీ/విస్టాకు వర్తించదు.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>శైలి</value>
@@ -925,9 +822,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>బలవంతంగా Roblox రీఇన్స్టాలేషన్</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>బూట్స్ట్రాపర్</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>కొత్తవి జోడించండి</value>
   </data>
@@ -936,13 +830,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>వెనుకకు</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>దీన్ని దుర్వినియోగం చేయడం వల్ల అస్థిరత లేదా ఊహించని విషయాలు జరగవచ్చు.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>జాగ్రత్తగా వాడండి.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>మీరు దిగుమతి చేయడానికి ప్రయత్నిస్తున్న కొన్ని ఫ్లాగ్లు ఇప్పటికే సెట్ విలువలను కలిగి ఉన్నాయి. మీరు వాటి ప్రస్తుత విలువలను దిగుమతిలో నిర్వచించిన వాటితో ఓవర్రైట్ చేయాలనుకుంటున్నారా?
@@ -954,14 +841,8 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>ఎంచుకున్న వాటిని తొలగించండి</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>మీ స్వంత Fast Flagsని నిర్వహించండి. సవరించడానికి నిలువు వరుసను రెండుసార్లు క్లిక్ చేయండి.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>JSONని ఎగుమతి చేయండి</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>పేరు అక్షరాలు, సంఖ్యలు మరియు అండర్స్కోర్లను మాత్రమే కలిగి ఉంటుంది కాబట్టి '{0}' కోసం నమోదు చెల్లదు</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>మీరు నమోదు చేసిన JSON చెల్లుబాటు అయ్యేలా కనిపించడం లేదు. దయచేసి దీన్ని ఒకటికి రెండుసార్లు తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.
@@ -970,25 +851,14 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>పేరు తప్పనిసరిగా FFlag, DFInt మొదలైన వాటితో ప్రారంభం కావాలి కాబట్టి '{0}' కోసం నమోదు చెల్లదు.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>క్లిప్బోర్డ్కి కాపీ చేయబడింది.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>మీరు చాలా పెద్ద కాన్ఫిగరేషన్ను దిగుమతి చేస్తున్నట్లు కనిపిస్తున్నారు. మీరు పూర్తిగా అర్థం చేసుకున్న కాన్ఫిగరేషన్లను మాత్రమే దిగుమతి చేసుకోవాలి. ఇతర వ్యక్తులు చేసిన కాన్ఫిగరేషన్లలో గుడ్డిగా అతికించవద్దు. మీరు కొనసాగితే, మీరు స్థిరత్వ సమస్యలతో ముగుస్తుంది మరియు ఊహించని మార్పులను ఎదుర్కొంటారు.
-
-మీరు ఖచ్చితంగా కొనసాగించాలనుకుంటున్నారా?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>శోధించండి</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>ప్రీసెట్ ఫ్లాగ్లను చూపించు</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag ఎడిటర్</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>వెనక్కి వెళ్ళు</value>
@@ -1007,46 +877,11 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>నిర్దిష్ట Roblox ఇంజిన్ పారామితులు మరియు ఫీచర్లు ఎలా కాన్ఫిగర్ చేయబడతాయో నియంత్రించండి.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>మీ స్వంత Fast Flagsని నిర్వహించండి. జాగ్రత్తగా వాడండి.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Fast Flags, ఈ ప్రీసెట్లు ఏమి చేస్తాయి మరియు వాటిని ఎలా ఉపయోగించాలి అనే దాని గురించి మరింత తెలుసుకోండి.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Alt+Enterని ఉపయోగించిDirect3D ప్రత్యేక పూర్తి స్క్రీన్ డిఫాల్ట్గా ప్రారంభించబడింది.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>ప్రాధాన్య ఎస్కేప్ మెను వెర్షన్</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Windowsలో మీ డిస్ప్లే ఎలా స్కేల్ చేయబడిందనే దానిపై ఆధారపడిRoblox మీ రెండరింగ్ నాణ్యతను తగ్గిస్తుంది.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>ప్రదర్శన స్కేలింగ్తో రెండరింగ్ నాణ్యతను సంరక్షించండి</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>మీరు Robloxయొక్క స్థానిక ఫ్రేమ్రేట్ అన్లాకర్ని ఉపయోగించాలనుకుంటే డిఫాల్ట్ల కోసం 0కి సెట్ చేయండి.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>ఫ్రేమ్ పరిమితి</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>[కీబోర్డ్ సత్వరమార్గాలు]({0})తో టోగుల్ చేయబడింది. మీరు ఉన్న సమూహం యొక్క ఇన్పుట్ ఐడి.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUIలను దాచడం</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>ఎంచుకున్నది అన్ని గేమ్లలో ఫోర్స్ ఎనేబుల్ చేయబడుతుంది. [జాగ్రత్త, లైటింగ్ సమస్యలను కలిగించవచ్చు!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>ఇష్టపడే లైటింగ్ టెక్నాలజీ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>రెండరింగ్ మోడ్</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
     <value>మోడ్లను నిర్వహించడం మరియు సృష్టించడం గురించిన సమాచారాన్ని చూడండి.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>ఫాంట్ని ఎంచుకోండి...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>ఇంజిన్ సెట్టింగ్ల ట్యాబ్లో ఫాంట్ పరిమాణాన్ని సర్దుబాటు చేయవచ్చు.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>మీరు ఎంచుకున్న ఫైల్ చెల్లుబాటు అయ్యే ఫాంట్ ఫైల్గా కనిపించడం లేదు.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>దరఖాస్తు చేసిన ఫాంట్ను తీసివేయండి</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>అనుకూల ఫాంట్ ఉపయోగించండి</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>అనుకూల Roblox మోడ్లను ఇక్కడ నిర్వహించండి.</value>
   </data>
@@ -1249,26 +1069,11 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>మొత్తం Voidstrap ఇంటర్ఫేస్ను ఏదైనా భాషలోకి అనువదించండి. స్థానిక అనువాదాలు మొదట ఉపయోగించబడతాయి మరియు మిగిలిన వచనం ప్రత్యక్షంగా అనువదించబడుతుంది.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>స్వీయ అనువాదం Discord RPCలు</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>ఎంచుకున్న భాషను ఉపయోగించి Discord Rich Presence వచనాన్ని స్వయంచాలకంగా అనువదించండి.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>మద్దతు లేని Roblox భాషల వినియోగాన్ని అనుమతించండి</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Roblox వెబ్సైట్ నుండి ప్రారంభించబడిన గేమ్లకు మాత్రమే వర్తిస్తుంది.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + కొత్త UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>రెండరింగ్ మరియు గ్రాఫిక్స్</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>వినియోగదారు ఇంటర్ఫేస్ మరియు లేఅవుట్</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Fast Flagsని నిర్వహించడానికి Voidstrap ని అనుమతించండి</value>
@@ -1278,15 +1083,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>యాంటీ-అలియాసింగ్ నాణ్యత (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>పోస్ట్-ప్రాసెసింగ్ ప్రభావాలను నిలిపివేయండి</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>పూర్తి స్క్రీన్ టైటిల్బార్ని నిలిపివేయండి</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>మీరు మీ మౌస్ను స్క్రీన్ పైభాగానికి తరలించినప్పుడల్లా అది చూపబడకుండా ఆపివేస్తుంది.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>ఆకృతి నాణ్యత</value>
@@ -1303,41 +1099,12 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>స్థాయి 3 (అత్యధిక)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>ప్లేయర్ షాడోలను నిలిపివేయండి</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>ఫాంట్ పరిమాణం</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>డిఫాల్ట్ విలువ 1. మీరు అనుకూల ఫాంట్ని ఉపయోగిస్తే సర్దుబాటు చేయండి.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>భూభాగ ఆకృతిని నిలిపివేయండి</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>గడ్డి కదలికను నిలిపివేయండి</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap Robloxని డౌన్లోడ్ చేయలేకపోయింది</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>ఈ సమయంలోRoblox డౌన్లోడ్ చేయబడదు. దయచేసి మరింత సమాచారం కోసం క్రింది సహాయ పేజీని చదవండి: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>ఫైల్ నుండి దిగుమతి చేయండి</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT మరియు మార్క్డౌన్ ఫైల్లు</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>విలువ తప్పనిసరిగా బూలియన్ ('నిజం' లేదా 'తప్పు') అయినందున '{0}' కోసం నమోదు చెల్లదు.</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>విలువ తప్పనిసరిగా సంఖ్య అయి ఉండాలి కాబట్టి '{0}' కోసం నమోదు చెల్లదు</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Voidstrap '{0}'లోని ఫోల్డర్కు వ్రాయలేకపోయినందున ఈ లాంచ్ కోసం లాగ్ ఫైల్ ఏదీ వ్రాయబడదు</value>
@@ -1350,9 +1117,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>సిస్టమ్ డిఫాల్ట్</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>ప్లేస్ ఫిల్టర్ సరిగ్గా ఫార్మాట్ చేయనందున '{0}' కోసం నమోదు చెల్లదు.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap ఇన్స్టాలర్</value>
@@ -1378,12 +1142,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
 
 ఈ ఇన్స్టాలేషన్ ప్రక్రియ త్వరగా మరియు సరళంగా ఉంటుంది మరియు మీరు ఇన్స్టాలేషన్ తర్వాత Voidstrapసెట్టింగ్లలో దేనినైనా కాన్ఫిగర్ చేయగలరు.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>కొనసాగించడానికి దయచేసి 'తదుపరి' క్లిక్ చేయండి.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>మీరు Voidstrapయొక్క {0} వెర్షన్ను ఇన్స్టాల్ చేయడానికి ప్రయత్నిస్తున్నారు, అయితే అందుబాటులో ఉన్న తాజా వెర్షన్ {1}. మీరు దీన్ని డౌన్లోడ్ చేయాలనుకుంటున్నారా?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>ఎక్కడ ఇన్స్టాల్ చేయాలో ఎంచుకోండి</value>
@@ -1444,18 +1202,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Robloxని ప్రారంభించండి</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>సెట్టింగులను కాన్ఫిగర్ చేయండి</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>సమస్య ఉందా?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>సహాయం కోసం వికీని చూడండి</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>మీరు ప్రస్తుతం WebView2 రన్టైమ్ ఇన్స్టాల్ చేయబడలేదు. డెస్క్టాప్ యాప్ వంటి కొన్ని Roblox ఫీచర్లు అది లేకుండా సరిగ్గా పని చేయవు. మీరు దీన్ని ఇప్పుడే డౌన్లోడ్ చేయాలనుకుంటున్నారా?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap డెస్క్టాప్ మరియు స్టార్ట్ మెను కోసం షార్ట్కట్లను సృష్టించలేకపోయింది. సెట్టింగ్ల ద్వారా వాటిని తర్వాత సృష్టించడానికి ప్రయత్నించండి.</value>
   </data>
@@ -1464,9 +1210,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
 
 లేకపోతే, దయచేసి ఈ మినహాయింపును ఈ ఫోర్క్ నిర్వహణదారులకు నివేదించండి.Voidstrap యొక్క GitHub సమస్యలకు దీన్ని నివేదించవద్దు, ఎందుకంటే ఇది అనధికారిక బిల్డ్.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>ఇవి బహుళ-ఎంపిక ప్రయోగ మెనుని అందించే సాధారణ సత్వరమార్గాలు. నిర్దిష్ట ఫంక్షన్ల కోసం సత్వరమార్గాలను సెట్టింగ్లలో తర్వాత సృష్టించవచ్చు.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Voidstrap ని తక్షణమే ఎలా ప్రారంభించవచ్చో కాన్ఫిగర్ చేయండి.</value>
@@ -1508,9 +1251,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="About.Translators.Title" xml:space="preserve">
     <value>అనువాదకులు</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>మీరు సేవ్ చేయని మార్పులను కలిగి ఉన్నారు. మీరు ఖచ్చితంగా సేవ్ చేయకుండానే మూసివేయాలనుకుంటున్నారా?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>మీరు ప్రారంభించిన Voidstrap వెర్షన్ మీరు ప్రస్తుతం ఇన్స్టాల్ చేసిన వెర్షన్ కంటే పాతది.
 సమస్యలు సంభవించవచ్చు మరియు మీ సెట్టింగ్లు మార్చబడవచ్చు. మళ్లీ ఇన్స్టాల్ చేయడం సిఫార్సు చేయబడింది.
@@ -1518,14 +1258,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ప్రారంభించడంలో విఫలమైంది.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox క్రాష్ అయింది.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>ఇది ఎందుకు జరుగుతుంది మరియు దీనిని ఎలా పరిష్కరించవచ్చు అనే దాని గురించి సమాచారం కోసం, దయచేసి [ఈ సహాయ కథనం]({0}) చదవండి.
-
- Roblox [అసలు లాంచర్]({1})తో పనిచేస్తుందో లేదో తనిఖీ చేయండి. అది కాకపోతే, ఇది Voidstrap సమస్య కాదు. అలా జరిగితే, సహాయ కథనాన్ని చూడండి.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>నెట్వర్క్ లోపం కారణంగా డేటాను లోడ్ చేయడం సాధ్యపడలేదు.</value>
@@ -1536,39 +1268,17 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap మద్దతుదారులు</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Ko-fi ద్వారా Voidstrap కి సపోర్ట్ చేసిన వ్యక్తులు వీరే. ఇక్కడ ఉన్న ప్రతి ఒక్కరికీ భారీ ధన్యవాదాలు!
-ఇక్కడ ఉన్న ప్రతి వ్యక్తి వారి మొత్తం ప్రతిజ్ఞ ద్వారా ర్యాంక్ చేయబడతారు.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>మీ సెట్టింగ్లు లోడ్ చేయబడలేదు. అవి డిఫాల్ట్ కాన్ఫిగరేషన్కి రీసెట్ చేయబడ్డాయి.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>మీ Fast Flags లోడ్ చేయబడలేదు. అవి డిఫాల్ట్ కాన్ఫిగరేషన్కి రీసెట్ చేయబడ్డాయి.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>గేమ్ చరిత్ర</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>మళ్లీ చేరండి</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>గేమ్ సమాచారాన్ని లోడ్ చేస్తున్నప్పుడు లోపం సంభవించినందున మీ ప్రస్తుత గేమ్ మీ Discord ఉనికిలో చూపబడదు.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>మీ గత 5 రోజుల గేమ్ చరిత్ర. కొన్ని సర్వర్లు ఇకపై అందుబాటులో ఉండకపోవచ్చు.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>సర్వర్ స్థానాన్ని ప్రశ్నించడం సాధ్యం కాలేదు. మీరు చాలా త్వరగా గేమ్లలో చేరవచ్చు.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>ఈ లాంచ్ కోసం, Roblox అప్గ్రేడ్ల కోసం తనిఖీ చేయబడదు మరియు మోడ్లకు మార్పులు వర్తించబడవు.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Roblox ని ఇన్స్టాల్ లేదా అప్గ్రేడ్ చేయాల్సి ఉన్నందున, Voidstrap కొనసాగదు.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap ఈ స్థానానికి ఇంతకు ముందు ఇన్స్టాల్ చేయబడింది మరియు ఇప్పటికీ ఉంది, అయితే ఇన్స్టాలర్ పాత ఎక్జిక్యూటబుల్ని ఓవర్రైట్ చేయదు. 
@@ -1611,24 +1321,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap Windows రిజిస్ట్రీకి వ్రాయలేకపోయింది. యాంటీవైరస్ జోక్యం చేసుకుని సమస్యలను కలిగిస్తుంది.Voidstrap యొక్క ఆపరేషన్ను నిరోధించేవి ఏవీ లేవని నిర్ధారించుకోవడానికి దయచేసి తనిఖీ చేయండి.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>నెలవారీ</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>ఒక్కసారిగా</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Voidstrapప్రవర్తనకు సంబంధించిన ఎంపికలను కాన్ఫిగర్ చేయండి.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Voidstrapకి విశ్లేషణలను పంపడాన్ని ప్రారంభించండి</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>ఇది అనామకం మరియు చెడు ఏమీ లేదు, వాగ్దానం. Voidstrap ఏమి సేకరిస్తుంది మరియు ఎందుకు అనే దానిపై అంతర్దృష్టి కోసం, Voidstrap యొక్క [గోప్యతా విధానం]({0}) చూడండి.</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>విశ్లేషణలు</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>ప్రతిదీ డిఫాల్ట్లకు రీసెట్ చేయండి</value>
   </data>
@@ -1653,10 +1345,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
     <value>ఇన్స్టాల్ చేయండి</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>మా డిస్కార్డ్ సర్వర్లో చేరండి</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>చిహ్నాలు</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag బ్యాకప్లు</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>వేగవంతమైన ఫ్లాగ్ బ్యాకప్లను సేవ్ చేయండి మరియు లోడ్ చేయండి.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag ఎడిటర్</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>ప్రస్తుత ఫ్లాగ్లను సేవ్ చేయండి</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>Fఫ్లాగ్ బ్యాకప్లు</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>లోడ్ చేయండి</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox అప్గ్రేడ్ని రద్దు చేస్తోంది.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade మద్దతు</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>సరైన పనితీరు కోసం, మద్దతు ఉన్న గ్రాఫిక్స్ కార్డ్ అవసరం.
-షేడర్లు సరిగ్గా పనిచేయడానికి ఈ ఫీచర్ అవసరం.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>ఛానెల్</value>
@@ -1707,12 +1373,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>కస్టమ్</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap Roblox ని అప్గ్రేడ్ చేయడానికి ప్రయత్నించింది కానీ Roblox ఫైల్లు ఇప్పటికీ వాడుకలో ఉన్నందున సాధ్యం కాలేదు.
-
-దయచేసి Roblox ఫైల్లను ఉపయోగిస్తున్న ఏవైనా అప్లికేషన్లను మూసివేసి, మళ్లీ ప్రారంభించండి.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>జిప్ ఆర్కైవ్</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
     <value>ఎగుమతి చేయండి</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>డయాగ్నస్టిక్ డేటాను ఎగుమతి చేయండి</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>మీరు ఎదుర్కొంటున్న సమస్యను పరిష్కరించడానికి ఆన్లైన్లో అప్లోడ్ చేయగల సమాచారాన్ని సేకరించండి.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap కాన్ఫిగరేషన్</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>అన్ని Voidstrap లాగ్లు</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Voidstrap ని ఇంటర్నెట్కి కనెక్ట్ చేయకుండా ఏదో ఒకటి నిరోధించే అవకాశం ఉంది.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>కనెక్షన్ సమయం ముగిసింది, ఇది పేలవమైన ఇంటర్నెట్ కనెక్షన్ లేదా ఫైర్వాల్ బ్లాక్ని సూచిస్తుంది.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Roblox &amp; Voidstrapకోసం విస్తరణ మరియు ఇన్స్టాలేషన్ సెట్టింగ్లను మార్చండి.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>ఛానెల్</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>విస్తరణ ఛానెల్ని ఎంచుకోండి. మీరు ఏమి చేస్తున్నారో తెలిస్తే తప్ప మారరు.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>వెర్షన్</value>
@@ -1756,146 +1390,14 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>వెర్షన్ గైడ్</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox నవీకరణలు</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>నిలిపివేయబడినప్పుడు Roblox క్లయింట్ కొత్త సంస్కరణకు అప్గ్రేడ్ చేయబడదు.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>డౌన్లోడ్ చేస్తోంది</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>బూట్స్ట్రాపర్ డౌన్లోడ్ స్థితి</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>డౌన్లోడ్ స్ట్రింగ్ని మార్చండి. {0} అనేది ప్యాకేజీ పేరు, {1} అనేది డౌన్లోడ్ చేయబడిన ప్యాకేజీల పరిమాణం మరియు {2} ప్యాకేజీల మొత్తం పరిమాణం.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Roblox టెలిమెట్రీని నిలిపివేయండి</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>ఇది కొన్ని Roblox టెలిమెట్రీని మాత్రమే నిలిపివేస్తుందని గమనించండి.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>ప్రీలోడ్</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>చాలా అల్లికలు మరియు ఫాంట్లను ప్రీలోడ్ చేస్తుంది (హెచ్చరిక: లోడ్ అయ్యే సమయాన్ని పెంచవచ్చు!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>లేయర్డ్ దుస్తులు</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>లేయర్డ్ దుస్తులు ఇతర ఆటగాళ్ల అవతార్లపై రెండరింగ్ చేయకుండా నిరోధించండి.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>డార్క్ మోడ్</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>roblox యొక్క ప్రారంభ యాక్సెస్ డార్క్మోడ్ని సక్రియం చేస్తుంది</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>టెలిమెట్రీ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>డార్క్ మోడ్</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>ప్రీలోడ్</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>లేయర్డ్</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Roblox నిలిపివేయబడినప్పుడు పాత టాప్ బార్ని ఉపయోగిస్తుంది.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>ప్రస్తుత Fఫ్లాగ్లను క్లియర్ చేయండి</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>ఈ ఛానెల్ గడువు ముగిసింది మరియు ఇకపై అప్డేట్ చేయబడకపోవచ్చు. దయచేసి మరొక ఛానెల్ని ఉపయోగించండి.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>మీరు ప్రస్తుతం ఉన్న ఛానెల్ ({0}) గడువు ముగిసింది మరియు ఇకపై అప్డేట్లను స్వీకరించడం లేదు.\n
-మీరు డిఫాల్ట్ ఛానెల్ ({1})కి మారాలనుకుంటున్నారా?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>స్వయంచాలక ఛానెల్ మార్పు చర్య</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox లేదా Voidstrap మీ ప్రాధాన్య ఛానెల్ని మార్చడానికి ప్రయత్నించవచ్చు.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>స్వయంచాలకంగా మార్చండి</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>ఎల్లప్పుడూ ప్రాంప్ట్</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>ఎప్పుడూ మారవద్దు</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>డీబగ్ చేయండి</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox మెనూ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>అనుకూల టోగుల్లతో Roblox మెనుని డీబ్లోట్ చేయండి</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>విస్తరణ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR టోగుల్</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>అభిప్రాయ బటన్</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>భాష ఎంపిక సాధనం</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>హాప్టిక్స్ బటన్</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>ఫ్రేమ్ క్యాప్</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>చాట్ అనువాదం</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>VR మోడ్ టోగుల్ని నిలిపివేయడానికి అనుమతిస్తుంది.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>అనువాద నాణ్యతపై అభిప్రాయాన్ని సమర్పించడానికి బటన్ను దాచిపెడుతుంది.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>కంట్రోలర్ల కోసం వైబ్రేషన్ల వంటి హాప్టిక్ ఫీడ్బ్యాక్ ఫీచర్లను నిలిపివేస్తుంది.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox మీ ఛానెల్ని {0}కి సెట్ చేయడానికి ప్రయత్నిస్తోంది, అయితే మీ ప్రస్తుత ప్రాధాన్య ఛానెల్ {1}.
-
-మీరు మీ ప్రాధాన్య ఛానెల్ని {0}కి మార్చాలనుకుంటున్నారా?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>మెను నుండి FPS ప్రీసెట్లను తొలగిస్తుంది.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>ఇంటర్ఫేస్ అనువాదాన్ని నిలిపివేయడానికి ఆటగాళ్లను అనుమతిస్తుంది.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>చాట్ సందేశాల స్వయంచాలక అనువాదాన్ని నిలిపివేస్తుంది.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>జెండా రాష్ట్రం</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>రన్టైమ్ సమయంలో పేర్కొన్న ఫ్లాగ్ల విలువలను చూపండి. ప్రతి జెండా కామాతో వేరు చేయబడింది.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>స్టూడియో</value>
@@ -1921,20 +1423,8 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="Common.Time" xml:space="preserve">
     <value>సమయం</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>వెర్షన్ హాష్</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>నిర్దిష్ట హాష్ నుండి సంస్కరణను డౌన్లోడ్ చేయడానికి Voidstrap ని బలవంతం చేయండి. ఇది ఏమి చేస్తుందో మీకు తెలియకపోతే దయచేసి మార్చవద్దు.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>సేవ్ చేసి ప్రారంభించండి</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>పింగ్ బ్రేక్డౌన్</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Roblox కన్సోల్కు వివరణాత్మక పింగ్ సమాచారాన్ని పంపుతుంది.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>క్లయింట్ తప్పిపోయిన కారణంగా లాంచ్ చేయడం విఫలమైంది.
@@ -1943,26 +1433,8 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>ప్లేయర్ లాగ్లు</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>పేర్కొన్న ఛానెల్ ఉనికిలో లేదు లేదా ప్రైవేట్గా ఉంటుంది</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>మీరు ప్రస్తుతం ఉన్న ఛానెల్ ({0}) ఇప్పుడు పబ్లిక్ ఉపయోగం నుండి పరిమితం చేయబడింది. మీరు ఇప్పుడు డిఫాల్ట్ ఛానెల్లో ఉంటారు ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>తాజా విస్తరణ సమాచారాన్ని పొందుతోంది, దయచేసి వేచి ఉండండి...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>సందేశం</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>సందేశ లాగ్లు</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>ప్లేయర్లు ఇటీవల పంపిన సందేశాలను ప్రదర్శిస్తుంది.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>షేడర్లకు బ్లాక్స్షేడ్ మద్దతు అవసరం.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Voidstrapతో Bloxshadeని ఉపయోగించినందుకు ధన్యవాదాలు</value>
@@ -1991,12 +1463,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>తాజా నవీకరణలు మరియు ప్రకటనలు</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>వార్తలను లోడ్ చేస్తోంది...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>వార్తల వివరాలు</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>వికలాంగుడు</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Sober డిఫాల్ట్ ఉపయోగించండి Sober నియంత్రణలో సెట్టింగ్ను వదిలివేస్తుంది. ఓవర్రైడ్ను తీసివేయడం వలన Voidstrap బ్యాకప్ చేసిన విలువ పునరుద్ధరించబడుతుంది.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>ఓవర్రైడ్లను సెట్ చేయడానికి ముందు Soberయొక్క మొదటి పరుగును పూర్తి చేయండి, ఆపై వాటిని మార్చడానికి ముందు Soberని మూసివేయండి. తదుపరిసారి Soberప్రారంభమైనప్పుడు సేవ్ చేయబడిన మార్పులు వర్తిస్తాయి.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>సెషన్ మరియు కార్యాచరణ</value>
@@ -2038,18 +1498,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>అనుభవాన్ని వదిలిపెట్టిన తర్వాత Sober ని మూసివేస్తుంది.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Discord Rich Presenceద్వారా గేమ్ యాక్టివిటీని ప్రచురించడానికి Sober ని అనుమతిస్తుంది.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord జాయిన్ బటన్</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Sober Discord Rich Presenceలో జాయిన్ బటన్ను చేర్చడానికి అనుమతిస్తుంది.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>గేమ్ మోడ్ ఇంటిగ్రేషన్</value>
@@ -2083,12 +1531,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>ప్రదర్శన</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>సర్వర్ స్థాన సూచిక</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>ప్లే చేస్తున్నప్పుడు Soberయొక్క సర్వర్ స్థాన సూచికను చూపుతుంది.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>టచ్ మోడ్</value>
@@ -2171,9 +1613,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>నేపథ్యాన్ని తీసివేయండి</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>ప్రతి Voidstrap విండోలో ఉపయోగించే థీమ్ను ఎంచుకోండి.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>అనుకూలీకరించండి</value>
   </data>
@@ -2253,9 +1692,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="Mtu.Restore" xml:space="preserve">
     <value>పునరుద్ధరించు</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>రిఫ్రెష్ చేయండి</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Windows నెట్వర్క్ ఎడాప్టర్లను చదవడం...</value>
   </data>
@@ -2312,9 +1748,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>స్లాష్లు లేదా రిజర్వ్ చేయబడిన ఫైల్ పేర్లతో చెల్లుబాటు అయ్యే షార్ట్కట్ పేరును ఉపయోగించండి.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>ఈ పేరుతో ఒక సత్వరమార్గం ఇప్పటికే ఉంది. వేరే పేరును ఎంచుకోండి.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>షార్ట్కట్ చిహ్నాన్ని ఎంచుకోండి</value>
@@ -2576,7 +2009,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="FlagSearch.Message13" xml:space="preserve"><value>ఫ్లాగ్ ఫైల్ పరిమాణం చెల్లదు</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>ఫ్లాగ్ ఫైల్ చదువుతున్నప్పుడు మార్చబడింది</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>ఫ్లాగ్ ఇన్పుట్ చాలా పెద్దది</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>{flags.Count} ఫ్లాగ్లు {dialog.FileName}కి ఎగుమతి చేయబడ్డాయి</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>ఎగుమతి పూర్తయింది</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>ఫ్లాగ్లను ఎగుమతి చేయడంలో లోపం:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>ఎగుమతి లోపం</value></data>
@@ -2655,12 +2087,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>తెలియదు</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>ఆన్లైన్</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>ఆఫ్లైన్</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>తనిఖీ చేయబడింది: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>గేమ్</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>ఉపస్థానం</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>ఈ అనుభవంలో ఇతర స్థలాలను కనుగొనండి.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>సబ్ప్లేస్లను లోడ్ చేయండి</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>సృష్టికర్త తప్పనిసరిగా నేరుగా చేరడానికి అనుమతించాలి. కొన్ని సబ్ప్లేస్లకు ఇన్ గేమ్ టెలిపోర్ట్ అవసరం.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>దాని సబ్ప్లేస్లను స్వయంచాలకంగా లోడ్ చేయడానికి గేమ్ IDని నమోదు చేయండి.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>మళ్లీ ప్రయత్నించడానికి ఈ ట్యాబ్ని మళ్లీ తెరవండి.</value></data>
@@ -2825,12 +2250,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>పేజీ కింద</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz వర్చువల్ డిస్ప్లే</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Roblox నడుస్తున్నప్పుడు ప్రధాన స్క్రీన్ను ప్రతిబింబిస్తుంది మరియు Roblox మూసివేసినప్పుడు దాన్ని పునరుద్ధరిస్తుంది. భౌతిక స్క్రీన్ దాని స్వంత రిఫ్రెష్ పరిమితిని ఉంచుతుంది.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>మాతృభాష</value>
   </data>
@@ -2872,15 +2291,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>ముందుకు</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>హోమ్</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>లైబ్రరీ</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>వార్తలు</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>నవీకరణల కోసం తనిఖీ చేయండి</value>
@@ -2998,9 +2408,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>సేవ్ మరియు లాంచ్ ఏమి ప్రారంభించాలో ఎంచుకోండి.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>ఏదైనా పేజీ లేదా సెట్టింగ్కు వెళ్లండి.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>పేజీలు మరియు సెట్టింగ్లను శోధించండి</value>
@@ -3431,9 +2838,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>మరింత లోడ్ చేయండి</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>మోడ్ ప్యాక్లకు తిరిగి వెళ్ళు</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>ద్వారా</value>
   </data>
@@ -3445,9 +2849,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>నా మోడ్లకు వర్తించండి</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Voidstrapకోసం దరఖాస్తు చేసుకోండి</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>ఫ్లేషన్ కోసం దరఖాస్తు చేసుకోండి</value>
@@ -3470,14 +2871,8 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>నా మోడ్లు</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>మోడ్ను జోడించండి</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>జాబితాను రిఫ్రెష్ చేయండి</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>మోడ్ లైబ్రరీ ఫోల్డర్ను తెరవండి</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>శోధన మోడ్లు...</value>
@@ -3485,23 +2880,14 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>మోడ్ని జోడించండి</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>మరిన్ని మోడ్ చర్యలు</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>లైబ్రరీని తెరవండి</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>లేదా</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>దరఖాస్తు క్రమాన్ని మార్చడానికి మోడ్ని లాగండి</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>ఈ మోడ్ని ప్రారంభించండి లేదా నిలిపివేయండి</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>ఈ మోడ్ ప్యాక్ని చూడండి</value>
@@ -3557,9 +2943,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>ప్రదర్శించు</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>స్క్రీన్ రంగు</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>సంతృప్తత</value>
   </data>
@@ -3574,9 +2957,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>ప్రతికూలమైనది చల్లగా ఉంటుంది, సానుకూలమైనది వెచ్చగా ఉంటుంది.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>సున్నితంగా మరియు ఫ్రేమ్లు</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>యాంటీ అలియాసింగ్</value>
@@ -3617,15 +2997,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>స్క్రీన్ను మళ్లీ రంగులు వేస్తుంది కాబట్టి రంగులు వేరుగా చెప్పడం సులభం</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>ప్రొటానోపియా (ఎరుపు/ఆకుపచ్చ)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>డ్యూటెరానోపియా (ఎరుపు/ఆకుపచ్చ)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>ట్రైటానోపియా (నీలం/పసుపు)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>బలం</value>
   </data>
@@ -3634,9 +3005,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>రంగు అంధులు దాన్ని సరిదిద్దడం కంటే ఏమి చూస్తారో చూపిస్తుంది.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>ఆట సాధనాల్లో</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>గడియారం</value>
@@ -3968,12 +3336,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>శుభ్రంగా</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>వనరుల నియంత్రణలు</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Robloxకోసం సురక్షిత షెడ్యూల్ మరియు మెమరీ నియంత్రణలు</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU పరిమితి</value>
   </data>
@@ -3985,12 +3347,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>దృష్టి కేంద్రీకరించినప్పుడు Roblox కి ప్రాధాన్యత ఇవ్వండి</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>నేపథ్య వనరుల వినియోగం</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Roblox మరియు Voidstrap యాక్టివ్గా లేనప్పుడు తేలికగా ఉంచండి</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Roblox దృష్టి కేంద్రీకరించబడనప్పుడు వనరులను తగ్గించండి</value>
@@ -4111,12 +3467,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Roblox గేమ్ విండో మీ స్క్రీన్ని ఎలా నింపుతుంది</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>ఓవర్లేలు ప్రత్యేకమైన పూర్తి స్క్రీన్లో దాచబడ్డాయి</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>మీ Windows మౌస్ కర్సర్ మరియు ప్రతి ఓవర్లే దాచబడ్డాయి</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Linuxలో XWayland అవసరం</value>
@@ -4289,12 +3639,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>ఆవిరికి జోడించండి</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>ఖాతా మార్పిడి</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Roblox ఖాతాలను సృష్టించండి, బ్యాకప్ చేయండి మరియు మార్చండి.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>మీరు ఇటీవల ఆడిన గేమ్లను వీక్షించండి.</value>
   </data>
@@ -4345,9 +3689,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>మీ బ్రౌజర్ నుండి గేమ్లో చేరడం ద్వారా నేరుగా Roblox తెరవబడుతుంది మరియు Voidstrap నుండి ప్రారంభించడం Roblox ప్రారంభమైన తర్వాత దాన్ని మూసివేస్తుంది. గేమ్ Voidstrap ఫీచర్లోని అతివ్యాప్తులు మరియు ప్రతి ఇతర ఫీచర్ పని చేయడం ఆగిపోతుంది.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>ప్రదర్శన మరియు రిజల్యూషన్</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>గుర్తించండి</value>
@@ -4736,9 +4077,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>అన్ని ప్రాధాన్యతలను డిఫాల్ట్గా పునరుద్ధరించండి.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>సెట్టింగుల ఫైల్</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>సెట్టింగుల ఫైల్ను లాక్ చేయండి</value>
   </data>
@@ -4903,30 +4241,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>తాజా Roblox వార్తలు</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>ప్రతి Roblox ప్రకటనను చూడండి</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>అన్ని వార్తలను అన్వేషించండి</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>కేటలాగ్లో కొత్తది</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Roblox కేటలాగ్లో ప్రతి కొత్త అంశాన్ని చూడండి</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>మరిన్ని చూడండి</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>కొత్త కేటలాగ్ ఐటెమ్లను లోడ్ చేస్తోంది...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>ప్రస్తుతం కొత్త కేటలాగ్ అంశాలు లేవు.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>పరిమితం చేయబడింది</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>ఆడటం కొనసాగించు</value>
@@ -5141,48 +4455,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>స్థలం</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox ఖాతా స్విచ్చర్</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>గా సైన్ ఇన్ చేసారు</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>ఈ ఖాతాను జోడించండి</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>సైన్ అవుట్ చేయండి</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>పేరు, గమనిక లేదా వినియోగదారు ID ద్వారా సేవ్ చేయబడిన ఖాతాలను శోధించండి</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>కుకీ ద్వారా దిగుమతి</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>దాని .ROBLOSECURITY కుక్కీ నుండి ఖాతాను దిగుమతి చేయండి</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>పూర్తి .ROBLOSECURITY విలువను అతికించండి, మీ స్వంత కుక్కీలను మాత్రమే అతికించండి.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|హెచ్చరిక: దీన్ని భాగస్వామ్యం చేయవద్దు...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>ప్రస్తుత</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>గమనికను జోడించండి</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>మారండి</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>వినియోగదారు IDని కాపీ చేయండి</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>సేవ్ చేసిన ఖాతాను తీసివేయండి</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>రో రివ్యూ</value>
   </data>
@@ -5354,9 +4626,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>ఎడిటర్ని తెరవండి</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>మరొక ప్రోగ్రామ్లో సవరించండి. అక్కడ సేవ్ చేయడం ఈ విండోను అప్డేట్ చేస్తుంది.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>లాంచర్</value>
   </data>
@@ -5501,17 +4770,11 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>రేటింగ్</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>శైలి</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>గరిష్ట ఆటగాళ్ళు</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>సందర్శనలు</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>సృష్టించబడింది</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>నవీకరించబడింది</value>
@@ -5584,9 +4847,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>ఇప్పుడే గేమ్ని ప్రారంభించండి లేదా పునర్వినియోగ డెస్క్టాప్ సత్వరమార్గాన్ని సృష్టించండి</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>గమ్యం</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Roblox గేమ్ URLనుండి స్థలం IDని ఉపయోగించండి.</value>
@@ -5819,9 +5079,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>గేమ్ పేరు, సృష్టికర్త లేదా స్థలం ID ద్వారా శోధించండి...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>డౌన్లోడ్లు</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>ఇన్స్టాల్ చేయబడింది</value>
   </data>
@@ -5846,9 +5103,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>యాడ్ఆన్లు</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>ఫ్లీషన్, ఎక్స్టెన్షన్స్లో తెరవండి</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, పొడిగింపులలో తెరవండి</value>
   </data>
@@ -5866,33 +5120,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>ఫైళ్లను ధృవీకరించండి</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>నా ప్రీసెట్లు</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>ప్రీసెట్ను దిగుమతి చేయండి</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>ఈ ప్రీసెట్ను ఎగుమతి చేయండి</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>ReShade iniని దిగుమతి చేయండి</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>ఎంచుకున్న ప్రీసెట్ను తొలగించండి</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>దీన్ని సేవ్ చేయడానికి ఈ రూపానికి పేరు పెట్టండి</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>ప్రతిదీ ఆఫ్ చేయండి</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>ఒక సాధారణ ఇంకా అధునాతన Corestrap ఫోర్క్.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>ధన్యవాదాలు, ఎరిక్</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>ప్రధాన సహకారులు</value>
@@ -6113,14 +5340,8 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>చురుకుగా</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>సర్వర్ పరిమాణం</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>చాట్ చేయండి</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>చాట్లు</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>మీ చాట్లను లోడ్ చేస్తోంది</value>
@@ -6133,9 +5354,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>కొత్త Voidstrap నవీకరణలు మరియు ప్రకటనలు ఇక్కడ చూపబడతాయి</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>మరింత చదవండి</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>అంతకుముందు</value>
@@ -6290,15 +5508,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>డ్రాఫ్ట్</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>సైడ్బార్లో మరిన్ని కింద అదనపు పేజీలు సమూహం చేయబడ్డాయి.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>గేమ్ సెట్టింగ్లలో Robloxస్వంతంగా సవరించండి.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Voidstrap వార్తలు, నవీకరణలు మరియు ఫోరమ్ పోస్ట్లను చదవండి.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>FFlags ఫీచర్లపై సమాచారాన్ని అందిస్తుంది.</value>
   </data>
@@ -6319,9 +5528,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>విడుదలలు, మూలం మరియు సమస్యలు.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>బ్యాకప్ గురించి నివేదించండి</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>నుండి దరఖాస్తు చేసుకోండి</value>
@@ -6358,15 +5564,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>CSVని డౌన్లోడ్ చేయండి</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>క్రమబద్ధీకరించు:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>ఫిల్టర్:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>ఎడమ:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>శోధన అనుభవాలు</value>
@@ -6685,9 +5882,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>లైవ్ స్క్రీన్ డ్రాగ్ మోడ్</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>ఏదైనా ఓవర్లే కార్డ్ని నేరుగా మీ గేమ్ విండో అంతటా లాగండి. Esc నొక్కండి లేదా పూర్తయ్యాక పూర్తయింది క్లిక్ చేయండి.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>మాగ్నెటిక్ స్నాప్</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>క్రాస్ షైర్</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>ఫ్రేమ్జెన్ HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>డాక్ ప్యానెల్లు</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>డాక్ స్క్రీన్ అంచు</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>సెషన్ డాక్ గేమ్ దిగువ నుండి లేదా పై నుండి జారిపోతుందో లేదో ఎంచుకోండి.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>దిగువ</value>
@@ -6841,9 +6029,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>సెంటర్ గ్యాప్</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>రెటికిల్ రంగు</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>క్షితిజసమాంతర కేంద్రం ఆఫ్సెట్</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>రీసెంటర్ క్రాస్షైర్</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>ఫ్రేమ్ జనరేషన్ HUDని చూపించు</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>గేమ్లో నిజ సమయ FPS, రూపొందించిన ఫ్రేమ్లు మరియు ఇంజిన్ టెలిమెట్రీని ప్రదర్శిస్తుంది.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>అనుకూల HUD స్థానాన్ని ఉపయోగించండి</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>స్క్రీన్పై ఎక్కడైనా ఫ్రేమ్ జనరేషన్ టెలిమెట్రీ బాక్స్ను ఉంచడానికి అనుమతిస్తుంది.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>సెషన్ డాక్ నుండి తెరిచిన ప్రతి టూల్ విండో కోసం సేవ్ చేయబడిన స్థానాలు మరియు పిన్ స్టేట్లను నిర్వహించండి.</value>
@@ -7231,9 +6404,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>అనుకూల కీబోర్డ్ WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>కీ క్లిక్ల కోసం అనుకూల .wav ఆడియో ఫైల్ను ఎంచుకోండి</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>కీబోర్డ్ సౌండ్ వాల్యూమ్</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>కస్టమ్ మౌస్ WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>మౌస్ క్లిక్ల కోసం అనుకూల .wav ఆడియో ఫైల్ను ఎంచుకోండి</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>మౌస్ సౌండ్ వాల్యూమ్</value>
@@ -7291,12 +6458,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>కీస్ట్రోక్ల ఓవర్లే కోసం అనుకూల థీమ్లను సృష్టించండి, అనుకూలీకరించండి మరియు సవరించండి.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>థీమ్ &amp; స్వరూపం</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>ప్రదర్శన &amp; సౌండ్ ఎంపికలు</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>కొత్త కీస్ట్రోక్స్ థీమ్</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>థీమ్ నియంత్రణలు</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>రా JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>రా JSONని వర్తించండి</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>రంగులు &amp; బ్రష్లు</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>కీ నేపథ్యం (డిఫాల్ట్)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>కీలక నేపథ్యం (నొక్కబడింది)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>కీ టెక్స్ట్ రంగు (డిఫాల్ట్)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>కీ టెక్స్ట్ రంగు (నొక్కబడింది)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS కౌంటర్ రంగు (డిఫాల్ట్)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS కౌంటర్ రంగు (నొక్కబడింది)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>కీ అంచు రంగు</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>గ్లో / యాక్సెంట్ కలర్</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>జామెట్రీ &amp; గ్లో</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>జ్యామితి</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>సరిహద్దు మందం</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>మూల వ్యాసార్థం</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>గ్లో రేడియస్</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>గ్లో అస్పష్టత</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>ప్రభావాలు &amp; టైపోగ్రఫీ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>బ్యాక్డ్రాప్ గ్లాస్ / యాక్రిలిక్</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>స్క్వాష్ స్కేల్ నొక్కండి</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>ఫాంట్ కుటుంబం</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>ఫాంట్ బరువు</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>ఇంటరాక్టివ్ లైవ్ ప్రివ్యూ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>యానిమేషన్లు మరియు సౌండ్ని ప్రివ్యూ చేయడానికి ఏదైనా కీని క్లిక్ చేయండి లేదా టెస్ట్ సీక్వెన్స్ని ఉపయోగించండి</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>టెస్ట్ సీక్వెన్స్</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>తిరిగి మార్చు</value>
@@ -7392,9 +6478,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>సిస్టమ్ యాసను ఉపయోగించండి</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ఉచ్ఛారణ</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>థీమ్ పేరు ఖాళీగా ఉండకూడదు.</value>
@@ -7423,23 +6506,8 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>ఆ పేరుతో ఒక థీమ్ ఇప్పటికే ఉంది లేదా పేరు చెల్లదు.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>అనుకూల చిత్రాలు</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>కీలక నేపథ్య చిత్రం</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>నొక్కిన కీ చిత్రం</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>చిత్రం సాగదీయడం</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>చిత్రం అస్పష్టత</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>ఫార్మాట్ కోడ్</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>ఇమేజ్ ఫైల్ని జోడించండి</value>
@@ -7447,59 +6515,14 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>ఫోల్డర్ని తెరవండి</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>స్నిప్పెట్ని చొప్పించండి</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>క్లియర్</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>చెల్లుబాటు అయ్యే JSON కోడ్</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>సింటాక్స్ లోపం</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>థీమ్ కోడ్</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>కీక్యాప్ కస్టమైజర్</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>కీక్యాప్</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>కీక్యాప్ చిత్రం</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>నొక్కిన కీక్యాప్ చిత్రం</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>వెడల్పు</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>ఎత్తు</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>మూల వ్యాసార్థం</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>అనుకూల లేబుల్</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>లేబుల్ని దాచండి</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>భాష</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>కోడ్ విజయవంతంగా అన్వయించబడింది</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>కోడ్లో సింటాక్స్ లోపం</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>కోడ్ని వర్తింపజేయండి</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 విడుదల!</value>
@@ -7521,42 +6544,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>పొడిగింపులలో తెరవండి</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>RTX గ్రాఫిక్స్ కార్డ్లలో NVIDIA DLSSని ఉపయోగిస్తుంది. మొదటి డౌన్లోడ్ 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>DLSS ఫైల్లను డౌన్లోడ్ చేస్తోంది, దీనికి ఒక నిమిషం పట్టవచ్చు...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS ఇన్స్టాల్ చేయబడింది. ఇది తదుపరిసారి RiShade ప్రారంభమైనప్పుడు లోడ్ అవుతుంది.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS తీసివేయబడింది.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS మార్చబడలేదు: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSSకి NVIDIA RTX గ్రాఫిక్స్ కార్డ్ అవసరం.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox రన్టైమ్</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Voidstrap Linuxలో Roblox ని ఎలా నడుపుతుందో ఎంచుకోండి. మీరు Roblox వెర్షన్ మెను నుండి ఎప్పుడైనా మారవచ్చు.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober మరియు Vinegar (సిఫార్సు చేయబడింది)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober Roblox యొక్క Android వెర్షన్ను ప్లే చేస్తుంది మరియు Vinegar Roblox Studioరన్ అవుతుంది.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary Roblox మరియు Roblox Studioయొక్క macOS వెర్షన్లను అమలు చేస్తుంది. ఇది కొత్తది మరియు ఇప్పటికీ ప్రయోగాత్మకమైనది.</value>
@@ -7710,14 +6697,8 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>మద్దతు ఫైల్ సృష్టించబడదు: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>ప్రైవేట్ సర్వర్లు</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>ప్రైవేట్ సర్వర్లు</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>మీరు కలిగి ఉన్న లేదా ఆహ్వానించబడిన ప్రతి ప్రైవేట్ సర్వర్ గేమ్ ద్వారా క్రమబద్ధీకరించబడింది.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>మీ ప్రైవేట్ సర్వర్లను లోడ్ చేస్తోంది</value>
@@ -7766,26 +6747,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>సర్వర్లు: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI డెప్త్ మోడల్</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>డెప్త్ మోడల్ని డౌన్లోడ్ చేస్తోంది: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>లోతు నమూనా సిద్ధంగా ఉంది. ఇది తదుపరిసారి Roblox ప్రారంభమైనప్పుడు ఉపయోగించబడుతుంది.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>డెప్త్ మోడల్ని డౌన్లోడ్ చేయడం సాధ్యపడలేదు: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>RiShadeకోసం RiDepthని ఆన్ చేయాలా? ఇది Robloxకోసం తయారు చేయబడిన AI డెప్త్ మోడల్, మరియు పరిసర మూసివేత, ఫీల్డ్ యొక్క లోతు మరియు ప్రతిబింబాలు వంటి డెప్త్ అవసరమయ్యే ప్రభావాలు దానితో చాలా మెరుగ్గా కనిపిస్తాయి.
-
-ఇది {0} MBని డౌన్లోడ్ చేస్తుంది. మీరు తిరస్కరించినట్లయితే, అంతర్నిర్మిత అంచనా ఉపయోగించబడుతుంది. మీరు దీన్ని తర్వాత RiShadeపేజీలో మార్చవచ్చు.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>మరింత ఖచ్చితమైన లోతు ప్రభావాల కోసం RiDepthని ఉపయోగిస్తుంది. తదుపరిసారి Roblox ప్రారంభమైనప్పుడు వర్తిస్తుంది.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>ధ్వని</value>
@@ -7961,9 +6922,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>స్టూడియో ప్లగిన్లు|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>తిరిగి ప్లగిన్లకు</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>సృష్టికర్త స్టోర్లో తెరవండి</value>
   </data>
@@ -7984,21 +6942,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>గరిష్టీకరించు</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>ప్రీసెట్</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade ప్రీసెట్ల ఫోల్డర్లో ప్రీసెట్లు ఏవీ కనుగొనబడలేదు.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>ప్రీసెట్ వర్తింపజేయబడింది.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>ప్రీసెట్ సేవ్ చేయబడింది. ఇది తదుపరిసారి RiShade ప్రారంభమైనప్పుడు వర్తిస్తుంది.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>ఈ ప్రీసెట్ ఎంచుకోబడలేదు.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>ఖాతా నిర్వహణ</value>
@@ -8177,20 +7120,11 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>మ్యాప్లు ఏవీ ఇన్స్టాల్ చేయబడలేదు</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>అతివ్యాప్తి కీ</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>మీరు ఆడుతున్నప్పుడు ReShade మెనుని తెరుస్తుంది మరియు మూసివేస్తుంది. పెట్టెను క్లిక్ చేసి, ఆపై కీని నొక్కండి.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>కీని నొక్కండి, Esc రద్దు అవుతుంది</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} ఇప్పటికే మరొక యాప్ ద్వారా ఉపయోగించబడింది.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>సేవ్ చేయబడింది, ఇప్పుడు ReShade మెను {0}తో తెరవబడుతుంది.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>ప్లగిన్ని ప్రచురించండి</value>
@@ -8303,12 +7237,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>ప్రచురించడం విఫలమైంది: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"మీ అసూయను నియంత్రించుకోవడం వల్ల వేరొకరి కాంతి మీ కాంతిని తగ్గించదని మీరు తెలుసుకుంటారు."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>మియామోటో ముసాషి</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>చిహ్నాలను మార్చుకోండి</value>
   </data>
@@ -8357,35 +7285,11 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>పూర్తయింది</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>RiShade ని సజావుగా అమలు చేయడానికి మీ గ్రాఫిక్స్ కార్డ్ చాలా బలహీనంగా ఉంది. మీరు ReShade పనితీరు మోడ్ని ఆన్ చేయాలనుకుంటున్నారా? ఎఫెక్ట్లు వేగంగా అమలవుతాయి మరియు మీరు దీన్ని ReShade ఓవర్లేలో ఎప్పుడైనా ఆఫ్ చేయవచ్చు.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>AIని కనెక్ట్ చేయండి</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>MCPకి మద్దతిచ్చే ఏ AI యాప్ అయినా దీన్ని నిజ సమయంలో చదవడానికి మరియు సవరించడానికి అనుమతించండి</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>కర్సర్, VS కోడ్, విండ్సర్ఫ్ లేదా LM స్టూడియో వంటి MCPకి మద్దతిచ్చే ఏదైనా AI యాప్ని కనెక్ట్ చేయండి, తద్వారా ఇది నిజ సమయంలో Voidstrap ఎడిటర్లను చదవగలదు మరియు సవరించగలదు.
-
-మీ AI యాప్లోని MCP సెట్టింగ్లకు ఈ సర్వర్ని జోడించండి:
-
-{0}
-
-AI పని చేస్తున్నప్పుడు Voidstrap మరియు ఎడిటర్ని తెరిచి ఉంచండి. దాని మార్పులు వెంటనే ప్రివ్యూలో కనిపిస్తాయి మరియు అది సేవ్ చేసినప్పుడు మాత్రమే డిస్క్కు వ్రాయబడతాయి.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>కర్సర్, VS కోడ్, విండ్సర్ఫ్ లేదా LM స్టూడియో వంటి MCPకి మద్దతిచ్చే ఏదైనా AI యాప్ని కనెక్ట్ చేయండి, తద్వారా ఇది నిజ సమయంలో Voidstrap ఎడిటర్లను చదవగలదు మరియు సవరించగలదు.
-
-ఈ సర్వర్ని మీ AI యాప్లోని MCP సెట్టింగ్లకు జోడించండి (ఇప్పటికే మీ క్లిప్బోర్డ్కి కాపీ చేయబడింది):
-
-{0}
-
- Voidstrap ని ఉంచండి మరియు AI పని చేస్తున్నప్పుడు ఎడిటర్ను తెరిచి ఉంచండి. దాని మార్పులు వెంటనే ప్రివ్యూలో కనిపిస్తాయి మరియు అది సేవ్ చేసినప్పుడు మాత్రమే డిస్క్కు వ్రాయబడతాయి.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>{0}కి కనెక్ట్ చేయండి</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Voidstrapకి ఏ AI యాప్ని కనెక్ట్ చేయాలో ఎంచుకోండి</value>
@@ -8598,9 +7502,6 @@ AI పని చేస్తున్నప్పుడు Voidstrap మరి�
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>ఇన్స్టాల్ చేసిన మోడ్లు</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>ఈ మోడ్ ఆన్లో ఉంది కానీ లోడ్ కాలేదు. దిగువ సమస్యలను చూడండి.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>ఇటీవలి సమస్యలు</value>
   </data>
@@ -8672,9 +7573,6 @@ AI పని చేస్తున్నప్పుడు Voidstrap మరి�
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>{0}/{1} సేవ్ చేయబడింది మరియు రీలోడ్ చేయబడిన మోడ్లు.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>సేవ్ చేయని మార్పులు</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>యాక్టివ్ మోడ్ పేన్లు</value>
@@ -8770,9 +7668,6 @@ AI పని చేస్తున్నప్పుడు Voidstrap మరి�
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>మీ శోధనకు సరిపోలే మోడ్లు లేవు.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>@{0}ద్వారా</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>ఇన్స్టాల్ చేయండి</value>
@@ -8939,9 +7834,6 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>ఇది సంప్రదింపులు చేసే వెబ్సైట్లు</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>ఫైళ్లు</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>ఆన్ చేయండి</value>
   </data>
@@ -8957,104 +7849,8 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>మీ Roblox ఖాతాను ఉపయోగిస్తుంది (చదవడానికి మాత్రమే, మీ లాగిన్ను ఎప్పటికీ చూడదు)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap యాప్ కోడ్</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>ప్రతి Voidstrap సోర్స్ ఫైల్</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Voidstrap కోడ్ యొక్క ప్రతి ఫోల్డర్ మరియు ఫైల్ను బ్రౌజ్ చేయండి. సవరణలు మీ Voidstrap డేటా ఫోల్డర్ క్రింద కాపీగా సేవ్ చేయబడతాయి, రన్నింగ్ యాప్ ఎప్పటికీ మారదు మరియు ఎడిట్ నుండి క్రాష్ అవ్వదు మరియు మీరు వాటిని రూపొందించాలనుకున్నప్పుడు కాపీలు కలిసి ఎగుమతి చేయబడతాయి.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>ఫైల్ పేర్లు మరియు కోడ్లను శోధించండి</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>శోధించండి</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>ఫైళ్లను బ్రౌజ్ చేయండి</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>అన్నింటినీ ఎగుమతి చేయండి</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>మీరు ఎంచుకున్న ఫోల్డర్లో మీ సవరణలతో పూర్తి సోర్స్ ట్రీని వ్రాయండి</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>కాపీని సేవ్ చేయండి</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>అసలైన స్థితికి రీసెట్ చేయండి</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>దానిని చదవడానికి ఎడమ వైపున ఉన్న ఫైల్ను ఎంచుకోండి</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>ఈ బిల్డ్ సోర్స్ జాబితాను కలిగి ఉండదు, Voidstrap యొక్క పూర్తి బిల్డ్ను అమలు చేసి, మళ్లీ ప్రయత్నించండి</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>ఈ బిల్డ్లో సోర్స్ జాబితా అందుబాటులో లేదు</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>సవరించిన కాపీ సేవ్ చేయబడింది</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Voidstrap కోడ్ నుండి{0} ఫైల్లు, {1} సవరించిన కాపీలు సేవ్ చేయబడ్డాయి</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>ఫైల్ చదవడం సాధ్యం కాలేదు: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} అక్షరాలు{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, ఈ బిల్డ్ నుండి అసలైనది</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, మీ సవరించిన కాపీని చూపుతోంది</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} సవరించబడిన కాపీగా సేవ్ చేయబడింది, ఈ మార్పును అమలు చేయడానికి పునర్నిర్మాణం అవసరం</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>నడుస్తున్న యాప్ దాని స్వంత కోడ్ని ఉపయోగిస్తూనే ఉంటుంది. మీ సవరణను అమలు చేయడానికి అన్నింటినీ ఎగుమతి చేయండి మరియు ఎగుమతి చేసిన ఫోల్డర్ను రూపొందించండి.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>ఈ బిల్డ్ నుండి {0} ని అసలు ఫైల్కి రీసెట్ చేయాలా?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>శోధించడానికి కనీసం 2 అక్షరాలను టైప్ చేయండి</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{1}కోసం{0} సరిపోలికలు</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>శోధన అమలు కాలేదు: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Voidstrap మూలాన్ని ఎగుమతి చేయడానికి ఫోల్డర్ను ఎంచుకోండి</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>{0} ఫైల్లు {1}కి ఎగుమతి చేయబడ్డాయి</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>{0} ఫైల్లు ఎగుమతి చేయబడ్డాయి. ఫోల్డర్ని ఇప్పుడే తెరవాలా?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>మూలాన్ని ఎగుమతి చేయడం సాధ్యపడలేదు: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>ఫోల్డర్ తెరవబడదు: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>కాపీని సేవ్ చేయడం సాధ్యపడలేదు: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>యాప్ కోడ్</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>యాప్లోని ప్రతి Voidstrap సోర్స్ ఫైల్ను బ్రౌజ్ చేయండి మరియు సవరించండి</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>ఈ మోడ్ ఇతర ప్రారంభించబడిన మోడ్లు కూడా భర్తీ చేసే ఫైల్లను భర్తీ చేస్తుంది:
@@ -9075,26 +7871,11 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap మోడ్ కోడ్</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>ప్రతి Voidstrap మోడ్ ఫైల్</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>ప్రతి ఇన్స్టాల్ చేయబడిన Voidstrap మోడ్ కోడ్ను బ్రౌజ్ చేయండి మరియు సవరించండి. సేవ్ చేసిన మార్పులు వెంటనే మోడ్ను రీలోడ్ చేయండి.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{1} మోడ్లలో{0} ఫైల్లు</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>ఇంకా Voidstrap మోడ్లు ఏవీ ఇన్స్టాల్ చేయబడలేదు</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>మోడ్ కోడ్</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>మీ Voidstrap మోడ్ల కోడ్ను బ్రౌజ్ చేయండి మరియు సవరించండి</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} సేవ్ చేయబడింది, మోడ్ ఇప్పుడు రీలోడ్ అవుతుంది</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>ఫైల్</value>
@@ -9220,9 +8001,6 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>స్పీడ్ మీటర్ క్లిక్ చేయండి</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>యానిమేటెడ్ గ్లో</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>డెస్క్‌టాప్ షార్ట్‌కట్ సృష్టించు</value>
   </data>
@@ -9237,9 +8015,6 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>గేమ్ లింక్‌ను కాపీ చేయి</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>షార్ట్‌కట్</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>నిర్వహించు</value>
@@ -9646,9 +8421,6 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>మీ సర్వర్‌లో ఎంత మంది ఆటగాళ్లు ఉన్నారో మీ Discord ప్రొఫైల్‌లో చూపిస్తుంది.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>టెక్స్చర్‌లు, శబ్దాలు, మోడల్‌లు మరియు ఇతర గేమ్ ఫైల్‌లను మీ సొంత ఫైల్‌లతో మార్చండి.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>ZIP దిగుమతి</value>
   </data>
@@ -9657,9 +8429,6 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>మోడ్‌ను జోడించండి, లేదా content, ExtraContent లేదా PlatformContent ఫోల్డర్‌లు ఉన్న మోడ్‌ను దిగుమతి చేయండి.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>జాబితాలో పైన ఉన్న మోడ్‌లకు ప్రాధాన్యత. క్రమం మార్చడానికి మోడ్‌ను లాగండి.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>వర్తిస్తుంది</value>
@@ -10074,12 +8843,6 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>ప్లే చేయండి లేదా పాజ్ చేయండి</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>తెరిచినప్పుడు గేమ్ వార్తలు చూపించు</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>ఓవర్‌లే తెరిచినప్పుడు గేమ్ వార్తల ప్యానెల్‌ను స్వయంచాలకంగా తెరుస్తుంది.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>మ్యూజిక్ ఐలాండ్</value>
   </data>
@@ -10319,9 +9082,6 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Roblox మూసిన తర్వాత Voidstrap ను మళ్లీ తెరవండి</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Roblox ను మూసినప్పుడు Voidstrap నిష్క్రమించకుండా హోమ్ పేజీకి తిరిగి వస్తుంది.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL లైసెన్స్ 3.0</value>
@@ -10665,30 +9425,6 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>ఇంటిగ్రేషన్లు</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>డిస్కార్డ్ రిచ్ ప్రెజెన్స్</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>డిస్కార్డ్‌లో మీ Roblox కార్యాచరణను చూపండి. డిస్కార్డ్‌కి ఎప్పుడూ సైన్ ఇన్ చేయవద్దు.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>అనుభవం పేరు చూపించు</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>మీ స్థితిలో ప్రస్తుత అనుభవాన్ని ప్రదర్శించండి.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>గడిచిన సమయాన్ని చూపించు</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>సెషన్ ఎంతసేపు నడుస్తుందో ప్రదర్శించండి.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>చేరండి బటన్</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>మీ ప్రస్తుత అనుభవంలో చేరడానికి స్నేహితులను అనుమతించండి.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>ఫ్లేషన్ మద్దతు</value>
   </data>
@@ -10787,9 +9523,6 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>వెంటనే</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Android Roblox క్లయింట్‌ని Linux x86_64 మరియు ARM64 ద్వారా Mocktail ద్వారా అమలు చేస్తుంది</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap ఈ స్థానానికి ఇన్‌స్టాల్ చేయడాన్ని పూర్తి చేయలేకపోయింది.{0}
@@ -11250,11 +9983,6 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade, Roblox షేడర్‌లను తాకకుండా Mocktail‌లో తన Vulkan షేడర్ పైప్‌లైన్‌ను ఉపయోగిస్తుంది. Sober‌కు మద్దతు లేదు.
-
-RiShade‌ను ప్రారంభించాలా?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade అధికారిక ReShade‌ను Roblox పైన ఓవర్‌లేగా నడుపుతుంది. ఇది Roblox క్లయింట్‌లోకి ఎప్పుడూ ఏదీ చొప్పించదు.
 
 RiShade‌ను ప్రారంభించాలా?</value>
   </data>
@@ -11867,9 +10595,6 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>{0:MMM d, yyyy}లో అన్‌లాక్ చేయబడింది</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>మరియు మేము మీ స్నేహితులను మరచిపోలేము: మీరు చేరిన వారిని మరియు మీతో చేరిన వారిని.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>మీ రాబ్లాక్స్</value>
   </data>
@@ -11878,12 +10603,6 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>వారిని ఆదరించు. వారితో కలిసి పార్టీ చేసుకోండి. తలలు పట్టుకోకుండా వారితో చేరండి.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>సైడ్‌కిక్</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>కేవలం ఇద్దరు స్నేహితులు గరిష్ట జట్టుకృషిని అనుభవిస్తున్నారు.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>{0} ప్లే అవుతోంది</value>
@@ -11902,12 +10621,6 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} సందేశాలు</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} చాట్</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} చాట్‌లు</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>అవతార్ స్టైల్</value>

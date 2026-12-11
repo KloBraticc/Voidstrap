@@ -125,17 +125,8 @@
 
 Windows ඊළඟට සහතිකය මකා දැමීම තහවුරු කිරීමට ඔබෙන් අසනු ඇත.Roblox සාමාන්‍ය පරිදි ක්‍රියාත්මක වන පරිදි පිරිසිදු කිරීම අවසන් කිරීමට ඔව් ක්ලික් කරන්න.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap හට {0}අනුවාදයට ස්වයංක්‍රීයව යාවත්කාලීන කිරීමට නොහැකි විය. කරුණාකර එය වෙබ් අඩවියෙන් බාගත කර ධාවනය කිරීමෙන් එය අතින් යාවත්කාලීන කරන්න.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox දැනට ක්‍රියාත්මක වන අතර තවත් අවස්ථාවක් දියත් කිරීමෙන් එය වැසී යයි. ඔබට දිගටම දියත් කිරීමට අවශ්‍ය බව විශ්වාසද?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox දැන් ක්‍රියා විරහිත විය හැක. වැඩි විස්තර සඳහා {0} බලන්න.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>සම්බන්ධතාවයක් සිදු කළ නොහැකි විය, එය දුර්වල අන්තර්ජාල සම්බන්ධතාවයක් හෝ ෆයර්වෝල් අවහිරයක් පෙන්නුම් කරයි. ඔබගේ සම්බන්ධතාවය යහපත් නම්, කරුණාකර ඔබගේ ප්‍රති-වයිරස Voidstrapඅවහිර නොකරන බවට සහතික වන්න.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>අස්ථාපනය කිරීමට පෙර ඔබ පළමුව Voidstrap ස්ථාපනය කළ යුතුය.</value>
@@ -152,21 +143,9 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Robloxවෙත සම්බන්ධ වෙමින්...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>{product}ස්ථාපනය කරමින්...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>WebView2ස්ථාපනය කරමින්, කරුණාකර රැඳී සිටින්න...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>{product}ආරම්භ කරමින්...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>{product}උත්ශ්‍රේණි කරමින්...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>නවතම Voidstrapලබා ගනිමින්...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>වෙනත් අවස්ථා සඳහා රැඳී සිටිමින්...</value>
@@ -186,14 +165,8 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>හිස්</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>නිශ්චිත ක්රීඩාවක් මත ධාවනය කරන්න</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ක්‍රීඩා හැඳුනුම්පත</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>ක්‍රීඩාව වැසෙන විට ස්වයංක්‍රීයව වසා දමන්න</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>සරලයි</value>
@@ -218,9 +191,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} අනුවාදය {1} තවදුරටත් සහාය නොදක්වයි</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} අනුවාදය {1} හඳුනාගෙන නොමැත</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} ට {1}හි දරුවෙකු සිටිය නොහැක</value>
@@ -337,9 +307,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>අභිරුචි බූට්ස්ට්‍රැපර් සැකසීමට අසමත් විය: {0}.
  Fluent වෙත පෙරනිමි.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>අභිරුචි තේමාවක් තෝරා නැත.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>නැවත නම් කරන්න</value>
   </data>
@@ -399,9 +366,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>ලොග් ගොනුව විවෘත කරන්න</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>විවිධ</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>නම</value>
   </data>
@@ -448,10 +412,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>ස්ථානය</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>ස්ථානය: {0}
-වැඩි විස්තර සඳහා ක්ලික් කරන්න</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>පොදු සේවාදායකයට සම්බන්ධයි</value>
   </data>
@@ -467,23 +427,11 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>{0}ස්ථානය</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • ස්ථානය {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} සේවාදායකයන් ස්කෑන් කරන ලදී</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>නැවුම් කරන්න</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>තවත් සේවාදායකයන් පූරණය කරන්න</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>සම්පූර්ණ සේවාදායකයන් සඟවන්න</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>නගරය, රට හෝ සේවාදායක හැඳුනුම්පත සොයන්න</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>බොහෝ ක්රීඩකයන්</value>
@@ -496,9 +444,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>එක්වන්න</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>වත්මන්</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>පොදු සේවාදායකයන් පූරණය කරමින්</value>
@@ -524,29 +469,8 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} ක්රීඩකයන්</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>නොදන්නා</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>හොඳම තරගය</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>හොඳම තරගය</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>අවහිර කර ඇත</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>ඔබෙන් {0} ms ගැන</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>මෙතෙක් {0} සේවාදායකයන් පිහිටා ඇත</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{1} සේවාදායකවල{0} පිහිටා ඇත</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>ඔබව {0}වෙත ගෙන යමින්</value>
@@ -590,9 +514,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>ඔයා මෙහෙයි</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>ක්‍රීඩා බ්‍රවුසරය</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>දිගටම කරගෙන යන්න</value>
   </data>
@@ -601,9 +522,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>සොයන්න</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Roblox ක්‍රීඩා සොයන්න</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>ක්‍රීඩා පූරණය වේ</value>
@@ -614,20 +532,11 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>ප්‍රියතම ක්‍රීඩා කිසිවක් සුරැක නැත</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>නම අනුව Roblox ක්‍රීඩාවක් සොයන්න</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>{0}සඳහා ක්‍රීඩා කිසිවක් හමු නොවීය</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>ක්‍රීඩා පූරණය කළ නොහැකි විය</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} වාදනය</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>එක්වන්න</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Fast Flagඑකතු කරන්න</value>
@@ -856,17 +765,11 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap දැනටමත් ධාවනය වේ</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>ඔබට එය වෙනස්, ප්‍රත්‍යක්ෂ, හෝ Robloxවැනි පෙනුමක් ලබා දිය හැක.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>වෙනත් විවිධ අභිරුචිකරණය කළ හැකි විකල්ප වින්‍යාස කරන්න.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>අභිරුචිකරණය</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>16px සිට 128px ප්‍රමාණයේ බහු ප්‍රමාණයේ .ico ගොනුවක් විය යුතුය. එය භාවිතා කිරීමට අයිකනය 'අභිරුචි' ලෙස සකසන්න.</value>
@@ -891,12 +794,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>නිරූපකය</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>පෙරදසුන</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>එය දිස්විය යුතු ආකාරය තෝරන්න. අඳුරු තේමාව Legacy/Vista සඳහා අදාළ නොවේ.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>ශෛලිය</value>
@@ -925,9 +822,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Roblox නැවත ස්ථාපනය කිරීමට බල කරන්න</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>අලුතින් එකතු කරන්න</value>
   </data>
@@ -936,13 +830,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>ආපසු</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>මෙය වැරදි ලෙස භාවිතා කිරීමෙන් අස්ථාවරත්වය හෝ අනපේක්ෂිත දේවල් සිදු විය හැක.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>පරිස්සමෙන් භාවිතා කරන්න.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>ඔබ ආයාත කිරීමට උත්සාහ කරන සමහර කොඩි දැනටමත් අගයන් සකසා ඇත. ඔබ ඔවුන්ගේ වත්මන් අගයන් ආයාතයේදී අර්ථ දක්වා ඇති අගයන් සමඟ උඩින් ලිවීමට කැමතිද?
@@ -954,14 +841,8 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>තෝරාගත් මකන්න</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>ඔබේම Fast Flagsකළමනාකරණය කරන්න. සංස්කරණය කිරීමට තීරුවක් දෙවරක් ක්ලික් කරන්න.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>JSONඅපනයනය කරන්න</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>නමේ අකුරු, අංක සහ යටි ඉරි පමණක් අඩංගු විය හැකි බැවින් '{0}' සඳහා ඇතුළත් කිරීම වලංගු නොවේ.</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>ඔබ ඇතුලත් කර ඇති JSON වලංගු නොවන බව පෙනේ. කරුණාකර එය දෙවරක් පරීක්ෂා කර නැවත උත්සාහ කරන්න.
@@ -970,25 +851,14 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>නම FFlag, DFInt ආදියෙන් ආරම්භ විය යුතු බැවින් '{0}' සඳහා ඇතුළත් කිරීම වලංගු නොවේ.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>පසුරු පුවරුවට පිටපත් කර ඇත.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>ඔබ ඉතා විශාල වින්‍යාසයක් ආයාත කරන බව පෙනේ. ඔබ ආයාත කළ යුත්තේ ඔබට සම්පූර්ණයෙන් අවබෝධ වන වින්‍යාසයන් පමණි. වෙනත් පුද්ගලයින් විසින් සාදන ලද වින්‍යාසයන් තුළ අන්ධ ලෙස අලවන්න එපා. ඔබ දිගටම කරගෙන ගියහොත්, ඔබ බොහෝ විට ස්ථායීතා ගැටළු සමඟ අවසන් වන අතර අනපේක්ෂිත වෙනස්කම් වලට මුහුණ දෙනු ඇත.
-
-ඔබට දිගටම කරගෙන යාමට අවශ්‍ය බව විශ්වාසද?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>සොයන්න</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>පෙර සැකසූ කොඩි පෙන්වන්න</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag සංස්කාරකය</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>ආපසු යන්න</value>
@@ -1007,46 +877,11 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>නිශ්චිත Roblox එන්ජින් පරාමිතීන් සහ විශේෂාංග වින්‍යාස කර ඇති ආකාරය පාලනය කරන්න.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>ඔබේම Fast Flagsකළමනාකරණය කරන්න. පරිස්සමෙන් භාවිතා කරන්න.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Fast Flags, මෙම පෙරසිටුවීම් කරන්නේ කුමක්ද සහ ඒවා භාවිතා කරන්නේ කෙසේද යන්න ගැන තව දැනගන්න.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Alt+Enter භාවිතා කරනDirect3D සුවිශේෂී පූර්ණ තිරය පෙරනිමියෙන් සක්‍රීය කර ඇත.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>කැමති ගැලවීමේ මෙනු අනුවාදය</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox ඔබේ සංදර්ශකය Windowsහි පරිමාණය කරන ආකාරය මත පදනම්ව ඔබේ විදැහුම්කරණ ගුණත්වය අඩු කරයි.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>සංදර්ශක පරිමාණය සමඟ විදැහුම්කරණයේ ගුණත්වය ආරක්ෂා කරන්න</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>ඔබට Robloxහි ස්වදේශීය රාමු අගුළු ඇරීම භාවිතා කිරීමට අවශ්‍ය නම් පෙරනිමි සඳහා 0 ලෙස සකසන්න.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>රාමු සීමාව</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>[යතුරු පුවරු කෙටිමං]({0}) සමඟ ටොගල් කරන ලදී. ඔබ සිටින කණ්ඩායමක ආදාන හැඳුනුම්පත.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUI සැඟවීම</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>තෝරාගත් එකක් සියලු ක්‍රීඩා වල බල සක්‍රීය කරනු ඇත. [පරෙස්සම් වන්න, ආලෝකයේ ගැටළු ඇති විය හැක!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>කැමති ආලෝකකරණ තාක්ෂණය</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>විදැහුම්කරණ මාදිලිය</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>mods කළමනාකරණය කිරීම සහ නිර්මාණය කිරීම පිළිබඳ තොරතුරු බලන්න.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>අකුරු තෝරන්න...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>එන්ජිම සැකසීම් ටැබය තුළ අකුරු ප්රමාණය සකස් කළ හැක.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>ඔබ තෝරාගත් ගොනුව වලංගු අකුරු ගොනුවක් ලෙස නොපෙනේ.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>යොදන ලද අකුරු ඉවත් කරන්න</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>අභිරුචි අකුරු භාවිතා කරන්න</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>අභිරුචි Roblox mods මෙහි කළමනාකරණය කරන්න.</value>
   </data>
@@ -1249,26 +1069,11 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>සම්පූර්ණ Voidstrap අතුරුමුහුණත ඕනෑම භාෂාවකට පරිවර්තනය කරන්න. ස්වදේශීය පරිවර්තන පළමුව භාවිතා කරනු ලබන අතර ඉතිරි පෙළ සජීවීව පරිවර්තනය කෙරේ.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>ස්වයංක්‍රීය පරිවර්තන Discord RPCs</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>තෝරාගත් භාෂාව භාවිතයෙන් Discord Rich Presence පෙළ ස්වයංක්‍රීයව පරිවර්තනය කරන්න.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>සහාය නොදක්වන Roblox භාෂා භාවිතයට ඉඩ දෙන්න</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Roblox වෙබ් අඩවියෙන් දියත් කරන ලද ක්‍රීඩා සඳහා පමණක් අදාළ වේ.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + නව UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>විදැහුම්කරණය සහ ග්‍රැෆික්ස්</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>පරිශීලක අතුරුමුහුණත සහ පිරිසැලසුම</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Fast Flagsකළමනාකරණය කිරීමට Voidstrap ට ඉඩ දෙන්න</value>
@@ -1278,15 +1083,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>දාර සුමට කිරීමේ ගුණාත්මකභාවය (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>පසු සැකසුම් බලපෑම් අබල කරන්න</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>සම්පූර්ණ තිර මාතෘකා තීරුව අබල කරන්න</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>ඔබ ඔබේ මූසිකය තිරයේ ඉහළට ගෙන යන සෑම විටම එය පෙන්වීමෙන් වළක්වයි.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>වයනය ගුණාත්මකභාවය</value>
@@ -1303,41 +1099,12 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>3 මට්ටම (ඉහළම)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>ක්‍රීඩකයන්ගේ සෙවනැලි අක්‍රිය කරන්න</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>අකුරු ප්රමාණය</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>පෙරනිමි අගය 1. ඔබ අභිරුචි අකුරු භාවිතා කරන්නේ නම් සීරුමාරු කරන්න.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>භූමි වයනය අක්රිය කරන්න</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>තෘණ චලනය අක්රිය කරන්න</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap හට Robloxබාගැනීමට නොහැක</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox මෙම අවස්ථාවේදී බාගත නොහැක. වැඩි විස්තර සඳහා කරුණාකර පහත උපකාරක පිටුව කියවන්න: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>ගොනුවෙන් ආයාත කරන්න</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT, සහ Markdown ගොනු</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>අගය බූලියන් විය යුතු බැවින් '{0}' සඳහා ඇතුළත් කිරීම වලංගු නොවේ ('සත්‍ය' හෝ 'අසත්‍ය')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>අගය අංකයක් විය යුතු බැවින් '{0}' සඳහා ඇතුළත් කිරීම වලංගු නොවේ</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Voidstrap හට '{0}' හි ඇති ෆෝල්ඩරයට ලිවීමට නොහැකි නිසා මෙම දියත් කිරීම සඳහා ලොග් ගොනුවක් නොලියනු ඇත.</value>
@@ -1350,9 +1117,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>පද්ධති පෙරනිමිය</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>ස්ථාන පෙරහන නිවැරදිව ෆෝමැට් කර නොමැති බැවින් '{0}' සඳහා ඇතුළත් කිරීම වලංගු නොවේ.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap ස්ථාපකය</value>
@@ -1378,12 +1142,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
 
 මෙම ස්ථාපන ක්‍රියාවලිය ඉක්මන් සහ සරල වනු ඇති අතර, ස්ථාපනය කිරීමෙන් පසු Voidstrapහි ඕනෑම සැකසුම් වින්‍යාස කිරීමට ඔබට හැකි වනු ඇත.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>ඉදිරියට යාමට කරුණාකර 'ඊළඟ' ක්ලික් කරන්න.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>ඔබ Voidstrapහි {0} අනුවාදය ස්ථාපනය කිරීමට උත්සාහ කරයි, නමුත් පවතින නවතම අනුවාදය {1}වේ. ඔබ එය බාගත කිරීමට කැමතිද?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>ස්ථාපනය කළ යුතු ස්ථානය තෝරන්න</value>
@@ -1444,18 +1202,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Robloxදියත් කරන්න</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>සැකසුම් වින්‍යාස කරන්න</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>ගැටලුවක් තිබේද?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>උදව් සඳහා විකි බලන්න</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>ඔබ දැනට WebView2 ධාවන කාලය ස්ථාපනය කර නොමැත. ඩෙස්ක්ටොප් යෙදුම වැනි සමහර Roblox විශේෂාංග එය නොමැතිව නිසි ලෙස ක්‍රියා නොකරනු ඇත. ඔබ එය දැන් බාගත කිරීමට කැමතිද?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap හට ඩෙස්ක්ටොප් සහ ආරම්භක මෙනුව සඳහා කෙටිමං නිර්මාණය කිරීමට නොහැකි විය. පසුව සැකසීම් හරහා ඒවා සෑදීමට උත්සාහ කරන්න.</value>
   </data>
@@ -1464,9 +1210,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
 
 එසේ නොවේ නම්, කරුණාකර මෙම ව්‍යතිරේකය මෙම දෙබලක නඩත්තු කරන්නන් වෙත වාර්තා කරන්න. මෙයVoidstrap හි GitHub ගැටළු වෙත වාර්තා නොකරන්න, මෙය නිල නොවන ගොඩනැගීමකි.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>මේවා බහුවරණ දියත් කිරීමේ මෙනුවක් ගෙන එන සාමාන්‍ය කෙටිමං වේ. විශේෂිත කාර්යයන් සඳහා කෙටිමං පසුව සැකසුම් තුළ නිර්මාණය කළ හැක.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Voidstrap පහසුවෙන් දියත් කළ හැකි ආකාරය වින්‍යාස කරන්න.</value>
@@ -1508,9 +1251,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="About.Translators.Title" xml:space="preserve">
     <value>පරිවර්තකයන්</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>ඔබට නොසුරකින ලද වෙනස්කම් ඇත. ඔබට සුරැකීමකින් තොරව වැසීමට අවශ්‍ය බව විශ්වාසද?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>ඔබ දියත් කර ඇති Voidstrap අනුවාදය ඔබ දැනට ස්ථාපනය කර ඇති අනුවාදයට වඩා පැරණි ය.
 ගැටළු ඇති විය හැකි අතර ඔබගේ සැකසුම් වෙනස් විය හැක. නැවත ස්ථාපනය කිරීම රෙකමදාරු කරනු ලැබේ.
@@ -1518,14 +1258,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox දියත් කිරීමට අසමත් විය.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox බිඳ වැටී ඇත.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>මෙය සිදු විය හැක්කේ ඇයි සහ මෙය විසඳිය හැක්කේ කෙසේද යන්න පිළිබඳ තොරතුරු සඳහා කරුණාකර [මෙම උපකාරක ලිපිය]({0}) කියවන්න.
-
- Roblox [මුල් දියත් කිරීම]({1}) සමඟ ක්‍රියා කරන්නේ දැයි පරීක්ෂා කරන්න. එය එසේ නොවේ නම්, මෙය Voidstrap ගැටලුවක් නොවේ. එය එසේ නම්, උපකාරක ලිපිය බලන්න.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>ජාල දෝෂයක් නිසා දත්ත පූරණය කළ නොහැක.</value>
@@ -1536,39 +1268,17 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap ආධාරකරුවන්</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>මේ අය Ko-fi හරහා Voidstrap සඳහා සහය දුන් අයයි. මෙහි සිටින සියලු දෙනාටම විශාල ස්තුතියක්!
-මෙහි සිටින සෑම පුද්ගලයෙකුම ඔවුන්ගේ සමස්ත පොරොන්දුව අනුව ශ්‍රේණිගත කර ඇත.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>ඔබගේ සැකසීම් පූරණය කළ නොහැක. ඒවා පෙරනිමි වින්‍යාසය වෙත නැවත සකසා ඇත.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>ඔබගේ Fast Flags පූරණය කළ නොහැකි විය. ඒවා පෙරනිමි වින්‍යාසය වෙත නැවත සකසා ඇත.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>ක්රීඩා ඉතිහාසය</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>නැවත එක්වන්න</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>ක්‍රීඩා තොරතුරු පූරණය කිරීමේදී දෝෂයක් ඇති වූ නිසා ඔබේ වත්මන් ක්‍රීඩාව ඔබේ Discord පැමිණීමේ නොපෙන්වයි.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>ඔබගේ අවසන් දින 5 ක්‍රීඩා ඉතිහාසය. සමහර සේවාදායකයන් තවදුරටත් නොතිබිය හැකිය.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>සේවාදායක ස්ථානය විමසිය නොහැක. ඔබ ඉතා ඉක්මනින් ක්‍රීඩා වලට සම්බන්ධ විය හැක.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>කරුණාකර පසුව නැවත උත්සාහ කරන්න.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>මෙම දියත් කිරීම සඳහා, Roblox උත්ශ්‍රේණිගත කිරීම් සඳහා පරීක්‍ෂා නොකරනු ඇති අතර, mods වෙත වෙනස්කම් යොදනු නොලැබේ.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Roblox ස්ථාපනය කිරීමට හෝ උත්ශ්‍රේණි කිරීමට අවශ්‍ය නිසා, Voidstrap දිගටම කරගෙන යා නොහැක.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap මෙම ස්ථානයට පෙර ස්ථාපනය කර ඇති අතර එය තවමත් පවතී, කෙසේ වෙතත් ස්ථාපකය පැරණි ක්‍රියාත්මක කළ හැකි නැවත ලිවිය නොහැක. 
@@ -1611,24 +1321,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap හට Windows රෙජිස්ට්‍රි වෙත ලිවීමට නොහැක. ප්‍රති-වයිරසයක් මැදිහත් වී ගැටළු ඇති කරයි.Voidstrap හි ක්‍රියාකාරිත්වය සීමා කරන කිසිවක් නොමැති බව තහවුරු කර ගැනීමට කරුණාකර පරීක්ෂා කරන්න.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>මාසිකව</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>එක වර</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Voidstrapහි හැසිරීමට අදාළ විකල්ප වින්‍යාස කරන්න.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Voidstrapවෙත විශ්ලේෂණ යැවීම සබල කරන්න</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>එය නිර්නාමික සහ නරක කිසිවක් නැත, පොරොන්දු වන්න. Voidstrap එකතු කරන්නේ කුමක්ද සහ ඇයි යන්න පිළිබඳ අවබෝධය සඳහා, Voidstrap හි [පෞද්ගලිකත්ව ප්‍රතිපත්තිය]({0}) බලන්න.</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>විශ්ලේෂණ</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>සියල්ල පෙරනිමියට නැවත සකසන්න</value>
   </data>
@@ -1653,10 +1345,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
     <value>ස්ථාපනය කරන්න</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>අපගේ අසමගි සේවාදායකයට සම්බන්ධ වන්න</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>අයිකන</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag උපස්ථ</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>වේගවත් සලකුණු උපස්ථ සුරකින්න සහ පූරණය කරන්න.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag සංස්කාරකය</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>වත්මන් කොඩි සුරකින්න</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag උපස්ථ</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>පැටවීම</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox උත්ශ්‍රේණි කිරීම අවලංගු කරමින්.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade සහාය</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>ප්‍රශස්ත ක්‍රියාකාරිත්වය සඳහා, සහාය දක්වන ග්‍රැෆික් කාඩ්පතක් අවශ්‍ය වේ.
-ෂැඩර් නිසි ලෙස ක්‍රියා කිරීමට මෙම විශේෂාංගය අත්‍යවශ්‍ය වේ.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>නාලිකාව</value>
@@ -1707,12 +1373,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>අභිරුචි</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap Roblox උත්ශ්‍රේණි කිරීමට උත්සාහ කළ නමුත් Roblox හි ගොනු තවමත් භාවිතයේ පවතින නිසා කළ නොහැක.
-
-කරුණාකර Roblox හි ගොනු භාවිතා කරන ඕනෑම යෙදුමක් වසා, නැවත ආරම්භ කරන්න.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip සංරක්ෂිතය</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
     <value>අපනයනය කරන්න</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>රෝග විනිශ්චය දත්ත අපනයනය කරන්න</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>ඔබට ඇති ගැටලුවක් දෝශ නිරාකරණය කිරීමට සබැඳිව උඩුගත කළ හැකි තොරතුරු රැස් කරන්න.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap වින්‍යාසය</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>සියලුම Voidstrap ලොග</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Voidstrap අන්තර්ජාලයට සම්බන්ධ වීම යම් දෙයක් වළක්වයි.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>දුර්වල අන්තර්ජාල සම්බන්ධතාවයක් හෝ ෆයර්වෝල් අවහිරයක් පෙන්නුම් කළ හැකි සම්බන්ධතාවයේ කාලය අවසන් විය.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Roblox සහ Voidstrapසඳහා යෙදවීම සහ ස්ථාපන සැකසුම් වෙනස් කරන්න.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>නාලිකාව</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>යෙදවුම් නාලිකාව තෝරන්න. ඔබ කරන්නේ කුමක්දැයි ඔබ දන්නේ නම් මිස වෙනස් නොවන්න.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>අනුවාදය</value>
@@ -1756,146 +1390,14 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>අනුවාද මාර්ගෝපදේශය</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox වැඩිදියුණු කිරීම්</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>අබල කළ විට Roblox සේවාලාභියා නව අනුවාදයට උත්ශ්‍රේණි නොවේ.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>බාගත කිරීම</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Bootstrapper බාගත කිරීමේ තත්ත්වය</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>බාගත කිරීමේ තන්තුව වෙනස් කරන්න. {0} යනු පැකේජ නාමයයි, {1} යනු බාගත කළ පැකේජ ප්‍රමාණය වන අතර {2} යනු පැකේජවල සම්පූර්ණ ප්‍රමාණයයි.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Roblox ටෙලිමිතිය අබල කරන්න</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>මෙය අබල කරන්නේ Roblox ටෙලිමෙට්‍රි කිහිපයක් පමණක් බව සලකන්න.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>පූර්ව පූරණය</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>බොහෝ වයනය සහ අකුරු පූර්ව පූරණය කරයි (අවවාදයයි: පැටවීමේ කාලය වැඩි විය හැක!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>ස්ථර ඇඳුම්</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>ස්ථර ඇඳුම් වෙනත් ක්‍රීඩකයන්ගේ අවතාර මත විදැහුම්කරණයෙන් වළක්වන්න.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>රොබ්ලොක්ස්ගේ කලින් ප්‍රවේශය සක්‍රීය කරයි DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetry</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>පූර්ව පූරණය</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>ස්ථර කර ඇත</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Roblox අබල කළ විට පැරණි ඉහළ තීරුව භාවිත කරයි.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>වත්මන් එෆ් කොඩි හිස් කරන්න</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>මෙම නාලිකාව යල් පැන ගොස් ඇති අතර, එය තවදුරටත් යාවත්කාලීන නොවේ. කරුණාකර වෙනත් නාලිකාවක් භාවිතා කරන්න.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>ඔබ දැනට සිටින නාලිකාව ({0}) යල් පැන ගිය අතර, තවදුරටත් යාවත්කාලීන නොලැබෙන බව පෙනේ.\n
-ඔබ පෙරනිමි නාලිකාව ({1}) වෙත මාරු වීමට කැමතිද?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>ස්වයංක්‍රීය නාලිකා වෙනස් කිරීමේ ක්‍රියාව</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox හෝ Voidstrap ඔබ කැමති නාලිකාව වෙනස් කිරීමට උත්සාහ කළ හැකිය.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>ස්වයංක්රීයව වෙනස් කරන්න</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>සෑම විටම ඉක්මන් කරන්න</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>කවදාවත් වෙනස් වෙන්න එපා</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>දෝෂහරණය කරන්න</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox මෙනුව</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>අභිරුචි ටොගල් සමඟින් Roblox මෙනුව ඉවත් කරන්න</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>යෙදවීම</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR ටොගල්</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>ප්‍රතිපෝෂණ බොත්තම</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>භාෂා තේරීම</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Haptics බොත්තම</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>රාමු තොප්පිය</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>කතාබස් පරිවර්තනය</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>VR මාදිලියේ ටොගල අක්‍රිය කිරීමට ඉඩ දෙයි.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>පරිවර්තන ගුණත්වය පිළිබඳ ප්‍රතිපෝෂණ ඉදිරිපත් කිරීම සඳහා බොත්තම සඟවයි.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>පාලක සඳහා කම්පන වැනි හප්ටික් ප්‍රතිපෝෂණ විශේෂාංග අබල කරයි.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox ඔබේ නාලිකාව {0}ලෙස සැකසීමට උත්සාහ කරයි, කෙසේ වෙතත් ඔබේ වත්මන් කැමති නාලිකාව {1}වේ.
-
-ඔබ කැමති නාලිකාව {0}වෙත මාරු කිරීමට ඔබ කැමතිද?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>මෙනුවෙන් FPS පෙරසිටුවීම් ඉවත් කරයි.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>අතුරුමුහුණත් පරිවර්තන අක්‍රිය කිරීමට ක්‍රීඩකයින්ට අවසර දෙන්න.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>කතාබස් පණිවිඩවල ස්වයංක්‍රීය පරිවර්තනය අක්‍රීය කරයි.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>කොඩි රාජ්යය</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>ධාවන කාලය තුළ නිශ්චිත ධජවල අගයන් පෙන්වන්න. සෑම ධජයක්ම කොමාවෙන් වෙන් කර ඇත.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>චිත්රාගාරය</value>
@@ -1921,20 +1423,8 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="Common.Time" xml:space="preserve">
     <value>කාලය</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>හැෂ් අනුවාදය</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>නිශ්චිත හැෂ් වෙතින් අනුවාදය බාගත කිරීමට Voidstrap බල කරන්න. මෙය කරන්නේ කුමක්දැයි ඔබට අදහසක් නැතිනම් කරුණාකර වෙනස් නොකරන්න.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>සුරකින්න සහ දියත් කරන්න</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>පිං බිඳවැටීම</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Roblox කොන්සෝලය වෙත සවිස්තරාත්මක ping තොරතුරු යවයි.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>සේවාදායකයා අතුරුදහන් වීම හේතුවෙන් දියත් කිරීම අසාර්ථක විය.
@@ -1943,26 +1433,8 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>ක්‍රීඩක ලොග</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>නිශ්චිත නාලිකාව නොපවතියි නැතහොත් පුද්ගලිකයි</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>ඔබ දැනට සිටින නාලිකාව ({0}) දැන් පොදු භාවිතයෙන් සීමා කර ඇත. ඔබ දැන් පෙරනිමි නාලිකාවේ ({1}) සිටිනු ඇත.</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>නවතම යෙදවුම් තොරතුරු ලබා ගනිමින්, කරුණාකර රැඳී සිටින්න...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>පණිවිඩය</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>පණිවිඩ ලොග</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>ක්‍රීඩකයන් විසින් මෑතකදී යවන ලද පණිවිඩ සංදර්ශන කරයි.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>සෙවන සඳහා Bloxshade සහාය අවශ්ය වේ.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Voidstrapසමඟ Bloxshade භාවිතා කිරීම ගැන ඔබට ස්තුතියි</value>
@@ -1991,12 +1463,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>නවතම යාවත්කාලීන සහ නිවේදන</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>පුවත් පූරණය කරමින්...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>පුවත් විස්තර</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>ආබාධිතයි</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Sober පෙරනිමිය භාවිතා කිරීම Sober හි පාලනය යටතේ සැකසීමක් තබයි. අභිබවා යාමක් ඉවත් කිරීම Voidstrap උපස්ථ කළ අගය ප්‍රතිසාධනය කරයි.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>අභිබවා යාමට පෙර Soberහි පළමු ධාවනය අවසන් කරන්න, පසුව ඒවා වෙනස් කිරීමට පෙර Soberවසා දමන්න. සුරකින ලද වෙනස්කම් ඊළඟ වතාවේ Soberආරම්භ වන විට අදාළ වේ.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>සැසිය සහ ක්‍රියාකාරකම්</value>
@@ -2038,18 +1498,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>අත්දැකීමක් ඉතිරි කිරීමෙන් පසු Sober වසා දමයි.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Sober Discord Rich Presenceහරහා ක්‍රීඩා ක්‍රියාකාරකම් ප්‍රකාශ කිරීමට ඉඩ දෙන්න.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord join බොත්තම</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Sober හට Discord Rich Presenceහි එක්වීමේ බොත්තමක් ඇතුළත් කිරීමට ඉඩ දෙන්න.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Game Mode ඒකාබද්ධ කිරීම</value>
@@ -2083,12 +1531,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>කාර්ය සාධනය</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>සේවාදායක ස්ථාන දර්ශකය</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>ක්‍රීඩා කරන අතරතුර Soberහි සේවාදායක ස්ථාන දර්ශකය පෙන්වයි.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>ස්පර්ශ මාදිලිය</value>
@@ -2171,9 +1613,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>පසුබිම ඉවත් කරන්න</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>සෑම Voidstrap කවුළුවකම භාවිතා කරන තේමාව තෝරන්න.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>අභිරුචිකරණය කරන්න</value>
   </data>
@@ -2253,9 +1692,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="Mtu.Restore" xml:space="preserve">
     <value>ප්‍රතිෂ්ඨාපනය කරන්න</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>නැවුම් කරන්න</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Windows ජාල ඇඩැප්ටර කියවීම...</value>
   </data>
@@ -2312,9 +1748,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>කැපුම් හෝ වෙන් කළ ගොනු නාම නොමැති වලංගු කෙටිමං නාමයක් භාවිතා කරන්න.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>මෙම නම සහිත කෙටි මගක් දැනටමත් පවතී. වෙනස් නමක් තෝරන්න.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>කෙටිමං නිරූපකයක් තෝරන්න</value>
@@ -2576,7 +2009,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="FlagSearch.Message13" xml:space="preserve"><value>ධජ ගොනු ප්‍රමාණය වලංගු නොවේ</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>ධජ ගොනුව කියවන අතරතුර වෙනස් විය</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>ධජ ආදානය ඉතා විශාලයි</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>{flags.Count} කොඩි {dialog.FileName}වෙත අපනයනය කරන ලදී</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>අපනයනය සම්පූර්ණයි</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>කොඩි අපනයනය කිරීමේ දෝෂය:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>අපනයන දෝෂය</value></data>
@@ -2655,12 +2087,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>නොදන්නා</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>ඔන්ලයින්</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>නොබැඳි</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>පරීක්ෂා කරන ලදී: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>ක්රීඩාව</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>උප ස්ථානය</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>මෙම අත්දැකීමේ අනෙකුත් ස්ථාන සොයා ගන්න.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>උප ස්ථාන පූරණය කරන්න</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>නිර්මාපකයා සෘජුව සම්බන්ධ වීමට ඉඩ දිය යුතුය. සමහර උප ස්ථාන සඳහා ක්‍රීඩාවේ ටෙලිපෝට් එකක් අවශ්‍ය වේ.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>එහි උප ස්ථාන ස්වයංක්‍රීයව පූරණය කිරීමට ක්‍රීඩා හැඳුනුම්පතක් ඇතුළු කරන්න.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>නැවත උත්සාහ කිරීමට මෙම ටැබය නැවත විවෘත කරන්න.</value></data>
@@ -2825,12 +2250,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>පිටුව යටතේ</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz අතථ්‍ය සංදර්ශකය</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Roblox ධාවනය වන විට ප්‍රධාන තිරය දර්පණය කර Roblox වැසෙන විට එය ප්‍රතිසාධනය කරයි. භෞතික තිරය තමන්ගේම නැවුම් සීමාවක් තබා ගනී.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>ජන්ම භාෂාව</value>
   </data>
@@ -2872,15 +2291,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>ඉදිරියට</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>නිවස</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>පුස්තකාලය</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>පුවත්</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>යාවත්කාලීන සඳහා පරීක්ෂා කරන්න</value>
@@ -2998,9 +2408,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>සුරැකීම සහ දියත් කිරීම ආරම්භ කළ යුතු දේ තෝරන්න.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>ඕනෑම පිටුවකට හෝ සැකසීමකට පනින්න.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>පිටු සහ සැකසුම් සොයන්න</value>
@@ -3431,9 +2838,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>වැඩිපුර පටවන්න</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>mod ඇසුරුම් වෙත ආපසු</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>විසින්</value>
   </data>
@@ -3445,9 +2849,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>My Mods වෙත අයදුම් කරන්න</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Voidstrapසඳහා අයදුම් කරන්න</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Fleasion සඳහා අයදුම් කරන්න</value>
@@ -3470,14 +2871,8 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>මගේ මෝඩ්ස්</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>මාදිලියක් එක් කරන්න</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>ලැයිස්තුව නැවුම් කරන්න</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>mod පුස්තකාල ෆෝල්ඩරය විවෘත කරන්න</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>සෙවුම් මාදිලි...</value>
@@ -3485,23 +2880,14 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>මෝඩ් එකතු කරන්න</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>තවත් මෝඩ ක්‍රියා</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>පුස්තකාලය විවෘත කරන්න</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>හෝ</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>යෙදුම් අනුපිළිවෙල වෙනස් කිරීමට මෝඩය අදින්න</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>මෙම මාදිලිය සක්රිය හෝ අක්රිය කරන්න</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>මෙම mod pack එක බලන්න</value>
@@ -3557,9 +2943,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>ප්රදර්ශනය කරන්න</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>තිර වර්ණය</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>සන්තෘප්තිය</value>
   </data>
@@ -3574,9 +2957,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>සෘණ සිසිල්, ධනාත්මක උණුසුම් වේ.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>සිනිඳු කිරීම සහ රාමු</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>අන්වර්ථ නාමයට විරුද්ධ</value>
@@ -3617,15 +2997,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>තිරය නැවත වර්ණ ගන්වන අතර එමඟින් වර්ණ වෙන්කර හඳුනා ගැනීම පහසුය</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (රතු/කොළ)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (රතු/කොළ)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (නිල්/කහ)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ශක්තිය</value>
   </data>
@@ -3634,9 +3005,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>එය නිවැරදි කිරීමට වඩා අන්ධ පුද්ගලයන් දකින දේ පෙන්වයි.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>ක්රීඩා මෙවලම් තුළ</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>ඔරලෝසුව</value>
@@ -3968,12 +3336,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>පිරිසිදුයි</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>සම්පත් පාලනය</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Robloxසඳහා ආරක්ෂිත උපලේඛනගත කිරීම සහ මතක පාලන</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU සීමාව</value>
   </data>
@@ -3985,12 +3347,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>අවධානය යොමු කරන අතරතුර Roblox ප්‍රමුඛත්වය දෙන්න</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>පසුබිම් සම්පත් භාවිතය</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Roblox සහ Voidstrap ක්‍රියාකාරී නොවන විට සැහැල්ලුවෙන් තබා ගන්න</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Roblox අවධානය යොමු නොකළ විට සම්පත් අඩු කරන්න</value>
@@ -4111,12 +3467,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Roblox ක්‍රීඩා කවුළුව ඔබේ තිරය පුරවන ආකාරය</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>අතිවිශේෂ පූර්ණ තිරයේ උඩැතිරි සඟවා ඇත</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>ඔබගේ Windows මූසික කර්සරය සහ සෑම ආවරණයක්ම සඟවා ඇත</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Linuxමත XWayland අවශ්ය වේ</value>
@@ -4289,12 +3639,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Steam එකට එකතු කරන්න</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>ගිණුම් මාරු කරන්නා</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Roblox ගිණුම් සාදන්න, උපස්ථ කරන්න, සහ මාරු කරන්න.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>ඔබ මෑතකදී ක්‍රීඩා කළ ක්‍රීඩා බලන්න.</value>
   </data>
@@ -4345,9 +3689,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>ඔබගේ බ්‍රවුසරයෙන් ක්‍රීඩාවකට සම්බන්ධ වීම Roblox සෘජුවම විවෘත වන අතර Voidstrap වෙතින් දියත් කිරීම Roblox ආරම්භ වූ පසු එය වසා දමයි. ක්‍රීඩාවේ ඇති උඩැතිරි සහ අනෙකුත් සෑම Voidstrap විශේෂාංගය ක්‍රියා කිරීම නතර කරයි.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>සංදර්ශකය සහ විභේදනය</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>හඳුනාගන්න</value>
@@ -4736,9 +4077,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>සියලු මනාපයන් පෙරනිමියට ප්‍රතිසාධනය කරන්න.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>සැකසුම් ගොනුව</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>සැකසුම් ගොනුව අගුළු දමන්න</value>
   </data>
@@ -4903,30 +4241,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>නවතම Roblox පුවත්</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>සෑම Roblox නිවේදනයක් බලන්න</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>සියලුම පුවත් ගවේෂණය කරන්න</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>නාමාවලියේ අලුත්</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Roblox නාමාවලියෙහි සෑම නව අයිතමයක්ම බලන්න</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>තව බලන්න</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>නව නාමාවලි අයිතම පූරණය කරමින්...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>දැන් නව නාමාවලි අයිතම නැත.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>සීමා සහිතයි</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>දිගටම ක්‍රීඩා කරන්න</value>
@@ -5141,48 +4455,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>ස්ථානය</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox ගිණුම් මාරු කරන්නා</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>ලෙස පුරනය වී ඇත</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>මෙම ගිණුම එක් කරන්න</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>වරන්න</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>නම, සටහන හෝ පරිශීලක හැඳුනුම්පත අනුව සුරකින ලද ගිණුම් සොයන්න</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>කුකීස් මගින් ආනයනය කරන්න</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>එහි .ROBLOSECURITY කුකියෙන් ගිණුමක් ආයාත කරන්න</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>සම්පූර්ණ .ROBLOSECURITY අගයක් අලවන්න, ඔබට හිමි කුකීස් පමණක් අලවන්න.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|අවවාදයයි: මෙය බෙදා නොගන්න...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>වත්මන්</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>සටහනක් එක් කරන්න</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>මාරු කරන්න</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>පරිශීලක හැඳුනුම්පත පිටපත් කරන්න</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>සුරකින ලද ගිණුම ඉවත් කරන්න</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>සංස්කාරකය විවෘත කරන්න</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>වෙනත් වැඩසටහනක සංස්කරණය කරන්න. එහි සුරැකීම මෙම කවුළුව යාවත්කාලීන කරයි.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>දියත් කිරීම</value>
   </data>
@@ -5501,17 +4770,11 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>ශ්රේණිගත කිරීම</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>ප්‍රභේදය</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>උපරිම ක්‍රීඩකයන්</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>සංචාරයන්</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>නිර්මාණය කළා</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>යාවත්කාලීන කරන ලදී</value>
@@ -5584,9 +4847,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>දැන් ක්‍රීඩාවක් දියත් කරන්න හෝ නැවත භාවිත කළ හැකි ඩෙස්ක්ටොප් කෙටිමඟක් සාදන්න</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>ගමනාන්තය</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Roblox ක්‍රීඩාව URLවෙතින් ස්ථාන හැඳුනුම්පත භාවිතා කරන්න.</value>
@@ -5819,9 +5079,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>ක්‍රීඩාවේ නම, නිර්මාතෘ, හෝ ස්ථාන හැඳුනුම්පත අනුව සොයන්න...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>බාගැනීම්</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>ස්ථාපනය කර ඇත</value>
   </data>
@@ -5846,9 +5103,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>ඇඩෝන</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, Extensions තුළ විවෘතයි</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, දිගු තුළ විවෘත කරන්න</value>
   </data>
@@ -5866,33 +5120,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>ගොනු තහවුරු කරන්න</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>මගේ පෙරසිටුවීම්</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>පෙරසිටුවක් ආයාත කරන්න</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>මෙම පෙරසිටුව අපනයනය කරන්න</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>ReShade ini එකක් ආයාත කරන්න</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>තෝරාගත් පෙරසිටුව මකන්න</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>එය සුරැකීමට මෙම පෙනුම නම් කරන්න</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>සියල්ල නිවා දමන්න</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>සරල නමුත් දියුණු Corestrap දෙබලක.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>ස්තූතියි, එරික්</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>ප්රධාන දායකයින්</value>
@@ -6113,14 +5340,8 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>ක්රියාකාරී</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>සේවාදායක ප්රමාණය</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>කතාබස් කරන්න</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>කතාබස්</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>ඔබගේ කතාබස් පූරණය කරමින්</value>
@@ -6133,9 +5354,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>නව Voidstrap යාවත්කාලීන සහ නිවේදන මෙහි පෙන්වනු ඇත</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>තවත් කියවන්න</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>කලින්</value>
@@ -6290,15 +5508,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>කෙටුම්පත</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>පැති තීරුවේ තවත් යටතේ සමූහගත කර ඇති අමතර පිටු.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>ක්‍රීඩා සැකසීම් තුළ Robloxගේම සංස්කරණය කරන්න.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Voidstrap පුවත්, යාවත්කාලීන සහ සංසද පළ කිරීම් කියවන්න.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>FFlags විශේෂාංග පිළිබඳ තොරතුරු සපයයි.</value>
   </data>
@@ -6319,9 +5528,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>නිකුත් කිරීම්, මූලාශ්‍ර සහ ගැටළු.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>උපස්ථය පිළිබඳ වාර්තාව</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>සිට අයදුම් කරන්න</value>
@@ -6358,15 +5564,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>CSV බාගන්න</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>අනුපිළිවෙල:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>පෙරහන:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>වම්:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>අත්දැකීම් සොයන්න</value>
@@ -6685,9 +5882,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>සජීවී තිරය ඇදගෙන යාමේ මාදිලිය</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>ඕනෑම උඩැතිරි කාඩ්පතක් ඔබගේ ක්‍රීඩා කවුළුව හරහා කෙලින්ම ඇදගෙන යන්න. Esc ඔබන්න හෝ අවසන් වූ විට Done ක්ලික් කරන්න.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>චුම්බක ස්නැප්</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>හරස්කඩ</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>ඩොක් පැනල්</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>ඩොක් තිර දාරය</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>සැසි ඩොක් ක්‍රීඩාවේ පහළින් හෝ ඉහළ සිට ලිස්සා යනවාද යන්න තෝරන්න.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>පහළ</value>
@@ -6841,9 +6029,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>මධ්ය පරතරය</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>රෙටිකල් වර්ණය</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>තිරස් මැද ඕෆ්සෙට්</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Crosshair නැවත මැදට ගන්න</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Frame Generation HUD පෙන්වන්න</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>ක්‍රීඩාවේ තත්‍ය කාලීන FPS, ජනනය කරන ලද රාමු සහ එන්ජින් දුරමිතිය පෙන්වයි.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>අභිරුචි HUD ස්ථානය භාවිතා කරන්න</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Frame Generation telemetry box තිරය මත ඕනෑම තැනක තැබීමට ඉඩ දෙයි.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>සැසි තටාකයෙන් විවෘත වන සෑම මෙවලම් කවුළුවක් සඳහාම සුරකින ලද ස්ථාන සහ පින් තත්ව කළමනාකරණය කරන්න.</value>
@@ -7231,9 +6404,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>අභිරුචි යතුරු පුවරුව WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>යතුරු ක්ලික් කිරීම් සඳහා අභිරුචි .wav ශ්‍රව්‍ය ගොනුවක් තෝරන්න</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>යතුරුපුවරු ශබ්ද පරිමාව</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>අභිරුචි මූසිකය WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>මූසික ක්ලික් කිරීම් සඳහා අභිරුචි .wav ශ්‍රව්‍ය ගොනුවක් තෝරන්න</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>මූසිකයේ ශබ්ද පරිමාව</value>
@@ -7291,12 +6458,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>යතුරු එබීම් අතිච්ඡාදනය සඳහා අභිරුචි තේමා සාදන්න, අභිරුචිකරණය කරන්න, සහ සංස්කරණය කරන්න.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>තේමාව සහ පෙනුම</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>සංදර්ශක සහ ශබ්ද විකල්ප</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>නව යතුරු පහර තේමාව</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>තේමා පාලන</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>අමු JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Raw JSONයොදන්න</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>වර්ණ සහ බුරුසු</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>යතුරු පසුබිම (පෙරනිමි)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>ප්රධාන පසුබිම (එබීම)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>යතුරු පෙළ වර්ණය (පෙරනිමිය)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>යතුරු පෙළ වර්ණය (එබීම)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS කවුන්ටර වර්ණය (පෙරනිමිය)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS කවුන්ටර වර්ණය (එබීම)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>යතුරු මායිම් වර්ණය</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>දිලිසෙන / උච්චාරණ වර්ණය</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>ජ්‍යාමිතිය සහ දිලිසීම</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>ජ්යාමිතිය</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>මායිම් ඝණකම</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>කෝනර් රේඩියස්</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>දිලිසෙන අරය</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>දිලිසෙන පාරාන්ධතාව</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>බලපෑම් සහ මුද්‍රණ ශිල්පය</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>පසුබිම් වීදුරු / ඇක්‍රිලික්</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>ස්කොෂ් පරිමාණය ඔබන්න</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>අකුරු පවුල</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>අකුරු බර</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>අන්තර්ක්‍රියාකාරී සජීවී පෙරදසුන</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>සජීවිකරණ සහ ශබ්දය පෙරදසුන් කිරීමට ඕනෑම යතුරක් ක්ලික් කරන්න හෝ පරීක්ෂණ අනුපිළිවෙල භාවිතා කරන්න</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>පරීක්ෂණ අනුපිළිවෙල</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>ආපසු හරවන්න</value>
@@ -7392,9 +6478,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>පද්ධති උච්චාරණය භාවිතා කරන්න</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>උච්චාරණය</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>තේමා නාමය හිස් විය නොහැක.</value>
@@ -7423,23 +6506,8 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>එම නම සහිත තේමාවක් දැනටමත් පවතී හෝ නම වලංගු නොවේ.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>අභිරුචි රූප</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>ප්රධාන පසුබිම රූපය</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>එබූ යතුරු රූපය</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>රූපය දිගු කිරීම</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>රූප පාරාන්ධතාව</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>ආකෘති කේතය</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>රූප ගොනුව එක් කරන්න</value>
@@ -7447,59 +6515,14 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>ෆෝල්ඩරය විවෘත කරන්න</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>ස්නිපට් ඇතුළු කරන්න</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>පැහැදිලියි</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>වලංගු JSON කේතය</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>වාක්‍ය ඛණ්ඩ දෝෂය</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>තේමා කේතය</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Keycap Customizer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>යතුරු කැප්</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Keycap රූපය</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>ඔබා ඇති Keycap රූපය</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>පළල</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>උස</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>කෝනර් රේඩියස්</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>අභිරුචි ලේබලය</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>ලේබලය සඟවන්න</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>භාෂාව</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>කේතය සාර්ථකව විග්‍රහ කරන ලදී</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>කේතයේ වාක්‍ය ඛණ්ඩ දෝෂයකි</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>කේතය යොදන්න</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 නිකුතුව!</value>
@@ -7521,42 +6544,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>දිගු තුළ විවෘත කරන්න</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>RTX ග්‍රැෆික් කාඩ්පත් මත NVIDIA DLSS භාවිත කරයි. පළමු බාගත කිරීම 170 MB පමණ වේ.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>DLSS ගොනු බාගත කිරීම, මෙය විනාඩියක් ගත විය හැක...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS ස්ථාපනය කර ඇත. එය ඊළඟ වතාවේ RiShade ආරම්භ වන විට පූරණය වේ.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS ඉවත් කරන ලදී.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS වෙනස් කළ නොහැක: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS හට NVIDIA RTX චිත්‍රක කාඩ්පතක් අවශ්‍යයි.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox ධාවන කාලය</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Voidstrap Linuxමත Roblox ධාවනය කරන්නේ කෙසේදැයි තෝරන්න. Roblox අනුවාද මෙනුවෙන් ඔබට ඕනෑම වේලාවක මාරු විය හැක.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober සහ Vinegar (නිර්දේශිත)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober Roblox හි Android අනුවාදය වාදනය කරන අතර Vinegar Roblox Studioධාවනය කරයි.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary Roblox සහ Roblox Studioහි macOS අනුවාද ධාවනය කරයි. එය අලුත් සහ තවමත් පර්යේෂණාත්මක ය.</value>
@@ -7710,14 +6697,8 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>සහාය ගොනුව නිර්මාණය කළ නොහැක: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>පුද්ගලික සේවාදායක</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>පුද්ගලික සේවාදායකයන්</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>ඔබට හිමි හෝ ආරාධනා කරන ලද සෑම පුද්ගලික සේවාදායකයක්ම ක්‍රීඩාව අනුව වර්ග කර ඇත.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>ඔබගේ පුද්ගලික සේවාදායකයන් පූරණය කරමින්</value>
@@ -7766,26 +6747,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>සේවාදායක: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI ගැඹුර ආකෘතිය</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>ගැඹුර ආකෘතිය බාගත කිරීම: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>ගැඹුර ආකෘතිය සූදානම්. එය ඊළඟ වතාවේ Roblox ආරම්භ වන විට භාවිතා වේ.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>ගැඹුර ආකෘතිය බාගත කළ නොහැක: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>RiShadeසඳහා RiDepth ක්‍රියාත්මක කරන්නද? එය Robloxසඳහා සාදන ලද AI ගැඹුර ආකෘතියක් වන අතර, අවට අවහිරතා, ක්ෂේත්‍රයේ ගැඹුර සහ පරාවර්තන වැනි ගැඹුර අවශ්‍ය වන බලපෑම්, එය සමඟ වඩා හොඳින් පෙනේ.
-
-එය {0} MB බාගත කරයි. ඔබ ප්රතික්ෂේප කරන්නේ නම්, ගොඩනඟන ලද ඇස්තමේන්තුව භාවිතා වේ. ඔබට මෙය පසුව RiShadeපිටුවෙන් වෙනස් කළ හැක.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>වඩාත් නිවැරදි ගැඹුර බලපෑම් සඳහා RiDepth භාවිතා කරයි. ඊළඟ වතාවේ Roblox ආරම්භ වන විට අදාළ වේ.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>ශබ්දය</value>
@@ -7961,9 +6922,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>ස්ටුඩියෝ ප්ලගීන|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>ප්ලගින වෙත ආපසු</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>නිර්මාපක වෙළඳසැලේ විවෘත කරන්න</value>
   </data>
@@ -7984,21 +6942,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>උපරිම කරන්න</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>පෙරසිටුවයි</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade පෙරසිටුවීම් ෆෝල්ඩරයේ පෙරසිටුවීම් කිසිවක් හමු නොවීය.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>පෙරසිටුව යොදන ලදී.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>පෙර සැකසුම සුරකින ලදී. එය ඊළඟ වතාවේ RiShade ආරම්භ වන විට අදාළ වේ.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>මෙම පෙරසිටුව තෝරාගත නොහැකි විය.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>ගිණුම් කළමනාකරණය</value>
@@ -8177,20 +7120,11 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>සිතියම් ස්ථාපනය කර නැත</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>උඩැතිරි යතුර</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>ඔබ ක්‍රීඩා කරන අතරතුර ReShade මෙනුව විවෘත කර වසා දමයි. කොටුව ක්ලික් කරන්න, ඉන්පසු යතුරක් ඔබන්න.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>යතුරක් ඔබන්න, Esc අවලංගු වේ</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} දැනටමත් වෙනත් යෙදුමක් විසින් භාවිතා කරයි.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>සුරකින ලදී, ReShade මෙනුව දැන් {0}සමඟ විවෘත වේ.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>ප්ලගිනය ප්‍රකාශ කරන්න</value>
@@ -8303,12 +7237,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>ප්‍රකාශනය අසාර්ථක විය: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"ඔබේ ඊර්ෂ්‍යාව පාලනය කිරීමෙන් වෙනත් කෙනෙකුගේ ආලෝකය ඔබේ ආලෝකය අඳුරු නොවන බව ඔබට වැටහේ."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>අයිකන මාරු කරන්න</value>
   </data>
@@ -8357,35 +7285,11 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>කළා</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>RiShade සුමටව ධාවනය කිරීමට ඔබේ චිත්‍රක කාඩ්පත දුර්වල වැඩිය. ඔබට ReShade කාර්ය සාධන මාදිලිය ක්‍රියාත්මක කිරීමට අවශ්‍යද? ප්‍රයෝග වේගයෙන් ක්‍රියාත්මක වන අතර, ReShade ආවරණයේදී ඔබට ඕනෑම වේලාවක එය අක්‍රිය කළ හැක.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>AI සම්බන්ධ කරන්න</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>MCP සඳහා සහය දක්වන ඕනෑම AI යෙදුමකට මෙය තථ්‍ය කාලීනව කියවීමට සහ සංස්කරණය කිරීමට ඉඩ දෙන්න</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Cursor, VS Code, Windsurf, හෝ LM Studio වැනි MCP සඳහා සහය දක්වන ඕනෑම AI යෙදුමක් සම්බන්ධ කරන්න, එවිට එයට Voidstrap සංස්කාරකයන් තථ්‍ය කාලීනව කියවා සංස්කරණය කළ හැක.
-
-මෙම සේවාදායකය ඔබගේ AI යෙදුමේ MCP සැකසීම් වෙත එක් කරන්න:
-
-{0}
-
-AI ක්‍රියා කරන අතරතුර Voidstrap සහ සංස්කාරකය විවෘතව තබා ගන්න. එහි වෙනස්කම් වහාම පෙරදසුනෙහි දිස්වන අතර එය සුරකින විට පමණක් තැටියට ලියා ඇත.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Cursor, VS Code, Windsurf, හෝ LM Studio වැනි MCP සඳහා සහය දක්වන ඕනෑම AI යෙදුමක් සම්බන්ධ කරන්න, එවිට එයට Voidstrap සංස්කාරකයන් තථ්‍ය කාලීනව කියවා සංස්කරණය කළ හැක.
-
-මෙම සේවාදායකය ඔබගේ AI යෙදුමේ MCP සැකසීම් වෙත එක් කරන්න (දැනටමත් ඔබගේ පසුරු පුවරුවට පිටපත් කර ඇත):
-
-{0}
-
- Voidstrap සහ AI ක්‍රියා කරන අතරතුර සංස්කාරකය විවෘතව තබන්න. එහි වෙනස්කම් වහාම පෙරදසුනෙහි දිස්වන අතර එය සුරකින විට පමණක් තැටියට ලියා ඇත.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>{0}වෙත සම්බන්ධ වන්න</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Voidstrapවෙත සම්බන්ධ විය යුතු AI යෙදුම තෝරන්න</value>
@@ -8598,9 +7502,6 @@ AI ක්‍රියා කරන අතරතුර Voidstrap සහ සංස
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>ස්ථාපිත මෝඩ්ස්</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>මෙම මාදිලිය ක්‍රියාත්මක නමුත් පූරණය නොවේ. පහත ගැටළු බලන්න.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>මෑත ගැටළු</value>
   </data>
@@ -8672,9 +7573,6 @@ AI ක්‍රියා කරන අතරතුර Voidstrap සහ සංස
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>සුරකින ලද {0}/{1} සහ නැවත පූරණය කළ මෝඩ්ස්.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>නොසුරකින ලද වෙනස්කම්</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>සක්‍රීය මාදිලියේ පැනල්</value>
@@ -8770,9 +7668,6 @@ AI ක්‍රියා කරන අතරතුර Voidstrap සහ සංස
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>ඔබගේ සෙවුමට ගැලපෙන මොඩ්ස් නැත.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>@{0}විසිනි</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>ස්ථාපනය කරන්න</value>
@@ -8939,9 +7834,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>එය සම්බන්ධ වන වෙබ් අඩවි</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>ගොනු</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>ක්රියාත්මක කරන්න</value>
   </data>
@@ -8957,104 +7849,8 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>ඔබගේ Roblox ගිණුම භාවිතා කරයි (කියවීමට පමණක්, ඔබගේ පිවිසුම කිසිදා නොදකියි)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap යෙදුම් කේතය</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>සෑම Voidstrap මූලාශ්‍ර ගොනුවක්ම</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Voidstrap කේතයේ සෑම ෆෝල්ඩරයක්ම සහ ගොනුවක්ම පිරික්සන්න. සංස්කරණ ඔබගේ Voidstrap දත්ත ෆෝල්ඩරය යටතේ පිටපතක් ලෙස සුරකිනු ලැබේ, ධාවනය වන යෙදුම කිසි විටෙක වෙනස් නොවන අතර සංස්කරණයකින් බිඳ වැටෙන්නේ නැත, සහ ඔබට ඒවා තැනීමට අවශ්‍ය වූ විට පිටපත් එකට නිර්යාත කෙරේ.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>ගොනු නම් සහ කේතය සොයන්න</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>සොයන්න</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>ගොනු පිරික්සන්න</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>සියල්ල අපනයනය කරන්න</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>ඔබ තෝරන ෆෝල්ඩරයකට ඔබේ සංස්කරණ සමඟ සම්පූර්ණ මූලාශ්‍ර ගස ලියන්න</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>පිටපත සුරකින්න</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>මුල් පිටපතට යළි පිහිටුවන්න</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>එය කියවීමට වම් පස ඇති ගොනුවක් තෝරන්න</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>මෙම ගොඩනැගීම මූලාශ්‍ර ලැයිස්තුව රැගෙන නොයයි, Voidstrap සම්පූර්ණ ගොඩනැගීමක් ධාවනය කර නැවත උත්සාහ කරන්න</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>මූලාශ්‍ර ලැයිස්තුව මෙම ගොඩනැගීමේ නොමැත</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>සංස්කරණය කළ පිටපත සුරකින ලදී</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Voidstrap කේතයෙන්{0} ගොනු, {1} සංස්කරණය කළ පිටපත් සුරකින ලදී</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>ගොනුව කියවිය නොහැක: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} අක්ෂර{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, මෙම ගොඩනැගීමෙන් මුල්</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, ඔබේ සංස්කරණය කළ පිටපත පෙන්වයි</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} සංස්කරණය කළ පිටපතක් ලෙස සුරකින ලදී, මෙම වෙනස ක්‍රියාත්මක කිරීමට නැවත ගොඩනැගීමක් අවශ්‍ය වේ</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>ධාවනය වන යෙදුම තමන්ගේම කේතය භාවිතා කරයි. ඔබගේ සංස්කරණය ක්‍රියාත්මක කිරීමට සියල්ල නිර්යාත කර නිර්යාත කළ ෆෝල්ඩරය ගොඩනඟන්න.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>මෙම ගොඩනැගීමෙන් {0} නැවත මුල් ගොනුවට යළි පිහිටුවන්නද?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>සෙවීමට අවම වශයෙන් අක්ෂර 2ක් ටයිප් කරන්න</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{1}සඳහා{0} ගැලපේ</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>සෙවුම ධාවනය කළ නොහැක: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Voidstrap මූලාශ්‍රය අපනයනය කිරීමට ෆෝල්ඩරයක් තෝරන්න</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>{0} ගොනු {1}වෙත අපනයනය කරන ලදී</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>අපනයනය කරන ලද {0} ගොනු. දැන් ෆෝල්ඩරය විවෘත කරන්නද?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>මූලාශ්‍රය නිර්යාත කළ නොහැක: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>ෆෝල්ඩරය විවෘත කළ නොහැක: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>පිටපත සුරැකිය නොහැක: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>යෙදුම් කේතය</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>යෙදුම තුළ ඇති සෑම Voidstrap මූලාශ්‍ර ගොනුවක්ම බ්‍රවුස් කර සංස්කරණය කරන්න</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>මෙම මෝඩය වෙනත් සක්‍රීය මෝඩ් ද ප්‍රතිස්ථාපනය කරන ගොනු ප්‍රතිස්ථාපනය කරයි:
@@ -9075,26 +7871,11 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap මෝඩ් කේතය</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>සෑම Voidstrap mod ගොනුවක්ම</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>ස්ථාපනය කර ඇති සෑම Voidstrap mod එකකම කේතය බ්‍රවුස් කර සංස්කරණය කරන්න. සුරකින ලද වෙනස්කම් වහාම මෝඩය නැවත පූරණය කරන්න.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{1} mods හරහා{0} ගොනු</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>තවමත් Voidstrap mods ස්ථාපනය කර නොමැත</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>මෝඩ කේතය</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>ඔබගේ Voidstrap mods හි කේතය බ්‍රවුස් කර සංස්කරණය කරන්න</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} සුරකින ලදි, දැන් මෝඩය නැවත පූරණය වේ</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>ගොනුව</value>
@@ -9220,9 +8001,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>වේග මීටරය ක්ලික් කරන්න</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>සජීවිකරණ දීප්තිය</value>
-  </data>
 
 <data name="Library.CreateShortcut" xml:space="preserve">
   <value>ඩෙස්ක්ටොප් කෙටිමගක් සාදන්න</value>
@@ -9238,9 +8016,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
 </data>
 <data name="Library.CopyGameLink" xml:space="preserve">
   <value>ක්‍රීඩා සබැඳිය පිටපත් කරන්න</value>
-</data>
-<data name="Library.Shortcut" xml:space="preserve">
-  <value>කෙටිමග</value>
 </data>
 <data name="Library.Manage" xml:space="preserve">
   <value>කළමනාකරණය</value>
@@ -9647,9 +8422,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>ඔබේ සේවාදායකයේ ක්‍රීඩකයින් කී දෙනෙක් සිටිනවාද යන්න ඔබේ Discord පැතිකඩෙහි පෙන්වයි.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>වයනය, ශබ්ද, ආකෘති සහ වෙනත් ක්‍රීඩා ගොනු ඔබේම ගොනු වලින් ප්‍රතිස්ථාපනය කරන්න.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>ZIP ආයාත කරන්න</value>
   </data>
@@ -9658,9 +8430,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>මොඩ් එකක් එක් කරන්න, නැතහොත් content, ExtraContent හෝ PlatformContent ෆෝල්ඩර සහිත එකක් ආයාත කරන්න.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>ලැයිස්තුවේ ඉහළ ඇති මොඩ් වලට ප්‍රමුඛතාව ලැබේ. පිළිවෙළ වෙනස් කිරීමට මොඩ් එක අදින්න.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>අදාළ වේ</value>
@@ -10075,12 +8844,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>සෙල්ලම් කරන්න හෝ විරාම කරන්න</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>විවෘත කරන විට ක්‍රීඩා පුවත් පෙන්වන්න</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>උඩැතිරිය විවෘත වූ විට ක්‍රීඩා පුවත් පුවරුව ස්වයංක්‍රීයව විවෘත කරයි.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>සංගීත දූපත</value>
   </data>
@@ -10320,9 +9083,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Roblox වැසූ පසු Voidstrap නැවත විවෘත කරන්න</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Roblox වැසූ විට Voidstrap පිටවීම වෙනුවට මුල් පිටුවට නැවත පැමිණේ.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL බලපත්‍රය 3.0</value>
@@ -10666,30 +9426,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>ඒකාබද්ධ කිරීම්</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>අසමගිය පොහොසත් පැමිණීම</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Discord හි ඔබගේ Roblox ක්‍රියාකාරකම් පෙන්වන්න. කිසිවිටෙක අසමගිය වෙත පුරනය නොවන්න.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>අත්දැකීම් නාමය පෙන්වන්න</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>ඔබගේ තත්ත්‍වයේ වත්මන් අත්දැකීම පෙන්වන්න.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>ගත වූ කාලය පෙන්වන්න</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>සැසිය කොපමණ කාලයක් ක්‍රියාත්මක වේද යන්න පෙන්වන්න.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Join බොත්තම</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>ඔබේ වත්මන් අත්දැකීමට මිතුරන්ට එක්වීමට ඉඩ දෙන්න.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion සහාය</value>
   </data>
@@ -10788,9 +9524,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>වහාම</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Android Roblox සේවාලාභියා Linux x86_64 සහ ARM64 Mocktail හරහා ධාවනය කරයි</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap මෙම ස්ථානයට ස්ථාපනය කිරීම අවසන් කළ නොහැකි විය.{0}
@@ -11251,11 +9984,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade, Roblox shader ස්පර්ශ නොකර Mocktail මත තම Vulkan shader නල මාර්ගය භාවිත කරයි. Sober සඳහා සහාය නැත.
-
-RiShade සබල කරන්නද?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade නිල ReShade, Roblox මත උඩැතිරියක් ලෙස ධාවනය කරයි. එය කිසිවිටෙක Roblox සේවාලාභියට කිසිවක් ඇතුළු නොකරයි.
 
 RiShade සබල කරන්නද?</value>
   </data>
@@ -11868,9 +10596,6 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>{0:MMM d, yyyy} මත අගුලු හරින ලදී</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>තවද අපට ඔබේ මිතුරන් අමතක කළ නොහැක: ඔබ එක් වූ අය සහ ඔබ සමඟ එක් වූ අය.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ඔබේ රොබ්ලොක්ස්</value>
   </data>
@@ -11879,12 +10604,6 @@ RiShade සබල කරන්නද?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>ඔවුන්ව අගය කරන්න. ඔවුන් සමඟ සාදයක් පවත්වන්න. හිස ඔසවන්නේ නැතිව ඔවුන් හා එක්වන්න.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>පැත්තකි</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>මිතුරන් දෙදෙනෙකු පමණක් උපරිම කණ්ඩායම් වැඩ අත්විඳිති.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>{0} වාදනය කරමින්</value>
@@ -11903,12 +10622,6 @@ RiShade සබල කරන්නද?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} පණිවිඩ</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} කතාබස්</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} කතාබස්</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>අවතාර් ස්ටයිල්</value>

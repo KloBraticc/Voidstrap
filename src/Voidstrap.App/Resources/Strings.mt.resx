@@ -125,17 +125,8 @@
 
 Windows se jgħidlek biex tikkonferma li tħassar iċ-ċertifikat li jmiss. Ikklikkja Iva biex tlesti t-tindif sabiexRoblox jibqa' jaħdem b'mod normali.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap ma setax jaġġorna awtomatikament għall-verżjoni {0}. Jekk jogħġbok aġġornaha manwalment billi tniżżlu u tħaddem mill-websajt.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox bħalissa qed jaħdem, u t-tnedija ta' istanza oħra tagħlaqha. Int żgur li trid tkompli tniedi?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox jista' jkun waqa' bħalissa. Ara {0} għal aktar informazzjoni.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Ma setgħetx issir konnessjoni, li x'aktarx tindika konnessjoni tal-internet fqira jew blokk tal-firewall. Jekk il-konnessjoni tiegħek hija tajba, jekk jogħġbok kun żgur li l-antivirus tiegħek mhux qed jimblokka Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>L-ewwel trid tinstalla Voidstrap qabel ma tiddiżinstalla.</value>
@@ -152,21 +143,9 @@ Windows se jgħidlek biex tikkonferma li tħassar iċ-ċertifikat li jmiss. Ikkl
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Konnessjoni ma' Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Jinstalla {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Jinstallaw WebView2, jekk jogħġbok stenna...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Nibda {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Taġġorna {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Ikseb l-aħħar Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Nistennew każijiet oħra...</value>
@@ -186,14 +165,8 @@ Windows se jgħidlek biex tikkonferma li tħassar iċ-ċertifikat li jmiss. Ikkl
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Blank</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Mexxi fuq logħba speċifika</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ID tal-logħba</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Agħlaq awtomatikament meta tagħlaq il-logħba</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Sempliċi</value>
@@ -218,9 +191,6 @@ Windows se jgħidlek biex tikkonferma li tħassar iċ-ċertifikat li jmiss. Ikkl
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Il-verżjoni{0} {1} m'għadhiex appoġġjata</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Il-verżjoni{0} {1} mhix rikonoxxuta</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} ma jistax ikollu wild ta' {1}</value>
@@ -337,9 +307,6 @@ Windows se jgħidlek biex tikkonferma li tħassar iċ-ċertifikat li jmiss. Ikkl
     <value>Naqas milli twaqqaf bootstrapper personalizzat: {0}.
  Default għal Fluwt.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Ebda tema tad-dwana magħżula.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Semmi mill-ġdid</value>
   </data>
@@ -399,9 +366,6 @@ Windows se jgħidlek biex tikkonferma li tħassar iċ-ċertifikat li jmiss. Ikkl
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Iftaħ il-fajl tal-ġurnal</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Mixxellanji</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Isem</value>
   </data>
@@ -448,10 +412,6 @@ Windows se jgħidlek biex tikkonferma li tħassar iċ-ċertifikat li jmiss. Ikkl
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Post</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Post: {0}
-Ikklikkja għal aktar informazzjoni</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Konness ma' server pubbliku</value>
   </data>
@@ -467,23 +427,11 @@ Ikklikkja għal aktar informazzjoni</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Poġġi {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Poġġi {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Servers{0} skennjati</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Aġġorna</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Tagħbija aktar servers</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Aħbi s-servers sħaħ</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Fittex belt, pajjiż jew ID tas-server</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Ħafna plejers</value>
@@ -496,9 +444,6 @@ Ikklikkja għal aktar informazzjoni</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Ingħaqad</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Kurrenti</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Tagħbija ta' servers pubbliċi</value>
@@ -524,29 +469,8 @@ Ikklikkja għal aktar informazzjoni</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>plejers{0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Mhux magħruf</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>L-aħjar logħba</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>L-aħjar logħba</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Imblukkat</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Dwar {0} ms mingħandek</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Jinsabu servers {0} s'issa</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} tas-servers {1} li jinsabu</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Nimxu lejn {0}</value>
@@ -590,9 +514,6 @@ Ikklikkja għal aktar informazzjoni</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Inti hawn</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Brawżer tal-logħob</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Kompli</value>
   </data>
@@ -601,9 +522,6 @@ Ikklikkja għal aktar informazzjoni</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Fittex</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Fittex logħob Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Logħob tat-tagħbija</value>
@@ -614,20 +532,11 @@ Ikklikkja għal aktar informazzjoni</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>L-ebda logħob favorit ma ġie salvat</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Fittex logħba Roblox bl-isem</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>L-ebda logħob ma nstab għal {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Ma setgħetx tagħbija logħob</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} playing</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Ingħaqad</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Żid Fast Flag</value>
@@ -856,17 +765,11 @@ Tixtieq taġġorna l-verżjoni installata bħalissa tiegħek?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap diġà qed jaħdem</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Tista 'tagħmilha tidher differenti, retro, jew saħansitra bħal Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Ikkonfigura għażliet varji personalizzabbli oħra.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Personalizzazzjoni</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Għandu jkun fajl .ico b'ħafna daqsijiet b'daqsijiet 16px sa 128px. Issettja l-Ikona bħala 'Custom' biex tużaha.</value>
@@ -891,12 +794,6 @@ Tixtieq taġġorna l-verżjoni installata bħalissa tiegħek?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Ikona</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Preview</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Agħżel kif għandha tidher. It-tema skura ma tapplikax għal Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Stil</value>
@@ -925,9 +822,6 @@ Tixtieq taġġorna l-verżjoni installata bħalissa tiegħek?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Forza Roblox installazzjoni mill-ġdid</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Żid ġdid</value>
   </data>
@@ -936,13 +830,6 @@ Tixtieq taġġorna l-verżjoni installata bħalissa tiegħek?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Lura</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>L-użu ħażin ta 'dan jista' jwassal għal instabbiltà jew affarijiet mhux mistennija jiġri.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Uża b'kawtela.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Xi wħud mill-bnadar li qed tipprova timporta diġà għandhom valuri stabbiliti. Tixtieq tissostitwixxi l-valuri attwali tagħhom ma' dawk definiti fl-importazzjoni?
@@ -954,14 +841,8 @@ Hemm definizzjonijiet tal-bandiera {0} konfliġġenti:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Ħassar magħżula</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Immaniġġja l- Fast Flagstiegħek. Ikklikkja darbtejn kolonna biex teditja.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Esportazzjoni JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>L-iskrizzjoni għal '{0}' mhix valida peress li l-isem jista' jkun fih biss ittri, numri, u tikketti ta' taħt</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>L- JSON li daħħalt ma jidhirx li hu validu. Jekk jogħġbok iċċekkjaha u erġa' pprova.
@@ -970,25 +851,14 @@ Aktar informazzjoni:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>L-entrata għal '{0}' mhix valida peress li l-isem irid jibda b'FFlag, DFInt, eċċ</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Ikkopjati fil-clipboard.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Jidher li qed timporta konfigurazzjoni kbira ħafna. Għandek tkun qed timporta biss konfigurazzjonijiet li tifhem bis-sħiħ. Twaħħalx bl-addoċċ f'konfigurazzjonijiet magħmula minn nies oħra. Jekk tkompli, probabbli ħafna tispiċċa bi kwistjonijiet ta 'stabbiltà u tiltaqa' ma 'bidliet mhux mistennija.
-
-Żgur li trid tkompli?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Fittex</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Uri bnadar issettjati minn qabel</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>EditurFast Flag</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Mur lura</value>
@@ -1007,46 +877,11 @@ Tużax dan biex timporta "listi ta' bnadar" kbar magħmula minn nies oħra li jw
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Ikkontrolla kif il-parametri u l-karatteristiċi speċifiċi tal-magna Roblox huma kkonfigurati.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Immaniġġja l- Fast Flagstiegħek. Uża b'kawtela.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Tgħallem aktar dwar Fast Flags, x'jagħmlu dawn il-presets, u kif tużahom.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D fullscreen esklussiv bl-użu ta' Alt+Enter huwa attivat b'mod awtomatiku.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Verżjoni preferuta tal-menu tal-ħarba</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox inaqqas il-kwalità tar-rendi tiegħek skont kif id-displej tiegħek jiġi skalat f' Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Ippreserva l-kwalità tar-rendi bi skalar tal-wiri</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Issettja għal 0 għall-inadempjenzi jekk trid tuża l-framerate unlocker nattiv ta' Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Framerate limitu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Toggled ma [shortcuts tat-tastiera]({0}). Input id ta' grupp li int fih.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Ħabi GUIs</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Wieħed magħżul se jkun forza attivat fil-logħob kollu. [Oqgħod attent, jista' jikkawża problemi ta' dawl!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Teknoloġija tad-dawl preferuta</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Modalità ta' rendering</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Jekk tagħżel 'Le' tinjora din it-twissija u tkompli l-installazzjoni.</value>
     <value>Ara l-informazzjoni dwar il-ġestjoni u l-ħolqien ta' mods.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Agħżel font...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Id-daqs tat-tipa jista 'jiġi aġġustat fit-tab tal-Settings tal-Magna.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Il-fajl li għażilt ma jidhirx li huwa fajl tat-tipa validu.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Neħħi font applikata</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Uża font tad-dwana</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Immaniġġja mods Roblox personalizzati hawn.</value>
   </data>
@@ -1249,26 +1069,11 @@ Xi test jista' ma jiġix tradott fil-lingwa preferuta.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Ittraduċi l-interface Voidstrap kollu fi kwalunkwe lingwa. L-ewwel jintużaw traduzzjonijiet indiġeni, u t-test li jifdal jiġi tradott dirett.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Ittraduċi awtomatikament id Discord RPCs</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Ittraduċi awtomatikament it-test Discord Rich Presence billi tuża l-lingwa magħżula.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Ħalli l-użu ta' lingwi Roblox mhux appoġġjati</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Japplika biss għal-logħob imnedija mill-websajt Roblox .</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + UI Ġdida)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Rendering u Grafika</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Interface tal-Utent u Layout</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Ħalli Voidstrap jimmaniġġja Fast Flags</value>
@@ -1278,15 +1083,6 @@ Xi test jista' ma jiġix tradott fil-lingwa preferuta.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Kwalità anti-aliasing (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Iddiżattiva l-effetti ta 'wara l-ipproċessar</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Itfi it-titolu fuq l-iskrin sħiħ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Jwaqqafha milli turi kull meta ċċaqlaq il-maws fil-quċċata tal-iskrin.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Kwalità tat-tessut</value>
@@ -1303,41 +1099,12 @@ Xi test jista' ma jiġix tradott fil-lingwa preferuta.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Livell 3 (l-ogħla)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Iddiżattiva l-dellijiet tal-plejers</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Daqs tat-tipa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Valur default huwa 1. Aġġusta jekk tuża font personalizzat.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Iddiżattiva nisġa tat-terren</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Iddiżattiva l-moviment tal-ħaxix</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap ma jistax tniżżel Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox ma jistax jitniżżel f'dan il-ħin. Jekk jogħġbok aqra l-paġna ta' għajnuna li ġejja għal aktar informazzjoni: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Importa mill-fajl</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>FajlsJSON, TXT, u Markdown</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>L-entrata għal '{0}' mhix valida peress li l-valur għandu jkun boolean (jew 'Veru' jew 'Falz')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>L-entrata għal '{0}' mhix valida peress li l-valur għandu jkun numru</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>L-ebda log file mhu se jinkiteb għal din it-tnedija minħabba li Voidstrap ma jistax jikteb fil-folder f''{0}'</value>
@@ -1350,9 +1117,6 @@ Xi test jista' ma jiġix tradott fil-lingwa preferuta.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Default tas-Sistema</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>L-entrata għal '{0}' mhix valida peress li l-filtru tal-post mhuwiex ifformattjat b'mod korrett.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap Installatur</value>
@@ -1378,12 +1142,6 @@ Xi test jista' ma jiġix tradott fil-lingwa preferuta.</value>
 
 Dan il-proċess ta' installazzjoni se jkun rapidu u sempliċi, u tkun tista' tikkonfigura kwalunkwe mill-issettjar ta' Voidstrapwara l-installazzjoni.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Jekk jogħġbok ikklikkja 'Li jmiss' biex tkompli.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Qed tipprova tinstalla l-verżjoni {0} ta' Voidstrap, iżda l-aħħar verżjoni disponibbli hija {1}. Tixtieq tniżżlu?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Agħżel fejn tinstalla</value>
@@ -1444,18 +1202,6 @@ Kwalunkwe ħaġa li hija msakkra jew qed tintuża se titnaddaf awtomatikament la
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Tnedija Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Ikkonfigura s-settings</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Jkollok kwistjoni?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Ara l-Wiki għall-għajnuna</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Bħalissa m'għandekx ir-runtime WebView2 installat. Xi karatteristiċi Roblox ma jaħdmux sew mingħajrha, bħall-app tad-desktop. Tixtieq tniżżlu issa?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap ma setax joħloq shortcuts għad-Desktop u l-menu Start. Ipprova oħloqhom aktar tard permezz tas-settings.</value>
   </data>
@@ -1464,9 +1210,6 @@ Kwalunkwe ħaġa li hija msakkra jew qed tintuża se titnaddaf awtomatikament la
 
 Jekk le, allura jekk jogħġbok irrapporta din l-eċċezzjoni lill-manutenzjoni ta 'din il-furketta. Tirrapportax dan lill-kwistjonijiet GitHub ta'Voidstrap , peress li din hija bini mhux uffiċjali.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Dawn huma shortcuts ġenerali li jġibu menu ta 'tnedija b'għażla multipla. Shortcuts għal funzjonijiet speċifiċi jistgħu jinħolqu aktar tard fis-settings.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Ikkonfigura kif Voidstrap jista 'jiġi mniedi faċilment.</value>
@@ -1508,9 +1251,6 @@ Jekk le, allura jekk jogħġbok irrapporta din l-eċċezzjoni lill-manutenzjoni 
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Tradutturi</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Għandek bidliet mhux salvati. Int żgur li trid tagħlaq mingħajr ma ssalva?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Il-verżjoni ta' Voidstrap li nediet hija eqdem mill-verżjoni li għandek installat bħalissa.
 Jistgħu jseħħu kwistjonijiet u s-settings tiegħek jistgħu jinbidlu. Installazzjoni mill-ġdid hija rakkomandata.
@@ -1518,14 +1258,6 @@ Jistgħu jseħħu kwistjonijiet u s-settings tiegħek jistgħu jinbidlu. Install
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox naqas milli jniedi.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox ġġarraf.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Għal informazzjoni dwar għaliex dan jista’ jkun qed jiġri u kif dan jista’ jiġi solvut, jekk jogħġbok aqra [dan l-artikolu ta’ għajnuna]({0}).
-
-Iċċekkja jekk Roblox jaħdem ma [il-lanċjar oriġinali]({1}). Jekk le, allura din mhix kwistjoni Voidstrap . Jekk hekk, imbagħad irreferi għall-artiklu tal-għajnuna.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Ma setgħetx tagħbija data minħabba żball tan-netwerk.</value>
@@ -1536,39 +1268,17 @@ Iċċekkja jekk Roblox jaħdem ma [il-lanċjar oriġinali]({1}). Jekk le, allura
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>PartitarjiVoidstrap</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Dawn huma n-nies li appoġġjaw Voidstrap permezz ta' Ko-fi. Grazzi kbira lil kulħadd hawn!
-Kull persuna hawnhekk hija kklassifikata skond il-wegħda ġenerali tagħha.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Is-Settings tiegħek ma setgħux jitgħabbew. Ġew reset għall-konfigurazzjoni default.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Fast Flags tiegħek ma setax jitgħabba. Ġew reset għall-konfigurazzjoni default.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Storja tal-logħob</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Erġa' ingħaqad</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Il-logħba attwali tiegħek mhux se turi fuq il-preżenza tiegħek Discord minħabba li seħħ żball meta tgħabbi l-informazzjoni tal-logħba.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>L-aħħar 5 ijiem tal-istorja tal-logħob tiegħek. Xi servers jistgħu ma jibqgħux disponibbli.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Il-post tas-server ma setax jiġi mistoqsi. Inti tista 'tgħaqqad il-logħob malajr wisq.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Jekk jogħġbok erġa' pprova aktar tard.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Għal din it-tnedija, Roblox mhux se jiġi ċċekkjat għal titjib, u bidliet fil-mods mhux se jiġu applikati.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Minħabba li Roblox jeħtieġ li jiġi installat jew aġġornat, Voidstrap ma jistax ikompli.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap ġie installat f'dan il-post qabel u għadu preżenti, madankollu l-installatur ma jistax jissostitwixxi l-eżekutibbli l-antik. 
@@ -1611,24 +1321,6 @@ Jekk jogħġbok manwalment ħassar Voidstrap.exe mill-post tal-installazzjoni je
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap ma jistax jikteb lir-Reġistru Windows . Antivirus x'aktarx jinterferixxi u jikkawża problemi. Jekk jogħġbok iċċekkja biex tiżgura li m'hemm xejn li jirrestrinġi l-operat ta'Voidstrap .</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Kull xahar</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Ta’ darba</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Ikkonfigura l-għażliet relatati mal-imġieba ta' Voidstrapinnifsu.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Ippermetti li tintbagħat l-analiżi lil Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Huwa anonimu u xejn ħażin, wegħda. Għal għarfien dwar dak li jiġbor Voidstrap u għaliex, ara l-[politika ta' privatezza] ta' Voidstrap ({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analytics</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Irrisettja kollox għall-inadempjenzi</value>
   </data>
@@ -1653,10 +1345,6 @@ Tixtieq li tippermetti l-mod tat-test?</value>
     <value>Installa</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Ingħaqad mas-server tad-discord tagħna</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Ikoni</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Tixtieq li tippermetti l-mod tat-test?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Backups tal-Bandiera Mgħaġġla</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Issejvja u tagħbija backups veloċi tal-bandiera.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>EditurFast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Issejvja l-bnadar attwali</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag Backups</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Tagħbija</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Jikkanċella l-upgrade Roblox .</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Appoġġ Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Għall-aħjar prestazzjoni, hija meħtieġa karta grafika appoġġjata.
-Din il-karatteristika hija essenzjali biex ix-shaders jiffunzjonaw sew.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kanal</value>
@@ -1707,12 +1373,6 @@ Din il-karatteristika hija essenzjali biex ix-shaders jiffunzjonaw sew.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Custom</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap ipprova jaġġorna Roblox iżda ma jistax għax il-fajls ta' Roblox għadhom qed jintużaw.
-
-Jekk jogħġbok agħlaq kwalunkwe applikazzjoni li tista' tkun qed tuża l-fajls ta' Roblox , u tniedi mill-ġdid.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Arkivju Zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Jekk jogħġbok agħlaq kwalunkwe applikazzjoni li tista' tkun qed tuża l-fajls
     <value>Esportazzjoni</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Esportazzjoni tad-dejta dijanjostika</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Iġbor informazzjoni li tista' tittella' onlajn biex issolvi problema li qed ikollok.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>konfigurazzjoniVoidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Voidstrap zkuk kollha</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Xi ħaġa x'aktarx tipprevjeni lil Voidstrap milli jikkonnettja mal-internet.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Il-konnessjoni skadiet, li jista 'jindika konnessjoni tal-internet fqira jew blokk tal-firewall.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Ibdel is-settings tal-iskjerament u l-installazzjoni għal Roblox &amp; Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Kanal</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Agħżel kanal ta 'skjerament. Tibdilx sakemm ma tkunx taf x'qed tagħmel.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Verżjoni</value>
@@ -1756,146 +1390,14 @@ Jekk jogħġbok agħlaq kwalunkwe applikazzjoni li tista' tkun qed tuża l-fajls
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox titjib</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Meta l-klijent Roblox ikun diżattivat mhux se jaġġorna għal verżjoni aktar ġdida.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Tniżżil</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Status tat-tniżżil ta' Bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Ibdel is-sekwenza tat-tniżżil. {0} huwa l-isem tal-pakkett, {1} huwa d-daqs tal-pakketti mniżżel u {2} huwa d-daqs totali tal-pakketti.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Iddiżattiva telemetrija Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Innota li dan iwaqqaf biss ftit mit-telemetrija Roblox .</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Preload</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Preloads Ħafna Textures u Fonts (Twissija: Jista 'jżid il-Ħin tat-Tagħbija!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Ħwejjeġ b'saffi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Ipprevjeni l-ilbies b'saffi milli jirrendi fuq l-avatars ta 'plejers oħra.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Jattiva l-aċċess bikri ta' roblox DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetrija</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Preload</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>B'saffi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Meta tkun diżattivata Roblox se juża bar ta 'fuq qodma.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Ċara FFlags Kurrenti</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Dan il-kanal huwa skadut, u x'aktarx m'għadux jiġi aġġornat. Jekk jogħġbok uża kanal ieħor.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Il-kanal li qiegħed fuqu bħalissa ({0}) huwa skadut, u jidher li m'għadux qed jirċievi aġġornamenti.\n
-Tixtieq taqleb għall-kanal default ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Azzjoni awtomatika tal-bidla tal-kanal</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox jew Voidstrap jistgħu jippruvaw ibiddlu l-kanal preferut tiegħek.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Ibdel awtomatikament</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Dejjem fil-pront</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Qatt tbiddel</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Debug</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Menu Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Debloat menu Roblox b'toggles personalizzati</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Skjerament</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>Toggle VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Buttuna ta' feedback</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Selettur tal-lingwa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>buttuna Haptics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Framerate għatu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Traduzzjoni taċ-chat</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Jippermetti li tiddiżattiva t-toggle tal-modalità VR.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Jaħbi l-buttuna biex tibgħat feedback dwar il-kwalità tat-traduzzjoni.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Jiddiżattiva l-karatteristiċi ta 'feedback haptic, bħal vibrazzjonijiet għall-kontrolluri.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox qed jipprova jissettja l-kanal tiegħek għal {0}, madankollu l-kanal preferut attwali tiegħek huwa {1}.
-
-Tixtieq taqleb il-kanal preferut tiegħek għal {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Tneħħi presets FPS mill-menu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Jippermetti lill-plejers jiskonnettjaw it-traduzzjoni tal-interface.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Jiddiżattiva t-traduzzjoni awtomatika tal-messaġġi taċ-chat.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Stat tal-bandiera</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Uri l-valuri tal-bnadar speċifikati waqt ir-runtime. Kull bandiera hija separata bil-virgola.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
@@ -1921,20 +1423,8 @@ Tixtieq taqleb il-kanal preferut tiegħek għal {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Ħin</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Verżjoni hash</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Ġiegħel lil Voidstrap tniżżel il-verżjoni minn hash speċifiku. Jekk jogħġbok tibdelx jekk m'għandekx idea x'jagħmel dan.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Ħlief u Tnedija</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Tkissir tal-ping</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Tibgħat informazzjoni ping dettaljata lill-console Roblox .</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>It-tnedija falla minħabba klijent nieqes.
@@ -1943,26 +1433,8 @@ Jekk jogħġbok abilita l-aġġornamenti Roblox .</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Zkuk tal-plejers</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Il-kanal speċifikat jew ma jeżistix jew huwa privat</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Il-kanal li qed fuq bħalissa ({0}) issa ġie ristrett mill-użu pubbliku. Issa tkun fuq il-kanal default ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Qed niġbru l-aħħar informazzjoni dwar l-iskjerament, jekk jogħġbok stenna...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Messaġġ</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Reġistri tal-messaġġi</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Juri messaġġi mibgħuta reċentement mill-plejers.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>L-appoġġ Bloxshade huwa meħtieġ għal shaders.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Grazzi talli użajt Bloxshade ma ' Voidstrap</value>
@@ -1991,12 +1463,6 @@ Jekk jogħġbok abilita l-aġġornamenti Roblox .</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>L-aħħar aġġornamenti u avviżi</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Tagħbija aħbarijiet...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Dettalji tal-Aħbarijiet</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Jekk jogħġbok abilita l-aġġornamenti Roblox .</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>B'diżabilità</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Uża default Sober tħalli setting taħt il-kontroll ta' Sober . It-tneħħija ta' override terġa' ddaħħal il-valur li Voidstrap sostna.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Lesti l-ewwel ġirja ta' Soberqabel issettja l-overrides, imbagħad agħlaq Soberqabel ma tibdelhom. Il-bidliet salvati japplikaw il-ħin li jmiss li jibda Sober.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessjoni u attività</value>
@@ -2038,18 +1498,6 @@ Jekk jogħġbok abilita l-aġġornamenti Roblox .</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Jagħlaq Sober wara li tħalli esperjenza.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Ħalli Sober jippubblika l-attività tal-logħob permezz ta' Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord buttuna jingħaqdu</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Ħalli Sober jinkludi buttuna jingħaqdu f' Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Integrazzjoni GameMode</value>
@@ -2083,12 +1531,6 @@ Jekk jogħġbok abilita l-aġġornamenti Roblox .</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Prestazzjoni</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Indikatur tal-post tas-server</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Juri l-indikatur tal-post tas-server ta' Soberwaqt il-logħob.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Modalità touch</value>
@@ -2171,9 +1613,6 @@ Jekk jogħġbok abilita l-aġġornamenti Roblox .</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Neħħi l-isfond</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Agħżel it-tema użata f'kull tieqa Voidstrap .</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Ippersonalizza</value>
   </data>
@@ -2253,9 +1692,6 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Irrestawra</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Aġġorna</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Qari tal-adapters tan-netwerk Windows ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Uża isem ta' shortcut validu mingħajr slashes jew ismijiet ta' fajls riżervati.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Shortcut b'dan l-isem diġà teżisti. Agħżel isem differenti.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Agħżel ikona ta' shortcut</value>
@@ -2576,7 +2009,6 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Id-daqs tal-fajl tal-bandiera huwa invalidu</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Il-fajl tal-bandiera nbidel waqt li kien qed jinqara</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>L-input tal-bandiera huwa kbir wisq</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Bnadar {flags.Count} esportati għal {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Esportazzjoni Tlesti</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Żball fl-esportazzjoni tal-bnadar:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Żball ta' Esportazzjoni</value></data>
@@ -2655,12 +2087,6 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Mhux magħruf</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Online</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Offline</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Iċċekkjat: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Logħba</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Subpost</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Sib il-postijiet l-oħra f'din l-esperjenza.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Tagħbija subpostijiet</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Il-kreatur għandu jippermetti tingħaqad dirett. Xi subplaces jeħtieġu teleport fil-logħba.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Daħħal ID tal-Logħba biex tgħabbi s-subpostijiet tagħha awtomatikament.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Erġa' tiftaħ din it-tab biex terġa' tipprova.</value></data>
@@ -2825,12 +2250,6 @@ X'tixtieq tagħmel?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Taħt il-paġna</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Wirja virtwali 240 Hz</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Mirja l-iskrin prinċipali waqt li Roblox jaħdem u jirrestawrah meta Roblox jagħlaq. L-iskrin fiżiku jżomm il-limitu ta 'aġġornament tiegħu stess.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Lingwa Nattiva</value>
   </data>
@@ -2872,15 +2291,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Quddiem</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>HOME</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>LIBRERIJA</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>AĦBARIJIET</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Iċċekkja għal Aġġornamenti</value>
@@ -2998,9 +2408,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Agħżel dak li Save u Tnedija għandhom jibdew.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Aqbeż għal kwalunkwe paġna jew setting.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Fittex paġni u settings</value>
@@ -3431,9 +2838,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Tagħbija aktar</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Lura għall-pakketti mod</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>minn</value>
   </data>
@@ -3445,9 +2849,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Applika għal Mods Tiegħi</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Applika għal Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Applika għall-Fleasion</value>
@@ -3470,14 +2871,8 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Mods tiegħi</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Żid mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Aġġorna l-lista</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Iftaħ il-folder tal-librerija mod</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Fittex Mods...</value>
@@ -3485,23 +2880,14 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Żid il-Mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Aktar azzjonijiet mod</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Librerija Miftuħa</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>JEW</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Iddreggja mod biex tbiddel l-ordni tal-applikazzjoni</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Ippermetti jew iddiżattiva dan il-mod</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Ara dan il-pakkett mod</value>
@@ -3557,9 +2943,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Wiri</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Kulur tal-iskrin</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Saturazzjoni</value>
   </data>
@@ -3574,9 +2957,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Negattiv huwa aktar frisk, pożittiv huwa aktar sħun.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Lixxar u frejms</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Anti aliasing</value>
@@ -3617,15 +2997,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Recolors l-iskrin sabiex il-kuluri jkunu aktar faċli biex jinfirdu</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (aħmar/aħdar)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (aħmar/aħdar)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (blu/isfar)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Qawwa</value>
   </data>
@@ -3634,9 +3005,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Juri dak li jaraw in-nies bla kulur aktar milli jikkoreġuh.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Fl-għodda tal-logħob</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Arloġġ</value>
@@ -3968,12 +3336,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Nadif</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Kontrolli tar-riżorsi</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Skedar sikur u kontrolli tal-memorja għal Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU limitu</value>
   </data>
@@ -3985,12 +3347,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Ipprijoritizza Roblox waqt li tkun iffokata</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Sfond użu tar-riżorsi</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Żomm Roblox u Voidstrap eħfef meta ma jkunux attivi</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Naqqas ir-riżorsi meta Roblox ma jkunx iffukat</value>
@@ -4111,12 +3467,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Kif it-tieqa tal-logħba Roblox timla l-iskrin tiegħek</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Is-superpożizzjonijiet huma moħbija fi fullscreen esklussiv</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Il-cursor tal-maws Windows tiegħek u kull overlay huma moħbija</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Bżonnijiet XWayland fuq Linux</value>
@@ -4289,12 +3639,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Żid ma' Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Swiċċ tal-kont</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Oħloq, tagħmel backup, u aqleb il-kontijiet Roblox .</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Ara l-logħob li lgħabt dan l-aħħar.</value>
   </data>
@@ -4345,9 +3689,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Li tingħaqad ma' logħba mill-browser tiegħek tiftaħ Roblox direttament, u t-tnedija minn Voidstrap tagħlaqha ladarba jibda Roblox . Overlays u kull karatteristika oħra fil-logħba Voidstrap jieqfu jaħdmu.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Wiri u Riżoluzzjoni</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Identifika</value>
@@ -4736,9 +4077,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Irrestawra l-preferenzi kollha għal default.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Fajl tas-Settings</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Lock settings fajl</value>
   </data>
@@ -4903,30 +4241,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>L-aħħar Aħbarijiet Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Ara kull avviż Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Esplora l-aħbarijiet kollha</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Ġdid fuq il-Katalogu</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Ara kull oġġett ġdid fuq il-katalgu Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Ara aktar</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Tagħbija oġġetti ġodda tal-katalgu...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Ebda oġġett ġdid tal-katalgu bħalissa.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Limited</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Kompli Lagħab</value>
@@ -5141,48 +4455,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Post</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox Switcher tal-Kont</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Iffirmat bħala</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Żid dan il-kont</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Iffirma</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Fittex kontijiet salvati bl-isem, in-nota jew l-ID tal-utent</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Importazzjoni bil-cookie</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Importa kont mill-cookie .ROBLOSECURITY tiegħu</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Paste valur sħiħ .ROBLOSECURITY, Paste biss cookies li inti stess.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|TWISSIJA: TAQSIM DAN...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>KURRENTI</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Żid nota</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Aqleb</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Ikkopja l-ID tal-utent</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Neħħi l-kont salvat</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Editur miftuħ</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Editja fi programm ieħor. Iffrankar hemm jaġġorna din it-tieqa.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Llanċjar</value>
   </data>
@@ -5501,17 +4770,11 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>KLASTRAZZJONI</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Ġeneru</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Max plejers</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Żjarat</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Maħluq</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Aġġornat</value>
@@ -5584,9 +4847,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Tniedi logħba issa jew oħloq shortcut tad-desktop li jista' jerġa' jintuża</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Destinazzjoni</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Uża l-ID tal-post mil-logħba Roblox URL.</value>
@@ -5819,9 +5079,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Fittex bl-isem tal-logħba, il-kreatur jew l-ID tal-post...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Downloads</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Installat</value>
   </data>
@@ -5846,9 +5103,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Addons</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, miftuħa fl-Estensjonijiet</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, miftuħa fl-Estensjonijiet</value>
   </data>
@@ -5866,33 +5120,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Ivverifika l-fajls</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>presets tiegħi</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Importa ssettjat minn qabel</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Esportazzjoni dan issettjat minn qabel</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Importa a ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Ħassar issettjat minn qabel magħżul</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Semmi din id-dehra biex issalvaha</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Itfi kollox</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Furketta Corestrap sempliċi iżda avvanzata.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Grazzi, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Kontributuri Ewlenin</value>
@@ -6113,14 +5340,8 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Attiva</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Daqs tas-Server</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Chat</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Chats</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Tagħbija ċ-chats tiegħek</value>
@@ -6133,9 +5354,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Aġġornamenti u avviżi ġodda Voidstrap se jidhru hawn</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Aqra aktar</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Aktar kmieni</value>
@@ -6290,15 +5508,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Abbozz</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Paġni żejda miġbura taħt Aktar fil-sidebar.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Editja l-istess Robloxfis-settings tal-logħba.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Aqra Voidstrap aħbarijiet, aġġornamenti u postijiet fil-forum.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Jipprovdi informazzjoni dwar il-Karatteristiċi tal-FFlags.</value>
   </data>
@@ -6319,9 +5528,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Rilaxxi, sors u kwistjonijiet.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Rapport dwar il-backup</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Applika Minn</value>
@@ -6358,15 +5564,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Niżżel CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Issortja:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Iffiltra:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Xellug:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Fittex esperjenzi</value>
@@ -6685,9 +5882,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Modalità ta ġbid fuq l iskrin dirett</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Iddreggja kwalunkwe karta overlay direttament fuq it-tieqa tal-logħba tiegħek. Agħfas Esc jew ikklikkja Magħmul meta lest.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Snap manjetiku</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Crosshair</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Pannelli tal-Baċir</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Xifer tal-iskrin tal-baċir</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Agħżel jekk il-baċir tas-sessjoni tiżżerżaqx mill-qiegħ jew minn fuq tal-logħba.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Qiegħ</value>
@@ -6841,9 +6029,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Gap taċ-ċentru</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Kulur tar-retikulu</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Offset taċ-ċentru orizzontali</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Crosshair riċenti</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Uri Frame Ġenerazzjoni HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Juri FPSf'ħin reali, frames ġenerati, u telemetrija tal-magna fil-logħba.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Uża l-pożizzjoni HUD tad-dwana</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Jippermetti t-tqegħid tal-kaxxa tat-telemetrija Frame Generation kullimkien fuq l-iskrin.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Immaniġġja l-pożizzjonijiet salvati u l-istati tal-pin għal kull tieqa tal-għodda miftuħa mill-baċir tas-sessjoni.</value>
@@ -7231,9 +6404,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Tastiera personalizzata WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Agħżel fajl awdjo .wav tad-dwana għal klikks ewlenin</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Volum tal-ħoss tat-tastiera</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Maws personalizzat WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Agħżel fajl awdjo .wav tad-dwana għal klikks tal-maws</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Volum tal-ħoss tal-ġurdien</value>
@@ -7291,12 +6458,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Oħloq, ippersonalizza, u editja temi tad-dwana għall-overlay tat-tasti.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Tema u Dehra</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Għażliet tal-wiri u tal-ħoss</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Tema ġdida ta' Keystrokes</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Kontrolli tat-Tema</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>JSONmhux maħdum</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Applika Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Kuluri u Pniezel</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Sfond Ewlenin (Default)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Sfond Ewlenin (Ippressat)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Kulur tat-Test Ewlenin (Default)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Kulur tat-Test Ewlenin (Ippressat)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Kulur tal-Kontro CPS (Default)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Kulur tal-Kontro CPS (Ippressat)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Kulur tal-Fruntieri Ewlenin</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Kulur Glow / Aċċent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Ġeometrija &amp; Glow</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Ġeometrija</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Ħxuna tal-Fruntieri</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Raġġ tal-kantuniera</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Raġġ Glow</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Opaċità Glow</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Effetti u Tipografija</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Ħġieġ Sfond / Akriliku</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Agħfas Squash Scale</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Familja Font</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Piż tat-tipa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Preview Interattiv Live</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Ikklikkja kwalunkwe ċavetta jew uża s-Sekwenza tat-Test biex tipprevedi animazzjonijiet u ħoss</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Sekwenza tat-Test</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Aqleb lura</value>
@@ -7392,9 +6478,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Uża Sistema Aċċent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>AĊĊENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>L-isem tat-tema ma jistax ikun vojt.</value>
@@ -7423,23 +6506,8 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Tema b'dak l-isem diġà teżisti jew l-isem huwa invalidu.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Stampi tad-dwana</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Image Sfond Ewlenin</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Immaġni Ewlenin ippressat</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Immaġni Stretch</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Opaċità tal-Immaġni</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Kodiċi tal-Format</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Żid Fajl tal-Immaġni</value>
@@ -7447,59 +6515,14 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Iftaħ Folder</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Daħħal Snippet</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Ċara</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Kodiċi JSON validu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Żball tas-sintassi</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Kodiċi tat-Tema</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Keycap Customizer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Image Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Immaġni Keycap ippressat</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Wisa'</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Għoli</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Raġġ tal-kantuniera</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Tikketta tad-dwana</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Aħbi Tikketta</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Lingwa</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Kodiċi parsed b'suċċess</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Żball ta' sintassi fil-kodiċi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Applika Kodiċi</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 Rilaxx!</value>
@@ -7521,42 +6544,6 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Iftaħ fl-Estensjonijiet</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Juża NVIDIA DLSS fuq karti tal-grafika RTX. L-ewwel download huwa madwar 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Niżżel il-fajls DLSS, dan jista' jieħu minuta...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS huwa installat. Jitgħabbi l-ħin li jmiss jibda RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS tneħħa.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS ma setax jinbidel: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS jeħtieġ karta grafika NVIDIA RTX.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox runtime</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Agħżel kif Voidstrap jaħdem Roblox fuq Linux. Tista' taqleb fi kwalunkwe ħin mill-menu tal-verżjoni Roblox .</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober u Vinegar (rakkomandati)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober jilgħab il-verżjoni Android ta' Roblox u Vinegar imexxi Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary imexxi l-verżjonijiet macOS ta ' Roblox u Roblox Studio. Huwa ġdid u għadu sperimentali.</value>
@@ -7710,14 +6697,8 @@ Ibgħat dak il-fajl lil min qed jgħinek. Dettalji personali bħall-isem tal-ute
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Il-fajl ta' appoġġ ma setax jinħoloq: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>SERVERS PRIVATI</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Servers privati</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Kull server privat li inti stess jew ġejt mistieden għalih, magħżul skont il-logħba.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Tagħbija s-servers privati tiegħek</value>
@@ -7766,26 +6747,6 @@ Ibgħat dak il-fajl lil min qed jgħinek. Dettalji personali bħall-isem tal-ute
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Servers: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Mudell tal-fond AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Niżżel il-mudell tal-fond: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Il-mudell tal-fond huwa lest. Jintuża l-ħin li jmiss li jibda Roblox .</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Il-mudell tal-fond ma setax jitniżżel: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Ixgħel RiDepth għal RiShade? Huwa mudell ta 'fond AI magħmul għal Roblox, u l-effetti li jeħtieġu fond, bħall-okklużjoni ambjentali, il-fond tal-kamp u r-riflessjonijiet, jidhru ferm aħjar magħha.
-
-Jitniżżel {0} MB. Jekk tirrifjuta, tintuża l-istima mibnija. Tista' tibdel dan aktar tard fuq il-paġna RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Juża RiDepth għal effetti ta 'fond aktar preċiżi. Japplika l-ħin li jmiss li jibda Roblox .</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Ħoss</value>
@@ -7961,9 +6922,6 @@ Jitniżżel {0} MB. Jekk tirrifjuta, tintuża l-istima mibnija. Tista' tibdel da
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Plugins tal-istudjo|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Lura għall-plugins</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Iftaħ fuq il-Aħżen tal-Ħallieq</value>
   </data>
@@ -7984,21 +6942,6 @@ Jitniżżel {0} MB. Jekk tirrifjuta, tintuża l-istima mibnija. Tista' tibdel da
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Timmassimizza</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Issettjati minn qabel</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>L-ebda presets misjuba fil-fowlder tal-presets RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Issettjat minn qabel applikat.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Issettjat minn qabel salvat. Japplika l-ħin li jmiss li jibda RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Dan issettjat minn qabel ma setax jintgħażel.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Ġestjoni tal-kont</value>
@@ -8177,20 +7120,11 @@ Jitniżżel {0} MB. Jekk tirrifjuta, tintuża l-istima mibnija. Tista' tibdel da
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Ebda mapep installati</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Ċavetta overlay</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Jiftaħ u jagħlaq il-menu ReShade waqt li tilgħab. Ikklikkja l-kaxxa, imbagħad agħfas ċavetta.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Agħfas ċavetta, Esc tikkanċella</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} diġà jintuża minn app oħra.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Issejvjat, il-menu ReShade issa jiftaħ b' {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Ippubblika plugin</value>
@@ -8303,12 +7237,6 @@ Jitniżżel {0} MB. Jekk tirrifjuta, tintuża l-istima mibnija. Tista' tibdel da
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Il-pubblikazzjoni falliet: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"Li tikkontrolla l-għira tiegħek tagħmlek tirrealizza li d-dawl ta 'xi ħadd ieħor ma jbaxxix tiegħek."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Skambju ikoni</value>
   </data>
@@ -8357,35 +7285,11 @@ Jitniżżel {0} MB. Jekk tirrifjuta, tintuża l-istima mibnija. Tista' tibdel da
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Magħmul</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Il-karta grafika tiegħek hija dgħajfa wisq biex taħdem RiShade bla xkiel. Trid tixgħel il-mod ta 'prestazzjoni ReShade ? L-effetti jimxu aktar malajr, u tista 'titfiha fi kwalunkwe ħin fl-overlay ReShade .</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Qabbad l-AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Ħalli kwalunkwe app AI li tappoġġja l-MCP taqra u teditja dan f'ħin reali</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Qabbad kwalunkwe app AI li tappoġġja MCP, bħal Cursor, VS Code, Windsurf, jew LM Studio, sabiex tkun tista' taqra u teditja edituri Voidstrap f'ħin reali.
-
-Żid dan is-server fis-settings tal-MCP fl-app AI tiegħek:
-
-{0}
-
-Żomm Voidstrap u l-editur miftuħin waqt li l-AI taħdem. It-tibdiliet tiegħu jidhru fil-preview minnufih u jinkitbu biss fuq id-disk meta jiffranka.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Qabbad kwalunkwe app AI li tappoġġja MCP, bħal Cursor, VS Code, Windsurf, jew LM Studio, sabiex tkun tista' taqra u teditja edituri Voidstrap f'ħin reali.
-
-Żid dan is-server fis-settings tal-MCP fl-app AI tiegħek (diġà kkupjata fil-clipboard tiegħek):
-
-{0}
-
-Żomm Voidstrap u l-editur miftuħin waqt li l-AI taħdem. It-tibdiliet tiegħu jidhru fil-preview minnufih u jinkitbu biss fuq id-disk meta jiffranka.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Qabbad ma ' {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Agħżel liema app AI tikkonnettja ma ' Voidstrap</value>
@@ -8598,9 +7502,6 @@ Jitniżżel {0} MB. Jekk tirrifjuta, tintuża l-istima mibnija. Tista' tibdel da
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Mods installati</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Dan il-mod huwa mixgħul iżda ma tagħbijax. Ara l-problemi hawn taħt.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Problemi riċenti</value>
   </data>
@@ -8672,9 +7573,6 @@ Jitniżżel {0} MB. Jekk tirrifjuta, tintuża l-istima mibnija. Tista' tibdel da
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>{0}/{1} salvati u mods ikkargati mill-ġdid.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Bidliet mhux salvati</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Panewijiet mod attivi</value>
@@ -8770,9 +7668,6 @@ Jitniżżel {0} MB. Jekk tirrifjuta, tintuża l-istima mibnija. Tista' tibdel da
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Ebda mods ma jaqblu mat-tfittxija tiegħek.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>minn @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Installa</value>
@@ -8939,9 +7834,6 @@ Installa xorta?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Websajts li tikkuntattja</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Fajls</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Ixgħel</value>
   </data>
@@ -8957,104 +7849,8 @@ Installa xorta?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Juża l-kont Roblox tiegħek (qari biss, qatt ma jara l-login tiegħek)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap Kodiċi tal-App</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Kull fajl tas-sors Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Fittex kull folder u fajl tal-kodiċi Voidstrap . L-editji jiġu ffrankati bħala kopja taħt il-folder tad-dejta Voidstrap tiegħek, l-app li taħdem qatt ma tinbidel u qatt ma tiġġarraf minn editjar, u l-kopji jiġu esportati flimkien meta trid tibnihom.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Fittex l-ismijiet tal-fajls u l-kodiċi</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Fittex</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Fittex fajls</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Esportazzjoni kollha</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Ikteb is-siġra tas-sors sħiħa, bl-editji tiegħek, f'folder li tagħżel</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Ħlief kopja</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Irrisettja għall-oriġinal</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Agħżel fajl fuq ix-xellug biex taqrah</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Din il-bini ma jġorrx il-lista tas-sors, mexxi bini sħiħ ta ' Voidstrap u erġa' pprova</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Il-lista tas-sors mhix disponibbli f'din il-bini</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Kopja editjata salvata</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Fajls{0} mill-kodiċi Voidstrap , kopji editjati {1} salvati</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Il-fajl ma setax jinqara: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} karattri{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, oriġinali minn din il-bini</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, li turi l-kopja editjata tiegħek</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} issejvjat bħala kopja editjata, hija meħtieġa bini mill-ġdid biex titħaddem din il-bidla</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>L-app li qed taħdem tkompli tuża l-kodiċi tagħha stess. Esporta kollha u ibni l-folder esportat biex tmexxi l-editjar tiegħek.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Irrisettja {0} lura għall-fajl oriġinali minn din il-bini?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Ittajpja mill-inqas 2 karattri biex tfittex</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} logħbiet għal {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>It-tfittxija ma setgħetx taħdem: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Agħżel folder biex tesporta s-sors Voidstrap fih</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Fajls {0} esportati għal {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Fajls {0} esportati. Iftaħ il-folder issa?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Is-sors ma setax jiġi esportat: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Il-folder ma setax jinfetaħ: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Il-kopja ma setgħetx tiġi ssejvjata: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Kodiċi tal-App</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Fittex u editja kull fajl sors Voidstrap ġewwa l-app</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Dan il-mod jissostitwixxi fajls li mods abilitati oħra jissostitwixxu wkoll:
@@ -9075,26 +7871,11 @@ Mods li jikkoinċidu jistgħu jagħmlu Roblox jidhru jew iġibu ruħhom b'mod st
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap Kodiċi Mod</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Kull fajl mod Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Fittex u editja l-kodiċi ta 'kull mod installat Voidstrap . Bidliet salvati erġa' tagħbija l-mod minnufih.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>Fajls{0} madwar mods {1}</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>L-ebda mods Voidstrap għadhom installati</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Kodiċi Mod</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Fittex u editja l-kodiċi tal-mods Voidstrap tiegħek</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} ssejvjat, il-mod jerġa 'jikkarga issa</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Fajl</value>
@@ -9220,9 +8001,6 @@ Mods li jikkoinċidu jistgħu jagħmlu Roblox jidhru jew iġibu ruħhom b'mod st
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Ikklikkja l-arloġġ tal-veloċità</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Tiddix animat</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Oħloq shortcut fuq id-desktop</value>
@@ -9238,9 +8016,6 @@ Mods li jikkoinċidu jistgħu jagħmlu Roblox jidhru jew iġibu ruħhom b'mod st
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Ikkopja l-link tal-logħba</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Shortcut</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Immaniġġja</value>
@@ -9647,9 +8422,6 @@ Mods li jikkoinċidu jistgħu jagħmlu Roblox jidhru jew iġibu ruħhom b'mod st
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Juri fuq il profil Discord tiegħek kemm hemm plejers fis server tiegħek.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Ibdel it-textures, il-ħsejjes, il-mudelli u fajls oħra tal-logħba b’tiegħek.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Importa ZIP</value>
   </data>
@@ -9658,9 +8430,6 @@ Mods li jikkoinċidu jistgħu jagħmlu Roblox jidhru jew iġibu ruħhom b'mod st
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Żid mod, jew importa wieħed li fih folders content, ExtraContent jew PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Il-mods aktar ’il fuq fil-lista għandhom prijorità. Kaxkar mod biex tibdel l-ordni.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Japplika għal</value>
@@ -10075,12 +8844,6 @@ Installa SteamVR issa?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Ilgħab jew ieqaf</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Uri l-aħbarijiet tal-logħba meta tiftaħ</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Jiftaħ awtomatikament il-pannell tal-aħbarijiet tal-logħba meta jinfetaħ l-overlay.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Gżira tal mużika</value>
   </data>
@@ -10320,9 +9083,6 @@ Installa SteamVR issa?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Erġa' iftaħ Voidstrap wara li Roblox jingħalaq</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Iġib lura Voidstrap fil-paġna Ewlenija meta tagħlaq Roblox, minflok ma joħroġ.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Liċenzja GNU GPL 3.0</value>
@@ -10666,30 +9426,6 @@ Installa SteamVR issa?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integrazzjonijiet</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Preżenza Sinjuri</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Uri l-attività Roblox tiegħek f'Discord. Qatt ma tidħol f'Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Uri l-isem tal-esperjenza</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Uri l-esperjenza attwali fl-istatus tiegħek.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Uri l-ħin li għadda</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Uri kemm ilha għaddejja s-sessjoni.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Ingħaqad buttuna</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Ħalli l-ħbieb jingħaqdu fl-esperjenza attwali tiegħek.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Appoġġ flasion</value>
   </data>
@@ -10788,9 +9524,6 @@ Installa SteamVR issa?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Immedjata</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Imexxi l-klijent Android Roblox fuq Linux x86_64 u ARM64 permezz Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap ma setax itemm l-installazzjoni f'dan il-post.{0}
@@ -11251,11 +9984,6 @@ Eżempju:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade juża l-pipeline tax-shaders Vulkan tiegħu fuq Mocktail mingħajr ma jmiss ix-shaders ta' Roblox. Sober mhuwiex appoġġat.
-
-Tixgħel RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade iħaddem ir-ReShade uffiċjali bħala saff fuq Roblox. Qatt ma jinjetta xejn fil-klijent ta' Roblox.
 
 Tixgħel RiShade?</value>
   </data>
@@ -11868,9 +10596,6 @@ Tixgħel RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Jinfetaħ fuq {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>U ma nistgħux ninsew lil sħabek: dawk li ssieħbu int, u dawk li ngħaqdu miegħek.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ROBLOX TIEGĦEK</value>
   </data>
@@ -11879,12 +10604,6 @@ Tixgħel RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Jgħożżhom. Parti magħhom. Ingħaqad magħhom mingħajr heads up.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>SIDEKICK</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Żewġ sħab biss li qed jesperjenzaw l-aqwa xogħol f'tim.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Jilagħbu {0}</value>
@@ -11903,12 +10622,6 @@ Tixgħel RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>Messaġġi {0:N0}{1}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} chat</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} chats</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>STIL AVATAR</value>

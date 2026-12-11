@@ -125,17 +125,8 @@
 
 Windows freet Iech fir d'Läschen vum Zertifikat nächst ze bestätegen. Klickt Jo fir d'Botzen ofzeschléissen sou dattRoblox normal leeft.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap konnt net automatesch op Versioun {0}aktualiséieren. Update w.e.g. manuell andeems Dir se vun der Websäit eroflueden a leeft.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox leeft de Moment, an eng aner Instanz lancéiere wäert se zoumaachen. Sidd Dir sécher datt Dir weider wëllt starten?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox kann elo erof sinn. Gesinn {0} fir méi Informatiounen.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Eng Verbindung konnt net gemaach ginn, wat méiglecherweis eng schlecht Internetverbindung oder e Firewallblock ugeet. Wann Är Verbindung gutt ass, gitt sécher datt Ären Antivirus Voidstrapnet blockéiert.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Dir musst éischt Voidstrap installéieren ier Dir deinstalléiert.</value>
@@ -152,21 +143,9 @@ Windows freet Iech fir d'Läschen vum Zertifikat nächst ze bestätegen. Klickt 
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Uschloss un Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>{product}installéieren ...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>WebView2installéieren, waart w.e.g. ...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Start {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Upgrade {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Kritt déi lescht Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Waart op aner Fäll ...</value>
@@ -186,14 +165,8 @@ Windows freet Iech fir d'Läschen vum Zertifikat nächst ze bestätegen. Klickt 
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Blank</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Run op engem spezifeschen Spill</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>Spill ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Auto zoumaachen wann d'Spill zou ass</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Einfach</value>
@@ -218,9 +191,6 @@ Windows freet Iech fir d'Läschen vum Zertifikat nächst ze bestätegen. Klickt 
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} Versioun {1} gëtt net méi ënnerstëtzt</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} Versioun {1} gëtt net unerkannt</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} kann net e Kand vun {1}hunn</value>
@@ -337,9 +307,6 @@ Windows freet Iech fir d'Läschen vum Zertifikat nächst ze bestätegen. Klickt 
     <value>Ausgefall fir personaliséiert Bootstrapper opzestellen: {0}.
  Standard op fléissend.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Kee personaliséierten Thema ausgewielt.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>ëmbenennen</value>
   </data>
@@ -399,9 +366,6 @@ Windows freet Iech fir d'Läschen vum Zertifikat nächst ze bestätegen. Klickt 
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Open Log Datei</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Verschiddenes</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Numm</value>
   </data>
@@ -448,10 +412,6 @@ Windows freet Iech fir d'Läschen vum Zertifikat nächst ze bestätegen. Klickt 
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Location</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Plaz: {0}
-Klickt fir méi Informatiounen</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Verbonne mat ëffentleche Server</value>
   </data>
@@ -467,23 +427,11 @@ Klickt fir méi Informatiounen</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Plaz {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Plaz {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} Serveren gescannt</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Erfrëschen</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Lued méi Serveren</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Verstoppen voll Serveren</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Sich Stad, Land oder Server ID</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Meeschte Spiller</value>
@@ -496,9 +444,6 @@ Klickt fir méi Informatiounen</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Maacht mat</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Aktuell</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Luede ëffentlech Serveren</value>
@@ -524,29 +469,8 @@ Klickt fir méi Informatiounen</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} Spiller</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Onbekannt</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Beschte Match</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Beschte Match</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Blockéiert</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Iwwer {0} ms vun Iech</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Lokaliséiert {0} Server sou wäit</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} vun {1} Serveren lokaliséiert</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Plënneren Iech op {0}</value>
@@ -590,9 +514,6 @@ Klickt fir méi Informatiounen</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Du bass hei</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Spill Browser</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Fuert weider</value>
   </data>
@@ -601,9 +522,6 @@ Klickt fir méi Informatiounen</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Sichen</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Sich Roblox Spiller</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Lued Spiller</value>
@@ -614,20 +532,11 @@ Klickt fir méi Informatiounen</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Keng Léifsten Spiller gerett</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Sich no engem Roblox Spill mam Numm</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Keng Spiller fonnt fir {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Konnt Spiller net lueden</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} spillen</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Maacht mat</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Fast Flagderbäisetzen</value>
@@ -856,17 +765,11 @@ Wëllt Dir Är aktuell installéiert Versioun upgraden?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap leeft scho</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Dir kënnt et anescht maachen, retro, oder souguer just wéi Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Configuréieren aner verschidde personaliséierbar Optiounen.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Personnalisatioun</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Muss eng Multi-Gréisst .ico Datei mat Gréissten 16px bis 128px sinn. Setzt Ikon als 'Custom' fir et ze benotzen.</value>
@@ -891,12 +794,6 @@ Wëllt Dir Är aktuell installéiert Versioun upgraden?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Ikon</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Virschau</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Wielt wéi et soll ausgesinn. Däischter Thema gëllt net fir Legacy / Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Stil</value>
@@ -925,9 +822,6 @@ Wëllt Dir Är aktuell installéiert Versioun upgraden?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Force Roblox Neiinstallatioun</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Füügt nei</value>
   </data>
@@ -936,13 +830,6 @@ Wëllt Dir Är aktuell installéiert Versioun upgraden?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Zréck</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Mëssbrauch vun dësem kann zu Onstabilitéit oder onerwaart Saache geschéien.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Benotzt mat Vorsicht.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>E puer vun de Fändelen déi Dir probéiert ze importéieren hu scho festgeluegt Wäerter. Wëllt Dir hir aktuell Wäerter iwwerschreiwe mat deenen, déi am Import definéiert sinn?
@@ -954,14 +841,8 @@ Et gi {0} konfliktende Fändeldefinitioune:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Läschen ausgewielt</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Verwalte Ären eegene Fast Flags. Duebelklick op eng Kolonn fir z'änneren.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Export JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Den Entrée fir '{0}' ass net valabel well den Numm nëmmen Buschtawen, Zuelen an Ënnersträicher enthalen kann</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Den JSON deen Dir aginn hutt schéngt net valabel ze sinn. W.e.g. duebel kontrolléiert a probéiert nach eng Kéier.
@@ -970,25 +851,14 @@ Méi Informatiounen:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Den Entrée fir '{0}' ass net valabel well den Numm muss mat FFlag, DFInt, etc.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Kopéiert op Clipboard.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Dir schéngt eng ganz grouss Konfiguratioun ze importéieren. Dir sollt nëmmen Konfiguratiounen importéieren déi Dir ganz versteet. Paste NET blann an Konfiguratiounen vun anere Leit. Wann Dir weider geet, wäert Dir ganz wahrscheinlech mat Stabilitéitsprobleemer ophalen an onerwaart Ännerunge begéinen.
-
-Sidd Dir sécher datt Dir weider wëllt?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Sichen</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Show preset Fändelen</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Fändel Editor</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Géi zréck</value>
@@ -1007,46 +877,11 @@ Benotzt dëst NET fir grouss "Fändellëschten" ze importéieren, déi vun anere
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Kontroll wéi spezifesch Roblox Motor Parameteren a Fonctiounen konfiguréiert sinn.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Verwalte Ären eegene Fast Flags. Benotzt mat Vorsicht.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Léiert méi iwwer Fast Flags, wat dës Presets maachen, a wéi se se benotzen.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D exklusiv Vollbild mat Alt + Enter ass par défaut aktivéiert.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Preferenze Flucht Menü Versioun</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox reduzéiert Är Renderingqualitéit ofhängeg wéi Ären Display am Windowsskaléiert ass.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Erhalen Rendering Qualitéit mat Display Skaléieren</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Setzt op 0 fir Defaults wann Dir den native Framerate Unlocker vum Robloxwëllt benotzen.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Framerate Limit</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Gewiesselt mat [Tastatur Ofkiirzungen] ({0}). Input ID vun enger Grupp an där Dir sidd.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUIs verstoppen</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Ausgewielt gëtt Kraaft ageschalt an all Spiller. [Opgepasst, kann Beliichtungsprobleemer verursaachen!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Preferenz Beliichtung Technologie</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Rendering Modus</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Wielt 'Nee' wäert dës Warnung ignoréieren a weiderinstalléieren.</value>
     <value>Kuckt d'Info iwwer d'Gestioun an d'Schafe vu Mods.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Wielt Schrëft ...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Schrëftgréisst kann am Engine Settings Tab ugepasst ginn.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>De Fichier deen Dir gewielt hutt schéngt net eng valabel Schrëftdatei ze sinn.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Ewechzehuelen applizéiert Schrëft</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Benotzt personaliséiert Schrëft</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Verwalte personaliséiert Roblox Mods hei.</value>
   </data>
@@ -1249,26 +1069,11 @@ E puer Text gëtt vläicht net an d'Preferenzsprooch iwwersat.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Iwwersetzt déi ganz Voidstrap Interface an all Sprooch. Native Iwwersetzunge ginn als éischt benotzt, an de verbleiwen Text gëtt live iwwersat.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Auto Iwwersetzen Discord RPCs</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Automatesch iwwersetze Discord Rich Presence Text mat der gewielter Sprooch.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Erlaabt d'Benotzung vun net ënnerstëtzte Roblox Sproochen</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Gëllt nëmme fir Spiller aus der Roblox Websäit lancéiert.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Neien UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Rendering a Grafiken</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Benotzer Interface a Layout</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Erlaabt Voidstrap Fast Flagsze managen</value>
@@ -1278,15 +1083,6 @@ E puer Text gëtt vläicht net an d'Preferenzsprooch iwwersat.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Anti-aliasing Qualitéit (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Desaktivéiere Post-Veraarbechtungseffekter</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Desaktivéiere vum Vollbildschierm Titelbar</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Stoppt et ze weisen wann Dir Är Maus op d'Spëtzt vum Écran bewegt.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Textur Qualitéit</value>
@@ -1303,41 +1099,12 @@ E puer Text gëtt vläicht net an d'Preferenzsprooch iwwersat.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Niveau 3 (Héichsten)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Desaktivéiere Spiller Shadows</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Schrëftgréisst</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Default Wäert ass 1. Ajustéieren wann Dir eng Mooss Schrëft benotzt.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Auszeschalten Terrain Texturen</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Desaktivéiere Grasbewegung</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap ass net fäeg Robloxerofzelueden</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox kann net op dëser Zäit erofgeluede ginn. Liest weg déi folgend Hëllef Säit fir méi Informatiounen: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Import aus Fichier</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT, a Markdown Dateien</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>D'Entrée fir '{0}' ass net gëlteg well de Wäert muss e boolesche sinn (entweder 'True' oder 'False')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Den Entrée fir '{0}' ass net valabel well de Wäert muss eng Zuel sinn</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Kee Logdatei gëtt fir dëse Start geschriwwe well Voidstrap net an den Dossier bei '{0}' schreiwen kann</value>
@@ -1350,9 +1117,6 @@ E puer Text gëtt vläicht net an d'Preferenzsprooch iwwersat.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>System Standard</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Den Entrée fir '{0}' ass net valabel well de Plazfilter net korrekt formatéiert ass.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap Installateur</value>
@@ -1378,12 +1142,6 @@ E puer Text gëtt vläicht net an d'Preferenzsprooch iwwersat.</value>
 
 Dësen Installatiounsprozess wäert séier an einfach sinn, an Dir kënnt eng vun den Astellunge vun Voidstrapno der Installatioun konfiguréieren.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Klickt w.e.g. 'Nächst' fir weiderzemaachen.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Dir probéiert d'Versioun {0} vun Voidstrapz'installéieren, awer déi lescht Versioun ass {1}. Wëllt Dir et eroflueden?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Wielt wou ze installéieren</value>
@@ -1444,18 +1202,6 @@ Alles wat gespaart oder am Gebrauch ass, gëtt automatesch gebotzt wann et fräi
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Start Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Astellunge konfiguréieren</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Hutt Dir en Thema?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Kuckt d'Wiki fir Hëllef</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Dir hutt de Moment net d' WebView2 Runtime installéiert. E puer Roblox Funktiounen funktionnéieren net richteg ouni et, sou wéi d'Desktop App. Wëllt Dir et elo eroflueden?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap konnt net Ofkiirzungen fir den Desktop an den Startmenü erstellen. Probéiert se spéider duerch d'Astellungen ze kreéieren.</value>
   </data>
@@ -1464,9 +1210,6 @@ Alles wat gespaart oder am Gebrauch ass, gëtt automatesch gebotzt wann et fräi
 
 Wann net, da mellt w.e.g. dës Ausnam un d'Inhalter vun dëser Gabel. Rapport dëst NET unVoidstrap 's GitHub Themen, well dëst en inoffizielle Bau ass.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Dëst sinn allgemeng Ofkiirzungen déi e Multi-Choice Startmenü bréngen. Ofkiirzungen fir spezifesch Funktiounen kënnen spéider an den Astellunge erstallt ginn.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Configuréieren wéi Voidstrap einfach lancéiert ka ginn.</value>
@@ -1508,9 +1251,6 @@ Wann net, da mellt w.e.g. dës Ausnam un d'Inhalter vun dëser Gabel. Rapport d�
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Iwwersetzer</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Dir hutt net gespäichert Ännerungen. Sidd Dir sécher datt Dir wëllt zoumaachen ouni ze späicheren?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>D'Versioun vum Voidstrap , déi Dir lancéiert hutt, ass méi al wéi déi Versioun, déi Dir am Moment installéiert hutt.
 Probleemer kënnen optrieden an Är Astellunge kënne geännert ginn. Eng Neiinstallatioun ass recommandéiert.
@@ -1518,14 +1258,6 @@ Sidd Dir sécher datt Dir weider wëllt?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox konnt net lancéiert ginn.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox ass erofgefall.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Fir Informatiounen iwwer firwat dëst ka geschéien a wéi dëst ka geléist ginn, liest w.e.g. [dësen Hëllefsartikel]({0}).
-
-Kontrolléiert ob Roblox mat [den originale Launcher] ({1}) funktionnéiert. Wann et net geet, dann ass dëst keen Voidstrap Thema. Wann et geschitt, da kuckt op den Hëllefsartikel.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Konnt Daten net lueden wéinst engem Netzwierkfehler.</value>
@@ -1536,39 +1268,17 @@ Kontrolléiert ob Roblox mat [den originale Launcher] ({1}) funktionnéiert. Wan
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap Supporter</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Dëst sinn d'Leit déi Voidstrap duerch Ko-fi ënnerstëtzt hunn. E grousse Merci un jiddereen hei!
-All Persoun hei ass no hirem Gesamtverspriechen klasséiert.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Är Astellunge konnten net geluede ginn. Si goufen op d'Standardkonfiguratioun zréckgesat.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Är Fast Flags konnt net gelueden ginn. Si goufen op d'Standardkonfiguratioun zréckgesat.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Spill Geschicht</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Maacht erëm mat</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Äert aktuellt Spill gëtt net op Ärer Discord Präsenz gewisen well e Feeler geschitt ass beim Luede vun der Spillinformatioun.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Är lescht 5 Deeg Spillgeschicht. E puer Server kënnen net méi verfügbar sinn.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>D'Serverplaz konnt net gefrot ginn. Dir kënnt mat Spiller ze séier.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Probéiert w.e.g. méi spéit nach eng Kéier.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Fir dëse Start gëtt Roblox net fir Upgrades gepréift, an Ännerungen op Mods ginn net ugewannt.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Well Roblox muss installéiert oder aktualiséiert ginn, kann Voidstrap net weidergoen.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap gouf virdrun op dëser Plaz installéiert an ass nach ëmmer präsent, awer den Installateur kann den alen Ausféierbar net iwwerschreiwe. 
@@ -1611,24 +1321,6 @@ W.e.g. läschen Voidstrap.exe manuell vun der Installatiounsplaz oder probéiert
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap kann net an d' Windows Registry schreiwen. En Antivirus ass méiglecherweis interferéiert a verursaacht Probleemer. Kuckt w.e.g. fir sécher ze sinn datt et näischt ass wat demVoidstrap seng Operatioun beschränke géif.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Mount</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Eemol</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Konfiguréieren Optiounen am Zesummenhang mam VoidstrapVerhalen selwer.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Aktivéiert d'Sendung vun Analysen op Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Et ass anonym an näischt Béisen, verspriechen. Fir Asiicht iwwer wat Voidstrap sammelt a firwat, kuckt d' Voidstrap [Privatsphär Politik]({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analytics</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Alles op Default zrécksetzen</value>
   </data>
@@ -1653,10 +1345,6 @@ Wëllt Dir den Testmodus aktivéieren?</value>
     <value>Installéieren</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Maacht mat bei eisem Discord Server</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Ikonen</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Wëllt Dir den Testmodus aktivéieren?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Fändel Backups</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Späichert a lued séier Fändel Backups.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Fändel Editor</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Retten aktuell Fändelen</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag Backups</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Lueden</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox Upgrade annuléieren.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade Ënnerstëtzung</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Fir eng optimal Leeschtung ass eng ënnerstëtzt Grafikkaart néideg.
-Dës Fonktioun ass wesentlech fir Shaders richteg ze fonktionnéieren.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kanal</value>
@@ -1707,12 +1373,6 @@ Dës Fonktioun ass wesentlech fir Shaders richteg ze fonktionnéieren.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Benotzerdefinéiert</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap huet probéiert Roblox ze upgraden awer kann net well dem Roblox seng Dateien nach ëmmer am Gebrauch sinn.
-
-Zoumaache w.e.g. all Uwendungen déi d'Dateien vun Roblox benotze kënnen, a relancéiert.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip Archiv</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Zoumaache w.e.g. all Uwendungen déi d'Dateien vun Roblox benotze kënnen, a rel
     <value>Export</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Export diagnostesch Daten</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Sammelt Informatiounen déi online eropgeluede kënne ginn fir e Problem ze léisen deen Dir hutt.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap Configuratioun</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>All Voidstrap Logbicher</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Eppes verhënnert méiglecherweis datt Voidstrap mam Internet verbënnt.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>D'Verbindung ass ausgaang, wat kéint eng schlecht Internetverbindung oder e Firewallblock uginn.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Änneren Détachement an Installatioun Astellunge fir Roblox &amp; Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Kanal</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Wielt Deployment Channel. Verännert net ausser Dir wësst wat Dir maacht.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Versioun</value>
@@ -1756,146 +1390,14 @@ Zoumaache w.e.g. all Uwendungen déi d'Dateien vun Roblox benotze kënnen, a rel
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersiounGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox Upgrades</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Wann behënnert Roblox Client wäert net op méi nei Versioun Upgrade.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Eroflueden</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Bootstrapper Download Status</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Ännerung download String. {0} ass Package Numm, {1} ass erofgeluede Package Gréisst an {2} ass total Gréisst vu Packagen.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Roblox Telemetrie auszeschalten</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Notéiert dëst deaktivéiert nëmmen e puer vun der Roblox Telemetrie.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Preload</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Preloads déi meescht Texturen a Schrëften (Warnung: Kann d'Laaschtzäit erhéijen!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Layered Kleeder</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Verhënnert datt d'Schichte Kleeder op d'Avataren vun anere Spiller renderen.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Aktivéiert dem roblox fréien Zougang DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetrie</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Preload</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Layered</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Wann behënnert Roblox benotzt al Top Bar.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Kloer aktuell FFlags</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Dëse Kanal ass net aktuell a gëtt wahrscheinlech net méi aktualiséiert. Benotzt w.e.g. en anere Kanal.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>De Kanal op deem Dir de Moment sidd ({0}) ass net aktuell, a schéngt net méi Updates ze kréien.\n
-Wëllt Dir op de Standardkanal ({1}) wiesselen?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Automatesch Kanal änneren Aktioun</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox oder Voidstrap probéieren vläicht Äre gewënschte Kanal z'änneren.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Ännerung automatesch</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Ëmmer prompt</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Ni änneren</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Debug</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox Menu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Debloat Roblox Menü mat personaliséierten Toggles</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Détachement</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR wiesselen</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Feedback Knäppchen</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Sprooch selector</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Haptics Knäppchen</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Framerate Cap</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Chat Iwwersetzung</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Erlaabt de VR Modus ze wiesselen.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Verstoppt de Knäppchen fir Feedback iwwer Iwwersetzungsqualitéit ofzeginn.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Deaktivéiert haptesche Feedback Features, wéi Schwéngungen fir Controller.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox probéiert Äre Kanal op {0}ze setzen, awer Ären aktuellen bevorzugten Kanal ass {1}.
-
-Wëllt Dir Äre Lieblingskanal op {0}wiesselen?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Ewechzehuelen FPS Presets aus dem Menü.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Erlaabt Spiller Interface Iwwersetzung auszeschalten.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Desaktivéiert automatesch Iwwersetzung vun Chat Messagen.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Fändel Staat</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Weist Wäerter vun spezifizéierte Fändelen während Runtime. All Fändel ass mat komma getrennt.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
@@ -1921,20 +1423,8 @@ Wëllt Dir Äre Lieblingskanal op {0}wiesselen?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Zäit</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Versioun hash</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Force Voidstrap fir eng Versioun vum spezifesche Hash erofzelueden. W.e.g. ännert net wann Dir keng Ahnung hutt wat dëst mécht.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Späicheren a starten</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Ping Decompte</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Schéckt detailléiert Ping Informatioun un d' Roblox Konsole.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>De Launch ass gescheitert wéinst fehlenden Client.
@@ -1943,26 +1433,8 @@ Aktivéiert Roblox Upgrades.</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Spiller Logbicher</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>De spezifizéierte Kanal existéiert entweder net oder ass privat</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>De Kanal op deem Dir de Moment sidd ({0}) ass elo vum ëffentleche Gebrauch limitéiert. Dir sidd elo um Standardkanal ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Huelt déi lescht Deployinformatioun, waart w.e.g. ...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Message</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Message Logbicher</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Weist kuerzem geschéckt Messagen vun Spiller.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Bloxshade Ënnerstëtzung ass néideg fir Shaders.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Merci datt Dir Bloxshade mat Voidstrapbenotzt</value>
@@ -1991,12 +1463,6 @@ Aktivéiert Roblox Upgrades.</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Läscht Aktualiséierungen an Ukënnegung</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Lueden Neiegkeeten ...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Neiegkeeten Detailer</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Aktivéiert Roblox Upgrades.</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Behënnert</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Benotzt Sober Standard léisst eng Astellung ënner der Kontroll vun Sober . Ewechzehuelen eng Iwwerschrëft restauréiert de Wäert datt Voidstrap Backupsatellit.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Fäerdeg dem Sobersäin éischte Laf ier Dir d'Iwwerschreiden setzt, da maacht Soberzou ier Dir se ännert. Gespäichert Ännerungen gëllen déi nächst Kéier Soberufänkt.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sëtzung an Aktivitéit</value>
@@ -2038,18 +1498,6 @@ Aktivéiert Roblox Upgrades.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Schléisst Sober no enger Erfahrung verloossen.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Loosst Sober Spillaktivitéit duerch Discord Rich Presencepublizéieren.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord matmaachen Knäppchen</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Loosst Sober e Join-Knäppchen an Discord Rich Presenceenthalen.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode Integratioun</value>
@@ -2083,12 +1531,6 @@ Aktivéiert Roblox Upgrades.</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Leeschtung</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Server Location Indikator</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Weist den SoberServer Location Indikator beim Spillen.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Touch Modus</value>
@@ -2171,9 +1613,6 @@ Aktivéiert Roblox Upgrades.</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Ewechzehuelen Hannergrond</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Wielt d'Thema dat iwwer all Voidstrap Fënster benotzt gëtt.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Personnaliséieren</value>
   </data>
@@ -2253,9 +1692,6 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Restauréieren</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Erfrëschen</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Windows Netzwierkadapter liesen ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Benotzt e gültege Ofkierzungsnumm ouni Slashes oder reservéiert Dateinumm.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Eng Ofkiirzung mat dësem Numm gëtt et schonn. Wielt en aneren Numm.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Wielt eng Ofkiirzung Ikon</value>
@@ -2576,7 +2009,6 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="FlagSearch.Message13" xml:space="preserve"><value>D'Fändel Dateigréisst ass ongëlteg</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>D'Fändeldatei geännert während se gelies gouf</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>De Fändelinput ass ze grouss</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Exportéiert {flags.Count} Fändelen op {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Export Komplett</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Feeler beim Export vu Fändelen:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Export Feeler</value></data>
@@ -2655,12 +2087,6 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Onbekannt</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Online</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Offline</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Iwwerpréift: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Gidd de genauen Saz hei ënnendrënner fir dës Restriktiounen ze akzeptéieren 
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Spill</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Subplace</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Fannt déi aner Plazen an dëser Erfahrung.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Lued subplaces</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>De Schëpfer muss direkt Verbindungen erlaben. Puer subplaces verlaangen eng am Spill teleport.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Gitt eng Spill ID fir seng Ënnerplazen automatesch ze lueden.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Reouverture dës Tab fir nach eng Kéier ze probéieren.</value></data>
@@ -2825,12 +2250,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Ënner Säit</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz virtuelle Display</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Spigelt den Haaptbildschierm wärend Roblox leeft a restauréiert et wann Roblox zou ass. De kierperleche Bildschierm hält seng eege Erfrëschungslimit.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Mammesprooch</value>
   </data>
@@ -2872,15 +2291,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Forward</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>HOME</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>BIBLIOTEK</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>NEWS</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Check fir Updates</value>
@@ -2998,9 +2408,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Wielt wat Save and Launch soll ufänken.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Gitt op all Säit oder Astellung.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Sich Säiten an Astellungen</value>
@@ -3431,9 +2838,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Lued méi</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Zréck op Mod Packs</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>vum</value>
   </data>
@@ -3445,9 +2849,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Bewerbt op Meng Mods</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Demande fir Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Gëlle fir Fleasion</value>
@@ -3470,14 +2871,8 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Meng Mods</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Füügt e Mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>D'Lëscht opfrëschen</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Öffnen de Mod-Bibliothéik Dossier</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Sich Mods ...</value>
@@ -3485,23 +2880,14 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Mod derbäisetzen</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Méi Mod Aktiounen</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Open Bibliothéik</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>ODER</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Drag Mod fir d'Uwendungsuerdnung z'änneren</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Aktivéiert oder deaktivéiert dëse Mod</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Kuckt dëse Mod Pack</value>
@@ -3557,9 +2943,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Display</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Écran Faarf</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Sättigung</value>
   </data>
@@ -3574,9 +2957,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Negativ ass méi cool, positiv ass méi waarm.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Glat an Rummen</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Anti-aliasing</value>
@@ -3617,15 +2997,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Recoloréiert den Ecran sou datt d'Faarwen méi einfach ausernee sinn</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (rout/gréng)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (rout/gréng)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (blo/giel)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Kraaft</value>
   </data>
@@ -3634,9 +3005,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Weist wat Faarfblannen gesinn anstatt et ze korrigéieren.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Am Spill Tools</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Auer</value>
@@ -3968,12 +3336,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Propper</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Ressource Kontrollen</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Sécher Zäitplang an Erënnerung Kontrollen fir Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU Limite</value>
   </data>
@@ -3985,12 +3347,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Prioritéit Roblox iwwerdeems konzentréiert</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Hannergrond Ressource Notzung</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Halt Roblox an Voidstrap méi hell wann se net aktiv sinn</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Reduzéieren Ressourcen wann Roblox onfokusséiert ass</value>
@@ -4111,12 +3467,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Wéi d' Roblox Spillfenster Äre Bildschierm fëllt</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Overlays sinn am exklusive Vollbildschierm verstoppt</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Ären Windows Mauscursor an all Iwwerlager sinn verstoppt</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Braucht XWayland op Linux</value>
@@ -4289,12 +3639,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Zu Steam derbäisetzen</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Kont Switcher</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Erstellt, Backup a wiesselt Roblox Konten.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Gesinn Spiller Dir kuerzem gespillt.</value>
   </data>
@@ -4345,9 +3689,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Mat engem Spill vun Ärem Browser mécht Roblox direkt op, a Start vun Voidstrap mécht et zou eemol Roblox ufänkt. Iwwerlagerungen an all aner am Spill Voidstrap Feature stoppen ze schaffen.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Display a Resolutioun</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Identifizéieren</value>
@@ -4736,9 +4077,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Restauréiert all Virléiften op Standard.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Astellungsdatei</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Spär Astellungsdatei</value>
   </data>
@@ -4903,30 +4241,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Neisten Roblox News</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Gesinn all Roblox Ukënnegung</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Entdeckt all Neiegkeeten</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Nei am Katalog</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Gesinn all neien Artikel op der Roblox Katalog</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Gesinn méi</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Lueden nei Katalogartikelen ...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Keng nei Katalogartikelen elo.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Limitéiert</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Spill weider</value>
@@ -5141,48 +4455,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Plaz</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox Kont Switcher</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Ageschriwwen als</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Füügt dëse Kont un</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Zeechen aus</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Sich gespäichert Konten nom Numm, Notiz oder Benotzer ID</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Import duerch Cookie</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Importéiert e Kont vu sengem .ROBLOSECURITY Cookie</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Paste eng voll .ROBLOSECURITY Wäert, Paste nëmmen Cookien Dir selwer.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|OPGEPASST: NET DEELEN...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>AKTUELL</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Füügt eng Notiz</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Wiesselen</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Kopie Benotzer ID</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Ewechzehuelen gespäichert Kont</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Editeur opmaachen</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Änneren an engem anere Programm. Spueren do Aktualiséierungen dëser Fënster.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Launcher</value>
   </data>
@@ -5501,17 +4770,11 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>Bewäertung</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Genre</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Max Spiller</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Visiten</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Geschaf</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Aktualiséiert</value>
@@ -5584,9 +4847,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Lancéiere e Spill elo oder erstellt eng reusable Desktop Ofkiirzung</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Destinatioun</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Benotzt d'Plaz ID vum Roblox Spill URL.</value>
@@ -5819,9 +5079,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Sich no Spillnumm, Ersteller oder Plaz ID ...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Downloads</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Installéiert</value>
   </data>
@@ -5846,9 +5103,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Addons</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, oppen an Extensiounen</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, oppen an Extensiounen</value>
   </data>
@@ -5866,33 +5120,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Verifizéiert Dateien</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Meng Presets</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Import e Preset</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Export dës Preset</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Import en ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Läschen déi gewielte Preset</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Nennt dëse Look fir et ze späicheren</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Alles ausschalten</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Eng einfach awer fortgeschratt Corestrap Gabel.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Merci, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Main Contributeure</value>
@@ -6113,14 +5340,8 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Aktiv</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Server Gréisst</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Chat</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Chats</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Luede Är Chats</value>
@@ -6133,9 +5354,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Nei Voidstrap Updates an Ukënnegunge ginn hei op</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Liest méi</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Fréier</value>
@@ -6290,15 +5508,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Entworf</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Extra Säiten gruppéiert ënner Méi an der Sidebar.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Änneren dem Robloxsäin eegent a Spillastellungen.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Liest Voidstrap Neiegkeeten, Updates a Forumposten.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Bitt Infoen iwwer FFlags Features.</value>
   </data>
@@ -6319,9 +5528,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Verëffentlechungen, Quell an Themen.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Rapport iwwert Backupsatellit</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Umeldung Vun</value>
@@ -6358,15 +5564,6 @@ Wat géift Dir gären maachen?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Download CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Zortéieren:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Filter:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Lénks:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Sich Erfahrungen</value>
@@ -6685,9 +5882,6 @@ Feeler: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Live Écran Drag Modus</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Drag all Overlay Kaart direkt iwwer Är Spillfenster. Press Esc oder klickt fäerdeg wann Dir fäerdeg sidd.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Magnéitesch Snap</value>
   </data>
@@ -6760,9 +5954,6 @@ Feeler: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Crosshair</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Dock Panneauen</value>
   </data>
@@ -6795,9 +5986,6 @@ Feeler: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Dock Écran Rand</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Wielt ob de Sessiounsdock vun ënnen oder uewen vum Spill rutscht.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Ënnen</value>
@@ -6841,9 +6029,6 @@ Feeler: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Zentrum Spalt</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Reticle Faarf</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Horizontal Zentrum Offset</value>
   </data>
@@ -6852,18 +6037,6 @@ Feeler: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Rezenter Crosshair</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Frame Generation HUD weisen</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Weist Echtzäit FPS, generéiert Rummen, a Motor Telemetrie am Spill.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Benotzt personaliséiert HUD Positioun</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Erlaabt d'Frame Generation Telemetriekëscht iwwerall um Écran ze placéieren.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Verwalte gespäichert Positiounen a Pin-Staaten fir all Toolfenster, déi vum Sessiounsdock opgemaach gëtt.</value>
@@ -7231,9 +6404,6 @@ Feeler: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Benotzerdefinéiert Keyboard WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Wielt eng Mooss .wav Audio Fichier fir Schlëssel klickt</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Keyboard Sound Volume</value>
   </data>
@@ -7254,9 +6424,6 @@ Feeler: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Benotzerdefinéiert Maus WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Wielt eng Mooss .wav Audio Fichier fir Mausklicken</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Maus Sound Volume</value>
@@ -7291,12 +6458,6 @@ Feeler: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Erstellt, personaliséiere an editéiert personaliséiert Themen fir d'Tastekombinatioun.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Thema &amp; Ausgesinn</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Display &amp; Sound Optiounen</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>New Keystrokes Thema</value>
   </data>
@@ -7305,81 +6466,6 @@ Feeler: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Thema Kontrollen</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Kaaft JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Raw JSONuwenden</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Faarwen &amp; Pinselen</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Schlëssel Hannergrond (Standard)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Schlëssel Hannergrond (gedréckt)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Schlëssel Text Faarf (Standard)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Schlëssel Text Faarf (gedréckt)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS Konter Faarf (Standard)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS Konter Faarf (gedréckt)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Schlëssel Grenz Faarf</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Glow / Akzent Faarf</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometrie &amp; Glanz</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometrie</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Grenz Dicke</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Eckeradius</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Liicht Radius</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Glow Opazitéit</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Effekter &amp; Typographie</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Kuliss Glas / Acryl</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Press Squash Skala</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Schrëftfamill</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Schrëft Gewiicht</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Interaktiv Live Preview</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Klickt op all Schlëssel oder benotzt Test Sequence fir Animatiounen an Toun virzekucken</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Test Sequenz</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Zréck</value>
@@ -7392,9 +6478,6 @@ Feeler: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Benotzt System Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>AKZENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Thema Numm kann net eidel sinn.</value>
@@ -7423,23 +6506,8 @@ Feeler: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>En Thema mat deem Numm gëtt et schonn oder den Numm ass ongëlteg.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Benotzerdefinéiert Biller</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Schlëssel Hannergrond Bild</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Press Schlëssel Bild</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Bild Stretch</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Bild Opazitéit</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Code formatéieren</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Foto Datei derbäi</value>
@@ -7447,59 +6515,14 @@ Feeler: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Open Dossier</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Snippet setzen</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Kloer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Gülteg JSON Code</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Syntax Feeler</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Thema Code</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Keycap Customizer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Keycap Bild</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Gedréckt Keycap Bild</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Breet</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Héicht</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Eckeradius</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Benotzerdefinéiert Label</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Verstoppen Label</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Sprooch</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Code erfollegräich parséiert</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Syntax Feeler am Code</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Code uwenden</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 Verëffentlechung!</value>
@@ -7521,42 +6544,6 @@ Feeler: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Open an Extensiounen</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Benotzt NVIDIA DLSS op RTX Grafiken Kaarten. Éischten Download ass ongeféier 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>D'DLSS Dateien eroflueden, dëst kann eng Minutt daueren ...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS ass installéiert. Et lued déi nächst Kéier RiShade ufänkt.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS gouf geläscht.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS konnt net geännert ginn: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS brauch eng NVIDIA RTX Grafikkaart.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox Runtime</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Wielt wéi Voidstrap Roblox op Linuxleeft. Dir kënnt zu all Moment aus dem Roblox Versiounsmenü schalten.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober an Vinegar (recommandéiert)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober spillt d' Android Versioun vun Roblox an Vinegar leeft Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary leeft d' macOS Versioune vun Roblox an Roblox Studio. Et ass nei an nach ëmmer experimentell.</value>
@@ -7710,14 +6697,8 @@ Schéckt dës Datei un wien Iech hëlleft. Perséinlech Detailer wéi Äre Compu
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>D'Ënnerstëtzungsdatei konnt net erstallt ginn: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>PRIVATE SERVER</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Privat Serveren</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>All privaten Server deen Dir besëtzt oder op invitéiert sidd, no Spill zortéiert.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Luede Är privat Serveren</value>
@@ -7766,26 +6747,6 @@ Schéckt dës Datei un wien Iech hëlleft. Perséinlech Detailer wéi Äre Compu
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Serveren: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI Déift Modell</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Den Déiftmodell eroflueden: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Den Déiftmodell ass prett. Et gëtt benotzt déi nächst Kéier Roblox ufänkt.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>D'Déift Modell konnt net erofgeluede ginn: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>RiDepth fir RiShadeaktivéieren? Et ass en AI Déiftmodell fir Robloxgemaach, an Effekter déi Déift brauchen, wéi Ambient Okklusioun, Déift vum Feld a Reflexiounen, kucken vill besser domat aus.
-
-Et eroflueden {0} MB. Wann Dir refuséiert, gëtt de gebaute Schätzung benotzt. Dir kënnt dëst spéider op der RiShadeSäit änneren.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Benotzt RiDepth fir méi genau Déifteffekter. Gëllt déi nächst Kéier Roblox fänkt.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Toun</value>
@@ -7961,9 +6922,6 @@ Et eroflueden {0} MB. Wann Dir refuséiert, gëtt de gebaute Schätzung benotzt.
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studio Plugins|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Zréck op Plugins</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Open am Creator Store</value>
   </data>
@@ -7984,21 +6942,6 @@ Et eroflueden {0} MB. Wann Dir refuséiert, gëtt de gebaute Schätzung benotzt.
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Maximaliséieren</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Preset</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Keng Presets am RiShade Presets Dossier fonnt.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Preset ugewannt.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Preset gespäichert. Et gëllt déi nächst Kéier RiShade ufänkt.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Dëse Preset konnt net ausgewielt ginn.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Kont Gestioun</value>
@@ -8177,20 +7120,11 @@ Et eroflueden {0} MB. Wann Dir refuséiert, gëtt de gebaute Schätzung benotzt.
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Keng Kaarten installéiert</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Overlay Schlëssel</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Öffnet an schléisst den ReShade Menü wärend Dir spillt. Klickt op d'Këscht, dréckt dann e Schlëssel.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Press e Schlëssel, Esc annuléiert</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} gëtt scho vun enger anerer App benotzt.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Gespäichert, de ReShade Menü mécht elo mat {0}op.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Verëffentlechen Plugin</value>
@@ -8303,12 +7237,6 @@ Et eroflueden {0} MB. Wann Dir refuséiert, gëtt de gebaute Schätzung benotzt.
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Verëffentlechung gescheitert: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"D'Kontroll vun Ärer Jalousie mécht Iech mierken datt d'Liicht vun engem aneren däi net däischtert."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Swap Ikonen</value>
   </data>
@@ -8357,35 +7285,11 @@ Et eroflueden {0} MB. Wann Dir refuséiert, gëtt de gebaute Schätzung benotzt.
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Gemaach</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Är Grafikkaart ass ze schwaach fir RiShade glat ze lafen. Wëllt Dir den ReShade Performance Modus ausschalten? Effekter lafen méi séier, an Dir kënnt et zu all Moment an der ReShade Iwwerlagerung ausschalten.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Connect AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Loosst all AI App déi MCP ënnerstëtzt dëst an Echtzäit liesen an z'änneren</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Connect all AI App déi MCP ënnerstëtzt, sou wéi Cursor, VS Code, Windsurf oder LM Studio, sou datt et Voidstrap Redaktoren an Echtzäit kann liesen an änneren.
-
-Füügt dëse Server un d'MCP-Astellungen an Ärer AI App:
-
-{0}
-
-Halt Voidstrap an den Editor oppen während den AI funktionnéiert. Seng Ännerungen weisen direkt an der Virschau a ginn nëmmen op Disk geschriwwe wann et späichert.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Connect all AI App déi MCP ënnerstëtzt, sou wéi Cursor, VS Code, Windsurf oder LM Studio, sou datt et Voidstrap Redaktoren an Echtzäit kann liesen an änneren.
-
-Füügt dëse Server un d'MCP-Astellungen an Ärer AI App (schonn op Är Clipboard kopéiert):
-
-{0}
-
-Halt Voidstrap an den Editeur op, während den AI funktionnéiert. Seng Ännerungen weisen direkt an der Virschau a ginn nëmmen op Disk geschriwwe wann et späichert.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Connect zu {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Wielt wéi eng AI App fir mat Voidstrapze verbannen</value>
@@ -8598,9 +7502,6 @@ Halt Voidstrap an den Editeur op, während den AI funktionnéiert. Seng Ännerun
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Installéiert Mods</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Dëse Mod ass op awer huet net gelueden. Kuckt d'Problemer hei ënnen.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Rezent Problemer</value>
   </data>
@@ -8672,9 +7573,6 @@ Halt Voidstrap an den Editeur op, während den AI funktionnéiert. Seng Ännerun
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Gespäichert {0}/{1} an nei gelueden Mods.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Net gespäichert Ännerungen</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Aktiv Modus Panelen</value>
@@ -8770,9 +7668,6 @@ Halt Voidstrap an den Editeur op, während den AI funktionnéiert. Seng Ännerun
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Keng Mods passen Är Sich.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>vum @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Installéieren</value>
@@ -8939,9 +7834,6 @@ Installéiere souwisou?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Websäiten et kontaktéiert</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Fichieren</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Maacht op</value>
   </data>
@@ -8957,104 +7849,8 @@ Installéiere souwisou?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Benotzt Ären Roblox Kont (nëmmen liest, gesäit ni Äre Login)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap App Code</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>All Voidstrap Quelldatei</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Browst all Dossier an Datei vum Voidstrap Code. Ännerunge ginn als Kopie ënner Ärem Voidstrap-Datenordner gespäichert, déi lafend App ännert sech ni an klappt ni vun enger Ännerung, an d'Kopie ginn zesummen exportéiert wann Dir se wëllt bauen.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Sich Dateinumm a Code</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Sichen</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Browst Dateien</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Export alles</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Schreift de komplette Quellbaum, mat Ären Ännerungen, an en Dossier deen Dir gewielt hutt</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Späicheren Kopie</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Zerécksetzen op d'Original</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Wielt eng Datei op der lénker Säit fir se ze liesen</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Dëse Build féiert net d'Quelllëscht, lafen e komplette Bau vun Voidstrap a probéiert nach eng Kéier</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>D'Quelllëscht ass an dësem Build net verfügbar</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Geännert Kopie gespäichert</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} Dateien vum Voidstrap Code, {1} editéiert Kopien gespäichert</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>De Fichier konnt net gelies ginn: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} Zeechen{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, Original vun dësem Bau</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, weist Är geännert Kopie</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} gespäichert als editéiert Kopie, eng Rekonstruktioun ass néideg fir dës Ännerung auszeféieren</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Déi lafend App hält säin eegene Code benotzt. Export alles a baut den exportéierten Dossier fir Är Ännerung auszeféieren.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Zrécksetzen {0} zréck op d'Original Datei vun dësem Build?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Gitt op d'mannst 2 Zeechen fir ze sichen</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} Matcher fir {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>D'Sich konnt net lafen: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Wielt en Dossier fir d' Voidstrap Quell ze exportéieren</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Exportéiert {0} Dateien op {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Exportéiert {0} Dateien. Den Dossier elo opmaachen?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>D'Quell konnt net exportéiert ginn: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Den Dossier konnt net opgemaach ginn: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>D'Kopie konnt net gespäichert ginn: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>App Code</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Browst an editéiert all Voidstrap Quelldatei an der App</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Dëse Mod ersetzt Dateien déi aner aktivéiert Mods och ersetzen:
@@ -9075,26 +7871,11 @@ Iwwerlappend Mods kënnen Roblox kucken oder komesch behuelen, awer dëst kann V
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap Mod Code</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>All Voidstrap Mod Datei</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Browst an ännert de Code vun all installéierten Voidstrap Mod. Gespäichert Ännerungen lued de Mod direkt nei.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} Dateien iwwer {1} Mods</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Nee Voidstrap Mods sinn nach installéiert</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Mod Code</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Browst an ännert de Code vun Ären Voidstrap Mods</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} gespäichert, de Mod lued elo nei</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Fichier</value>
@@ -9220,9 +8001,6 @@ Erlaabt et?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Klickt Vitesse Meter</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Animéiert Glanz</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Desktopverknüpfung erstellen</value>
@@ -9238,9 +8016,6 @@ Erlaabt et?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Spilllink kopéieren</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Verknüpfung</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Verwalten</value>
@@ -9647,9 +8422,6 @@ Erlaabt et?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Weist op dengem Discord Profil, wéi vill Spiller op dengem Server sinn.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Ersetzt Texturen, Téin, Modeller an aner Spilldateien duerch Är eegen.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>ZIP importéieren</value>
   </data>
@@ -9658,9 +8430,6 @@ Erlaabt et?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Füügt e Mod derbäi, oder importéiert een mat den Dossieren content, ExtraContent oder PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Mods méi uewen an der Lëscht hunn Prioritéit. Zitt e Mod fir d’Reiefolleg z’änneren.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Gëllt fir</value>
@@ -10075,12 +8844,6 @@ SteamVR elo installéieren?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Spillt oder Paus</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Spillnoriichten beim Opmaache weisen</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Mécht de Spillnoriichtepanel automatesch op, wann den Overlay opgeet.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Museksinsel</value>
   </data>
@@ -10320,9 +9083,6 @@ SteamVR elo installéieren?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Voidstrap nom Zoumaache vu Roblox nees opmaachen</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Bréngt Voidstrap op d'Haaptsäit zréck, wann Dir Roblox zoumaacht, amplaz ofzeschléissen.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL Lizenz 3.0</value>
@@ -10666,30 +9426,6 @@ SteamVR elo installéieren?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integratiounen</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Präsenz</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Weist Är Roblox Aktivitéit am Discord. Schreift ni op Discord un.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Show Erfahrung Numm</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Weist déi aktuell Erfahrung an Ärem Status.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Weist vergaangen Zäit</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Weist wéi laang d'Sessioun leeft.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Maacht mat Knäppchen</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Loosst Frënn Är aktuell Erfahrung matmaachen.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion Ënnerstëtzung</value>
   </data>
@@ -10788,9 +9524,6 @@ SteamVR elo installéieren?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Direkt</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Leeft den Android Roblox Client op Linux x86_64 an ARM64 duerch Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap konnt d'Installatioun op dëser Plaz net fäerdeg maachen.{0}
@@ -11251,11 +9984,6 @@ Beispill:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade benotzt seng Vulkan-Shader-Pipeline op Mocktail, ouni d'Roblox-Shader ze beréieren. Sober gëtt net ënnerstëtzt.
-
-RiShade aktivéieren?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade féiert den offiziellen ReShade als Overlay iwwer Roblox aus. Et injizéiert ni eppes an de Roblox-Client.
 
 RiShade aktivéieren?</value>
   </data>
@@ -11868,9 +10596,6 @@ RiShade aktivéieren?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Op {0:MMM d, yyyy} opgehuewen</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>A mir kënnen Är Frënn net vergiessen: déi, déi Dir matgemaach hutt, an déi, déi mat Iech komm sinn.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ÄR ROBLOX</value>
   </data>
@@ -11879,12 +10604,6 @@ RiShade aktivéieren?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Wärt hinnen. Party mat hinnen. Maacht mat hinnen ouni Kapp erop.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>SIDEKICK</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Just zwee Frënn erliewen Peak Teamwork.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>{0} spillen</value>
@@ -11903,12 +10622,6 @@ RiShade aktivéieren?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} Messagen</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} chat</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} Chats</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>AVATAR STIL</value>

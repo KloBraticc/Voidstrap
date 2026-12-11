@@ -125,17 +125,8 @@
 
 Windows ka tono koe ki te whakaū i te whakakore i te tiwhikete i muri mai. Patohia te Ae ki te whakaoti i te horoi kia rere noa teRoblox .</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Kaore i taea eVoidstrap te whakahou aunoa ki te putanga {0}. Tena koa whakahōuhia ā-ringa mā te tango me te whakahaere mai i te paetukutuku.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Kei te whakahaere aRoblox i tenei wa, a ka whakarewahia tetahi atu tauira ka kati. Kei te tino hiahia koe ki te whakarewa tonu?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Kei te heke iho pea aRoblox inaianei. Tirohia te {0} mo etahi atu korero.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Kaore i taea te hono, he tohu pea he hononga ipurangi kino, he paraka paahi ranei. Mena kei te pai to hononga, tirohia koa kaore to wheori e aukati ana i te Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Me whakauru tuatahi koe i te Voidstrap i mua i te tango.</value>
@@ -152,21 +143,9 @@ Windows ka tono koe ki te whakaū i te whakakore i te tiwhikete i muri mai. Pato
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>E hono ana ki te Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Tāuta ana {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Kei te tāuta WebView2, tatari koa...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Ka timata {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Whakapai ake {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Te tiki i te Voidstraphou ...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>E tatari ana mo etahi atu waa...</value>
@@ -186,14 +165,8 @@ Windows ka tono koe ki te whakaū i te whakakore i te tiwhikete i muri mai. Pato
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Pātea</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Whakahaere i runga i tetahi keemu motuhake</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ID kēmu</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Katia aunoa ina kati te keemu</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Maamaa</value>
@@ -218,9 +191,6 @@ Windows ka tono koe ki te whakaū i te whakakore i te tiwhikete i muri mai. Pato
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} putanga {1} kua kore e tautokona</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} putanga {1} kaore i te mohiotia</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>Kaore e taea e{0} te whanau {1}</value>
@@ -337,9 +307,6 @@ Windows ka tono koe ki te whakaū i te whakakore i te tiwhikete i muri mai. Pato
     <value>I rahua te tatūnga ritenga bootstrapper: {0}.
  Taunoa ki te Matapihi.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Karekau he kaupapa i tohua.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Whakaingoa ano</value>
   </data>
@@ -399,9 +366,6 @@ Windows ka tono koe ki te whakaū i te whakakore i te tiwhikete i muri mai. Pato
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Tuwhera te kōnae rangitaki</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Te tini</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Ingoa</value>
   </data>
@@ -448,10 +412,6 @@ Windows ka tono koe ki te whakaū i te whakakore i te tiwhikete i muri mai. Pato
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Tauwāhi</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Wāhi: {0}
-Paatohia mo etahi atu korero</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Honoa ki te tūmau tūmatanui</value>
   </data>
@@ -467,23 +427,11 @@ Paatohia mo etahi atu korero</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Whakanohoia {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Whakanohoia {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Kua karapahia nga tūmau{0}</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Tāmata</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Utaina etahi atu tūmau</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Huna nga tūmau katoa</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Rapua te taone, whenua, ID tūmau ranei</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Te nuinga o nga kaitakaro</value>
@@ -496,9 +444,6 @@ Paatohia mo etahi atu korero</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Hono</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>o nāianei</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Uta ana i nga tūmau tūmatanui</value>
@@ -524,29 +469,8 @@ Paatohia mo etahi atu korero</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} kaitākaro</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Kaore i te mohiotia</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Ko te whakataetae tino pai</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Ko te whakataetae tino pai</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Kua aukatia</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Mo {0} ms mai i a koe</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Kei roto nga tūmau {0} i tenei wa</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} o {1} tūmau kei</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Ka neke koe ki te {0}</value>
@@ -590,9 +514,6 @@ Paatohia mo etahi atu korero</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Kei konei koe</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Pūtirotiro kēmu</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Haere tonu</value>
   </data>
@@ -601,9 +522,6 @@ Paatohia mo etahi atu korero</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Rapu</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Rapua nga keemu Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>E uta ana i nga keemu</value>
@@ -614,20 +532,11 @@ Paatohia mo etahi atu korero</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Karekau he keemu tino pai i tiakina</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Rapua he keemu Roblox ma te ingoa</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Kaore he keemu i kitea mo {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Kāore i taea te uta kēmu</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} takaro</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Hono</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Tāpiri Fast Flag</value>
@@ -856,17 +765,11 @@ Kei te pirangi koe ki te whakahou i to putanga kua whakauruhia inaianei?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Kei te rere kē teVoidstrap</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Ka taea e koe te ahua rereke, whakamuri, he rite tonu ki te Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Whirihorahia etahi atu momo whiringa ka taea te whakarite.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Whakaritenga</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Me he kōnae .ico maha-rahi me te 16px ki te 128px te rahi. Tautuhia te Ata hei 'Ritenga' hei whakamahi.</value>
@@ -891,12 +794,6 @@ Kei te pirangi koe ki te whakahou i to putanga kua whakauruhia inaianei?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Tohu</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Arokite</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Whiriwhiria me pehea te ahua. Karekau te kaupapa pouri e pa ki te Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Kāhua</value>
@@ -925,9 +822,6 @@ Kei te pirangi koe ki te whakahou i to putanga kua whakauruhia inaianei?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Force Roblox tāuta anō</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Tāpiri hou</value>
   </data>
@@ -936,13 +830,6 @@ Kei te pirangi koe ki te whakahou i to putanga kua whakauruhia inaianei?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Whakamuri</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Ma te whakamahi hee i tenei ka puta he koretake, he mea ohorere ranei ka puta.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Whakamahia me te tupato.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Ko etahi o nga haki e ngana ana koe ki te kawemai he uara kua whakaritea. Kei te pirangi koe ki te tuhirua i o raatau uara o naianei me nga mea kua tautuhia ki te kawemai?
@@ -954,14 +841,8 @@ He {0} taupatupatu nga whakamaramatanga haki:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Mukua kua tohua</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Whakahaerehia to ake Fast Flags. Pāwhiri rua i tētahi tīwae hei whakatika.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Kaweake JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Ko te urunga mo '{0}' kaore i te whaimana i te mea ko nga reta anake, nga nama me nga tohu o te ingoa</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Ko te JSON i whakaurua e koe kaore i te mana. Tena koa takina ka ngana ano.
@@ -970,25 +851,14 @@ He {0} taupatupatu nga whakamaramatanga haki:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Ko te urunga mo '{0}' kaore i te tika na te mea me timata te ingoa ki te FFlag, DFInt, aha atu</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Kua tāruatia ki te papatopenga.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Te ahua nei kei te kawemai koe i tetahi whirihoranga tino nui. Me kawemai koe i nga whirihoranga e tino marama ana koe. KAUA e whakapiri matapo ki nga whirihoranga i mahia e etahi atu tangata. Mena ka haere tonu koe, ka raru pea koe ki nga take pumau me nga huringa ohorere.
-
-Kei te tino hiahia koe ki te haere tonu?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Rapu</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Whakaatuhia nga haki tatūkē</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag Kaiwhakatika</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Hoki atu</value>
@@ -1007,46 +877,11 @@ KAUA e whakamahi i tenei ki te kawemai i nga "rarangi haki" nui i mahia e etahi 
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Whakahaerehia me pehea te whirihora i nga tawhā miihini Roblox me nga ahuatanga.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Whakahaerehia to ake Fast Flags. Whakamahia me te tupato.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Ako atu mo Fast Flags, he aha enei tatūkē, me pehea te whakamahi.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D mata-katoa motuhake ma te whakamahi i te Alt+Enter kua whakahohea ma te taunoa.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Putanga tahua mawhiti pai</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Ka whakaitihia eRoblox to kounga whakaputa i runga i te ahuatanga o to whakaaturanga ki te Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Tiakina te kounga o te whakaputa me te whakatauine whakaatu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Tautuhia ki te 0 mo nga taunoa ki te hiahia koe ki te whakamahi i te iriti iriti anga taketake a Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Te rohe taara</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Kua takahurihia ki [poto papapātuhi]({0}). Whakauru id o te roopu kei roto koe.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Huna GUI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Ko tetahi ka tohua ka kaha te kaha ki nga keemu katoa. [Kia tupato, ka raru pea te rama!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Hangarau rama pai</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Aratau tāhuahua</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Ko te kowhiri i te 'Kao' ka warewarehia tenei whakatupato ka haere tonu te whaka
     <value>Tirohia nga korero mo te whakahaere me te hanga mods.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Kōwhiri momotuhi...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Ka taea te whakatika i te rahi o te momotuhi ki te ripa Tautuhinga Miihini.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Te ahua o te konae kua tohua e koe ehara i te konae momotuhi whaimana.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Tango momotuhi tono</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Whakamahia te momotuhi ritenga</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Whakahaerehia nga tikanga Roblox mods konei.</value>
   </data>
@@ -1249,26 +1069,11 @@ Ko etahi tuhinga kare pea e whakamaoritia ki te reo pai.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Whakamaoritia te atanga Voidstrap katoa ki tetahi reo. Ko nga whakamaoritanga Maori ka whakamahia i te tuatahi, ko nga toenga tuhinga ka whakamaoritia oratia.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Whakamaori Aunoa Discord RPCs</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Whakamaori-aunoa Discord Rich Presence kuputuhi ma te whakamahi i te reo kua tohua.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Whakaaetia te whakamahi i nga reo Roblox kore tautoko</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Ka pa ana ki nga keemu i whakarewahia mai i te paetukutuku Roblox .</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + UI Hōu)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Tāhuahua me te Whakairoiro</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Atanga Kaiwhakamahi me te Tahora</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Tukuna Voidstrap ki te whakahaere Fast Flags</value>
@@ -1278,15 +1083,6 @@ Ko etahi tuhinga kare pea e whakamaoritia ki te reo pai.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Kounga anti-aliasing (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Monokia nga paanga o muri-tukatuka</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Monokia te pae taitara mata-katoa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Ka aukati i te whakaatu i nga wa katoa ka neke koe i to kiore ki runga o te mata.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Te kounga kakano</value>
@@ -1303,41 +1099,12 @@ Ko etahi tuhinga kare pea e whakamaoritia ki te reo pai.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Taumata 3 (Teitei)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Monokia nga atarangi kaitakaro</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Rahi momotuhi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Ko te uara taunoa ko te 1. Whakaritea mena ka whakamahi koe i te momotuhi ritenga.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Monokia nga kakano whenua</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Monokia te nekehanga tarutaru</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Kaore e taea eVoidstrap te tango Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Kaore e taea te tangoRoblox i tenei wa. Tena panuihia te wharangi awhina e whai ake nei mo etahi atu korero: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Kawemai mai i te konae</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT, me nga konae Markdown</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Ko te urunga mo '{0}' kaore i te whaimana i te mea ko te uara he boolean (he 'True', 'Here' ranei)</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Ko te urunga mo '{0}' kaore i te tika na te mea he tau te uara</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Karekau he konae rangitaki ka tuhia mo tenei whakarewatanga na te mea kaore e taea e Voidstrap te tuhi ki te kōpaki i '{0}'</value>
@@ -1350,9 +1117,6 @@ Ko etahi tuhinga kare pea e whakamaoritia ki te reo pai.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Pūnaha Taunoa</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Ko te urunga mo '{0}' kaore i te whaimana i te mea kaore i te tika te whakatakotoranga o te tātari waahi.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap Kaihanga</value>
@@ -1378,12 +1142,6 @@ Ko etahi tuhinga kare pea e whakamaoritia ki te reo pai.</value>
 
 Ka tere, ka ngawari hoki tenei tukanga whakauru, ka taea e koe te whirihora i tetahi o nga tautuhinga Voidstrapi muri i te whakaurunga.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Paatohia te 'Next' ki te haere tonu.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Kei te ngana koe ki te whakauru i te putanga {0} o Voidstrap, engari ko te putanga hou e waatea ana ko {1}. Kei te pirangi koe ki te tiki ake?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Kōwhiria te wāhi hei tāuta</value>
@@ -1444,18 +1202,6 @@ Ko nga mea katoa e maukati ana, e whakamahia ana ranei ka horoi aunoa ina tukuna
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Whakarewa Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Whakaritehia nga tautuhinga</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>He take?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Tirohia te Wiki mo te awhina</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>I tenei wa kaore koe i te whakauru i te wa whakahaere WebView2 . Ko etahi ahuatanga Roblox ka kore e mahi tika me te kore, penei i te taupānga papamahi. Kei te pirangi koe ki te tango inaianei?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Kaore i taea eVoidstrap te hanga pokatata mo te Papamahi me te tahua Tīmata. Ngana ki te hanga i muri mai ma nga tautuhinga.</value>
   </data>
@@ -1464,9 +1210,6 @@ Ko nga mea katoa e maukati ana, e whakamahia ana ranei ka horoi aunoa ina tukuna
 
 Ki te kore, tena koa ripoatahia tenei tuunga ki nga kai tiaki o tenei marau. KAUA e ripoatahia tenei ki nga takeVoidstrap 's GitHub , he hanga kore mana tenei.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>He pokatata whanui enei ka whakaputa i te tahua whakarewatanga maha-whiriwhiri. Ko nga pokatata mo nga mahi motuhake ka taea te hanga i muri mai i nga tautuhinga.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Whirihorahia me pehea te whakarewatanga o te Voidstrap .</value>
@@ -1508,9 +1251,6 @@ Ki te kore, tena koa ripoatahia tenei tuunga ki nga kai tiaki o tenei marau. KAU
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Kaiwhakamaori</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>He huringa kare ano koe i tiakina. Kei te tino hiahia koe ki te kati me te kore tiaki?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Ko te putanga o Voidstrap i whakarewahia e koe he tawhito ake i te putanga kua whakauruhia e koe inaianei. Ka puta pea nga take
 , ka rereke pea o tautuhinga. Ka tūtohuhia he tāuta anō.
@@ -1518,14 +1258,6 @@ Me haere tonu?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>I rahua te whakarewatanga aRoblox .</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Kua hinga aRoblox .</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Mo nga korero mo te take i penei ai me pehea te whakatau i tenei, panuihia [tenei tuhinga awhina]({0}).
-
-Tirohia mehemea kei te mahi tahi a Roblox me [te kaiwhakarewa taketake]({1}). Mena karekau, na ehara tenei i te take Voidstrap . Mena e tika ana, tirohia te tuhinga awhina.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Kāore i taea te uta raraunga nā te hapa whatunga.</value>
@@ -1536,39 +1268,17 @@ Tirohia mehemea kei te mahi tahi a Roblox me [te kaiwhakarewa taketake]({1}). Me
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>KaitautokoVoidstrap</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Ko enei te hunga i tautoko i a Voidstrap ma te Ko-fi. He mihi nui ki a koutou katoa i konei!
-Ko nga tangata katoa kei konei ka whakatauhia ma o raatau taunaha katoa.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Kāore i taea te uta i ō Tautuhinga. Kua tautuhia ki te whirihoranga taunoa.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Kaore i taea to Fast Flags te uta. Kua tautuhia ki te whirihoranga taunoa.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Hītori kēmu</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Hono ano</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Kare to keemu o naianei e whakaatu i to aroaro Discord na te mea i puta he hapa i te utaina o nga korero keemu.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Ko to 5 ra whakamutunga o te hitori o te keemu. Ko etahi o nga tūmau kua kore e waatea.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Kāore i taea te uiui te tauwāhi tūmau. He tere rawa pea koe ki te uru atu ki nga keemu.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Me ngana ano i muri mai.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Mo tenei whakarewatanga, kaore a Roblox e tirotirohia mo nga whakamohoatanga, kaore hoki e whakamahia nga huringa ki nga mods.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Na te mea me whakauru, me whakahou ranei a Roblox , kaore e taea e Voidstrap te haere tonu.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Kua whakauruhia aVoidstrap ki tenei waahi i mua, a kei te noho tonu, heoi, kaore e taea e te kaiwhakauru te tuhi i te mana whakahaere tawhito. 
@@ -1611,24 +1321,6 @@ Tena koa mukua a Voidstrap.exe mai i te waahi whakauru, ngana ranei ki te whakaa
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Kaore e taea eVoidstrap te tuhi ki te Rehita Windows . Ko te wheori wheori kei te pokanoa me te raru. Tena koa tirohia kia mohio kaore he mea ka aukati i te mahi aVoidstrap .</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Ia marama</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Kotahi-atu</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Whirihorahia nga whiringa e pa ana ki te whanonga a Voidstrapake.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Whakahohehia te tuku tātaritanga ki Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>He ingoamuna kaore he kino, oati. Mo te mohiotanga mo nga mea ka kohia e Voidstrap me te aha, tirohia ta Voidstrap [ kaupapa here tūmataiti ]({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Tātaritanga</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Tautuhi ano nga mea katoa ki te taunoa</value>
   </data>
@@ -1653,10 +1345,6 @@ Kei te pirangi koe ki te whakahohe i te aratau whakamatautau?</value>
     <value>Tāuta</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Hono mai ki ta maatau tūmau tautohetohe</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Tohu</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Kei te pirangi koe ki te whakahohe i te aratau whakamatautau?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag Pūrua</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Tiaki me te uta i nga Pūrua haki tere.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag Kaiwhakatika</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Tiakina nga haki o naianei</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag Pūrua</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Utaina</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Te whakakore i te whakahou Roblox .</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Tautoko Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Mo te mahi tino pai, ka hiahiatia he kaari whakairoiro tautoko.
-He mea nui tenei waahanga kia pai te mahi a nga kaimarumaru.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Hongere</value>
@@ -1707,12 +1373,6 @@ He mea nui tenei waahanga kia pai te mahi a nga kaimarumaru.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Ritenga</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>I ngana aVoidstrap ki te whakahou i te Roblox engari kaore e taea na te mea kei te whakamahia tonu nga konae a Roblox .
-
-Katia koa nga tono kei te whakamahi i nga konae a Roblox , ka whakarewa ano.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip pūranga</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Katia koa nga tono kei te whakamahi i nga konae a Roblox , ka whakarewa ano.</va
     <value>Kaweake</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Kaweake raraunga tātaritanga</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Kohikohia nga korero ka taea te tuku ake i runga ipurangi ki te rapu raruraru kei a koe.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap whirihoranga</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Nga raarangi Voidstrap katoa</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Ko tetahi mea kei te aukati i a Voidstrap ki te hono ki te ipurangi.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>I pau te wa o te hononga, ka tohu pea he hononga ipurangi kino, he paraka paahi ranei.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Hurihia te whakatakotoranga me nga tautuhinga whakaurunga mo Roblox &amp; Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Hongere</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Kōwhiri hongere horahanga. Kaua e huri ki te kore koe e mohio ki taau mahi.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Putanga</value>
@@ -1756,146 +1390,14 @@ Katia koa nga tono kei te whakamahi i nga konae a Roblox , ka whakarewa ano.</va
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>PutangaGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox whakamohoatanga</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Ki te haua te kiritaki Roblox e kore e whakahou ki te putanga hou ake.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Tikiake ana</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Te mana tango a Bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Hurihia te aho tikiake. Ko te {0} te ingoa o te kete, ko te {1} te rahi o nga kohinga kua tangohia, ko te {2} te rahi o nga kohinga.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Monokia Roblox telemetry</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Kia mahara ka whakakorehia e tenei etahi o nga waea waea Roblox anake.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Uta-mua</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Ka utaina i mua i te nuinga o nga Kakano me nga Momotuhi (Whakatupato: Ka Whakanuia te Wa Uta!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>He kakahu paparanga</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Aukati i nga kakahu paparanga kia kore e puta ki runga i nga avatar o etahi atu kaitakaro.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Aratau pouri</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Whakahohehia te uru wawe a roblox DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetry</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Aratau pouri</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Uta-mua</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Paparanga</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>UI Chrome</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Ina haua ka whakamahia e Roblox te pae runga tawhito.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Maamaa nga FFlag o naianei</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Kua tawhito tenei hongere, a kua kore e whakahoutia. Tena koa whakamahia tetahi atu hongere.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Ko te hongere kei runga koe i tenei wa ({0}) kua tawhito, me te ahua kua kore e whiwhi whakahou.\n
-Kei te pirangi koe ki te huri ki te hongere taunoa ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Hohenga huringa hongere aunoa</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Ka ngana aRoblox , Voidstrap ranei ki te whakarereke i to hongere pai.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Huri aunoa</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Tohe tonu</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Kaua rawa e huri</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Patuiro</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>TahuaRoblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Debloat Roblox tahua me nga takahuri ritenga</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Te tukunga</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>Takahuri VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Pātene urupare</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Kaiwhiri reo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Pātene Haptics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Potae taara</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Whakamaoritanga korerorero</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Ka taea te whakakore i te takahuri aratau VR.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Hunaia te paatene mo te tuku urupare mo te kounga whakamaori.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Ka mono i nga ahuatanga urupare haptic, penei i nga wiri mo nga kaiwhakahaere.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Kei te ngana aRoblox ki te tautuhi i to hongere ki te {0}, engari ko {1}to hongere pai inaianei.
-
-Kei te pirangi koe ki te huri i to hongere pai ki te {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Ka tango i nga tatūkē FPS mai i te tahua.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Ka taea e nga kaitakaro te whakakore i te whakamaori atanga.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Ka mono i te whakamaoritanga aunoa o nga karere korerorero.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Te ahua o te haki</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Whakaatuhia nga uara o nga haki kua tohua i te wa whakahaere. Ko ia haki kua wehea te piko.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
@@ -1921,20 +1423,8 @@ Kei te pirangi koe ki te huri i to hongere pai ki te {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Te wa</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Hash Putanga</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Whakahauhia te Voidstrap ki te tango i te putanga mai i te hash motuhake. Tena koa kaua e huri ki te kore koe e mohio he aha tenei mahi.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Tiaki me te Whakarewa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Te pakaruhanga ping</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Ka tukuna nga korero ping taipitopito ki te papatohu Roblox .</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>I rahua te whakarewatanga na te ngaro o te kiritaki.
@@ -1943,26 +1433,8 @@ Whakaaetia te Roblox whakamohoatanga.</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Rangitaki kaitākaro</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Ko te hongere kua tohua kaore i te noho, he mea motuhake ranei</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Ko te hongere kei runga koe i tenei wa ({0}) kua rahuitia mai i te whakamahinga a te iwi. Ka noho koe inaianei ki te hongere taunoa ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Kei te tiki i nga korero tukunga hou, tatari koa...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Karere</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Rangi karere</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Ka whakaatu i nga karere i tukuna tata mai e nga kaitoro.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Ko te tautoko a Bloxshade e hiahiatia ana mo nga kaimarumaru.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Mauruuru koe mo te whakamahi Bloxshade me Voidstrap</value>
@@ -1991,12 +1463,6 @@ Whakaaetia te Roblox whakamohoatanga.</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Nga whakahoutanga hou me nga panui</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Uta ana i nga korero...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Nga korero korero</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Whakaaetia te Roblox whakamohoatanga.</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Kua haua</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Whakamahia te Sober taunoa ka waiho he tautuhinga i raro i te mana o Sober . Ma te tango i te takahi ka whakahokia te uara i tautokohia e Voidstrap .</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Whakaotia te oma tuatahi a Soberi mua i te tautuhi i nga huringa, katia te Soberi mua i te huri. Ko nga huringa kua tiakina ka pa ki te wa ka timata te Sober.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Wātū me ngā mahi</value>
@@ -2038,18 +1498,6 @@ Whakaaetia te Roblox whakamohoatanga.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Katia te Sober i muri i te wehe i tetahi wheako.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Tukua a Sober ki te whakaputa mahi keemu ma Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Patene honoDiscord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Tukua a Sober ki te whakauru i te paatene hono ki te Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Te whakauru GameMode</value>
@@ -2083,12 +1531,6 @@ Whakaaetia te Roblox whakamohoatanga.</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Mahi</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Tohu waahi tūmau</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Ka whakaatu i te tohu tauwāhi tūmau Soberi a ia e takaro ana.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Aratau pa</value>
@@ -2171,9 +1613,6 @@ Whakaaetia te Roblox whakamohoatanga.</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Tango papamuri</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Kōwhirihia te kaupapa e whakamahia ana puta noa i ia matapihi Voidstrap .</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Whakaritea</value>
   </data>
@@ -2253,9 +1692,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Whakaora</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Tāmata</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>E panui ana i nga urutau whatunga Windows ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Whakamahia he ingoa pokatata whaimana kaore he riipene, ingoa konae kua rahuitia.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>He pokatata me tenei ingoa kua noho. Kōwhiria he ingoa kē.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Kōwhiria he ata pokatata</value>
@@ -2576,7 +2009,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="FlagSearch.Message13" xml:space="preserve"><value>He muhu te rahi o te konae haki</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>I huri te kōnae haki i te wa e panuitia ana</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>He nui rawa te whakaurunga haki</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>I kaweake nga haki {flags.Count} ki {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Kaweake Kua Oti</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Hapa te kaweake haki:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Hapa Kaweake</value></data>
@@ -2655,12 +2087,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Kaore i te mohiotia</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>ipurangi</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Tuimotu</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Kua tohua: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Patohia te kupu tika e whakaatuhia ana i raro nei hei whakaae ki enei here ka ha
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>kēmu</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Wahi iti</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Kimihia etahi atu waahi o tenei wheako.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Utaina nga waahi iti</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Me whakaae te kaihanga ki te hono tika. Ko etahi waahi ka hiahiatia he waea waea.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Whakauruhia he ID Game hei uta aunoa i ona waahi.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Whakatuwheratia ano tenei ripa hei ngana ano.</value></data>
@@ -2825,12 +2250,6 @@ Me aha koe?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>I raro i te wharangi</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz whakaatu mariko</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Ka whakaatahia te mata matua i te wa e rere ana a Roblox me te whakahoki ano ina kati te Roblox . Ko te mata tinana e pupuri ana i tana ake tepe whakahou.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Te Reo Maori</value>
   </data>
@@ -2872,15 +2291,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Whakamua</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>KĀINGA</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>WHAREPUKAPUKA</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>KARERE</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Tirohia mo nga Whakahoutanga</value>
@@ -2998,9 +2408,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Tīpakohia he aha te Tiaki me te Whakarewa me timata.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Peke ki tetahi wharangi, tautuhinga ranei.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Rapua nga wharangi me nga tautuhinga</value>
@@ -3431,9 +2838,6 @@ Me aha koe?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Utaina atu</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Hoki ki nga putea mod</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>na</value>
   </data>
@@ -3445,9 +2849,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Hoatu ki aku Mods</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Tonoa mo Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Tonoa mo te Fleasion</value>
@@ -3470,14 +2871,8 @@ Me aha koe?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Taku Mods</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Tāpirihia he mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Tāmatahia te rārangi</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Whakatuwheratia te kōpaki whare pukapuka mod</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Rapu Mods...</value>
@@ -3485,23 +2880,14 @@ Me aha koe?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Tāpiri Mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Ētahi atu mahi mod</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Tuwhera te Whare Pukapuka</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>RĀNEI</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Tōia te mod ki te huri tono raupapa</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Whakahohe, whakakorehia ranei tenei mod</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Tirohia tenei mokihi mod</value>
@@ -3557,9 +2943,6 @@ Me aha koe?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Whakaatu</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Tae mata</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Te hauhautanga</value>
   </data>
@@ -3574,9 +2957,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>He makariri ake te kino, he mahana ake te pai.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Whakaene me nga papa</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Whakamaenetanga tapa</value>
@@ -3617,15 +2997,6 @@ Me aha koe?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Ka tae ano te mata kia ngawari ake te wehewehe i nga tae</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (whero/matomato)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (whero/matomato)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (puru/kowhai)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Te kaha</value>
   </data>
@@ -3634,9 +3005,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>He whakaatu he aha nga tangata matapo e kite ana, kaua e whakatika.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>I roto i nga taputapu keemu</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Karaka</value>
@@ -3968,12 +3336,6 @@ Me aha koe?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Maemaa</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Mana whakahaere rauemi</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Te whakaritenga haumaru me nga mana mahara mo Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU tepe</value>
   </data>
@@ -3985,12 +3347,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Whakaritea te Roblox i te wa e arotahi ana</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Te whakamahi rauemi papamuri</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Kia noho mama ake te Roblox me te Voidstrap ki te kore e kaha</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Whakaitihia nga rauemi ka kore e aro te Roblox</value>
@@ -4111,12 +3467,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Me pehea te whakakii i te matapihi keemu Roblox i to mata</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Kua huna nga whakakikorua ki te mata katoa</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Kua hunahia to pehu kiore Windows me nga whakakikorua katoa</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Kei te hiahia XWayland i runga i te Linux</value>
@@ -4289,12 +3639,6 @@ Me aha koe?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Tāpiri ki Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Kaihuri kaute</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Waihanga, tārua, ka huri i ngā pūkete Roblox .</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Tirohia nga keemu i takaro tata nei koe.</value>
   </data>
@@ -4345,9 +3689,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Ko te hono atu ki tetahi keemu mai i to kaitirotiro ka whakatuwhera tika i te Roblox , a ko te whakarewatanga mai i te Voidstrap ka kati ina timata te Roblox . Ka mutu te mahi o nga whakakikorua me era atu o te keemu Voidstrap .</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Whakaatu me te Whakatau</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Tautuhia</value>
@@ -4736,9 +4077,6 @@ Me aha koe?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Whakahokia nga manakohanga katoa ki te taunoa.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Kōnae Tautuhinga</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Maukati kōnae tautuhinga</value>
   </data>
@@ -4903,30 +4241,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Nga Korero Hou Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Tirohia nga panui Roblox katoa</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Torotoro nga korero katoa</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Hou i runga i te Putumōhio</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Tirohia nga mea hou katoa kei runga i te raarangi Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Tirohia etahi atu</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Uta ana i nga tuemi putumōhio hou...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Karekau he tuemi putumōhio hou inaianei.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>He iti</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Haere tonu te purei</value>
@@ -5141,48 +4455,6 @@ Me aha koe?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Wahi</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox Kaihuri Pūkete</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Kua hainatia hei</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Tāpirihia tēnei pūkete</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Waitohu atu</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Rapua nga kaute kua tiakina ma te ingoa, te tuhipoka, te ID kaiwhakamahi ranei</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Kawemai ma te pihikete</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Kawemai he kaute mai i tana pihikete .ROBLOSECURITY</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Whakapirihia he uara .ROBLOSECURITY katoa, Whakapiri pihikete anake kei a koe.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|KIA WHAKATŪPATO: KAUA E TIAKI TĒNEI...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>NAIANEI</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Tāpirihia he tuhipoka</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Whakawhiti</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Tārua ID kaiwhakamahi</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Tango pūkete kua tiakina</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Me aha koe?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Whakatuwhera te Kaiwhakatika</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Whakatika ki tetahi atu papatono. Ko te tiaki i reira ka whakahōu i tēnei matapihi.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Pūwhakarewa</value>
   </data>
@@ -5501,17 +4770,11 @@ Me aha koe?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>WHAKAMAHI</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>momo</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Max kaitākaro</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Nga toronga</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Hangaia</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Kua whakahoutia</value>
@@ -5584,9 +4847,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Whakarewahia he keemu inaianei, hangaia ranei he pokatata papamahi ka taea te whakamahi</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>tauranga</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Whakamahia te ID waahi mai i te keemu Roblox URL.</value>
@@ -5819,9 +5079,6 @@ Me aha koe?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Rapua ma te ingoa keemu, kaihanga, ID waahi ranei...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Tikiake</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Kua whakauruhia</value>
   </data>
@@ -5846,9 +5103,6 @@ Me aha koe?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Nga taapiri</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, tuwhera ki Toronga</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, tuwhera ki Toronga</value>
   </data>
@@ -5866,33 +5120,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Manatokohia nga konae</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Aku tatūkē</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Kawemai he tatūkē</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Kaweake i tenei tatūkē</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Kawemai he ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Mukua te tatūkē kua tohua</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Whakaingoatia tenei ahua hei tiaki</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Whakawetohia nga mea katoa</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>He marau Corestrap ngawari engari matatau.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Tēnā koe, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Nga Kaituku Matua</value>
@@ -6113,13 +5340,7 @@ Me aha koe?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Hohe</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Rahi Tūmau</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>Kōrerorero</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
     <value>Kōrerorero</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
@@ -6133,9 +5354,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Ko nga whakahoutanga hou me nga panui Voidstrap ka whakaatuhia ki konei</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Pānuitia atu</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>I mua atu</value>
@@ -6290,15 +5508,6 @@ Me aha koe?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Hukarere</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Ko nga wharangi taapiri kua whakarōpūhia ki raro i te Ētahi atu i te paetaha.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Whakatikatika Roblox's ake i roto i te tautuhinga kēmu.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Panuihia nga korero a Voidstrap , nga whakahou me nga panui huinga.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Ka whakarato korero mo nga waahanga FFlags.</value>
   </data>
@@ -6319,9 +5528,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Putanga, puna me nga take.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Pūrongo mō te tārua</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Tono Mai</value>
@@ -6358,15 +5564,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Tikiake CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Kōmaka:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Tātari:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Mauī:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Nga wheako rapu</value>
@@ -6685,9 +5882,6 @@ Hapa: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Aratau Toia Mata Ora</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Toia tetahi kaari whakakikorua tika ki to matapihi keemu. Patohia te Esc ka paato ranei kua Oti ina oti.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Mapu aukume</value>
   </data>
@@ -6760,9 +5954,6 @@ Hapa: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Whakawhitiwhiti</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Paepae Tauranga</value>
   </data>
@@ -6795,9 +5986,6 @@ Hapa: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Tapa mata u</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Kōwhiria mēnā ka paheke mai te ū wātū i raro, i runga rānei o te keemu.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Raro</value>
@@ -6841,9 +6029,6 @@ Hapa: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Aputa pokapū</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Tae Reticle</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Whakapae i waenganui i te wehenga</value>
   </data>
@@ -6852,18 +6037,6 @@ Hapa: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Whakahokia te crosshair ki waenganui</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Whakaatuhia te Whakatupu Tāpare HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Ka whakaatu i te FPSi te waa tuuturu, nga papa i hangaia, me te waea miihini i roto i te keemu.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Whakamahia te tuunga HUD ritenga</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Whakaaetia te whakatakoto i te pouaka waea Whakatupu anga anga ki hea ki te mata.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Whakahaerehia nga tuunga kua tiakina me nga tohu pine mo ia matapihi taputapu ka tuwhera mai i te tauranga waahi.</value>
@@ -7231,9 +6404,6 @@ Hapa: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>WAV papapātuhi ritenga</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Tīpakohia he kōnae ororongo .wav mo nga pao matua</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>rōrahi oro papapātuhi</value>
   </data>
@@ -7254,9 +6424,6 @@ Hapa: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>WAV kiore ritenga</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Tīpakohia he kōnae ororongo .wav mo nga pao kiore</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Roro oro kiore</value>
@@ -7291,12 +6458,6 @@ Hapa: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Waihanga, whakarite, whakatika kaupapa ritenga mo te whakakikorua o nga patene.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Kaupapa me te ahua</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Whakaatu me te Oro Kōwhiringa</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Kaupapa Patuhi Hou</value>
   </data>
@@ -7305,81 +6466,6 @@ Hapa: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Mana Kaupapa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>JSONraw</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Hoatu Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Tae &amp; Paraihe</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Papamuri Matua (Taunoa)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Papamuri Matua (Pēhia)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Tae Kuputuhi Matua (Taunoa)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Tae Kuputuhi Matua (Pēhia)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Tae Kaitatau CPS (Taunoa)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Tae Kaitatau CPS (Paetia)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Tae Taitapa Matua</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Tae Tirama / Nako</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometry &amp; Tianarama</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometry</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Matotoru Taitapa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Rorohiko Kokonga</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Tirohanga Tirama</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Maamaa Opacity</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Nga Paanga me te Kuputuhi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Karaehe Whakamuri / Kiriaku</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Pēhi i te Tauine Kamokamo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Whanau Momotuhi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Taumaha Momotuhi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Arokite Ora Tauwhitiwhiti</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Patohia tetahi ki te whakamahi ranei i te Raupapa Whakamatau hei arokite i nga pakiwaituhi me te tangi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Te Raupapa Whakamatau</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Whakahokia</value>
@@ -7392,9 +6478,6 @@ Hapa: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Whakamahia te Nako Pūnaha</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>NAKO</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Ko te ingoa kaupapa kaore e taea te putua.</value>
@@ -7423,23 +6506,8 @@ Hapa: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>He kaupapa me taua ingoa kua noho, he muhu ranei te ingoa.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Whakaahua Ritenga</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Whakaahua Papamuri Matua</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Pikitia Atahanga Matua</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Whakaahua Totoro</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Ataahua Opacity</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Waehere Whakahōputu</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Tāpiri Kōnae Atahanga</value>
@@ -7447,59 +6515,14 @@ Hapa: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Whakatuwhera Kōpaki</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Kōkuhu Snippet</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Maamaa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Waehere JSON whaimana</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Hapa wetereo</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Waehere Kaupapa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Kaiwhakarite Kuputuhi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Pūpāpātuhi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Whakaahua Puapumatua</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Pikitia Pikitia Whakaahua</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Whānui</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Teitei</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Rorohiko Kokonga</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Tapanga Ritenga</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Huna Tapanga</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Reo</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>I momoho te wetewete</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Hapa wetereo i roto i te waehere</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Hoatu Waehere</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 Tuku!</value>
@@ -7521,42 +6544,6 @@ Hapa: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Tuwhera ki Toronga</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Ka whakamahi NVIDIA DLSS i runga i nga kaari whakairoiro RTX. Ko te tango tuatahi mo te 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Ma te tango i nga konae DLSS, ka roa te meneti...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>Kua whakauruhia te DLSS. Ka utaina i te wa ka tiimata te RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>I tangohia te DLSS.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>Kaore i taea te whakarereke i te DLSS: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>Kei te hiahia a DLSS he kaari whakairoiro NVIDIA RTX.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox wa whakahaere</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Kōwhiri me pehea te whakahaere a Voidstrap i te Roblox i runga i te Linux. Ka taea e koe te huri i nga wa katoa mai i te tahua putanga Roblox .</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober me Vinegar (e taunakitia ana)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Ka takaro aSober i te putanga Android o Roblox me Vinegar te whakahaere Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Ka whakahaerehia eRosemary nga putanga macOS o Roblox me Roblox Studio. He mea hou, he whakamatautau tonu.</value>
@@ -7710,14 +6697,8 @@ Tukua taua kōnae ki te tangata e awhina ana ia koe. Ko nga taipitopito whaiaro 
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Kaore i taea te hanga i te konae tautoko: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>RANGATIRA TATAU</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Tūmau tūmataiti</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Ia tūmau tūmataiti kei a koe, i pōhiritia rānei, ka kōmakahia mā te kēmu.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Uta ana i o tūmau tūmataiti</value>
@@ -7766,26 +6747,6 @@ Tukua taua kōnae ki te tangata e awhina ana ia koe. Ko nga taipitopito whaiaro 
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Tūmau: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>tauira hohonu AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Tikiake ana i te tauira hōhonu: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Kua reri te tauira hohonu. Ka whakamahia i te wa ka timata te Roblox .</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Kaore i taea te tango i te tauira hohonu: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Whakakā RiDepth mo RiShade? He tauira hohonu AI i hangaia mo Roblox, me nga paanga e hiahia ana kia hohonu, penei i te aukati ambient, te hohonu o te mara me nga whakaata, he pai ake te ahua ki a ia.
-
-Ka tangohia e ia {0} MB. Mena ka whakaheke koe, ka whakamahia te whakatau tata. Ka taea e koe te huri i tenei i muri mai i te wharangi RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Ka whakamahi i te RiDepth mo nga paanga hohonu ake. Ka whakamahia i te wa ka timata te Roblox .</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Tangi</value>
@@ -7961,9 +6922,6 @@ Ka tangohia e ia {0} MB. Mena ka whakaheke koe, ka whakamahia te whakatau tata. 
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studio monomai|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Hoki ki monomai</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Tuwhera ki te Toa Kaihanga</value>
   </data>
@@ -7984,21 +6942,6 @@ Ka tangohia e ia {0} MB. Mena ka whakaheke koe, ka whakamahia te whakatau tata. 
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Whakanuia</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Tatūkē</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Karekau he tatūkē i kitea i te kōpaki tatūkē RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Kua tatūkēhia.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Kua tiakina te tatūkē. Ka pa ana ki te wa ka tiimata te RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Kaore i taea te whiriwhiri i tenei tatūkē.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Te whakahaere kaute</value>
@@ -8177,20 +7120,11 @@ Ka tangohia e ia {0} MB. Mena ka whakaheke koe, ka whakamahia te whakatau tata. 
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Karekau he mapi i whakauruhia</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Kī whakakikorua</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Ka whakatuwhera me te kati i te tahua ReShade i a koe e takaro ana. Patohia te pouaka, ka pehi i tetahi kii.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Pēhia te kī, ka whakakorehia e Esc</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>Kua whakamahia kētia a{0} e tētahi atu taupānga.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Ka tiakina, ka tuwhera te tahua ReShade me {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Whakaputa mono</value>
@@ -8303,12 +7237,6 @@ Ka tangohia e ia {0} MB. Mena ka whakaheke koe, ka whakamahia te whakatau tata. 
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>I rahua te whakaputanga: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"Ko te whakahaere i to hae ka mohio koe kaore te rama o tetahi atu e pouri i a koe."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Hurihia nga tohu</value>
   </data>
@@ -8357,35 +7285,11 @@ Ka tangohia e ia {0} MB. Mena ka whakaheke koe, ka whakamahia te whakatau tata. 
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Kua oti</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>He ngoikore rawa to kaari whakairoiro ki te whakahaere pai i te RiShade . Kei te pirangi koe ki te whakakā i te aratau mahi ReShade ? He tere ake te rere o nga paanga, a ka taea e koe te whakaweto i nga wa katoa i roto i te whakakikorua ReShade .</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Hono AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Tukuna tetahi taupānga AI e tautoko ana i te MCP ki te panui me te whakatika i tenei i roto i te waa</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Honoa tetahi taupānga AI e tautoko ana i te MCP, penei i te Cursor, VS Code, Windsurf, LM Studio ranei, kia taea ai e ia te panui me te whakatika i nga kaiwhakatika Voidstrap i te waa tuuturu.
-
-Tāpirihia tēnei tūmau ki ngā tautuhinga MCP i tō taupānga AI:
-
-{0}
-
-Tuwhera tonu te Voidstrap me te ētita i te wā e mahi ana te AI. Ko ona huringa ka whakaatu i roto i te arokite i te wa tonu ka tuhia ki te kōpae ina tiakina.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Honoa tetahi taupānga AI e tautoko ana i te MCP, penei i te Cursor, VS Code, Windsurf, LM Studio ranei, kia taea ai e ia te panui me te whakatika i nga kaiwhakatikatika Voidstrap i te waa.
-
-Tāpirihia tēnei tūmau ki ngā tautuhinga MCP i tō taupānga AI (kua tāruatia ki tō papatopenga):
-
-{0}
-
-Tuwhera tonu te Voidstrap me te ētita i te wā e mahi ana te AI. Ko ona huringa ka whakaatu ki te arokite tonu, ka tuhia ki te kopae ina tiakina.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Honoa ki {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Kōwhirihia ko tēhea taupānga AI hei hono atu ki te Voidstrap</value>
@@ -8598,9 +7502,6 @@ Tuwhera tonu te Voidstrap me te ētita i te wā e mahi ana te AI. Ko ona huringa
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Kua whakauruhia nga mods</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Kei runga tenei mod engari kaore i utaina. Tirohia nga raruraru kei raro nei.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Nga raruraru tata nei</value>
   </data>
@@ -8672,9 +7573,6 @@ Tuwhera tonu te Voidstrap me te ētita i te wā e mahi ana te AI. Ko ona huringa
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>{0}/{1} kua tiakina me te whakahou i nga mods.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Nga huringa kaore i tiakina</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Pihanga mod hohe</value>
@@ -8770,9 +7668,6 @@ Tuwhera tonu te Voidstrap me te ētita i te wā e mahi ana te AI. Ko ona huringa
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Karekau he tauira e rite ana ki to rapunga.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>na @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Tāuta</value>
@@ -8939,9 +7834,6 @@ Tāuta tonu?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Ko nga paetukutuku e hono ana</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Kōnae</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Whakakā</value>
   </data>
@@ -8957,104 +7849,8 @@ Tāuta tonu?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Ka whakamahi i to putea Roblox (panui anake, kaua e kite i to takiuru)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Waehere TaupāngaVoidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Ia Voidstrap kōnae pūtake</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Tirotiro ia kōpaki me nga konae o te waehere Voidstrap . Ka tiakina nga whakarereketanga hei kape i raro i to kōpaki raraunga Voidstrap , ko te taupānga whakahaere e kore e huri, e kore hoki e pakaru mai i te whakatika, ka kawea tahi nga kape ina hiahia koe ki te hanga.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Rapua nga ingoa kōnae me te waehere</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Rapu</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Tirotiro kōnae</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Kaweake katoa</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Tuhia te katoa o te rakau puna, me o whakatikatika, ki roto i te kōpaki ka tohua e koe</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Tiakina kape</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Tautuhi ano ki te taketake</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Tīpakohia he konae kei te taha maui hei panui</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Karekau tenei hanga e mau i te rarangi puna, whakahaere i te hanga katoa o Voidstrap ka ngana ano</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Kaore i te waatea te rarangi puna ki tenei hanga</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Kua tiakina te kape whakatika</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Ko nga konae{0} mai i te waehere Voidstrap , {1} nga kape whakatika kua tiakina</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Kaore i taea te panui te konae: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} pūāhua{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, taketake mai i tenei hanga</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, e whakaatu ana i to kape kua whakatikahia</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} i tiakina hei kape whakatika, me hanga ano hei whakahaere i tenei huringa</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Kei te whakamahi tonu te taupānga rere i tana ake waehere. Kaweake katoa ka hanga i te kōpaki kaweake hei whakahaere i to whakatika.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Tautuhi ano {0} ki te konae taketake mai i tenei hanga?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Patohia kia 2 nga tohu hei rapu</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>Ko nga whakataetae{0} mo te {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Kaore i taea te rapu: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Kōwhiria he kōpaki hei kaweake i te puna Voidstrap ki roto</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>I kaweake nga konae {0} ki {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Ko nga konae {0} i kaweake. Whakatūwherahia te kōpaki ināianei?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Kaore i taea te kaweake te puna: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Kaore i taea te whakatuwhera i te kōpaki: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Kaore i taea te kape te tiaki: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Waehere Taupānga</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Tirotiro me te whakatika i nga konae puna Voidstrap kei roto i te taupānga</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Ka whakakapihia e tenei mod nga konae ka whakakapia ano e etahi atu mods:
@@ -9075,26 +7871,11 @@ Ka taea e nga mods inaki te ahua o Roblox te ahua kee ranei, engari kaore e taea
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap Waehere Mod</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Ia Voidstrap mod kōnae</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Tirotiro me te whakatika i te waehere o ia mod Voidstrap kua whakauruhia. Ko nga huringa kua tiakina ka utaina ano te mod i tenei wa tonu.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} nga konae puta noa i nga {1} mods</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Kaore ano kia whakauruhia nga tauira Voidstrap</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Waehere Mod</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Tirotiro me te whakatika i te waehere o to Voidstrap mods</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} i tiakina, ka utaina ano te mod inaianei</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Kōnae</value>
@@ -9220,9 +8001,6 @@ Whakaaetia?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Patohia te mita tere</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Tirama pakiwaituhi</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Hangaia he pokatata mata</value>
@@ -9238,9 +8016,6 @@ Whakaaetia?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Tāruatia te hononga kēmu</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Pokatata</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Whakahaere</value>
@@ -9647,9 +8422,6 @@ Whakaaetia?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Ka whakaatu i te maha o ngā kaitākaro kei tō tūmau i tō kōtaha Discord.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Whakakapia ngā kakano, ngā oro, ngā tauira me ētahi atu kōnae kēmu ki ōu ake.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Kawemai ZIP</value>
   </data>
@@ -9658,9 +8430,6 @@ Whakaaetia?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Tāpirihia he mod, kawemai rānei i tētahi he kōpaki content, ExtraContent, PlatformContent rānei kei roto.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Ka matua ngā mod kei runga ake i te rārangi. Tōia tētahi mod hei whakaraupapa anō.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Ka pā ki</value>
@@ -10075,12 +8844,6 @@ Tāuta SteamVR ināianei?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Whakatangihia, okioki ranei</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Whakaaturia ngā pūrongo kēmu ina huakina</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Ka huaki aunoa i te papa pūrongo kēmu ina huakina te tāpiri.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Moutere puoro</value>
   </data>
@@ -10320,9 +9083,6 @@ Tāuta SteamVR ināianei?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Whakatuwhera anō i a Voidstrap ina kati a Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Ka whakahokia mai a Voidstrap ki te whārangi Kāinga ina katia e koe a Roblox, kaua e puta.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Raihana GNU GPL 3.0</value>
@@ -10666,30 +9426,6 @@ Tāuta SteamVR ināianei?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Whakakotahitanga</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Whakaatuhia to mahi Roblox i Discord. Kaua rawa e haina ki te Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Whakaatu ingoa wheako</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Whakaatuhia te wheako o naianei ki to mana.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Whakaatuhia te wa kua pahemo</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Whakaatuhia te roa o te wa e haere ana.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Pātene hono</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Tukuna nga hoa kia uru mai ki to wheako o naianei.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Tautoko puruhi</value>
   </data>
@@ -10788,9 +9524,6 @@ Tāuta SteamVR ināianei?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Inamata</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Whakahaerehia te kiritaki Android Roblox i runga Linux x86_64 me ARM64 ki Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Kaore i taea e Voidstrap te whakaoti i te whakaurunga ki tenei waahi.{0}
@@ -11251,11 +9984,6 @@ Tauira:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>Ka whakamahi a RiShade i tana paipa atarangi Vulkan ki Mocktail me te kore e pā ki ngā atarangi a Roblox. Kāore a Sober e tautokona.
-
-Whakahohe i a RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>Ka whakahaere a RiShade i te ReShade ōkawa hei paparanga ki runga i a Roblox. Kāore rawa ia e kuhu i tētahi mea ki te kiritaki Roblox.
 
 Whakahohe i a RiShade?</value>
   </data>
@@ -11868,9 +10596,6 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Wewete i runga {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>A e kore e taea e matou te wareware i o hoa: te hunga i uru mai koe, me te hunga i uru mai ki a koe.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>TO ROBLOX</value>
   </data>
@@ -11879,12 +10604,6 @@ Whakahohe i a RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Poiheretia ratou. Paati ki a ratou. Whakauru atu ki a raatau kaore he upoko.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>TAHAKI</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Tokorua noa nga hoa e kaha ana ki te mahi tahi.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Purei {0}</value>
@@ -11903,12 +10622,6 @@ Whakahohe i a RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} nga karere</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} korerorero</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} nga korerorero</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>TE KAHU AVATAR</value>

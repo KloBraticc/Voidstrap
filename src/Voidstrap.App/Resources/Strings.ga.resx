@@ -125,17 +125,8 @@
 
 IarrfaidhWindows ort a dheimhniú go scriosfaidh tú an chéad deimhniú eile. Cliceáil Sea chun an glantachán a chríochnú ionas go mbeidhRoblox ag rith de ghnáth.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Níorbh fhéidirVoidstrap a nuashonrú go huathoibríoch go leagan {0}. Déan é a nuashonrú de láimh trí é a íoslódáil agus a rith ón suíomh Gréasáin.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>TáRoblox ag rith faoi láthair, agus má sheoltar cás eile dúnfar é. An bhfuil tú cinnte gur mhaith leat leanúint ar aghaidh ag seoladh?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Seans go bhfuilRoblox síos faoi láthair. Féach {0} le haghaidh tuilleadh eolais.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Níorbh fhéidir nasc a dhéanamh, rud a léiríonn nasc idirlín lag nó bloc balla dóiteáin is dócha. Má tá do nasc ceart go leor, cinntigh le do thoil nach bhfuil do frithvíreas ag cur bac ar Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Ní mór duit Voidstrap a shuiteáil ar dtús roimh dhíshuiteáil.</value>
@@ -152,21 +143,9 @@ IarrfaidhWindows ort a dheimhniú go scriosfaidh tú an chéad deimhniú eile. C
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Ag nascadh le Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Suiteáil {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Suiteáil WebView2, fan go fóill...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Ag tosú {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>{product}á uasghrádú ...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Faigh an Voidstrapis déanaí ...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Ag fanacht le cásanna eile...</value>
@@ -186,14 +165,8 @@ IarrfaidhWindows ort a dheimhniú go scriosfaidh tú an chéad deimhniú eile. C
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Bán</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Rith ar chluiche ar leith</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ID cluiche</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Dúnadh uathoibríoch nuair a dhúnann an cluiche</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Simplí</value>
@@ -218,9 +191,6 @@ IarrfaidhWindows ort a dheimhniú go scriosfaidh tú an chéad deimhniú eile. C
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Ní thacaítear le leagan{0} {1} a thuilleadh</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Ní aithnítear leagan{0} {1}</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>Ní féidir le leanbh {1}a bheith ag{0}</value>
@@ -337,9 +307,6 @@ IarrfaidhWindows ort a dheimhniú go scriosfaidh tú an chéad deimhniú eile. C
     <value>Níorbh fhéidir an bootstrapper saincheaptha a shocrú: {0}.
  Réamhshocrú go Líofa.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Níl aon téama saincheaptha roghnaithe.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Athainmnigh</value>
   </data>
@@ -399,9 +366,6 @@ IarrfaidhWindows ort a dheimhniú go scriosfaidh tú an chéad deimhniú eile. C
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Oscail comhad logála</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Ilghnéitheach</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Ainm</value>
   </data>
@@ -448,10 +412,6 @@ IarrfaidhWindows ort a dheimhniú go scriosfaidh tú an chéad deimhniú eile. C
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Suíomh</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Suíomh: {0}
-Cliceáil le haghaidh tuilleadh eolais</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Ceangailte leis an bhfreastalaí poiblí</value>
   </data>
@@ -467,23 +427,11 @@ Cliceáil le haghaidh tuilleadh eolais</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Áit {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Áit {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Scanadh freastalaithe{0}</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Athnuaigh</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Íoslódáil níos mó freastalaithe</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Folaigh freastalaithe iomlána</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Cuardaigh ID na cathrach, na tíre nó an fhreastalaí</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>An chuid is mó imreoirí</value>
@@ -496,9 +444,6 @@ Cliceáil le haghaidh tuilleadh eolais</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Bígí</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Reatha</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Freastalaithe poiblí á lódáil</value>
@@ -524,29 +469,8 @@ Cliceáil le haghaidh tuilleadh eolais</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>Imreoirí{0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Anaithnid</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Cluiche is fearr</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Cluiche is fearr</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Coiscthe</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Maidir {0} ms uait</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Freastalaithe {0} suite go dtí seo</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} de fhreastalaithe {1} suite</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Ag bogadh go {0}tú</value>
@@ -590,9 +514,6 @@ Cliceáil le haghaidh tuilleadh eolais</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Tá tú anseo</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Brabhsálaithe cluiche</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Lean ort</value>
   </data>
@@ -601,9 +522,6 @@ Cliceáil le haghaidh tuilleadh eolais</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Cuardach</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Cuardaigh cluichí Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Cluichí a luchtú</value>
@@ -614,20 +532,11 @@ Cliceáil le haghaidh tuilleadh eolais</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Níl aon cluichí is fearr leat sábháilte</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Cuardaigh cluiche Roblox de réir ainm</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Ní bhfuarthas aon cluichí do {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Níorbh fhéidir cluichí a lódáil</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} ag imirt</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Bígí</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Cuir Fast Flagleis</value>
@@ -856,17 +765,11 @@ Ar mhaith leat do leagan suiteáilte faoi láthair a uasghrádú?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>TáVoidstrap ag rith cheana féin</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Is féidir leat breathnú difriúil, retro, nó fiú díreach cosúil le Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Cumraigh roghanna saincheaptha ilghnéitheacha eile.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Saincheapadh</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Ní mór go mbeadh sé ina chomhad ilmhéide .ico le méideanna 16px go 128px. Socraigh Icon mar 'Custom' chun é a úsáid.</value>
@@ -891,12 +794,6 @@ Ar mhaith leat do leagan suiteáilte faoi láthair a uasghrádú?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Deilbhín</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Réamhamharc</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Roghnaigh conas ba chóir dó breathnú. Ní bhaineann téama dorcha le Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Stíl</value>
@@ -925,9 +822,6 @@ Ar mhaith leat do leagan suiteáilte faoi láthair a uasghrádú?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Force Roblox athshuiteáil</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Cuir nua leis</value>
   </data>
@@ -936,13 +830,6 @@ Ar mhaith leat do leagan suiteáilte faoi láthair a uasghrádú?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Ar ais</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Is féidir éagobhsaíocht nó rudaí gan choinne a bheith mar thoradh ar mhí-úsáid a bhaint as seo.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Bain úsáid as le rabhadh.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Tá luachanna socraithe cheana féin ag cuid de na bratacha atá tú ag iarraidh a iompórtáil. Ar mhaith leat a luachanna reatha a fhorscríobh leis na cinn atá sainithe san iompórtáil?
@@ -954,14 +841,8 @@ Tá sainmhínithe bratach salach ar a chéile {0} :
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Scrios roghnaithe</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Bainistigh do Fast Flagsféin. Cliceáil faoi dhó ar cholún lena chur in eagar.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Easpórtáil JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Níl an iontráil do '{0}' bailí mar ní féidir leis an ainm ach litreacha, uimhreacha agus béim a chur air</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Is cosúil nach bhfuil an JSON a d'iontráil tú bailí. Seiceáil arís é le do thoil agus bain triail eile as.
@@ -970,25 +851,14 @@ Tuilleadh eolais:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Níl an iontráil do '{0}' bailí mar caithfidh an t-ainm tosú le FFlag, DFInt, etc</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Cóipeáladh chuig an ngearrthaisce.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Is cosúil go bhfuil cumraíocht an-mhór á iompórtáil agat. Níor cheart duit a bheith ag iompórtáil ach cumraíochtaí a thuigeann tú go hiomlán. NÁ greamaigh go dall i bhfoirmíochtaí a rinne daoine eile. Má leanann tú ar aghaidh, is dócha go mbeidh fadhbanna cobhsaíochta agat agus go dtiocfaidh athruithe gan choinne ort.
-
-An bhfuil tú cinnte gur mhaith leat leanúint ar aghaidh?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Cuardach</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Taispeáin bratacha réamhshocraithe</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>EagarthóirFast Flag</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Téigh ar ais</value>
@@ -1007,46 +877,11 @@ NÁ húsáid é seo chun "liostaí bratacha" móra a allmhairiú déanta ag daoi
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Rialú ar an gcaoi a bhfuil paraiméadair agus gnéithe sonracha innill Roblox cumraithe.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Bainistigh do Fast Flagsféin. Bain úsáid as le rabhadh.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Foghlaim tuilleadh faoi Fast Flags, cad a dhéanann na réamhshocruithe seo, agus conas iad a úsáid.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Tá lánscáileán eisiachDirect3D ag baint úsáide as Alt+Enter cumasaithe de réir réamhshocraithe.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Leagan roghchlár éalaithe is fearr leat</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>LaghdaíonnRoblox do cháilíocht rindreála ag brath ar scála do thaispeántais in Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Cáilíocht rindreála a chaomhnú le scálú taispeána</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Socraigh go 0 le haghaidh mainneachtainí más mian leat an díghlasálaí creatráta dúchais Robloxa úsáid.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Teorainn fráma</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Scoránaigh le [aicearraí méarchláir]({0}). Aitheantas ionchuir grúpa ina bhfuil tú.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUIanna a cheilt</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Beidh ceann roghnaithe a chumasú bhfeidhm i ngach cluichí. [Tabhair aire, seans go mbeidh fadhbanna soilsithe ann!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Teicneolaíocht soilsithe is fearr leat</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Modh rindreála</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Má roghnaítear 'Níl', déanfar neamhaird den rabhadh seo agus leanfar leis an
     <value>Féach ar an eolas faoi mhodhanna a bhainistiú agus a chruthú.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Roghnaigh cló...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Is féidir clómhéid a choigeartú sa chluaisín Socruithe Inneall.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Ní cosúil gur comhad cló bailí é an comhad a roghnaigh tú.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Bain an cló feidhmithe</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Úsáid cló saincheaptha</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Bainistigh mods saincheaptha Roblox anseo.</value>
   </data>
@@ -1249,26 +1069,11 @@ Seans nach n-aistreofar roinnt téacs go teanga roghnaithe.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Aistrigh an comhéadan Voidstrap iomlán go teanga ar bith. Úsáidtear aistriúcháin dhúchasacha ar dtús, agus aistrítear an téacs atá fágtha beo.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Uath-Aistrigh Discord RPCs</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Uath-aistrigh téacs Discord Rich Presence ag baint úsáide as an teanga roghnaithe.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Ceadaigh úsáid teangacha Roblox nach dtacaítear leo</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Ní bhaineann ach le cluichí a seoladh ó shuíomh Gréasáin Roblox .</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Chomhéadain Nua)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Rindreáil agus Grafaicí</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Comhéadan Úsáideora agus Leagan Amach</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Lig do Voidstrap Fast Flagsa bhainistiú</value>
@@ -1278,15 +1083,6 @@ Seans nach n-aistreofar roinnt téacs go teanga roghnaithe.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Cáilíocht frith-ailiasaithe (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Díchumasaigh éifeachtaí iar-phróiseála</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Díchumasaigh an barra teidil lánscáileáin</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Stopann sé ó thaispeáint aon uair a bhogann tú do luch go dtí an barr an scáileáin.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Cáilíocht uigeachta</value>
@@ -1303,41 +1099,12 @@ Seans nach n-aistreofar roinnt téacs go teanga roghnaithe.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Leibhéal 3 (Is airde)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Díchumasaigh scáthanna imreoir</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Clómhéid</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Is é an luach réamhshocraithe ná 1. Coigeartaigh má úsáideann tú cló saincheaptha.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Díchumasaigh uigeachtaí tír-raon</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Díchumasaigh tairiscint féir</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>NílVoidstrap in ann Robloxa íoslódáil</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Ní féidirRoblox a íoslódáil faoi láthair. Léigh an leathanach cabhrach seo a leanas le haghaidh tuilleadh eolais: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Iompórtáil ó chomhad</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>ComhaidJSON, TXT, agus Markdown</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Níl an iontráil le haghaidh '{0}' bailí toisc go gcaithfidh an luach a bheith ina luach Boole ('Fíor' nó 'Bréagach')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Níl an iontráil do '{0}' bailí mar ní mór gur uimhir é an luach</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Ní scríobhfar logchomhad don seoladh seo toisc nach féidir le Voidstrap scríobh chuig an bhfillteán ag '{0}'</value>
@@ -1350,9 +1117,6 @@ Seans nach n-aistreofar roinnt téacs go teanga roghnaithe.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Réamhshocrú Córais</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Níl an iontráil do '{0}' bailí toisc nach bhfuil an áit-scagaire formáidithe i gceart.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>SuiteálaíVoidstrap</value>
@@ -1378,12 +1142,6 @@ Seans nach n-aistreofar roinnt téacs go teanga roghnaithe.</value>
 
 Beidh an próiseas suiteála seo tapa agus simplí, agus beidh tú in ann aon cheann de shocruithe Voidstrapa chumrú tar éis é a shuiteáil.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Cliceáil 'Ar Aghaidh' chun leanúint ar aghaidh.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Tá tú ag iarraidh leagan {0} de Voidstrapa shuiteáil , ach is é {1}an leagan is déanaí atá ar fáil . Ar mhaith leat é a íoslódáil?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Roghnaigh cá háit le suiteáil</value>
@@ -1444,18 +1202,6 @@ Déanfar aon rud atá glasáilte nó in úsáid a ghlanadh go huathoibríoch nua
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Seoladh Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Cumraigh socruithe</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>An bhfuil fadhb agat?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Féach ar an Vicí chun cabhair a fháil</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Níl an t-am rite WebView2 suiteáilte agat faoi láthair. Ní oibreoidh roinnt gnéithe Roblox i gceart gan é, mar an app deisce. Ar mhaith leat é a íoslódáil anois?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Ní raibhVoidstrap in ann aicearraí a chruthú don roghchlár Deasc agus Tosaigh. Bain triail as iad a chruthú níos déanaí trí na socruithe.</value>
   </data>
@@ -1464,9 +1210,6 @@ Déanfar aon rud atá glasáilte nó in úsáid a ghlanadh go huathoibríoch nua
 
 Mura bhfuil, cuir an eisceacht seo in iúl do chothaitheoirí an fhorc seo. NÁ cuir é seo in iúl do cheisteannaVoidstrap GitHub , mar is tógáil neamhoifigiúil é seo.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Is aicearraí ginearálta iad seo a thugann suas roghchlár seolta ilroghnacha. Is féidir aicearraí le haghaidh feidhmeanna sonracha a chruthú níos déanaí sna socruithe.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Cumraigh conas is féidir Voidstrap a sheoladh go héasca.</value>
@@ -1508,9 +1251,6 @@ Mura bhfuil, cuir an eisceacht seo in iúl do chothaitheoirí an fhorc seo. NÁ 
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Aistritheoirí</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Tá athruithe gan sábháil agat. An bhfuil tú cinnte gur mhaith leat dúnadh gan sábháil?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Tá an leagan de Voidstrap a sheol tú níos sine ná an leagan atá suiteáilte agat faoi láthair. Seans go mbeidh fadhbanna
 ann agus seans go n-athrófar do shocruithe. Moltar athshuiteáil.
@@ -1518,14 +1258,6 @@ An bhfuil tú cinnte gur mhaith leat leanúint ar aghaidh?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Theip arRoblox a sheoladh.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>TáRoblox tuairteála.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Le faisnéis a fháil faoin bhfáth go bhféadfadh sé seo a bheith ag tarlú agus conas is féidir é seo a réiteach, léigh [an t-alt cabhrach seo]({0}).
-
-Seiceáil an bhfuil Roblox ag obair leis [an tosaitheoir bunaidh] ({1}). Mura ndéanann sé, ní ceist Voidstrap í seo. Má dhéanann sé, déan tagairt don alt cabhrach.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Níorbh fhéidir sonraí a lódáil mar gheall ar earráid líonra.</value>
@@ -1536,39 +1268,17 @@ Seiceáil an bhfuil Roblox ag obair leis [an tosaitheoir bunaidh] ({1}). Mura nd
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Lucht tacaíochtaVoidstrap</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Seo iad na daoine a thacaigh le Voidstrap trí Ko-fi. Míle buíochas do gach éinne anseo!
-Déantar gach duine anseo a rangú de réir a ngealltanas foriomlán.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Níorbh fhéidir do shocruithe a lódáil. Athshocraíodh iad chuig an gcumraíocht réamhshocraithe.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Níorbh fhéidir do Fast Flags a lódáil. Athshocraíodh iad chuig an gcumraíocht réamhshocraithe.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Stair cluiche</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>ar ais</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Ní thaispeánfar do chluiche reatha ar do láithreacht Discord toisc gur tharla earráid agus faisnéis an chluiche á luchtú.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Do 5 lá deiridh de stair cluiche. Seans nach mbeidh roinnt freastalaithe ar fáil a thuilleadh.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Níorbh fhéidir suíomh an fhreastalaí a fhiosrú. Seans go bhfuil tú ag glacadh páirte i gcluichí ró-ghasta.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Bain triail eile as ar ball.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Don seoladh seo, ní dhéanfar Roblox a sheiceáil le haghaidh uasghráduithe, agus ní chuirfear athruithe ar mods i bhfeidhm.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Toisc gur gá Roblox a shuiteáil nó a uasghrádú, ní féidir le Voidstrap leanúint ar aghaidh.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>TáVoidstrap suiteáilte sa suíomh seo roimhe seo agus tá sé fós ann, ach ní féidir leis an suiteálaí an sean-inrite a fhorscríobh. 
@@ -1611,24 +1321,6 @@ Scrios de láimh Voidstrap.exe ón suíomh suiteála le do thoil nó déan iarra
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>NílVoidstrap in ann scríobh chuig Clárlann Windows . Is dócha go gcuirfidh frithvíreas isteach agus go gcruthóidh sé fadhbanna. Seiceáil le do thoil chun a chinntiú nach bhfuil aon rud ann a chuirfeadh srian ar oibriúVoidstrap .</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>go míosúil</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Aon-uaire</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Cumraigh roghanna a bhaineann le hiompar Voidstrapféin.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Cumasaigh anailísíocht a sheoladh chuig Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Tá sé gan ainm agus rud ar bith olc, gealltanas. Le léargas a fháil ar an méid a bhailíonn Voidstrap agus cén fáth, féach ar [polasaí príobháideachais] ({0}) Voidstrap .</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Anailísíocht</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Athshocraigh gach rud go mainneachtainí</value>
   </data>
@@ -1653,10 +1345,6 @@ Ar mhaith leat mód tástála a chumasú?</value>
     <value>Suiteáil</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Cláraigh lenár bhfreastalaí discord</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Deilbhíní</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Ar mhaith leat mód tástála a chumasú?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>CúltacaFast Flag</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Sábháil agus luchtaigh cúltacaí bratach tapa.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>EagarthóirFast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Sábháil na bratacha reatha</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>Cúltacaí FFlag</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Luchtaigh</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Uasghrádú Roblox á chur ar ceal.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Tacaíocht Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Chun an fheidhmíocht is fearr is féidir a fháil, tá cárta grafaicí tacaithe ag teastáil.
-Tá an ghné seo riachtanach le go bhfeidhmeoidh scáthaitheoirí i gceart.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Cainéal</value>
@@ -1707,12 +1373,6 @@ Tá an ghné seo riachtanach le go bhfeidhmeoidh scáthaitheoirí i gceart.</val
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Saincheaptha</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>RinneVoidstrap iarracht Roblox a uasghrádú ach ní féidir leis toisc go bhfuil comhaid Roblox fós in úsáid.
-
-Dún aon fheidhmchláir a d'fhéadfadh a bheith ag baint úsáide as comhaid Roblox , agus seol arís.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Cartlann zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Dún aon fheidhmchláir a d'fhéadfadh a bheith ag baint úsáide as comhaid Rob
     <value>Easpórtáil</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Easpórtáil sonraí diagnóiseacha</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Cruinnigh faisnéis is féidir a uaslódáil ar líne chun fadhb a réiteach atá agat.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>CumraíochtVoidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Gach logáil Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Is dócha go gcuirfidh rud éigin cosc ar Voidstrap ceangal leis an idirlíon.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Tháinig deireadh leis an nasc, rud a d’fhéadfadh drochcheangal idirlín nó bloc balla dóiteáin a léiriú.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Athraigh socruithe imlonnaithe agus suiteála do Roblox &amp; Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Cainéal</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Roghnaigh cainéal imlonnaithe. Ná athraigh mura bhfuil a fhios agat cad atá á dhéanamh agat.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Leagan</value>
@@ -1756,146 +1390,14 @@ Dún aon fheidhmchláir a d'fhéadfadh a bheith ag baint úsáide as comhaid Rob
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>LeaganGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>UasghrádúRoblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Nuair a bheidh an cliant Roblox díchumasaithe, ní uasghrádóidh sé go leagan níos nuaí.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Ag íosluchtú</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Bootstrapper stádas íoslódáil</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Athrú ar an sreang íoslódáil. Is é {0} ainm pacáiste, is é {1} méid pacáistí íoslódála agus is é {2} méid iomlán na bpacáistí.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Díchumasaigh teiliméadracht Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Tabhair faoi deara nach ndéanann sé seo ach cuid den teiliméadracht Roblox a dhíchumasú.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Réamhluchtaigh</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Réamhlódáiltear an chuid is mó d’Uigeachtaí agus Clónna (Rabhadh: D’fhéadfadh sé an t-am lódála a mhéadú!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Éadaí sraitheach</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Cosc a chur ar éadaí cisealta ó rindreáil ar avatars imreoirí eile.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Mód Dorcha</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Gníomhachtaíonn sé DarkMode rochtain luath roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>teiliméadracht</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Mód Dorcha</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Réamhluchtaigh</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Sraitheach</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chomhéadain Chrome</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Nuair a bheidh Roblox díchumasaithe úsáidfidh sé an seanbharra barr.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Glan na FFlags Reatha</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Tá an cainéal seo as dáta, agus is dócha nach bhfuil sé á nuashonrú a thuilleadh. Bain úsáid as cainéal eile le do thoil.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Tá an cainéal a bhfuil tú air faoi láthair ({0}) as dáta, agus is cosúil nach bhfuil sé ag fáil nuashonruithe a thuilleadh.\n
-Ar mhaith leat athrú go dtí an cainéal réamhshocraithe ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Gníomh um athrú cainéal uathoibríoch</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Seans go ndéanfaidhRoblox nó Voidstrap iarracht an cainéal is fearr leat a athrú.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Athraigh go huathoibríoch</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Leid i gcónaí</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Ná athraigh</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Dífhabhtaithe</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>RoghchlárRoblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Roghchlár Debloat Roblox le scoránaigh saincheaptha</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Imscaradh</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>Scoránaigh VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Cnaipe aiseolais</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Roghnóir teanga</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Cnaipe Haptics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Caipín fráma</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Aistriúchán comhrá</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Ligeann sé scoránaigh mód VR a dhíchumasú.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Folaigh an cnaipe chun aiseolas a chur isteach ar cháilíocht an aistriúcháin.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Díchumasaítear gnéithe aiseolais haptic, mar shampla creathadh do rialtóirí.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>TáRoblox ag iarraidh do chainéal a shocrú go {0}, ach is é {1}an cainéal is fearr leat faoi láthair .
-
-Ar mhaith leat do rogha cainéal a athrú go {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Bain réamhshocruithe FPS den roghchlár.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Ligeann sé d'imreoirí aistriúchán comhéadain a dhíchumasú.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Díchumasaítear aistriúchán uathoibríoch ar theachtaireachtaí comhrá.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Staid na brataí</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Taispeáin luachanna na mbratach sonraithe le linn am rite. Tá gach bratach scartha le camóg.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Stiúideo</value>
@@ -1921,20 +1423,8 @@ Ar mhaith leat do rogha cainéal a athrú go {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Am</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Leagan hash</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Fórsa Voidstrap leagan a íoslódáil ó hash ar leith. Ná athraigh le do thoil mura bhfuil aon smaoineamh agat cad a dhéanann sé seo.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Sábháil agus Seoladh</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Miondealú ping</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Seoltar faisnéis mhionsonraithe ping chuig an consól Roblox .</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Theip ar an seoladh de bharr cliant ar iarraidh.
@@ -1943,26 +1433,8 @@ Cumasaigh uasghráduithe Roblox le do thoil.</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Logs imreoir</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Níl an cainéal sonraithe ann nó tá sé príobháideach</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Tá an cainéal a bhfuil tú air faoi láthair ({0}) srianta ó úsáid phoiblí anois. Beidh tú ar an gcainéal réamhshocraithe anois ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Ag fáil na faisnéise imlonnaithe is déanaí, fan go fóill...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Teachtaireacht</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Logchomhaid teachtaireachta</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Taispeánann sé teachtaireachtaí a sheol imreoirí le déanaí.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Tá tacaíocht Bloxshade ag teastáil le haghaidh shaders.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Go raibh maith agat as Bloxshade a úsáid le Voidstrap</value>
@@ -1991,12 +1463,6 @@ Cumasaigh uasghráduithe Roblox le do thoil.</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Na nuashonruithe agus na fógraí is déanaí</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Nuacht á lódáil...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Sonraí Nuachta</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Cumasaigh uasghráduithe Roblox le do thoil.</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>faoi mhíchumas</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Fágann úsáid réamhshocraithe Sober socrú faoi rialú Sober . Má bhaintear sáraíocht, déanfar an luach a thacaigh Voidstrap leis a aischur.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Críochnaigh an chéad rith Sobersula socrófar sáruithe, ansin dún Sobersula n-athraítear iad. Cuirfear athruithe sábháilte i bhfeidhm an chéad uair eile a thosaíonn Sober.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Seisiún agus gníomhaíocht</value>
@@ -2038,18 +1498,6 @@ Cumasaigh uasghráduithe Roblox le do thoil.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Dúnann Sober tar éis taithí a fhágáil.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Ligeann sé do Sober gníomhaíocht cluiche a fhoilsiú trí Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Cnaipe ceangailDiscord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Ligeann sé do Sober cnaipe ceangail a áireamh in Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Comhtháthú GameMode</value>
@@ -2083,12 +1531,6 @@ Cumasaigh uasghráduithe Roblox le do thoil.</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Feidhmíocht</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Táscaire suíomh freastalaí</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Taispeánann sé táscaire suímh freastalaí Soberagus é ag imirt.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Modh dteagmháil</value>
@@ -2171,9 +1613,6 @@ Cumasaigh uasghráduithe Roblox le do thoil.</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Bain an cúlra</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Roghnaigh an téama a úsáidtear thar gach fuinneog Voidstrap .</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Saincheap</value>
   </data>
@@ -2253,9 +1692,6 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Athchóirigh</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Athnuaigh</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Léamh cuibheoirí líonra Windows ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Bain úsáid as ainm aicearra bailí gan aon slais nó ainmneacha comhaid in áirithe.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Tá aicearra leis an ainm seo cheana féin. Roghnaigh ainm eile.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Roghnaigh deilbhín aicearra</value>
@@ -2576,7 +2009,6 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Tá méid comhaid na brataí neamhbhailí</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>D'athraigh an comhad bratach agus é á léamh</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Tá ionchur na brataí ró-mhór</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Easpórtáladh bratacha {flags.Count} go {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Easpórtáil Críochnaithe</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Earráid agus bratacha á n-easpórtáil:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Earráid Easpórtála</value></data>
@@ -2655,12 +2087,6 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Anaithnid</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Ar líne</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>As líne</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Seiceáilte: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Clóscríobh an frása cruinn a thaispeántar thíos chun glacadh leis na sriant
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Cluiche</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Fo-áit</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Faigh na háiteanna eile san eispéireas seo.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Luchtaigh fo-áiteanna</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Ní mór don chruthaitheoir ceangail dhíreacha a cheadú. Teastaíonn teleport i gcluiche ó roinnt fo-áiteanna.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Cuir isteach ID Cluiche chun a chuid fo-áiteanna a lódáil go huathoibríoch.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Oscail an cluaisín seo arís chun triail eile a bhaint as.</value></data>
@@ -2825,12 +2250,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Faoi leathanach</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Taispeáint fíorúil 240 Hz</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Scátháin an phríomhscáileáin agus Roblox á rith agus á athchóiriú nuair a dhúnann Roblox . Coinníonn an scáileán fisiceach a theorainn athnuachana féin.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Teanga Dúchais</value>
   </data>
@@ -2872,15 +2291,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Ar aghaidh</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>BAILE</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>LEABHARLANN</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>NUACHT</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Seiceáil le haghaidh Nuashonruithe</value>
@@ -2998,9 +2408,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Roghnaigh cad ba chóir Sábháil agus Seoladh tosú.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Léim go dtí aon leathanach nó socrú.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Cuardaigh leathanaigh agus socruithe</value>
@@ -3431,9 +2838,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Luchtaigh níos mó</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Ar ais go dtí an mod pacáistí</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>le</value>
   </data>
@@ -3445,9 +2849,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Cuir iarratas isteach ar Mo Mods</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Déan iarratas ar Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Déan Iarratas ar Phléasc</value>
@@ -3470,14 +2871,8 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Mo mods</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Cuir mod leis</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Athnuaigh an liosta</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Oscail an fillteán leabharlann mod</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Cuardaigh mods...</value>
@@ -3485,23 +2880,14 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Cuir Mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Tuilleadh gníomhartha mod</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Leabharlann Oscailte</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>NÓ</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Tarraing mod chun an t-ordú iarratais a athrú</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Cumasaigh nó díchumasaigh an mod seo</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Féach ar an mod pacáiste seo</value>
@@ -3557,9 +2943,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Taispeáint</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Dath scáileáin</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Sáithiú</value>
   </data>
@@ -3574,9 +2957,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Tá diúltach níos fuaire, tá dearfach níos teo.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Smoothing agus frámaí</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Frith ailiasáil</value>
@@ -3617,15 +2997,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Athdhathanna an scáileán ionas gur fusa dathanna a insint óna chéile</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (dearg/glas)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deotranopia (dearg/glas)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (gorm/buí)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Neart</value>
   </data>
@@ -3634,9 +3005,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Léiríonn sé an dath a fheiceann daoine dalla seachas é a cheartú.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>I uirlisí cluiche</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Clog</value>
@@ -3968,12 +3336,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Glan</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Rialuithe acmhainní</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Sceidealú sábháilte agus rialuithe cuimhne do Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>TeorainnRoblox CPU</value>
   </data>
@@ -3985,12 +3347,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Tabhair tosaíocht do Roblox agus tú dírithe</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Cúlra úsáid acmhainní</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Coinnigh Roblox agus Voidstrap níos éadroime nuair nach bhfuil siad gníomhach</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Laghdaigh acmhainní nuair nach bhfuil Roblox dírithe</value>
@@ -4111,12 +3467,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Conas a líonann an fhuinneog cluiche Roblox do scáileán</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Tá forleagan i bhfolach i lánscáileán eisiach</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Tá do chúrsóir luiche Windows agus gach forleagan i bhfolach</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Teastaíonn XWayland ar Linux</value>
@@ -4289,12 +3639,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Cuir le Gaile</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Malartóir cuntais</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Cruthaigh, cúltacaigh, agus athraigh cuntais Roblox .</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Féach ar na cluichí a d’imir tú le déanaí.</value>
   </data>
@@ -4345,9 +3689,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Nuair a cheanglaíonn tú cluiche ó do bhrabhsálaí osclaíonn sé Roblox go díreach, agus má sheoltar ó Voidstrap é a dhúnadh nuair a thosaíonn Roblox . Stopann forleagan agus gach ceann eile sa ghné cluiche Voidstrap ag obair.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Taispeáint agus Taifeach</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Aithnigh</value>
@@ -4736,9 +4077,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Athchóirigh na roghanna go léir go réamhshocrú.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Comhad Socruithe</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Comhad socruithe faoi ghlas</value>
   </data>
@@ -4903,30 +4241,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Nuacht is déanaí Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Féach ar gach fógra Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Déan iniúchadh ar gach nuacht</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Nua ar an gCatalóg</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Féach ar gach mír nua ar chatalóg Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Féach níos mó</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Íoslódáil catalóg nua á lódáil...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Níl aon mhíreanna nua sa chatalóg faoi láthair.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Teoranta</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Leanúint ar aghaidh ag imirt</value>
@@ -5141,48 +4455,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Áit</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Malartóir CuntasRoblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Sínithe isteach mar</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Cuir an cuntas seo leis</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Sínigh amach</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Cuardaigh cuntais shábháilte de réir ainm, nóta, nó aitheantais úsáideora</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Iompórtáil le fianán</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Iompórtáil cuntas óna fhianán .ROBLOSECURITY</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Greamaigh luach iomlán .ROBLOSECURITY, Ná greamaigh ach na fianáin ar leatsa iad.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|RABHADH: NÁ ROINN SEO...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>REATHA</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Cuir nóta leis</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Athraigh</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Cóipeáil ID úsáideora</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Bain cuntas sábháilte</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Eagarthóir Oscailte</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Cuir in eagar i gclár eile. Ag sábháil ann nuashonruithe an fhuinneog seo.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Tosaitheoir</value>
   </data>
@@ -5501,17 +4770,11 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>RÁTÁIL</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Seánra</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Imreoirí uasta</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Cuairteanna</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Cruthaithe</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Nuashonraithe</value>
@@ -5584,9 +4847,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Seol cluiche anois nó cruthaigh aicearra deisce ath-inúsáidte</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Ceann Scríbe</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Úsáid an t-aitheantas áite ón gcluiche Roblox URL.</value>
@@ -5819,9 +5079,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Cuardaigh de réir ainm cluiche, cruthaitheoir, nó aitheantas áite...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Íoslódálacha</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Suiteáilte</value>
   </data>
@@ -5846,9 +5103,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Breiseáin</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleadh, oscail i Eisínteachtaí</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, oscailte i Eisínteachtaí</value>
   </data>
@@ -5866,33 +5120,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Comhaid a fhíorú</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Mo réamhshocruithe</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Iompórtáil réamhshocraithe</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Easpórtáil an réamhshocrú seo</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Iompórtáil ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Scrios an réamhshocrú roghnaithe</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Ainmnigh an cuma seo chun é a shábháil</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Múch gach rud</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Forc Corestrap simplí fós chun cinn.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Go raibh maith agat, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Príomh-ranníocóirí</value>
@@ -6113,14 +5340,8 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Gníomhach</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Méid Freastalaí</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Comhrá</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Comhráite</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Ag lódáil do chuid comhráite</value>
@@ -6133,9 +5354,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Taispeánfar nuashonruithe agus fógraí Voidstrap nua anseo</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Léigh níos mó</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Níos luaithe</value>
@@ -6290,15 +5508,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Dréacht</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Leathanaigh bhreise grúpáilte faoi More sa bharra taoibh.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Cuir ceann Robloxin eagar i socruithe cluiche.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Léigh nuacht Voidstrap , nuashonruithe agus postálacha fóraim.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Soláthraíonn sé faisnéis maidir le Gnéithe FFlags.</value>
   </data>
@@ -6319,9 +5528,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Eisiúintí, foinse agus saincheisteanna.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Tuairisc ar chúltaca</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Iarratas Ó</value>
@@ -6358,15 +5564,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Íoslódáil bileog eolais CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Sórtáil:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Scagaire:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Ar chlé:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Eispéiris chuardaigh</value>
@@ -6685,9 +5882,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Mód Tarraingthe Scáileáin Bheo</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Tarraing aon chárta forleagan díreach trasna d’fhuinneog cluiche. Brúigh Esc nó cliceáil Arna dhéanamh nuair a bheidh sé críochnaithe.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Léim maighnéadach</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Crosaire</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Painéil Duga</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Imeall scáileán duga</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Roghnaigh cé acu an sleamhnaíonn duga an tseisiúin isteach ó bhun nó ó bharr an chluiche.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Bun</value>
@@ -6841,9 +6029,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Bearna lár</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Dath reticle</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Fritháireamh lárionad cothrománach</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Crosshair le déanaí</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Taispeáin Giniúint Fráma HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Taispeánann sé FPSfíor-ama, frámaí ginte, agus teiliméadracht innill sa chluiche.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Úsáid seasamh HUD saincheaptha</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Is féidir an bosca teiliméadrachta Frame Generation a chur in áit ar bith ar an scáileán.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Bainistigh suíomhanna sábháilte agus stáit bioráin do gach fuinneog uirlisí a osclaítear ón duga seisiúin.</value>
@@ -7231,9 +6404,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>WAV méarchlár saincheaptha</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Roghnaigh comhad fuaime .wav saincheaptha le haghaidh eochairchliceanna</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Toirt fuaime méarchlár</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>WAV luch saincheaptha</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Roghnaigh saincheaptha .wav comhad fuaime le haghaidh cad a tharlaíonn nuair luch</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Toirt fuaime luch</value>
@@ -7291,12 +6458,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Cruthaigh, cuir in oiriúint agus cuir in eagar téamaí saincheaptha don fhorleagan eochairbhuillí.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Téama &amp; Dealramh</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Roghanna Taispeána &amp; Fuaime</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Téama Nua Eochairbhuillí</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Rialuithe Téama</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>JSONamh</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Cuir Raw JSONi bhfeidhm</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Dathanna &amp; Scuaba</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Cúlra Eochrach (Réamhshocrú)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Cúlra na hEochrach (Brúite)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Dath Téacs Eochrach (Réamhshocrú)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Dath an Téacs Eochrach (Brúite)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Dath an Áiritheoir CPS (Réamhshocrú)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Dath Áiritheoir CPS (Brúite)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Dath Teorainn Eochracha</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Glow / Dath Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Céimseata &amp; Glow</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Céimseata</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Tiús Teorann</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Ga cúinne</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Ga Glow</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Teimhneacht Glow</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Éifeachtaí &amp; Clóghrafaíocht</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Cúlra Gloine / Aicrileach</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Brúigh Scála Scuais</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Cló Teaghlaigh</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Meáchan Cló</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Réamhamharc Beo Idirghníomhach</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Cliceáil ar aon eochair nó úsáid Test Seicheamh chun réamhamharc a dhéanamh ar bheochan agus ar fhuaim</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Seicheamh Tástála</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Fill ar ais</value>
@@ -7392,9 +6478,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Úsáid Accent an Chórais</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ACCENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Ní féidir ainm an téama a bheith folamh.</value>
@@ -7423,23 +6506,8 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Tá téama leis an ainm sin ann cheana nó tá an t-ainm neamhbhailí.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Íomhánna Saincheaptha</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Íomhá Cúlra Eochair</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Íomhá Eochair Brúite</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Síneadh Íomhá</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Teimhneacht Íomhá</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Cód formáid</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Cuir Comhad Íomhá leis</value>
@@ -7447,59 +6515,14 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Fillteán Oscailte</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Cuir isteach Blúire</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Glan</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Cód bailí JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Earráid chomhréire</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Cód Téama</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Saincheaptóir Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>caipín eochair</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Íomhá Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Íomhá Keycap Brúite</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Leithead</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Airde</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Ga cúinne</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Lipéad Saincheaptha</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Folaigh Lipéad</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Teanga</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>D'éirigh leis an gcód a pharsáil</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Earráid chomhréire sa chód</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Cuir Cód i bhfeidhm</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>ScaoileadhRiShade V2!</value>
@@ -7521,42 +6544,6 @@ Voidstrap scríobh chuig an bhfillteán deisce.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Oscail i Eisínteachtaí</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Úsáideann sé NVIDIA DLSS ar chártaí grafaicí RTX. Is é an chéad íoslódáil thart ar 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Nuair a íoslódálann tú na comhaid DLSS, féadfaidh sé nóiméad a thógáil...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>Tá DLSS suiteáilte. Luchtaíonn sé an chéad uair eile a thosaíonn RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>Baineadh DLSS.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>Níorbh fhéidir DLSS a athrú: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>Tá cárta grafaicí NVIDIA RTX ag teastáil ó DLSS.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Am riteRoblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Roghnaigh conas a ritheann Voidstrap Roblox ar Linux. Is féidir leat athrú am ar bith ón roghchlár leagan Roblox .</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober agus Vinegar (molta)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>ImríonnSober an leagan Android de Roblox agus ritheann Vinegar Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>RitheannRosemary na leaganacha macOS de Roblox agus Roblox Studio. Tá sé nua agus fós turgnamhach.</value>
@@ -7710,14 +6697,8 @@ Seol an comhad sin chuig cibé duine atá ag cabhrú leat. Baineadh sonraí pear
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Níorbh fhéidir an comhad tacaíochta a chruthú: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>FREASTALAÍ PRÍOBHÁIDEACHA</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Freastalaithe príobháideacha</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Gach freastalaí príobháideach ar leatsa nó ar tugadh cuireadh dó, arna shórtáil de réir cluiche.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Do freastalaithe príobháideacha á lódáil</value>
@@ -7766,26 +6747,6 @@ Seol an comhad sin chuig cibé duine atá ag cabhrú leat. Baineadh sonraí pear
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Freastalaithe: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Múnla doimhneacht AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Íoslódáil an tsamhail doimhneacht: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Tá an tsamhail doimhneacht réidh. Úsáidtear é an chéad uair eile a thosaíonn Roblox .</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Níorbh fhéidir an tsamhail doimhneacht a íoslódáil: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Cuir RiDepth ar siúl le haghaidh RiShade? Is múnla doimhneachta AI é a rinneadh le haghaidh Roblox, agus tá cuma i bhfad níos fearr ar éifeachtaí a dteastaíonn doimhneacht uathu, amhail occlusion comhthimpeallach, doimhneacht páirce agus machnaimh.
-
-Íoslódálann sé {0} MB. Má dhiúltaíonn tú, úsáidtear an meastachán ionsuite. Is féidir leat é seo a athrú níos déanaí ar an leathanach RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Úsáideann RiDepth le haghaidh éifeachtaí doimhneachta níos cruinne. Baineann sé seo leis an gcéad uair eile a thosaíonn Roblox .</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Fuaim</value>
@@ -7961,9 +6922,6 @@ Seol an comhad sin chuig cibé duine atá ag cabhrú leat. Baineadh sonraí pear
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Breiseáin stiúideo|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Ar ais go plugins</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Oscail ar an Store Cruthaitheoir</value>
   </data>
@@ -7984,21 +6942,6 @@ Seol an comhad sin chuig cibé duine atá ag cabhrú leat. Baineadh sonraí pear
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Uasmhéadaigh</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Réamhshocraithe</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Níor aimsíodh aon réamhshocruithe san fhillteán réamhshocruithe RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Réamhshocrú curtha i bhfeidhm.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Réamhshocraithe a shábháil. Baineann sé an chéad uair eile a thosaíonn RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Níorbh fhéidir an réamhshocrú seo a roghnú.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Bainistíocht cuntais</value>
@@ -8177,20 +7120,11 @@ Seol an comhad sin chuig cibé duine atá ag cabhrú leat. Baineadh sonraí pear
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Níl aon léarscáileanna suiteáilte</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Eochair forleagan</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Osclaítear agus dúnann an roghchlár ReShade agus tú ag imirt. Cliceáil ar an mbosca, ansin brúigh eochair.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Brúigh eochair, cealaíonn Esc</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>Tá{0} in úsáid ag aip eile cheana féin.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Sábháilte, osclaíonn an roghchlár ReShade anois le {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Foilsigh breiseán</value>
@@ -8303,12 +7237,6 @@ Seol an comhad sin chuig cibé duine atá ag cabhrú leat. Baineadh sonraí pear
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Theip ar fhoilsiú: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>“Má smachtaíonn tú d’éad tuigeann tú nach laghdaítear do sholas do sholas duine éigin eile.”</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Babhtáil deilbhíní</value>
   </data>
@@ -8357,35 +7285,11 @@ Seol an comhad sin chuig cibé duine atá ag cabhrú leat. Baineadh sonraí pear
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Déanta</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Tá do chárta grafaicí ró-lag chun RiShade a rith go réidh. Ar mhaith leat mód feidhmíochta ReShade a chur ar siúl? Ritheann na héifeachtaí níos tapúla, agus is féidir leat é a mhúchadh ag am ar bith san fhorleagan ReShade .</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Ceangail AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Lig d’aon app AI a thacaíonn le MCP é seo a léamh agus a chur in eagar i bhfíor-am</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Ceangail aon app AI a thacaíonn le MCP, mar shampla Cúrsóir, VS Code, Windsurf, nó LM Studio, ionas gur féidir leis eagarthóirí Voidstrap a léamh agus a chur in eagar i bhfíor-am.
-
-Cuir an freastalaí seo leis na socruithe MCP i d'aip AI:
-
-{0}
-
-Coinnigh Voidstrap agus an t-eagarthóir ar oscailt fad a oibríonn an AI. Taispeántar na hathruithe sa réamhamharc láithreach agus ní scríobhtar ar diosca iad ach amháin nuair a shábhálann sé.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Ceangail aon app AI a thacaíonn le MCP, mar shampla Cúrsóir, VS Code, Windsurf, nó LM Studio, ionas gur féidir leis eagarthóirí Voidstrap a léamh agus a chur in eagar i bhfíor-am.
-
-Cuir an freastalaí seo leis na socruithe MCP i d'aip AI (cóipeáil chuig do ghearrthaisce cheana féin):
-
-{0}
-
-Coinnigh Voidstrap agus an t-eagarthóir ar oscailt fad a oibríonn an AI. Taispeántar na hathruithe sa réamhamharc láithreach agus ní scríobhtar ar diosca iad ach amháin nuair a shábhálann sé.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Ceangail le {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Roghnaigh cén app AI chun nascadh le Voidstrap</value>
@@ -8598,9 +7502,6 @@ Coinnigh Voidstrap agus an t-eagarthóir ar oscailt fad a oibríonn an AI. Taisp
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Mods suiteáilte</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Tá an mod seo ar siúl ach níor luchtaigh sé. Féach ar na fadhbanna thíos.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Fadhbanna le déanaí</value>
   </data>
@@ -8672,9 +7573,6 @@ Coinnigh Voidstrap agus an t-eagarthóir ar oscailt fad a oibríonn an AI. Taisp
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Sábháilte {0}/{1} agus mods athlódála.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Athruithe gan sábháil</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Pannaí mod gníomhach</value>
@@ -8770,9 +7668,6 @@ Coinnigh Voidstrap agus an t-eagarthóir ar oscailt fad a oibríonn an AI. Taisp
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Níl aon mhodhanna ag teacht le do chuardach.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>le @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Suiteáil</value>
@@ -8939,9 +7834,6 @@ Suiteáil mar sin féin?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Láithreáin ghréasáin a ndéanann sé teagmháil</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Comhaid</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Cas ar</value>
   </data>
@@ -8957,104 +7849,8 @@ Suiteáil mar sin féin?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Úsáideann sé do chuntas Roblox (inléite amháin, ní fheiceann sé do logáil isteach)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Cód AppVoidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Gach comhad foinse Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Brabhsáil gach fillteán agus comhad den chód Voidstrap . Sábháiltear athruithe mar chóip faoi d'fhillteán sonraí Voidstrap , ní athraíonn an aip reatha agus ní thuairteanna ó eagarfhocal riamh, agus easpórtáiltear na cóipeanna le chéile nuair is mian leat iad a thógáil.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Cuardaigh ainmneacha comhaid agus cód</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Cuardach</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Brabhsáil comhaid</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Easpórtáil go léir</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Scríobh an crann foinse iomlán, le do chuid athruithe, isteach i bhfillteán a roghnaíonn tú</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Sábháil cóip</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Athshocraigh go dtí an bunleagan</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Roghnaigh comhad ar chlé chun é a léamh</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Ní iompraíonn an tógáil seo an liosta foinsí, rith tógáil iomlán de Voidstrap agus bain triail eile as</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Níl an liosta foinsí ar fáil sa leagan seo</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Sábháladh cóip curtha in eagar</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Comhaid{0} ón gcód Voidstrap , sábháladh cóipeanna in eagar {1}</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Níorbh fhéidir an comhad a léamh: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} carachtair{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, bunaidh ón tógáil seo</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, ag taispeáint do chóip curtha in eagar</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>Sábháladh{0} mar chóip in eagar, tá atógáil de dhíth chun an t-athrú seo a rith</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Coinníonn an app ag rith ag baint úsáide as a chód féin. Easpórtáil go léir agus tóg an fillteán easpórtáilte chun d'eagarthóireacht a rith.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Athshocraigh {0} ar ais go dtí an bunchomhad ón tógáil seo?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Clóscríobh ar a laghad 2 charachtar le cuardach</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>Is ionann{0} agus {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Níorbh fhéidir an cuardach a rith: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Roghnaigh fillteán chun an fhoinse Voidstrap a onnmhairiú isteach</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Easpórtáladh comhaid {0} go {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Easpórtáladh comhaid {0} . Oscail an fillteán anois?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Níorbh fhéidir an fhoinse a onnmhairiú: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Níorbh fhéidir an fillteán a oscailt: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Níorbh fhéidir an chóip a shábháil: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Cóid App</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Brabhsáil agus cuir in eagar gach foinse comhaid Voidstrap taobh istigh den aip</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Tagann an mod seo in ionad na gcomhad a chuireann modhnuithe cumasaithe eile ina n-ionad freisin:
@@ -9075,26 +7871,11 @@ Is féidir le modhnuithe forluiteacha breathnú ar Roblox nó iompar corr a dhé
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>CódVoidstrap Mod</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Gach comhad mod Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Brabhsáil agus cuir in eagar cód gach mod Voidstrap suiteáilte. Athlódáil na hathruithe sábháilte an mod ar an bpointe boise.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>Comhaid{0} ar fud mods {1}</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Níl aon mods Voidstrap suiteáilte fós</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Cóid mod</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Brabhsáil agus cuir in eagar an cód do mods Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} sábháilte, athlódálann an mod anois</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Comhad</value>
@@ -9220,9 +8001,6 @@ Ceadaigh é?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Cliceáil ar an luasmhéadar</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Glow beoite</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Cruthaigh aicearra deisce</value>
@@ -9238,9 +8016,6 @@ Ceadaigh é?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Cóipeáil nasc an chluiche</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Aicearra</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Bainistigh</value>
@@ -9647,9 +8422,6 @@ Ceadaigh é?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Taispeánann sé cé mhéad imreoir atá ar do fhreastalaí ar do phróifíl Discord.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Cuir do chuid féin in ionad uigeachtaí, fuaimeanna, samhlacha agus comhaid chluiche eile.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Iompórtáil ZIP</value>
   </data>
@@ -9658,9 +8430,6 @@ Ceadaigh é?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Cuir mod leis, nó iompórtáil ceann a bhfuil fillteáin content, ExtraContent nó PlatformContent ann.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Bíonn tosaíocht ag modhanna níos airde sa liosta. Tarraing mod chun an t-ord a athrú.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Baineann le</value>
@@ -10075,12 +8844,6 @@ Suiteáil SteamVR anois?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Seinn nó sos</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Taispeáin nuacht an chluiche ar oscailt</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Osclaíonn sé painéal nuachta an chluiche go huathoibríoch nuair a osclaítear an forleagan.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Oileán ceoil</value>
   </data>
@@ -10320,9 +9083,6 @@ Suiteáil SteamVR anois?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Athoscail Voidstrap tar éis do Roblox dúnadh</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Tugann sé Voidstrap ar ais ar an leathanach Baile nuair a dhúnann tú Roblox, in ionad scoir.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Ceadúnas GNU GPL 3.0</value>
@@ -10666,30 +9426,6 @@ Suiteáil SteamVR anois?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Comhtháthaithe</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Láithreacht Saibhir Discord</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Taispeáin do ghníomhaíocht Roblox in Discord. Ná síníonn riamh isteach i Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Taispeáin ainm taithí</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Taispeáin an t-eispéireas reatha i do stádas.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Taispeáin an t-am atá caite</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Taispeáin cé chomh fada is atá an seisiún ar siúl.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Cnaipe páirt a ghlacadh</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Lig do chairde páirt a ghlacadh i do thaithí reatha.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Tacaíocht fleascadh</value>
   </data>
@@ -10788,9 +9524,6 @@ Suiteáil SteamVR anois?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Láithreach</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Ritheann an cliant Android Roblox ar Linux x86_64 agus ARM64 trí Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Níorbh fhéidir le Voidstrap an suiteáil sa suíomh seo a chríochnú.{0}
@@ -11251,11 +9984,6 @@ Sampla:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>Úsáideann RiShade a phíblíne scáthóirí Vulkan ar Mocktail gan scáthóirí Roblox a athrú. Ní thacaítear le Sober.
-
-Cumasaigh RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>Ritheann RiShade an ReShade oifigiúil mar fhorleagan os cionn Roblox. Ní instealladh sé aon rud isteach i gcliant Roblox riamh.
 
 Cumasaigh RiShade?</value>
   </data>
@@ -11868,9 +10596,6 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Díghlasáilte ar {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Agus ní féidir linn dearmad a dhéanamh ar do chairde: na cinn a tháinig isteach chugat, agus na cinn a tháinig isteach chugat.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>DO ROBLOX</value>
   </data>
@@ -11879,12 +10604,6 @@ Cumasaigh RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Maith iad. Cóisir suas leo. Bí leo gan cinnirí in airde.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>SIDEKICK</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Níl ach beirt chairde ag fulaingt buaicobair foirne.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Ag imirt {0}</value>
@@ -11903,12 +10622,6 @@ Cumasaigh RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} teachtaireachtaí</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} comhrá</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} comhráite</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>STÍL AVATAR</value>

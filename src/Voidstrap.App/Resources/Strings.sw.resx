@@ -125,17 +125,8 @@
 
 Windows itakuuliza uthibitishe kufuta cheti hapo baadaye. Bofya Ndiyo ili kumaliza kusafisha iliRoblox iendelee kufanya kazi kama kawaida.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap haikuweza kusasisha kiotomatiki hadi toleo la {0}. Tafadhali isasishe wewe mwenyewe kwa kuipakua na kuiendesha kutoka kwa tovuti.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox inaendesha kwa sasa, na kuzindua mfano mwingine kutaifunga. Je, una uhakika ungependa kuendelea kuzindua?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox inaweza kuwa chini sasa hivi. Tazama {0} kwa habari zaidi.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Muunganisho haukuweza kufanywa, ambayo inaelekea inaonyesha muunganisho duni wa mtandao au kizuizi cha ngome. Ikiwa muunganisho wako ni sawa, tafadhali hakikisha kuwa kingavirusi yako haizuii Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Lazima kwanza usakinishe Voidstrap kabla ya kusanidua.</value>
@@ -152,21 +143,9 @@ Windows itakuuliza uthibitishe kufuta cheti hapo baadaye. Bofya Ndiyo ili kumali
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Inaunganisha kwa Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Inasakinisha {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Inasakinisha WebView2, tafadhali subiri...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Inaanza {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Inaboresha {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Kupata Voidstrapmpya zaidi ...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Inasubiri matukio mengine...</value>
@@ -186,14 +165,8 @@ Windows itakuuliza uthibitishe kufuta cheti hapo baadaye. Bofya Ndiyo ili kumali
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Tupu</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Endesha kwenye mchezo maalum</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>Kitambulisho cha mchezo</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Funga kiotomatiki mchezo unapofungwa</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Rahisi</value>
@@ -218,9 +191,6 @@ Windows itakuuliza uthibitishe kufuta cheti hapo baadaye. Bofya Ndiyo ili kumali
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Toleo la{0} {1} halitumiki tena</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Toleo la{0} {1} halitambuliwi</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} hawezi kuwa na mtoto wa {1}</value>
@@ -337,9 +307,6 @@ Windows itakuuliza uthibitishe kufuta cheti hapo baadaye. Bofya Ndiyo ili kumali
     <value>Imeshindwa kusanidi bootstrapper maalum: {0}.
  Chaguomsingi hadi Fasaha.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Hakuna mandhari maalum yaliyochaguliwa.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Badilisha jina</value>
   </data>
@@ -399,9 +366,6 @@ Windows itakuuliza uthibitishe kufuta cheti hapo baadaye. Bofya Ndiyo ili kumali
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Fungua faili ya kumbukumbu</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Mbalimbali</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Jina</value>
   </data>
@@ -448,10 +412,6 @@ Windows itakuuliza uthibitishe kufuta cheti hapo baadaye. Bofya Ndiyo ili kumali
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Mahali</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Mahali: {0}
-Bofya kwa habari zaidi</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Imeunganishwa kwa seva ya umma</value>
   </data>
@@ -467,23 +427,11 @@ Bofya kwa habari zaidi</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Nafasi ya {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Weka {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Seva za{0} zimechanganuliwa</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Onyesha upya</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Pakia seva zaidi</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Ficha seva kamili</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Tafuta kitambulisho cha jiji, nchi au seva</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Wachezaji wengi</value>
@@ -496,9 +444,6 @@ Bofya kwa habari zaidi</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Jiunge</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Ya sasa</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Inapakia seva za umma</value>
@@ -524,29 +469,8 @@ Bofya kwa habari zaidi</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>Wachezaji wa{0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Haijulikani</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Mechi bora</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Mechi bora</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Imezuiwa</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Kuhusu {0} ms kutoka kwako</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Ziko seva za {0} hadi sasa</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} ya seva za {1} ziko</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Inakusogeza hadi {0}</value>
@@ -590,9 +514,6 @@ Bofya kwa habari zaidi</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Uko hapa</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Kivinjari cha mchezo</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Endelea</value>
   </data>
@@ -601,9 +522,6 @@ Bofya kwa habari zaidi</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Tafuta</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Tafuta michezo ya Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Inapakia michezo</value>
@@ -614,20 +532,11 @@ Bofya kwa habari zaidi</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Hakuna michezo unayoipenda iliyohifadhiwa</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Tafuta mchezo wa Roblox kwa jina</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Hakuna michezo iliyopatikana ya {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Haikuweza kupakia michezo</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} inacheza</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Jiunge</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Ongeza Fast Flag</value>
@@ -856,17 +765,11 @@ Je, ungependa kuboresha toleo lako lililosakinishwa kwa sasa?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap tayari inafanya kazi</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Unaweza kuifanya ionekane tofauti, retro, au hata kama Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Sanidi chaguo zingine tofauti zinazoweza kugeuzwa kukufaa.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Kubinafsisha</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Lazima iwe faili ya .ico ya saizi nyingi yenye ukubwa wa 16px hadi 128px. Weka Aikoni kama 'Custom' ili kuitumia.</value>
@@ -891,12 +794,6 @@ Je, ungependa kuboresha toleo lako lililosakinishwa kwa sasa?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Aikoni</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Hakiki</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Chagua jinsi inapaswa kuonekana. Mandhari meusi hayatumiki kwa Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Mtindo</value>
@@ -925,9 +822,6 @@ Je, ungependa kuboresha toleo lako lililosakinishwa kwa sasa?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Lazimisha usakinishaji upya wa Roblox</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Ongeza mpya</value>
   </data>
@@ -936,13 +830,6 @@ Je, ungependa kuboresha toleo lako lililosakinishwa kwa sasa?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Nyuma</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Kutumia vibaya hii kunaweza kusababisha kukosekana kwa utulivu au mambo yasiyotarajiwa kutokea.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Tumia kwa tahadhari.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Baadhi ya alama unazojaribu kuleta tayari zina thamani zilizowekwa. Je, ungependa kubatilisha thamani zao za sasa na zile zilizobainishwa katika uletaji?
@@ -954,14 +841,8 @@ Kuna ufafanuzi wa bendera wa {0} unaokinzana:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Futa iliyochaguliwa</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Dhibiti Fast Flagsyako mwenyewe. Bofya mara mbili safu wima ili kuhariri.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Hamisha JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Ingizo la '{0}' si halali kwa vile jina linaweza tu kuwa na herufi, nambari, na mistari chini.</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>JSON uliyoingiza haionekani kuwa halali. Tafadhali iangalie mara mbili na ujaribu tena.
@@ -970,25 +851,14 @@ Taarifa zaidi:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Ingizo la '{0}' si halali kwani jina lazima lianze na FFlag, DFInt, n.k.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Imenakiliwa kwenye ubao wa kunakili.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Unaonekana kuwa unaleta usanidi mkubwa sana. Unapaswa kuwa unaleta tu usanidi ambao unaelewa kikamilifu. USIBIKE kwa upofu katika usanidi unaofanywa na watu wengine. Ukiendelea, kuna uwezekano mkubwa kwamba utajikuta na matatizo ya uthabiti na kukutana na mabadiliko yasiyotarajiwa.
-
-Je, una uhakika unataka kuendelea?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Tafuta</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Onyesha bendera zilizowekwa mapema</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Mhariri waFast Flag</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Rudi nyuma</value>
@@ -1007,46 +877,11 @@ USITUMIE hii kuagiza "orodha kubwa za bendera" zilizoundwa na watu wengine ambao
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Dhibiti jinsi vigezo na vipengele mahususi vya injini ya Roblox vinawekwa.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Dhibiti Fast Flagsyako mwenyewe. Tumia kwa tahadhari.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Jifunze zaidi kuhusu Fast Flags, mipangilio hii ya awali hufanya nini, na jinsi ya kuzitumia.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Skrini nzima ya kipekee yaDirect3D inayotumia Alt+Enter imewashwa kwa chaguomsingi.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Toleo la menyu ya kutoroka inayopendelewa</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox inapunguza ubora wako wa uwasilishaji kulingana na jinsi onyesho lako linavyopimwa katika Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Hifadhi ubora wa uwasilishaji kwa kuongeza onyesho</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Weka 0 kwa chaguo-msingi ikiwa unataka kutumia kifungua kifungua cha kasi cha fremu asili cha Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Kikomo cha fremu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Imegeuzwa na [njia za mkato za kibodi]({0}). Kitambulisho cha ingizo cha kikundi ulichomo.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Kuficha GUI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Kiteule kitawashwa kwa nguvu katika michezo yote. [Tahadhari, inaweza kusababisha matatizo ya mwanga!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Teknolojia ya taa inayopendekezwa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Hali ya uwasilishaji</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Kuchagua 'Hapana' kutapuuza onyo hili na kuendelea na usakinishaji.</value>
     <value>Tazama maelezo kuhusu kudhibiti na kuunda mods.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Chagua fonti...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Ukubwa wa herufi unaweza kubadilishwa katika kichupo cha Mipangilio ya Injini.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Faili uliyochagua haionekani kuwa faili halali ya fonti.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Ondoa fonti iliyotumika</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Tumia fonti maalum</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Dhibiti mods maalum za Roblox hapa.</value>
   </data>
@@ -1249,26 +1069,11 @@ Baadhi ya maandishi yanaweza yasitafsiriwe kwa lugha inayopendekezwa.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Tafsiri kiolesura chote cha Voidstrap katika lugha yoyote. Tafsiri za asili hutumiwa kwanza, na maandishi yaliyobaki yanatafsiriwa moja kwa moja.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Tafsiri Kiotomatiki Discord RPC</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Tafsiri maandishi ya Discord Rich Presence kiotomatiki kwa kutumia lugha iliyochaguliwa.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Ruhusu matumizi ya lugha za Roblox ambazo hazitumiki</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Inatumika kwa michezo iliyozinduliwa kutoka kwa tovuti ya Roblox pekee.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + UI Mpya)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Utoaji na Graphics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Kiolesura cha Mtumiaji na Muundo</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Ruhusu Voidstrap kudhibiti Fast Flags</value>
@@ -1278,15 +1083,6 @@ Baadhi ya maandishi yanaweza yasitafsiriwe kwa lugha inayopendekezwa.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Ubora wa kuzuia kutengwa (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Zima athari za baada ya usindikaji</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Lemaza upau wa kichwa wa skrini nzima</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Hukomesha kuonyesha wakati wowote unaposogeza kipanya chako hadi juu ya skrini.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Ubora wa muundo</value>
@@ -1303,41 +1099,12 @@ Baadhi ya maandishi yanaweza yasitafsiriwe kwa lugha inayopendekezwa.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Kiwango cha 3 (Juu)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Zima vivuli vya mchezaji</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Ukubwa wa herufi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Thamani chaguo-msingi ni 1. Rekebisha ikiwa unatumia fonti maalum.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Lemaza muundo wa ardhi ya eneo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Zima mwendo wa nyasi</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap haiwezi kupakua Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox haiwezi kupakuliwa kwa wakati huu. Tafadhali soma ukurasa wa usaidizi ufuatao kwa habari zaidi: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Ingiza kutoka kwa faili</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT, na faili za Markdown</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Ingizo la '{0}' si halali kwa vile thamani lazima iwe boolean (ama 'Kweli' au 'Uongo')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Ingizo la '{0}' si halali kwani thamani lazima iwe nambari</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Hakuna faili ya kumbukumbu itakayoandikwa kwa uzinduzi huu kwa sababu Voidstrap haiwezi kuandikia folda kwenye '{0}'.</value>
@@ -1350,9 +1117,6 @@ Baadhi ya maandishi yanaweza yasitafsiriwe kwa lugha inayopendekezwa.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Chaguomsingi ya Mfumo</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Ingizo la '{0}' si halali kwa vile kichujio cha mahali hakijaumbizwa ipasavyo.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Kisakinishi chaVoidstrap</value>
@@ -1378,12 +1142,6 @@ Baadhi ya maandishi yanaweza yasitafsiriwe kwa lugha inayopendekezwa.</value>
 
 Mchakato huu wa usakinishaji utakuwa wa haraka na rahisi, na utaweza kusanidi mipangilio yoyote ya Voidstrapbaada ya usakinishaji.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Tafadhali bofya 'Inayofuata' ili kuendelea.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Unajaribu kusakinisha toleo la {0} la Voidstrap, lakini toleo jipya zaidi linalopatikana ni {1}. Je, ungependa kuipakua?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Chagua mahali pa kusakinisha</value>
@@ -1444,18 +1202,6 @@ Chochote ambacho kimefungwa au kinatumika kitasafishwa kiotomatiki mara tu kitak
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Zindua Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Sanidi mipangilio</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Je, una tatizo?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Tazama Wiki kwa usaidizi</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Kwa sasa huna muda wa utekelezaji wa WebView2 uliosakinishwa. Baadhi ya vipengele vya Roblox havitafanya kazi ipasavyo bila hiyo, kama vile programu ya eneo-kazi. Je, ungependa kuipakua sasa?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap haikuweza kuunda njia za mkato za Menyu ya Kompyuta ya Mezani na Anza. Jaribu kuziunda baadaye kupitia mipangilio.</value>
   </data>
@@ -1464,9 +1210,6 @@ Chochote ambacho kimefungwa au kinatumika kitasafishwa kiotomatiki mara tu kitak
 
 Ikiwa sivyo, basi tafadhali ripoti ubaguzi huu kwa watunzaji wa uma huu. USIripoti hii kwa maswala yaVoidstrap ya GitHub , kwani hii ni muundo usio rasmi.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Hizi ni njia za mkato za jumla zinazoleta menyu ya uzinduzi wa chaguo nyingi. Njia za mkato za utendakazi maalum zinaweza kuundwa baadaye katika mipangilio.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Sanidi jinsi Voidstrap inaweza kuzinduliwa kwa urahisi.</value>
@@ -1508,9 +1251,6 @@ Ikiwa sivyo, basi tafadhali ripoti ubaguzi huu kwa watunzaji wa uma huu. USIripo
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Wafasiri</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Una mabadiliko ambayo hayajahifadhiwa. Je, una uhakika unataka kufunga bila kuhifadhi?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Toleo la Voidstrap ambalo umezindua ni la zamani kuliko toleo ambalo umesakinisha kwa sasa. Matatizo ya
 yanaweza kutokea na mipangilio yako inaweza kubadilishwa. Kusakinisha upya kunapendekezwa.
@@ -1518,14 +1258,6 @@ Je, una uhakika unataka kuendelea?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox imeshindwa kuzindua.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox imeanguka.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Kwa habari kuhusu kwa nini hili linaweza kutokea na jinsi hili linaweza kutatuliwa, tafadhali soma [makala haya ya usaidizi]({0}).
-
-Angalia ikiwa Roblox inafanya kazi na [kizindua asili]({1}). Ikiwa haifanyi hivyo, basi hili sio suala la Voidstrap . Ikiwa inafanya, basi rejelea nakala ya usaidizi.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Haikuweza kupakia data kwa sababu ya hitilafu ya mtandao.</value>
@@ -1536,39 +1268,17 @@ Angalia ikiwa Roblox inafanya kazi na [kizindua asili]({1}). Ikiwa haifanyi hivy
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Wafuasi waVoidstrap</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Hawa ndio watu ambao wametumia Voidstrap kupitia Ko-fi. Asante sana kwa kila mtu hapa!
-Kila mtu hapa ameorodheshwa kulingana na ahadi yake ya jumla.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Mipangilio yako haikuweza kupakiwa. Wamewekwa upya kwa usanidi chaguo-msingi.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Fast Flags yako haikuweza kupakiwa. Wamewekwa upya kwa usanidi chaguo-msingi.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Historia ya mchezo</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Jiunge tena</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Mchezo wako wa sasa hautaonekana kwenye Discord yako kwa sababu hitilafu ilitokea wakati wa kupakia maelezo ya mchezo.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Siku 5 zilizopita za historia ya mchezo. Baadhi ya seva huenda zisipatikane tena.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Mahali pa seva haikuweza kuulizwa. Unaweza kuwa unajiunga na michezo haraka sana.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Tafadhali jaribu tena baadaye.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Kwa uzinduzi huu, Roblox haitaangaliwa ili kupata visasisho, na mabadiliko kwenye mods hayatatumika.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Kwa sababu Roblox inahitaji kusakinishwa au kuboreshwa, Voidstrap haiwezi kuendelea.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap imesakinishwa kwenye eneo hili hapo awali na bado iko, hata hivyo kisakinishi hakiwezi kubatilisha kitekelezo cha zamani. 
@@ -1611,24 +1321,6 @@ Tafadhali futa mwenyewe Voidstrap.exe kutoka eneo la kusakinisha au jaribu kuwas
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap haiwezi kuandikia Usajili wa Windows . Antivirus inaweza kuingilia kati na kusababisha shida. Tafadhali angalia ili kuhakikisha kuwa hakuna kitu chochote ambacho kinaweza kuzuia uendeshaji waVoidstrap .</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Kila mwezi</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Mara moja</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Sanidi chaguzi zinazohusiana na tabia ya Voidstrapyenyewe.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Washa utumaji wa takwimu kwa Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Haijulikani na hakuna ubaya, ahadi. Kwa maarifa juu ya kile Voidstrap inakusanya na kwa nini, angalia [sera ya faragha] ({0}) ya Voidstrap .</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Uchanganuzi</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Weka upya kila kitu kwa chaguo-msingi</value>
   </data>
@@ -1653,10 +1345,6 @@ Je, ungependa kuwezesha hali ya jaribio?</value>
     <value>Sakinisha</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Jiunge na seva yetu ya discord</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Aikoni</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Je, ungependa kuwezesha hali ya jaribio?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Hifadhi rudufu zaFast Flag</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Hifadhi na upakie Hifadhi rudufu za bendera haraka.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Mhariri waFast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Hifadhi bendera za sasa</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag Backups</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Mzigo</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Inaghairi uboreshaji wa Roblox .</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Msaada wa Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Kwa utendakazi bora, kadi ya picha inayotumika inahitajika.
-Kipengele hiki ni muhimu kwa vivuli kufanya kazi vizuri.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kituo</value>
@@ -1707,12 +1373,6 @@ Kipengele hiki ni muhimu kwa vivuli kufanya kazi vizuri.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Desturi</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap ilijaribu kuboresha Roblox lakini haikuweza kwa sababu faili za Roblox bado zinatumika.
-
-Tafadhali funga programu zozote ambazo zinaweza kutumia faili za Roblox , na uzindue upya.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Hifadhi ya zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Tafadhali funga programu zozote ambazo zinaweza kutumia faili za Roblox , na uzi
     <value>Hamisha</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Hamisha data ya uchunguzi</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Kusanya taarifa zinazoweza kupakiwa mtandaoni ili kutatua tatizo ulilonalo.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Mpangilio waVoidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Kumbukumbu zote za Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Kuna uwezekano kwamba kuna kitu kinazuia Voidstrap kuunganisha kwenye mtandao.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Muda wa muunganisho umekwisha, ambayo inaweza kuonyesha muunganisho duni wa mtandao au kizuizi cha ngome.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Badilisha mipangilio ya uwekaji na usakinishaji ya Roblox &amp; Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Kituo</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Chagua kituo cha kusambaza. Usibadilike isipokuwa kama unajua unachofanya.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Toleo</value>
@@ -1756,146 +1390,14 @@ Tafadhali funga programu zozote ambazo zinaweza kutumia faili za Roblox , na uzi
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Maboresho yaRoblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Wakati mteja wa Roblox amezimwa hatapata toleo jipya zaidi.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Inapakua</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Hali ya kupakua ya bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Badilisha kamba ya kupakua. {0} ni jina la kifurushi, {1} ni saizi ya vifurushi iliyopakuliwa na {2} ni saizi ya jumla ya vifurushi.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Zima telemetry ya Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Kumbuka hii inalemaza baadhi tu ya telemetry ya Roblox .</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Pakia mapema</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Hupakia mapema Miundo na Fonti Nyingi (Onyo: Huenda Kuongeza Muda wa Kupakia!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Mavazi ya tabaka</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Zuia mavazi ya tabaka kutokana na kuonyesha kwenye avatari za wachezaji wengine.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Hali ya Giza</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Huwasha ufikiaji wa mapema wa Roblox katikaModi ya Giza</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetry</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Hali ya Giza</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Pakia mapema</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Yenye tabaka</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Roblox ikizimwa itatumia upau wa juu wa zamani.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Futa FFlags za Sasa</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Kituo hiki kimepitwa na wakati, na kuna uwezekano kwamba hakitasasishwa tena. Tafadhali tumia kituo kingine.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Kituo unachotumia kwa sasa ({0}) kimepitwa na wakati, na inaonekana kutopokea masasisho tena.\n
-Je, ungependa kubadilisha hadi kituo chaguomsingi ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Kitendo cha kubadilisha kituo kiotomatiki</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox au Voidstrap inaweza kujaribu kubadilisha chaneli yako unayopendelea.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Badilisha moja kwa moja</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Daima haraka</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Usibadilike kamwe</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Tatua</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Menyu yaRoblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Debloat menyu ya Roblox na vigeuzi maalum</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Usambazaji</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>Kugeuza VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Kitufe cha maoni</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Kiteuzi cha lugha</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Kitufe cha Haptics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Kofia ya fremu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Tafsiri ya gumzo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Inaruhusu kuzima ugeuzaji wa hali ya Uhalisia Pepe.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Huficha kitufe cha kuwasilisha maoni kuhusu ubora wa tafsiri.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Huzima vipengele vya maoni haptic, kama vile mitetemo ya vidhibiti.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox inajaribu kuweka chaneli yako kuwa {0}, hata hivyo chaneli yako ya sasa unayopendelea ni {1}.
-
-Je, ungependa kubadilisha chaneli yako unayopendelea hadi {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Huondoa mipangilio ya awali ya FPS kwenye menyu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Huruhusu wachezaji kuzima tafsiri ya kiolesura.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Huzima tafsiri ya kiotomatiki ya ujumbe wa gumzo.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Jimbo la bendera</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Onyesha thamani za alama maalum wakati wa utekelezaji. Kila bendera imetenganishwa kwa koma.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
@@ -1921,20 +1423,8 @@ Je, ungependa kubadilisha chaneli yako unayopendelea hadi {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Muda</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Toleo la heshi</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Lazimisha Voidstrap kupakua toleo kutoka kwa heshi maalum. Tafadhali usibadilike ikiwa hujui hii inafanya nini.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Hifadhi na Uzindue</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Kuvunjika kwa ping</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Hutuma maelezo ya kina ya ping kwa kiweko cha Roblox .</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Imeshindwa kuzindua kwa sababu ya kukosa mteja.
@@ -1943,26 +1433,8 @@ Tafadhali washa uboreshaji wa Roblox .</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Kumbukumbu za wachezaji</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Kituo kilichobainishwa hakipo au ni cha faragha</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Kituo unachotumia kwa sasa ({0}) sasa kimezuiwa kutumika hadharani. Sasa utakuwa kwenye chaneli chaguo-msingi ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Inaleta maelezo ya hivi punde ya kusambaza, tafadhali subiri...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Ujumbe</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Kumbukumbu za ujumbe</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Maonyesho yaliyotumwa na wachezaji hivi majuzi.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Msaada wa Bloxshade unahitajika kwa vivuli.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Asante kwa kutumia Bloxshade na Voidstrap</value>
@@ -1991,12 +1463,6 @@ Tafadhali washa uboreshaji wa Roblox .</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Taarifa za hivi punde na matangazo</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Inapakia habari...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Habari Maelezo</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Tafadhali washa uboreshaji wa Roblox .</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Imezimwa</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Tumia chaguo-msingi la Sober huacha mpangilio chini ya udhibiti wa Sober . Kuondoa ubatilishaji hurejesha thamani ambayo Voidstrap ilicheleza.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Maliza ukimbiaji wa kwanza wa Soberkabla ya kuweka ubatilishaji, kisha funga Soberkabla ya kuzibadilisha. Mabadiliko yaliyohifadhiwa yatatumika Soberitakapoanza tena.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Kikao na shughuli</value>
@@ -2038,18 +1498,6 @@ Tafadhali washa uboreshaji wa Roblox .</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Hufunga Sober baada ya kuacha matumizi.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Inaruhusu Sober kuchapisha shughuli za mchezo kupitia Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Kitufe cha kujiunga chaDiscord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Wacha Sober ijumuishe kitufe cha kujiunga kwenye Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Ujumuishaji wa GameMode</value>
@@ -2083,12 +1531,6 @@ Tafadhali washa uboreshaji wa Roblox .</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Utendaji</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Kiashiria cha eneo la seva</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Inaonyesha kiashiria cha eneo la seva ya Soberwakati inacheza.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Hali ya kugusa</value>
@@ -2171,9 +1613,6 @@ Tafadhali washa uboreshaji wa Roblox .</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Ondoa usuli</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Chagua mandhari inayotumika kwenye kila dirisha la Voidstrap .</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Geuza kukufaa</value>
   </data>
@@ -2253,9 +1692,6 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Rejesha</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Onyesha upya</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Inasoma adapta za mtandao za Windows ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Tumia jina halali la njia ya mkato bila kufyeka au majina ya faili zilizohifadhiwa.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Njia ya mkato yenye jina hili tayari ipo. Chagua jina tofauti.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Chagua ikoni ya njia ya mkato</value>
@@ -2576,7 +2009,6 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Ukubwa wa faili ya bendera ni batili</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Faili ya bendera ilibadilika ilipokuwa ikisomwa</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Ingizo la bendera ni kubwa mno</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Imesafirisha bendera za {flags.Count} hadi {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Usafirishaji Umekamilika</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Hitilafu katika kuhamisha bendera:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Hitilafu ya Kuhamisha</value></data>
@@ -2655,12 +2087,6 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Haijulikani</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Mtandaoni</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Nje ya mtandao</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Imeangaliwa: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Mchezo</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Mahali padogo</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Tafuta maeneo mengine katika matumizi haya.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Pakia subplaces</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Mtayarishi lazima aruhusu viungio vya moja kwa moja. Baadhi ya maeneo madogo yanahitaji teleport ya mchezo.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Weka Kitambulisho cha Mchezo ili kupakia sehemu zake ndogo kiotomatiki.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Fungua kichupo hiki tena ili ujaribu tena.</value></data>
@@ -2825,12 +2250,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Chini ya ukurasa</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Onyesho pepe la 240 Hz</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Huakisi skrini kuu wakati Roblox inaendesha na kuirejesha Roblox inapofungwa. Skrini halisi huweka kikomo chake cha kuonyesha upya.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Lugha ya Asili</value>
   </data>
@@ -2872,15 +2291,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Mbele</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>NYUMBANI</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>MAKTABA</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>HABARI</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Angalia Usasisho</value>
@@ -2998,9 +2408,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Chagua Hifadhi na Uzindue inapaswa kuanza.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Rukia ukurasa au mpangilio wowote.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Tafuta kurasa na mipangilio</value>
@@ -3431,9 +2838,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Pakia zaidi</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Rudi kwa vifurushi vya mod</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>kwa</value>
   </data>
@@ -3445,9 +2849,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Omba kwa Mods Zangu</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Omba Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Omba kwa Fleasion</value>
@@ -3470,14 +2871,8 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Mods zangu</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Ongeza mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Onyesha upya orodha</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Fungua folda ya maktaba ya mod</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Tafuta Mods...</value>
@@ -3485,23 +2880,14 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Ongeza Mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Vitendo zaidi vya mod</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Fungua Maktaba</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>AU</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Buruta mod ili kubadilisha agizo la kutumia</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Washa au uzime mod hii</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Tazama kifurushi hiki cha mod</value>
@@ -3557,9 +2943,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Onyesho</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Rangi ya skrini</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Kueneza</value>
   </data>
@@ -3574,9 +2957,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Hasi ni baridi, chanya ni joto zaidi.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Smoothing na muafaka</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Kulainisha kingo</value>
@@ -3617,15 +2997,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Hupaka rangi tena skrini ili rangi ziwe rahisi kutofautisha</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (nyekundu/kijani)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (nyekundu/kijani)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (bluu/njano)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Nguvu</value>
   </data>
@@ -3634,9 +3005,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Inaonyesha rangi ambayo vipofu huona badala ya kuirekebisha.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Katika zana za mchezo</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Saa</value>
@@ -3968,12 +3336,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Safi</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Udhibiti wa rasilimali</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Ratiba salama na vidhibiti vya kumbukumbu vya Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU kikomo</value>
   </data>
@@ -3985,12 +3347,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Ipe Roblox kipaumbele ukiwa umezingatia</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Matumizi ya rasilimali ya usuli</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Weka Roblox na Voidstrap nyepesi zaidi wakati hazitumiki</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Punguza rasilimali wakati Roblox haijalenga</value>
@@ -4111,12 +3467,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Jinsi dirisha la mchezo wa Roblox linavyojaza skrini yako</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Uwekeleaji hufichwa katika skrini nzima ya kipekee</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Kiteuzi chako cha kipanya cha Windows na kila kiwekeleo kimefichwa</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Inahitaji XWayland kwenye Linux</value>
@@ -4289,12 +3639,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Ongeza kwa Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Kibadilisha akaunti</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Unda, hifadhi nakala na ubadilishe akaunti za Roblox .</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Tazama michezo uliyocheza hivi majuzi.</value>
   </data>
@@ -4345,9 +3689,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Kujiunga na mchezo kutoka kwa kivinjari chako hufungua Roblox moja kwa moja, na kuzindua kutoka Voidstrap huifunga mara tu Roblox inapoanza. Uwekeleaji na kila kipengele kingine katika mchezo wa Voidstrap huacha kufanya kazi.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Onyesho na Azimio</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Tambua</value>
@@ -4736,9 +4077,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Rejesha mapendeleo yote kwa chaguomsingi.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Faili ya Mipangilio</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Funga faili ya mipangilio</value>
   </data>
@@ -4903,30 +4241,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Habari za Hivi Punde za Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Tazama kila tangazo la Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Chunguza habari zote</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Mpya kwenye Katalogi</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Tazama kila bidhaa mpya kwenye katalogi ya Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Tazama zaidi</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Inapakia vipengee vipya vya katalogi...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Hakuna vipengee vipya vya katalogi kwa sasa.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Kikomo</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Endelea Kucheza</value>
@@ -5141,48 +4455,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Mahali</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Kibadilisha Akaunti yaRoblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Umeingia kama</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Ongeza akaunti hii</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Ondoka</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Tafuta akaunti zilizohifadhiwa kwa jina, dokezo, au kitambulisho cha mtumiaji</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Ingiza kwa kuki</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Ingiza akaunti kutoka kwa kidakuzi chake cha .ROBLOSECURITY</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Bandika thamani kamili ya .ROBLOSECURITY, Bandika tu vidakuzi unavyomiliki.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|ONYO: USISHIRIKI HII...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>SASA</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Ongeza dokezo</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Badili</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Nakili kitambulisho cha mtumiaji</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Ondoa akaunti iliyohifadhiwa</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Fungua Kihariri</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Hariri katika programu nyingine. Kuhifadhi hapo kunasasisha dirisha hili.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Kizindua</value>
   </data>
@@ -5501,17 +4770,11 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>RATING</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Aina</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Wachezaji wa kiwango cha juu</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Ziara</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Imeundwa</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Imesasishwa</value>
@@ -5584,9 +4847,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Fungua mchezo sasa au uunde njia ya mkato ya eneo-kazi inayoweza kutumika tena</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Marudio</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Tumia kitambulisho cha mahali kutoka kwenye mchezo wa Roblox URL.</value>
@@ -5819,9 +5079,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Tafuta kwa jina la mchezo, mtayarishi, au kitambulisho cha eneo...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Vipakuliwa</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Imesakinishwa</value>
   </data>
@@ -5846,9 +5103,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Addons</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, wazi katika Viendelezi</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, fungua katika Viendelezi</value>
   </data>
@@ -5866,33 +5120,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Thibitisha faili</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Mipangilio yangu mapema</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Ingiza uwekaji awali</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Hamisha uwekaji awali</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Ingiza ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Futa uwekaji awali uliochaguliwa</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Taja sura hii ili kuihifadhi</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Zima kila kitu</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Uma rahisi lakini wa hali ya juu wa Corestrap.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Asante, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Wachangiaji wakuu</value>
@@ -6113,13 +5340,7 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Inayotumika</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Ukubwa wa Seva</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>Soga</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
     <value>Soga</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
@@ -6133,9 +5354,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Masasisho na matangazo mapya ya Voidstrap yataonekana hapa</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Soma zaidi</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Mapema</value>
@@ -6290,15 +5508,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Rasimu</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Kurasa za ziada zilizowekwa chini ya Zaidi kwenye upau wa kando.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Hariri Robloxmwenyewe katika mipangilio ya mchezo.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Soma habari za Voidstrap , masasisho na machapisho ya jukwaa.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Hutoa maelezo juu ya vipengele vya FFlags.</value>
   </data>
@@ -6319,9 +5528,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Matoleo, chanzo na masuala.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Ripoti juu ya chelezo</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Omba Kutoka</value>
@@ -6358,15 +5564,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Pakua CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Panga:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Chuja:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Kushoto:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Tafuta uzoefu</value>
@@ -6685,9 +5882,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Hali ya Kuburuta Skrini Moja kwa Moja</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Buruta kadi yoyote inayowekelea moja kwa moja kwenye dirisha la mchezo wako. Bonyeza Esc au ubofye Nimemaliza ukimaliza.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Snap ya sumaku</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Crosshair</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Paneli za Dock</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Ukingo wa skrini ya gati</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Chagua ikiwa kituo cha kikao kitateleza kutoka chini au juu ya mchezo.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Chini</value>
@@ -6841,9 +6029,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Pengo la katikati</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Rangi ya reticle</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Kukabiliana na kituo cha mlalo</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Crosshair ya hivi karibuni</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Onyesha HUD ya Kizazi cha Fremu</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Inaonyesha wakati halisi FPS, fremu zinazozalishwa, na telemetry ya injini katika mchezo.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Tumia nafasi maalum ya HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Inaruhusu kuweka kisanduku cha telemetry cha Uzalishaji wa Fremu popote kwenye skrini.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Dhibiti nafasi zilizohifadhiwa na majimbo ya pini kwa kila dirisha la zana linalofunguliwa kutoka kwa kituo cha kikao.</value>
@@ -7231,9 +6404,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Kibodi maalum WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Chagua faili maalum ya sauti ya .wav kwa mibofyo muhimu</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Sauti ya sauti ya kibodi</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Kipanya maalum WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Chagua faili maalum ya sauti ya .wav kwa mibofyo ya kipanya</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Sauti ya panya</value>
@@ -7291,12 +6458,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Unda, badilisha kukufaa na uhariri mandhari maalum kwa ajili ya vibonyezo vilivyowekelea.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Mandhari na Mwonekano</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Chaguo za Kuonyesha na Sauti</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Mandhari Mapya ya Vibonyezo</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Vidhibiti vya Mandhari</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>JSONghafi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Weka Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Rangi &amp; Brashi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Usuli Muhimu (Chaguomsingi)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Usuli Muhimu (Umebonyezwa)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Rangi ya Maandishi Muhimu (Chaguomsingi)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Rangi ya Maandishi Muhimu (Imebonyezwa)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Rangi ya Kaunta ya CPS (Chaguomsingi)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Rangi ya Kaunta ya CPS (Imebonyezwa)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Rangi ya Mpaka Muhimu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Rangi ya Kung'aa / Lafudhi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Jiometri &amp; Mwangaza</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Jiometri</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Unene wa Mpaka</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Radi ya kona</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Mwanga Radi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Mwangaza wa Uwazi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Madhara &amp; Uchapaji</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Kioo cha Nyuma / Acrylic</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Bonyeza Squash Scale</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Familia ya Fonti</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Uzito wa herufi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Onyesho la Kuchungulia Moja kwa Moja la Mwingiliano</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Bofya kitufe chochote au utumie Mfuatano wa Majaribio ili kuhakiki uhuishaji na sauti</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Mlolongo wa Mtihani</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Rudisha</value>
@@ -7392,9 +6478,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Tumia Lafudhi ya Mfumo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ACCENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Jina la mandhari haliwezi kuwa tupu.</value>
@@ -7423,23 +6506,8 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Mandhari yenye jina hilo tayari yapo au jina ni batili.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Picha Maalum</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Picha Muhimu ya Mandharinyuma</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Picha ya Ufunguo Uliobonyezwa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Kunyoosha Picha</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Uwazi wa Picha</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Msimbo wa Umbizo</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Ongeza Faili ya Picha</value>
@@ -7447,59 +6515,14 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Fungua Folda</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Weka Kijisehemu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Wazi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Msimbo halali wa JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Hitilafu ya kisintaksia</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Msimbo wa Mandhari</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Keycap Customizer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Picha ya Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Picha ya Kepi ya Kitufe Iliyobonyezwa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Upana</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Urefu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Radi ya kona</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Lebo Maalum</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Ficha Lebo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Lugha</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Msimbo umechanganuliwa</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Hitilafu ya sintaksia katika msimbo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Tumia Msimbo</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>Toleo laRiShade V2!</value>
@@ -7521,42 +6544,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Fungua katika Viendelezi</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Inatumia NVIDIA DLSS kwenye kadi za michoro za RTX. Upakuaji wa kwanza ni takriban 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Inapakua faili za DLSS, hii inaweza kuchukua dakika...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS imewekwa. Inapakia wakati mwingine RiShade inapoanza.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS iliondolewa.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS haikuweza kubadilishwa: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS inahitaji kadi ya picha ya NVIDIA RTX.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Muda wa utekelezaji waRoblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Chagua jinsi Voidstrap inavyotumia Roblox kwenye Linux. Unaweza kubadilisha wakati wowote kutoka kwa menyu ya toleo la Roblox .</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober na Vinegar (inapendekezwa)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober inacheza toleo la Android la Roblox na Vinegar inaendesha Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary inaendesha matoleo ya macOS ya Roblox na Roblox Studio. Ni mpya na bado ni ya majaribio.</value>
@@ -7710,14 +6697,8 @@ Tuma faili hiyo kwa yeyote anayekusaidia. Maelezo ya kibinafsi kama jina la mtum
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Faili ya usaidizi haikuweza kuundwa: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>WATUMISHI BINAFSI</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Seva za kibinafsi</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Kila seva ya faragha unayomiliki au ulikoalikwa, iliyopangwa kulingana na mchezo.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Inapakia seva zako za kibinafsi</value>
@@ -7766,26 +6747,6 @@ Tuma faili hiyo kwa yeyote anayekusaidia. Maelezo ya kibinafsi kama jina la mtum
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Seva: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Mfano wa kina wa AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Inapakua muundo wa kina: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Mfano wa kina uko tayari. Inatumika wakati mwingine Roblox inapoanza.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Mfano wa kina haukuweza kupakuliwa: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Ungependa kuwasha RiDepth kwa RiShade? Ni kielelezo cha kina cha AI iliyoundwa kwa ajili ya Roblox, na athari zinazohitaji kina, kama vile kuziba mazingira, kina cha uga na uakisi, huonekana bora zaidi nazo.
-
-Inapakua MB {0} . Ikiwa unakataa, makadirio yaliyojengwa hutumiwa. Unaweza kubadilisha hii baadaye kwenye ukurasa wa RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Hutumia Ridepth kwa madoido sahihi zaidi ya kina. Inatumika wakati mwingine Roblox itakapoanza.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Sauti</value>
@@ -7961,9 +6922,6 @@ Inapakua MB {0} . Ikiwa unakataa, makadirio yaliyojengwa hutumiwa. Unaweza kubad
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Programu jalizi za studio|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Rudi kwenye programu-jalizi</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Fungua kwenye Duka la Watayarishi</value>
   </data>
@@ -7984,21 +6942,6 @@ Inapakua MB {0} . Ikiwa unakataa, makadirio yaliyojengwa hutumiwa. Unaweza kubad
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Ongeza</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Weka mapema</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Hakuna uwekaji mapema uliopatikana katika folda ya mipangilio ya awali ya RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Uwekaji awali umetumika.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Uwekaji mapema umehifadhiwa. Inatumika wakati mwingine RiShade itakapoanza.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Uwekaji mapema huu haukuweza kuchaguliwa.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Usimamizi wa akaunti</value>
@@ -8177,20 +7120,11 @@ Inapakua MB {0} . Ikiwa unakataa, makadirio yaliyojengwa hutumiwa. Unaweza kubad
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Hakuna ramani zilizosakinishwa</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Ufunguo wa kuwekea</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Hufungua na kufunga menyu ya ReShade unapocheza. Bonyeza kisanduku, kisha bonyeza kitufe.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Bonyeza kitufe, Esc inaghairi</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} tayari inatumiwa na programu nyingine.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Imehifadhiwa, menyu ya ReShade sasa inafunguliwa kwa {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Chapisha programu-jalizi</value>
@@ -8303,12 +7237,6 @@ Inapakua MB {0} . Ikiwa unakataa, makadirio yaliyojengwa hutumiwa. Unaweza kubad
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Imeshindwa kuchapisha: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"Kudhibiti wivu wako hukufanya utambue kuwa nuru ya mtu mwingine haififii yako."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Badilisha ikoni</value>
   </data>
@@ -8357,35 +7285,11 @@ Inapakua MB {0} . Ikiwa unakataa, makadirio yaliyojengwa hutumiwa. Unaweza kubad
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Imekamilika</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Kadi yako ya michoro ni dhaifu sana kuendesha RiShade vizuri. Je, ungependa kuwasha hali ya utendaji ya ReShade ? Madoido hutumika haraka, na unaweza kuizima wakati wowote katika wekeleo la ReShade .</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Unganisha AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Ruhusu programu yoyote ya AI inayoauni MCP isome na kuhariri hii kwa wakati halisi</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Unganisha programu yoyote ya AI inayotumia MCP, kama vile Mshale, Msimbo wa VS, Windsurf, au LM Studio, ili iweze kusoma na kuhariri vihariri vya Voidstrap kwa wakati halisi.
-
-Ongeza seva hii kwenye mipangilio ya MCP katika programu yako ya AI:
-
-{0}
-
-Weka Voidstrap na kihariri kikiwa wazi wakati AI inafanya kazi. Mabadiliko yake yanaonekana katika onyesho la kukagua mara moja na huandikwa tu kwenye diski inapohifadhi.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Unganisha programu yoyote ya AI inayotumia MCP, kama vile Mshale, Msimbo wa VS, Windsurf, au LM Studio, ili iweze kusoma na kuhariri vihariri vya Voidstrap kwa wakati halisi.
-
-Ongeza seva hii kwenye mipangilio ya MCP katika programu yako ya AI (tayari imenakiliwa kwenye ubao wako wa kunakili):
-
-{0}
-
-Weka Voidstrap na kihariri kikiwa wazi wakati AI inafanya kazi. Mabadiliko yake yanaonekana katika onyesho la kukagua mara moja na huandikwa tu kwenye diski inapohifadhi.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Unganisha kwa {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Chagua ni programu gani ya AI ya kuunganisha kwenye Voidstrap</value>
@@ -8598,9 +7502,6 @@ Weka Voidstrap na kihariri kikiwa wazi wakati AI inafanya kazi. Mabadiliko yake 
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Mods zilizowekwa</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Mod hii imewashwa lakini haikupakia. Tazama matatizo hapa chini.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Matatizo ya hivi karibuni</value>
   </data>
@@ -8672,9 +7573,6 @@ Weka Voidstrap na kihariri kikiwa wazi wakati AI inafanya kazi. Mabadiliko yake 
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Imehifadhiwa {0}/{1} na mods zilizopakiwa upya.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Mabadiliko ambayo hayajahifadhiwa</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Paneli za mod amilifu</value>
@@ -8770,9 +7668,6 @@ Weka Voidstrap na kihariri kikiwa wazi wakati AI inafanya kazi. Mabadiliko yake 
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Hakuna mods zinazolingana na utafutaji wako.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>kwa @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Sakinisha</value>
@@ -8939,9 +7834,6 @@ Sakinisha hata hivyo?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Tovuti inazowasiliana nazo</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Faili</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Washa</value>
   </data>
@@ -8957,104 +7849,8 @@ Sakinisha hata hivyo?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Inatumia akaunti yako ya Roblox (soma tu, haioni kuingia kwako)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Nambari ya Programu yaVoidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Kila faili ya chanzo cha Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Vinjari kila folda na faili ya msimbo wa Voidstrap . Mabadiliko huhifadhiwa kama nakala chini ya folda yako ya data ya Voidstrap , programu inayoendesha haibadiliki na kamwe haivunjiki kutoka kwa uhariri, na nakala hutumwa pamoja unapotaka kuziunda.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Tafuta majina ya faili na msimbo</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Tafuta</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Vinjari faili</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Hamisha zote</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Andika mti chanzo kamili, pamoja na uhariri wako, kwenye folda unayochagua</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Hifadhi nakala</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Weka upya hadi asili</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Chagua faili iliyo upande wa kushoto ili kuisoma</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Muundo huu haubeba orodha ya chanzo, endesha muundo kamili wa Voidstrap na ujaribu tena</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Orodha ya chanzo haipatikani katika muundo huu</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Nakala iliyohaririwa imehifadhiwa</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Faili za{0} kutoka kwa msimbo wa Voidstrap , nakala zilizohaririwa za {1} zimehifadhiwa</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Faili haikuweza kusomeka: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} herufi{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, asili kutoka kwa muundo huu</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, ikionyesha nakala yako iliyohaririwa</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} imehifadhiwa kama nakala iliyohaririwa, uundaji upya unahitajika ili kutekeleza mabadiliko haya</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Programu inayoendesha inaendelea kutumia msimbo wake yenyewe. Hamisha zote na uunde folda iliyohamishwa ili kuendesha uhariri wako.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Ungependa kuweka upya {0} kwa faili asili kutoka kwa muundo huu?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Andika angalau vibambo 2 ili kutafuta</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>Mechi za{0} za {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Utafutaji haukuweza kutekelezwa: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Chagua folda ya kuhamisha chanzo cha Voidstrap ndani</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Faili za {0} zilihamishwa hadi {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Faili za {0} zimehamishwa. Fungua folda sasa?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Chanzo hakikuweza kuhamishwa: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Folda haikuweza kufunguliwa: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Nakala haikuweza kuhifadhiwa: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Msimbo wa Programu</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Vinjari na uhariri kila faili chanzo cha Voidstrap ndani ya programu</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Mod hii inachukua nafasi ya faili ambazo mods zingine zilizowezeshwa pia hubadilisha:
@@ -9075,26 +7871,11 @@ Mods zinazoingiliana zinaweza kufanya Roblox ionekane au itende kwa njia isiyo y
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Nambari ya Mod yaVoidstrap</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Kila faili ya Voidstrap mod</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Vinjari na uhariri msimbo wa kila mod ya Voidstrap iliyosakinishwa. Mabadiliko yaliyohifadhiwa pakia upya mod mara moja.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>Faili za{0} kwenye mods za {1}</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Bado hakuna mods za Voidstrap zilizosakinishwa</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Kanuni ya Mod</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Vinjari na uhariri msimbo wa mods zako za Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} imehifadhiwa, mod inapakia tena sasa</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Faili</value>
@@ -9220,9 +8001,6 @@ Je, unairuhusu?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Bonyeza mita ya kasi</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Mwangaza uliohuishwa</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Unda njia ya mkato ya desktop</value>
   </data>
@@ -9237,9 +8015,6 @@ Je, unairuhusu?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Nakili kiungo cha mchezo</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Njia ya mkato</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Simamia</value>
@@ -9646,9 +8421,6 @@ Je, unairuhusu?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Huonyesha idadi ya wachezaji kwenye seva yako kwenye wasifu wako wa Discord.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Badilisha maumbo, sauti, miundo na faili nyingine za mchezo kwa zako mwenyewe.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Leta ZIP</value>
   </data>
@@ -9657,9 +8429,6 @@ Je, unairuhusu?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Ongeza mod, au leta moja yenye folda za content, ExtraContent au PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Mods zilizo juu kwenye orodha hupewa kipaumbele. Buruta mod kuipanga upya.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Inatumika kwa</value>
@@ -10074,12 +8843,6 @@ Sakinisha SteamVR sasa?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Cheza au sitisha</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Onyesha habari za mchezo unapofungua</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Hufungua paneli ya habari za mchezo kiotomatiki wekeleo linapofunguka.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Kisiwa cha muziki</value>
   </data>
@@ -10319,9 +9082,6 @@ Sakinisha SteamVR sasa?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Fungua Voidstrap tena baada ya Roblox kufungwa</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Hurudisha Voidstrap kwenye ukurasa wa Nyumbani unapofunga Roblox, badala ya kufunga.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Leseni ya GNU GPL 3.0</value>
@@ -10665,30 +9425,6 @@ Sakinisha SteamVR sasa?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Ushirikiano</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Tajiri Uwepo</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Onyesha shughuli yako ya Roblox katika Discord. Usiingie kamwe kwenye Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Onyesha jina la matumizi</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Onyesha matumizi ya sasa katika hali yako.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Onyesha wakati uliopita</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Onyesha muda ambao kipindi kimekuwa kikiendeshwa.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Kitufe cha kujiunga</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Waruhusu marafiki wajiunge na matumizi yako ya sasa.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Msaada wa fleasion</value>
   </data>
@@ -10787,9 +9523,6 @@ Sakinisha SteamVR sasa?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Mara moja</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Inaendesha mteja wa Android Roblox kwenye Linux x86_64 na ARM64 hadi Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap haikumaliza kusakinisha mahali hapa.
@@ -11252,11 +9985,6 @@ Mfano:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade hutumia mfumo wake wa shader za Vulkan kwenye Mocktail bila kugusa shader za Roblox. Sober haitumiki.
-
-Washa RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade huendesha ReShade rasmi kama tabaka juu ya Roblox. Kamwe haiingizi chochote kwenye programu ya Roblox.
 
 Washa RiShade?</value>
   </data>
@@ -11869,9 +10597,6 @@ Washa RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Imefunguliwa kwenye {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Na hatuwezi kusahau marafiki zako: wale uliojiunga nao, na wale waliojiunga nawe.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ROBLOX YAKO</value>
   </data>
@@ -11880,12 +10605,6 @@ Washa RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Wathamini sana. Shirikiana nao. Jiunge nao bila kichwa juu.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>MCHEZAJI WA PEMBENI</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Wenzake wawili tu wanaopitia kazi ya pamoja ya kilele.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Inacheza {0}</value>
@@ -11904,12 +10623,6 @@ Washa RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>Ujumbe wa {0:N0}{1}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>Gumzo la {0}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>Soga za {0}</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>MTINDO WA AVAtar</value>

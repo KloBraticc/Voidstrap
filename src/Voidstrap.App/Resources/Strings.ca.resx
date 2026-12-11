@@ -125,17 +125,8 @@
 
 Windows us demanarà que confirmeu la supressió del certificat a continuació. Feu clic a Sí per acabar la neteja perquèRoblox continuï funcionant amb normalitat.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap no s'ha pogut actualitzar automàticament a la versió {0}. Si us plau, actualitzeu-lo manualment baixant-lo i executant-lo des del lloc web.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox s'està executant, i en llançar una altra instància es tancarà. Esteu segur que voleu continuar llançant-vos?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>És possible queRoblox estigui baixat ara mateix. Vegeu {0} per obtenir més informació.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>No s'ha pogut establir una connexió, cosa que probablement indica una connexió a Internet deficient o un bloqueig del tallafoc. Si la connexió està bé, assegureu-vos que el vostre antivirus no bloqueja Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Primer heu d'instal·lar Voidstrap abans de desinstal·lar-lo.</value>
@@ -152,21 +143,9 @@ Windows us demanarà que confirmeu la supressió del certificat a continuació. 
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>S'està connectant a Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>S'està instal·lant {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>S'està instal·lant WebView2, espereu...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>S'està iniciant {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>S'està actualitzant {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Obtenint l'últim Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Esperant altres casos...</value>
@@ -186,14 +165,8 @@ Windows us demanarà que confirmeu la supressió del certificat a continuació. 
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>En blanc</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Executar en un joc específic</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ID del joc</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Tancament automàtic quan es tanca el joc</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Simple</value>
@@ -218,9 +191,6 @@ Windows us demanarà que confirmeu la supressió del certificat a continuació. 
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>La versió{0} {1} ja no és compatible</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>La versió{0} {1} no es reconeix</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} no pot tenir un fill de {1}</value>
@@ -337,9 +307,6 @@ Windows us demanarà que confirmeu la supressió del certificat a continuació. 
     <value>No s'ha pogut configurar el programa d'arrencada personalitzat: {0}.
  per defecte a Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>No s'ha seleccionat cap tema personalitzat.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Canvia el nom</value>
   </data>
@@ -399,9 +366,6 @@ Windows us demanarà que confirmeu la supressió del certificat a continuació. 
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Obre el fitxer de registre</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Diversos</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Nom</value>
   </data>
@@ -448,10 +412,6 @@ Windows us demanarà que confirmeu la supressió del certificat a continuació. 
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Ubicació</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Ubicació: {0}
-Feu clic per obtenir més informació</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Connectat al servidor públic</value>
   </data>
@@ -467,23 +427,11 @@ Feu clic per obtenir més informació</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Lloc {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Col·loca {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Servidors{0} escanejats</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Actualitzar</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Carregueu més servidors</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Amaga els servidors complets</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Cerca la ciutat, el país o l'identificador del servidor</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>La majoria de jugadors</value>
@@ -496,9 +444,6 @@ Feu clic per obtenir més informació</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Uneix-te</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Actual</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Càrrega de servidors públics</value>
@@ -524,29 +469,8 @@ Feu clic per obtenir més informació</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>Jugadors{0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Desconegut</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Millor partit</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Millor partit</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Bloquejat</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Sobre {0} ms de tu</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Servidors {0} situats fins ara</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} dels servidors {1} localitzats</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Us traslladem a {0}</value>
@@ -590,9 +514,6 @@ Feu clic per obtenir més informació</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Ets aquí</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Navegador de jocs</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Continua</value>
   </data>
@@ -601,9 +522,6 @@ Feu clic per obtenir més informació</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Cerca</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Cerca jocs Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Carregant jocs</value>
@@ -614,20 +532,11 @@ Feu clic per obtenir més informació</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>No s'ha guardat cap joc preferit</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Cerca un joc Roblox pel nom</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>No s'han trobat jocs per a {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>No s'han pogut carregar els jocs</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} jugant</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Uneix-te</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Afegeix Fast Flag</value>
@@ -856,17 +765,11 @@ Voleu actualitzar la vostra versió instal·lada actualment?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap ja s'està executant</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Podeu fer que sembli diferent, retro o fins i tot com Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Configura altres opcions personalitzables diverses.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Personalització</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Ha de ser un fitxer .ico de diverses mides amb mides de 16 a 128 píxels. Estableix la icona com a "Personalitzada" per utilitzar-la.</value>
@@ -891,12 +794,6 @@ Voleu actualitzar la vostra versió instal·lada actualment?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Icona</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Vista prèvia</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Tria com ha de quedar. El tema fosc no s'aplica a Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Estil</value>
@@ -925,9 +822,6 @@ Voleu actualitzar la vostra versió instal·lada actualment?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Força la reinstal·lació de Roblox</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Afegeix nou</value>
   </data>
@@ -936,13 +830,6 @@ Voleu actualitzar la vostra versió instal·lada actualment?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Enrere</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Un mal ús pot provocar inestabilitat o que succeeixin coses inesperades.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Feu servir amb precaució.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Algunes de les banderes que intenteu importar ja tenen valors definits. Voleu sobreescriure els seus valors actuals amb els definits a la importació?
@@ -954,14 +841,8 @@ Hi ha definicions de bandera {0} conflictives:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Suprimeix el seleccionat</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Gestioneu el vostre propi Fast Flags. Feu doble clic en una columna per editar-la.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Exporta JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>L'entrada de "{0}" no és vàlida ja que el nom només pot contenir lletres, números i guions baixos</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>El JSON que heu introduït no sembla ser vàlid. Si us plau, comproveu-ho i torneu-ho a provar.
@@ -970,25 +851,14 @@ Més informació:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>L'entrada de "{0}" no és vàlida ja que el nom ha de començar per FFlag, DFInt, etc.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>S'ha copiat al porta-retalls.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Sembla que esteu important una configuració molt gran. Només hauríeu d'importar configuracions que enteneu completament. NO enganxeu a cegues configuracions fetes per altres persones. Si continueu, molt probablement acabeu amb problemes d'estabilitat i trobareu canvis inesperats.
-
-Esteu segur que voleu continuar?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Cerca</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Mostra banderes predeterminades</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>EditorFast Flag</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Torna enrere</value>
@@ -1007,46 +877,11 @@ NO utilitzeu això per importar "llistes de banderes" grans fetes per altres per
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Controleu com es configuren els paràmetres i les funcions específiques del motor Roblox .</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Gestioneu el vostre propi Fast Flags. Feu servir amb precaució.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Obteniu més informació sobre Fast Flags, què fan aquests valors predefinits i com utilitzar-los.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>La pantalla completa exclusiva deDirect3D amb Alt+Enter està activada per defecte.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Versió del menú d'escapada preferida</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox redueix la qualitat de renderització en funció de com s'escala la pantalla a Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Preserveu la qualitat de renderització amb l'escala de la pantalla</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Establiu a 0 per defecte si voleu utilitzar el desbloquejador natiu de velocitat de fotogrames de Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Límit de framerate</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>S'ha alternat amb [dreceres de teclat] ({0}). Introduïu l'identificador d'un grup al qual sou.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Ocultar les GUI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>L'escollit s'habilitarà força en tots els jocs. [Aneu amb compte, pot causar problemes d'il·luminació!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Tecnologia d'il·luminació preferida</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Mode de renderització</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
     <value>Vegeu informació sobre com gestionar i crear modificacions.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Tria el tipus de lletra...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>La mida de la lletra es pot ajustar a la pestanya Configuració del motor.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>El fitxer que heu escollit no sembla ser un fitxer de tipus de lletra vàlid.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Elimina el tipus de lletra aplicat</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Utilitzeu una font personalitzada</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Gestioneu les modificacions personalitzades Roblox aquí.</value>
   </data>
@@ -1249,26 +1069,11 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Tradueix tota la interfície Voidstrap a qualsevol idioma. Primer s'utilitzen traduccions natives i el text restant es tradueix en directe.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>RPC de traducció automàtica Discord</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Tradueix automàticament el text Discord Rich Presence amb l'idioma seleccionat.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Permet l'ús d'idiomes Roblox no compatibles</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Només s'aplica als jocs llançats des del lloc web Roblox .</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + nova IU)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Renderització i gràfics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Interfície d'usuari i disseny</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Permet que Voidstrap gestioni Fast Flags</value>
@@ -1278,15 +1083,6 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Qualitat antialiasing (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Desactiva els efectes de postprocessament</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Desactiva la barra de títol a pantalla completa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Impedeix que es mostri sempre que moveu el ratolí a la part superior de la pantalla.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Qualitat de textura</value>
@@ -1303,41 +1099,12 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Nivell 3 (el més alt)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Desactiva les ombres del jugador</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Mida de la lletra</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>El valor per defecte és 1. Ajusteu-lo si feu servir un tipus de lletra personalitzat.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Desactiva les textures del terreny</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Desactiva el moviment de l'herba</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap no pot descarregar Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox no es pot baixar en aquest moment. Si us plau, llegiu la pàgina d'ajuda següent per obtenir més informació: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Importa des del fitxer</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>FitxersJSON, TXT i Markdown</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>L'entrada de "{0}" no és vàlida ja que el valor ha de ser un booleà (ja sigui "vertader" o "fals").</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>L'entrada de "{0}" no és vàlida ja que el valor ha de ser un número</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>No s'escriurà cap fitxer de registre per a aquest llançament perquè Voidstrap no pot escriure a la carpeta a "{0}"</value>
@@ -1350,9 +1117,6 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Sistema per defecte</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>L'entrada de "{0}" no és vàlida perquè el filtre de llocs no té el format correcte.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Instal·ladorVoidstrap</value>
@@ -1378,12 +1142,6 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
 
 Aquest procés d'instal·lació serà ràpid i senzill, i podreu configurar qualsevol dels paràmetres de Voidstrapdesprés de la instal·lació.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Feu clic a "Següent" per continuar.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Esteu provant d'instal·lar la versió {0} de Voidstrap, però l'última versió disponible és {1}. Voleu descarregar-lo?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Trieu on instal·lar-lo</value>
@@ -1444,18 +1202,6 @@ Qualsevol cosa que estigui bloquejada o en ús es netejarà automàticament un c
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Inicieu Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Configura la configuració</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Tens algun problema?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Consulteu la Viqui per obtenir ajuda</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Actualment no teniu instal·lat el temps d'execució WebView2 . Algunes funcions de Roblox no funcionaran correctament sense ella, com ara l'aplicació d'escriptori. Voleu descarregar-lo ara?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap no ha pogut crear dreceres per a l'escriptori i el menú Inici. Proveu de crear-los més tard mitjançant la configuració.</value>
   </data>
@@ -1464,9 +1210,6 @@ Qualsevol cosa que estigui bloquejada o en ús es netejarà automàticament un c
 
 Si no, si us plau, informeu d'aquesta excepció als responsables d'aquesta bifurcació. NO informeu això als problemes GitHub deVoidstrap , ja que es tracta d'una compilació no oficial.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Aquestes són dreceres generals que mostren un menú d'inici amb opcions múltiples. Les dreceres per a funcions específiques es poden crear més endavant a la configuració.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Configureu com es pot llançar Voidstrap fàcilment.</value>
@@ -1508,9 +1251,6 @@ Si no, si us plau, informeu d'aquesta excepció als responsables d'aquesta bifur
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Traductors</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Tens canvis no desats. Esteu segur que voleu tancar sense desar?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>La versió de Voidstrap que heu llançat és més antiga que la que teniu instal·lada actualment.
 Es poden produir problemes i la vostra configuració es pot alterar. Es recomana una reinstal·lació.
@@ -1518,14 +1258,6 @@ Esteu segur que voleu continuar?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox no s'ha pogut iniciar.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox s'ha bloquejat.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Per obtenir informació sobre per què pot passar això i com es pot resoldre, llegiu [aquest article d'ajuda]({0}).
-
-Comproveu si Roblox funciona amb [el llançador original]({1}). Si no és així, no és un problema Voidstrap . Si ho fa, consulteu l'article d'ajuda.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>No s'han pogut carregar les dades a causa d'un error de xarxa.</value>
@@ -1536,39 +1268,17 @@ Comproveu si Roblox funciona amb [el llançador original]({1}). Si no és així,
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Partidaris deVoidstrap</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Aquestes són les persones que han donat suport a Voidstrap mitjançant Ko-fi. Moltes gràcies a tothom aquí!
-Totes les persones aquí es classifiquen segons la seva promesa general.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>No s'ha pogut carregar la teva configuració. S'han restablert a la configuració predeterminada.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>No s'ha pogut carregar el vostre Fast Flags . S'han restablert a la configuració predeterminada.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Història del joc</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Torna a unir-te</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>El vostre joc actual no es mostrarà a la vostra presència Discord perquè s'ha produït un error en carregar la informació del joc.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Els teus últims 5 dies d'historial de jocs. És possible que alguns servidors ja no estiguin disponibles.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>No s'ha pogut consultar la ubicació del servidor. És possible que us uniu als jocs massa ràpidament.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Si us plau, torna-ho a provar més tard.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Per a aquest llançament, Roblox no es comprovarà si hi ha actualitzacions i no s'aplicaran els canvis a les modificacions.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Com que s'ha d'instal·lar o actualitzar Roblox , Voidstrap no pot continuar.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap s'ha instal·lat en aquesta ubicació abans i encara està present, però l'instal·lador no pot sobreescriure l'executable antic. 
@@ -1611,24 +1321,6 @@ Si us plau, suprimiu manualment Voidstrap.exe de la ubicació d'instal·lació o
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap no pot escriure al registre Windows . És probable que un antivirus interfereixi i provoqui problemes. Si us plau, comproveu que no hi hagi res que restringeixi el funcionament deVoidstrap .</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Mensualment</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Puntual</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Configureu les opcions relacionades amb el propi comportament de Voidstrap.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Activa l'enviament d'analíticas a Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>És anònim i res dolent, promet. Per obtenir informació sobre què recull Voidstrap i per què, consulteu la [política de privadesa] de Voidstrap ({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analítica</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Restableix-ho tot als valors predeterminats</value>
   </data>
@@ -1653,10 +1345,6 @@ Voleu habilitar el mode de prova?</value>
     <value>Instal·lar</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Uneix-te al nostre servidor de Discord</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Icones</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Voleu habilitar el mode de prova?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Còpies de seguretatFast Flag</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Desa i carrega còpies de seguretat de marca ràpida.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>EditorFast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Desa les banderes actuals</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag Còpies de seguretat</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Carrega</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>S'està cancel·lant l'actualització de Roblox .</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Suport de Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Per obtenir un rendiment òptim, cal una targeta gràfica compatible.
-Aquesta característica és essencial perquè els shaders funcionin correctament.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Canal</value>
@@ -1707,12 +1373,6 @@ Aquesta característica és essencial perquè els shaders funcionin correctament
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Personalitzat</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap ha intentat actualitzar Roblox , però no pot perquè els fitxers de Roblox encara estan en ús.
-
-Si us plau, tanqueu qualsevol aplicació que pugui estar utilitzant els fitxers de Roblox i torneu a iniciar-lo.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Arxiu zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Si us plau, tanqueu qualsevol aplicació que pugui estar utilitzant els fitxers 
     <value>Exporta</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Exportar dades de diagnòstic</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Recolliu informació que es pot penjar en línia per solucionar un problema que teniu.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>ConfiguracióVoidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Tots els registres Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>És probable que alguna cosa impedeix que Voidstrap es connecti a Internet.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>La connexió s'ha esgotat, cosa que podria indicar una connexió a Internet deficient o un bloqueig del tallafoc.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Canvieu la configuració de desplegament i instal·lació per a Roblox i Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Canal</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Trieu el canal de desplegament. No canvieu tret que sàpigues què estàs fent.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Versió</value>
@@ -1756,146 +1390,14 @@ Si us plau, tanqueu qualsevol aplicació que pugui estar utilitzant els fitxers 
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>ActualitzacionsRoblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Quan està desactivat, el client Roblox no s'actualitzarà a una versió més nova.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Descàrrega</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Estat de descàrrega de Bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Canvia la cadena de descàrrega. {0} és el nom del paquet, {1} és la mida dels paquets descarregats i {2} és la mida total dels paquets.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Desactiva la telemetria Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Tingueu en compte que això només desactiva part de la telemetria Roblox .</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Precàrrega</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Carrega prèviament la majoria de textures i tipus de lletra (Avís: pot augmentar el temps de càrrega!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Roba en capes</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Eviteu que la roba en capes es mostri als avatars d'altres jugadors.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Mode fosc</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Activa el DarkMode d'accés anticipat de roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetria</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Mode fosc</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Precàrrega</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>En capes</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Interfície d'usuari de Chrome</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Quan estigui desactivat, Roblox utilitzarà la barra superior antiga.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Esborra els FFlags actuals</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Aquest canal està obsolet i és probable que ja no s'actualitzi. Si us plau, utilitzeu un altre canal.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>El canal en què esteu actualment ({0}) no està actualitzat i sembla que ja no rep actualitzacions.\n
-Voleu canviar al canal predeterminat ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Acció automàtica de canvi de canal</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>És possible queRoblox o Voidstrap intentin canviar el vostre canal preferit.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Canvia automàticament</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Sempre prompte</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>No canvieu mai</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Depuració</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>MenúRoblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Desbloqueja el menú Roblox amb commutadors personalitzats</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Desplegament</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>Commuta VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Botó de comentaris</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Selector d'idiomes</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Botó Hàptics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Cap de framerate</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Traducció de xat</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Permet desactivar la commutació del mode VR.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Amaga el botó per enviar comentaris sobre la qualitat de la traducció.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Desactiva les funcions de retroalimentació hàptica, com ara les vibracions dels controladors.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox està intentant configurar el teu canal com a {0}, però el teu canal preferit actual és {1}.
-
-Vols canviar el teu canal preferit a {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Elimina els valors predefinits FPS del menú.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Permet als jugadors desactivar la traducció de la interfície.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Desactiva la traducció automàtica dels missatges de xat.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Estat de bandera</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Mostra els valors dels indicadors especificats durant el temps d'execució. Cada bandera està separada per comes.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Estudi</value>
@@ -1921,20 +1423,8 @@ Vols canviar el teu canal preferit a {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Temps</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Versió hash</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Força Voidstrap a descarregar la versió d'un hash específic. Si us plau, no canvieu si no teniu ni idea de què fa això.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Desa i llança</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Avaria del ping</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Envia informació detallada de ping a la consola Roblox .</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>S'ha produït un error en llançar-se perquè falta un client.
@@ -1943,26 +1433,8 @@ Activeu les actualitzacions Roblox .</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Registres dels jugadors</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>El canal especificat no existeix o és privat</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>El canal on esteu actualment ({0}) s'ha restringit l'ús públic. Ara estareu al canal predeterminat ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>S'està obtenint la informació més recent de desplegament, si us plau, espereu...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Missatge</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Registres de missatges</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Mostra els missatges enviats recentment pels jugadors.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>El suport de Bloxshade és necessari per als shaders.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Gràcies per utilitzar Bloxshade amb Voidstrap</value>
@@ -1991,12 +1463,6 @@ Activeu les actualitzacions Roblox .</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Últimes novetats i anuncis</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Carregant notícies...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Detalls de la notícia</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Activeu les actualitzacions Roblox .</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Inhabilitat</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>L'ús predeterminat de Sober deixa una configuració sota el control de Sober . L'eliminació d'una substitució restaura el valor del qual va fer una còpia de seguretat Voidstrap .</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Acabeu la primera execució de Soberabans de configurar les substitucions i, a continuació, tanqueu Soberabans de canviar-les. Els canvis desats s'apliquen la propera vegada que s'iniciï Sober.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sessió i activitat</value>
@@ -2038,18 +1498,6 @@ Activeu les actualitzacions Roblox .</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Tanca Sober després de deixar una experiència.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Permet que Sober publiqui l'activitat del joc mitjançant Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Botó d'unióDiscord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Permet que Sober inclogui un botó d'unió a Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Integració GameMode</value>
@@ -2083,12 +1531,6 @@ Activeu les actualitzacions Roblox .</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Rendiment</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Indicador d'ubicació del servidor</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Mostra l'indicador d'ubicació del servidor de Sobermentre es juga.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Mode tàctil</value>
@@ -2171,9 +1613,6 @@ Activeu les actualitzacions Roblox .</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Elimina el fons</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Trieu el tema utilitzat a cada finestra Voidstrap .</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Personalitza</value>
   </data>
@@ -2253,9 +1692,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Restaurar</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Actualitzar</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Llegint els adaptadors de xarxa Windows ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Utilitzeu un nom de drecera vàlid sense barres obliques ni noms de fitxer reservats.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Ja existeix una drecera amb aquest nom. Trieu un nom diferent.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Trieu una icona de drecera</value>
@@ -2576,7 +2009,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="FlagSearch.Message13" xml:space="preserve"><value>La mida del fitxer de senyalització no és vàlida</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>El fitxer de bandera ha canviat mentre es llegia</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>L'entrada de la bandera és massa gran</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>S'han exportat les banderes {flags.Count} a {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Exportació completada</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Error en exportar les banderes:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Error d'exportació</value></data>
@@ -2655,12 +2087,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Desconegut</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>En línia</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Fora de línia</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Verificat: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Joc</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Sublloc</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Troba els altres llocs d'aquesta experiència.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Carregar subllocs</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>El creador ha de permetre les unions directes. Alguns subllocs requereixen un teletransport al joc.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Introduïu un ID de joc per carregar els seus subllocs automàticament.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Torneu a obrir aquesta pestanya per tornar-ho a provar.</value></data>
@@ -2825,12 +2250,6 @@ Què t'agradaria fer?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Sota la pàgina</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Pantalla virtual de 240 Hz</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Reflecteix la pantalla principal mentre Roblox s'executa i la restaura quan es tanca Roblox . La pantalla física manté el seu propi límit d'actualització.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Llengua nativa</value>
   </data>
@@ -2872,15 +2291,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Endavant</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>CASA</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>BIBLIOTECA</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>NOTÍCIES</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Comproveu si hi ha actualitzacions</value>
@@ -2998,9 +2408,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Seleccioneu què s'ha de començar a Desar i iniciar.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Ves a qualsevol pàgina o configuració.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Cerca pàgines i configuració</value>
@@ -3431,9 +2838,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Carregueu més</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Tornar als paquets de modificacions</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>per</value>
   </data>
@@ -3445,9 +2849,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Aplicar a My Mods</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Sol·liciteu Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Sol·liciteu Fleasion</value>
@@ -3470,14 +2871,8 @@ Què t'agradaria fer?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Els meus mods</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Afegeix un mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Actualitza la llista</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Obriu la carpeta de la biblioteca de mods</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Cerca mods...</value>
@@ -3485,23 +2880,14 @@ Què t'agradaria fer?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Afegeix el mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Més accions modificades</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Biblioteca oberta</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>O</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Arrossegueu el mod per canviar l'ordre d'aplicació</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Activa o desactiva aquest mod</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Mira aquest paquet de modificacions</value>
@@ -3557,9 +2943,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Mostra</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Color de pantalla</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Saturació</value>
   </data>
@@ -3574,9 +2957,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>El negatiu és més fresc, el positiu és més càlid.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Allisats i marcs</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Antiàlies</value>
@@ -3617,15 +2997,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Recoloreix la pantalla perquè els colors siguin més fàcils de diferenciar</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (vermell/verd)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (vermell/verd)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (blau/groc)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Força</value>
   </data>
@@ -3634,9 +3005,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Mostra què veuen els daltònics en lloc de corregir-ho.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>En eines de joc</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Rellotge</value>
@@ -3968,12 +3336,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Neteja</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Controls de recursos</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Programació segura i controls de memòria per a Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU límit</value>
   </data>
@@ -3985,12 +3347,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Prioritza Roblox mentre estàs enfocat</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Ús de recursos de fons</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Manteniu Roblox i Voidstrap més lleugers quan no estiguin actius</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Redueix els recursos quan Roblox no està enfocat</value>
@@ -4111,12 +3467,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Com la finestra del joc Roblox omple la vostra pantalla</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Les superposicions s'amaguen a la pantalla completa exclusiva</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>El cursor del ratolí Windows i totes les superposicions estan ocults</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Necessita XWayland a Linux</value>
@@ -4289,12 +3639,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Afegeix a Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Canviador de comptes</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Creeu, feu una còpia de seguretat i canvieu de comptes Roblox .</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Consulta els jocs als quals has jugat recentment.</value>
   </data>
@@ -4345,9 +3689,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Unir-vos a un joc des del vostre navegador obre Roblox directament, i el llançament des de Voidstrap el tanca un cop s'inicia Roblox . Les superposicions i totes les altres funcions del joc Voidstrap deixen de funcionar.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Visualització i resolució</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Identificar</value>
@@ -4736,9 +4077,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Restaura totes les preferències al valor predeterminat.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Fitxer de configuració</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Bloqueja el fitxer de configuració</value>
   </data>
@@ -4903,30 +4241,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Últimes notícies de Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Consulteu tots els anuncis de Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Exploreu totes les notícies</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Novetat al catàleg</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Consulteu tots els articles nous al catàleg Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Veure més</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>S'estan carregant nous articles del catàleg...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>No hi ha articles nous al catàleg ara mateix.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Limitat</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Continuar jugant</value>
@@ -5141,48 +4455,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Lloc</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Canviador de comptesRoblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>S'ha iniciat la sessió com a</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Afegeix aquest compte</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Tanca la sessió</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Cerca comptes desats per nom, nota o identificador d'usuari</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Importació mitjançant cookie</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Importa un compte des de la seva galeta .ROBLOSECURITY</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Enganxeu un valor .ROBLOSECURITY complet, enganxeu només les galetes que teniu.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|ADVERTIMENT: NO COMPARTIU AQUEST...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>ACTUAL</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Afegeix una nota</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Canvia</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Copia l'identificador d'usuari</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Elimina el compte desat</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Obriu l'Editor</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Edita en un altre programa. Desar-hi s'actualitza aquesta finestra.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Llançador</value>
   </data>
@@ -5501,17 +4770,11 @@ Què t'agradaria fer?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>VALORACIÓ</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Gènere</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Màxim jugadors</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Visites</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Creat</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Actualitzat</value>
@@ -5584,9 +4847,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Inicieu un joc ara o creeu una drecera d'escriptori reutilitzable</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Destinació</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Utilitza l'identificador del lloc del joc Roblox URL.</value>
@@ -5819,9 +5079,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Cerca per nom del joc, creador o identificador de lloc...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Descàrregues</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Instal·lat</value>
   </data>
@@ -5846,9 +5103,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Complements</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, obert a Extensions</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, obert a Extensions</value>
   </data>
@@ -5866,33 +5120,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Verifica els fitxers</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Els meus presets</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Importa un valor predefinit</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Exporta aquest valor predefinit</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Importa un ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Suprimeix el valor predefinit seleccionat</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Anomena aquest aspecte per desar-lo</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Apagueu-ho tot</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Una forquilla Corestrap senzilla però avançada.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Gràcies, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Col·laboradors principals</value>
@@ -6113,14 +5340,8 @@ Què t'agradaria fer?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Actius</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Mida del servidor</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Xatejar</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Xats</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Carregant els teus xats</value>
@@ -6133,9 +5354,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Les noves actualitzacions i anuncis de Voidstrap es mostraran aquí</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Llegeix més</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Abans</value>
@@ -6290,15 +5508,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Esborrany</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Pàgines addicionals agrupades a Més a la barra lateral.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Editeu el propi Robloxa la configuració del joc.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Llegeix notícies, actualitzacions i publicacions del fòrum Voidstrap .</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Proporciona informació sobre les funcions de FFlags.</value>
   </data>
@@ -6319,9 +5528,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Publicacions, font i problemes.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Informe sobre la còpia de seguretat</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Aplica des de</value>
@@ -6358,15 +5564,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Descarregar CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Ordena:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Filtre:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Esquerra:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Experiències de cerca</value>
@@ -6685,9 +5882,6 @@ Error: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Mode d'arrossegament de pantalla en directe</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Arrossegueu qualsevol targeta de superposició directament per la finestra del joc. Premeu Esc o feu clic a Fet quan hàgiu acabat.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Snap magnètic</value>
   </data>
@@ -6760,9 +5954,6 @@ Error: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Punt de mira</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Panells de moll</value>
   </data>
@@ -6795,9 +5986,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Acobla la vora de la pantalla</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Trieu si la base de sessió es desplaça des de la part inferior o superior del joc.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>A baix</value>
@@ -6841,9 +6029,6 @@ Error: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Buit central</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Color de la retícula</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Desplaçament central horitzontal</value>
   </data>
@@ -6852,18 +6037,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Recentra el punt de mira</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Mostra HUD de generació de fotogrames</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Mostra FPSen temps real, fotogrames generats i telemetria del motor al joc.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Utilitzeu la posició HUD personalitzada</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Permet col·locar el quadre de telemetria Frame Generation en qualsevol lloc de la pantalla.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Gestioneu les posicions desades i els estats de fixació per a cada finestra d'eina oberta des del moll de sessió.</value>
@@ -7231,9 +6404,6 @@ Error: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Teclat personalitzat WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Seleccioneu un fitxer d'àudio .wav personalitzat per fer clics clau</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Volum del so del teclat</value>
   </data>
@@ -7254,9 +6424,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Ratolí personalitzat WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Seleccioneu un fitxer d'àudio .wav personalitzat per fer clics amb el ratolí</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Volum del so del ratolí</value>
@@ -7291,12 +6458,6 @@ Error: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Creeu, personalitzeu i editeu temes personalitzats per a la superposició de tecles.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Tema i aparença</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Opcions de visualització i so</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Nou tema de pulsacions de tecles</value>
   </data>
@@ -7305,81 +6466,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Controls temàtics</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>JSONen brut</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Aplicar Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Colors i Pinzells</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Fons clau (predeterminat)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Fons de tecla (premut)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Color del text de la clau (per defecte)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Color del text de la tecla (premut)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Color del comptador CPS (per defecte)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Color del comptador CPS (premut)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Color de la vora de la clau</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Color brillant/accentuat</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometria i resplendor</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometria</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Gruix de la vora</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Radi de cantonada</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Radi de resplendor</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Opacitat de resplendor</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Efectes i tipografia</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Fons de vidre/acrílic</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Premeu Squash Scale</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Família de lletres</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Pes de la lletra</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Vista prèvia interactiva en directe</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Feu clic a qualsevol tecla o utilitzeu la seqüència de prova per previsualitzar les animacions i el so</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Seqüència de prova</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Revertir</value>
@@ -7392,9 +6478,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Utilitzeu System Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ACCENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>El nom del tema no pot estar buit.</value>
@@ -7423,23 +6506,8 @@ Error: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Ja existeix un tema amb aquest nom o el nom no és vàlid.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Imatges personalitzades</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Imatge de fons clau</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Imatge de tecla premuda</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Estirament de la imatge</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Opacitat de la imatge</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Codi de format</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Afegeix un fitxer d'imatge</value>
@@ -7447,59 +6515,14 @@ Error: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Obre la carpeta</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Insereix el fragment</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Clar</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Codi JSON vàlid</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Error de sintaxi</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Codi temàtic</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Personalitzador de tecles</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Tecla</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Imatge de teclat</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Imatge de tecla premuda</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Amplada</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Alçada</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Radi de cantonada</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Etiqueta personalitzada</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Amaga l'etiqueta</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Llengua</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>El codi s'ha analitzat correctament</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Error de sintaxi al codi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Aplica el codi</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>Llançament deRiShade V2!</value>
@@ -7521,42 +6544,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Obre a Extensions</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Utilitza NVIDIA DLSS a les targetes gràfiques RTX. La primera descàrrega és d'uns 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Baixant els fitxers DLSS, això pot trigar un minut...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS està instal·lat. Es carrega la propera vegada que s'iniciï RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>S'ha eliminat DLSS.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>No s'ha pogut canviar el DLSS: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS necessita una targeta gràfica NVIDIA RTX.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Temps d'execucióRoblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Trieu com executa Voidstrap Roblox a Linux. Podeu canviar en qualsevol moment des del menú de versió Roblox .</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober i Vinegar (recomanat)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober reprodueix la versió Android de Roblox i Vinegar executa Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary executa les versions macOS de Roblox i Roblox Studio. És nou i encara experimental.</value>
@@ -7710,14 +6697,8 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>No s'ha pogut crear el fitxer de suport: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>SERVIDORS PRIVATS</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Servidors privats</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Tots els servidors privats que teniu o al qual heu estat convidats, ordenats per joc.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Carregant els vostres servidors privats</value>
@@ -7766,26 +6747,6 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Servidors: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Model de profunditat AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Descàrrega del model de profunditat: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>El model de profunditat està preparat. S'utilitza la propera vegada que s'iniciï Roblox .</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>No s'ha pogut baixar el model de profunditat: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Activar RiDepth per a RiShade? És un model de profunditat d'IA fet per a Roblox, i els efectes que necessiten profunditat, com l'oclusió ambiental, la profunditat de camp i els reflexos, es veuen molt millor amb ell.
-
-Descarrega {0} MB. Si rebutges, s'utilitza l'estimació integrada. Podeu canviar-ho més endavant a la pàgina RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Utilitza RiDepth per obtenir efectes de profunditat més precisos. S'aplica la propera vegada que s'iniciï Roblox .</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>So</value>
@@ -7961,9 +6922,6 @@ Descarrega {0} MB. Si rebutges, s'utilitza l'estimació integrada. Podeu canviar
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Connectors d'estudi|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Tornar als connectors</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Obre a Creator Store</value>
   </data>
@@ -7984,21 +6942,6 @@ Descarrega {0} MB. Si rebutges, s'utilitza l'estimació integrada. Podeu canviar
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Maximitzar</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Preestablert</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>No s'han trobat presets a la carpeta de presets RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>S'ha aplicat un valor predefinit.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>S'ha guardat el valor predefinit. S'aplica la propera vegada que s'iniciï RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>No s'ha pogut seleccionar aquest valor predefinit.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Gestió de comptes</value>
@@ -8177,20 +7120,11 @@ Descarrega {0} MB. Si rebutges, s'utilitza l'estimació integrada. Podeu canviar
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>No hi ha mapes instal·lats</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Tecla de superposició</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Obre i tanca el menú ReShade mentre jugues. Feu clic al quadre i, a continuació, premeu una tecla.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Premeu una tecla, Esc cancel·la</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} ja l'utilitza una altra aplicació.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Desat, el menú ReShade ara s'obre amb {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Publica el connector</value>
@@ -8303,12 +7237,6 @@ Descarrega {0} MB. Si rebutges, s'utilitza l'estimació integrada. Podeu canviar
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>No s'ha pogut publicar: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"Controlar la teva gelosia et fa adonar que la llum d'una altra persona no atenua la teva".</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Intercanvi d'icones</value>
   </data>
@@ -8357,35 +7285,11 @@ Descarrega {0} MB. Si rebutges, s'utilitza l'estimació integrada. Podeu canviar
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Fet</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>La vostra targeta gràfica és massa feble per executar RiShade sense problemes. Voleu activar el mode de rendiment ReShade ? Els efectes funcionen més ràpidament i podeu desactivar-lo en qualsevol moment a la superposició ReShade .</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Connecteu la IA</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Permet que qualsevol aplicació d'IA que admeti MCP llegeix i editi això en temps real</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Connecteu qualsevol aplicació d'IA que admeti MCP, com ara Cursor, VS Code, Windsurf o LM Studio, perquè pugui llegir i editar editors Voidstrap en temps real.
-
-Afegiu aquest servidor a la configuració MCP de la vostra aplicació AI:
-
-{0}
-
-Mantingueu Voidstrap i l'editor oberts mentre l'AI funciona. Els seus canvis es mostren a la vista prèvia immediatament i només s'escriuen al disc quan es desa.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Connecteu qualsevol aplicació d'IA que admeti MCP, com ara Cursor, VS Code, Windsurf o LM Studio, perquè pugui llegir i editar editors Voidstrap en temps real.
-
-Afegiu aquest servidor a la configuració MCP de la vostra aplicació AI (ja s'ha copiat al porta-retalls):
-
-{0}
-
-Mantingueu Voidstrap i l'editor oberts mentre l'AI funciona. Els seus canvis es mostren a la vista prèvia immediatament i només s'escriuen al disc quan es desa.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Connecteu-vos a {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Trieu quina aplicació d'IA us connecteu a Voidstrap</value>
@@ -8598,9 +7502,6 @@ Els mods Voidstrap poden canviar el funcionament de Voidstrap i canviar-ne la co
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Mods instal·lats</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Aquest mod està activat però no s'ha carregat. Vegeu els problemes a continuació.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Problemes recents</value>
   </data>
@@ -8672,9 +7573,6 @@ Els mods Voidstrap poden canviar el funcionament de Voidstrap i canviar-ne la co
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>S'han desat {0}/{1} i s'han tornat a carregar.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Canvis no desats</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Panells de modificacions actius</value>
@@ -8770,9 +7668,6 @@ Els mods Voidstrap poden canviar el funcionament de Voidstrap i canviar-ne la co
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>No hi ha modificacions que coincideixin amb la teva cerca.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>per @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Instal·lar</value>
@@ -8939,9 +7834,6 @@ Instal·lar-lo igualment?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Llocs web amb els quals contacta</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Fitxers</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Enceneu</value>
   </data>
@@ -8957,104 +7849,8 @@ Instal·lar-lo igualment?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Utilitza el teu compte Roblox (només de lectura, mai veu el teu inici de sessió)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Codi de l'aplicacióVoidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Cada fitxer font Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Exploreu cada carpeta i fitxer del codi Voidstrap . Les modificacions es guarden com a còpia a la carpeta de dades Voidstrap , l'aplicació en execució no canvia mai i mai es bloqueja a partir d'una edició, i les còpies s'exporten juntes quan les voleu crear.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Cerca noms de fitxers i codi</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Cerca</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Exploreu fitxers</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Exportar-ho tot</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Escriviu l'arbre de fonts complet, amb les vostres edicions, a una carpeta que trieu</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Guarda una còpia</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Restableix a l'original</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Trieu un fitxer a l'esquerra per llegir-lo</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Aquesta compilació no inclou la llista d'origen, executeu una compilació completa de Voidstrap i torneu-ho a provar</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>La llista de fonts no està disponible en aquesta compilació</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>S'ha desat la còpia editada</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Fitxers{0} del codi Voidstrap , còpies editades {1} desades</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>No s'ha pogut llegir el fitxer: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} caràcters{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, original d'aquesta construcció</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, mostrant la vostra còpia editada</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} desat com a còpia editada, cal una reconstrucció per executar aquest canvi</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>L'aplicació en execució segueix utilitzant el seu propi codi. Exporteu-ho tot i creeu la carpeta exportada per executar l'edició.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Restablir {0} al fitxer original d'aquesta compilació?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Escriviu almenys 2 caràcters per cercar</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} coincideix amb {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>La cerca no s'ha pogut executar: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Trieu una carpeta a la qual exportar la font Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>S'han exportat fitxers {0} a {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>S'han exportat fitxers {0} . Obre la carpeta ara?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>La font no s'ha pogut exportar: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>No s'ha pogut obrir la carpeta: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>No s'ha pogut desar la còpia: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Codi de l'aplicació</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Navegueu i editeu tots els fitxers font Voidstrap dins de l'aplicació</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Aquest mod substitueix els fitxers que altres modificacions habilitats també substitueixen:
@@ -9075,26 +7871,11 @@ Les modificacions superposades poden fer que Roblox sembli o es comporti de mane
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Codi de modificacióVoidstrap</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Cada fitxer de modificació Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Navegueu i editeu el codi de cada mod Voidstrap instal·lat. Els canvis desats torneu a carregar el mod immediatament.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>Fitxers{0} a través de modificacions {1}</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Encara no s'ha instal·lat cap mod Voidstrap</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Codi mod</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Navegueu i editeu el codi dels vostres mods Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} desat, el mod es torna a carregar ara</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Fitxer</value>
@@ -9220,9 +8001,6 @@ Ho permets?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Feu clic al mesurador de velocitat</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>resplendor animat</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Crea una drecera a l'escriptori</value>
   </data>
@@ -9237,9 +8015,6 @@ Ho permets?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Copia l'enllaç del joc</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Drecera</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Gestiona</value>
@@ -9646,9 +8421,6 @@ Ho permets?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Mostra quants jugadors hi ha al teu servidor al teu perfil de Discord.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Substitueix textures, sons, models i altres fitxers del joc pels teus.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Importa ZIP</value>
   </data>
@@ -9657,9 +8429,6 @@ Ho permets?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Afegeix un mod o importa’n un que contingui carpetes content, ExtraContent o PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Els mods més amunt de la llista tenen prioritat. Arrossega un mod per reordenar-lo.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>S’aplica a</value>
@@ -10074,12 +8843,6 @@ Instal·leu SteamVR ara?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Reprodueix o posa en pausa</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Mostra les notícies del joc en obrir</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Obre automàticament el panell de notícies del joc quan s’obre la superposició.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Illa de música</value>
   </data>
@@ -10319,9 +9082,6 @@ Instal·leu SteamVR ara?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Torna a obrir Voidstrap quan es tanca Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Torna a mostrar Voidstrap a la pàgina d'inici quan tanques Roblox, en lloc de sortir.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Llicència GNU GPL 3.0</value>
@@ -10665,30 +9425,6 @@ Instal·leu SteamVR ara?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integracions</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Presència rica en discòrdia</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Mostra la teva activitat de Roblox a Discord. No inicieu la sessió mai a Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Mostra el nom de l'experiència</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Mostra l'experiència actual en el teu estat.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Mostra el temps transcorregut</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Mostra quant de temps s'ha executat la sessió.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Botó Unir-se</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Deixa que els amics s'uneixin a la teva experiència actual.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Suport a la flasió</value>
   </data>
@@ -10787,9 +9523,6 @@ Instal·leu SteamVR ara?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Immediatament</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Executa el client Android Roblox a Linux x86_64 i ARM64 a Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap no s'ha pogut acabar d'instal·lar en aquesta ubicació.{0}
@@ -11250,11 +9983,6 @@ Exemple:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade utilitza el seu flux d'ombrejadors Vulkan a Mocktail sense tocar els ombrejadors de Roblox. Sober no és compatible.
-
-Vols activar RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade executa el ReShade oficial com a superposició damunt de Roblox. Mai no injecta res al client de Roblox.
 
 Vols activar RiShade?</value>
   </data>
@@ -11867,9 +10595,6 @@ Vols activar RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Desbloquejat a {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>I no podem oblidar els teus amics: els que t'hi vas unir i els que et van unir.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>EL TEU ROBLOX</value>
   </data>
@@ -11878,12 +10603,6 @@ Vols activar RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Estima'ls. Fes festa amb ells. Uneix-te a ells sense avisar.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>BANDA</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Només dos amics que experimenten el màxim treball en equip.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>S'està jugant a {0}</value>
@@ -11902,12 +10621,6 @@ Vols activar RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>Missatges {0:N0}{1}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>Xat {0}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>Xats {0}</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>ESTIL AVATAR</value>

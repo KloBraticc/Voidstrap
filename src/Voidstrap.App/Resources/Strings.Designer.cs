@@ -104,17 +104,7 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Main_Forward => ResourceManager.GetString("Ui.Main.Forward", resourceCulture);
 
-        public static string Ui_Main_TabHome => ResourceManager.GetString("Ui.Main.TabHome", resourceCulture);
-
-        public static string Ui_Main_TabLibrary => ResourceManager.GetString("Ui.Main.TabLibrary", resourceCulture);
-
-        public static string Ui_Main_TabNews => ResourceManager.GetString("Ui.Main.TabNews", resourceCulture);
-
-        public static string Ui_Main_TabServers => ResourceManager.GetString("Ui.Main.TabServers", resourceCulture);
-
         public static string PrivateServers_Title => ResourceManager.GetString("PrivateServers.Title", resourceCulture);
-
-        public static string PrivateServers_Hint => ResourceManager.GetString("PrivateServers.Hint", resourceCulture);
 
         public static string PrivateServers_Loading => ResourceManager.GetString("PrivateServers.Loading", resourceCulture);
 
@@ -237,7 +227,6 @@ namespace Voidstrap.Resources {
         public static string Ui_RiShade_Linux_Sky_Storm => ResourceManager.GetString("Ui.RiShade.Linux.Sky.Storm", resourceCulture);
         public static string Ui_RiShade_Linux_Sky_Aurora => ResourceManager.GetString("Ui.RiShade.Linux.Sky.Aurora", resourceCulture);
         public static string Ui_RiShade_Linux_EnablePrompt => ResourceManager.GetString("Ui.RiShade.Linux.EnablePrompt", resourceCulture);
-        public static string Ui_RiShade_EnablePrompt => ResourceManager.GetString("Ui.RiShade.EnablePrompt", resourceCulture);
         public static string Stats_Title => ResourceManager.GetString("Stats.Title", resourceCulture);
         public static string Stats_Card_Description => ResourceManager.GetString("Stats.Card.Description", resourceCulture);
         public static string Stats_Subtitle => ResourceManager.GetString("Stats.Subtitle", resourceCulture);
@@ -356,13 +345,6 @@ namespace Voidstrap.Resources {
         public static string Ui_ReShade_Linux_NotDownloaded => ResourceManager.GetString("Ui.ReShade.Linux.NotDownloaded", resourceCulture);
         public static string Ui_ReShade_Linux_Unsupported => ResourceManager.GetString("Ui.ReShade.Linux.Unsupported", resourceCulture);
         public static string Ui_ReShade_Linux_RiShadeConflict => ResourceManager.GetString("Ui.ReShade.Linux.RiShadeConflict", resourceCulture);
-        public static string Ui_RiShade_Preset_Title => ResourceManager.GetString("Ui.RiShade.Preset.Title", resourceCulture);
-        public static string Ui_RiShade_Preset_None => ResourceManager.GetString("Ui.RiShade.Preset.None", resourceCulture);
-        public static string Ui_RiShade_Preset_Applied => ResourceManager.GetString("Ui.RiShade.Preset.Applied", resourceCulture);
-        public static string Ui_RiShade_Preset_Saved => ResourceManager.GetString("Ui.RiShade.Preset.Saved", resourceCulture);
-        public static string Ui_RiShade_Preset_Failed => ResourceManager.GetString("Ui.RiShade.Preset.Failed", resourceCulture);
-        public static string Ui_Main_SearchHint => ResourceManager.GetString("Ui.Main.SearchHint", resourceCulture);
-
         public static string Ui_Main_SearchTitle => ResourceManager.GetString("Ui.Main.SearchTitle", resourceCulture);
 
         public static string Ui_Main_NoResults => ResourceManager.GetString("Ui.Main.NoResults", resourceCulture);
@@ -680,14 +662,11 @@ namespace Voidstrap.Resources {
         public static string Ui_Mods_StudioPlugins_EmptySubtitle => ResourceManager.GetString("Ui.Mods.StudioPlugins.EmptySubtitle", resourceCulture);
         public static string Ui_Mods_StudioPlugins_EmptyInstalled => ResourceManager.GetString("Ui.Mods.StudioPlugins.EmptyInstalled", resourceCulture);
         public static string Ui_Mods_StudioPlugins_FileFilter => ResourceManager.GetString("Ui.Mods.StudioPlugins.FileFilter", resourceCulture);
-        public static string Ui_Mods_StudioPlugins_Back => ResourceManager.GetString("Ui.Mods.StudioPlugins.Back", resourceCulture);
         public static string Ui_Mods_StudioPlugins_OpenStore => ResourceManager.GetString("Ui.Mods.StudioPlugins.OpenStore", resourceCulture);
         public static string Ui_Mods_StudioPlugins_PriceLabel => ResourceManager.GetString("Ui.Mods.StudioPlugins.PriceLabel", resourceCulture);
         public static string Ui_Mods_StudioPlugins_RatingLabel => ResourceManager.GetString("Ui.Mods.StudioPlugins.RatingLabel", resourceCulture);
 
         public static string Ui_Mods_LoadMore => ResourceManager.GetString("Ui.Mods.LoadMore", resourceCulture);
-
-        public static string Ui_Mods_BackToModPacks => ResourceManager.GetString("Ui.Mods.BackToModPacks", resourceCulture);
 
         public static string Ui_Mods_By => ResourceManager.GetString("Ui.Mods.By", resourceCulture);
 
@@ -696,8 +675,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Mods_Download => ResourceManager.GetString("Ui.Mods.Download", resourceCulture);
 
         public static string Ui_Mods_ApplyToMyMods => ResourceManager.GetString("Ui.Mods.ApplyToMyMods", resourceCulture);
-
-        public static string Ui_Mods_ApplyForVoidstrap => ResourceManager.GetString("Ui.Mods.ApplyForVoidstrap", resourceCulture);
 
         public static string Ui_Mods_ApplyForFleasion => ResourceManager.GetString("Ui.Mods.ApplyForFleasion", resourceCulture);
 
@@ -713,27 +690,17 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_MyMods => ResourceManager.GetString("Ui.Mods.MyMods", resourceCulture);
 
-        public static string Ui_Mods_AddAMod => ResourceManager.GetString("Ui.Mods.AddAMod", resourceCulture);
-
         public static string Ui_Mods_RefreshTheList => ResourceManager.GetString("Ui.Mods.RefreshTheList", resourceCulture);
-
-        public static string Ui_Mods_OpenTheModLibraryFolder => ResourceManager.GetString("Ui.Mods.OpenTheModLibraryFolder", resourceCulture);
 
         public static string Ui_Mods_SearchMods => ResourceManager.GetString("Ui.Mods.SearchMods", resourceCulture);
 
         public static string Ui_Mods_AddMod => ResourceManager.GetString("Ui.Mods.AddMod", resourceCulture);
 
-        public static string Ui_Mods_MoreModActions => ResourceManager.GetString("Ui.Mods.MoreModActions", resourceCulture);
-
         public static string Ui_Mods_OpenLibrary => ResourceManager.GetString("Ui.Mods.OpenLibrary", resourceCulture);
-
-        public static string Ui_Mods_Or => ResourceManager.GetString("Ui.Mods.Or", resourceCulture);
 
         public static string Ui_Mods_DragModToChangeApplyOrder => ResourceManager.GetString("Ui.Mods.DragModToChangeApplyOrder", resourceCulture);
 
         public static string Ui_Mods_EnableOrDisableThisMod => ResourceManager.GetString("Ui.Mods.EnableOrDisableThisMod", resourceCulture);
-
-        public static string Ui_Mods_Id => ResourceManager.GetString("Ui.Mods.Id", resourceCulture);
 
         public static string Ui_Mods_ViewThisModPack => ResourceManager.GetString("Ui.Mods.ViewThisModPack", resourceCulture);
 
@@ -825,8 +792,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_Display => ResourceManager.GetString("Ui.Mods.Display", resourceCulture);
 
-        public static string Ui_Mods_ScreenColor => ResourceManager.GetString("Ui.Mods.ScreenColor", resourceCulture);
-
         public static string Ui_Mods_Saturation => ResourceManager.GetString("Ui.Mods.Saturation", resourceCulture);
 
         public static string Ui_Mods_100IsNormal => ResourceManager.GetString("Ui.Mods.100IsNormal", resourceCulture);
@@ -836,8 +801,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Mods_Warmth => ResourceManager.GetString("Ui.Mods.Warmth", resourceCulture);
 
         public static string Ui_Mods_NegativeIsCoolerPositiveIsWarmer => ResourceManager.GetString("Ui.Mods.NegativeIsCoolerPositiveIsWarmer", resourceCulture);
-
-        public static string Ui_Mods_SmoothingAndFrames => ResourceManager.GetString("Ui.Mods.SmoothingAndFrames", resourceCulture);
 
         public static string Ui_Mods_AntiAliasing => ResourceManager.GetString("Ui.Mods.AntiAliasing", resourceCulture);
 
@@ -865,19 +828,11 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_RecolorsTheScreenSoColorsAre => ResourceManager.GetString("Ui.Mods.RecolorsTheScreenSoColorsAre", resourceCulture);
 
-        public static string Ui_Mods_ProtanopiaRedGreen => ResourceManager.GetString("Ui.Mods.ProtanopiaRedGreen", resourceCulture);
-
-        public static string Ui_Mods_DeuteranopiaRedGreen => ResourceManager.GetString("Ui.Mods.DeuteranopiaRedGreen", resourceCulture);
-
-        public static string Ui_Mods_TritanopiaBlueYellow => ResourceManager.GetString("Ui.Mods.TritanopiaBlueYellow", resourceCulture);
-
         public static string Ui_Mods_Strength => ResourceManager.GetString("Ui.Mods.Strength", resourceCulture);
 
         public static string Ui_Mods_SimulateInstead => ResourceManager.GetString("Ui.Mods.SimulateInstead", resourceCulture);
 
         public static string Ui_Mods_ShowsWhatColorBlindPeopleSee => ResourceManager.GetString("Ui.Mods.ShowsWhatColorBlindPeopleSee", resourceCulture);
-
-        public static string Ui_Mods_InGameTools => ResourceManager.GetString("Ui.Mods.InGameTools", resourceCulture);
 
         public static string Ui_Mods_Clock => ResourceManager.GetString("Ui.Mods.Clock", resourceCulture);
 
@@ -1136,10 +1091,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Bootstrapper_Clean => ResourceManager.GetString("Ui.Bootstrapper.Clean", resourceCulture);
 
-        public static string Ui_Bootstrapper_ResourceControls => ResourceManager.GetString("Ui.Bootstrapper.ResourceControls", resourceCulture);
-
-        public static string Ui_Bootstrapper_SafeSchedulingAndMemoryControlsFor => ResourceManager.GetString("Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor", resourceCulture);
-
         public static string Ui_Bootstrapper_RobloxCPULimit => ResourceManager.GetString("Ui.Bootstrapper.RobloxCPULimit", resourceCulture);
 
         public static string Ui_Bootstrapper_TrimMemoryWhenRobloxIsUnfocused => ResourceManager.GetString("Ui.Bootstrapper.TrimMemoryWhenRobloxIsUnfocused", resourceCulture);
@@ -1147,10 +1098,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Bootstrapper_AfterRobloxRemainsUnfocusedUnusedWorking => ResourceManager.GetString("Ui.Bootstrapper.AfterRobloxRemainsUnfocusedUnusedWorking", resourceCulture);
 
         public static string Ui_Bootstrapper_PrioritizeRobloxWhileFocused => ResourceManager.GetString("Ui.Bootstrapper.PrioritizeRobloxWhileFocused", resourceCulture);
-
-        public static string Ui_Bootstrapper_BackgroundResourceUse => ResourceManager.GetString("Ui.Bootstrapper.BackgroundResourceUse", resourceCulture);
-
-        public static string Ui_Bootstrapper_KeepRobloxAndVoidstrapLighterWhen => ResourceManager.GetString("Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen", resourceCulture);
 
         public static string Ui_Bootstrapper_ReduceResourcesWhenRobloxIsUnfocused => ResourceManager.GetString("Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused", resourceCulture);
 
@@ -1233,10 +1180,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Bootstrapper_HideFullscreenTitleBarDescription => ResourceManager.GetString("Ui.Bootstrapper.HideFullscreenTitleBarDescription", resourceCulture);
 
         public static string Ui_Bootstrapper_HowTheRobloxGameWindowFills => ResourceManager.GetString("Ui.Bootstrapper.HowTheRobloxGameWindowFills", resourceCulture);
-
-        public static string Ui_Bootstrapper_OverlaysAreHiddenInExclusiveFullscreen => ResourceManager.GetString("Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen", resourceCulture);
-
-        public static string Ui_Bootstrapper_YourWindowsMouseCursorAndEvery => ResourceManager.GetString("Ui.Bootstrapper.YourWindowsMouseCursorAndEvery", resourceCulture);
 
         public static string Ui_Bootstrapper_NeedsXWaylandOnLinux => ResourceManager.GetString("Ui.Bootstrapper.NeedsXWaylandOnLinux", resourceCulture);
 
@@ -1398,10 +1341,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Integrations_AddToSteam => ResourceManager.GetString("Ui.Integrations.AddToSteam", resourceCulture);
 
-        public static string Ui_Integrations_AccountSwitcher => ResourceManager.GetString("Ui.Integrations.AccountSwitcher", resourceCulture);
-
-        public static string Ui_Integrations_CreateBackUpAndSwitchRoblox => ResourceManager.GetString("Ui.Integrations.CreateBackUpAndSwitchRoblox", resourceCulture);
-
         public static string Ui_Integrations_ViewGamesYouRecentlyPlayed => ResourceManager.GetString("Ui.Integrations.ViewGamesYouRecentlyPlayed", resourceCulture);
 
         public static string Ui_Integrations_ViewMusicPlayer => ResourceManager.GetString("Ui.Integrations.ViewMusicPlayer", resourceCulture);
@@ -1436,12 +1375,9 @@ namespace Voidstrap.Resources {
         public static string Ui_Channel_RobloxWindowBehavior => ResourceManager.GetString("Ui.Channel.RobloxWindowBehavior", resourceCulture);
         public static string Ui_Channel_RobloxWindowBehavior_Description => ResourceManager.GetString("Ui.Channel.RobloxWindowBehavior.Description", resourceCulture);
         public static string Ui_Channel_KeepOpenAfterRobloxLaunch => ResourceManager.GetString("Ui.Channel.KeepOpenAfterRobloxLaunch", resourceCulture);
-        public static string Ui_Channel_ReopenAfterRobloxCloses_Description => ResourceManager.GetString("Ui.Channel.ReopenAfterRobloxCloses.Description", resourceCulture);
         public static string Ui_Channel_LaunchRobloxWithoutVoidstrap => ResourceManager.GetString("Ui.Channel.LaunchRobloxWithoutVoidstrap", resourceCulture);
 
         public static string Ui_Channel_JoiningAGameFromYourBrowser => ResourceManager.GetString("Ui.Channel.JoiningAGameFromYourBrowser", resourceCulture);
-
-        public static string Ui_Channel_DisplayAndResolution => ResourceManager.GetString("Ui.Channel.DisplayAndResolution", resourceCulture);
 
         public static string Ui_Channel_Identify => ResourceManager.GetString("Ui.Channel.Identify", resourceCulture);
 
@@ -1552,9 +1488,6 @@ namespace Voidstrap.Resources {
         public static string Ui_SessionNotify_Overlay => ResourceManager.GetString("Ui.SessionNotify.Overlay", resourceCulture);
 
         public static string Ui_SessionNotify_OverlayShortcut => ResourceManager.GetString("Ui.SessionNotify.OverlayShortcut", resourceCulture);
-        public static string Ui_SessionNotify_DockNews_Title => ResourceManager.GetString("Ui.SessionNotify.DockNews.Title", resourceCulture);
-        public static string Ui_SessionNotify_DockNews_Hint => ResourceManager.GetString("Ui.SessionNotify.DockNews.Hint", resourceCulture);
-
         public static string Ui_SessionNotify_TheKeyCombinationThatOpensThe => ResourceManager.GetString("Ui.SessionNotify.TheKeyCombinationThatOpensThe", resourceCulture);
 
         public static string Ui_SessionNotify_ClickThenPressANewCombination => ResourceManager.GetString("Ui.SessionNotify.ClickThenPressANewCombination", resourceCulture);
@@ -1713,8 +1646,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Gbs_RestoreAllPreferencesToDefault => ResourceManager.GetString("Ui.Gbs.RestoreAllPreferencesToDefault", resourceCulture);
 
-        public static string Ui_Gbs_SettingsFile => ResourceManager.GetString("Ui.Gbs.SettingsFile", resourceCulture);
-
         public static string Ui_Gbs_LockSettingsFile => ResourceManager.GetString("Ui.Gbs.LockSettingsFile", resourceCulture);
 
         public static string Ui_Gbs_MarksTheRobloxSettingsFileRead => ResourceManager.GetString("Ui.Gbs.MarksTheRobloxSettingsFileRead", resourceCulture);
@@ -1858,9 +1789,7 @@ namespace Voidstrap.Resources {
         public static string Ui_Home_OpenStudio => ResourceManager.GetString("Ui.Home.OpenStudio", resourceCulture);
 
         public static string Ui_Home_LatestRobloxNews => ResourceManager.GetString("Ui.Home.LatestRobloxNews", resourceCulture);
-        public static string Ui_RiShade_Dlss_Title => ResourceManager.GetString("Ui.RiShade.Dlss.Title", resourceCulture);
         public static string Ui_VoidstrapMods_RecentProblems => ResourceManager.GetString("Ui.VoidstrapMods.RecentProblems", resourceCulture);
-        public static string Ui_VoidstrapMods_NotLoaded => ResourceManager.GetString("Ui.VoidstrapMods.NotLoaded", resourceCulture);
         public static string Ui_VoidstrapMods_Installed => ResourceManager.GetString("Ui.VoidstrapMods.Installed", resourceCulture);
         public static string Ui_VoidstrapMods_Reload => ResourceManager.GetString("Ui.VoidstrapMods.Reload", resourceCulture);
         public static string Ui_VoidstrapMods_ModSettings => ResourceManager.GetString("Ui.VoidstrapMods.ModSettings", resourceCulture);
@@ -1905,7 +1834,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Mcp_ConnectFailed => ResourceManager.GetString("Ui.Mcp.ConnectFailed", resourceCulture);
         public static string Ui_Mcp_ConfigCopied => ResourceManager.GetString("Ui.Mcp.ConfigCopied", resourceCulture);
         public static string Ui_Mcp_CopyFailed => ResourceManager.GetString("Ui.Mcp.CopyFailed", resourceCulture);
-        public static string Ui_RiShade_PerformancePrompt => ResourceManager.GetString("Ui.RiShade.PerformancePrompt", resourceCulture);
         public static string Ui_Mods_StudioPlugins_Publish => ResourceManager.GetString("Ui.Mods.StudioPlugins.Publish", resourceCulture);
         public static string Ui_ModGen_SwapIcons => ResourceManager.GetString("Ui.ModGen.SwapIcons", resourceCulture);
         public static string Ui_ModGen_SwapIconsHelp => ResourceManager.GetString("Ui.ModGen.SwapIconsHelp", resourceCulture);
@@ -1923,8 +1851,6 @@ namespace Voidstrap.Resources {
         public static string Ui_ModGen_ThemeLibrarySaved => ResourceManager.GetString("Ui.ModGen.ThemeLibrarySaved", resourceCulture);
         public static string Ui_ModGen_NoSavedThemes => ResourceManager.GetString("Ui.ModGen.NoSavedThemes", resourceCulture);
         public static string Ui_ModGen_Done => ResourceManager.GetString("Ui.ModGen.Done", resourceCulture);
-        public static string Ui_Misc2_MusashiQuote => ResourceManager.GetString("Ui.Misc2.MusashiQuote", resourceCulture);
-        public static string Ui_Misc2_MusashiQuoteAuthor => ResourceManager.GetString("Ui.Misc2.MusashiQuoteAuthor", resourceCulture);
         public static string Ui_Mods_StudioPlugins_Like => ResourceManager.GetString("Ui.Mods.StudioPlugins.Like", resourceCulture);
         public static string Ui_Mods_StudioPlugins_Dislike => ResourceManager.GetString("Ui.Mods.StudioPlugins.Dislike", resourceCulture);
         public static string Ui_Mods_StudioPlugins_Reviews => ResourceManager.GetString("Ui.Mods.StudioPlugins.Reviews", resourceCulture);
@@ -1961,23 +1887,8 @@ namespace Voidstrap.Resources {
         public static string Ui_Mods_StudioPlugins_PublishNameLength => ResourceManager.GetString("Ui.Mods.StudioPlugins.PublishNameLength", resourceCulture);
         public static string Ui_Mods_StudioPlugins_PublishNotAllowed => ResourceManager.GetString("Ui.Mods.StudioPlugins.PublishNotAllowed", resourceCulture);
         public static string Ui_Mods_StudioPlugins_PublishFailed => ResourceManager.GetString("Ui.Mods.StudioPlugins.PublishFailed", resourceCulture);
-        public static string Ui_RiShade_OverlayKey_Title => ResourceManager.GetString("Ui.RiShade.OverlayKey.Title", resourceCulture);
-        public static string Ui_RiShade_OverlayKey_Description => ResourceManager.GetString("Ui.RiShade.OverlayKey.Description", resourceCulture);
         public static string Ui_RiShade_OverlayKey_Press => ResourceManager.GetString("Ui.RiShade.OverlayKey.Press", resourceCulture);
         public static string Ui_RiShade_OverlayKey_InUse => ResourceManager.GetString("Ui.RiShade.OverlayKey.InUse", resourceCulture);
-        public static string Ui_RiShade_OverlayKey_Saved => ResourceManager.GetString("Ui.RiShade.OverlayKey.Saved", resourceCulture);
-        public static string Ui_RiShade_DepthModel_Title => ResourceManager.GetString("Ui.RiShade.DepthModel.Title", resourceCulture);
-        public static string Ui_RiShade_DepthModel_RiDepthPrompt => ResourceManager.GetString("Ui.RiShade.DepthModel.RiDepthPrompt", resourceCulture);
-        public static string Ui_RiShade_DepthModel_RiDepthDescription => ResourceManager.GetString("Ui.RiShade.DepthModel.RiDepthDescription", resourceCulture);
-        public static string Ui_RiShade_DepthModel_Downloading => ResourceManager.GetString("Ui.RiShade.DepthModel.Downloading", resourceCulture);
-        public static string Ui_RiShade_DepthModel_Ready => ResourceManager.GetString("Ui.RiShade.DepthModel.Ready", resourceCulture);
-        public static string Ui_RiShade_DepthModel_Failed => ResourceManager.GetString("Ui.RiShade.DepthModel.Failed", resourceCulture);
-        public static string Ui_RiShade_Dlss_Description => ResourceManager.GetString("Ui.RiShade.Dlss.Description", resourceCulture);
-        public static string Ui_RiShade_Dlss_Downloading => ResourceManager.GetString("Ui.RiShade.Dlss.Downloading", resourceCulture);
-        public static string Ui_RiShade_Dlss_Ready => ResourceManager.GetString("Ui.RiShade.Dlss.Ready", resourceCulture);
-        public static string Ui_RiShade_Dlss_Removed => ResourceManager.GetString("Ui.RiShade.Dlss.Removed", resourceCulture);
-        public static string Ui_RiShade_Dlss_Failed => ResourceManager.GetString("Ui.RiShade.Dlss.Failed", resourceCulture);
-        public static string Ui_RiShade_Dlss_NeedsRtx => ResourceManager.GetString("Ui.RiShade.Dlss.NeedsRtx", resourceCulture);
         public static string Ui_Home_RiShadeRelease_Title => ResourceManager.GetString("Ui.Home.RiShadeRelease.Title", resourceCulture);
         public static string Ui_Home_RiShadeRelease_Blurb => ResourceManager.GetString("Ui.Home.RiShadeRelease.Blurb", resourceCulture);
         public static string Ui_Home_RiShadeRelease_Tag => ResourceManager.GetString("Ui.Home.RiShadeRelease.Tag", resourceCulture);
@@ -1985,22 +1896,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Home_RiShadeRelease_DialogIntro => ResourceManager.GetString("Ui.Home.RiShadeRelease.DialogIntro", resourceCulture);
         public static string Ui_Home_RiShadeRelease_DialogDetails => ResourceManager.GetString("Ui.Home.RiShadeRelease.DialogDetails", resourceCulture);
         public static string Ui_Home_RiShadeRelease_OpenExtension => ResourceManager.GetString("Ui.Home.RiShadeRelease.OpenExtension", resourceCulture);
-
-        public static string Ui_Home_SeeEveryRobloxAnnouncement => ResourceManager.GetString("Ui.Home.SeeEveryRobloxAnnouncement", resourceCulture);
-
-        public static string Ui_Home_ExploreAllNews => ResourceManager.GetString("Ui.Home.ExploreAllNews", resourceCulture);
-
-        public static string Ui_Home_NewOnTheCatalog => ResourceManager.GetString("Ui.Home.NewOnTheCatalog", resourceCulture);
-
-        public static string Ui_Home_SeeEveryNewItemOnThe => ResourceManager.GetString("Ui.Home.SeeEveryNewItemOnThe", resourceCulture);
-
-        public static string Ui_Home_SeeMore => ResourceManager.GetString("Ui.Home.SeeMore", resourceCulture);
-
-        public static string Ui_Home_LoadingNewCatalogItems => ResourceManager.GetString("Ui.Home.LoadingNewCatalogItems", resourceCulture);
-
-        public static string Ui_Home_NoNewCatalogItemsRightNow => ResourceManager.GetString("Ui.Home.NoNewCatalogItemsRightNow", resourceCulture);
-
-        public static string Ui_Home_Limited => ResourceManager.GetString("Ui.Home.Limited", resourceCulture);
 
         public static string Ui_Home_ContinuePlaying => ResourceManager.GetString("Ui.Home.ContinuePlaying", resourceCulture);
 
@@ -2183,6 +2078,16 @@ namespace Voidstrap.Resources {
         public static string Ui_Home_Wrapped2026 => ResourceManager.GetString("Ui.Home.Wrapped2026", resourceCulture);
         public static string Ui_Wrapped_Title => ResourceManager.GetString("Ui.Wrapped.Title", resourceCulture);
         public static string Ui_Wrapped_NoAccountMessage => ResourceManager.GetString("Ui.Wrapped.NoAccountMessage", resourceCulture);
+
+        public static string Ui_Wrapped_FriendsIntro => ResourceManager.GetString("Ui.Wrapped.FriendsIntro", resourceCulture);
+
+        public static string Ui_Wrapped_Sidekick => ResourceManager.GetString("Ui.Wrapped.Sidekick", resourceCulture);
+
+        public static string Ui_Wrapped_SidekickSubtitle => ResourceManager.GetString("Ui.Wrapped.SidekickSubtitle", resourceCulture);
+
+        public static string Ui_Wrapped_ChatCount => ResourceManager.GetString("Ui.Wrapped.ChatCount", resourceCulture);
+
+        public static string Ui_Wrapped_ChatsCount => ResourceManager.GetString("Ui.Wrapped.ChatsCount", resourceCulture);
         public static string Ui_Wrapped_UserNotFound => ResourceManager.GetString("Ui.Wrapped.UserNotFound", resourceCulture);
         public static string Ui_Wrapped_LoadFailedMessage => ResourceManager.GetString("Ui.Wrapped.LoadFailedMessage", resourceCulture);
         public static string Ui_Wrapped_Loading => ResourceManager.GetString("Ui.Wrapped.Loading", resourceCulture);
@@ -2236,20 +2141,15 @@ namespace Voidstrap.Resources {
         public static string Ui_Wrapped_Awarded => ResourceManager.GetString("Ui.Wrapped.Awarded", resourceCulture);
         public static string Ui_Wrapped_UnlockedInGame => ResourceManager.GetString("Ui.Wrapped.UnlockedInGame", resourceCulture);
         public static string Ui_Wrapped_UnlockedOn => ResourceManager.GetString("Ui.Wrapped.UnlockedOn", resourceCulture);
-        public static string Ui_Wrapped_FriendsIntro => ResourceManager.GetString("Ui.Wrapped.FriendsIntro", resourceCulture);
         public static string Ui_Wrapped_YourRoblox => ResourceManager.GetString("Ui.Wrapped.YourRoblox", resourceCulture);
         public static string Ui_Wrapped_Squad => ResourceManager.GetString("Ui.Wrapped.Squad", resourceCulture);
         public static string Ui_Wrapped_SquadSubtitle => ResourceManager.GetString("Ui.Wrapped.SquadSubtitle", resourceCulture);
-        public static string Ui_Wrapped_Sidekick => ResourceManager.GetString("Ui.Wrapped.Sidekick", resourceCulture);
-        public static string Ui_Wrapped_SidekickSubtitle => ResourceManager.GetString("Ui.Wrapped.SidekickSubtitle", resourceCulture);
         public static string Ui_Wrapped_Playing => ResourceManager.GetString("Ui.Wrapped.Playing", resourceCulture);
         public static string Ui_Wrapped_InGame => ResourceManager.GetString("Ui.Wrapped.InGame", resourceCulture);
         public static string Ui_Wrapped_InStudio => ResourceManager.GetString("Ui.Wrapped.InStudio", resourceCulture);
         public static string Ui_Wrapped_OnlineNow => ResourceManager.GetString("Ui.Wrapped.OnlineNow", resourceCulture);
         public static string Ui_Wrapped_MessageCount => ResourceManager.GetString("Ui.Wrapped.MessageCount", resourceCulture);
         public static string Ui_Wrapped_MessagesCount => ResourceManager.GetString("Ui.Wrapped.MessagesCount", resourceCulture);
-        public static string Ui_Wrapped_ChatCount => ResourceManager.GetString("Ui.Wrapped.ChatCount", resourceCulture);
-        public static string Ui_Wrapped_ChatsCount => ResourceManager.GetString("Ui.Wrapped.ChatsCount", resourceCulture);
         public static string Ui_Wrapped_AvatarStyle => ResourceManager.GetString("Ui.Wrapped.AvatarStyle", resourceCulture);
         public static string Ui_Wrapped_RobloxAvatar => ResourceManager.GetString("Ui.Wrapped.RobloxAvatar", resourceCulture);
         public static string Ui_Wrapped_Rig => ResourceManager.GetString("Ui.Wrapped.Rig", resourceCulture);
@@ -2379,34 +2279,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Session_Place => ResourceManager.GetString("Ui.Session.Place", resourceCulture);
 
-        public static string Ui_Session_RobloxAccountSwitcher => ResourceManager.GetString("Ui.Session.RobloxAccountSwitcher", resourceCulture);
-
-        public static string Ui_Session_SignedInAs => ResourceManager.GetString("Ui.Session.SignedInAs", resourceCulture);
-
-        public static string Ui_Session_AddThisAccount => ResourceManager.GetString("Ui.Session.AddThisAccount", resourceCulture);
-
-        public static string Ui_Session_SignOut => ResourceManager.GetString("Ui.Session.SignOut", resourceCulture);
-
-        public static string Ui_Session_SearchSavedAccountsByNameNote => ResourceManager.GetString("Ui.Session.SearchSavedAccountsByNameNote", resourceCulture);
-
-        public static string Ui_Session_ImportByCookie => ResourceManager.GetString("Ui.Session.ImportByCookie", resourceCulture);
-
-        public static string Ui_Session_ImportAnAccountFromItsROBLOSECURITY => ResourceManager.GetString("Ui.Session.ImportAnAccountFromItsROBLOSECURITY", resourceCulture);
-
-        public static string Ui_Session_PasteAFullROBLOSECURITYValueOnly => ResourceManager.GetString("Ui.Session.PasteAFullROBLOSECURITYValueOnly", resourceCulture);
-
-        public static string Ui_Session_WARNINGDONOTSHARETHIS => ResourceManager.GetString("Ui.Session.WARNINGDONOTSHARETHIS", resourceCulture);
-
-        public static string Ui_Session_CURRENT => ResourceManager.GetString("Ui.Session.CURRENT", resourceCulture);
-
-        public static string Ui_Session_AddANote => ResourceManager.GetString("Ui.Session.AddANote", resourceCulture);
-
-        public static string Ui_Session_Switch => ResourceManager.GetString("Ui.Session.Switch", resourceCulture);
-
-        public static string Ui_Session_CopyUserID => ResourceManager.GetString("Ui.Session.CopyUserID", resourceCulture);
-
-        public static string Ui_Session_RemoveSavedAccount => ResourceManager.GetString("Ui.Session.RemoveSavedAccount", resourceCulture);
-
         public static string Ui_Session_CommunityRating => ResourceManager.GetString("Ui.Session.CommunityRating", resourceCulture);
 
         public static string Ui_Session_Review => ResourceManager.GetString("Ui.Session.Review", resourceCulture);
@@ -2521,8 +2393,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Misc_OpenEditor => ResourceManager.GetString("Ui.Misc.OpenEditor", resourceCulture);
 
-        public static string Ui_Misc_EditInAnotherProgramSavingThere => ResourceManager.GetString("Ui.Misc.EditInAnotherProgramSavingThere", resourceCulture);
-
         public static string Ui_Misc_Launcher => ResourceManager.GetString("Ui.Misc.Launcher", resourceCulture);
 
         public static string Ui_Misc_CommandPlacedInFrontOfSober => ResourceManager.GetString("Ui.Misc.CommandPlacedInFrontOfSober", resourceCulture);
@@ -2619,13 +2489,9 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Pages_RATING => ResourceManager.GetString("Ui.Pages.RATING", resourceCulture);
 
-        public static string Ui_Pages_Genre => ResourceManager.GetString("Ui.Pages.Genre", resourceCulture);
-
         public static string Ui_Pages_MaxPlayers => ResourceManager.GetString("Ui.Pages.MaxPlayers", resourceCulture);
 
         public static string Ui_Pages_Visits => ResourceManager.GetString("Ui.Pages.Visits", resourceCulture);
-
-        public static string Ui_Pages_Created => ResourceManager.GetString("Ui.Pages.Created", resourceCulture);
 
         public static string Ui_Pages_Updated => ResourceManager.GetString("Ui.Pages.Updated", resourceCulture);
 
@@ -2674,8 +2540,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Pages_GameShortcut => ResourceManager.GetString("Ui.Pages.GameShortcut", resourceCulture);
 
         public static string Ui_Pages_LaunchAGameNowOrCreate => ResourceManager.GetString("Ui.Pages.LaunchAGameNowOrCreate", resourceCulture);
-
-        public static string Ui_Pages_Destination => ResourceManager.GetString("Ui.Pages.Destination", resourceCulture);
 
         public static string Ui_Pages_UseThePlaceIDFromThe => ResourceManager.GetString("Ui.Pages.UseThePlaceIDFromThe", resourceCulture);
 
@@ -2831,8 +2695,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Pages_SearchByGameNameCreatorOr => ResourceManager.GetString("Ui.Pages.SearchByGameNameCreatorOr", resourceCulture);
 
-        public static string Ui_Pages_Downloads => ResourceManager.GetString("Ui.Pages.Downloads", resourceCulture);
-
         public static string Ui_Pages_Installed => ResourceManager.GetString("Ui.Pages.Installed", resourceCulture);
 
         public static string Ui_Pages_Update => ResourceManager.GetString("Ui.Pages.Update", resourceCulture);
@@ -2849,8 +2711,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Pages_Addons => ResourceManager.GetString("Ui.Pages.Addons", resourceCulture);
 
-        public static string Ui_Pages_FleasionOpenInExtensions => ResourceManager.GetString("Ui.Pages.FleasionOpenInExtensions", resourceCulture);
-
         public static string Ui_Pages_RiShadeOpenInExtensions => ResourceManager.GetString("Ui.Pages.RiShadeOpenInExtensions", resourceCulture);
 
         public static string Ui_Pages_RojoOpenInExtensions => ResourceManager.GetString("Ui.Pages.RojoOpenInExtensions", resourceCulture);
@@ -2863,24 +2723,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Pages_VerifyFiles => ResourceManager.GetString("Ui.Pages.VerifyFiles", resourceCulture);
 
-        public static string Ui_Pages_MyPresets => ResourceManager.GetString("Ui.Pages.MyPresets", resourceCulture);
-
-        public static string Ui_Pages_ImportAPreset => ResourceManager.GetString("Ui.Pages.ImportAPreset", resourceCulture);
-
-        public static string Ui_Pages_ExportThisPreset => ResourceManager.GetString("Ui.Pages.ExportThisPreset", resourceCulture);
-
-        public static string Ui_Pages_ImportAReShadeIni => ResourceManager.GetString("Ui.Pages.ImportAReShadeIni", resourceCulture);
-
-        public static string Ui_Pages_DeleteTheSelectedPreset => ResourceManager.GetString("Ui.Pages.DeleteTheSelectedPreset", resourceCulture);
-
-        public static string Ui_Pages_NameThisLookToSaveIt => ResourceManager.GetString("Ui.Pages.NameThisLookToSaveIt", resourceCulture);
-
-
-        public static string Ui_Pages_TurnEverythingOff => ResourceManager.GetString("Ui.Pages.TurnEverythingOff", resourceCulture);
-
-        public static string Ui_Misc2_ASimpleYetAdvancedCorestrapFork => ResourceManager.GetString("Ui.Misc2.ASimpleYetAdvancedCorestrapFork", resourceCulture);
-
-        public static string Ui_Misc2_ThankYouErik => ResourceManager.GetString("Ui.Misc2.ThankYouErik", resourceCulture);
 
         public static string Ui_Misc2_MainContributors => ResourceManager.GetString("Ui.Misc2.MainContributors", resourceCulture);
 
@@ -3058,11 +2900,7 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Misc2_Active => ResourceManager.GetString("Ui.Misc2.Active", resourceCulture);
 
-        public static string Ui_Misc2_ServerSize => ResourceManager.GetString("Ui.Misc2.ServerSize", resourceCulture);
-
         public static string Ui_Misc2_Chat => ResourceManager.GetString("Ui.Misc2.Chat", resourceCulture);
-
-        public static string Ui_Misc2_Chats => ResourceManager.GetString("Ui.Misc2.Chats", resourceCulture);
 
         public static string Ui_Misc2_LoadingYourChats => ResourceManager.GetString("Ui.Misc2.LoadingYourChats", resourceCulture);
 
@@ -3071,8 +2909,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Misc2_NoNewsYet => ResourceManager.GetString("Ui.Misc2.NoNewsYet", resourceCulture);
 
         public static string Ui_Misc2_NewVoidstrapUpdatesAndAnnouncementsWill => ResourceManager.GetString("Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill", resourceCulture);
-
-        public static string Ui_Misc2_ReadMore => ResourceManager.GetString("Ui.Misc2.ReadMore", resourceCulture);
 
         public static string Ui_Misc2_Earlier => ResourceManager.GetString("Ui.Misc2.Earlier", resourceCulture);
 
@@ -3176,12 +3012,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Misc2_Draft => ResourceManager.GetString("Ui.Misc2.Draft", resourceCulture);
 
-        public static string Ui_Misc2_ExtraPagesGroupedUnderMoreIn => ResourceManager.GetString("Ui.Misc2.ExtraPagesGroupedUnderMoreIn", resourceCulture);
-
-        public static string Ui_Misc2_EditRobloxSOwnInGame => ResourceManager.GetString("Ui.Misc2.EditRobloxSOwnInGame", resourceCulture);
-
-        public static string Ui_Misc2_ReadVoidstrapNewsUpdatesAndForum => ResourceManager.GetString("Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum", resourceCulture);
-
         public static string Ui_Misc2_ProvidesInfoOnFFlagsFeatures => ResourceManager.GetString("Ui.Misc2.ProvidesInfoOnFFlagsFeatures", resourceCulture);
 
         public static string Ui_Misc2_CommonFFlagIssues => ResourceManager.GetString("Ui.Misc2.CommonFFlagIssues", resourceCulture);
@@ -3195,8 +3025,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Misc2_OnThisPC => ResourceManager.GetString("Ui.Misc2.OnThisPC", resourceCulture);
 
         public static string Ui_Misc2_ReleasesSourceAndIssues => ResourceManager.GetString("Ui.Misc2.ReleasesSourceAndIssues", resourceCulture);
-
-        public static string Ui_Misc2_ReportOnBackup => ResourceManager.GetString("Ui.Misc2.ReportOnBackup", resourceCulture);
 
         public static string Ui_Misc2_ApplyFrom => ResourceManager.GetString("Ui.Misc2.ApplyFrom", resourceCulture);
 
@@ -3221,12 +3049,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Misc3_PlayerJoinAndLeaveActivityWill => ResourceManager.GetString("Ui.Misc3.PlayerJoinAndLeaveActivityWill", resourceCulture);
 
         public static string Ui_Misc3_DownloadCSV => ResourceManager.GetString("Ui.Misc3.DownloadCSV", resourceCulture);
-
-        public static string Ui_Misc3_Sort => ResourceManager.GetString("Ui.Misc3.Sort", resourceCulture);
-
-        public static string Ui_Misc3_Filter => ResourceManager.GetString("Ui.Misc3.Filter", resourceCulture);
-
-        public static string Ui_Misc3_Left => ResourceManager.GetString("Ui.Misc3.Left", resourceCulture);
 
         public static string Ui_Misc3_SearchExperiences => ResourceManager.GetString("Ui.Misc3.SearchExperiences", resourceCulture);
 
@@ -3472,8 +3294,6 @@ namespace Voidstrap.Resources {
 
         public static string Menu_Shortcuts_InvalidName => ResourceManager.GetString("Menu.Shortcuts.InvalidName", resourceCulture);
 
-        public static string Menu_Shortcuts_NameExists => ResourceManager.GetString("Menu.Shortcuts.NameExists", resourceCulture);
-
         public static string Menu_Shortcuts_ChooseIcon => ResourceManager.GetString("Menu.Shortcuts.ChooseIcon", resourceCulture);
 
         public static string Menu_Shortcuts_IconFilter => ResourceManager.GetString("Menu.Shortcuts.IconFilter", resourceCulture);
@@ -3521,34 +3341,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to These are the people who&apos;ve supported Voidstrap through Ko-fi. A massive thank you to everyone here!
-        ///Every person here is ranked by their overall pledge..
-        /// </summary>
-        public static string About_Supporters_Description {
-            get {
-                return ResourceManager.GetString("About.Supporters.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Monthly.
-        /// </summary>
-        public static string About_Supporters_Monthly {
-            get {
-                return ResourceManager.GetString("About.Supporters.Monthly", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to One-off.
-        /// </summary>
-        public static string About_Supporters_OneOff {
-            get {
-                return ResourceManager.GetString("About.Supporters.OneOff", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Voidstrap supporters.
         /// </summary>
         public static string About_Supporters_Title {
@@ -3585,33 +3377,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The server location could not be queried. You may be joining games too quickly..
-        /// </summary>
-        public static string ActivityWatcher_LocationQueryFailed {
-            get {
-                return ResourceManager.GetString("ActivityWatcher.LocationQueryFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Your current game will not show on your Discord presence because an error occurred when loading the game information..
-        /// </summary>
-        public static string ActivityWatcher_RichPresenceLoadFailed {
-            get {
-                return ResourceManager.GetString("ActivityWatcher.RichPresenceLoadFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The channel you&apos;re currently on ({0}) has now been restricted from public use. You will now be on the default channel ({1})..
-        /// </summary>
-        public static string Boostrapper_Dialog_UnauthorizedChannel {
-            get {
-                return ResourceManager.GetString("Boostrapper.Dialog.UnauthorizedChannel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Voidstrap was unable to automatically update to version {0}. Please update it manually by downloading and running it from the website..
         /// </summary>
         public static string Bootstrapper_AssetWarpCertificateRemoval => ResourceManager.GetString("Bootstrapper.AssetWarpCertificateRemoval", resourceCulture);
@@ -3623,42 +3388,11 @@ namespace Voidstrap.Resources {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Voidstrap could not remove leftover AssetWarp routing from the Windows hosts file. Roblox will not be able to load textures or other assets until it is removed. Run Voidstrap as administrator to clear it.
-        /// </summary>
-        public static string Bootstrapper_AutoUpdateFailed {
-            get {
-                return ResourceManager.GetString("Bootstrapper.AutoUpdateFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Roblox is attempting to set your channel to {0}, however your current preferred channel is {1}.
-        ///
-        ///
-        ///Would you like to switch your preferred channel to {0}?.
-        /// </summary>
-        public static string Bootstrapper_Bootstrapper_Dialog_PromptChannelChange {
-            get {
-                return ResourceManager.GetString("Bootstrapper.Bootstrapper.Dialog.PromptChannelChange", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Roblox is currently running, and launching another instance will close it. Are you sure you want to continue launching?.
         /// </summary>
         public static string Bootstrapper_ConfirmLaunch {
             get {
                 return ResourceManager.GetString("Bootstrapper.ConfirmLaunch", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The channel you&apos;re currently on ({0}) is out of date, and appears to no longer be receiving updates.\n
-        ///Would you like to switch to the default channel ({1})?.
-        /// </summary>
-        public static string Bootstrapper_Dialog_ChannelOutOfDate {
-            get {
-                return ResourceManager.GetString("Bootstrapper.Dialog.ChannelOutOfDate", resourceCulture);
             }
         }
         
@@ -3669,17 +3403,6 @@ namespace Voidstrap.Resources {
         public static string Bootstrapper_Dialog_NoUpgradeWithoutClient {
             get {
                 return ResourceManager.GetString("Bootstrapper.Dialog.NoUpgradeWithoutClient", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Voidstrap tried to upgrade Roblox but can&apos;t because Roblox&apos;s files are still in use.
-        ///
-        ///Please close any applications that may be using Roblox&apos;s files, and relaunch..
-        /// </summary>
-        public static string Bootstrapper_FilesInUse {
-            get {
-                return ResourceManager.GetString("Bootstrapper.FilesInUse", resourceCulture);
             }
         }
         
@@ -3768,47 +3491,11 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Installing {product}....
-        /// </summary>
-        public static string Bootstrapper_Status_Installing {
-            get {
-                return ResourceManager.GetString("Bootstrapper.Status.Installing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Installing WebView2, please wait....
-        /// </summary>
-        public static string Bootstrapper_Status_InstallingWebView2 {
-            get {
-                return ResourceManager.GetString("Bootstrapper.Status.InstallingWebView2", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Starting {product}....
         /// </summary>
         public static string Bootstrapper_Status_Starting {
             get {
                 return ResourceManager.GetString("Bootstrapper.Status.Starting", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Upgrading {product}....
-        /// </summary>
-        public static string Bootstrapper_Status_Upgrading {
-            get {
-                return ResourceManager.GetString("Bootstrapper.Status.Upgrading", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Getting the latest Voidstrap....
-        /// </summary>
-        public static string Bootstrapper_Status_UpgradingVoidstrap {
-            get {
-                return ResourceManager.GetString("Bootstrapper.Status.UpgradingVoidstrap", resourceCulture);
             }
         }
         
@@ -3860,15 +3547,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You currently do not have the WebView2 runtime installed. Some Roblox features will not work properly without it, such as the desktop app. Would you like to download it now?.
-        /// </summary>
-        public static string Bootstrapper_WebView2NotFound {
-            get {
-                return ResourceManager.GetString("Bootstrapper.WebView2NotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Roblox requires the use of Windows Media Foundation components. You appear to be missing them, likely because you are using an N edition of Windows. Please install them first, and then launch Roblox..
         /// </summary>
         public static string Bootstrapper_WMFNotFound {
@@ -3883,15 +3561,6 @@ namespace Voidstrap.Resources {
         public static string Common_AddSingle {
             get {
                 return ResourceManager.GetString("Common.AddSingle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Analytics.
-        /// </summary>
-        public static string Common_Analytics {
-            get {
-                return ResourceManager.GetString("Common.Analytics", resourceCulture);
             }
         }
         
@@ -3923,15 +3592,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Channel.
-        /// </summary>
-        public static string Common_Channel {
-            get {
-                return ResourceManager.GetString("Common.Channel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Close.
         /// </summary>
         public static string Common_Close {
@@ -3955,15 +3615,6 @@ namespace Voidstrap.Resources {
         public static string Common_Custom {
             get {
                 return ResourceManager.GetString("Common.Custom", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Debug.
-        /// </summary>
-        public static string Common_Debug {
-            get {
-                return ResourceManager.GetString("Common.Debug", resourceCulture);
             }
         }
         
@@ -4023,15 +3674,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fast Flag Editor.
-        /// </summary>
-        public static string Common_FastFlags {
-            get {
-                return ResourceManager.GetString("Common_FastFlags", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Help.
         /// </summary>
         public static string Common_Help {
@@ -4082,15 +3724,6 @@ namespace Voidstrap.Resources {
         public static string Common_Message {
             get {
                 return ResourceManager.GetString("Common.Message", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Miscellaneous.
-        /// </summary>
-        public static string Common_Miscellaneous {
-            get {
-                return ResourceManager.GetString("Common.Miscellaneous", resourceCulture);
             }
         }
         
@@ -4437,24 +4070,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Displays recently sent messages by players..
-        /// </summary>
-        public static string ContextMenu_MessageLogs_Description {
-            get {
-                return ResourceManager.GetString("ContextMenu.MessageLogs.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Message logs.
-        /// </summary>
-        public static string ContextMenu_MessageLogs_Title {
-            get {
-                return ResourceManager.GetString("ContextMenu.MessageLogs.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Player logs.
         /// </summary>
         public static string ContextMenu_PlayerLogs_Title {
@@ -4505,18 +4120,6 @@ namespace Voidstrap.Resources {
             }
         }
 
-        public static string ContextMenu_ServerBrowser_LoadMore {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerBrowser.LoadMore", resourceCulture);
-            }
-        }
-
-        public static string ContextMenu_ServerBrowser_Metrics {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerBrowser.Metrics", resourceCulture);
-            }
-        }
-
         public static string ContextMenu_ServerBrowser_NoServers {
             get {
                 return ResourceManager.GetString("ContextMenu.ServerBrowser.NoServers", resourceCulture);
@@ -4541,12 +4144,6 @@ namespace Voidstrap.Resources {
             }
         }
 
-        public static string ContextMenu_ServerBrowser_Search {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerBrowser.Search", resourceCulture);
-            }
-        }
-
         public static string ContextMenu_ServerBrowser_Sort_Empty {
             get {
                 return ResourceManager.GetString("ContextMenu.ServerBrowser.Sort.Empty", resourceCulture);
@@ -4556,36 +4153,6 @@ namespace Voidstrap.Resources {
         public static string ContextMenu_ServerBrowser_Sort_Best {
             get {
                 return ResourceManager.GetString("ContextMenu.ServerBrowser.Sort.Best", resourceCulture);
-            }
-        }
-
-        public static string ContextMenu_ServerBrowser_BestMatch {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerBrowser.BestMatch", resourceCulture);
-            }
-        }
-
-        public static string ContextMenu_ServerBrowser_Blocked {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerBrowser.Blocked", resourceCulture);
-            }
-        }
-
-        public static string ContextMenu_ServerBrowser_EstimatedPing {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerBrowser.EstimatedPing", resourceCulture);
-            }
-        }
-
-        public static string ContextMenu_ServerBrowser_Probing {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerBrowser.Probing", resourceCulture);
-            }
-        }
-
-        public static string ContextMenu_ServerBrowser_ProbeSummary {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerBrowser.ProbeSummary", resourceCulture);
             }
         }
 
@@ -4655,30 +4222,6 @@ namespace Voidstrap.Resources {
             }
         }
 
-        public static string ContextMenu_ServerBrowser_GameDetails {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerBrowser.GameDetails", resourceCulture);
-            }
-        }
-
-        public static string ContextMenu_ServerBrowser_ScanSummary {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerBrowser.ScanSummary", resourceCulture);
-            }
-        }
-
-        public static string ContextMenu_ServerBrowser_Unknown {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerBrowser.Unknown", resourceCulture);
-            }
-        }
-
-        public static string ContextMenu_ServerBrowser_Current {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerBrowser.Current", resourceCulture);
-            }
-        }
-
         public static string ContextMenu_ServerBrowser_AllRegions => ResourceManager.GetString("ContextMenu.ServerBrowser.AllRegions", resourceCulture);
 
         public static string ContextMenu_ServerBrowser_RegionBlocked => ResourceManager.GetString("ContextMenu.ServerBrowser.RegionBlocked", resourceCulture);
@@ -4692,12 +4235,6 @@ namespace Voidstrap.Resources {
         public static string ContextMenu_ServerBrowser_PrivateServer => ResourceManager.GetString("ContextMenu.ServerBrowser.PrivateServer", resourceCulture);
 
         public static string ContextMenu_ServerBrowser_YouAreHere => ResourceManager.GetString("ContextMenu.ServerBrowser.YouAreHere", resourceCulture);
-
-        public static string ContextMenu_GameBrowser_Title {
-            get {
-                return ResourceManager.GetString("ContextMenu.GameBrowser.Title", resourceCulture);
-            }
-        }
 
         public static string ContextMenu_GameBrowser_Continue {
             get {
@@ -4714,12 +4251,6 @@ namespace Voidstrap.Resources {
         public static string ContextMenu_GameBrowser_Search {
             get {
                 return ResourceManager.GetString("ContextMenu.GameBrowser.Search", resourceCulture);
-            }
-        }
-
-        public static string ContextMenu_GameBrowser_SearchPlaceholder {
-            get {
-                return ResourceManager.GetString("ContextMenu.GameBrowser.SearchPlaceholder", resourceCulture);
             }
         }
 
@@ -4741,12 +4272,6 @@ namespace Voidstrap.Resources {
             }
         }
 
-        public static string ContextMenu_GameBrowser_SearchPrompt {
-            get {
-                return ResourceManager.GetString("ContextMenu.GameBrowser.SearchPrompt", resourceCulture);
-            }
-        }
-
         public static string ContextMenu_GameBrowser_NoResults {
             get {
                 return ResourceManager.GetString("ContextMenu.GameBrowser.NoResults", resourceCulture);
@@ -4756,18 +4281,6 @@ namespace Voidstrap.Resources {
         public static string ContextMenu_GameBrowser_Failed {
             get {
                 return ResourceManager.GetString("ContextMenu.GameBrowser.Failed", resourceCulture);
-            }
-        }
-
-        public static string ContextMenu_GameBrowser_Playing {
-            get {
-                return ResourceManager.GetString("ContextMenu.GameBrowser.Playing", resourceCulture);
-            }
-        }
-
-        public static string ContextMenu_GameBrowser_Join {
-            get {
-                return ResourceManager.GetString("ContextMenu.GameBrowser.Join", resourceCulture);
             }
         }
 
@@ -4801,16 +4314,6 @@ namespace Voidstrap.Resources {
         public static string ContextMenu_ServerInformation_Location {
             get {
                 return ResourceManager.GetString("ContextMenu.ServerInformation.Location", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Location: {0}
-        ///Click for more information.
-        /// </summary>
-        public static string ContextMenu_ServerInformation_Notification_Text {
-            get {
-                return ResourceManager.GetString("ContextMenu.ServerInformation.Notification.Text", resourceCulture);
             }
         }
         
@@ -5203,15 +4706,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} version {1} is not recognised.
-        /// </summary>
-        public static string CustomTheme_Errors_VersionNotRecognised {
-            get {
-                return ResourceManager.GetString("CustomTheme.Errors.VersionNotRecognised", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to {0} version is not set.
         /// </summary>
         public static string CustomTheme_Errors_VersionNotSet {
@@ -5293,65 +4787,11 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A connection could not be made, which likely indicates a poor internet connection or a firewall block. If your connection is fine, please ensure that your antivirus isn&apos;t blocking Voidstrap..
-        /// </summary>
-        public static string Dialog_Connectivity_BadConnection {
-            get {
-                return ResourceManager.GetString("Dialog.Connectivity.BadConnection", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to More information:.
         /// </summary>
         public static string Dialog_Connectivity_MoreInfo {
             get {
                 return ResourceManager.GetString("Dialog.Connectivity.MoreInfo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to .
-        /// </summary>
-        public static string Dialog_Connectivity_Preventing {
-            get {
-                return ResourceManager.GetString("Dialog.Connectivity.Preventing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Roblox may be down right now. See {0} for more information..
-        /// </summary>
-        public static string Dialog_Connectivity_RobloxDown {
-            get {
-                return ResourceManager.GetString("Dialog.Connectivity.RobloxDown", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Because Roblox needs to be installed or upgraded, Voidstrap cannot continue..
-        /// </summary>
-        public static string Dialog_Connectivity_RobloxUpgradeNeeded {
-            get {
-                return ResourceManager.GetString("Dialog.Connectivity.RobloxUpgradeNeeded", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to For this launch, Roblox will not be checked for upgrades, and changes to mods will not be applied..
-        /// </summary>
-        public static string Dialog_Connectivity_RobloxUpgradeSkip {
-            get {
-                return ResourceManager.GetString("Dialog.Connectivity.RobloxUpgradeSkip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to .
-        /// </summary>
-        public static string Dialog_Connectivity_TimedOut {
-            get {
-                return ResourceManager.GetString("Dialog.Connectivity.TimedOut", resourceCulture);
             }
         }
         
@@ -5379,24 +4819,6 @@ namespace Voidstrap.Resources {
         public static string Dialog_Connectivity_UnableToConnect {
             get {
                 return ResourceManager.GetString("Dialog.Connectivity.UnableToConnect", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Voidstrap is unable to download Roblox.
-        /// </summary>
-        public static string Dialog_Connectivity_UnableToDownload {
-            get {
-                return ResourceManager.GetString("Dialog.Connectivity.UnableToDownload", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Roblox cannot be downloaded at this time. Please read the following help page for more information: {0}.
-        /// </summary>
-        public static string Dialog_Connectivity_UnableToDownloadReason {
-            get {
-                return ResourceManager.GetString("Dialog.Connectivity.UnableToDownloadReason", resourceCulture);
             }
         }
         
@@ -5510,31 +4932,11 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Roblox has crashed..
-        /// </summary>
-        public static string Dialog_PlayerError_Crash {
-            get {
-                return ResourceManager.GetString("Dialog.PlayerError.Crash", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Roblox failed to launch..
         /// </summary>
         public static string Dialog_PlayerError_FailedLaunch {
             get {
                 return ResourceManager.GetString("Dialog.PlayerError.FailedLaunch", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to For information about why this could be happening and how this can be resolved, please read [this help article]({0}).
-        ///
-        ///Check if Roblox works with [the original launcher]({1}). If it doesn&apos;t, then this isn&apos;t a Voidstrap issue. If it does, then refer to the help article..
-        /// </summary>
-        public static string Dialog_PlayerError_HelpInformation {
-            get {
-                return ResourceManager.GetString("Dialog.PlayerError.HelpInformation", resourceCulture);
             }
         }
         
@@ -6199,15 +5601,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to These are general shortcuts that bring up a multi-choice launch menu. Shortcuts for specific functions can be created later in the settings..
-        /// </summary>
-        public static string Installer_Install_Shortcuts_Description {
-            get {
-                return ResourceManager.GetString("Installer.Install.Shortcuts.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Install.
         /// </summary>
         public static string Installer_Install_Title {
@@ -6246,65 +5639,11 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please click &apos;Next&apos; to continue..
-        /// </summary>
-        public static string Installer_Welcome_NextToContinue {
-            get {
-                return ResourceManager.GetString("Installer.Welcome.NextToContinue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Welcome.
         /// </summary>
         public static string Installer_Welcome_Title {
             get {
                 return ResourceManager.GetString("Installer.Welcome.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to You are trying to install version {0} of Voidstrap, but the latest version available is {1}. Would you like to download it?.
-        /// </summary>
-        public static string Installer_Welcome_UpdateNotice {
-            get {
-                return ResourceManager.GetString("Installer.Welcome.UpdateNotice", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Your Fast Flags could not be loaded. They have been reset to the default configuration..
-        /// </summary>
-        public static string JsonManager_FastFlagsLoadFailed {
-            get {
-                return ResourceManager.GetString("JsonManager.FastFlagsLoadFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Your Settings could not be loaded. They have been reset to the default configuration..
-        /// </summary>
-        public static string JsonManager_SettingsLoadFailed {
-            get {
-                return ResourceManager.GetString("JsonManager.SettingsLoadFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Configure settings.
-        /// </summary>
-        public static string LaunchMenu_ConfigureSettings {
-            get {
-                return ResourceManager.GetString("LaunchMenu.ConfigureSettings", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Join our discord server.
-        /// </summary>
-        public static string LaunchMenu_Donate {
-            get {
-                return ResourceManager.GetString("LaunchMenu.Donate", resourceCulture);
             }
         }
         
@@ -6327,24 +5666,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to See the Wiki for help.
-        /// </summary>
-        public static string LaunchMenu_Wiki_Description {
-            get {
-                return ResourceManager.GetString("LaunchMenu.Wiki.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Having an issue?.
-        /// </summary>
-        public static string LaunchMenu_Wiki_Title {
-            get {
-                return ResourceManager.GetString("LaunchMenu.Wiki.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to No log file will be written for this launch because Voidstrap is unable to write to the folder at &apos;{0}&apos;.
         /// </summary>
         public static string Logger_NoWriteMode {
@@ -6359,12 +5680,6 @@ namespace Voidstrap.Resources {
         public static string Menu_About_Contributors {
             get {
                 return ResourceManager.GetString("Menu.About.Contributors", resourceCulture);
-            }
-        }
-
-        public static string Menu_News_DialogTitle {
-            get {
-                return ResourceManager.GetString("Menu.News.DialogTitle", resourceCulture);
             }
         }
 
@@ -6536,15 +5851,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can make it look different, retro, or even just like Roblox..
-        /// </summary>
-        public static string Menu_Appearance_Bootstrapper_Description {
-            get {
-                return ResourceManager.GetString("Menu.Appearance.Bootstrapper.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Bootstrapper.
         /// </summary>
         public static string Menu_Appearance_Bootstrapper_Title {
@@ -6554,38 +5860,11 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Change downloading string. {0} is package name, {1} is downloaded packages size and {2} is total size of packages..
-        /// </summary>
-        public static string Menu_Appearance_BootstrapperDownloading_Description {
-            get {
-                return ResourceManager.GetString("Menu.Appearance.BootstrapperDownloading.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bootstrapper downloading status.
-        /// </summary>
-        public static string Menu_Appearance_BootstrapperDownloading_Title {
-            get {
-                return ResourceManager.GetString("Menu.Appearance.BootstrapperDownloading.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Configure other miscellaneous customisable options..
         /// </summary>
         public static string Menu_Appearance_Customisation_Description {
             get {
                 return ResourceManager.GetString("Menu.Appearance.Customisation.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Customisation.
-        /// </summary>
-        public static string Menu_Appearance_Customisation_Title {
-            get {
-                return ResourceManager.GetString("Menu.Appearance.Customisation.Title", resourceCulture);
             }
         }
         
@@ -6631,15 +5910,6 @@ namespace Voidstrap.Resources {
         public static string Menu_Appearance_CustomThemes_DeleteFailed {
             get {
                 return ResourceManager.GetString("Menu.Appearance.CustomThemes.DeleteFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No custom theme selected..
-        /// </summary>
-        public static string Menu_Appearance_CustomThemes_NoneSelected {
-            get {
-                return ResourceManager.GetString("Menu.Appearance.CustomThemes.NoneSelected", resourceCulture);
             }
         }
         
@@ -6719,24 +5989,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Preview.
-        /// </summary>
-        public static string Menu_Appearance_Preview {
-            get {
-                return ResourceManager.GetString("Menu.Appearance.Preview", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Choose how it should look. Dark theme does not apply to Legacy/Vista..
-        /// </summary>
-        public static string Menu_Appearance_Style_Description {
-            get {
-                return ResourceManager.GetString("Menu.Appearance.Style.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Style.
         /// </summary>
         public static string Menu_Appearance_Style_Title {
@@ -6751,15 +6003,6 @@ namespace Voidstrap.Resources {
         public static string Menu_Appearance_Title {
             get {
                 return ResourceManager.GetString("Menu.Appearance.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bloxshade support is required for shaders..
-        /// </summary>
-        public static string Menu_Behaviour_AnselBanner {
-            get {
-                return ResourceManager.GetString("Menu.Behaviour.AnselBanner", resourceCulture);
             }
         }
         
@@ -6818,24 +6061,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Only applies to games launched from the Roblox website..
-        /// </summary>
-        public static string Menu_Behaviour_ForceRobloxLanguage_Description {
-            get {
-                return ResourceManager.GetString("Menu.Behaviour.ForceRobloxLanguage.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Allow use of unsupported Roblox languages.
-        /// </summary>
-        public static string Menu_Behaviour_ForceRobloxLanguage_Title {
-            get {
-                return ResourceManager.GetString("Menu.Behaviour.ForceRobloxLanguage.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Roblox will be installed fresh on next launch..
         /// </summary>
         public static string Menu_Behaviour_ForceRobloxReinstall_Description {
@@ -6854,34 +6079,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to For optimal performance, a supported graphics card is required.
-        ///This feature is essential for shaders to function properly..
-        /// </summary>
-        public static string Menu_Behaviour_RenameToEurotrucks_Description {
-            get {
-                return ResourceManager.GetString("Menu.Behaviour.RenameToEurotrucks.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bloxshade support.
-        /// </summary>
-        public static string Menu_Behaviour_RenameToEurotrucks_Title {
-            get {
-                return ResourceManager.GetString("Menu.Behaviour.RenameToEurotrucks.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bootstrapper.
-        /// </summary>
-        public static string Menu_Behaviour_Title {
-            get {
-                return ResourceManager.GetString("Menu.Behaviour.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Change automatically.
         /// </summary>
         public static string Common_Open {
@@ -6893,12 +6090,6 @@ namespace Voidstrap.Resources {
         public static string Common_Refresh {
             get {
                 return ResourceManager.GetString("Common.Refresh", resourceCulture);
-            }
-        }
-
-        public static string Menu_News_Loading {
-            get {
-                return ResourceManager.GetString("Menu.News.Loading", resourceCulture);
             }
         }
 
@@ -6920,117 +6111,12 @@ namespace Voidstrap.Resources {
             }
         }
 
-        public static string Menu_Channel_ChangeAction_Automatic {
-            get {
-                return ResourceManager.GetString("Menu.Channel.ChangeAction.Automatic", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Roblox or Voidstrap may try to change your preferred channel..
-        /// </summary>
-        public static string Menu_Channel_ChangeAction_Description {
-            get {
-                return ResourceManager.GetString("Menu.Channel.ChangeAction.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Never change.
-        /// </summary>
-        public static string Menu_Channel_ChangeAction_Ignore {
-            get {
-                return ResourceManager.GetString("Menu.Channel.ChangeAction.Ignore", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Always prompt.
-        /// </summary>
-        public static string Menu_Channel_ChangeAction_Prompt {
-            get {
-                return ResourceManager.GetString("Menu.Channel.ChangeAction.Prompt", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Automatic channel change action.
-        /// </summary>
-        public static string Menu_Channel_ChangeAction_Title {
-            get {
-                return ResourceManager.GetString("Menu.Channel.ChangeAction.Title", resourceCulture);
-            }
-        }
-        
         /// <summary>
         ///   Looks up a localized string similar to Change deployment and installation settings for Roblox &amp; Voidstrap..
         /// </summary>
         public static string Menu_Channel_Description {
             get {
                 return ResourceManager.GetString("Menu.Channel.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Roblox upgrades.
-        /// </summary>
-        public static string Menu_Channel_RobloxUpgrades {
-            get {
-                return ResourceManager.GetString("Menu.Channel.RobloxUpgrades", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to When disabled Roblox client won&apos;t upgrade to newer version..
-        /// </summary>
-        public static string Menu_Channel_RobloxUpgrades_Description {
-            get {
-                return ResourceManager.GetString("Menu.Channel.RobloxUpgrades.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Fetching latest deploy info, please wait....
-        /// </summary>
-        public static string Menu_Channel_Switcher_Fetching {
-            get {
-                return ResourceManager.GetString("Menu.Channel.Switcher.Fetching", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The specified channel either doesn&apos;t exist or is private.
-        /// </summary>
-        public static string Menu_Channel_Switcher_Unauthorized {
-            get {
-                return ResourceManager.GetString("Menu.Channel.Switcher.Unauthorized", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Force Voidstrap to download version from specific hash. Please do not change if you have no idea what this does..
-        /// </summary>
-        public static string Menu_Channel_VersionHash_Desription {
-            get {
-                return ResourceManager.GetString("Menu.Channel.VersionHash.Desription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Version hash.
-        /// </summary>
-        public static string Menu_Channel_VersionHash_Title {
-            get {
-                return ResourceManager.GetString("Menu.Channel.VersionHash.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Choose deployment channel. Don&apos;t change unless you know what you&apos;re doing..
-        /// </summary>
-        public static string Menu_ChannelChanger_Description {
-            get {
-                return ResourceManager.GetString("Menu.ChannelChanger.Description", resourceCulture);
             }
         }
         
@@ -7089,24 +6175,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Misusing this can lead to instability or unexpected things happening..
-        /// </summary>
-        public static string Menu_FastFlagEditor_BannerText {
-            get {
-                return ResourceManager.GetString("Menu.FastFlagEditor.BannerText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Use with caution..
-        /// </summary>
-        public static string Menu_FastFlagEditor_BannerTitle {
-            get {
-                return ResourceManager.GetString("Menu.FastFlagEditor.BannerTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Some of the flags you are attempting to import already have set values. Would you like to overwrite their current values with the ones defined in the import?
         ///
         ///There are {0} conflicting flag definitions:
@@ -7128,38 +6196,11 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Manage your own Fast Flags. Double click a column to edit..
-        /// </summary>
-        public static string Menu_FastFlagEditor_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlagEditor.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Export JSON.
         /// </summary>
         public static string Menu_FastFlagEditor_ExportJson {
             get {
                 return ResourceManager.GetString("Menu.FastFlagEditor.ExportJson", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The entry for &apos;{0}&apos; is not valid as the value must be a boolean (either &apos;True&apos; or &apos;False&apos;).
-        /// </summary>
-        public static string Menu_FastFlagEditor_InvalidBoolValue {
-            get {
-                return ResourceManager.GetString("Menu.FastFlagEditor.InvalidBoolValue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The entry for &apos;{0}&apos; is not valid as the name can only contain letters, numbers, and underscores.
-        /// </summary>
-        public static string Menu_FastFlagEditor_InvalidCharacter {
-            get {
-                return ResourceManager.GetString("Menu.FastFlagEditor.InvalidCharacter", resourceCulture);
             }
         }
         
@@ -7176,58 +6217,11 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The entry for &apos;{0}&apos; is not valid as the value must be a number.
-        /// </summary>
-        public static string Menu_FastFlagEditor_InvalidNumberValue {
-            get {
-                return ResourceManager.GetString("Menu.FastFlagEditor.InvalidNumberValue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The entry for &apos;{0}&apos; is not valid as the place filter is not formatted correctly..
-        /// </summary>
-        public static string Menu_FastFlagEditor_InvalidPlaceFilter {
-            get {
-                return ResourceManager.GetString("Menu.FastFlagEditor.InvalidPlaceFilter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The entry for &apos;{0}&apos; is not valid as the name must start with FFlag, DFInt, etc.
-        /// </summary>
-        public static string Menu_FastFlagEditor_InvalidPrefix {
-            get {
-                return ResourceManager.GetString("Menu.FastFlagEditor.InvalidPrefix", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Copied to clipboard..
         /// </summary>
         public static string Menu_FastFlagEditor_JsonCopiedToClipboard {
             get {
                 return ResourceManager.GetString("Menu.FastFlagEditor.JsonCopiedToClipboard", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to You appear to be importing a very large configuration. You should only be importing configurations that you fully understand. Do NOT blindly paste in configurations made by other people. If you continue, you will very likely end up with stability issues and encounter unexpected changes.
-        ///
-        ///Are you sure you want to continue?.
-        /// </summary>
-        public static string Menu_FastFlagEditor_LargeConfig {
-            get {
-                return ResourceManager.GetString("Menu.FastFlagEditor.LargeConfig", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to FFlag Backups.
-        /// </summary>
-        public static string Menu_FastFlagEditor_ProfilesDescription {
-            get {
-                return ResourceManager.GetString("Menu.FastFlagEditor.ProfilesDescription", resourceCulture);
             }
         }
         
@@ -7246,15 +6240,6 @@ namespace Voidstrap.Resources {
         public static string Menu_FastFlagEditor_ShowPresetFlags {
             get {
                 return ResourceManager.GetString("Menu.FastFlagEditor.ShowPresetFlags", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Fast Flag Editor.
-        /// </summary>
-        public static string Menu_FastFlagEditor_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlagEditor.Title", resourceCulture);
             }
         }
         
@@ -7297,38 +6282,11 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Save current flags.
-        /// </summary>
-        public static string Menu_FastFlagProfiles_Save {
-            get {
-                return ResourceManager.GetString("Menu_FastFlagProfiles_Save", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Control how specific Roblox engine parameters and features are configured..
         /// </summary>
         public static string Menu_FastFlags_Description {
             get {
                 return ResourceManager.GetString("Menu.FastFlags.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Manage your own Fast Flags. Use with caution..
-        /// </summary>
-        public static string Menu_FastFlags_Editor_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Editor.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Learn more about Fast Flags, what these presets do, and how to use them..
-        /// </summary>
-        public static string Menu_FastFlags_Help_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Help.Description", resourceCulture);
             }
         }
         
@@ -7351,137 +6309,11 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Roblox Menu.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Categories_IngameMenu {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Categories.IngameMenu", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Debloat Roblox menu with custom toggles.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Categories_IngameMenu_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Categories.IngameMenu.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Rendering and Graphics.
         /// </summary>
         public static string Menu_FastFlags_Presets_Categories_Rendering {
             get {
                 return ResourceManager.GetString("Menu.FastFlags.Presets.Categories.Rendering", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to User Interface and Layout.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Categories_UserInterface {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Categories.UserInterface", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to When disabled Roblox will use old top bar..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Chromeui_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Chromeui.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Chrome UI.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Chromeui_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Chromeui.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Direct3D exclusive fullscreen using Alt+Enter is enabled by default..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_D3DExclusiveFullscreenInfo {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to DarkMode.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_DarkMode {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.DarkMode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Activates roblox&apos;s early access DarkMode.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_DarkMode_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.DarkMode.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to DarkMode.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_DarkMode_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.DarkMode.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disable grass motion.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_DisableGrass_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.DisableGrass.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disable player shadows.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_DisablePlayerShadows_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.DisablePlayerShadows.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disable post-processing effects.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_DisablePostFX_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.DisablePostFX.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disable terrain textures.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_DisableTerrainTextures_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.DisableTerrainTextures.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Preferred escape menu version.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_EscapeMenuVersion_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.EscapeMenuVersion.Title", resourceCulture);
             }
         }
         
@@ -7504,335 +6336,11 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show values of specified flags during runtime. Each flag is comma separated..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_FlagState_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.FlagState.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Flag state.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_FlagState_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.FlagState.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Default value is 1. Adjust if you use a custom font..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_FontPadding_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.FontPadding.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Font size.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_FontPadding_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.FontPadding.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Set to 0 for defaults if you want to use Roblox&apos;s native framerate unlocker..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_FPSLimit_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.FPSLimit.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Framerate limit.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_FPSLimit_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.FPSLimit.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Stops it from showing whenever you move your mouse to the top of the screen..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_FullscreenTitlebar_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.FullscreenTitlebar.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disable full-screen titlebar.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_FullscreenTitlebar_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.FullscreenTitlebar.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Toggled with [keyboard shortcuts]({0}). Input id of a group you&apos;re in..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_HideGuis_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.HideGuis.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hiding GUIs.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_HideGuis_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.HideGuis.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disables automatic translation of chat messages..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_IngameMenu_ChatTranslation_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Chat translation.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_IngameMenu_ChatTranslation_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Removes FPS presets from the menu..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_IngameMenu_Framerate_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.IngameMenu.Framerate.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Framerate cap.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_IngameMenu_Framerate_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.IngameMenu.Framerate.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disables haptic feedback features, such as vibrations for controllers..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_IngameMenu_Haptics_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.IngameMenu.Haptics.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Haptics button.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_IngameMenu_Haptics_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.IngameMenu.Haptics.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Allows players to disable interface translation..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_IngameMenu_LanguageSelector_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Language selector.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_IngameMenu_LanguageSelector_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hides the button for submitting feedback on translation quality..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_IngameMenu_SoothsayerCheck_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Feedback button.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_IngameMenu_SoothsayerCheck_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Allows to disable VR mode toggle..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_IngameMenu_VRToggle_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.IngameMenu.VRToggle.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VR toggle.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_IngameMenu_VRToggle_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.IngameMenu.VRToggle.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Layered.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Layered {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Layered", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Prevent layered clothing from rendering on other players&apos; avatars..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Layered_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Layered.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Layered clothing.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Layered_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Layered.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Chosen one will be force enabled in all games. [Beware, may cause lighting issues!]({0}).
-        /// </summary>
-        public static string Menu_FastFlags_Presets_LightingTechnology_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.LightingTechnology.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Preferred lighting technology.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_LightingTechnology_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.LightingTechnology.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Anti-aliasing quality (MSAA).
         /// </summary>
         public static string Menu_FastFlags_Presets_MSAA_Title {
             get {
                 return ResourceManager.GetString("Menu.FastFlags.Presets.MSAA.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sends detailed ping information to the Roblox console..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_PingBreakdown_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.PingBreakdown.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Ping breakdown.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_PingBreakdown_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.PingBreakdown.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Preload.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Preload {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Preload", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Preloads Most Textures and Fonts (Warning: May Increase Loading Time!).
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Preload_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Preload.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Preload.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Preload_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Preload.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Rendering mode.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_RenderingMode_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.RenderingMode.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Telemetry.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Telemetry {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Telemetry", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Note this disables only some of the Roblox telemetry..
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Telemetry_Description {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Telemetry.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disable Roblox telemetry.
-        /// </summary>
-        public static string Menu_FastFlags_Presets_Telemetry_Title {
-            get {
-                return ResourceManager.GetString("Menu.FastFlags.Presets.Telemetry.Title", resourceCulture);
             }
         }
         
@@ -7860,33 +6368,6 @@ namespace Voidstrap.Resources {
         public static string Menu_FastFlags_Title {
             get {
                 return ResourceManager.GetString("Menu.FastFlags.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Clear Current FFlags.
-        /// </summary>
-        public static string Menu_FlagProfiles_ClearFlags {
-            get {
-                return ResourceManager.GetString("Menu.FlagProfiles.ClearFlags", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Save and load fast flag Backups..
-        /// </summary>
-        public static string Menu_FlagProfiles_Description {
-            get {
-                return ResourceManager.GetString("Menu_FlagProfiles_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Fast Flag Backups.
-        /// </summary>
-        public static string Menu_FlagProfiles_Title {
-            get {
-                return ResourceManager.GetString("Menu_FlagProfiles_Title", resourceCulture);
             }
         }
         
@@ -7996,15 +6477,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Auto close when the game closes.
-        /// </summary>
-        public static string Menu_Integrations_Custom_AutoCloseOnGame {
-            get {
-                return ResourceManager.GetString("Menu.Integrations.Custom.AutoCloseOnGame", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Here, you can have other programs launch with Roblox automatically..
         /// </summary>
         public static string Menu_Integrations_Custom_Description {
@@ -8055,15 +6527,6 @@ namespace Voidstrap.Resources {
         public static string Menu_Integrations_Custom_NoneSelected {
             get {
                 return ResourceManager.GetString("Menu.Integrations.Custom.NoneSelected", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Run on a specific game.
-        /// </summary>
-        public static string Menu_Integrations_Custom_SpecifyGame {
-            get {
-                return ResourceManager.GetString("Menu.Integrations.Custom.SpecifyGame", resourceCulture);
             }
         }
         
@@ -8235,51 +6698,6 @@ namespace Voidstrap.Resources {
         public static string Menu_Mods_Misc_CompatibilitySettings_Title {
             get {
                 return ResourceManager.GetString("Menu.Mods.Misc.CompatibilitySettings.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Choose font....
-        /// </summary>
-        public static string Menu_Mods_Misc_CustomFont_Choose {
-            get {
-                return ResourceManager.GetString("Menu.Mods.Misc.CustomFont.Choose", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Font size can be adjusted in the Engine Settings tab..
-        /// </summary>
-        public static string Menu_Mods_Misc_CustomFont_Description {
-            get {
-                return ResourceManager.GetString("Menu.Mods.Misc.CustomFont.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The file you have chosen does not appear to be a valid font file..
-        /// </summary>
-        public static string Menu_Mods_Misc_CustomFont_Invalid {
-            get {
-                return ResourceManager.GetString("Menu.Mods.Misc.CustomFont.Invalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Remove applied font.
-        /// </summary>
-        public static string Menu_Mods_Misc_CustomFont_Remove {
-            get {
-                return ResourceManager.GetString("Menu.Mods.Misc.CustomFont.Remove", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Use custom font.
-        /// </summary>
-        public static string Menu_Mods_Misc_CustomFont_Title {
-            get {
-                return ResourceManager.GetString("Menu.Mods.Misc.CustomFont.Title", resourceCulture);
             }
         }
         
@@ -8573,78 +6991,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You have unsaved changes. Are you sure you want to close without saving?.
-        /// </summary>
-        public static string Menu_UnsavedChanges {
-            get {
-                return ResourceManager.GetString("Menu.UnsavedChanges", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to It&apos;s anonymous and nothing evil, promise. For insight on what Voidstrap collects and why, see Voidstrap&apos;s [privacy policy]({0})..
-        /// </summary>
-        public static string Menu_Voidstrap_Analytics_Description {
-            get {
-                return ResourceManager.GetString("Menu.Voidstrap.Analytics.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enable sending of analytics to Voidstrap.
-        /// </summary>
-        public static string Menu_Voidstrap_Analytics_Title {
-            get {
-                return ResourceManager.GetString("Menu.Voidstrap.Analytics.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Configure options related to Voidstrap&apos;s behaviour itself..
-        /// </summary>
-        public static string Menu_Voidstrap_Description {
-            get {
-                return ResourceManager.GetString("Menu.Voidstrap.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Gather information that can be uploaded online to troubleshoot a problem you&apos;re having..
-        /// </summary>
-        public static string Menu_Voidstrap_ExportData_Description {
-            get {
-                return ResourceManager.GetString("Menu.Voidstrap.ExportData.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Voidstrap configuration.
-        /// </summary>
-        public static string Menu_Voidstrap_ExportData_ExportConfig {
-            get {
-                return ResourceManager.GetString("Menu.Voidstrap.ExportData.ExportConfig", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to All Voidstrap logs.
-        /// </summary>
-        public static string Menu_Voidstrap_ExportData_ExportLogs {
-            get {
-                return ResourceManager.GetString("Menu.Voidstrap.ExportData.ExportLogs", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Export diagnostic data.
-        /// </summary>
-        public static string Menu_Voidstrap_ExportData_Title {
-            get {
-                return ResourceManager.GetString("Menu.Voidstrap.ExportData.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Icons.
         /// </summary>
         public static string Paths_Icons {
@@ -8737,14 +7083,6 @@ namespace Voidstrap.Resources {
             get { return ResourceManager.GetString("Menu.Sober.Disabled", resourceCulture); }
         }
 
-        public static string Menu_Sober_DefaultNotice {
-            get { return ResourceManager.GetString("Menu.Sober.DefaultNotice", resourceCulture); }
-        }
-
-        public static string Menu_Sober_RuntimeNotice {
-            get { return ResourceManager.GetString("Menu.Sober.RuntimeNotice", resourceCulture); }
-        }
-
         public static string Menu_Sober_Group_Session {
             get { return ResourceManager.GetString("Menu.Sober.Group.Session", resourceCulture); }
         }
@@ -8771,22 +7109,6 @@ namespace Voidstrap.Resources {
 
         public static string Menu_Sober_CloseOnLeave_Description {
             get { return ResourceManager.GetString("Menu.Sober.CloseOnLeave.Description", resourceCulture); }
-        }
-
-        public static string Menu_Sober_DiscordRpc_Title {
-            get { return ResourceManager.GetString("Menu.Sober.DiscordRpc.Title", resourceCulture); }
-        }
-
-        public static string Menu_Sober_DiscordRpc_Description {
-            get { return ResourceManager.GetString("Menu.Sober.DiscordRpc.Description", resourceCulture); }
-        }
-
-        public static string Menu_Sober_DiscordJoin_Title {
-            get { return ResourceManager.GetString("Menu.Sober.DiscordJoin.Title", resourceCulture); }
-        }
-
-        public static string Menu_Sober_DiscordJoin_Description {
-            get { return ResourceManager.GetString("Menu.Sober.DiscordJoin.Description", resourceCulture); }
         }
 
         public static string Menu_Sober_GameMode_Title {
@@ -8831,14 +7153,6 @@ namespace Voidstrap.Resources {
 
         public static string Menu_Sober_GraphicsMode_Performance {
             get { return ResourceManager.GetString("Menu.Sober.GraphicsMode.Performance", resourceCulture); }
-        }
-
-        public static string Menu_Sober_ServerLocation_Title {
-            get { return ResourceManager.GetString("Menu.Sober.ServerLocation.Title", resourceCulture); }
-        }
-
-        public static string Menu_Sober_ServerLocation_Description {
-            get { return ResourceManager.GetString("Menu.Sober.ServerLocation.Description", resourceCulture); }
         }
 
         public static string Menu_Sober_TouchMode_Title {
@@ -8917,8 +7231,6 @@ namespace Voidstrap.Resources {
 
         public static string Installer_Appearance_RemoveBackground => ResourceManager.GetString("Installer.Appearance.RemoveBackground", resourceCulture);
 
-        public static string Installer_Appearance_Theme_Description => ResourceManager.GetString("Installer.Appearance.Theme.Description", resourceCulture);
-
         public static string Installer_Appearance_Theme_Customize => ResourceManager.GetString("Installer.Appearance.Theme.Customize", resourceCulture);
 
         public static string Installer_Appearance_Backdrop_Title => ResourceManager.GetString("Installer.Appearance.Backdrop.Title", resourceCulture);
@@ -8964,8 +7276,6 @@ namespace Voidstrap.Resources {
         public static string Mtu_Apply => ResourceManager.GetString("Mtu.Apply", resourceCulture);
 
         public static string Mtu_Restore => ResourceManager.GetString("Mtu.Restore", resourceCulture);
-
-        public static string Mtu_Refresh => ResourceManager.GetString("Mtu.Refresh", resourceCulture);
 
         public static string Mtu_Loading => ResourceManager.GetString("Mtu.Loading", resourceCulture);
 
@@ -9065,7 +7375,6 @@ namespace Voidstrap.Resources {
         public static string Library_PrivateServersTab => ResourceManager.GetString("Library.PrivateServersTab", resourceCulture);
         public static string Shortcuts_SubplaceTab => ResourceManager.GetString("Shortcuts.SubplaceTab", resourceCulture);
         public static string Shortcuts_SubplaceDescription => ResourceManager.GetString("Shortcuts.SubplaceDescription", resourceCulture);
-        public static string Shortcuts_LoadSubplaces => ResourceManager.GetString("Shortcuts.LoadSubplaces", resourceCulture);
         public static string Shortcuts_SubplaceAccess => ResourceManager.GetString("Shortcuts.SubplaceAccess", resourceCulture);
         public static string Shortcuts_SubplaceInitial => ResourceManager.GetString("Shortcuts.SubplaceInitial", resourceCulture);
         public static string Shortcuts_SubplaceRetry => ResourceManager.GetString("Shortcuts.SubplaceRetry", resourceCulture);
@@ -9101,14 +7410,11 @@ namespace Voidstrap.Resources {
         public static string GlobalProfiles_ApplyConfirm => ResourceManager.GetString("GlobalProfiles.ApplyConfirm", resourceCulture);
         public static string GlobalProfiles_Applied => ResourceManager.GetString("GlobalProfiles.Applied", resourceCulture);
         public static string GlobalProfiles_SaveFailed => ResourceManager.GetString("GlobalProfiles.SaveFailed", resourceCulture);
-        public static string Menu_MacVirtualDisplay_Title => ResourceManager.GetString("Menu.MacVirtualDisplay.Title", resourceCulture);
-        public static string Menu_MacVirtualDisplay_Description => ResourceManager.GetString("Menu.MacVirtualDisplay.Description", resourceCulture);
         public static string Ui_Session_OverlayLayout => ResourceManager.GetString("Ui.Session.OverlayLayout", resourceCulture);
         public static string Ui_OverlayStudio_Title => ResourceManager.GetString("Ui.OverlayStudio.Title", resourceCulture);
         public static string Ui_OverlayStudio_Subtitle => ResourceManager.GetString("Ui.OverlayStudio.Subtitle", resourceCulture);
         public static string Ui_OverlayStudio_LiveScreenDrag => ResourceManager.GetString("Ui.OverlayStudio.LiveScreenDrag", resourceCulture);
         public static string Ui_OverlayStudio_LiveScreenDragTitle => ResourceManager.GetString("Ui.OverlayStudio.LiveScreenDragTitle", resourceCulture);
-        public static string Ui_OverlayStudio_LiveScreenDragHint => ResourceManager.GetString("Ui.OverlayStudio.LiveScreenDragHint", resourceCulture);
         public static string Ui_OverlayStudio_MagneticSnap => ResourceManager.GetString("Ui.OverlayStudio.MagneticSnap", resourceCulture);
         public static string Ui_OverlayStudio_Done => ResourceManager.GetString("Ui.OverlayStudio.Done", resourceCulture);
         public static string Ui_OverlayStudio_ResetLayer => ResourceManager.GetString("Ui.OverlayStudio.ResetLayer", resourceCulture);
@@ -9133,7 +7439,6 @@ namespace Voidstrap.Resources {
         public static string Ui_OverlayStudio_DockActionHidden => ResourceManager.GetString("Ui.OverlayStudio.DockActionHidden", resourceCulture);
         public static string Ui_OverlayStudio_DockActionAlwaysVisibleHint => ResourceManager.GetString("Ui.OverlayStudio.DockActionAlwaysVisibleHint", resourceCulture);
         public static string Ui_OverlayStudio_LayerCrosshair => ResourceManager.GetString("Ui.OverlayStudio.LayerCrosshair", resourceCulture);
-        public static string Ui_OverlayStudio_LayerFrameGen => ResourceManager.GetString("Ui.OverlayStudio.LayerFrameGen", resourceCulture);
         public static string Ui_OverlayStudio_LayerPanels => ResourceManager.GetString("Ui.OverlayStudio.LayerPanels", resourceCulture);
         public static string Ui_OverlayStudio_ShowServerLocation => ResourceManager.GetString("Ui.OverlayStudio.ShowServerLocation", resourceCulture);
         public static string Ui_OverlayStudio_ShowServerLocationHint => ResourceManager.GetString("Ui.OverlayStudio.ShowServerLocationHint", resourceCulture);
@@ -9145,7 +7450,6 @@ namespace Voidstrap.Resources {
         public static string Ui_OverlayStudio_SingleLinePillHint => ResourceManager.GetString("Ui.OverlayStudio.SingleLinePillHint", resourceCulture);
         public static string Ui_OverlayStudio_ReadoutSize => ResourceManager.GetString("Ui.OverlayStudio.ReadoutSize", resourceCulture);
         public static string Ui_OverlayStudio_DockEdge => ResourceManager.GetString("Ui.OverlayStudio.DockEdge", resourceCulture);
-        public static string Ui_OverlayStudio_DockEdgeHint => ResourceManager.GetString("Ui.OverlayStudio.DockEdgeHint", resourceCulture);
         public static string Ui_OverlayStudio_BottomEdge => ResourceManager.GetString("Ui.OverlayStudio.BottomEdge", resourceCulture);
         public static string Ui_OverlayStudio_TopEdge => ResourceManager.GetString("Ui.OverlayStudio.TopEdge", resourceCulture);
         public static string Ui_OverlayStudio_DockScale => ResourceManager.GetString("Ui.OverlayStudio.DockScale", resourceCulture);
@@ -9160,14 +7464,9 @@ namespace Voidstrap.Resources {
         public static string Ui_OverlayStudio_CrosshairSize => ResourceManager.GetString("Ui.OverlayStudio.CrosshairSize", resourceCulture);
         public static string Ui_OverlayStudio_CrosshairThickness => ResourceManager.GetString("Ui.OverlayStudio.CrosshairThickness", resourceCulture);
         public static string Ui_OverlayStudio_CrosshairGap => ResourceManager.GetString("Ui.OverlayStudio.CrosshairGap", resourceCulture);
-        public static string Ui_OverlayStudio_CrosshairColor => ResourceManager.GetString("Ui.OverlayStudio.CrosshairColor", resourceCulture);
         public static string Ui_OverlayStudio_CrosshairOffsetX => ResourceManager.GetString("Ui.OverlayStudio.CrosshairOffsetX", resourceCulture);
         public static string Ui_OverlayStudio_CrosshairOffsetY => ResourceManager.GetString("Ui.OverlayStudio.CrosshairOffsetY", resourceCulture);
         public static string Ui_OverlayStudio_CenterCrosshair => ResourceManager.GetString("Ui.OverlayStudio.CenterCrosshair", resourceCulture);
-        public static string Ui_OverlayStudio_EnableFrameGenHud => ResourceManager.GetString("Ui.OverlayStudio.EnableFrameGenHud", resourceCulture);
-        public static string Ui_OverlayStudio_EnableFrameGenHudHint => ResourceManager.GetString("Ui.OverlayStudio.EnableFrameGenHudHint", resourceCulture);
-        public static string Ui_OverlayStudio_CustomFrameGenPos => ResourceManager.GetString("Ui.OverlayStudio.CustomFrameGenPos", resourceCulture);
-        public static string Ui_OverlayStudio_CustomFrameGenPosHint => ResourceManager.GetString("Ui.OverlayStudio.CustomFrameGenPosHint", resourceCulture);
         public static string Ui_OverlayStudio_PanelsDescription => ResourceManager.GetString("Ui.OverlayStudio.PanelsDescription", resourceCulture);
         public static string Ui_OverlayStudio_ResetAllPanels => ResourceManager.GetString("Ui.OverlayStudio.ResetAllPanels", resourceCulture);
         public static string Ui_OverlayStudio_CenterPanel => ResourceManager.GetString("Ui.OverlayStudio.CenterPanel", resourceCulture);
@@ -9295,7 +7594,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Keystrokes_KeyboardSoundPack => ResourceManager.GetString("Ui.Keystrokes.KeyboardSoundPack", resourceCulture);
         public static string Ui_Keystrokes_KeyboardSoundPackHint => ResourceManager.GetString("Ui.Keystrokes.KeyboardSoundPackHint", resourceCulture);
         public static string Ui_Keystrokes_KeyboardCustomWav => ResourceManager.GetString("Ui.Keystrokes.KeyboardCustomWav", resourceCulture);
-        public static string Ui_Keystrokes_KeyboardCustomWavHint => ResourceManager.GetString("Ui.Keystrokes.KeyboardCustomWavHint", resourceCulture);
         public static string Ui_Keystrokes_KeyboardVolume => ResourceManager.GetString("Ui.Keystrokes.KeyboardVolume", resourceCulture);
         public static string Ui_Keystrokes_KeyboardVolumeHint => ResourceManager.GetString("Ui.Keystrokes.KeyboardVolumeHint", resourceCulture);
         public static string Ui_Keystrokes_MouseSound => ResourceManager.GetString("Ui.Keystrokes.MouseSound", resourceCulture);
@@ -9303,7 +7601,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Keystrokes_MouseSoundPack => ResourceManager.GetString("Ui.Keystrokes.MouseSoundPack", resourceCulture);
         public static string Ui_Keystrokes_MouseSoundPackHint => ResourceManager.GetString("Ui.Keystrokes.MouseSoundPackHint", resourceCulture);
         public static string Ui_Keystrokes_MouseCustomWav => ResourceManager.GetString("Ui.Keystrokes.MouseCustomWav", resourceCulture);
-        public static string Ui_Keystrokes_MouseCustomWavHint => ResourceManager.GetString("Ui.Keystrokes.MouseCustomWavHint", resourceCulture);
         public static string Ui_Keystrokes_MouseVolume => ResourceManager.GetString("Ui.Keystrokes.MouseVolume", resourceCulture);
         public static string Ui_Keystrokes_MouseVolumeHint => ResourceManager.GetString("Ui.Keystrokes.MouseVolumeHint", resourceCulture);
         public static string Ui_Keystrokes_NoFileSelected => ResourceManager.GetString("Ui.Keystrokes.NoFileSelected", resourceCulture);
@@ -9315,8 +7612,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Keystrokes_SizeDescription => ResourceManager.GetString("Ui.Keystrokes.SizeDescription", resourceCulture);
         public static string Ui_Keystrokes_ThemeCreator => ResourceManager.GetString("Ui.Keystrokes.ThemeCreator", resourceCulture);
         public static string Ui_Keystrokes_ThemeCreatorDescription => ResourceManager.GetString("Ui.Keystrokes.ThemeCreatorDescription", resourceCulture);
-        public static string Ui_Keystrokes_ThemeAndAppearance => ResourceManager.GetString("Ui.Keystrokes.ThemeAndAppearance", resourceCulture);
-        public static string Ui_Keystrokes_DisplayAndSound => ResourceManager.GetString("Ui.Keystrokes.DisplayAndSound", resourceCulture);
         public static string Ui_Keystrokes_AddTheme_Title => ResourceManager.GetString("Ui.Keystrokes.AddTheme.Title", resourceCulture);
         public static string Ui_Keystrokes_Editor_Examples => ResourceManager.GetString("Ui.Keystrokes.Editor.Examples", resourceCulture);
 
@@ -9336,40 +7631,12 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Keystrokes_Editor_ExampleCps => ResourceManager.GetString("Ui.Keystrokes.Editor.ExampleCps", resourceCulture);
 
-        public static string Ui_Keystrokes_Editor_ExampleAnimated => ResourceManager.GetString("Ui.Keystrokes.Editor.ExampleAnimated", resourceCulture);
-
         public static string Ui_Keystrokes_Editor_Title => ResourceManager.GetString("Ui.Keystrokes.Editor.Title", resourceCulture);
         public static string Ui_Keystrokes_Editor_ThemeControls => ResourceManager.GetString("Ui.Keystrokes.Editor.ThemeControls", resourceCulture);
-        public static string Ui_Keystrokes_Editor_RawJson => ResourceManager.GetString("Ui.Keystrokes.Editor.RawJson", resourceCulture);
-        public static string Ui_Keystrokes_Editor_ApplyRawJson => ResourceManager.GetString("Ui.Keystrokes.Editor.ApplyRawJson", resourceCulture);
-        public static string Ui_Keystrokes_Editor_ColorsAndBrushes => ResourceManager.GetString("Ui.Keystrokes.Editor.ColorsAndBrushes", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeyBg => ResourceManager.GetString("Ui.Keystrokes.Editor.KeyBg", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeyPressedBg => ResourceManager.GetString("Ui.Keystrokes.Editor.KeyPressedBg", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeyText => ResourceManager.GetString("Ui.Keystrokes.Editor.KeyText", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeyPressedText => ResourceManager.GetString("Ui.Keystrokes.Editor.KeyPressedText", resourceCulture);
-        public static string Ui_Keystrokes_Editor_CpsText => ResourceManager.GetString("Ui.Keystrokes.Editor.CpsText", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeyPressedCpsText => ResourceManager.GetString("Ui.Keystrokes.Editor.KeyPressedCpsText", resourceCulture);
-        public static string Ui_Keystrokes_Editor_BorderColor => ResourceManager.GetString("Ui.Keystrokes.Editor.BorderColor", resourceCulture);
-        public static string Ui_Keystrokes_Editor_GlowColor => ResourceManager.GetString("Ui.Keystrokes.Editor.GlowColor", resourceCulture);
-        public static string Ui_Keystrokes_Editor_GeometryAndGlow => ResourceManager.GetString("Ui.Keystrokes.Editor.GeometryAndGlow", resourceCulture);
-        public static string Ui_Keystrokes_Editor_Geometry => ResourceManager.GetString("Ui.Keystrokes.Editor.Geometry", resourceCulture);
-        public static string Ui_Keystrokes_Editor_BorderThickness => ResourceManager.GetString("Ui.Keystrokes.Editor.BorderThickness", resourceCulture);
-        public static string Ui_Keystrokes_Editor_CornerRadius => ResourceManager.GetString("Ui.Keystrokes.Editor.CornerRadius", resourceCulture);
-        public static string Ui_Keystrokes_Editor_GlowRadius => ResourceManager.GetString("Ui.Keystrokes.Editor.GlowRadius", resourceCulture);
-        public static string Ui_Keystrokes_Editor_GlowOpacity => ResourceManager.GetString("Ui.Keystrokes.Editor.GlowOpacity", resourceCulture);
-        public static string Ui_Keystrokes_Editor_EffectsAndTypography => ResourceManager.GetString("Ui.Keystrokes.Editor.EffectsAndTypography", resourceCulture);
-        public static string Ui_Keystrokes_Editor_BackdropGlass => ResourceManager.GetString("Ui.Keystrokes.Editor.BackdropGlass", resourceCulture);
-        public static string Ui_Keystrokes_Editor_PressSquashScale => ResourceManager.GetString("Ui.Keystrokes.Editor.PressSquashScale", resourceCulture);
-        public static string Ui_Keystrokes_Editor_FontFamily => ResourceManager.GetString("Ui.Keystrokes.Editor.FontFamily", resourceCulture);
-        public static string Ui_Keystrokes_Editor_FontWeight => ResourceManager.GetString("Ui.Keystrokes.Editor.FontWeight", resourceCulture);
-        public static string Ui_Keystrokes_Editor_InteractivePreview => ResourceManager.GetString("Ui.Keystrokes.Editor.InteractivePreview", resourceCulture);
-        public static string Ui_Keystrokes_Editor_PreviewHint => ResourceManager.GetString("Ui.Keystrokes.Editor.PreviewHint", resourceCulture);
-        public static string Ui_Keystrokes_Editor_TestSequence => ResourceManager.GetString("Ui.Keystrokes.Editor.TestSequence", resourceCulture);
         public static string Ui_Keystrokes_Editor_Revert => ResourceManager.GetString("Ui.Keystrokes.Editor.Revert", resourceCulture);
         public static string Ui_Keystrokes_Preview_Loop => ResourceManager.GetString("Ui.Keystrokes.Preview.Loop", resourceCulture);
         public static string Ui_Keystrokes_Preview_Sound => ResourceManager.GetString("Ui.Keystrokes.Preview.Sound", resourceCulture);
         public static string Ui_Keystrokes_Editor_UseAccent => ResourceManager.GetString("Ui.Keystrokes.Editor.UseAccent", resourceCulture);
-        public static string Ui_Keystrokes_Editor_AccentLabel => ResourceManager.GetString("Ui.Keystrokes.Editor.AccentLabel", resourceCulture);
         public static string Ui_Keystrokes_AddTheme_ErrorEmpty => ResourceManager.GetString("Ui.Keystrokes.AddTheme.ErrorEmpty", resourceCulture);
         public static string Ui_Keystrokes_AddTheme_ErrorInvalid => ResourceManager.GetString("Ui.Keystrokes.AddTheme.ErrorInvalid", resourceCulture);
         public static string Ui_Keystrokes_AddTheme_ErrorWindowsReserved => ResourceManager.GetString("Ui.Keystrokes.AddTheme.ErrorWindowsReserved", resourceCulture);
@@ -9379,37 +7646,12 @@ namespace Voidstrap.Resources {
         public static string Ui_Keystrokes_AddTheme_ErrorImportFailed => ResourceManager.GetString("Ui.Keystrokes.AddTheme.ErrorImportFailed", resourceCulture);
         public static string Ui_Keystrokes_DeleteConfirm => ResourceManager.GetString("Ui.Keystrokes.DeleteConfirm", resourceCulture);
         public static string Ui_Keystrokes_RenameError => ResourceManager.GetString("Ui.Keystrokes.RenameError", resourceCulture);
-        public static string Ui_Keystrokes_Editor_CustomImages => ResourceManager.GetString("Ui.Keystrokes.Editor.CustomImages", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeyBackgroundImage => ResourceManager.GetString("Ui.Keystrokes.Editor.KeyBackgroundImage", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeyPressedBackgroundImage => ResourceManager.GetString("Ui.Keystrokes.Editor.KeyPressedBackgroundImage", resourceCulture);
-        public static string Ui_Keystrokes_Editor_ImageStretch => ResourceManager.GetString("Ui.Keystrokes.Editor.ImageStretch", resourceCulture);
         public static string Ui_Keystrokes_Editor_ImageOpacity => ResourceManager.GetString("Ui.Keystrokes.Editor.ImageOpacity", resourceCulture);
-        public static string Ui_Keystrokes_Editor_FormatJson => ResourceManager.GetString("Ui.Keystrokes.Editor.FormatJson", resourceCulture);
         public static string Ui_Keystrokes_Editor_AddImage => ResourceManager.GetString("Ui.Keystrokes.Editor.AddImage", resourceCulture);
         public static string Ui_Keystrokes_Editor_OpenFolder => ResourceManager.GetString("Ui.Keystrokes.Editor.OpenFolder", resourceCulture);
-        public static string Ui_Keystrokes_Editor_InsertSnippet => ResourceManager.GetString("Ui.Keystrokes.Editor.InsertSnippet", resourceCulture);
-        public static string Ui_Keystrokes_Editor_Clear => ResourceManager.GetString("Ui.Keystrokes.Editor.Clear", resourceCulture);
-        public static string Ui_Keystrokes_Editor_JsonValid => ResourceManager.GetString("Ui.Keystrokes.Editor.JsonValid", resourceCulture);
-        public static string Ui_Keystrokes_Editor_JsonInvalid => ResourceManager.GetString("Ui.Keystrokes.Editor.JsonInvalid", resourceCulture);
         public static string Ui_Keystrokes_Editor_ThemeCode => ResourceManager.GetString("Ui.Keystrokes.Editor.ThemeCode", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeycapCustomizer => ResourceManager.GetString("Ui.Keystrokes.Editor.KeycapCustomizer", resourceCulture);
-        public static string Ui_Keystrokes_Editor_SelectKeycap => ResourceManager.GetString("Ui.Keystrokes.Editor.SelectKeycap", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeycapImage => ResourceManager.GetString("Ui.Keystrokes.Editor.KeycapImage", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeycapPressedImage => ResourceManager.GetString("Ui.Keystrokes.Editor.KeycapPressedImage", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeycapWidth => ResourceManager.GetString("Ui.Keystrokes.Editor.KeycapWidth", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeycapHeight => ResourceManager.GetString("Ui.Keystrokes.Editor.KeycapHeight", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeycapCornerRadius => ResourceManager.GetString("Ui.Keystrokes.Editor.KeycapCornerRadius", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeycapCustomLabel => ResourceManager.GetString("Ui.Keystrokes.Editor.KeycapCustomLabel", resourceCulture);
-        public static string Ui_Keystrokes_Editor_KeycapHideLabel => ResourceManager.GetString("Ui.Keystrokes.Editor.KeycapHideLabel", resourceCulture);
-        public static string Ui_Keystrokes_Editor_Language => ResourceManager.GetString("Ui.Keystrokes.Editor.Language", resourceCulture);
         public static string Ui_Keystrokes_Editor_CodeValid => ResourceManager.GetString("Ui.Keystrokes.Editor.CodeValid", resourceCulture);
         public static string Ui_Keystrokes_Editor_CodeInvalid => ResourceManager.GetString("Ui.Keystrokes.Editor.CodeInvalid", resourceCulture);
-        public static string Ui_Keystrokes_Editor_ApplyCode => ResourceManager.GetString("Ui.Keystrokes.Editor.ApplyCode", resourceCulture);
-        public static string Installer_Linux_Runtime_Title => ResourceManager.GetString("Installer.Linux.Runtime.Title", resourceCulture);
-        public static string Installer_Linux_Runtime_Description => ResourceManager.GetString("Installer.Linux.Runtime.Description", resourceCulture);
-        public static string Installer_Linux_Runtime_Sober => ResourceManager.GetString("Installer.Linux.Runtime.Sober", resourceCulture);
-        public static string Installer_Linux_Runtime_SoberHint => ResourceManager.GetString("Installer.Linux.Runtime.SoberHint", resourceCulture);
-        public static string Installer_Linux_Runtime_Rosemary => ResourceManager.GetString("Installer.Linux.Runtime.Rosemary", resourceCulture);
         public static string Installer_Linux_Runtime_RosemaryHint => ResourceManager.GetString("Installer.Linux.Runtime.RosemaryHint", resourceCulture);
         public static string Ui_Downloads_Rosemary_PlayerTitle => ResourceManager.GetString("Ui.Downloads.Rosemary.PlayerTitle", resourceCulture);
         public static string Ui_Downloads_Rosemary_PlayerSubtitle => ResourceManager.GetString("Ui.Downloads.Rosemary.PlayerSubtitle", resourceCulture);
@@ -9558,9 +7800,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Pages_NoMapsInstalled => ResourceManager.GetString("Ui.Pages.NoMapsInstalled", resourceCulture);
         public static string Ui_Mcp_Connect => ResourceManager.GetString("Ui.Mcp.Connect", resourceCulture);
         public static string Ui_Mcp_ConnectTooltip => ResourceManager.GetString("Ui.Mcp.ConnectTooltip", resourceCulture);
-        public static string Ui_Mcp_ConnectMessage => ResourceManager.GetString("Ui.Mcp.ConnectMessage", resourceCulture);
-        public static string Ui_Mcp_ConnectMessageCopied => ResourceManager.GetString("Ui.Mcp.ConnectMessageCopied", resourceCulture);
-        public static string Ui_Mcp_ConnectTo => ResourceManager.GetString("Ui.Mcp.ConnectTo", resourceCulture);
         public static string Ui_Bootstrapper_DefaultWindowIcon => ResourceManager.GetString("Ui.Bootstrapper.DefaultWindowIcon", resourceCulture);
         public static string Ui_Bootstrapper_DefaultWindowIconDescription => ResourceManager.GetString("Ui.Bootstrapper.DefaultWindowIconDescription", resourceCulture);
         public static string Ui_Bootstrapper_ChooseCustomIcon => ResourceManager.GetString("Ui.Bootstrapper.ChooseCustomIcon", resourceCulture);
@@ -9738,12 +7977,6 @@ namespace Voidstrap.Resources {
         public static string Ui_VoidstrapMods_SavedMessage {
             get {
                 return ResourceManager.GetString("Ui.VoidstrapMods.SavedMessage", resourceCulture);
-            }
-        }
-
-        public static string Ui_VoidstrapMods_UnsavedIndicator {
-            get {
-                return ResourceManager.GetString("Ui.VoidstrapMods.UnsavedIndicator", resourceCulture);
             }
         }
 
@@ -9931,12 +8164,6 @@ namespace Voidstrap.Resources {
         public static string Ui_VoidstrapMods_LibraryEmpty {
             get {
                 return ResourceManager.GetString("Ui.VoidstrapMods.LibraryEmpty", resourceCulture);
-            }
-        }
-
-        public static string Ui_VoidstrapMods_LibraryBy {
-            get {
-                return ResourceManager.GetString("Ui.VoidstrapMods.LibraryBy", resourceCulture);
             }
         }
 
@@ -10348,12 +8575,6 @@ namespace Voidstrap.Resources {
             }
         }
 
-        public static string Ui_VoidstrapMods_LibraryFiles {
-            get {
-                return ResourceManager.GetString("Ui.VoidstrapMods.LibraryFiles", resourceCulture);
-            }
-        }
-
         public static string Ui_VoidstrapMods_LibraryEnable {
             get {
                 return ResourceManager.GetString("Ui.VoidstrapMods.LibraryEnable", resourceCulture);
@@ -10444,215 +8665,13 @@ namespace Voidstrap.Resources {
 
         public static string Ui_ModCode_Title => ResourceManager.GetString("Ui.ModCode.Title", resourceCulture);
 
-        public static string Ui_ModCode_Header => ResourceManager.GetString("Ui.ModCode.Header", resourceCulture);
-
-        public static string Ui_ModCode_Description => ResourceManager.GetString("Ui.ModCode.Description", resourceCulture);
-
-        public static string Ui_ModCode_Hint => ResourceManager.GetString("Ui.ModCode.Hint", resourceCulture);
-
-        public static string Ui_ModCode_Empty => ResourceManager.GetString("Ui.ModCode.Empty", resourceCulture);
-
         public static string Ui_ModCode_OpenButton => ResourceManager.GetString("Ui.ModCode.OpenButton", resourceCulture);
 
         public static string Ui_ModCode_OpenButtonTooltip => ResourceManager.GetString("Ui.ModCode.OpenButtonTooltip", resourceCulture);
 
-        public static string Ui_ModCode_Saved => ResourceManager.GetString("Ui.ModCode.Saved", resourceCulture);
-
-        public static string Ui_AppCode_Title {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.Title", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_Header {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.Header", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_Description {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.Description", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_SearchPlaceholder {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.SearchPlaceholder", resourceCulture);
-            }
-        }
-
         public static string Ui_AppCode_Search {
             get {
                 return ResourceManager.GetString("Ui.AppCode.Search", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_BrowseFiles {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.BrowseFiles", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_ExportAll {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.ExportAll", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_ExportAllTooltip {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.ExportAllTooltip", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_SaveCopy {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.SaveCopy", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_ResetToOriginal {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.ResetToOriginal", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_EditorEmpty {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.EditorEmpty", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_SourceUnavailable {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.SourceUnavailable", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_SourceUnavailableShort {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.SourceUnavailableShort", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_EditedBadge {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.EditedBadge", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_SourceHint {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.SourceHint", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_ReadFailed {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.ReadFailed", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_FileOpened {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.FileOpened", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_FileOriginal {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.FileOriginal", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_FileEdited {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.FileEdited", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_Saved {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.Saved", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_SavedFooter {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.SavedFooter", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_ResetConfirm {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.ResetConfirm", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_SearchShort {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.SearchShort", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_SearchResults {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.SearchResults", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_SearchFailed {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.SearchFailed", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_ExportPickerTitle {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.ExportPickerTitle", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_Exported {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.Exported", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_OpenExportedFolder {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.OpenExportedFolder", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_ExportFailed {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.ExportFailed", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_FolderOpenFailed {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.FolderOpenFailed", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_SaveFailed {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.SaveFailed", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_OpenButton {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.OpenButton", resourceCulture);
-            }
-        }
-
-        public static string Ui_AppCode_OpenButtonTooltip {
-            get {
-                return ResourceManager.GetString("Ui.AppCode.OpenButtonTooltip", resourceCulture);
             }
         }
 
@@ -10671,7 +8690,6 @@ namespace Voidstrap.Resources {
         public static string Library_Vote_Failed => ResourceManager.GetString("Library.Vote.Failed", resourceCulture);
         public static string Library_ViewOnRoblox => ResourceManager.GetString("Library.ViewOnRoblox", resourceCulture);
         public static string Library_CopyGameLink => ResourceManager.GetString("Library.CopyGameLink", resourceCulture);
-        public static string Library_Shortcut => ResourceManager.GetString("Library.Shortcut", resourceCulture);
         public static string Library_Manage => ResourceManager.GetString("Library.Manage", resourceCulture);
         public static string Library_Store_Featured => ResourceManager.GetString("Library.Store.Featured", resourceCulture);
         public static string Library_Store_BrowseGenre => ResourceManager.GetString("Library.Store.BrowseGenre", resourceCulture);
@@ -10729,11 +8747,9 @@ namespace Voidstrap.Resources {
         public static string Ui_Spotify_Queue => ResourceManager.GetString("Ui.Spotify.Queue", resourceCulture);
         public static string Menu_Integrations_ShowDiscordPartySize_Title => ResourceManager.GetString("Menu.Integrations.ShowDiscordPartySize.Title", resourceCulture);
         public static string Menu_Integrations_ShowDiscordPartySize_Description => ResourceManager.GetString("Menu.Integrations.ShowDiscordPartySize.Description", resourceCulture);
-        public static string Menu_Mods_Managed_Description => ResourceManager.GetString("Menu.Mods.Managed.Description", resourceCulture);
         public static string Menu_Mods_Managed_ImportZip => ResourceManager.GetString("Menu.Mods.Managed.ImportZip", resourceCulture);
         public static string Menu_Mods_Managed_ImportFolder => ResourceManager.GetString("Menu.Mods.Managed.ImportFolder", resourceCulture);
         public static string Menu_Mods_Managed_EmptyHint => ResourceManager.GetString("Menu.Mods.Managed.EmptyHint", resourceCulture);
-        public static string Menu_Mods_Managed_PriorityHint => ResourceManager.GetString("Menu.Mods.Managed.PriorityHint", resourceCulture);
         public static string Menu_Mods_Managed_AppliesTo => ResourceManager.GetString("Menu.Mods.Managed.AppliesTo", resourceCulture);
         public static string Menu_Mods_Managed_TargetClassic => ResourceManager.GetString("Menu.Mods.Managed.TargetClassic", resourceCulture);
         public static string Menu_Mods_Managed_ConflictRule => ResourceManager.GetString("Menu.Mods.Managed.ConflictRule", resourceCulture);
@@ -10875,14 +8891,6 @@ namespace Voidstrap.Resources {
         public static string Menu_Mocktail_LaunchAfterUpdate_Title => ResourceManager.GetString("Menu.Mocktail.LaunchAfterUpdate.Title", resourceCulture);
         public static string Menu_Mocktail_LaunchAfterUpdate_Description => ResourceManager.GetString("Menu.Mocktail.LaunchAfterUpdate.Description", resourceCulture);
         public static string Menu_Mocktail_Group_Integrations => ResourceManager.GetString("Menu.Mocktail.Group.Integrations", resourceCulture);
-        public static string Menu_Mocktail_DiscordRpc_Title => ResourceManager.GetString("Menu.Mocktail.DiscordRpc.Title", resourceCulture);
-        public static string Menu_Mocktail_DiscordRpc_Description => ResourceManager.GetString("Menu.Mocktail.DiscordRpc.Description", resourceCulture);
-        public static string Menu_Mocktail_DiscordShowPlace_Title => ResourceManager.GetString("Menu.Mocktail.DiscordShowPlace.Title", resourceCulture);
-        public static string Menu_Mocktail_DiscordShowPlace_Description => ResourceManager.GetString("Menu.Mocktail.DiscordShowPlace.Description", resourceCulture);
-        public static string Menu_Mocktail_DiscordShowElapsed_Title => ResourceManager.GetString("Menu.Mocktail.DiscordShowElapsed.Title", resourceCulture);
-        public static string Menu_Mocktail_DiscordShowElapsed_Description => ResourceManager.GetString("Menu.Mocktail.DiscordShowElapsed.Description", resourceCulture);
-        public static string Menu_Mocktail_DiscordJoin_Title => ResourceManager.GetString("Menu.Mocktail.DiscordJoin.Title", resourceCulture);
-        public static string Menu_Mocktail_DiscordJoin_Description => ResourceManager.GetString("Menu.Mocktail.DiscordJoin.Description", resourceCulture);
         public static string Menu_Mocktail_Fleasion_Title => ResourceManager.GetString("Menu.Mocktail.Fleasion.Title", resourceCulture);
         public static string Menu_Mocktail_Fleasion_Description => ResourceManager.GetString("Menu.Mocktail.Fleasion.Description", resourceCulture);
         public static string Menu_Mocktail_Choice_RobloxDefault => ResourceManager.GetString("Menu.Mocktail.Choice.RobloxDefault", resourceCulture);
@@ -10918,7 +8926,6 @@ namespace Voidstrap.Resources {
         public static string Menu_Mocktail_Choice_DeviceMobile => ResourceManager.GetString("Menu.Mocktail.Choice.DeviceMobile", resourceCulture);
         public static string Menu_Mocktail_Choice_DeviceConsole => ResourceManager.GetString("Menu.Mocktail.Choice.DeviceConsole", resourceCulture);
         public static string Menu_Mocktail_Choice_Immediate => ResourceManager.GetString("Menu.Mocktail.Choice.Immediate", resourceCulture);
-        public static string Installer_Linux_Runtime_MocktailHint => ResourceManager.GetString("Installer.Linux.Runtime.MocktailHint", resourceCulture);
         public static string Installer_Install_LocationFailed => ResourceManager.GetString("Installer.Install.LocationFailed", resourceCulture);
         public static string Installer_Linux_InstallingMocktail => ResourceManager.GetString("Installer.Linux.InstallingMocktail", resourceCulture);
         public static string Installer_Linux_InstallingSober => ResourceManager.GetString("Installer.Linux.InstallingSober", resourceCulture);

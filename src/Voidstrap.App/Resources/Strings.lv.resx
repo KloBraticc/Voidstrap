@@ -125,17 +125,8 @@
 
 Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, lai pabeigtu tīrīšanu, laiRoblox turpinātu darboties kā parasti.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap nevarēja automātiski atjaunināt uz versiju {0}. Lūdzu, atjauniniet to manuāli, lejupielādējot un palaižot to no vietnes.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox pašlaik darbojas, un, palaižot citu gadījumu, tas tiks aizvērts. Vai tiešām vēlaties turpināt palaišanu?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Iespējams,Roblox pašlaik nedarbojas. Plašāku informāciju skatiet {0} .</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Nevarēja izveidot savienojumu, kas, iespējams, norāda uz sliktu interneta savienojumu vai ugunsmūra bloku. Ja savienojums ir kārtībā, lūdzu, pārliecinieties, vai jūsu pretvīruss nebloķē Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Pirms atinstalēšanas vispirms jāinstalē Voidstrap .</value>
@@ -152,21 +143,9 @@ Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, 
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Savienojuma izveide ar Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>{product}instalēšana...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Notiek WebView2instalēšana, lūdzu, uzgaidiet...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Startējot {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>{product}jaunināšana...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Jaunākā Voidstrapiegūšana...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Gaidām citus gadījumus...</value>
@@ -186,14 +165,8 @@ Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, 
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Tukšs</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Palaist uz noteiktu spēli</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>Spēles ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Automātiski aizveriet, kad spēle tiek aizvērta</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Vienkārši</value>
@@ -218,9 +191,6 @@ Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, 
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} versija {1} vairs netiek atbalstīta</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} versija {1} nav atpazīta</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} nevar būt {1}bērns</value>
@@ -337,9 +307,6 @@ Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, 
     <value>Neizdevās iestatīt pielāgotu sāknēšanas programmu: {0}.
  pēc noklusējuma ir Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Nav atlasīts neviens pielāgots motīvs.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Pārdēvēt</value>
   </data>
@@ -399,9 +366,6 @@ Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, 
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Atveriet žurnāla failu</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Dažādi</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Vārds</value>
   </data>
@@ -448,10 +412,6 @@ Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, 
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Atrašanās vieta</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Atrašanās vieta: {0}
-Noklikšķiniet, lai iegūtu vairāk informācijas</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Savienots ar publisko serveri</value>
   </data>
@@ -467,23 +427,11 @@ Noklikšķiniet, lai iegūtu vairāk informācijas</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Vieta {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Novietojiet {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} serveri skenēti</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Atsvaidzināt</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Ielādējiet vairāk serveru</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Slēpt pilnus serverus</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Meklēt pilsētu, valsti vai servera ID</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Lielākā daļa spēlētāju</value>
@@ -496,9 +444,6 @@ Noklikšķiniet, lai iegūtu vairāk informācijas</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Pievienojieties</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Pašreizējais</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Notiek publisko serveru ielāde</value>
@@ -524,29 +469,8 @@ Noklikšķiniet, lai iegūtu vairāk informācijas</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} atskaņotāji</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Nezināms</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Labākā spēle</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Labākā spēle</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Bloķēts</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Par {0} ms no jums</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Līdz šim atrodas {0} serveri</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} no {1} serveriem atrodas</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Pāriet uz {0}</value>
@@ -590,9 +514,6 @@ Noklikšķiniet, lai iegūtu vairāk informācijas</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Jūs esat šeit</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Spēļu pārlūks</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Turpināt</value>
   </data>
@@ -601,9 +522,6 @@ Noklikšķiniet, lai iegūtu vairāk informācijas</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Meklēt</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Meklēt Roblox spēles</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Spēļu ielāde</value>
@@ -614,20 +532,11 @@ Noklikšķiniet, lai iegūtu vairāk informācijas</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Nav saglabāta neviena iecienītākā spēle</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Meklējiet Roblox spēli pēc nosaukuma</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>{0}nav atrasta neviena spēle</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Nevarēja ielādēt spēles</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} spēlē</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Pievienojieties</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Pievienojiet Fast Flag</value>
@@ -856,17 +765,11 @@ Vai vēlaties jaunināt savu pašlaik instalēto versiju?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap jau darbojas</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Varat padarīt to citādāku, retro vai pat līdzīgu Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Konfigurējiet citas dažādas pielāgojamas opcijas.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Pielāgošana</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Jābūt vairāku izmēru .ico failam ar izmēriem no 16 pikseļiem līdz 128 pikseļiem. Lai to izmantotu, iestatiet ikonu kā “Pielāgots”.</value>
@@ -891,12 +794,6 @@ Vai vēlaties jaunināt savu pašlaik instalēto versiju?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Ikona</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Priekšskatījums</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Izvēlieties, kā tam vajadzētu izskatīties. Tumšais motīvs neattiecas uz Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Stils</value>
@@ -925,9 +822,6 @@ Vai vēlaties jaunināt savu pašlaik instalēto versiju?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Piespiedu Roblox pārinstalēšana</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Pievienot jaunu</value>
   </data>
@@ -936,13 +830,6 @@ Vai vēlaties jaunināt savu pašlaik instalēto versiju?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Atpakaļ</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>To ļaunprātīga izmantošana var izraisīt nestabilitāti vai negaidītas lietas.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Lietojiet piesardzīgi.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Dažiem karodziņiem, kurus mēģināt importēt, jau ir iestatītas vērtības. Vai vēlaties pārrakstīt to pašreizējās vērtības ar tām, kas definētas importēšanā?
@@ -954,14 +841,8 @@ Ir {0} pretrunīgas karoga definīcijas:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Dzēst atlasīto</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Pārvaldiet savu Fast Flags. Veiciet dubultklikšķi uz kolonnas, lai rediģētu.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Eksportējiet JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Ieraksts{0}nav derīgs, jo nosaukumā var būt tikai burti, cipari un pasvītras</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Ievadītais JSON , šķiet, nav derīgs. Lūdzu, vēlreiz pārbaudiet to un mēģiniet vēlreiz.
@@ -970,25 +851,14 @@ Vairāk informācijas:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Ieraksts '{0}' nav derīgs, jo nosaukumam jāsākas ar FFlag, DFInt utt.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Kopēts starpliktuvē.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Šķiet, ka jūs importējat ļoti lielu konfigurāciju. Jums vajadzētu importēt tikai tās konfigurācijas, kuras jūs pilnībā saprotat. NEDRĪKST akli ielīmēt citu cilvēku izveidotās konfigurācijās. Ja turpināsit, visticamāk, radīsies stabilitātes problēmas un negaidītas izmaiņas.
-
-Vai tiešām vēlaties turpināt?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Meklēt</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Rādīt iepriekš iestatītos karogus</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag redaktors</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Ejiet atpakaļ</value>
@@ -1007,46 +877,11 @@ NELIETOJIET šo, lai importētu lielus citu personu izveidotus “karogu sarakst
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Kontrolējiet, kā tiek konfigurēti konkrēti Roblox dzinēja parametri un funkcijas.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Pārvaldiet savu Fast Flags. Lietojiet piesardzīgi.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Uzziniet vairāk par Fast Flags, ko šie sākotnējie iestatījumi dara un kā tos izmantot.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D ekskluzīvs pilnekrāna režīms, izmantojot Alt+Enter, ir iespējots pēc noklusējuma.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Vēlamā evakuācijas izvēlnes versija</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox samazina jūsu renderēšanas kvalitāti atkarībā no tā, kā jūsu displejs ir mērogots Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Saglabājiet renderēšanas kvalitāti, izmantojot displeja mērogošanu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Ja vēlaties izmantot Robloxsākotnējo kadru nomaiņas ātruma atbloķētāju, iestatiet uz 0 noklusējuma vērtībām.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Kadru ierobežojums</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Pārslēgts ar [īsinājumtaustiņiem]({0}). Ievadiet tās grupas ID, kurā atrodaties.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>GUI slēpšana</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Izvēlētais būs piespiedu kārtā iespējots visās spēlēs. [Uzmanieties, var rasties apgaismojuma problēmas!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Vēlamā apgaismojuma tehnoloģija</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Renderēšanas režīms</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Izvēloties “Nē”, šis brīdinājums tiks ignorēts un tiks turpināta inst
     <value>Skatiet informāciju par modifikāciju pārvaldību un izveidi.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Izvēlieties fontu...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Fonta lielumu var pielāgot cilnē Dzinēja iestatījumi.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Izvēlētais fails, šķiet, nav derīgs fonta fails.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Noņemiet lietoto fontu</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Izmantojiet pielāgotu fontu</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Šeit pārvaldiet pielāgotos Roblox modifikācijas.</value>
   </data>
@@ -1249,26 +1069,11 @@ Daži teksti var netikt tulkoti vēlamajā valodā.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Tulkojiet visu Voidstrap interfeisu jebkurā valodā. Vispirms tiek izmantoti vietējie tulkojumi, bet pārējais teksts tiek tulkots tiešsaistē.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Automātiskā tulkošana Discord RPC</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Automātiski tulkot Discord Rich Presence tekstu, izmantojot atlasīto valodu.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Atļaut izmantot neatbalstītas Roblox valodas</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Attiecas tikai uz spēlēm, kas palaistas no Roblox vietnes.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + jauna lietotāja saskarne)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Renderēšana un grafika</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Lietotāja interfeiss un izkārtojums</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Atļaut Voidstrap pārvaldīt Fast Flags</value>
@@ -1278,15 +1083,6 @@ Daži teksti var netikt tulkoti vēlamajā valodā.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Anti-aliasing kvalitāte (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Atspējot pēcapstrādes efektus</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Atspējot pilnekrāna virsrakstjoslu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Pārtrauc tās rādīšanu ikreiz, kad pārvietojat peli uz ekrāna augšdaļu.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Tekstūras kvalitāte</value>
@@ -1303,41 +1099,12 @@ Daži teksti var netikt tulkoti vēlamajā valodā.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>3. līmenis (augstākais)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Atspējot atskaņotāja ēnas</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Fonta lielums</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Noklusējuma vērtība ir 1. Pielāgojiet, ja izmantojat pielāgotu fontu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Atspējot reljefa faktūras</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Atspējot zāles kustību</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap nevar lejupielādēt Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>PašlaikRoblox nevar lejupielādēt. Lai iegūtu papildinformāciju, lūdzu, izlasiet šo palīdzības lapu: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Importēt no faila</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT un Markdown faili</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Ieraksts “{0}” nav derīgs, jo vērtībai ir jābūt Būla vērtībai (vai nu “True” vai “False”).</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Ieraksts “{0}” nav derīgs, jo vērtībai ir jābūt skaitlim</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Šai palaišanai žurnāla fails netiks ierakstīts, jo Voidstrap nevar rakstīt mapē, kas atrodas{0}</value>
@@ -1350,9 +1117,6 @@ Daži teksti var netikt tulkoti vēlamajā valodā.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Sistēmas noklusējums</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Ieraksts{0}nav derīgs, jo vietas filtrs nav pareizi formatēts.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap uzstādītājs</value>
@@ -1378,12 +1142,6 @@ Daži teksti var netikt tulkoti vēlamajā valodā.</value>
 
 Šis instalēšanas process būs ātrs un vienkāršs, un pēc instalēšanas varēsiet konfigurēt jebkuru no Voidstrapiestatījumiem.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Lūdzu, noklikšķiniet uz "Tālāk", lai turpinātu.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Jūs mēģināt instalēt Voidstrapversiju {0} , taču jaunākā pieejamā versija ir {1}. Vai vēlaties to lejupielādēt?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Izvēlieties, kur instalēt</value>
@@ -1444,18 +1202,6 @@ Viss, kas ir bloķēts vai tiek lietots, tiks automātiski iztīrīts, tiklīdz 
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Palaidiet Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Konfigurēt iestatījumus</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Vai radās problēma?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Skatiet Wiki, lai saņemtu palīdzību</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Pašlaik jums nav instalēts WebView2 izpildlaiks. Dažas Roblox funkcijas bez tā nedarbosies pareizi, piemēram, darbvirsmas lietotne. Vai vēlaties to lejupielādēt tagad?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap nevarēja izveidot saīsnes darbvirsmai un izvēlnei Sākt. Mēģiniet tos izveidot vēlāk, izmantojot iestatījumus.</value>
   </data>
@@ -1464,9 +1210,6 @@ Viss, kas ir bloķēts vai tiek lietots, tiks automātiski iztīrīts, tiklīdz 
 
 Ja nē, lūdzu, ziņojiet par šo izņēmumu šīs dakšas uzturētājiem. NEziņojiet par toVoidstrap GitHub problēmām, jo šī ir neoficiāla versija.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Tie ir vispārīgi īsinājumtaustiņi, kas atver vairāku izvēļu palaišanas izvēlni. Vēlāk iestatījumos var izveidot īsceļus konkrētām funkcijām.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Konfigurējiet, kā Voidstrap var viegli palaist.</value>
@@ -1508,9 +1251,6 @@ Ja nē, lūdzu, ziņojiet par šo izņēmumu šīs dakšas uzturētājiem. NEzi�
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Tulkotāji</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Jums ir nesaglabātas izmaiņas. Vai tiešām vēlaties aizvērt, nesaglabājot?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Jūsu palaistā Voidstrap versija ir vecāka par pašlaik instalēto versiju.
 var rasties problēmas, un jūsu iestatījumi var tikt mainīti. Ieteicama atkārtota instalēšana.
@@ -1518,14 +1258,6 @@ Vai tiešām vēlaties turpināt?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox neizdevās palaist.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox ir avarējis.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Lai iegūtu informāciju par to, kāpēc tas varētu notikt un kā to var atrisināt, lūdzu, izlasiet [šo palīdzības rakstu]({0}).
-
-Pārbaudiet, vai Roblox darbojas ar [oriģinālo palaidēju] ({1}). Ja tā nav, tā nav Voidstrap problēma. Ja tā ir, skatiet palīdzības rakstu.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Nevarēja ielādēt datus tīkla kļūdas dēļ.</value>
@@ -1536,39 +1268,17 @@ Pārbaudiet, vai Roblox darbojas ar [oriģinālo palaidēju] ({1}). Ja tā nav, 
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap atbalstītāji</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Tie ir cilvēki, kuri ir atbalstījuši Voidstrap , izmantojot Ko-fi. Milzīgs paldies visiem šeit esošajiem!
-Katrs cilvēks šeit tiek sarindots pēc viņu vispārējās apņemšanās.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Jūsu iestatījumus nevarēja ielādēt. Tie ir atiestatīti uz noklusējuma konfigurāciju.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Jūsu Fast Flags nevarēja ielādēt. Tie ir atiestatīti uz noklusējuma konfigurāciju.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Spēļu vēsture</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Pievienojieties vēlreiz</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Jūsu pašreizējā spēle netiks rādīta jūsu Discord klātbūtnē, jo, ielādējot spēles informāciju, radās kļūda.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Jūsu pēdējo 5 dienu spēļu vēsture. Daži serveri var vairs nebūt pieejami.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Servera atrašanās vietu nevarēja vaicāt. Iespējams, jūs pārāk ātri pievienojaties spēlēm.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Lūdzu, vēlāk mēģiniet vēlreiz.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Šajā palaišanas laikā Roblox netiks pārbaudīts, vai nav jauninājumu, un modifikāciju izmaiņas netiks piemērotas.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Tā kā Roblox ir jāinstalē vai jājaunina, Voidstrap nevar turpināt.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap šajā vietā ir instalēts iepriekš un joprojām atrodas, taču instalētājs nevar pārrakstīt veco izpildāmo failu. 
@@ -1611,24 +1321,6 @@ Lūdzu, manuāli izdzēsiet Voidstrap.exe no instalēšanas vietas vai mēģinie
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap nevar rakstīt Windows reģistrā. Iespējams, ka pretvīruss traucē un rada problēmas. Lūdzu, pārbaudiet, vai nav nekā, kas ierobežotuVoidstrap darbību.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Ikmēneša</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Vienreizējs</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Konfigurējiet opcijas, kas saistītas ar pašu Voidstrapuzvedību.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Iespējot analītikas sūtīšanu uz Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Tas ir anonīms un nekas ļauns, apsoli. Lai iegūtu ieskatu par to, ko Voidstrap vāc un kāpēc, skatiet Voidstrap [konfidencialitātes politiku] ({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analytics</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Atiestatiet visu uz noklusējuma iestatījumiem</value>
   </data>
@@ -1653,10 +1345,6 @@ Vai vēlaties iespējot testa režīmu?</value>
     <value>Instalējiet</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Pievienojieties mūsu nesaskaņu serverim</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Ikonas</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Vai vēlaties iespējot testa režīmu?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag dublējumkopijas</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Saglabājiet un ielādējiet ātras karodziņu dublējumkopijas.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag redaktors</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Saglabājiet pašreizējos karogus</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag dublējumkopijas</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Ielādēt</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox jaunināšanas atcelšana.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade atbalsts</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Lai nodrošinātu optimālu veiktspēju, ir nepieciešama atbalstīta grafikas karte.
-Šī funkcija ir būtiska, lai ēnotāji darbotos pareizi.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kanāls</value>
@@ -1707,12 +1373,6 @@ Vai vēlaties iespējot testa režīmu?</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Pielāgots</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap mēģināja jaunināt Roblox , bet nevarēja, jo Roblox faili joprojām tiek izmantoti.
-
-Lūdzu, aizveriet visas lietojumprogrammas, kas, iespējams, izmanto Roblox failus, un palaidiet no jauna.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip arhīvs</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Lūdzu, aizveriet visas lietojumprogrammas, kas, iespējams, izmanto Roblox fail
     <value>Eksportēt</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Eksportēt diagnostikas datus</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Apkopojiet informāciju, ko var augšupielādēt tiešsaistē, lai novērstu radušās problēmas.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap konfigurācija</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Visi Voidstrap baļķi</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Iespējams, ka kaut kas neļauj Voidstrap izveidot savienojumu ar internetu.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Savienojumam iestājās noildze, kas varētu liecināt par sliktu interneta savienojumu vai ugunsmūra bloķēšanu.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Mainiet Roblox un Voidstrapizvietošanas un instalēšanas iestatījumus.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Kanāls</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Izvēlieties izvietošanas kanālu. Nemainieties, ja nezināt, ko darāt.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Versija</value>
@@ -1756,146 +1390,14 @@ Lūdzu, aizveriet visas lietojumprogrammas, kas, iespējams, izmanto Roblox fail
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox jauninājumi</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Ja Roblox klients ir atspējots, tas netiks jaunināts uz jaunāku versiju.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Notiek lejupielāde</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Bootstrapper lejupielādes statuss</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Mainiet lejupielādes virkni. {0} ir pakotnes nosaukums, {1} ir lejupielādēto pakotņu lielums un {2} ir pakotņu kopējais lielums.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Atspējot Roblox telemetriju</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Ņemiet vērā, ka tas atspējo tikai daļu Roblox telemetrijas.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Iepriekšēja ielāde</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Iepriekš ielādē lielāko daļu tekstūru un fontu (brīdinājums: var palielināties ielādes laiks!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Slāņains apģērbs</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Neļaujiet daudzslāņu apģērbam parādīties citu spēlētāju iemiesojumos.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Aktivizē roblox agrīnās piekļuves DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetrija</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Iepriekšēja ielāde</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Slāņains</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Ja tas ir atspējots, Roblox izmantos veco augšējo joslu.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Notīrīt pašreizējos FF atzīmes</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Šis kanāls ir novecojis un, visticamāk, vairs netiks atjaunināts. Lūdzu, izmantojiet citu kanālu.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Kanāls, kuru pašlaik izmantojat ({0}), ir novecojis, un šķiet, ka tas vairs nesaņem atjauninājumus.\n
-Vai vēlaties pārslēgties uz noklusējuma kanālu ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Automātiska kanāla maiņas darbība</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox vai Voidstrap var mēģināt mainīt vēlamo kanālu.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Mainīt automātiski</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Vienmēr steidzīgi</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Nekad nemainiet</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Atkļūdošana</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox izvēlne</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Debloat Roblox izvēlne ar pielāgotiem slēdžiem</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Izvietošana</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR slēdzis</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Atsauksmju poga</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Valodas atlasītājs</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Haptikas poga</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Rāmja vāciņš</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Tērzēšanas tulkošana</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Ļauj atspējot VR režīma pārslēgšanu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Paslēpj pogu atsauksmju iesniegšanai par tulkojuma kvalitāti.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Atspējo taustes atgriezeniskās saites funkcijas, piemēram, kontrolieru vibrācijas.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox mēģina iestatīt jūsu kanālu uz {0}, taču jūsu pašreizējais vēlamais kanāls ir {1}.
-
-Vai vēlaties pārslēgt vēlamo kanālu uz {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>No izvēlnes noņem FPS sākotnējos iestatījumus.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Ļauj spēlētājiem atspējot interfeisa tulkošanu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Atspējo tērzēšanas ziņojumu automātisko tulkošanu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Karoga valsts</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Rādīt norādīto karodziņu vērtības izpildlaikā. Katrs karogs ir atdalīts ar komatu.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studija</value>
@@ -1921,20 +1423,8 @@ Vai vēlaties pārslēgt vēlamo kanālu uz {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Laiks</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Versijas hash</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Piespiediet Voidstrap lejupielādēt versiju no noteikta hash. Lūdzu, nemainiet, ja jums nav ne jausmas, ko tas dara.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Saglabāt un palaist</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Ping sadalījums</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Nosūta detalizētu ping informāciju uz Roblox konsoli.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Palaišana neizdevās, jo trūkst klienta.
@@ -1943,26 +1433,8 @@ Lūdzu, iespējojiet Roblox jauninājumus.</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Spēlētāju žurnāli</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Norādītais kanāls neeksistē vai ir privāts</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Kanāls, kuru pašlaik izmantojat ({0}), tagad ir ierobežots publiskai lietošanai. Tagad būsit noklusējuma kanālā ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Notiek jaunākās izvietošanas informācijas iegūšana. Lūdzu, uzgaidiet...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Ziņa</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Ziņojumu žurnāli</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Parāda spēlētāju nesen nosūtītos ziņojumus.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Bloxshade atbalsts ir nepieciešams ēnotājiem.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Paldies, ka izmantojāt Bloxshade ar Voidstrap</value>
@@ -1991,12 +1463,6 @@ Lūdzu, iespējojiet Roblox jauninājumus.</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Jaunākie atjauninājumi un paziņojumi</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Notiek ziņu ielāde...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Ziņu detaļas</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Lūdzu, iespējojiet Roblox jauninājumus.</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Atspējots</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Izmantot Sober noklusējuma iestatījumu atstāj iestatījumu Sober kontrolē. Noņemot ignorēšanu, tiek atjaunota Voidstrap dublētā vērtība.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Pabeidziet Soberpirmo palaišanu pirms ignorēšanas iestatīšanas, pēc tam aizveriet Soberpirms to maiņas. Saglabātās izmaiņas tiks piemērotas nākamajā Soberstartēšanas reizē.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesija un darbība</value>
@@ -2038,18 +1498,6 @@ Lūdzu, iespējojiet Roblox jauninājumus.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Sober tiek aizvērts pēc pieredzes atstāšanas.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Ļauj Sober publicēt spēļu aktivitātes, izmantojot Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord pievienošanās poga</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Ļauj Sober iekļaut Discord Rich Presencepievienošanās pogu.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode integrācija</value>
@@ -2083,12 +1531,6 @@ Lūdzu, iespējojiet Roblox jauninājumus.</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Performance</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Servera atrašanās vietas indikators</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Rāda Soberservera atrašanās vietas indikatoru atskaņošanas laikā.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Pieskāriena režīms</value>
@@ -2171,9 +1613,6 @@ Lūdzu, iespējojiet Roblox jauninājumus.</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Noņemiet fonu</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Izvēlieties katrā Voidstrap logā izmantoto motīvu.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Pielāgot</value>
   </data>
@@ -2253,9 +1692,6 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Atjaunot</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Atsvaidzināt</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Notiek Windows tīkla adapteru lasīšana...</value>
   </data>
@@ -2312,9 +1748,6 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Izmantojiet derīgu saīsnes nosaukumu bez slīpsvītrām vai rezervētu failu nosaukumiem.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Saīsne ar šādu nosaukumu jau pastāv. Izvēlieties citu nosaukumu.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Izvēlieties saīsnes ikonu</value>
@@ -2576,7 +2009,6 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Karoga faila lielums nav derīgs</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Karoga fails mainījās, kamēr tas tika lasīts</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Karoga ievade ir pārāk liela</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Eksportēti {flags.Count} karodziņi uz {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Eksportēšana pabeigta</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Eksportējot karogus, radās kļūda:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Eksportēšanas kļūda</value></data>
@@ -2655,12 +2087,6 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Nezināms</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Tiešsaistē</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Bezsaistē</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Pārbaudīts: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Spēle</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Apakšvieta</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Atrodiet citas vietas šajā pieredzē.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Ielādēt apakšvietas</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Veidotājam ir jāatļauj tiešās pievienošanās. Dažām apakšvietām ir nepieciešama spēles teleportācija.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Ievadiet spēles ID, lai automātiski ielādētu tās apakšvietas.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Atkārtoti atveriet šo cilni, lai mēģinātu vēlreiz.</value></data>
@@ -2825,12 +2250,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Zem lapas</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz virtuālais displejs</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Atspoguļo galveno ekrānu, kamēr Roblox darbojas, un atjauno to, kad Roblox aizveras. Fiziskais ekrāns saglabā savu atsvaidzināšanas ierobežojumu.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Dzimtā valoda</value>
   </data>
@@ -2872,15 +2291,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Uz priekšu</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>MĀJAS</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>BIBLIOTĒKA</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>JAUNUMI</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Pārbaudiet atjauninājumus</value>
@@ -2998,9 +2408,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Atlasiet, kam jāsāk Saglabāšana un palaišana.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Pāriet uz jebkuru lapu vai iestatījumu.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Meklēt lapas un iestatījumus</value>
@@ -3431,9 +2838,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Ielādēt vairāk</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Atgriezties pie mod pakotnēm</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>autors</value>
   </data>
@@ -3445,9 +2849,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Pieteikties My Mods</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Piesakieties Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Piesakieties Fleasion</value>
@@ -3470,14 +2871,8 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Mani modi</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Pievienojiet mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Atsvaidziniet sarakstu</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Atveriet mod bibliotēkas mapi</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Meklēt modifikācijas...</value>
@@ -3485,23 +2880,14 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Pievienot mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Vairāk mod darbību</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Atveriet bibliotēku</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>VAI</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Velciet mod, lai mainītu lietošanas secību</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Iespējot vai atspējot šo modi</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Skatīt šo mod pakotni</value>
@@ -3557,9 +2943,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Displejs</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Ekrāna krāsa</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Piesātinājums</value>
   </data>
@@ -3574,9 +2957,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Negatīvs ir vēsāks, pozitīvais ir siltāks.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Izlīdzināšana un rāmji</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Malu nogludināšana</value>
@@ -3617,15 +2997,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Pārkrāso ekrānu, lai krāsas būtu vieglāk atšķirt</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopija (sarkana/zaļa)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopija (sarkana/zaļa)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopija (zila/dzeltena)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Spēks</value>
   </data>
@@ -3634,9 +3005,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Parāda, kādu krāsu neredzīgie cilvēki redz, nevis labo.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Spēļu rīkos</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Pulkstenis</value>
@@ -3968,12 +3336,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Tīrs</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Resursu vadīklas</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Droša plānošana un atmiņas vadīklas Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU ierobežojums</value>
   </data>
@@ -3985,12 +3347,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Piešķiriet Roblox prioritāti fokusa laikā</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Fona resursu izmantošana</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Turiet Roblox un Voidstrap vieglākus, kad tie nav aktīvi</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Samaziniet resursus, kad Roblox ir nefokusēts</value>
@@ -4111,12 +3467,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Kā Roblox spēles logs aizpilda jūsu ekrānu</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Pārklājumi ir paslēpti ekskluzīvajā pilnekrāna režīmā</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Jūsu Windows peles kursors un katrs pārklājums ir paslēpts</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Nepieciešams XWayland uz Linux</value>
@@ -4289,12 +3639,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Pievienot Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Konta pārslēdzējs</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Izveidojiet, dublējiet un pārslēdziet Roblox kontus.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Skatiet spēles, kuras nesen spēlējāt.</value>
   </data>
@@ -4345,9 +3689,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Pievienojoties spēlei no pārlūkprogrammas, Roblox tiek atvērts tieši, un, palaižot spēli no Voidstrap , tas tiek aizvērts, tiklīdz Roblox tiek palaists. Pārklājumi un visas citas spēles Voidstrap funkcijas pārstāj darboties.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Displejs un izšķirtspēja</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Identificēt</value>
@@ -4736,9 +4077,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Atjaunojiet visas preferences uz noklusējuma iestatījumiem.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Iestatījumu fails</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Bloķēt iestatījumu failu</value>
   </data>
@@ -4903,30 +4241,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Jaunākās Roblox ziņas</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Skatiet katru Roblox paziņojumu</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Izpētiet visus jaunumus</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Jaunums katalogā</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Skatiet katru jauno preci Roblox katalogā</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Skatīt vairāk</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Notiek jaunu kataloga vienumu ielāde...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Pašlaik nav jaunu kataloga vienumu.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Ierobežots</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Turpināt atskaņošanu</value>
@@ -5141,48 +4455,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Vieta</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox konta pārslēdzējs</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Pierakstījies kā</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Pievienojiet šo kontu</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Izrakstīties</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Meklējiet saglabātos kontus pēc vārda, piezīmes vai lietotāja ID</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Importēt, izmantojot sīkfailu</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Importējiet kontu no tā .ROBLOSECURITY sīkfaila</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Ielīmējiet pilnu .ROBLOSECURITY vērtību, ielīmējiet tikai jums piederošos sīkfailus.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|BRĪDINĀJUMS: NEKOPALĪTIES ŠO...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>PAŠREIZĒJĀ</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Pievienojiet piezīmi</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Slēdzis</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Kopēt lietotāja ID</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Noņemiet saglabāto kontu</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Atveriet redaktoru</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Rediģēt citā programmā. Saglabājot tur, šis logs tiek atjaunināts.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Palaišanas programma</value>
   </data>
@@ -5501,17 +4770,11 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>VĒRTĒJUMS</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Žanrs</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Maksimāli spēlētāji</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Apmeklējumi</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Izveidots</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Atjaunināts</value>
@@ -5584,9 +4847,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Palaidiet spēli tūlīt vai izveidojiet atkārtoti lietojamu darbvirsmas saīsni</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Galamērķis</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Izmantojiet Roblox spēles URLvietas ID.</value>
@@ -5819,9 +5079,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Meklēt pēc spēles nosaukuma, veidotāja vai vietas ID...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Lejupielādes</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Uzstādīts</value>
   </data>
@@ -5846,9 +5103,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Papildinājumi</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, atveriet paplašinājumos</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, atveriet paplašinājumos</value>
   </data>
@@ -5866,33 +5120,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Pārbaudiet failus</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Mani sākotnējie iestatījumi</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Importējiet sākotnējo iestatījumu</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Eksportējiet šo sākotnējo iestatījumu</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Importējiet ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Dzēst atlasīto sākotnējo iestatījumu</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Nosauciet šo izskatu, lai to saglabātu</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Izslēdziet visu</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Vienkārša, bet moderna Corestrap dakša.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Paldies, Ērik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Galvenie līdzstrādnieki</value>
@@ -6113,13 +5340,7 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Aktīvs</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Servera izmērs</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>Tērzēšana</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
     <value>Tērzēšana</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
@@ -6133,9 +5354,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Šeit tiks parādīti jauni Voidstrap atjauninājumi un paziņojumi</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Lasīt vairāk</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Agrāk</value>
@@ -6290,15 +5508,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Melnraksts</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Papildu lapas sānjoslā sagrupētas sadaļā Vairāk.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Spēles iestatījumos rediģējiet Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Lasiet Voidstrap ziņas, atjauninājumus un foruma ziņas.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Sniedz informāciju par FFlags funkcijām.</value>
   </data>
@@ -6319,9 +5528,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Izlaidumi, avots un problēmas.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Ziņojums par dublēšanu</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Pieteikties no</value>
@@ -6358,15 +5564,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Lejupielādēt CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Kārtot:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Filtrs:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Pa kreisi:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Meklēšanas pieredze</value>
@@ -6685,9 +5882,6 @@ Kļūda: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Tiešā ekrāna vilkšanas režīms</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Velciet jebkuru pārklājuma karti tieši pa spēles logu. Nospiediet Esc vai noklikšķiniet uz Gatavs, kad esat pabeidzis.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Magnētiskais fiksators</value>
   </data>
@@ -6760,9 +5954,6 @@ Kļūda: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Krusts</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Doka paneļi</value>
   </data>
@@ -6795,9 +5986,6 @@ Kļūda: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Dock ekrāna mala</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Izvēlieties, vai sesijas doks slīd no spēles apakšas vai augšdaļas.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Apakšā</value>
@@ -6841,9 +6029,6 @@ Kļūda: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Centra sprauga</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Tīklenes krāsa</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Horizontālā centra nobīde</value>
   </data>
@@ -6852,18 +6037,6 @@ Kļūda: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Nesenais Crosshair</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Rādīt Frame Generation HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Parāda reāllaika FPS, ģenerētos kadrus un dzinēja telemetriju spēlē.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Izmantojiet pielāgotu HUD pozīciju</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Ļauj novietot Frame Generation telemetrijas lodziņu jebkurā ekrānā.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Pārvaldiet saglabātās pozīcijas un piespraudes stāvokļus katram rīka logam, kas atvērts no sesijas dokstacijas.</value>
@@ -7231,9 +6404,6 @@ Kļūda: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Pielāgota tastatūra WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Atlasiet pielāgotu .wav audio failu taustiņu klikšķiem</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Tastatūras skaņas skaļums</value>
   </data>
@@ -7254,9 +6424,6 @@ Kļūda: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Pielāgota pele WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Atlasiet pielāgotu .wav audio failu peles klikšķiem</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Peles skaņas skaļums</value>
@@ -7291,12 +6458,6 @@ Kļūda: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Izveidojiet, pielāgojiet un rediģējiet pielāgotus motīvus taustiņsitienu pārklājumam.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Tēma un izskats</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Displeja un skaņas opcijas</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Jauna taustiņsitienu tēma</value>
   </data>
@@ -7305,81 +6466,6 @@ Kļūda: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Motīvu vadīklas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Neapstrādāts JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Uzklājiet Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Krāsas un otas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Taustiņu fons (noklusējums)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Taustiņu fons (nospiests)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Atslēgas teksta krāsa (noklusējums)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Atslēgas teksta krāsa (nospiesta)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS skaitītāja krāsa (noklusējums)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS skaitītāja krāsa (nospiesta)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Taustiņu apmales krāsa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Mirdzums/akcenta krāsa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Ģeometrija un spīdums</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Ģeometrija</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Robežas biezums</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Stūra rādiuss</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Mirdzuma rādiuss</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Mirdzuma necaurredzamība</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Efekti un tipogrāfija</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Fona stikls/akrils</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Nospiediet Skvoša skalu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Fontu saime</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Fonta svars</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Interaktīvs tiešraides priekšskatījums</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Noklikšķiniet uz jebkura taustiņa vai izmantojiet Test Sequence, lai priekšskatītu animācijas un skaņu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Testa secība</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Atgriezties</value>
@@ -7392,9 +6478,6 @@ Kļūda: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Izmantojiet sistēmas akcentu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>AKCENTS</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Motīva nosaukuma lauks nedrīkst būt tukšs.</value>
@@ -7423,23 +6506,8 @@ Kļūda: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Motīvs ar šādu nosaukumu jau pastāv, vai arī nosaukums nav derīgs.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Pielāgoti attēli</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Taustiņu fona attēls</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Nospiestā taustiņa attēls</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Attēla izstiepšana</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Attēla necaurredzamība</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Formāta kods</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Pievienot attēla failu</value>
@@ -7447,59 +6515,14 @@ Kļūda: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Atveriet mapi</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Ievietot fragmentu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Skaidrs</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Derīgs JSON kods</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Sintakses kļūda</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Tēmas kods</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Taustiņu vāciņu pielāgotājs</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Taustiņu vāciņš</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Taustiņu vāciņa attēls</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Nospiests taustiņu vāciņa attēls</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Platums</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Augstums</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Stūra rādiuss</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Pielāgota etiķete</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Paslēpt etiķeti</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Valoda</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Kods veiksmīgi parsēts</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Sintakses kļūda kodā</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Lietot kodu</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 izlaidums!</value>
@@ -7521,42 +6544,6 @@ Kļūda: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Atvērt sadaļā Paplašinājumi</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>RTX grafiskajās kartēs izmanto NVIDIA DLSS. Pirmā lejupielāde ir aptuveni 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Notiek DLSS failu lejupielāde, tas var ilgt kādu minūti...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS ir instalēts. Tas tiek ielādēts nākamajā RiShade startēšanas reizē.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS tika noņemts.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS nevarēja mainīt: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS nepieciešama NVIDIA RTX grafiskā karte.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox izpildlaiks</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Izvēlieties, kā Voidstrap darbojas ar Roblox uz Linux. Jūs varat pārslēgties jebkurā laikā no Roblox versijas izvēlnes.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober un Vinegar (ieteicams)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober atskaņo Roblox Android versiju, un Vinegar darbojas Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary darbojas Roblox un Roblox Studio macOS versijās. Tas ir jauns un joprojām ir eksperimentāls.</value>
@@ -7710,14 +6697,8 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Nevarēja izveidot atbalsta failu: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>PRIVĀTI SERVERI</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Privātie serveri</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Katrs privātais serveris, kas jums pieder vai uz kuru esat uzaicināts, sakārtots pēc spēles.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Notiek jūsu privāto serveru ielāde</value>
@@ -7766,26 +6747,6 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Serveri: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI dziļuma modelis</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Dziļuma modeļa lejupielāde: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Dziļuma modelis ir gatavs. Tas tiek izmantots nākamajā Roblox startēšanas reizē.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Dziļuma modeli nevarēja lejupielādēt: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Vai ieslēgt RiDepth RiShade? Tas ir AI dziļuma modelis, kas paredzēts Roblox, un efekti, kuriem nepieciešams dziļums, piemēram, apkārtējā oklūzija, lauka dziļums un atspulgi, ar to izskatās daudz labāk.
-
-Tā lejupielādē {0} MB. Ja atsakāties, tiek izmantota iebūvētā tāme. Varat to mainīt vēlāk RiShadelapā.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Izmanto RiDepth, lai iegūtu precīzākus dziļuma efektus. Tiek lietots nākamajā Roblox startēšanas reizē.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Skaņa</value>
@@ -7961,9 +6922,6 @@ Tā lejupielādē {0} MB. Ja atsakāties, tiek izmantota iebūvētā tāme. Vara
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studijas spraudņi|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Atgriezties pie spraudņiem</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Atveriet Creator Store</value>
   </data>
@@ -7984,21 +6942,6 @@ Tā lejupielādē {0} MB. Ja atsakāties, tiek izmantota iebūvētā tāme. Vara
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Maksimizēt</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Iepriekš iestatīts</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade sākotnējo iestatījumu mapē nav atrasts neviens priekšiestatījums.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Lietots iepriekš iestatīts.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Iepriekš iestatīts saglabāts. Tas tiek lietots nākamajā RiShade startēšanas reizē.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Šo sākotnējo iestatījumu nevarēja atlasīt.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Konta pārvaldība</value>
@@ -8177,20 +7120,11 @@ Tā lejupielādē {0} MB. Ja atsakāties, tiek izmantota iebūvētā tāme. Vara
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Nav instalēta neviena karte</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Pārklājuma atslēga</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Spēlēšanas laikā atver un aizver ReShade izvēlni. Noklikšķiniet uz lodziņa un pēc tam nospiediet taustiņu.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Nospiediet taustiņu, Esc atceļ</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} jau izmanto cita lietotne.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Saglabāta, ReShade izvēlne tagad tiek atvērta ar {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Publicēt spraudni</value>
@@ -8303,12 +7237,6 @@ Tā lejupielādē {0} MB. Ja atsakāties, tiek izmantota iebūvētā tāme. Vara
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Neizdevās publicēt: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"Apvaldot savu greizsirdību, jūs saprotat, ka kāda cita gaisma neaptumšo jūsējo."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Mijamoto Musaši</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Apmainīt ikonas</value>
   </data>
@@ -8357,35 +7285,11 @@ Tā lejupielādē {0} MB. Ja atsakāties, tiek izmantota iebūvētā tāme. Vara
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Gatavs</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Jūsu grafikas karte ir pārāk vāja, lai RiShade darbotos nevainojami. Vai vēlaties ieslēgt ReShade veiktspējas režīmu? Efekti darbojas ātrāk, un jūs varat to jebkurā laikā izslēgt ReShade pārklājumā.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Pievienojiet AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Ļaujiet jebkurai AI lietotnei, kas atbalsta MCP, to lasīt un rediģēt reāllaikā</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Pievienojiet jebkuru AI lietotni, kas atbalsta MCP, piemēram, Cursor, VS Code, Windsurf vai LM Studio, lai tā varētu lasīt un rediģēt Voidstrap redaktorus reāllaikā.
-
-Pievienojiet šo serveri MCP iestatījumiem savā AI lietotnē:
-
-{0}
-
-Turiet Voidstrap un redaktoru atvērtu, kamēr AI darbojas. Tās izmaiņas uzreiz tiek parādītas priekšskatījumā un tiek ierakstītas diskā tikai tad, kad tas tiek saglabāts.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Pievienojiet jebkuru AI lietotni, kas atbalsta MCP, piemēram, Cursor, VS Code, Windsurf vai LM Studio, lai tā varētu lasīt un rediģēt Voidstrap redaktorus reāllaikā.
-
-Pievienojiet šo serveri MCP iestatījumiem savā AI lietotnē (jau nokopēts jūsu starpliktuvē):
-
-{0}
-
-Turiet Voidstrap un redaktoru atvērtu, kamēr AI darbojas. Tās izmaiņas uzreiz tiek parādītas priekšskatījumā un tiek ierakstītas diskā tikai tad, kad tas tiek saglabāts.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Savienojiet ar {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Izvēlieties, kuru AI lietotni izveidot savienojumu ar Voidstrap</value>
@@ -8598,9 +7502,6 @@ Turiet Voidstrap un redaktoru atvērtu, kamēr AI darbojas. Tās izmaiņas uzrei
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Uzstādīti modi</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Šis modulis ir ieslēgts, bet netika ielādēts. Skatiet tālāk norādītās problēmas.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Pēdējās problēmas</value>
   </data>
@@ -8672,9 +7573,6 @@ Turiet Voidstrap un redaktoru atvērtu, kamēr AI darbojas. Tās izmaiņas uzrei
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Saglabāti {0}/{1} un atkārtoti ielādēti modifikācijas.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Nesaglabātas izmaiņas</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Aktīvās mod rūtis</value>
@@ -8770,9 +7668,6 @@ Turiet Voidstrap un redaktoru atvērtu, kamēr AI darbojas. Tās izmaiņas uzrei
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Neviena modifikācija neatbilst jūsu meklēšanas vaicājumam.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>autors @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Instalējiet</value>
@@ -8939,9 +7834,6 @@ Vai tomēr instalēt?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Vietnes, ar kurām tā sazinās</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Faili</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Ieslēdziet</value>
   </data>
@@ -8957,104 +7849,8 @@ Vai tomēr instalēt?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Izmanto jūsu Roblox kontu (tikai lasāms, nekad neredz jūsu pieteikumvārdu)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap lietotnes kods</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Katrs Voidstrap avota fails</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Pārlūkojiet katru Voidstrap koda mapi un failu. Labojumi tiek saglabāti kā kopija jūsu Voidstrap datu mapē, palaistā lietotne nekad nemainās un nekad neavārē pēc rediģēšanas, un kopijas tiek eksportētas kopā, kad vēlaties tās izveidot.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Meklējiet failu nosaukumus un kodu</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Meklēt</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Pārlūkojiet failus</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Eksportēt visu</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Ierakstiet pilnu avota koku ar saviem labojumiem izvēlētajā mapē</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Saglabāt kopiju</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Atiestatīt uz sākotnējo</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Kreisajā pusē izvēlieties failu, lai to izlasītu</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Šajā būvniecībā nav avotu saraksta, palaidiet pilnu Voidstrap būvējumu un mēģiniet vēlreiz</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Avotu saraksts šajā būvniecībā nav pieejams</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Rediģētā kopija saglabāta</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} faili no Voidstrap koda, {1} rediģētās kopijas saglabātas</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Failu nevarēja nolasīt: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} rakstzīmes{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, oriģināls no šīs konstrukcijas</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, kurā tiek rādīta jūsu rediģētā kopija</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} saglabāts kā rediģēta kopija. Lai izpildītu šīs izmaiņas, ir nepieciešama pārbūve</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Darbojošā lietotne turpina izmantot savu kodu. Eksportējiet visu un izveidojiet eksportēto mapi, lai palaistu rediģēšanu.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Vai atiestatīt {0} atpakaļ uz sākotnējo failu no šīs versijas?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Lai meklētu, ierakstiet vismaz 2 rakstzīmes</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} atbilst {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Meklēšanu nevarēja palaist: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Izvēlieties mapi, kurā eksportēt Voidstrap avotu</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Eksportēti {0} faili uz {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Eksportēti {0} faili. Tagad atvērt mapi?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Avotu nevarēja eksportēt: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Mapi nevarēja atvērt: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Kopiju nevarēja saglabāt: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Lietotnes kods</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Pārlūkojiet un rediģējiet katru Voidstrap avota failu lietotnē</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Šī modifikācija aizstāj failus, kurus aizstāj arī citi iespējotie modi:
@@ -9075,26 +7871,11 @@ Modifikāciju pārklāšanās var likt Roblox izskatīties vai izturēties dīva
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap modifikācijas kods</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Katrs Voidstrap mod fails</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Pārlūkojiet un rediģējiet katra instalētā Voidstrap moda kodu. Saglabātās izmaiņas nekavējoties atkārtoti ielādējiet modi.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} faili visās {1} modifikācijās</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Vēl nav instalēta neviena Voidstrap modifikācija</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Moda kods</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Pārlūkojiet un rediģējiet savu Voidstrap moduļu kodu</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} saglabāts, mods tiek atkārtoti ielādēts tagad</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Fails</value>
@@ -9220,9 +8001,6 @@ Vai atļaut?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Noklikšķiniet uz ātruma mērītāja</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Animēts spīdums</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Izveidot darbvirsmas saīsni</value>
@@ -9238,9 +8016,6 @@ Vai atļaut?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Kopēt spēles saiti</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Saīsne</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Pārvaldīt</value>
@@ -9647,9 +8422,6 @@ Vai atļaut?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Tavā Discord profilā rāda, cik spēlētāju ir tavā serverī.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Aizstāj tekstūras, skaņas, modeļus un citus spēles failus ar saviem.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Importēt ZIP</value>
   </data>
@@ -9658,9 +8430,6 @@ Vai atļaut?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Pievieno modu vai importē tādu, kurā ir mapes content, ExtraContent vai PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Saraksta augšā esošajiem modiem ir prioritāte. Velc modu, lai mainītu secību.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Attiecas uz</value>
@@ -10075,12 +8844,6 @@ Vai instalēt SteamVR tūlīt?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Atskaņot vai pauzēt</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Rādīt spēles jaunumus atverot</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Automātiski atver spēles jaunumu paneli, kad tiek atvērts pārklājums.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Mūzikas sala</value>
   </data>
@@ -10320,9 +9083,6 @@ Vai instalēt SteamVR tūlīt?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Atkārtoti atvērt Voidstrap pēc Roblox aizvēršanas</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Aizverot Roblox, Voidstrap atgriežas sākumlapā, nevis aizveras.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL licence 3.0</value>
@@ -10666,30 +9426,6 @@ Vai instalēt SteamVR tūlīt?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integrācijas</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Nesaskaņu bagāta klātbūtne</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Parādiet savu Roblox darbību programmā Discord. Nekad nepierakstieties pakalpojumā Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Rādīt pieredzes nosaukumu</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Parādiet pašreizējo pieredzi savā statusā.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Rādīt pagājušo laiku</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Parādiet, cik ilgi sesija ir noritējusi.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Pievienošanās poga</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Ļaujiet draugiem pievienoties jūsu pašreizējai pieredzei.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion atbalsts</value>
   </data>
@@ -10788,9 +9524,6 @@ Vai instalēt SteamVR tūlīt?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Tūlītēja</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Palaiž Android Roblox klientu operētājsistēmās Linux x86_64 un ARM64 līdz Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap nevarēja pabeigt instalēšanu šajā vietā.{0}
@@ -11251,11 +9984,6 @@ Piemērs:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade izmanto savu Vulkan ēnotāju konveijeru Mocktail, nemainot Roblox ēnotājus. Sober netiek atbalstīts.
-
-Iespējot RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade palaiž oficiālo ReShade kā pārklājumu virs Roblox. Tas nekad neko neievada Roblox klientā.
 
 Iespējot RiShade?</value>
   </data>
@@ -11868,9 +10596,6 @@ Iespējot RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Atbloķēts {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Un mēs nevaram aizmirst jūsu draugus: tos, kuriem jūs pievienojāties, un tos, kuri pievienojās jums.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>TAVS ROBLOKS</value>
   </data>
@@ -11879,12 +10604,6 @@ Iespējot RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Lolojiet tos. Ballējieties kopā ar viņiem. Pievienojieties viņiem bez brīdinājuma.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>SĀNCENSIS</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Tikai divi draugi piedzīvo izcilu komandas darbu.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Spēlē {0}</value>
@@ -11903,12 +10622,6 @@ Iespējot RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} ziņojumi</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} tērzēšana</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} tērzēšana</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>AVATĀRA STILS</value>

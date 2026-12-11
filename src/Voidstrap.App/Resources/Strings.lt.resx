@@ -125,17 +125,8 @@
 
 Toliau Windows paprašys jūsų patvirtinti sertifikato ištrynimą. Spustelėkite Yes, kad užbaigtumėte valymą ir Roblox toliau veiktų įprastai.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>„Voidstrap“ nepavyko automatiškai atnaujinti į {0} versiją. Atnaujinkite ją rankiniu būdu atsisiųsdami ir paleisdami iš svetainės.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>„Roblox“ šiuo metu paleista, o paleidus kitą serverį jis bus uždarytas. Ar tikrai norite tęsti paleidimą?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>„Roblox“ šiuo metu gali būti neveikiantis. Žiūrėkite {0} dėl daugiau informacijos.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Ryšio užmegzti nepavyko, o tai greičiausiai reiškia prastą interneto ryšį arba užkardos blokavimą. Jei ryšys veikia gerai, įsitikinkite, kad jūsų antivirusinė programa neblokuoja „Voidstrap“.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Prieš išdiegdami „Voidstrap“, pirmiausia turite įdiegti „Voidstrap“.</value>
@@ -152,21 +143,9 @@ Toliau Windows paprašys jūsų patvirtinti sertifikato ištrynimą. Spustelėki
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Prisijungiama prie „Roblox“...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Diegiamas „{product}“...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Diegiamas „WebView2“. Palaukite...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Pradedamas „{product}“...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Atnaujinamas „{product}“...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Gaunamas naujausias „Voidstrap“...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Laukiama kitų serverių...</value>
@@ -180,14 +159,8 @@ Toliau Windows paprašys jūsų patvirtinti sertifikato ištrynimą. Spustelėki
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Tuščias</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Paleisti konkrečiame žaidime</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>Žaidimo ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Automatiškai uždaryti uždarius žaidimą</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Paprastas</value>
@@ -209,9 +182,6 @@ Toliau Windows paprašys jūsų patvirtinti sertifikato ištrynimą. Spustelėki
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Versija {0} {1} nebėra palaikoma</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Versija {0} {1} neatpažinta</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} negali turėti vaiko {1}</value>
@@ -328,9 +298,6 @@ Toliau Windows paprašys jūsų patvirtinti sertifikato ištrynimą. Spustelėki
     <value>Nepavyko nustatyti tinkinto bootstrapperio: {0}.
  Grįžtama prie Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Nepasirinkta tinkinta tema.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Pervadinti</value>
   </data>
@@ -387,9 +354,6 @@ Toliau Windows paprašys jūsų patvirtinti sertifikato ištrynimą. Spustelėki
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Atidaryti žurnalo failą</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Įvairus</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Pavadinimas</value>
   </data>
@@ -436,10 +400,6 @@ Toliau Windows paprašys jūsų patvirtinti sertifikato ištrynimą. Spustelėki
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Vieta</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Vieta: {0}
-Spustelėkite norėdami gauti daugiau informacijos.</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Prisijungta prie viešojo serverio</value>
   </data>
@@ -455,23 +415,11 @@ Spustelėkite norėdami gauti daugiau informacijos.</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Vieta {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0}  •  Vieta {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Nuskenuota serverių: {0}</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Atnaujinti</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Įkelti daugiau serverių</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Slėpti pilnus serverius</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Ieškoti miesto, šalies arba serverio ID</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Daugiausia žaidėjų</value>
@@ -484,9 +432,6 @@ Spustelėkite norėdami gauti daugiau informacijos.</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Prisijungti</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Dabartinis</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Įkeliami vieši serveriai</value>
@@ -512,26 +457,8 @@ Spustelėkite norėdami gauti daugiau informacijos.</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>Žaidėjų: {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Nežinoma</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Geriausias atitikmuo</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Geriausias atitikmuo</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Užblokuota</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Apie {0} ms nuo jūsų</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Kol kas rasta serverių vietų: {0}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>Rasta {0} iš {1} serverių vietų</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Perkeliama į {0}</value>
@@ -575,9 +502,6 @@ Spustelėkite norėdami gauti daugiau informacijos.</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Jūs esate čia</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Žaidimų naršyklė</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Tęsti</value>
   </data>
@@ -586,9 +510,6 @@ Spustelėkite norėdami gauti daugiau informacijos.</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Ieškoti</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Ieškoti Roblox žaidimų</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Įkeliami žaidimai</value>
@@ -599,20 +520,11 @@ Spustelėkite norėdami gauti daugiau informacijos.</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Nėra išsaugotų mėgstamų žaidimų</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Ieškokite Roblox žaidimo pagal pavadinimą</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Žaidimų pagal {0} nerasta</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Nepavyko įkelti žaidimų</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>Žaidžia: {0}</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Prisijungti</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Pridėti „Fast Flag“</value>
@@ -826,17 +738,11 @@ Ar norėtumėte atnaujinti šiuo metu įdiegtą versiją?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>„Voidstrap“ jau paleista</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Galite padaryti jį kitaip, retro ar net kaip „Roblox“.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Pakopinė paleidyklė</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Konfigūruokite kitas įvairias tinkinamas parinktis.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Tinkinimas</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Turi būti daugiadydžių .ico failas, kurio dydis yra 16 tšk. iki 128 tšk.. Norėdami ją naudoti, nustatykite piktogramą kaip Pasirinktinis.</value>
@@ -861,12 +767,6 @@ Ar norėtumėte atnaujinti šiuo metu įdiegtą versiją?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Piktograma</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Peržiurėti</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Pasirinkite, kaip jis turėtų atrodyti. Tamsi tema netaikoma „Legacy“ / „Vista“.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Stilius</value>
@@ -895,9 +795,6 @@ Ar norėtumėte atnaujinti šiuo metu įdiegtą versiją?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Priversti „Roblox“ diegti iš naujo</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Pakopinė paleidyklė</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Pridėti naują</value>
   </data>
@@ -906,13 +803,6 @@ Ar norėtumėte atnaujinti šiuo metu įdiegtą versiją?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Atgal</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Netinkamai naudojant šią funkciją, gali atsirasti nestabilumas arba įvykti netikėtų dalykų.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Naudoti atsargiai.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Kai kurių gairelių, kurias bandote importuoti, reikšmės jau turi nustatytos. Ar norėtumėte dabartines jų reikšmes perrašyti importuojant nustatytomis reikšmėmis?
@@ -924,14 +814,8 @@ Yra {0} konfliktuojančių gairelių apibrėžčių:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Ištrinti pasirinktą</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Tvarkykite savo „Fast Flags“. Norėdami redaguoti, du kartus spustelėkite stulpelį.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Eksportuoti JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Elementas „{0}“ netinkamas, nes pavadinimą gali sudaryti tik raidės, skaičiai ir pabraukimai.</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Jūsų įvestas JSON neatrodo netinkamas. Patikrinkite jį dar kartą ir bandykite dar kartą.
@@ -940,25 +824,14 @@ Daugiau informacijos:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Elementas „{0}“ netinkamas, nes pavadinimas turi prasidėti raidėmis FFlag, DFInt ir t. t.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Nukopijuota į iškarpinę.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Atrodo, kad importuojate labai didelę konfigūraciją. Turėtumėte importuoti tik tas konfigūracijas, kurias visiškai suprantate. Negalite aklai įklijuoti kitų žmonių sukurtų konfigūracijų. Jei tęsite toliau, labai tikėtina, kad susidursite su stabilumo problemomis ir netikėtais pakeitimais.
-
-Ar tikrai norite tęsti?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Ieškoti</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Rodyti išankstinių nustatytų gairelių</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>„Fast Flag“ rengyklė</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Eiti atgal</value>
@@ -977,46 +850,11 @@ Nenaudokite jo importuoti didelių kitų žmonių sudarytų „gairelių sąraš
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Valdykite, kaip konfigūruojami konkretūs „Roblox“ variklio parametrai ir funkcijos.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Tvarkykite savo „Fast Flags“. Naudokite atsargiai.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Sužinokite daugiau apie „Fast Flags“, ką šie išankstiniai nustatymai daro ir kaip juos naudoti.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D išskirtinis viso ekrano režimas naudojant Alt+Enter įjungtas pagal numatytuosius nustatymus.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Pageidaujama grįžimo meniu versija</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>„Roblox“ sumažina atvaizdavimo kokybę, priklausomai nuo to, kaip „Windows“ ekrane yra keičiamas mastelis.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Išsaugoti atvaizdavimo kokybę su ekrano masteliu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Nustatykite 0 kaip numatytąsias reikšmes, jei norite naudoti „Roblox“ vietinį kadrų spartos atsklęsdyklę.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Kadrų dažnio riba</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Perjungiama [spartiaisiais klavišais]({0}). Įveskite grupės, kurioje esate, ID.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Įjungti galimybę paslėpti grafinės sąsajas</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Išrinktasis bus priverstiniai įjungtas visuose žaidimuose. [Saugokitės, gali kilti apšvietimo problemų!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Pageidaujama apšvietimo technologija</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Atvaizdavimo režimas</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>Variklio nustatymai</value>
@@ -1125,21 +963,6 @@ Pasirinkus Ne, šis įspėjimas bus ignoruojamas ir diegimas bus tęsiamas.</val
     <value>Žiūrėkite informaciją, kaip tvarkyti ir sukurti modifikacijas.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Pasirinkti šriftą...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Šrifto dydį galima koreguoti skirtuke Variklio nustatymai.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Atrodo, kad jūsų pasirinktas failas nėra tinkamas šrifto failas.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Pašalinti taikomą šriftą</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Naudoti pasirinktinį šriftą</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Tvarkykite pasirinktinius „Roblox“ modifikacijas čia.</value>
   </data>
@@ -1219,26 +1042,11 @@ Kai kurie tekstai gali būti neišversti į pasirinktą kalbą.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Išverskite visą Voidstrap sąsają į bet kurią kalbą. Pirmiausia naudojami įtaisyti vertimai, o likęs tekstas verčiamas realiuoju laiku.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Automatiškai versti Discord RPC</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Automatiškai išverčia Discord Rich Presence tekstą į pasirinktą kalbą.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Leisti naudoti nepalaikomas „Roblox“ kalbas</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Taikoma tik iš „Roblox“ svetainės paleistiems žaidimams.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 m. (4 ver. + nauja naudotojo sąsaja)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Atvaizdavimas ir grafika</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Naudotojo sąsaja ir išdėstymas</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Leisti „Voidstrap“ tvarkyti „Fast Flags“</value>
@@ -1248,15 +1056,6 @@ Kai kurie tekstai gali būti neišversti į pasirinktą kalbą.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Glodinimo kokybė (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Išjungti tolesnio apdorojimo efektus</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Išjungti viso ekrano lango antraštės juostą</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Sustabdo jį rodyti, kai pelę perkeliate į ekrano viršų.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Tekstūros kokybė</value>
@@ -1273,41 +1072,12 @@ Kai kurie tekstai gali būti neišversti į pasirinktą kalbą.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>3 lygis (aukščiausia)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Išjungti žaidėjų šešėlius</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Šrifto dydis</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Numatytoji reikšmė – 1. Jei naudojate pasirinktinį šriftą, pakoreguokite.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Išjungti vietovės tekstūras</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Išjungti žolės judėjimą</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>„Voidstrap“ nepavyksta atsisiųsti „Roblox“</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>„Roblox“ šiuo metu atsisiųsti negalima. Skaitykite toliau esantį pagalbos puslapį dėl papildomos informacijos: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Importuoti iš failo</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON failai</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Elementas „{0}“ netinkamas, nes reikšmė turi būti loginis rodiklis (arba „True“, arba „False“).</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Elementas „{0}“ netinkamas, nes reikšmė turi būti skaičius.</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Šis paleidimas nebus įrašytas į žurnalą, nes „Voidstrap“ nepavyksta įrašyti į aplanką adresu „{0}“.</value>
@@ -1320,9 +1090,6 @@ Kai kurie tekstai gali būti neišversti į pasirinktą kalbą.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Sistemos numatytasis</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Elementas „{0}“ netinkamas, nes vietos filtras suformatuotas neteisingai.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>„Voidstrap“ diegyklė</value>
@@ -1348,12 +1115,6 @@ Kai kurie tekstai gali būti neišversti į pasirinktą kalbą.</value>
 
 Diegimas bus greitas ir paprastas, o po jo galėsite konfigūruoti bet kuriuos Voidstrap nustatymus.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Spustelėkite Toliau, kad tęstumėte.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Bandote įdiegti {0} „Voidstrap“ versiją, bet naujausia versija yra {1}. Ar norėtumėte ją atsisiųsti?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Pasirinkite, kur įdiegti</value>
@@ -1414,18 +1175,6 @@ Viskas, kas užrakinta ar naudojama, bus automatiškai išvalyta, kai tik bus at
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Paleisti „Roblox“</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Konfigūruoti nustatymus</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Turite problemų?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Žiūrėkite viki dėl pagalbos</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Šiuo metu neturite įdiegę „WebView2“ vykdyklės. Be jos kai kurios „Roblox“ funkcijos, pavyzdžiui, darbalaukio programa, neveiks tinkamai. Ar norėtumėte ją atsisiųsti dabar?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>„Voidstrap“ nepavyko sukurti darbalaukio ir pradžios meniu nuorodų. Bandykite juos sukurti vėliau per nustatymus.</value>
   </data>
@@ -1434,9 +1183,6 @@ Viskas, kas užrakinta ar naudojama, bus automatiškai išvalyta, kai tik bus at
 
 Jei ne, praneškite apie šią išimtį šios atšakos prižiūrėtojams. NEPRANEŠKITE apie tai „Voidstrap“ „GitHub“ problemoms, nes tai – neoficialus darinys.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Tai – bendrosios nuorodos, kurios iškelia daugiapasirinkimų paleidimo meniu. Konkrečių funkcijų nuorodas galima sukurti vėliau nustatymuose.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Konfigūruokite, kaip galima lengvai paleisti „Voidstrap“.</value>
@@ -1478,9 +1224,6 @@ Jei ne, praneškite apie šią išimtį šios atšakos prižiūrėtojams. NEPRAN
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Vertėjai</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Turite neišsaugotų pakeitimų. Ar tikrai norite uždaryti neišsaugojus?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Paleista „Voidstrap“ versija yra senesnė už šiuo metu įdiegtą versiją.
 Gali kilti problemų ir gali būti pakeisti jūsų nustatymai. Rekomenduojama iš naujo įdiegti.
@@ -1488,14 +1231,6 @@ Ar tikrai norite tęsti?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Nepavyko paleisti „Roblox“.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>„Roblox“ sutriko.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Informacijos apie tai, kodėl taip gali atsitikti ir kaip tai išspręsti, skaitykite [šiame pagalbos straipsnyje]({0}).
-
-Patikrinkite, ar „Roblox“ veikia su [originalia paleidyklė]({1}). Jei neveikia, vadinasi, tai nėra „Voidstrap“ problema. Jei veikia, skaitykite pagalbos straipsnį.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Nepavyko įkelti duomenų dėl tinklo klaidos.</value>
@@ -1506,39 +1241,17 @@ Patikrinkite, ar „Roblox“ veikia su [originalia paleidyklė]({1}). Jei nevei
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Palaikytojai</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Tai – žmonės, kurie palaikė „Voidstrap“ per „Ko-fi“. Didelis dėkui visiems čia esantiems!
-Kiekvienas čia esantis žmogus vertinamas pagal bendrą pažadą.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Nepavyko įkelti nustatymų. Jie buvo atkurti į numatytąją konfigūraciją.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Nepavyko įkelti „Fast Flags“. Jie buvo atkurti į numatytąją konfigūraciją.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Žaidimų istorija</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Prisijungti iš naujo</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Dabartinis žaidimas nebus rodomas jūsų „Discord“ buvime, nes įvyko klaida įkeliant žaidimo informaciją.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Žaidimo istorija įrašoma tik dabartinės „Roblox“ seanso metu. Žaidimai čia bus rodomi, kai juos paliksite arba teleportuositės į juos. Ne į visus serverius bus galima prisijungti iš naujo.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Nepavyko užklausti serverio vietos. Gali būti, kad per greitai prisijungiate prie žaidimų.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Bandykite dar kartą vėliau.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Šiam paleidimui „Roblox“ nebus tikrinama, ar nėra atnaujinimų, ir modifikacijų pakeitimai nebus taikomi.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Kadangi „Roblox“ reikia įdiegti arba atnaujinti, „Voidstrap“ negalima tęsti.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>„Voidstrap“ į šią vietą buvo įdiegta anksčiau ir vis dar yra, bet diegyklė negali perrašyti senos vykdomosios programos. 
@@ -1581,24 +1294,6 @@ Rankiniu būdu ištrinkite Voidstrap.exe iš diegimo vietos arba bandykite iš n
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>„Voidstrap“ negali įrašyti į „Windows“ registrą. Greičiausiai trukdo antivirusinė programa ir sukelia problemų. Patikrinkite, ar nėra nieko, kas ribotų „Voidstrap“ veikimą.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Mėnesinis</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Vienkartinis</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Konfigūruokite parinktis, susijusias su pačios „Voidstrap“ elgsena.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Įjungti analitikos siuntimą</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Tai – anonimiška ir nieko blogo, pažadame. Apie tai, ką ir kodėl renkame, žiūrėkite mūsų [privatumo politiką]({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analitika</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Iš naujo nustatyti viską į numatytąsias</value>
   </data>
@@ -1623,41 +1318,15 @@ Ar norėtumėte įjungti bandymo režimą?</value>
     <value>Diegti</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Prisijunkite prie mūsų Discord serverio</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Piktogramos</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
-  </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag atsarginės kopijos</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Įrašykite ir įkelkite Fast Flag atsargines kopijas.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag redaktorius</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Įrašyti dabartines flags</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag atsarginės kopijos</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Įkelti</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Atšaukiamas „Roblox“ atnaujinimas.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>„Bloxshade“ palaikymas</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Optimaliam veikimui reikalinga palaikoma vaizdo plokštė.
-Ši funkcija būtina, kad šešėliuotuvai veiktų tinkamai.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kanalas</value>
@@ -1671,12 +1340,6 @@ Ar norėtumėte įjungti bandymo režimą?</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Tinkintas</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>„Voidstrap“ bandė atnaujinti „Roblox“, bet negali, nes „Roblox“ failai vis dar naudojami.
-
-Uždarykite visas programas, kurios gali naudoti „Roblox“ failus, ir paleiskite iš naujo.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>ZIP archyvas</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1685,175 +1348,20 @@ Uždarykite visas programas, kurios gali naudoti „Roblox“ failus, ir paleisk
     <value>Eksportuoti</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Eksportuoti diagnostinius duomenis</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Surinkite informaciją, kurią galima įkelti į internetą problemai išspręsti.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>„Voidstrap“ konfigūracija</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Visi „Voidstrap“ žurnalai</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Greičiausiai kažkas trukdo „Voidstrap“ prisijungti prie interneto.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Ryšys nutrūko, o tai gali reikšti prastą interneto ryšį arba užkardos blokavimą.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Pakeiskite Roblox ir Voidstrap diegimo ir platinimo nustatymus.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Kanalas</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Pasirinkite platinimo kanalą. Nekeiskite, jei nežinote, ką darote.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Versija</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox naujiniai</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Kai išjungta, „Roblox“ klientas neatnaujins į naujesnę versiją.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Atsisiunčiama</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Bootstrapperio atsisiuntimo būsena</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Keisti atsisiuntimo eilutę. {0} yra paketo pavadinimas, {1} yra atsisiųstų paketų dydis, o {2} yra bendras paketų dydis.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Išjungti „Roblox“ telemetriją</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Pastaba: tai išjungia tik dalį „Roblox“ telemetrijos.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Iš anksto įkelti</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Iš anksto įkelia daugumą tekstūrų ir šriftų (Įspėjimas: gali pailginti įkėlimo laiką!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Sluoksniuoti drabužiai</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Neleidžia sluoksniuotiems drabužiams atvaizduoti kitų žaidėjų avataruose.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Tamsusis režimas</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Suaktyvina „Roblox“ ankstyvojo prieigos DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetrija</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Tamsusis režimas</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Iš anksto įkelti</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Sluoksniuotas</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Kai išjungta, „Roblox“ naudos seną viršutinę juostą.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Išvalyti dabartines FFlags</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Šis kanalas yra pasenęs ir tikriausiai nebeatnaujinamas. Naudokite kitą kanalą.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Kanalas, kurį šiuo metu naudojate ({0}), yra pasenęs ir, atrodo, nebegauna atnaujinimų.\n
-Ar norite perjungti į numatytąjį kanalą ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Automatinio kanalo keitimo veiksmas</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>„Roblox“ arba „Voidstrap“ gali bandyti pakeisti pageidaujamą kanalą.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Keisti automatiškai</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Visada klausti</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Niekada nekeisti</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Derinimas</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox meniu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Sutvarkykite Roblox meniu su tinkintais perjungikliais</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Diegimas</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR perjungiklis</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Atsiliepimų mygtukas</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Kalbos pasirinkimas</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Vibracijos mygtukas</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Kadrų dažnio riba</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Pokalbio vertimas</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Leidžia išjungti VR režimo perjungiklį.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Slepia mygtuką, skirtą siųsti atsiliepimus apie vertimo kokybę.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Išjungia lytėjimo grįžtamojo ryšio funkcijas, pvz., valdiklių vibraciją.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox bando nustatyti jūsų kanalą į {0}, tačiau dabartinis pageidaujamas kanalas yra {1}.
-
-Ar norite pakeisti pageidaujamą kanalą į {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Pašalina FPS išankstinius nustatymus iš meniu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Leidžia žaidėjams išjungti sąsajos vertimą.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Išjungia automatinį pokalbių žinučių vertimą.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Flag būsena</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Rodyti nurodytų flag reikšmes vykdymo metu. Kiekvienas flag atskirtas kableliu.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studija</value>
@@ -1876,20 +1384,8 @@ Ar norite pakeisti pageidaujamą kanalą į {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Laikas</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Versijos hash</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Priversti „Voidstrap“ atsisiųsti versiją iš konkretaus hash. Nekeiskite, jei nežinote, ką tai daro.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Išsaugoti ir paleisti</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Ping suskirstymas</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Siunčia išsamią ping informaciją į „Roblox“ konsolę.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Paleidimas nepavyko dėl trūkstamo kliento.
@@ -1898,26 +1394,8 @@ Ar norite pakeisti pageidaujamą kanalą į {0}?</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Žaidėjų žurnalai</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Nurodytas kanalas neegzistuoja arba yra privatus</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Kanalas, kurį šiuo metu naudojate ({0}), dabar yra apribotas viešam naudojimui. Būsite numatytajame kanale ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Gaunama naujausia diegimo informacija, palaukite...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Pranešimas</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Pranešimų žurnalai</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Rodo neseniai žaidėjų išsiųstas žinutes.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Šešėliuotuvams reikalingas „Bloxshade“ palaikymas.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Ačiū, kad naudojate „Bloxshade“ su „Voidstrap“</value>
@@ -1946,12 +1424,6 @@ Ar norite pakeisti pageidaujamą kanalą į {0}?</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Naujausi atnaujinimai ir pranešimai</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Įkeliamos naujienos...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Naujienos detalės</value>
-  </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Konfigūruokite Linux aplinkas, su kuriomis Voidstrap paleidžia Roblox. Sober paleidžia grotuvą, Vinegar paleidžia Studio. Voidstrap keičia tik tas parinktis, kurias aiškiai perrašote.</value>
   </data>
@@ -1963,12 +1435,6 @@ Ar norite pakeisti pageidaujamą kanalą į {0}?</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Išjungta</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Naudoti Sober numatytąją reikšmę palieka nustatymą Sober valdymui. Pašalinus perrašymą atkuriama reikšmė, kurios atsarginę kopiją padarė Voidstrap.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Prieš nustatydami perrašymus užbaikite pirmąjį Sober paleidimą, o prieš juos keisdami uždarykite Sober. Išsaugoti pakeitimai pritaikomi kitą kartą paleidus Sober.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesija ir veikla</value>
@@ -1990,15 +1456,6 @@ Ar norite pakeisti pageidaujamą kanalą į {0}?</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Uždaro Sober palikus patirtį.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Leidžia Sober rodyti žaidimo veiklą per Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord prisijungimo mygtukas</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Leidžia Sober pridėti prisijungimo mygtuką į Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode integracija</value>
@@ -2032,12 +1489,6 @@ Ar norite pakeisti pageidaujamą kanalą į {0}?</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Našumas</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Serverio vietos indikatorius</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Žaidžiant rodo Sober serverio vietos indikatorių.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Lietimo režimas</value>
@@ -2120,9 +1571,6 @@ Ar norite pakeisti pageidaujamą kanalą į {0}?</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Pašalinti foną</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Pasirinkite temą, naudojamą visuose Voidstrap languose.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Tinkinti</value>
   </data>
@@ -2196,9 +1644,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Atkurti</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Atnaujinti</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Skaitomi Windows tinklo adapteriai...</value>
   </data>
@@ -2255,9 +1700,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Naudokite tinkamą nuorodos pavadinimą be pasvirųjų brūkšnių ir rezervuotų failų pavadinimų.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Nuoroda tokiu pavadinimu jau yra. Pasirinkite kitą pavadinimą.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Pasirinkite nuorodos piktogramą</value>
@@ -2679,9 +2121,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="FlagSearch.Message15" xml:space="preserve">
     <value>Vėliavėlių įvestis per didelė</value>
   </data>
-  <data name="FlagSearch.Message16" xml:space="preserve">
-    <value>Eksportuota {flags.Count} vėliavėlių į {dialog.FileName}</value>
-  </data>
   <data name="FlagSearch.Message17" xml:space="preserve">
     <value>Eksportas baigtas</value>
   </data>
@@ -2774,12 +2213,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Nežinoma</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Prisijungęs</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Neprisijungęs</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Patikrinta: {0}</value>
   </data>
@@ -2836,9 +2269,6 @@ Tiksliai įveskite toliau rodomą frazę, kad sutiktumėte su šiais apribojimai
   </data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve">
     <value>Raskite kitas šios patirties vietas.</value>
-  </data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve">
-    <value>Įkelti povietes</value>
   </data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve">
     <value>Kūrėjas turi leisti tiesioginį prisijungimą. Kai kurioms povietėms reikia teleporto žaidime.</value>
@@ -3072,12 +2502,6 @@ Ką norėtumėte daryti?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Po puslapiu</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz virtualus ekranas</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Dubliuoja pagrindinį ekraną, kol veikia Roblox, ir atkuria jį, kai Roblox uždaromas. Fizinis ekranas išlaiko savo atnaujinimo dažnio ribą.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Pradinė kalba</value>
   </data>
@@ -3119,15 +2543,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Pirmyn</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>PRADŽIA</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>BIBLIOTEKA</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>NAUJIENOS</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Tikrinti atnaujinimus</value>
@@ -3245,9 +2660,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Pasirinkite, ką turi paleisti Išsaugoti ir paleisti.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Pereikite į bet kurį puslapį ar nustatymą.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Ieškoti puslapių ir nustatymų</value>
@@ -3678,9 +3090,6 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Įkelti daugiau</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Atgal į modų paketus</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>   autorius </value>
   </data>
@@ -3692,9 +3101,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Taikyti Mano moduose</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Taikyti Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Taikyti Fleasion</value>
@@ -3717,14 +3123,8 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Mano modai</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Pridėti modą</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Atnaujinti sąrašą</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Atidaryti modų bibliotekos aplanką</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Ieškoti modų...</value>
@@ -3732,23 +3132,14 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Pridėti modą</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Daugiau modo veiksmų</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Atidaryti biblioteką</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>ARBA</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Vilkite modą, kad pakeistumėte taikymo tvarką</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Įjungti arba išjungti šį modą</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>   ID: </value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Peržiūrėti šį modų paketą</value>
@@ -3804,9 +3195,6 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Ekranas</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Ekrano spalva</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Sodrumas</value>
   </data>
@@ -3821,9 +3209,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Neigiama vertė vėsesnė, teigiama šiltesnė.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Glotninimas ir kadrai</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Kraštų glotninimas</value>
@@ -3864,15 +3249,6 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Perdažo ekraną, kad spalvas būtų lengviau atskirti</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopija (raudona/žalia)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopija (raudona/žalia)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopija (mėlyna/geltona)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Stiprumas</value>
   </data>
@@ -3881,9 +3257,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Rodo, ką mato daltonikai, užuot tai taisęs.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Įrankiai žaidime</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Laikrodis</value>
@@ -4215,12 +3588,6 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Išvalyti</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Išteklių valdymas</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Saugus planavimas ir atminties valdymas Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox procesoriaus riba</value>
   </data>
@@ -4232,12 +3599,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Teikti pirmenybę aktyviam Roblox</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Išteklių naudojimas fone</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Palengvinti Roblox ir Voidstrap, kai jie neaktyvūs</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Mažinti išteklius, kai Roblox neaktyvus</value>
@@ -4358,12 +3719,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Kaip Roblox žaidimo langas užpildo ekraną</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Perdangos paslėptos išskirtiniame viso ekrano režime</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Jūsų Windows pelės žymeklis ir visos perdangos paslėpti</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Linux reikia XWayland</value>
@@ -4536,12 +3891,6 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Pridėti prie Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Paskyrų perjungiklis</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Kurkite, kopijuokite ir perjunkite Roblox paskyras.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Peržiūrėti neseniai žaistus žaidimus.</value>
   </data>
@@ -4592,9 +3941,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Prisijungimas prie žaidimo iš naršyklės atidaro Roblox tiesiogiai, o paleidus iš Voidstrap jis užsidaro, kai Roblox pasileidžia. Perdangos ir visos kitos Voidstrap funkcijos žaidime nustoja veikti.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Ekranas ir raiška</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Identifikuoti</value>
@@ -4983,9 +4329,6 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Atkurti visas nuostatas į numatytąsias.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Nustatymų failas</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Užrakinti nustatymų failą</value>
   </data>
@@ -5150,30 +4493,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Naujausios Roblox naujienos</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Visi Roblox pranešimai</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Naršyti visas naujienas</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Nauja kataloge</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Visi nauji Roblox katalogo daiktai</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Rodyti daugiau</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Įkeliami nauji katalogo daiktai...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Šiuo metu naujų katalogo daiktų nėra.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Ribotas</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Tęsti žaidimą</value>
@@ -5388,48 +4707,6 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Vieta</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox paskyrų perjungiklis</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Prisijungta kaip</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Pridėti šią paskyrą</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Atsijungti</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Ieškoti išsaugotų paskyrų pagal vardą, pastabą ar naudotojo ID</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Importuoti slapuku</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Importuoti paskyrą iš jos .ROBLOSECURITY slapuko</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Įklijuokite visą .ROBLOSECURITY reikšmę. Įklijuokite tik savo slapukus.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|WARNING: DO NOT SHARE THIS...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>DABARTINĖ</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Pridėti pastabą</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Perjungti</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Kopijuoti naudotojo ID</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Pašalinti išsaugotą paskyrą</value>
-  </data>
   <data name="Ui.Misc.ClickToChangeThisColour" xml:space="preserve">
     <value>Spustelėkite, kad pakeistumėte šią spalvą</value>
   </data>
@@ -5552,9 +4829,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Atidaryti redaktorių</value>
-  </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Redaguokite kitoje programoje. Išsaugojus ten šis langas atnaujinamas.</value>
   </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Paleidiklis</value>
@@ -5700,17 +4974,11 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>ĮVERTINIMAS</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Žanras</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Daugiausia žaidėjų</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Apsilankymai</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Sukurta</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Atnaujinta</value>
@@ -5783,9 +5051,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Paleiskite žaidimą dabar arba sukurkite pakartotinai naudojamą darbalaukio nuorodą</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Paskirtis</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Naudokite place ID iš Roblox žaidimo URL.</value>
@@ -6018,9 +5283,6 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Ieškoti pagal žaidimo pavadinimą, kūrėją ar place ID...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Atsisiuntimai</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Įdiegta</value>
   </data>
@@ -6045,9 +5307,6 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Priedai</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, atidaryti plėtiniuose</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, atidaryti plėtiniuose</value>
   </data>
@@ -6065,33 +5324,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Patikrinti failus</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Mano išankstiniai nustatymai</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Importuoti išankstinį nustatymą</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Eksportuoti šį išankstinį nustatymą</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Importuoti ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Ištrinti pasirinktą išankstinį nustatymą</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Pavadinkite šią išvaizdą, kad ją išsaugotumėte</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Išjungti viską</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Paprastas, bet pažangus Corestrap atšakos projektas.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Ačiū, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Pagrindiniai bendradarbiai</value>
@@ -6312,13 +5544,7 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Aktyvus</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Serverio dydis</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>Pokalbiai</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
     <value>Pokalbiai</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
@@ -6332,9 +5558,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Čia bus rodomi nauji Voidstrap atnaujinimai ir pranešimai</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Skaityti daugiau</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Anksčiau</value>
@@ -6489,15 +5712,6 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Juodraštis</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Papildomi puslapiai, sugrupuoti po Daugiau šoninėje juostoje.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Redaguoti paties Roblox žaidimo nustatymus.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Skaitykite Voidstrap naujienas, atnaujinimus ir forumo įrašus.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Informacija apie FFlags ir funkcijas.</value>
   </data>
@@ -6518,9 +5732,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Leidimai, šaltinio kodas ir problemos.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Pranešti apie atsarginę kopiją</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Taikyti iš</value>
@@ -6557,15 +5768,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Atsisiųsti CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Rikiuoti:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Filtras:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Išėjo: </value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Ieškoti patirčių</value>
@@ -6932,9 +6134,6 @@ Klaida: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Tiesioginio tempimo ekrane režimas</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Nutempkite bet kurią kortelę tiesiai virš žaidimo lango. Baigę paspauskite Esc arba Atlikta.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Magnetinis pritraukimas</value>
   </data>
@@ -7007,9 +6206,6 @@ Klaida: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Taikiklis</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen skydelis</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Doko skydeliai</value>
   </data>
@@ -7042,9 +6238,6 @@ Klaida: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Doko ekrano kraštas</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Pasirinkite ar sesijos dokas išsiskleidžia iš apatinio ar viršutinio žaidimo krašto.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Apačia</value>
@@ -7088,9 +6281,6 @@ Klaida: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Centrinis tarpas</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Taikiklio spalva</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Horizontalus centro poslinkis</value>
   </data>
@@ -7099,18 +6289,6 @@ Klaida: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Centruoti taikiklį</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Rodyti kadrų generavimo HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Žaidime rodo realaus laiko FPS, sugeneruotus kadrus ir telemetriją.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Naudoti pasirinktinę HUD vietą</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Leidžia kadrų generavimo telemetrijos langelį padėti bet kur ekrane.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Valdykite išsaugotas pozicijas ir prisegimo būsenas kiekvienam sesijos doko įrankių langui.</value>
@@ -7433,9 +6611,6 @@ Klaida: {0}</value>
   <data name="Common.Save" xml:space="preserve">
     <value>Išsaugoti</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
   <data name="Enums.CursorType.FPSCursor" xml:space="preserve">
     <value>FPSCursor</value>
   </data>
@@ -7460,17 +6635,11 @@ Klaida: {0}</value>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>„Chrome“ vartotojo sąsaja</value>
-  </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
     <value>Roblox studija</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Blaivus</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Nesantaika turtingas buvimas</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -7541,9 +6710,6 @@ Klaida: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Pasirinktinė WAV klaviatūra</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Pasirinkite pasirinktinį .wav garso failą klavišų paspaudimams</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Klaviatūros garso garsumas</value>
   </data>
@@ -7564,9 +6730,6 @@ Klaida: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Pasirinktinė pelė WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Pasirinkite pasirinktinį .wav garso failą, skirtą pelės paspaudimams</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Pelės garso garsumas</value>
@@ -7601,12 +6764,6 @@ Klaida: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Kurkite, tinkinkite ir redaguokite pasirinktines klavišų paspaudimų perdangos temas.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Tema ir išvaizda</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Ekrano ir garso parinktys</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Nauja klavišų paspaudimų tema</value>
   </data>
@@ -7615,81 +6772,6 @@ Klaida: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Temos valdikliai</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Neapdorotas JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Taikyti neapdorotą JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Spalvos ir teptukai</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Rakto fonas (numatytasis)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Klavišų fonas (paspaustas)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Rakto teksto spalva (numatytoji)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Rakto teksto spalva (paspausta)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS skaitiklio spalva (numatytoji)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS skaitiklio spalva (paspausta)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Rakto kraštinės spalva</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Švytėjimo / akcento spalva</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometrija ir švytėjimas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometrija</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Krašto storis</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Kampinis spindulys</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Švytėjimo spindulys</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Švytėjimo neskaidrumas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Efektai ir tipografija</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Fonas Stiklas / Akrilas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Paspauskite Skvošo skalę</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Šriftų šeima</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Šrifto svoris</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Interaktyvi tiesioginė peržiūra</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Spustelėkite bet kurį klavišą arba naudokite Test Sequence, kad peržiūrėtumėte animaciją ir garsą</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Bandymo seka</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Grįžti</value>
@@ -7702,9 +6784,6 @@ Klaida: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Naudokite sistemos akcentą</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>AKCENTAS</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Temos pavadinimo laukas negali būti tuščias.</value>
@@ -7733,23 +6812,8 @@ Klaida: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Tema tokiu pavadinimu jau yra arba pavadinimas netinkamas.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Individualūs vaizdai</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Pagrindinio fono vaizdas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Paspausto klavišo vaizdas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Vaizdo tempimas</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Vaizdo neskaidrumas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Formato kodas</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Pridėti vaizdo failą</value>
@@ -7757,59 +6821,14 @@ Klaida: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Atidaryti aplanką</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Įterpti fragmentą</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Aišku</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Galiojantis JSON kodas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Sintaksės klaida</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Temos kodas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Klaviatūros tinkinimo priemonė</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Klaviatūros dangtelis</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Klaviatūros dangtelio vaizdas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Paspausto klavišo vaizdas</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Plotis</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Aukštis</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Kampinis spindulys</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Pasirinktinė etiketė</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Slėpti etiketę</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Kalba</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Kodas sėkmingai išanalizuotas</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Sintaksės klaida kode</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Taikyti kodą</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>Išleistas RiShade V2!</value>
@@ -7831,42 +6850,6 @@ Klaida: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Atidaryti Plėtiniuose</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Naudoja NVIDIA DLSS su RTX vaizdo plokštėmis. Pirmas atsisiuntimas yra apie 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Atsisiunčiami DLSS failai, tai gali užtrukti minutę...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS įdiegtas. Jis bus įkeltas kitą kartą paleidus RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS pašalintas.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>Nepavyko pakeisti DLSS: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS reikalinga NVIDIA RTX vaizdo plokštė.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox vykdymo aplinka</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Pasirinkite, kaip Voidstrap paleidžia Roblox sistemoje Linux. Pakeisti galite bet kada Roblox versijos meniu.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober ir Vinegar (rekomenduojama)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober paleidžia Roblox Android versiją, o Vinegar paleidžia Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary paleidžia Roblox ir Roblox Studio macOS versijas. Jis naujas ir vis dar eksperimentinis.</value>
@@ -8020,14 +7003,8 @@ Nusiųskite šį failą tam, kas jums padeda. Asmeniniai duomenys, pavyzdžiui, 
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Nepavyko sukurti pagalbos failo: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>PRIVATŪS SERVERIAI</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Privatūs serveriai</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Visi privatūs serveriai, kuriuos turite arba į kuriuos esate pakviesti, surūšiuoti pagal žaidimą.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Įkeliami jūsų privatūs serveriai</value>
@@ -8076,26 +7053,6 @@ Nusiųskite šį failą tam, kas jums padeda. Asmeniniai duomenys, pavyzdžiui, 
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Serveriai: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>DI gylio modelis</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Atsisiunčiamas gylio modelis: {0} %</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Gylio modelis paruoštas. Jis bus naudojamas kitą kartą paleidus Roblox.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Nepavyko atsisiųsti gylio modelio: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Įjungti RiDepth RiShade? Tai Roblox sukurtas DI gylio modelis, o efektai, kuriems reikia gylio, pavyzdžiui, aplinkos užstojimas, lauko gylis ir atspindžiai, su juo atrodo daug geriau.
-
-Atsisiunčiama {0} MB. Jei atsisakysite, bus naudojamas įtaisytasis įvertinimas. Tai galėsite pakeisti vėliau RiShade puslapyje.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Naudoja RiDepth tikslesniems gylio efektams. Įsigalioja kitą kartą paleidus Roblox.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Garsas</value>
@@ -8271,9 +7228,6 @@ Atsisiunčiama {0} MB. Jei atsisakysite, bus naudojamas įtaisytasis įvertinima
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studio papildiniai|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Atgal į papildinius</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Atidaryti Creator Store</value>
   </data>
@@ -8294,21 +7248,6 @@ Atsisiunčiama {0} MB. Jei atsisakysite, bus naudojamas įtaisytasis įvertinima
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Išdidinti</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Išankstinis nustatymas</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade išankstinių nustatymų aplanke nerasta jokių nustatymų.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Išankstinis nustatymas pritaikytas.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Išankstinis nustatymas išsaugotas. Jis bus pritaikytas kitą kartą paleidus RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Šio išankstinio nustatymo pasirinkti nepavyko.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Paskyrų tvarkyklė</value>
@@ -8487,20 +7426,11 @@ Atsisiunčiama {0} MB. Jei atsisakysite, bus naudojamas įtaisytasis įvertinima
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Neįdiegta jokių žemėlapių</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Perdangos klavišas</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Atidaro ir uždaro ReShade meniu, kol žaidžiate. Spustelėkite laukelį ir paspauskite klavišą.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Paspauskite klavišą, Esc atšaukia</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} jau naudoja kita programa.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Išsaugota, ReShade meniu dabar atidaromas klavišu {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Paskelbti papildinį</value>
@@ -8613,12 +7543,6 @@ Atsisiunčiama {0} MB. Jei atsisakysite, bus naudojamas įtaisytasis įvertinima
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Paskelbti nepavyko: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>„Suvaldę pavydą suprantate, kad kito žmogaus šviesa nepritemdo jūsiškės.“</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Keisti piktogramas</value>
   </data>
@@ -8667,35 +7591,11 @@ Atsisiunčiama {0} MB. Jei atsisakysite, bus naudojamas įtaisytasis įvertinima
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Atlikta</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Jūsų vaizdo plokštė per silpna, kad RiShade veiktų sklandžiai. Ar norite įjungti ReShade našumo režimą? Efektai veiks greičiau, o jį bet kada galėsite išjungti ReShade perdangoje.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Prijungti DI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Leiskite bet kuriai MCP palaikančiai DI programai skaityti ir redaguoti tai realiuoju laiku</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Prijunkite bet kurią DI programą, kuri palaiko MCP, pavyzdžiui, Cursor, VS Code, Windsurf arba LM Studio, kad ji galėtų realiuoju laiku skaityti ir redaguoti Voidstrap redaktorius.
-
-Pridėkite šį serverį prie savo DI programos MCP nustatymų:
-
-{0}
-
-Palikite Voidstrap ir redaktorių atidarytus, kol DI dirba. Jo pakeitimai iš karto rodomi peržiūroje ir įrašomi į diską tik tada, kai jis juos išsaugo.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Prijunkite bet kurią DI programą, kuri palaiko MCP, pavyzdžiui, Cursor, VS Code, Windsurf arba LM Studio, kad ji galėtų realiuoju laiku skaityti ir redaguoti Voidstrap redaktorius.
-
-Pridėkite šį serverį prie savo DI programos MCP nustatymų (jau nukopijuota į jūsų iškarpinę):
-
-{0}
-
-Palikite Voidstrap ir redaktorių atidarytus, kol DI dirba. Jo pakeitimai iš karto rodomi peržiūroje ir įrašomi į diską tik tada, kai jis juos išsaugo.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Prisijungti prie {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Pasirinkite, kurią DI programą prijungti prie Voidstrap</value>
@@ -8908,9 +7808,6 @@ Voidstrap modifikacijos gali pakeisti Voidstrap veikimą ir nustatymus. Įjunkit
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Įdiegtos modifikacijos</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Ši modifikacija įjungta, bet neįsikėlė. Peržiūrėkite toliau nurodytas problemas.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Naujausios problemos</value>
   </data>
@@ -8982,9 +7879,6 @@ Voidstrap modifikacijos gali pakeisti Voidstrap veikimą ir nustatymus. Įjunkit
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Išsaugota {0}/{1} ir modifikacijos įkeltos iš naujo.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Neišsaugoti pakeitimai</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Aktyvūs modifikacijų skydeliai</value>
@@ -9080,9 +7974,6 @@ Voidstrap modifikacijos gali pakeisti Voidstrap veikimą ir nustatymus. Įjunkit
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Paiešką atitinkančių modų nėra.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>autorius @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Įdiegti</value>
@@ -9249,9 +8140,6 @@ Vis tiek įdiegti?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Svetainės, su kuriomis jungiasi</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Failai</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Įjungti</value>
   </data>
@@ -9267,104 +8155,8 @@ Vis tiek įdiegti?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Naudoja jūsų Roblox paskyrą (tik skaitymas, niekada nemato prisijungimo)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap programos kodas</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Kiekvienas Voidstrap pirminis failas</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Narsykite kiekviena Voidstrap kodo aplanka ir faila. Pakeitimai issaugomi kaip kopija Voidstrap duomenu aplanke, veikianti programa niekada nesikeicia ir niekada neuzstringa del redagavimo, o kopijos eksportuojamos kartu, kai norite jas sukurti.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Ieskoti failu pavadinimu ir kodo</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Ieskoti</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Narsyti failus</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Eksportuoti viska</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Irasyti visa saltinio medi su pakeitimais i pasirinkta aplanka</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Issaugoti kopija</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Atkurti originala</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Kaireje pasirinkite faila, kuri norite skaityti</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Sioje versijoje nera saltiniu saraso, pilnai sukurkite Voidstrap ir bandykite dar karta</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Saltiniu sarasas sioje versijoje nepasiekiamas</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Redaguota kopija issaugota</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} failu is Voidstrap kodo, {1} redaguotu kopiju issaugota</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Nepavyko perskaityti failo: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} simboliu{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, originalas is sios versijos</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, rodoma redaguota kopija</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0}  issaugota kaip redaguota kopija, siai pataisai paleisti reikia perkurti programa</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Veikianti programa toliau naudoja savo koda. Eksportuokite viska ir sukurkite eksportuota aplanka, kad paleistumete pataisa.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Atkurti {0} i originalu faila is sios versijos?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Iveskite bent 2 simbolius paieskai</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} atitikmenu uzklausai {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Paieska nepavyko: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Pasirinkite aplanka, i kuri eksportuosite Voidstrap koda</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Eksportuota {0} failu i {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Eksportuota {0} failu. Atidaryti aplanka dabar?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Nepavyko eksportuoti kodo: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Nepavyko atidaryti aplanko: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Nepavyko issaugoti kopijos: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Programos kodas</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Narsykite ir redaguokite kiekviena Voidstrap kodo faila tiesiogiai programoje</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Sis modas pakeicia failus, kuriuos taip pat keicia kiti ijungti modai:
@@ -9385,26 +8177,11 @@ Persidengiantys modai gali pakeisti Roblox isvaizda ar elgesi, taciau tai nesuga
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap modų kodas</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Visi Voidstrap modų failai</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Naršykite ir redaguokite kiekvieno įdiegto Voidstrap modo kodą. Išsaugoti pakeitimai iškart iš naujo įkelia modą.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} failų, {1} modų</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Dar neįdiegta jokių Voidstrap modų</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Modų kodas</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Naršykite ir redaguokite savo Voidstrap modų kodą</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} išsaugota, modas įkeliamas iš naujo</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Failas</value>
@@ -9530,9 +8307,6 @@ Leisti?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Spustelėjimų greičio matuoklis</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Animuotas švytėjimas</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Sukurti darbalaukio nuorodą</value>
@@ -9548,9 +8322,6 @@ Leisti?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Kopijuoti žaidimo nuorodą</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Nuoroda</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Valdyti</value>
@@ -9957,9 +8728,6 @@ Leisti?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Jūsų Discord profilyje rodo, kiek žaidėjų yra jūsų serveryje.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Pakeiskite tekstūras, garsus, modelius ir kitus žaidimo failus savais.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Importuoti ZIP</value>
   </data>
@@ -9968,9 +8736,6 @@ Leisti?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Pridėkite modą arba importuokite tokį, kuriame yra aplankai content, ExtraContent ar PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Aukščiau sąraše esantys modai turi pirmenybę. Vilkite modą, kad pakeistumėte tvarką.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Taikoma</value>
@@ -10385,12 +9150,6 @@ Veikimo laikas: {1}
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Leisti arba pristabdyti</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Rodyti žaidimo naujienas atidarius</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Automatiškai atidaro žaidimo naujienų skydelį, kai atsidaro perdanga.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Muzikos sala</value>
   </data>
@@ -10630,9 +9389,6 @@ Veikimo laikas: {1}
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Vėl atidaryti Voidstrap uždarius Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Uždarius Roblox, Voidstrap grįžta į pagrindinį puslapį, užuot išsijungęs.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL licencija 3.0</value>
@@ -10976,30 +9732,6 @@ Veikimo laikas: {1}
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integracijos</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Nesantaika turtingas buvimas</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Parodykite savo Roblox veiklą „Discord“. Niekada neprisijungia prie „Discord“.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Rodyti patirties pavadinimą</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Rodyti dabartinę patirtį savo būsenoje.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Rodyti praėjusį laiką</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Rodyti, kiek laiko vyko sesija.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Prisijungimo mygtukas</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Leiskite draugams prisijungti prie jūsų dabartinės patirties.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion parama</value>
   </data>
@@ -11098,9 +9830,6 @@ Veikimo laikas: {1}
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Nedelsiant</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Paleidžia Android Roblox klientą Linux x86_64 ir ARM64 iki Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap nepavyko baigti diegti šioje vietoje.{0}
@@ -11561,11 +10290,6 @@ Pavyzdys:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade naudoja savo Vulkan šešėliuoklių konvejerį Mocktail, nekeisdamas Roblox šešėliuoklių. Sober nepalaikomas.
-
-Įjungti RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade paleidžia oficialų ReShade kaip perdangą virš Roblox. Jis niekada nieko neįterpia į Roblox klientą.
 
 Įjungti RiShade?</value>
   </data>
@@ -12178,9 +10902,6 @@ Pavyzdys:
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Atrakinta {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Ir mes negalime pamiršti jūsų draugų: tų, prie kurių prisijungėte, ir tų, kurie prisijungė prie jūsų.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>JŪSŲ ROBLOXAS</value>
   </data>
@@ -12189,12 +10910,6 @@ Pavyzdys:
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Brangink juos. Vakarėlis su jais. Prisijunkite prie jų be įspėjimo.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>PADĖJĖJAS</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Tik du draugai patiria puikų komandinį darbą.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Žaidžia {0}</value>
@@ -12213,12 +10928,6 @@ Pavyzdys:
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} pranešimai</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} pokalbis</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} pokalbiai</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>AVATARO STILIUS</value>

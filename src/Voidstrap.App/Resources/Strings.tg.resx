@@ -125,17 +125,8 @@
 
 Windows аз шумо хоҳиш мекунад, ки тозакунии сертификатро дар оянда тасдиқ кунед. Барои анҷом додани тозакунӣ Ҳа клик кунед, тоRoblox ба таври муқаррарӣ кор кунад.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap натавонист ба версияи {0}ба таври худкор навсозӣ кунад. Лутфан онро тавассути зеркашӣ ва иҷро кардани он аз вебсайт дастӣ навсозӣ кунед.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox дар айни замон кор мекунад ва оғоз кардани мисоли дигар онро мепӯшонад. Оё мутмаин ҳастед, ки мехоҳед оғозкуниро идома диҳед?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox метавонад ҳоло хомӯш бошад. Барои маълумоти бештар ба {0} нигаред.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Пайваст шудан ғайриимкон аст, ки эҳтимолан пайвасти сусти интернет ё блоки брандмауэрро нишон медиҳад. Агар пайвасти шумо хуб бошад, лутфан боварӣ ҳосил кунед, ки антивируси шумо Voidstrap-ро манъ намекунад.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Пеш аз насб кардан, шумо бояд аввал Voidstrap-ро насб кунед.</value>
@@ -152,21 +143,9 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Пайвастшавӣ ба Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Насб кардани {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Насб кардани WebView2, лутфан интизор шавед...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Оғози {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Навсозии {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Гирифтани охирин Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Мунтазири ҳолатҳои дигар ...</value>
@@ -186,14 +165,8 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Холӣ</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Дар бозии мушаххас кор кунед</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ID бозӣ</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Ҳангоми пӯшидани бозӣ худкор пӯшида мешавад</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Содда</value>
@@ -218,9 +191,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Версияи{0} {1} дигар дастгирӣ намешавад</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Версияи{0} {1} эътироф нашудааст</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} фарзанди {1}дошта наметавонад</value>
@@ -337,9 +307,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
     <value>Насб кардани bootstrapper фармоишӣ муваффақ нашуд: {0}.
  пешфарз ба Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Ягон мавзӯи фармоишӣ интихоб нашудааст.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Номи дигар</value>
   </data>
@@ -399,9 +366,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Файли сабтро кушоед</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Гуногун</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Ном</value>
   </data>
@@ -448,10 +412,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Ҷойгиршавӣ</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Ҷойгиршавӣ: {0}
-Барои маълумоти бештар клик кунед</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Ба сервери ҷамъиятӣ пайваст шудааст</value>
   </data>
@@ -467,23 +427,11 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Ҷойгир кардани {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Ҷойгир кардани {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Серверҳои{0} скан карда шуданд</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Навсозӣ</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Серверҳои бештарро бор кунед</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Серверҳои пурраро пинҳон кунед</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Ҷустуҷӯи шаҳр, кишвар ё ID сервер</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Аксари бозигарон</value>
@@ -496,9 +444,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Ҳамроҳ шавед</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>ҷорӣ</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Боркунии серверҳои ҷамъиятӣ</value>
@@ -524,29 +469,8 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>Бозингарони{0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Номаълум</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Беҳтарин мувофиқат</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Беҳтарин мувофиқат</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Бастан</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Дар бораи {0} мс аз шумо</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>То ҳол серверҳои {0} ҷойгиранд</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} аз серверҳои {1} ҷойгир шудааст</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Шуморо ба {0}интиқол медиҳад</value>
@@ -590,9 +514,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Шумо инҷоед</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Браузери бозӣ</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Давом додан</value>
   </data>
@@ -601,9 +522,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Ҷустуҷӯ</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Ҷустуҷӯи бозиҳои Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Боркунии бозиҳо</value>
@@ -614,20 +532,11 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Ягон бозиҳои дӯстдошта захира карда нашудааст</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Ҷустуҷӯи бозии Roblox аз рӯи ном</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Барои {0}бозӣ ёфт нашуд</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Бозиҳо бор карда нашуд</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} бозӣ мекунад</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Ҳамроҳ шавед</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Илова кардани Fast Flag</value>
@@ -856,17 +765,11 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap аллакай кор мекунад</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Шумо метавонед онро гуногун, ретро ё ҳатто мисли Robloxгардонед.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Дигар имконоти танзимшавандаи гуногунро танзим кунед.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Мутобиқсозӣ</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Бояд як файли бисёрҳаҷми .ico бо андозаи аз 16 то 128 пиксел бошад. Барои истифода бурдани он, Нишона ҳамчун 'Custom' таъин кунед.</value>
@@ -891,12 +794,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Нишона</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Пешнамоиш</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Интихоб кунед, ки он чӣ гуна бояд назар кунад. Мавзӯи торик ба Legacy/Vista дахл надорад.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Услуб</value>
@@ -925,9 +822,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Аз нав насб кардани Roblox маҷбур кунед</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Нав илова кунед</value>
   </data>
@@ -936,13 +830,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Бозгашт</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Истифодаи нодурусти ин метавонад ба ноустуворӣ ё рӯйдодҳои ғайричашмдошт оварда расонад.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Бо эҳтиёт истифода баред.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Баъзе аз парчамҳое, ки шумо ворид карданӣ ҳастед, аллакай арзишҳои муқарраршуда доранд. Оё шумо мехоҳед арзишҳои ҷории онҳоро бо арзишҳои дар воридот муайяншуда баргардонед?
@@ -954,14 +841,8 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Нест кардани интихобшуда</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Fast Flags-и худро идора кунед. Барои таҳрир сутунро ду маротиба клик кунед.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Содироти JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Воридоти '{0}' эътибор надорад, зеро ном метавонад танҳо ҳарфҳо, рақамҳо ва зерхатро дар бар гирад</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>JSON -и воридкардаи шумо эътибор надорад. Лутфан онро дубора санҷед ва бори дигар кӯшиш кунед.
@@ -970,25 +851,14 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Вуруд барои '{0}' эътибор надорад, зеро ном бояд бо FFlag, DFInt ва ғайра оғоз шавад</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Ба буфер нусхабардорӣ карда шуд.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Чунин ба назар мерасад, ки шумо конфигуратсияи хеле калонро ворид карда истодаед. Шумо бояд танҳо конфигуратсияҳоеро ворид кунед, ки шумо пурра фаҳмед. Дар конфигуратсияҳое, ки одамони дигар сохтаанд, кӯр-кӯрона часбонед. Агар шумо идома диҳед, шумо эҳтимолан бо мушкилоти устуворӣ дучор мешавед ва бо тағироти ғайричашмдошт дучор мешавед.
-
-Шумо мутмаин ҳастед, ки мехоҳед идома диҳед?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Ҷустуҷӯ</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Нишон додани парчамҳои пешакӣ</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>МуҳарририFast Flag</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Баргаштан</value>
@@ -1007,46 +877,11 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Назорат кунед, ки чӣ гуна параметрҳо ва хусусиятҳои мушаххаси муҳаррики Roblox танзим карда мешаванд.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Fast Flags-и худро идора кунед. Бо эҳтиёт истифода баред.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Дар бораи Fast Flags, ин танзимоти пешакӣ чӣ кор мекунанд ва чӣ тавр истифода бурдани онҳо бештар маълумот гиред.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D эксклюзивии экрани пурра бо истифода аз Alt+Enter бо нобаёнӣ фаъол аст.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Версияи афзалиятноки менюи фирор</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox сифати намоиши шуморо вобаста аз миқёси намоиши шумо дар Windowsкоҳиш медиҳад.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Сифати намоишро бо миқёси намоиш нигоҳ доред</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Агар шумо хоҳед, ки кушодани чаҳорчӯбаи аслии Roblox-ро истифода баред, ба 0 барои пешфарзҳо муқаррар кунед.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Маҳдудияти кадрҳо</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Гузариш бо [миёнабурҳои клавиатура]({0}). ID-и гурӯҳе, ки шумо дар он ҳастед, ворид кунед.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Пинҳон кардани GUI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Яке аз интихобшуда дар ҳама бозиҳо маҷбур карда мешавад. [Эҳтиёт бошед, метавонад боиси мушкилоти рӯшноӣ гардад!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Технологияи равшании афзалиятнок</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Режими намоиш</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
     <value>Маълумотро дар бораи идоракунӣ ва эҷоди модулҳо бубинед.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Шрифтро интихоб кунед...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Андозаи шрифтро дар ҷадвали Танзимоти Engine танзим кардан мумкин аст.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Файли интихобкардаи шумо файли шрифти дуруст ба назар намерасад.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Шрифти татбиқшударо хориҷ кунед</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Шрифти фармоиширо истифода баред</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Модҳои фармоишии Roblox-ро дар ин ҷо идора кунед.</value>
   </data>
@@ -1249,26 +1069,11 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Тамоми интерфейси Voidstrap-ро ба дилхоҳ забон тарҷума кунед. Аввал тарҷумаҳои ватанӣ истифода мешаванд ва матни боқимонда мустақиман тарҷума мешавад.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Тарҷумаи худкор RPCs Discord</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Матни Discord Rich Presence -ро бо истифода аз забони интихобшуда худкор тарҷума кунед.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Иҷозат диҳед, ки забонҳои дастгирнашавандаи Roblox</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Танҳо ба бозиҳои аз вебсайти Roblox оғозшуда дахл дорад.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + UI нав)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Рендеринг ва Графика</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Интерфейси корбар ва тарҳрезӣ</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Ба Voidstrap иҷозат диҳед, ки Fast Flags-ро идора кунад</value>
@@ -1278,15 +1083,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Сифати антиалиасинг (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Таъсири пас аз коркардро хомӯш кунед</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Панели унвонҳои пурраи экранро хомӯш кунед</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Ҳар вақте ки шумо мушро ба болои экран ҳаракат мекунед, намоиши онро бозмедорад.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Сифати матн</value>
@@ -1303,41 +1099,12 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Сатҳи 3 (баландтарин)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Сояҳои бозигарро хомӯш кунед</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Андозаи шрифт</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Арзиши пешфарз 1 аст. Агар шумо шрифти фармоиширо истифода баред, танзим кунед.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Матнҳои заминро ғайрифаъол кунед</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Ҳаракати алафро хомӯш кунед</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap наметавонад Roblox-ро зеркашӣ кунад</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox-ро дар айни замон зеркашӣ кардан мумкин нест. Лутфан саҳифаи ёриро барои маълумоти бештар хонед: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Аз файл ворид кунед</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>ФайлҳоиJSON, TXT ва Markdown</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Вуруд барои '{0}' эътибор надорад, зеро арзиш бояд мантиқӣ бошад (ё 'True' ё 'False')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Вуруд барои '{0}' эътибор надорад, зеро арзиш бояд рақам бошад</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Барои ин оғоз ягон файли гузориш навишта намешавад, зеро Voidstrap наметавонад ба ҷузвдони '{0}' нависад</value>
@@ -1350,9 +1117,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Системаи пешфарз</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Вуруд барои '{0}' эътибор надорад, зеро филтри ҷой дуруст формат карда нашудааст.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>НасбкунандаиVoidstrap</value>
@@ -1378,12 +1142,6 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
 
 Ин раванди насбкунӣ зуд ва оддӣ хоҳад буд ва шумо метавонед пас аз насб ҳама гуна танзимоти Voidstrap-ро танзим кунед.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Лутфан, барои идома додан 'Next' -ро клик кунед.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Шумо кӯшиш мекунед, ки версияи {0} -и Voidstrap-ро насб кунед, аммо версияи охирини дастрас {1}аст. Мехоҳед онро зеркашӣ кунед?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Дар куҷо насб карданро интихоб кунед</value>
@@ -1444,18 +1202,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Roblox-ро оғоз кунед</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Танзимотро танзим кунед</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Мушкиле доред?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Барои кӯмак ба Вики нигаред</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Шумо дар айни замон вақти кории WebView2 насб накардаед. Баъзе хусусиятҳои Roblox бе он дуруст кор намекунанд, ба монанди барномаи мизи корӣ. Мехоҳед онро ҳозир зеркашӣ кунед?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap натавонист миёнабурҳоро барои менюи Мизи корӣ ва Оғоз созад. Кӯшиш кунед, ки онҳоро баъдтар тавассути танзимот эҷод кунед.</value>
   </data>
@@ -1464,9 +1210,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
 
 Агар не, лутфан ин истисноро ба нигоҳдорони ин форк гузориш диҳед. Дар ин бора ба масъалаҳои GitHub -иVoidstrap хабар надиҳед, зеро ин сохти ғайрирасмӣ аст.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Инҳо миёнабурҳои умумӣ мебошанд, ки менюи бисёр интихобро оғоз мекунанд. Миёнабурҳоро барои вазифаҳои мушаххас баъдтар дар танзимот эҷод кардан мумкин аст.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Танзим кунед, ки чӣ тавр Voidstrap-ро ба осонӣ оғоз кардан мумкин аст.</value>
@@ -1508,9 +1251,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Тарҷумонҳо</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Шумо тағиротҳои захиранашуда доред. Шумо мутмаин ҳастед, ки мехоҳед бидуни захира пӯшед?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Версияи Voidstrap , ки шумо оғоз кардед, аз версияи насбкардаи шумо кӯҳнатар аст.
 Мушкилот пайдо шуда метавонанд ва танзимоти шумо тағир дода шаванд. Аз нав насб кардан тавсия дода мешавад.
@@ -1518,14 +1258,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox оғоз карда натавонист.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox ба садама дучор шуд.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Барои маълумот дар бораи он ки чаро ин метавонад рух диҳад ва чӣ гуна онро ҳал кардан мумкин аст, лутфан [ин мақолаи кӯмакро] хонед ({0}).
-
-Санҷед, ки оё Roblox бо [оғозкунандаи аслӣ]({1}) кор мекунад. Агар ин тавр набошад, пас ин як масъалаи Voidstrap нест. Агар ин тавр бошад, ба мақолаи кӯмак муроҷиат кунед.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Бо сабаби хатогии шабакавӣ маълумот бор карда нашуд.</value>
@@ -1536,39 +1268,17 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>ТарафдорониVoidstrap</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Инҳо одамоне ҳастанд, ки Voidstrap-ро тавассути Ko-fi дастгирӣ кардаанд. Ташаккури зиёд ба ҳама дар ин ҷо!
-Дар ин чо хар як одам аз руи гарави умумии худ рутбабандй карда мешавад.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Танзимоти шумо бор карда нашуд. Онҳо ба конфигуратсияи пешфарз барқарор карда шуданд.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Fast Flags -и шумо бор карда нашуд. Онҳо ба конфигуратсияи пешфарз барқарор карда шуданд.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Таърихи бозӣ</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Аз нав ҳамроҳ шавед</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Бозии ҷории шумо дар ҳузури Discord-и шумо нишон намедиҳад, зеро ҳангоми боркунии иттилооти бозӣ хатогӣ рух дод.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>5 рӯзи охирини таърихи бозии шумо. Баъзе серверҳо метавонанд дигар дастрас набошанд.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Ҷойгиршавии серверро пурсидан мумкин нест. Шумо метавонед ба бозиҳо хеле зуд ҳамроҳ шавед.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Лутфан баъдтар бори дигар кӯшиш кунед.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Барои ин оғоз, Roblox барои такмилдиҳӣ санҷида намешавад ва тағирот ба модулҳо татбиқ карда намешаванд.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Азбаски Roblox бояд насб ё такмил дода шавад, Voidstrap идома дода наметавонад.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap қаблан дар ин макон насб шуда буд ва ҳоло ҳам мавҷуд аст, аммо насбкунанда наметавонад файли иҷрошавандаи кӯҳнаро аз нав нависад. 
@@ -1611,24 +1321,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap наметавонад ба Феҳристи Windows нависад. Антивирус эҳтимол халалдор мекунад ва боиси мушкилот мегардад. Лутфан санҷед, то боварӣ ҳосил кунед, ки ҳеҷ чиз кориVoidstrap -ро маҳдуд намекунад.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Ҳармоҳа</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Якбора</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Параметрҳои марбут ба худи рафтори Voidstrap-ро танзим кунед.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Ирсоли таҳлилҳоро ба Voidstrapфаъол созед</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Ин беном аст ва ҳеҷ чизи бад нест, ваъда диҳед. Барои фаҳмиш дар бораи чӣ Voidstrap чамъ мекунад ва чаро, бинед Voidstrap's [сиёсати махфият]({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Таҳлилҳо</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Ҳама чизро ба пешфарзҳо барқарор кунед</value>
   </data>
@@ -1653,10 +1345,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
     <value>Насб кунед</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Ба сервери discord мо ҳамроҳ шавед</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Нишонаҳо</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Нусхаҳои эҳтиётииFast Flag</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Нусхаҳои парчами зудро захира кунед ва бор кунед.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>МуҳарририFast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Парчамҳои ҷорӣро захира кунед</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>Нусхаҳои FFlag</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Бор кардан</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Бекор кардани навсозии Roblox .</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Дастгирии Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Барои иҷрои беҳтарин, як корти графикии дастгирӣ талаб карда мешавад.
-Ин хусусият барои дуруст кор кардани шейдерҳо муҳим аст.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Канал</value>
@@ -1707,12 +1373,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Фармоишгар</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap кӯшиш кард, ки Roblox-ро навсозӣ кунад, аммо наметавонад, зеро файлҳои Roblox ҳоло ҳам истифода мешаванд.
-
-Лутфан ҳама барномаҳоеро, ки метавонанд файлҳои Roblox-ро истифода баранд, пӯшед ва аз нав оғоз кунед.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Архиви ZIP</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
     <value>Содирот</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Маълумоти ташхисиро содир кунед</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Маълумотеро ҷамъ кунед, ки онҳоро дар интернет бор кардан мумкин аст, то мушкилоти шуморо ҳал кунад.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>ТанзимотиVoidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Ҳама гузоришҳои Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Эҳтимол чизе, ки Voidstrap-ро аз пайвастшавӣ ба интернет бозмедорад.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Пайвастшавӣ ба охир расид, ки метавонад пайвасти сусти интернет ё блоки деворро нишон диҳад.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Танзимоти ҷойгиркунӣ ва насбро барои Roblox &amp; Voidstrapтағир диҳед.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Канал</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Канали паҳнкуниро интихоб кунед. Тағйир надиҳед, агар шумо намедонед, ки чӣ кор карда истодаед.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Версия</value>
@@ -1756,146 +1390,14 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>НавсозииRoblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Ҳангоми хомӯш кардани муштарии Roblox ба версияи навтар навсозӣ намекунад.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Зеркашӣ кардан</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Ҳолати зеркашии bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Сатри зеркаширо тағир диҳед. {0} номи бастаҳост, {1} андозаи бастаҳои зеркашидашуда ва {2} андозаи умумии бастаҳост.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Телеметрияи Roblox-ро хомӯш кунед</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Дар хотир доред, ки ин танҳо баъзе аз телеметрияи Roblox-ро хомӯш мекунад.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Пешакӣ бор кардан</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Аксари матнҳо ва шрифтҳоро пешакӣ бор мекунад (Огоҳӣ: Мумкин аст вақти боркуниро зиёд кунад!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Либоси қабатӣ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Нагузоред, ки либосҳои қабатӣ дар аватарҳои бозигарони дигар намоиш дода шаванд.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Режими торик</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Дастрасии барвақти Roblox DarkMode -ро фаъол мекунад</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Телеметрия</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Режими торик</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Пешакӣ бор кардан</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Қабати</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Вақте ки ғайрифаъол Roblox сатри болоии кӯҳнаро истифода мебарад.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Тоза кардани FFlags ҷорӣ</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Ин канал кӯҳна шудааст ва эҳтимол дигар навсозӣ намешавад. Лутфан канали дигарро истифода баред.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Канале, ки шумо ҳоло дар он ҳастед ({0}) кӯҳна аст ва ба назар мерасад, ки дигар навсозиҳоро қабул намекунад.\n
-Оё шумо мехоҳед ба канали пешфарз ({1}) гузаред?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Амали худкори тағир додани канал</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox ё Voidstrap метавонад кӯшиш кунад, ки канали дилхоҳатонро тағир диҳад.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Ба таври худкор тағир диҳед</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Ҳамеша фаврӣ</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Ҳеҷ гоҳ тағир надиҳед</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>ислоҳ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>МенюиRoblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Менюи Roblox-ро бо гузариши фармоишӣ</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Ҷойгиркунӣ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>Гузариш VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Тугмаи ҷавоб</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Интихобкунандаи забон</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Тугмаи ҳаптикӣ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Ҳадди чаҳорчӯба</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Тарҷумаи чат</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Имкон медиҳад, ки гузариши ҳолати VR -ро хомӯш кунед.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Тугмаи ирсоли фикру мулоҳизаҳо дар бораи сифати тарҷумаро пинҳон мекунад.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Хусусиятҳои бозгашти ҳактикӣ, ба монанди ларзиш барои контроллерҳоро ғайрифаъол мекунад.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox кӯшиш мекунад, ки канали шуморо ба {0}танзим кунад, аммо канали ҳозираи шумо {1}аст.
-
-Оё мехоҳед, ки канали дӯстдоштаи худро ба {0}иваз кунед?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>FPS -ро аз меню хориҷ мекунад.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Ба бозигарон имкон медиҳад, ки тарҷумаи интерфейсро хомӯш кунанд.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Тарҷумаи автоматии паёмҳои чатро хомӯш мекунад.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Давлат парчам</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Қиматҳои парчамҳои муайяншударо дар вақти иҷро нишон диҳед. Ҳар як парчам аз вергул ҷудо карда шудааст.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Студия</value>
@@ -1921,20 +1423,8 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="Common.Time" xml:space="preserve">
     <value>Вақт</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Хеши версия</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Voidstrap-ро маҷбур кунед, ки версияро аз hash мушаххас зеркашӣ кунад. Лутфан тағир надиҳед, агар шумо намедонед, ки ин чӣ кор мекунад.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Захира ва оғоз кунед</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Интиқоли пинг</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Маълумоти муфассали пингро ба консоли Roblox мефиристад.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Оғози кор аз сабаби гум шудани муштарӣ ноком шуд.
@@ -1943,26 +1433,8 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Сабти плеер</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Канали муайяншуда вуҷуд надорад ё хусусӣ аст</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Канале, ки шумо ҳоло дар он ҳастед ({0}) ҳоло аз истифодаи ҷамъиятӣ маҳдуд шудааст. Шумо ҳоло дар канали пешфарз хоҳед буд ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Маълумоти охирини ҷойгиркунӣ гирифта мешавад, лутфан интизор шавед...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Паём</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Сабти паёмҳо</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Паёмҳои ба наздикӣ фиристодаи бозигаронро нишон медиҳад.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Барои shaders дастгирии Bloxshade лозим аст.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Ташаккур ба шумо барои истифодаи Bloxshade бо Voidstrap</value>
@@ -1991,12 +1463,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Навсозиҳои охирин ва эълонҳо</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Хабарҳо бор карда мешавад...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Тафсилоти ахбор</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Маъюб</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Истифодаи пешфарз Sober танзимотро зери назорати Sober мегузорад. Хориҷ кардани бекоркунӣ арзишеро, ки Voidstrap нусхабардорӣ кардааст, барқарор мекунад.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Пеш аз муқаррар кардани тағиротҳо давиши аввалини Sober-ро ба итмом расонед, сипас пеш аз тағир додани онҳо Sober-ро пӯшед. Тағироти захирашуда дафъаи оянда Soberоғоз мешавад.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Сессия ва фаъолият</value>
@@ -2038,18 +1498,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Пас аз тарк кардани таҷриба Sober-ро мепӯшонад.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Ба Sober имкон медиҳад, ки фаъолияти бозиро тавассути Discord Rich Presenceнашр кунад.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Тугмаи ҳамроҳшавӣDiscord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Ба Sober имкон медиҳад, ки тугмаи ҳамроҳро дар Discord Rich Presenceдохил кунад.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Интегратсияи GameMode</value>
@@ -2083,12 +1531,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Намоиш</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Нишондиҳандаи ҷойгиршавии сервер</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Нишондиҳандаи ҷойгиршавии сервери Sober-ро ҳангоми бозӣ нишон медиҳад.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Ҳолати ламс</value>
@@ -2171,9 +1613,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Хориҷ кардани замина</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Мавзӯеро, ки дар ҳар як тирезаи Voidstrap истифода мешавад, интихоб кунед.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Мутобиқсозӣ</value>
   </data>
@@ -2253,9 +1692,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Барқарор кардан</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Навсозӣ</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Хондани адаптерҳои шабакавии Windows ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Номи миёнабури дурустро бидуни хати хат ё номҳои файли ҳифзшуда истифода баред.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Миёнабур бо ин ном аллакай вуҷуд дорад. Номи дигарро интихоб кунед.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Нишонаи миёнабурро интихоб кунед</value>
@@ -2576,7 +2009,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Андозаи файли парчам нодуруст аст</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Файли парчам ҳангоми хондани он тағир ёфт</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Вуруди парчам хеле калон аст</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Парчамҳои {flags.Count} ба {dialog.FileName}содир карда шуданд</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Содирот анҷом ёфт</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Хатогӣ дар содироти парчамҳо:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Хатогии содирот</value></data>
@@ -2655,12 +2087,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Номаълум</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Онлайн</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Офлайн</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Санҷида шуд: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Бозӣ</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Зерҷой</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Дар ин таҷриба ҷойҳои дигарро пайдо кунед.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Ҷойҳои зерро бор кунед</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Эҷодкор бояд ба пайвастагиҳои мустақим иҷозат диҳад. Баъзе зерҷойҳо телепорти бозиро талаб мекунанд.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Барои ба таври худкор бор кардани зерҷойҳои он ID Game ворид кунед.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Барои дубора кӯшиш кардан ин ҷадвалро боз кунед.</value></data>
@@ -2825,12 +2250,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Дар зери саҳифа</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Намоиши виртуалии 240 Гц</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Ҳангоми кор кардани Roblox экрани асосиро оина мекунад ва ҳангоми пӯшидани Roblox онро барқарор мекунад. Экрани ҷисмонӣ маҳдудияти навсозии худро нигоҳ медорад.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Забони модарӣ</value>
   </data>
@@ -2872,15 +2291,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Ба пеш</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>ХОНА</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>КИТОБХОНА</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>ХАБАРХО</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Навсозиро тафтиш кунед</value>
@@ -2998,9 +2408,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Интихоб кунед, ки чӣ Захира ва Оғоз бояд оғоз шавад.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Ба ягон саҳифа ё танзимот гузаред.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Ҷустуҷӯи саҳифаҳо ва танзимот</value>
@@ -3431,9 +2838,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Бештар бор кунед</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Бозгашт ба бастаҳои моддӣ</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>аз ҷониби</value>
   </data>
@@ -3445,9 +2849,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Ба модулҳои ман муроҷиат кунед</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Барои Voidstrapмуроҷиат кунед</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Барои Fleasion муроҷиат кунед</value>
@@ -3470,14 +2871,8 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Модҳои ман</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Мод илова кунед</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Рӯйхатро нав кунед</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Папкаи китобхонаи модулро кушоед</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Ҷустуҷӯи модулҳо...</value>
@@ -3485,23 +2880,14 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Мод илова кунед</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Амалҳои бештари модул</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Китобхонаи кушода</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>Ё</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Барои тағир додани тартиби татбиқ, модулро кашед</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Ин модулро фаъол ё ғайрифаъол кунед</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Ин бастаи модулро бинед</value>
@@ -3557,9 +2943,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Намоиш</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Ранги экран</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Сатҳи</value>
   </data>
@@ -3574,9 +2957,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Манфӣ сардтар, мусбат гармтар аст.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Ҳамворкунӣ ва чаҳорчӯба</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Зидди алиасинг</value>
@@ -3617,15 +2997,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Экранро аз нав ранг мекунад, то рангҳоро фарқ кардан осонтар бошад</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Протанопия (сурх/сабз)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Дейтеранопия (сурх/сабз)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Тританопия (кабуд/зард)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Қувват</value>
   </data>
@@ -3634,9 +3005,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Нишон медиҳад, ки одамони нобинои рангро ба ҷои ислоҳ кардани он чӣ мебинанд.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Дар асбобҳои бозӣ</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Соат</value>
@@ -3968,12 +3336,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Тоза</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Назорати захираҳо</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Банақшагирии бехатар ва назорати хотира барои Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>МаҳдудиятиRoblox CPU</value>
   </data>
@@ -3985,12 +3347,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Ҳангоми таваҷҷӯҳ ба Roblox афзалият диҳед</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Истифодаи захираҳои замина</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Вақте ки онҳо фаъол нестанд, Roblox ва Voidstrap-ро сабуктар нигоҳ доред</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Вақте ки Roblox мутамарказ нест, захираҳоро кам кунед</value>
@@ -4111,12 +3467,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Чӣ тавр равзанаи бозии Roblox экрани шуморо пур мекунад</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Овораҳо дар экрани пурраи истисноӣ пинҳон карда мешаванд</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Курсори муши Windows ва ҳар як қабати шумо пинҳон шудаанд</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Дар Linuxба XWayland ниёз дорад</value>
@@ -4289,12 +3639,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Ба Steam илова кунед</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Ивазкунандаи ҳисоб</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Ҳисобҳои Roblox эҷод кунед, нусхабардорӣ кунед ва иваз кунед.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Бозиҳое, ки ба наздикӣ бозӣ кардаед, бинед.</value>
   </data>
@@ -4345,9 +3689,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Ҳамроҳ шудан ба бозӣ аз браузери шумо мустақиман Roblox-ро мекушояд ва оғоз аз Voidstrap пас аз оғози Roblox онро мепӯшонад. Овораҳо ва ҳама хусусиятҳои дигари бозии Voidstrap кор намекунанд.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Намоиш ва ҳалли</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Муайян кардан</value>
@@ -4736,9 +4077,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Ҳама афзалиятҳоро ба пешфарз барқарор кунед.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Файли Танзимот</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Файли танзимотро қулф кунед</value>
   </data>
@@ -4903,30 +4241,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Хабарҳои охирини Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Ҳар як эълони Roblox-ро бубинед</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Ҳама хабарҳоро омӯзед</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Нав дар Каталог</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Ҳар як ашёи навро дар каталоги Roblox бубинед</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Бештар нигаред</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Маводҳои нави каталог бор карда мешавад...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Дар айни замон ягон ҷузъи нави каталог нест.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Маҳдуд</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Бозиро давом диҳед</value>
@@ -5141,48 +4455,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Ҷойгир</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Тағйирдиҳандаи ҳисобRoblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Ҳамчун ворид шуд</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Ин ҳисобро илова кунед</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>баромадан</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Ҳисобҳои захирашударо аз рӯи ном, қайд ё ID корбар ҷустуҷӯ кунед</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Воридот тавассути куки</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Ҳисобро аз кукии .ROBLOSECURITY он ворид кунед</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Арзиши пурраи .ROBLOSECURITY -ро часбонед, Танҳо кукиҳои ба шумо тааллуқдоштаро часбонед.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|Огоҳӣ: ИНРО ПАҲС НАКУНЕД...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>ХОЗИР</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Қайд илова кунед</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Гузариш</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Нусхаи ID корбар</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Ҳисоби захирашударо нест кунед</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Муҳаррирро кушоед</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Дар барномаи дигар таҳрир кунед. Дар он ҷо захира кардан ин тирезаро навсозӣ мекунад.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Оғозкунанда</value>
   </data>
@@ -5501,17 +4770,11 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>РЕЙтинг</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Жанр</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Бозингарони макс</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Ташрифҳо</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Эҷод карда шуд</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Навсозӣ</value>
@@ -5584,9 +4847,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Ҳоло бозӣ оғоз кунед ё миёнабури мизи кории дубора истифодашаванда эҷод кунед</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Макони таъинот</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Идентификатсияи ҷойро аз бозии Roblox URLистифода баред.</value>
@@ -5819,9 +5079,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Ҷустуҷӯ аз рӯи номи бозӣ, созанда ё ID ҷойгиршавӣ...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Боргириҳо</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Насб карда шудааст</value>
   </data>
@@ -5846,9 +5103,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Иловаҳо</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, дар Extensions кушода</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, дар васеъшавӣ кушода</value>
   </data>
@@ -5866,33 +5120,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Файлҳоро тасдиқ кунед</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Танзимоти ман</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Воридоти пешакӣ</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Ин танзимоти пешакӣ содирот кунед</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>ReShade ini ворид кунед</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Танзимоти пешакии интихобшударо нест кунед</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Барои наҷот додани ин намуди зоҳирӣ номгузорӣ кунед</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Ҳама чизро хомӯш кунед</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Як чангак оддӣ, вале пешрафтаи Corestrap.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Ташаккур, Эрик</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Саҳмгузорони асосӣ</value>
@@ -6113,14 +5340,8 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Фаъол</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Андозаи сервер</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Чат</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Чатҳо</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Чатҳои шумо бор карда мешавад</value>
@@ -6133,9 +5354,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Навсозиҳо ва эълонҳои нави Voidstrap дар ин ҷо нишон дода мешаванд</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Бештар</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Пештар</value>
@@ -6290,15 +5508,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Лоиҳа</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Саҳифаҳои иловагӣ дар панели паҳлӯ дар зери Бештар гурӯҳбандӣ шудаанд.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Хусусияти Roblox-ро дар танзимоти бозӣ таҳрир кунед.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Хабарҳои Voidstrap , навсозиҳо ва паёмҳои форумро хонед.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Маълумотро дар бораи хусусиятҳои FFlags пешниҳод мекунад.</value>
   </data>
@@ -6319,9 +5528,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Нашрияҳо, манбаъҳо ва мушкилот.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Ҳисобот дар бораи нусхабардорӣ</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Муроҷиат аз</value>
@@ -6358,15 +5564,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>CSV-ро зеркашӣ кунед</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Мураттаб:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Филтр:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Чап:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Ҷустуҷӯи таҷрибаҳо</value>
@@ -6685,9 +5882,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Ҳолати кашолакунии экрани зинда</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Ҳама гуна корти қабатро мустақиман дар болои равзанаи бозии худ кашед. Esc-ро пахш кунед ё ҳангоми ба итмом расидани "Иҷро шуд" -ро пахш кунед.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Snap магнитӣ</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Кроссэйр</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Панелҳои док</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Канори экрани док</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Интихоб кунед, ки доки сессия аз поён ё болои бозӣ ворид мешавад.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Поён</value>
@@ -6841,9 +6029,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Фосилаи марказӣ</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Ранги ретикул</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Ҷуброни маркази уфуқӣ</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Crosshair-и навтарин</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Намоиши тавлиди чаҳорчӯбаи HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Дар бозии вақти воқеии FPS, чаҳорчӯбаҳои тавлидшуда ва телеметрияи муҳаррикро намоиш медиҳад.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Мавқеи фармоишии HUD-ро истифода баред</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Имкон медиҳад қуттии телеметрии Насли Frame-ро дар ҳама ҷо дар экран ҷойгир кунед.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Барои ҳар як равзанаи асбобе, ки аз док сеанс кушода мешавад, мавқеъҳои захирашуда ва ҳолати пинҳоро идора кунед.</value>
@@ -7231,9 +6404,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Клавиатураи фармоишии WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Барои кликҳои калидӣ файли аудиоии .wav-ро интихоб кунед</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Ҳаҷми садои клавиатура</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>WAV муши фармоишӣ</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Барои пахш кардани муш файли аудиоии .wav-ро интихоб кунед</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Ҳаҷми садои муш</value>
@@ -7291,12 +6458,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Мавзӯъҳои фармоиширо барои қабати пахшкунии клавиатура эҷод, танзим ва таҳрир кунед.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Мавзӯъ ва намуди зоҳирӣ</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Имконоти намоиш ва садо</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Мавзӯи нави пахшкунии тугмаҳо</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Назорати мавзӯъ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Хом JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Raw JSON-ро татбиқ кунед</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Рангҳо ва Brushes</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Заминаи калидӣ (Пешфарз)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Заминаи калидӣ (фишоршуда)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Ранги матни калидӣ (пешфарз)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Ранги матни калидӣ (фишоршуда)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Ранги ҳисобкунаки CPS (Пешфарз)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Ранги ҳисобкунаки CPS (фишоршуда)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Ранги сарҳади калидӣ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Ранги дурахшон / Аксент</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Геометрия ва дурахшон</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Геометрия</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Ғафсии сарҳад</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Радиуси кунҷ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Радиуси дурахшон</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Шаффофияти дурахшон</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Эффектҳо ва типография</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Заминаи шиша / акрилӣ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Миқёси сквошро пахш кунед</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Оилаи шрифт</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Вазни шрифт</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Пешнамоиши мустақими интерактивӣ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Барои дидани аниматсияҳо ва садо ягон калидро клик кунед ё пайдарпаии санҷишро истифода баред</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>пайдарпаии санҷиш</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Бозгашт</value>
@@ -7392,9 +6478,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Аксенти системаро истифода баред</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>АКСЕНТ</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Номи мавзӯъ наметавонад холӣ бошад.</value>
@@ -7423,23 +6506,8 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Мавзӯъ бо ин ном аллакай вуҷуд дорад ё ном нодуруст аст.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Тасвирҳои фармоишӣ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Тасвири заминаи асосӣ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Тасвири калиди пахшшуда</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Дарозии тасвир</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Шаффофияти тасвир</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Рамзи формат</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Илова кардани файли тасвир</value>
@@ -7447,59 +6515,14 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Папкаро кушоед</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Порчаро ворид кунед</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Тоза</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Рамзи эътибори JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Хатогии синтаксис</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Кодекси мавзӯъ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Фармоишгари клавиатура</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Клавиатура</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Тасвири клавиатура</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Тасвири клавиатураи пахшшуда</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Васеъ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Баландӣ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Радиуси кунҷ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Нишони фармоишӣ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Пинҳон кардани Нишон</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Забон</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Код бомуваффақият таҳлил карда шуд</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Хатогии синтаксис дар код</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Кодро татбиқ кунед</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>НашриRiShade V2!</value>
@@ -7521,42 +6544,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Дар васеъшавӣ кушоед</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>NVIDIA DLSS-ро дар кортҳои графикии RTX истифода мебарад. Боргирии аввал тақрибан 170 MB аст.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Зеркашии файлҳои DLSS, ин метавонад як дақиқа вақт гирад...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS насб карда шудааст. Он дафъаи оянда RiShade оғоз меёбад.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS хориҷ карда шуд.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS-ро тағир додан мумкин нест: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS ба корти графикаи NVIDIA RTX ниёз дорад.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Вақти иҷроиRoblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Интихоб кунед, ки чӣ тавр Voidstrap Roblox-ро дар Linuxиҷро мекунад. Шумо метавонед дар вақти дилхоҳ аз менюи версияи Roblox гузаред.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober ва Vinegar (тавсия дода мешавад)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober версияи Android-и Roblox-ро бозӣ мекунад ва Vinegar Roblox Studio-ро иҷро мекунад.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary версияҳои macOS-и Roblox ва Roblox Studio-ро иҷро мекунад. Он нав аст ва ҳоло ҳам таҷрибавӣ аст.</value>
@@ -7710,14 +6697,8 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Файли дастгирӣ эҷод карда нашуд: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>СЕРВЕРҲОИ ХУСУС</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Серверҳои хусусӣ</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Ҳар як сервери хусусие, ки шумо соҳиби он ҳастед ё ба он даъват шудаед, аз рӯи бозӣ мураттаб шудаанд.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Серверҳои хусусии шумо бор карда мешавад</value>
@@ -7766,26 +6747,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Серверҳо: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Модели амиқи AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Зеркашии модели амиқ: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Модели амиқ омода аст. Он дафъаи оянда Roblox оғоз мешавад.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Модели амиқро зеркашӣ кардан мумкин нест: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>RiDepth-ро барои RiShadeфаъол кунед? Ин як модели амиқи AI аст, ки барои Robloxсохта шудааст ва эффектҳое, ки ба амиқ ниёз доранд, ба монанди иҳота кардани муҳити атроф, умқи майдон ва инъикос, бо он беҳтар ба назар мерасанд.
-
-Он {0} MB-ро зеркашӣ мекунад. Агар шумо рад кунед, сметаи сохташуда истифода мешавад. Шумо метавонед инро дертар дар саҳифаи RiShadeтағир диҳед.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>RiDepth -ро барои эффектҳои амиқтар истифода мебарад. Дафъаи навбатии Roblox оғоз мешавад.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Садо</value>
@@ -7961,9 +6922,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Плагинҳои студияи|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Бозгашт ба плагинҳо</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Дар Store Creator кушоед</value>
   </data>
@@ -7984,21 +6942,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Максимум кардан</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Пешакӣ</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Дар ҷузвдони пешакии RiShade ягон танзимоти пешакӣ ёфт нашуд.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Танзимоти пешакӣ татбиқ карда шуд.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Танзимоти пешакӣ захира карда шуд. Он дафъаи оянда RiShade оғоз мешавад.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Ин танзимоти пешакӣ интихоб карда нашуд.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Идоракунии ҳисоб</value>
@@ -8177,20 +7120,11 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Ягон харита насб карда нашудааст</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Калиди қабати болоӣ</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Ҳангоми бозӣ менюи ReShade -ро мекушояд ва мепӯшонад. Қуттиро клик кунед ва пас тугмаро пахш кунед.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Тугмаро пахш кунед, Esc бекор мекунад</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} аллакай аз ҷониби як барномаи дигар истифода мешавад.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Захирашуда, менюи ReShade ҳоло бо {0}кушода мешавад.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Плагинро нашр кунед</value>
@@ -8303,12 +7237,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Нашр ноком шуд: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"Назорат кардани ҳасадатон шуморо дарк мекунад, ки нури касе аз шумо нури шуморо кам намекунад."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Миямото Мусаши</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Иваз кардани нишонаҳо</value>
   </data>
@@ -8357,35 +7285,11 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Иҷро шуд</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Корти графикаи шумо хеле заиф аст, то RiShade -ро бемалол кор кунад. Оё шумо мехоҳед режими иҷрои ReShade -ро фаъол созед? Эффектҳо тезтар кор мекунанд ва шумо метавонед онро дар вақти дилхоҳ дар қабати ReShade хомӯш кунед.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Пайваст кардани AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Бигзор ягон барномаи AI, ки MCP-ро дастгирӣ мекунад, онро дар вақти воқеӣ хонед ва таҳрир кунад</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Ҳама гуна барномаи AI-ро, ки MCP-ро дастгирӣ мекунад, ба монанди Cursor, VS Code, Windsurf ё LM Studio пайваст кунед, то он метавонад муҳаррирони Voidstrap-ро дар вақти воқеӣ хонда ва таҳрир кунад.
-
-Ин серверро ба танзимоти MCP дар барномаи AI-и худ илова кунед:
-
-{0}
-
-Ҳангоми кор кардани AI Voidstrap ва муҳаррирро кушода нигоҳ доред. Тағйироти он фавран дар пешнамоиш нишон дода мешавад ва танҳо вақте ки он захира карда мешавад, ба диск навишта мешавад.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Ҳама гуна барномаи AI-ро, ки MCP-ро дастгирӣ мекунад, ба монанди Cursor, VS Code, Windsurf ё LM Studio пайваст кунед, то он метавонад муҳаррирони Voidstrap-ро дар вақти воқеӣ хонда ва таҳрир кунад.
-
-Ин серверро ба танзимоти MCP дар барномаи AI-и худ илова кунед (аллакай ба буфери шумо нусхабардорӣ шудааст):
-
-{0}
-
-Ҳангоми кор кардани AI Voidstrap ва муҳаррирро кушода нигоҳ доред. Тағйироти он фавран дар пешнамоиш нишон дода мешавад ва танҳо вақте ки он захира карда мешавад, ба диск навишта мешавад.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Ба {0}пайваст шавед</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Кадом барномаи AI-ро интихоб кунед, ки ба Voidstrapпайваст шавад</value>
@@ -8598,9 +7502,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Модҳои насбшуда</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Ин мод фаъол аст, аммо бор нашудааст. Ба мушкилот дар зер нигаред.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Мушкилоти охирин</value>
   </data>
@@ -8672,9 +7573,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>{0}/{1} захирашуда ва модулҳои аз нав боршуда.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Тағироти захиранашуда</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Панелҳои модули фаъол</value>
@@ -8770,9 +7668,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Ягон модул ба ҷустуҷӯи шумо мувофиқат намекунад.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>аз ҷониби @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Насб кунед</value>
@@ -8939,9 +7834,6 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Вебсайтҳое, ки бо онҳо тамос мегиранд</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Файлҳо</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Даргирондан</value>
   </data>
@@ -8957,104 +7849,8 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Ҳисоби Roblox-и шуморо истифода мебарад (танҳо барои хондан, ҳеҷ гоҳ воридшавии шуморо намебинад)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Рамзи барномаVoidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Ҳар як файли сарчашмаи Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Ҳар як ҷузвдон ва файли рамзи Voidstrap-ро аз назар гузаронед. Таҳрирҳо ҳамчун нусха дар зери папкаи маълумотии Voidstrap захира карда мешаванд, барномаи иҷрошаванда ҳеҷ гоҳ тағир намеёбад ва ҳеҷ гоҳ аз таҳрир вайрон намешавад ва ҳангоми сохтани онҳо нусхаҳо якҷоя содир карда мешаванд.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Номҳои файл ва кодро ҷустуҷӯ кунед</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Ҷустуҷӯ</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Файлҳоро паймоиш кунед</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Ҳамаашро содир кунед</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Дарахти пурраи манбаъро бо таҳрирҳои худ ба ҷузвдони интихобкардаатон нависед</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Нусхаро захира кунед</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Ба аслӣ баргардонед</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Барои хондан файлеро дар тарафи чап интихоб кунед</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Ин сохтмон рӯйхати манбаъро дар бар намегирад, сохтани пурраи Voidstrap-ро иҷро кунед ва дубора кӯшиш кунед</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Рӯйхати манбаъҳо дар ин сохтмон дастрас нест</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Нусхаи таҳриршуда захира карда шуд</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Файлҳои{0} аз рамзи Voidstrap , нусхаҳои таҳриршудаи {1} захира карда мешаванд</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Файлро хонда натавонист: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} аломатҳои{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, аслӣ аз ин сохтмон</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, нусхаи таҳриркардаи шуморо нишон медиҳад</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} ҳамчун нусхаи таҳриршуда захира шудааст, барои иҷро кардани ин тағирот бозсозӣ лозим аст</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Барномаи иҷрошаванда рамзи худро истифода мебарад. Ҳамаашро содир кунед ва ҷузвдони содиршударо созед, то таҳрири худро иҷро кунед.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>{0} -ро ба файли аслӣ аз ин сохта баргардонед?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Барои ҷустуҷӯ ҳадди аққал 2 аломатро нависед</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} барои {1}мувофиқат мекунад</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Ҷустуҷӯ иҷро нашуд: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Барои содироти манбаи Voidstrap ҷузвдонеро интихоб кунед</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Файлҳои {0} ба {1}содир карда шуданд</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Файлҳои содироти {0} . Ҳоло папкаро кушоед?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Манбаъ содир карда нашуд: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Папка кушода нашуд: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Нусхаро захира кардан муяссар нашуд: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Рамзи барнома</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Ҳар як файли сарчашмаи Voidstrap-ро дар дохили барнома паймоиш ва таҳрир кунед</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Ин мод файлҳоеро иваз мекунад, ки дигар модулҳои фаъол низ онҳоро иваз мекунанд:
@@ -9075,26 +7871,11 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Кодекси модулиVoidstrap</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Ҳар як файли mod Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Рамзи ҳар як модули насбшудаи Voidstrap-ро аз назар гузаронед ва таҳрир кунед. Тағироти захирашуда фавран модулро аз нав бор кунед.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>Файлҳои{0} дар саросари mods {1}</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>То ҳол ягон модули Voidstrap насб нашудааст</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Кодекси мод</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Рамзи модулҳои Voidstrap-и худро паймоиш ва таҳрир кунед</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} наҷот ёфт, модул ҳоло дубора бор карда мешавад</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Файл</value>
@@ -9220,9 +8001,6 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Ҳисобкунаки суръатро клик кунед</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Дурахши аниматсионӣ</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Сохтани ярлиқ дар мизи корӣ</value>
   </data>
@@ -9237,9 +8015,6 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Нусха бардоштани пайванди бозӣ</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Ярлиқ</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Идора</value>
@@ -9646,9 +8421,6 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Дар профили Discord нишон медиҳад, ки дар сервери шумо чанд бозингар ҳаст.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Текстураҳо, садоҳо, моделҳо ва дигар файлҳои бозиро бо файлҳои худ иваз кунед.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Воридоти ZIP</value>
   </data>
@@ -9657,9 +8429,6 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Мод илова кунед ё моде ворид кунед, ки ҷузвдонҳои content, ExtraContent ё PlatformContent дорад.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Модҳои болотар дар рӯйхат афзалият доранд. Барои тағйири тартиб модро кашед.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Татбиқ мешавад ба</value>
@@ -10074,12 +8843,6 @@ SteamVR-ро ҳозир насб кунед?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Бозӣ ё таваққуф</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Ҳангоми кушодан хабарҳои бозиро нишон диҳед</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Ҳангоми кушода шудани қабат панели хабарҳои бозиро худкор мекушояд.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Ҷазираи мусиқӣ</value>
   </data>
@@ -10319,9 +9082,6 @@ SteamVR-ро ҳозир насб кунед?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Пас аз пӯшидани Roblox Voidstrap-ро дубора кушодан</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Ҳангоми пӯшидани Roblox, Voidstrap ба ҷои баромадан ба саҳифаи асосӣ бармегардад.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Литсензияи GNU GPL 3.0</value>
@@ -10665,30 +9425,6 @@ SteamVR-ро ҳозир насб кунед?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Интегратсияҳо</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Фаъолияти Roblox-и худро дар Discord нишон диҳед. Ҳеҷ гоҳ ба Discord ворид нашавед.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Номи таҷриба нишон диҳед</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Таҷрибаи ҷории худро дар ҳолати худ нишон диҳед.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Вақти гузаштаро нишон диҳед</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Намоиш диҳед, ки сеанс чӣ қадар давом мекунад.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Тугмаи ҳамроҳ</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Бигзор дӯстон ба таҷрибаи ҳозираи шумо ҳамроҳ шаванд.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Дастгирии флазия</value>
   </data>
@@ -10787,9 +9523,6 @@ SteamVR-ро ҳозир насб кунед?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Фавран</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Мизоҷи Android Roblox-ро дар Linux x86_64 ва ARM64 тавассути Mocktail иҷро мекунад</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap ба ин макон насб карда натавонист.
@@ -11252,11 +9985,6 @@ SteamVR-ро ҳозир насб кунед?</value>
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade бе дахл ба шейдерҳои Roblox дар Mocktail қубури шейдерҳои Vulkan-и худро истифода мебарад. Sober дастгирӣ намешавад.
-
-RiShade фаъол карда шавад?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade ReShade-и расмиро ҳамчун қабат болои Roblox иҷро мекунад. Он ҳеҷ гоҳ чизе ба муштарии Roblox ворид намекунад.
 
 RiShade фаъол карда шавад?</value>
   </data>
@@ -11869,9 +10597,6 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Дар {0:MMM d, yyyy} қулф шудааст</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Ва мо дӯстони шуморо фаромӯш карда наметавонем: онҳое, ки шумо ҳамроҳ шудаед ва онҳоеро, ки ба шумо ҳамроҳ шуданд.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ROBLOX ШУМО</value>
   </data>
@@ -11880,12 +10605,6 @@ RiShade фаъол карда шавад?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Онҳоро қадр кунед. Бо онҳо зиёфат кунед. Ба онҳо бе сарлавҳа ҳамроҳ шавед.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>СИДЕКИК</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Танҳо ду рафиқ кори баландтарини дастаҷамъиро аз сар мегузаронанд.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Бозии {0}</value>
@@ -11904,12 +10623,6 @@ RiShade фаъол карда шавад?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>Паёмҳои {0:N0}{1}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>сӯҳбати {0}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>Чатхои {0}</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>ТАРЗИ АВАТАР</value>

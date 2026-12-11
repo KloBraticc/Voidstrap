@@ -125,17 +125,8 @@
 
 Windows petos vin konfirmi la forigon de la atestilo poste. Alklaku Jes por fini la purigadon tielRoblox daŭre funkcias normale.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap ne povis aŭtomate ĝisdatigi al versio {0}. Bonvolu ĝisdatigi ĝin permane elŝutante kaj kurante ĝin de la retejo.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox nuntempe funkcias, kaj lanĉi alian petskribon fermos ĝin. Ĉu vi certas, ke vi volas daŭrigi lanĉon?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox eble malfunkcias nun. Vidu {0} por pliaj informoj.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Konekto ne povis esti farita, kio verŝajne indikas malbonan interretan konekton aŭ fajroŝirmilon. Se via konekto estas bona, bonvolu certigi, ke via antiviruso ne blokas Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Vi unue devas instali Voidstrap antaŭ ol malinstali.</value>
@@ -152,21 +143,9 @@ Windows petos vin konfirmi la forigon de la atestilo poste. Alklaku Jes por fini
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Konektante al Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Instalante {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Instalante WebView2, bonvolu atendi...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Komencante {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Ĝisdatigante {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Akirante la plej novan Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Atendante aliajn okazojn...</value>
@@ -186,14 +165,8 @@ Windows petos vin konfirmi la forigon de la atestilo poste. Alklaku Jes por fini
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Blanka</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Kuru en specifa ludo</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>Ludo ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Aŭtomata fermo kiam la ludo fermiĝas</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Simpla</value>
@@ -218,9 +191,6 @@ Windows petos vin konfirmi la forigon de la atestilo poste. Alklaku Jes por fini
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} -versio {1} ne plu estas subtenata</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} -versio {1} ne estas rekonita</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} ne povas havi infanon de {1}</value>
@@ -337,9 +307,6 @@ Windows petos vin konfirmi la forigon de la atestilo poste. Alklaku Jes por fini
     <value>Malsukcesis agordi kutiman ekfunkciigilon: {0}.
  Defaŭlte al Flua.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Neniu kutima temo elektita.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Alinomi</value>
   </data>
@@ -399,9 +366,6 @@ Windows petos vin konfirmi la forigon de la atestilo poste. Alklaku Jes por fini
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Malfermu protokoldosieron</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Diversaj</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Nomo</value>
   </data>
@@ -448,10 +412,6 @@ Windows petos vin konfirmi la forigon de la atestilo poste. Alklaku Jes por fini
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Loko</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Loko: {0}
-Klaku por pliaj informoj</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Konektita al publika servilo</value>
   </data>
@@ -467,23 +427,11 @@ Klaku por pliaj informoj</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Loku {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Metu {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} -serviloj skanitaj</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Refreŝigi</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Ŝarĝu pli da serviloj</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Kaŝi plenajn servilojn</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Serĉu urbon, landon aŭ servilan ID</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Plej multaj ludantoj</value>
@@ -496,9 +444,6 @@ Klaku por pliaj informoj</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Aliĝu</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Nuna</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Ŝarĝante publikajn servilojn</value>
@@ -524,29 +469,8 @@ Klaku por pliaj informoj</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} -ludantoj</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Pingu {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Nekonata</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Plej bona matĉo</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Plej bona matĉo</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Blokita</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Pri {0} ms de vi</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Ĝis nun troviĝis {0} -serviloj</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} de {1} -serviloj troviĝis</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Movas vin al {0}</value>
@@ -590,9 +514,6 @@ Klaku por pliaj informoj</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Vi estas ĉi tie</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Lud-retumilo</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Daŭrigu</value>
   </data>
@@ -601,9 +522,6 @@ Klaku por pliaj informoj</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Serĉu</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Serĉu ludojn de Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Ŝarĝante ludojn</value>
@@ -614,20 +532,11 @@ Klaku por pliaj informoj</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Neniuj plej ŝatataj ludoj konservitaj</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Serĉu ludon Roblox laŭ nomo</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Neniuj ludoj trovitaj por {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Ne eblis ŝargi ludojn</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} ludanta</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Aliĝu</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Aldonu Fast Flag</value>
@@ -856,17 +765,11 @@ Se ne, tiam bonvolu raporti ĉi tiun escepton per [GitHub -afero]({1}) kune kun 
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap jam funkcias</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Vi povas fari ĝin aspekti malsama, retro, aŭ eĉ nur kiel Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Agordu aliajn diversajn agordeblajn opciojn.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Personigo</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Devas esti multgranda .ico-dosiero kun grandecoj 16px ĝis 128px. Agordu Ikonon kiel 'Persona' por uzi ĝin.</value>
@@ -891,12 +794,6 @@ Se ne, tiam bonvolu raporti ĉi tiun escepton per [GitHub -afero]({1}) kune kun 
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Ikono</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Antaŭrigardo</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Elektu kiel ĝi devus aspekti. Malhela temo ne validas por Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Stilo</value>
@@ -925,9 +822,6 @@ Se ne, tiam bonvolu raporti ĉi tiun escepton per [GitHub -afero]({1}) kune kun 
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Devigu Roblox reinstaladon</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Aldonu novan</value>
   </data>
@@ -936,13 +830,6 @@ Se ne, tiam bonvolu raporti ĉi tiun escepton per [GitHub -afero]({1}) kune kun 
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Reen</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Misuzo de tio povas konduki al malstabileco aŭ neatenditaj aferoj.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Uzu kun singardemo.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Kelkaj el la flagoj, kiujn vi provas importi, jam havas fiksitajn valorojn. Ĉu vi ŝatus anstataŭigi iliajn nunajn valorojn per tiuj difinitaj en la importo?
@@ -954,14 +841,8 @@ Estas {0} konfliktantaj flagdifinoj:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Forigi elektitan</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Administru vian propran Fast Flags. Duoble alklaku kolumnon por redakti.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Eksportu JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>La enskribo por '{0}' ne validas ĉar la nomo povas enhavi nur literojn, ciferojn kaj substrekojn.</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>La JSON kiun vi enigis ne ŝajnas esti valida. Bonvolu kontroli ĝin kaj provi denove.
@@ -970,25 +851,14 @@ Pliaj informoj:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>La enskribo por '{0}' ne validas ĉar la nomo devas komenciĝi per FFlag, DFInt, ktp.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Kopiita al tondujo.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Ŝajnas, ke vi importas tre grandan agordon. Vi devus nur importi agordojn, kiujn vi plene komprenas. NE blinde algluu en agordojn faritajn de aliaj homoj. Se vi daŭrigos, vi tre verŝajne finos kun stabilecproblemoj kaj renkontos neatenditajn ŝanĝojn.
-
-Ĉu vi certas, ke vi volas daŭrigi?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Serĉu</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Montru antaŭdifinitajn flagojn</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>RedaktoroFast Flag</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Reiru</value>
@@ -1007,46 +877,11 @@ NE uzu ĉi tion por importi grandajn "flaglistojn" faritajn de aliaj homoj, kiuj
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Kontrolu kiel specifaj parametroj kaj funkcioj de la motoro Roblox estas agorditaj.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Administru vian propran Fast Flags. Uzu kun singardemo.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Lernu pli pri Fast Flags, kion faras ĉi tiuj antaŭaj agordoj kaj kiel uzi ilin.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D ekskluziva plenekrano uzante Alt+Enter estas ebligita defaŭlte.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Preferata eskapa menuversio</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox reduktas vian bildigan kvaliton depende de kiel via ekrano estas skalita en Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Konservu bildigan kvaliton kun ekranskalo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Agordu al 0 por defaŭltoj, se vi volas uzi la denaskan kadron-malŝlosilon de Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Framerate limo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Ŝanĝita per [klavaj ŝparvojoj]({0}). Enigu ID de grupo en kiu vi estas.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Kaŝante GUI-ojn</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Elektita estos forto ebligita en ĉiuj ludoj. [Atentu, povas kaŭzi lumproblemojn!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Preferata lumteknologio</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Bildiga reĝimo</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Elektante 'Ne' ignoros ĉi tiun averton kaj daŭrigos instaladon.</value>
     <value>Vidu informojn pri administrado kaj kreado de mods.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Elektu tiparon...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Tipara grandeco povas esti ĝustigita en la langeto de Motoraj Agordoj.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>La dosiero, kiun vi elektis, ne ŝajnas esti valida tiparo.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Forigi aplikatan tiparon</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Uzu kutiman tiparon</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Administru kutimajn Roblox-modojn ĉi tie.</value>
   </data>
@@ -1249,26 +1069,11 @@ Iu teksto eble ne estas tradukita al preferata lingvo.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Traduku la tutan interfacon Voidstrap al iu ajn lingvo. Denaskaj tradukoj estas uzataj unue, kaj restanta teksto estas tradukita viva.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Aŭtomata tradukado Discord RPCs</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Aŭtomate traduku Discord Rich Presence tekston uzante la elektitan lingvon.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Permesu uzon de nesubtenataj lingvoj Roblox</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Nur validas por ludoj lanĉitaj de la retejo Roblox .</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Nova UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Bildo kaj Grafiko</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Uzantinterfaco kaj Aranĝo</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Permesu al Voidstrap administri Fast Flags</value>
@@ -1278,15 +1083,6 @@ Iu teksto eble ne estas tradukita al preferata lingvo.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Kontraŭaliasa kvalito (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Malebligu post-prilaborajn efikojn</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Malebligu plenekranan titolbreton</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Malhelpas ĝin montriĝi kiam ajn vi movas vian muson al la supro de la ekrano.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Tekstura kvalito</value>
@@ -1303,41 +1099,12 @@ Iu teksto eble ne estas tradukita al preferata lingvo.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Nivelo 3 (Plej alta)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Malebligu ludantajn ombrojn</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Grando de tiparo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Defaŭlta valoro estas 1. Alĝustigu se vi uzas kutiman tiparon.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Malebligu terenajn teksturojn</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Malebligu herban movon</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap ne povas elŝuti Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox ne estas elŝutebla nuntempe. Bonvolu legi la sekvan helppaĝon por pliaj informoj: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Importi el dosiero</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>DosierojJSON, TXT kaj Markdown</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>La enskribo por '{0}' ne validas ĉar la valoro devas esti bulea (aŭ 'Vera' aŭ 'Malvera')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>La enskribo por '{0}' ne validas ĉar la valoro devas esti nombro</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Neniu protokoldosiero estos skribita por ĉi tiu lanĉo ĉar Voidstrap ne povas skribi al la dosierujo ĉe '{0}'</value>
@@ -1350,9 +1117,6 @@ Iu teksto eble ne estas tradukita al preferata lingvo.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Sistemo Defaŭlto</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>La enskribo por '{0}' ne validas ĉar la lokfiltrilo ne estas ĝuste formatita.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap Instalilo</value>
@@ -1378,12 +1142,6 @@ Iu teksto eble ne estas tradukita al preferata lingvo.</value>
 
 Ĉi tiu instala procezo estos rapida kaj simpla, kaj vi povos agordi iun ajn el la agordoj de Voidstrappost instalado.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Bonvolu klaki 'Sekva' por daŭrigi.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Vi provas instali version {0} de Voidstrap, sed la plej nova disponebla versio estas {1}. Ĉu vi ŝatus elŝuti ĝin?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Elektu kien instali</value>
@@ -1444,18 +1202,6 @@ Kion vi ŝatus fari?</value>
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Lanĉu Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Agordi agordojn</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Havas problemon?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Vidu la Vikio por helpo</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Vi nuntempe ne havas la rultempon WebView2 instalita. Iuj funkcioj de Roblox ne funkcios ĝuste sen ĝi, kiel la labortabla programo. Ĉu vi ŝatus elŝuti ĝin nun?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap ne povis krei ŝparvojojn por la Labortablo kaj Komenca menuo. Provu krei ilin poste per la agordoj.</value>
   </data>
@@ -1464,9 +1210,6 @@ Kion vi ŝatus fari?</value>
 
 Se ne, tiam bonvolu raporti ĉi tiun escepton al la prizorgantoj de ĉi tiu forko. NE raportu ĉi tion al la GitHub -problemoj deVoidstrap , ĉar ĉi tio estas neoficiala konstruo.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Ĉi tiuj estas ĝeneralaj ŝparvojoj, kiuj aperigas plurelektan lanĉmenuon. Ŝparvojoj por specifaj funkcioj povas esti kreitaj poste en la agordoj.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Agordu kiel Voidstrap povas esti facile lanĉita.</value>
@@ -1508,9 +1251,6 @@ Se ne, tiam bonvolu raporti ĉi tiun escepton al la prizorgantoj de ĉi tiu fork
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Tradukistoj</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Vi havas nekonservitajn ŝanĝojn. Ĉu vi certas, ke vi volas fermi sen konservi?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>La versio de Voidstrap , kiun vi lanĉis, estas pli malnova ol la versio, kiun vi nun instalis.
 Problemoj povas okazi kaj viaj agordoj povas esti ŝanĝitaj. Reinstalo estas rekomendita.
@@ -1518,14 +1258,6 @@ Problemoj povas okazi kaj viaj agordoj povas esti ŝanĝitaj. Reinstalo estas re
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox malsukcesis lanĉi.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox kraŝis.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Por informoj pri kial tio povus okazi kaj kiel tio povas esti solvita, bonvolu legi [ĉi tiun helpartikolon]({0}).
-
-Kontrolu ĉu Roblox funkcias kun [la originala lanĉilo]({1}). Se ĝi ne faras, tiam ĉi tio ne estas problemo de Voidstrap . Se jes, tiam raportu al la helpartikolo.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Ne eblis ŝargi datumojn pro reta eraro.</value>
@@ -1536,39 +1268,17 @@ Kontrolu ĉu Roblox funkcias kun [la originala lanĉilo]({1}). Se ĝi ne faras, 
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Voidstrap-subtenantoj</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Ĉi tiuj estas homoj, kiuj subtenis Voidstrap per Ko-fi. Koran dankon al ĉiuj ĉi tie!
-Ĉiu persono ĉi tie estas vicigita laŭ sia ĝenerala promeso.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Viaj agordoj ne povus esti ŝargitaj. Ili estis restarigitaj al la defaŭlta agordo.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Via Fast Flags ne povis esti ŝargita. Ili estis restarigitaj al la defaŭlta agordo.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Ludhistorio</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Aliĝu</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Via nuna ludo ne aperos sur via Discord-ĉeesto ĉar okazis eraro dum la ŝarĝo de la ludaj informoj.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Viaj lastaj 5 tagoj da ludhistorio. Iuj serviloj eble ne plu estas disponeblaj.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>La servila loko ne povus esti pridemandita. Vi eble aliĝas al ludoj tro rapide.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Bonvolu provi denove poste.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Por ĉi tiu lanĉo, Roblox ne estos kontrolita por ĝisdatigoj, kaj ŝanĝoj al modoj ne estos aplikataj.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Ĉar Roblox devas esti instalita aŭ ĝisdatigita, Voidstrap ne povas daŭri.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap estis instalita al ĉi tiu loko antaŭe kaj ankoraŭ ĉeestas, tamen la instalilo ne povas anstataŭigi la malnovan ruleblan. 
@@ -1611,24 +1321,6 @@ Bonvolu mane forigi Voidstrap.exe de la instalilo aŭ provu rekomenci vian siste
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap ne povas skribi al la Windows Registro. Antiviruso verŝajne malhelpas kaj kaŭzas problemojn. Bonvolu kontroli por certigi, ke ne ekzistas io, kio limigus la funkciadon deVoidstrap .</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Monata</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Unufoja</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Agordi opciojn rilate al la konduto de Voidstrapmem.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Ebligu sendon de analizoj al Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Ĝi estas anonima kaj nenio malbona, promesu. Por kompreno pri tio, kion Voidstrap kolektas kaj kial, vidu la [privatecan politikon] de Voidstrap ({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analitiko</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Restarigu ĉion al defaŭltoj</value>
   </data>
@@ -1653,10 +1345,6 @@ Dum ĝi estas ebligita, ĝi aŭtomate lanĉos Robloxpost fermo de Agordoj, kaj r
     <value>Instali</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Aliĝu al nia discord-servilo</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Ikonoj</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Dum ĝi estas ebligita, ĝi aŭtomate lanĉos Robloxpost fermo de Agordoj, kaj r
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag Rezervoj</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Konservu kaj ŝarĝu rapidajn flagajn Rezervojn.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>RedaktoroFast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Konservu nunajn flagojn</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag Rezervoj</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Ŝarĝo</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Nuliganta ĝisdatigon de Roblox .</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade subteno</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Por optimuma rendimento necesas subtenata grafikkarto.
-Ĉi tiu funkcio estas esenca por ke ombriloj funkciu ĝuste.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kanalo</value>
@@ -1707,12 +1373,6 @@ Dum ĝi estas ebligita, ĝi aŭtomate lanĉos Robloxpost fermo de Agordoj, kaj r
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Kutimo</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap provis ĝisdatigi Roblox sed ne povas ĉar la dosieroj de Roblox ankoraŭ estas uzataj.
-
-Bonvolu fermi ajnajn aplikaĵojn, kiuj eble uzas la dosierojn de Roblox , kaj relanĉi.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip-arkivo</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Bonvolu fermi ajnajn aplikaĵojn, kiuj eble uzas la dosierojn de Roblox , kaj re
     <value>Eksporto</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Eksporti diagnozajn datumojn</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Kolektu informojn, kiuj povas esti alŝutitaj interrete por solvi problemon, kiun vi havas.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap-agordo</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Ĉiuj protokoloj de Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Io verŝajne malhelpas Voidstrap konektiĝi al interreto.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>La konekto finiĝis, kio povus indiki malbonan interretan konekton aŭ fajroŝirmilon.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Ŝanĝu disfaldajn kaj instalajn agordojn por Roblox &amp; Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Kanalo</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Elektu disfaldan kanalon. Ne ŝanĝu, krom se vi scias, kion vi faras.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Versio</value>
@@ -1756,146 +1390,14 @@ Bonvolu fermi ajnajn aplikaĵojn, kiuj eble uzas la dosierojn de Roblox , kaj re
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox ĝisdatigoj</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Kiam estas malfunkciigita Roblox-kliento ne ĝisdatigos al pli nova versio.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Elŝutante</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Statuso de elŝuto de Bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Ŝanĝi elŝutan ĉenon. {0} estas paknomo, {1} estas elŝutita pakaĵoj kaj {2} estas totala grandeco de pakaĵoj.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Malebligu Roblox-telemetrion</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Rimarku, ke ĉi tio malŝaltas nur iujn el la telemetrio Roblox .</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Antaŭŝarĝo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Antaŭŝargas Plej multajn Teksturojn kaj Tiparojn (Averto: Eble Pliigas Ŝarĝan Tempon!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Tavoligita vestaĵo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Malhelpu tavoligitajn vestaĵojn bildi sur la avataroj de aliaj ludantoj.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Malhela reĝimo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Aktivigas la fruan aliron DarkMode de Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetrio</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Malhela reĝimo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Antaŭŝarĝo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Tavoligita</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Kiam estas malŝaltita, Roblox uzos malnovan supran trinkejon.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Forigi Nunajn FFlags</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Ĉi tiu kanalo estas malaktuala kaj verŝajne ne plu estas ĝisdatigita. Bonvolu uzi alian kanalon.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>La kanalo sur kiu vi estas nuntempe ({0}) estas malaktuala, kaj ŝajnas ne plu ricevi ĝisdatigojn.\n
-Ĉu vi ŝatus ŝanĝi al la defaŭlta kanalo ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Aŭtomata kanala ŝanĝo</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox aŭ Voidstrap eble provos ŝanĝi vian preferatan kanalon.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Ŝanĝi aŭtomate</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Ĉiam prompto</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Neniam ŝanĝi</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Sencimigi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox Menuo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Debloat Roblox menuo kun kutimaj baskuloj</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Deplojo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR baskulo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Reago butono</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Lingvo-elektilo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Haptics-butono</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Framerate-ĉapo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Babiltraduko</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Permesas malebligi VR-reĝimon.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Kaŝas la butonon por sendi komentojn pri tradukkvalito.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Malebligas haptajn respondajn funkciojn, kiel vibrojn por regiloj.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox provas agordi vian kanalon al {0}, tamen via nuna preferata kanalo estas {1}.
-
-Ĉu vi ŝatus ŝanĝi vian preferatan kanalon al {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Forigas FPS -antagordojn de la menuo.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Permesas al ludantoj malŝalti interfactradukadon.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Malebligas aŭtomatan tradukadon de babilmesaĝoj.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Flagŝtato</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Montru valorojn de specifitaj flagoj dum rultempo. Ĉiu flago estas apartigita per komo.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
@@ -1921,20 +1423,8 @@ Bonvolu fermi ajnajn aplikaĵojn, kiuj eble uzas la dosierojn de Roblox , kaj re
   <data name="Common.Time" xml:space="preserve">
     <value>Tempo</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Versio hash</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Devigu Voidstrap elŝuti version de specifa hash. Bonvolu ne ŝanĝi se vi ne havas ideon, kion tio faras.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Konservu kaj Lanĉu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Ping paneo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Sendas detalajn ping-informojn al la Roblox-konzolo.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Lanĉo malsukcesis pro mankanta kliento.
@@ -1943,26 +1433,8 @@ Bonvolu ebligi Roblox-ĝisdatigojn.</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Ludantaj protokoloj</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>La specifita kanalo aŭ ne ekzistas aŭ estas privata</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>La kanalo sur kiu vi estas nuntempe ({0}) nun estis limigita de publika uzo. Vi nun estos sur la defaŭlta kanalo ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Akiro de plej novaj deploj informoj, bonvolu atendi...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Mesaĝo</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Mesaĝaj protokoloj</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Montras lastatempe senditajn mesaĝojn de ludantoj.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Bloxshade-subteno estas postulata por ombriloj.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Dankon pro uzi Bloxshade kun Voidstrap</value>
@@ -1991,12 +1463,6 @@ Bonvolu ebligi Roblox-ĝisdatigojn.</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Plej novaj ĝisdatigoj kaj anoncoj</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Ŝarĝante novaĵojn...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Novaĵoj Detaloj</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Bonvolu ebligi Roblox-ĝisdatigojn.</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Malebligita</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Uzo defaŭlta de Sober lasas agordon sub la kontrolo de Sober . Forigo de superregado restarigas la valoron, kiun Voidstrap subtenis.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Finu la unuan kuron de Soberantaŭ ol agordi anstataŭojn, tiam fermu Soberantaŭ ol ŝanĝi ilin. Konservitaj ŝanĝoj validas la venontan fojon kiam Soberkomenciĝas.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Sesio kaj agado</value>
@@ -2038,18 +1498,6 @@ Bonvolu ebligi Roblox-ĝisdatigojn.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Fermas Sober post forlasado de sperto.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Lasu Sober publikigi ludadon per Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord aliĝi butonon</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Lasu Sober inkluzivi aligbutonon en Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode integriĝo</value>
@@ -2083,12 +1531,6 @@ Bonvolu ebligi Roblox-ĝisdatigojn.</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Agado</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Indikilo de la loko de servilo</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Montras la servilan situindikilon de Soberdum ludado.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Tuŝa reĝimo</value>
@@ -2171,9 +1613,6 @@ Bonvolu ebligi Roblox-ĝisdatigojn.</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Forigi fonon</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Elektu la temon uzatan tra ĉiu fenestro de Voidstrap .</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Agordu</value>
   </data>
@@ -2253,9 +1692,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Restarigi</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Refreŝigi</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Legante Windows-retajn adaptilojn...</value>
   </data>
@@ -2312,9 +1748,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Uzu validan ŝparvojnomon sen oblikvoj aŭ rezervitaj dosiernomoj.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Ŝparvojo kun ĉi tiu nomo jam ekzistas. Elektu alian nomon.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Elektu ŝparvojan ikonon</value>
@@ -2576,7 +2009,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="FlagSearch.Message13" xml:space="preserve"><value>La flagdosiergrandeco estas nevalida</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>La flagdosiero ŝanĝiĝis dum ĝi estis legita</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>La enigo de flago estas tro granda</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Eksportitaj {flags.Count} -flagoj al {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Eksporto Kompleta</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Eraro dum eksporto de flagoj:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Eksporta Eraro</value></data>
@@ -2655,12 +2087,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Nekonata</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Rete</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Senrete</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Kontrolita: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Ludo</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Subloko</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Trovu la aliajn lokojn en ĉi tiu sperto.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Ŝargi sublokojn</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>La kreinto devas permesi rektajn kuniĝojn. Kelkaj sublokoj postulas enludan teletransporton.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Enigu Ludan ID por aŭtomate ŝargi ĝiajn sublokojn.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Remalfermu ĉi tiun langeton por provi denove.</value></data>
@@ -2825,12 +2250,6 @@ Kion vi ŝatus fari?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Sub paĝo</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz virtuala ekrano</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Spegulas la ĉefan ekranon dum Roblox funkcias kaj restarigas ĝin kiam Roblox fermiĝas. La fizika ekrano tenas sian propran refreŝigan limon.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Gepatra Lingvo</value>
   </data>
@@ -2872,15 +2291,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Antaŭen</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>HEJMO</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>BIBLIOTECA</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>NOVAĴOJ</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Kontrolu por Ĝisdatigoj</value>
@@ -2998,9 +2408,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Elektu kion Konservi kaj Lanĉi devus komenci.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Saltu al ajna paĝo aŭ agordo.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Serĉu paĝojn kaj agordojn</value>
@@ -3431,9 +2838,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Ŝarĝu pli</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Reen al mod pakoj</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>de</value>
   </data>
@@ -3445,9 +2849,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Apliki al Miaj Modoj</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Petu por Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Petu por Fleasion</value>
@@ -3470,14 +2871,8 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Miaj Modoj</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Aldonu modon</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Refreŝigu la liston</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Malfermu la modbibliotekan dosierujon</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Serĉu Modilojn...</value>
@@ -3485,23 +2880,14 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Aldoni Mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Pli da mod-agoj</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Malferma Biblioteko</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>AŬ</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Trenu mod por ŝanĝi aplikan ordon</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Ebligu aŭ malŝaltu ĉi tiun modon</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Rigardu ĉi tiun modpakon</value>
@@ -3557,9 +2943,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Montru</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Ekrankoloro</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Saturiĝo</value>
   </data>
@@ -3574,9 +2957,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Negativo estas pli malvarmeta, pozitivo estas pli varma.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Glatigado kaj kadroj</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Kontraŭ aliasing</value>
@@ -3617,15 +2997,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Rekolorigas la ekranon por ke koloroj estu pli facile distingeblaj</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopio (ruĝa/verda)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (ruĝa/verda)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (blua/flava)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Forto</value>
   </data>
@@ -3634,9 +3005,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Montras kion kolorblinduloj vidas prefere ol korekti ĝin.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>En ludaj iloj</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Horloĝo</value>
@@ -3968,12 +3336,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Pura</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Kontroloj de rimedoj</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Sekura planado kaj memorkontroloj por Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU limo</value>
   </data>
@@ -3985,12 +3347,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Priorigu Roblox dum fokuso</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Fona uzado de rimedoj</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Konservu Roblox kaj Voidstrap pli malpezaj kiam ili ne estas aktivaj</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Redukti rimedojn kiam Roblox estas nefokusita</value>
@@ -4111,12 +3467,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Kiel la ludfenestro de Roblox plenigas vian ekranon</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Supermetaĵoj estas kaŝitaj en ekskluziva plenekrano</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Via Windows-muskursoro kaj ĉiu tegaĵo estas kaŝitaj</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Bezonas XWayland sur Linux</value>
@@ -4289,12 +3639,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Aldonu al Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Kontoŝanĝilo</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Kreu, kopiu kaj ŝanĝu kontojn Roblox .</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Rigardu ludojn, kiujn vi lastatempe ludis.</value>
   </data>
@@ -4345,9 +3689,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Aliĝi al ludo de via retumilo malfermas Roblox rekte, kaj lanĉo de Voidstrap fermas ĝin post kiam Roblox komenciĝas. Supermetaĵoj kaj ĉiuj aliaj funkcioj de la ludo Voidstrap ĉesas funkcii.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Ekrano kaj Rezolucio</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Identigi</value>
@@ -4736,9 +4077,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Restarigu ĉiujn preferojn al defaŭlto.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Dosiero de agordoj</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Ŝlosu dosieron de agordoj</value>
   </data>
@@ -4903,30 +4241,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Plej novaj Roblox-Novaĵoj</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Vidu ĉiun Roblox-anoncon</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Esploru ĉiujn novaĵojn</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Nova en la Katalogo</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Vidu ĉiun novan eron en la katalogo Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Vidu pli</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Ŝarĝante novajn katalogajn erojn...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Neniuj novaj katalogaj eroj nun.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Limigita</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Daŭrigu Ludon</value>
@@ -5141,48 +4455,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Loko</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox Kontoŝanĝilo</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Ensalutinta kiel</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Aldonu ĉi tiun konton</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Elsaluti</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Serĉu konservitajn kontojn laŭ nomo, noto aŭ uzantidentigilo</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Importi per kuketo</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Importu konton el ĝia kuketo .ROBLOSECURITY</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Algluu plenan valoron .ROBLOSECURITY, Algluu nur kuketojn, kiujn vi posedas.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|AVERTO: NE PARTU ĈI ĈI...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>AKTUALA</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Aldonu noton</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Ŝaltilo</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Kopiu uzantidentigilon</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Forigi konservitan konton</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Malfermu Redakton</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Redaktu en alia programo. Konservado tie ĝisdatigas ĉi tiun fenestron.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Lanĉilo</value>
   </data>
@@ -5501,17 +4770,11 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>TAKSO</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Ĝenro</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Maksimumaj ludantoj</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Vizitoj</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Kreita</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Ĝisdatigita</value>
@@ -5584,9 +4847,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Lanĉu ludon nun aŭ kreu reuzeblan labortablan ŝparvojon</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Celo</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Uzu la lokan ID de la ludo Roblox URL.</value>
@@ -5819,9 +5079,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Serĉu laŭ ludnomo, kreinto aŭ loko ID...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Elŝutoj</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Instalita</value>
   </data>
@@ -5846,9 +5103,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Aldonaĵoj</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, malfermita en Etendaĵoj</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, malfermita en Etendaĵoj</value>
   </data>
@@ -5866,33 +5120,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Kontrolu dosierojn</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Miaj antaŭdiroj</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Importi antaŭdifinilon</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Eksportu ĉi tiun antaŭdifinilon</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Importu ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Forigu la elektitan antaŭdifinilon</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Nomu ĉi tiun aspekton por konservi ĝin</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Malŝaltu ĉion</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Simpla sed altnivela Corestrap-forko.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Dankon, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Ĉefaj Kontribuantoj</value>
@@ -6113,14 +5340,8 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Aktiva</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Servilo Grandeco</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Babilado</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Babilejoj</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Ŝargante viajn babilojn</value>
@@ -6133,9 +5354,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Novaj ĝisdatigoj kaj anoncoj de Voidstrap aperos ĉi tie</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Legu pli</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Pli frue</value>
@@ -6290,15 +5508,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Malneto</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Kromaj paĝoj grupigitaj sub Pli en la flanka kolumno.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Redaktu la propran Robloxen ludaj agordoj.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Legu Voidstrap-novaĵojn, ĝisdatigojn kaj forumajn afiŝojn.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Provizas informojn pri FFlags-Trajtoj.</value>
   </data>
@@ -6319,9 +5528,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Eldonoj, fonto kaj temoj.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Raporto pri sekurkopio</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Apliki De</value>
@@ -6358,15 +5564,6 @@ Kion vi ŝatus fari?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Elŝutu CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Ordigi:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Filtrilo:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Maldekstre:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Serĉu spertojn</value>
@@ -6685,9 +5882,6 @@ Eraro: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Viva Ekrana Trenmaniero</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Trenu ajnan tegmentkarton rekte tra via ludfenestro. Premu Esc aŭ alklaku Farita kiam fino.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Magneta Klako</value>
   </data>
@@ -6760,9 +5954,6 @@ Eraro: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Kruco</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Dokaj Paneloj</value>
   </data>
@@ -6795,9 +5986,6 @@ Eraro: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Doko ekrano rando</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Elektu ĉu la sesiodoko glitas enen de la malsupro aŭ supro de la ludo.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Fundo</value>
@@ -6841,9 +6029,6 @@ Eraro: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Centra breĉo</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Retikla koloro</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Horizontala centra ofseto</value>
   </data>
@@ -6852,18 +6037,6 @@ Eraro: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Recentrigi la celkruceton</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Montri Frame Generation HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Montras realtempan FPS, generitajn kadrojn kaj motoran telemetrion en ludo.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Uzu kutiman HUD-pozicion</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Ebligas meti la telemetrian skatolon Frame Generation ie ajn sur la ekrano.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Administri konservitajn poziciojn kaj alpinglitajn statojn por ĉiu ilfenestro malfermita de la sesiodoko.</value>
@@ -7231,9 +6404,6 @@ Eraro: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Propra klavaro WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Elektu kutiman sondosieron .wav por klakoj</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Klavaro sona volumo</value>
   </data>
@@ -7254,9 +6424,6 @@ Eraro: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Propra muso WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Elektu kutiman sondosieron .wav por musklakoj</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Musa sono-volumo</value>
@@ -7291,12 +6458,6 @@ Eraro: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Kreu, agordu kaj redaktu kutimajn temojn por la klavoprema superkovraĵo.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Temo &amp; Apero</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Montraj &amp; Sonaj Opcioj</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Nova Temo pri klavopremoj</value>
   </data>
@@ -7305,81 +6466,6 @@ Eraro: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Temaj Kontroloj</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Kruda JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Apliki Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Koloroj &amp; Penikoj</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Ŝlosila Fono (Defaŭlta)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Ŝlosila Fono (Premita)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Ŝlosila Teksta Koloro (Defaŭlta)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Ŝlosila Teksta Koloro (Premita)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS-Nombrilo-Koloro (Defaŭlta)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS-Nombrilo-Koloro (Premita)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Ŝlosila Bordo Koloro</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Brilo / Akcento Koloro</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometrio kaj Brilo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometrio</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Bordo-Dikeco</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Angulo Radiuso</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Brila Radiuso</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Brila Opakeco</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Efektoj kaj Tipografio</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Fona Vitro / Akrila</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Premu Squash Scale</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Tiparo Familio</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Tiparo Pezo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Interaga Viva Antaŭrigardo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Alklaku iun ajn klavon aŭ uzu Testan Sekvencon por antaŭrigardi kuraĝigojn kaj sonojn</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Testa Sekvenco</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Reiri</value>
@@ -7392,9 +6478,6 @@ Eraro: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Uzu Sisteman Akcenton</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>AKCENTO</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>La nomo de la temo ne povas esti malplena.</value>
@@ -7423,23 +6506,8 @@ Eraro: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Temo kun tiu nomo jam ekzistas aŭ la nomo estas malvalida.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Propraj Bildoj</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Ŝlosila Fona Bildo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Premita Ŝlosilo Bildo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Bildo Streĉado</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Bilda Opakeco</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Formata Kodo</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Aldonu Bilddosieron</value>
@@ -7447,59 +6515,14 @@ Eraro: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Malfermu Dosierujon</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Enigu fragmenton</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Klara</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Valida JSON -kodo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Sintaksa eraro</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Temo Kodo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Keycap Customizer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Keycap Bildo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Premita Keycap Bildo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Larĝo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Alteco</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Angulo Radiuso</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Propra Etikedo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Kaŝi Etikedon</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Lingvo</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Kodo analizita sukcese</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Sintaksoeraro en kodo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Apliki Kodon</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 Liberigo!</value>
@@ -7521,42 +6544,6 @@ Eraro: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Malfermu en Etendoj</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Uzas NVIDIA DLSS sur RTX-grafikaj kartoj. La unua elŝuto estas ĉirkaŭ 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Elŝutante la DLSS-dosierojn, ĉi tio povas daŭri minuton...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS estas instalita. Ĝi ŝargas la venontan fojon kiam RiShade komenciĝas.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS estis forigita.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS ne povus esti ŝanĝita: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS bezonas grafikan karton NVIDIA RTX.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox rultempo</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Elektu kiel Voidstrap funkcias Roblox sur Linux. Vi povas ŝanĝi iam ajn de la Roblox-versia menuo.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober kaj Vinegar (rekomenditaj)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober ludas la Android-version de Roblox kaj Vinegar prizorgas Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary prizorgas la macOS-versiojn de Roblox kaj Roblox Studio. Ĝi estas nova kaj ankoraŭ eksperimenta.</value>
@@ -7710,14 +6697,8 @@ Sendu tiun dosieron al kiu ajn helpas vin. Personaj detaloj kiel via komputila u
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>La subtendosiero ne povis esti kreita: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>PRIVATAJ SERVIDOJ</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Privataj serviloj</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Ĉiu privata servilo, kiun vi posedas aŭ al kiu estis invitita, ordigita laŭ ludo.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Ŝargante viajn privatajn servilojn</value>
@@ -7766,26 +6747,6 @@ Sendu tiun dosieron al kiu ajn helpas vin. Personaj detaloj kiel via komputila u
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Serviloj: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI-profunda modelo</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Elŝutante la profundmodelon: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>La profunda modelo estas preta. Ĝi estas uzata la venontan fojon kiam Roblox komenciĝas.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>La profundmodelo ne povus esti elŝutita: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Ŝalti RiDepth por RiShade? Ĝi estas AI-profundmodelo farita por Roblox, kaj efikoj, kiuj bezonas profundon, kiel ĉirkaŭa okludo, kampa profundo kaj reflektoj, aspektas multe pli bone kun ĝi.
-
-Ĝi elŝutas {0} MB. Se vi malakceptas, la enkonstruita takso estas uzata. Vi povas ŝanĝi ĉi tion poste sur la paĝo RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Uzas RiDepth por pli precizaj profundaj efikoj. Aplikas la venontan fojon kiam Roblox komenciĝas.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Sono</value>
@@ -7961,9 +6922,6 @@ Sendu tiun dosieron al kiu ajn helpas vin. Personaj detaloj kiel via komputila u
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studio-aldonaĵoj|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Reen al kromaĵojn</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Malfermu en la Kreinto Vendejo</value>
   </data>
@@ -7984,21 +6942,6 @@ Sendu tiun dosieron al kiu ajn helpas vin. Personaj detaloj kiel via komputila u
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Maksimumigi</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Antaŭdifinita</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Neniuj antaŭdiroj trovitaj en la dosierujo de antaŭdifiniloj RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Antaŭdifinita aplikata.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Antaŭagordita konservita. Ĝi validas la venontan fojon kiam RiShade komenciĝas.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Ĉi tiu antaŭdiro ne povus esti elektita.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Administrado de kontoj</value>
@@ -8177,20 +7120,11 @@ Sendu tiun dosieron al kiu ajn helpas vin. Personaj detaloj kiel via komputila u
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Neniuj mapoj instalitaj</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Overlay klavo</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Malfermas kaj fermas la menuon ReShade dum vi ludas. Alklaku la skatolon, tiam premu klavon.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Premu klavon, Esc nuligas</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} jam estas uzata de alia programo.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Konservite, la ReShade menuo nun malfermiĝas kun {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Eldoni kromprogramon</value>
@@ -8303,12 +7237,6 @@ Sendu tiun dosieron al kiu ajn helpas vin. Personaj detaloj kiel via komputila u
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Eldonado malsukcesis: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"Regi vian ĵaluzon igas vin rimarki, ke la lumo de iu alia ne malheligas vian."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Interŝanĝi ikonojn</value>
   </data>
@@ -8357,35 +7285,11 @@ Sendu tiun dosieron al kiu ajn helpas vin. Personaj detaloj kiel via komputila u
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Farita</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Via grafika karto estas tro malforta por funkcii RiShade glate. Ĉu vi volas ŝalti agadoreĝimon ReShade ? Efektoj funkcias pli rapide, kaj vi povas malŝalti ĝin iam ajn en la ReShade -kovraĵo.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Konekti AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Lasu ajnan AI-apon kiu subtenas MCP legi kaj redakti ĉi tion en reala tempo</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Konektu ajnan AI-apon kiu subtenas MCP, kiel Kursoro, VS Code, Windsurf aŭ LM Studio, por ke ĝi povu legi kaj redakti Voidstrap-redaktistojn en reala tempo.
-
-Aldonu ĉi tiun servilon al la MCP-agordoj en via AI-aplikaĵo:
-
-{0}
-
-Tenu Voidstrap kaj la redaktilon malfermitaj dum la AI funkcias. Ĝiaj ŝanĝoj tuj montriĝas en la antaŭvido kaj estas skribitaj nur sur diskon kiam ĝi konservas.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Konektu ajnan AI-apon kiu subtenas MCP, kiel Kursoro, VS Code, Windsurf aŭ LM Studio, por ke ĝi povu legi kaj redakti Voidstrap-redaktistojn en reala tempo.
-
-Aldonu ĉi tiun servilon al la MCP-agordoj en via AI-aplikaĵo (jam kopiita al via tondujo):
-
-{0}
-
-Tenu Voidstrap kaj la redaktilon malfermitaj dum la AI funkcias. Ĝiaj ŝanĝoj tuj montriĝas en la antaŭvido kaj estas skribitaj nur sur diskon kiam ĝi konservas.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Konekti al {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Elektu kiun AI-apon por konekti al Voidstrap</value>
@@ -8598,9 +7502,6 @@ Tenu Voidstrap kaj la redaktilon malfermitaj dum la AI funkcias. Ĝiaj ŝanĝoj 
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Instalitaj modoj</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Ĉi tiu modo estas ŝaltita sed ne ŝargis. Vidu la problemojn sube.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Lastatempaj problemoj</value>
   </data>
@@ -8672,9 +7573,6 @@ Tenu Voidstrap kaj la redaktilon malfermitaj dum la AI funkcias. Ĝiaj ŝanĝoj 
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Savita {0}/{1} kaj reŝargitaj modoj.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Nekonservitaj ŝanĝoj</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Aktivaj modiffenestroj</value>
@@ -8770,9 +7668,6 @@ Tenu Voidstrap kaj la redaktilon malfermitaj dum la AI funkcias. Ĝiaj ŝanĝoj 
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Neniuj modoj kongruas kun via serĉo.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>de @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Instali</value>
@@ -8939,9 +7834,6 @@ NE instalu ĝin krom se vi fidas @{2} . Nur aŭtomataj kontroloj rigardis ĉi ti
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Retejoj kiujn ĝi kontaktas</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Dosieroj</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Ŝaltu</value>
   </data>
@@ -8957,104 +7849,8 @@ NE instalu ĝin krom se vi fidas @{2} . Nur aŭtomataj kontroloj rigardis ĉi ti
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Uzas vian konton Roblox (nurlega, neniam vidas vian ensaluton)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap Aplika Kodo</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Ĉiu Voidstrap fontdosiero</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Foliumi ĉiun dosierujon kaj dosieron de la Voidstrap-kodo. Redaktoj estas konservitaj kiel kopio sub via Voidstrap-datumdosierujo, la rula aplikaĵo neniam ŝanĝiĝas kaj neniam kraŝas de redakto, kaj la kopioj estas eksportitaj kune kiam vi volas konstrui ilin.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Serĉu dosiernomojn kaj kodon</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Serĉu</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Foliumi dosierojn</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Eksporti ĉiujn</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Skribu la plenan fontarbon, kun viaj redaktoj, en dosierujon, kiun vi elektas</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Konservu kopion</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Restarigi al originalo</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Elektu dosieron maldekstre por legi ĝin</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Ĉi tiu konstruo ne portas la fontliston, rulu plenan konstruon de Voidstrap kaj provu denove</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>La fontlisto ne estas disponebla en ĉi tiu konstruo</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Redaktita kopio konservita</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} -dosieroj el la Voidstrap-kodo, {1} redaktitaj kopioj konservitaj</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>La dosiero ne estis legebla: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} signoj{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, originalo de ĉi tiu konstruo</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, montrante vian redaktitan kopion</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} konservita kiel redaktita kopio, rekonstruo estas necesa por efektivigi ĉi tiun ŝanĝon</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>La ruliĝanta app daŭre uzas sian propran kodon. Eksportu ĉion kaj konstruu la eksportitan dosierujon por fari vian redakton.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Restarigi {0} al la originala dosiero de ĉi tiu konstruo?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Tajpu almenaŭ 2 signojn por serĉi</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} -matĉoj por {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>La serĉo ne povis ruliĝi: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Elektu dosierujon por eksporti la Voidstrap-fonton enen</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Eksportitaj dosieroj {0} al {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Eksportitaj dosieroj {0} . Ĉu malfermi la dosierujon nun?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>La fonto ne povis esti eksportita: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>La dosierujo ne povis esti malfermita: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>La kopio ne povis esti konservita: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Aplika Kodo</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Foliumu kaj redaktu ĉiun fontdosieron Voidstrap ene de la programo</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Ĉi tiu modo anstataŭigas dosierojn, kiujn aliaj ebligitaj modoj ankaŭ anstataŭigas:
@@ -9075,26 +7871,11 @@ Interkovritaj modoj povas fari Roblox aspekti aŭ konduti strange, sed ĉi tio n
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap Modkodo</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Ĉiu Voidstrap mod dosiero</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Foliumu kaj redaktu la kodon de ĉiu instalita Voidstrap-modo. Konservitaj ŝanĝoj tuj reŝargi la mod.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} -dosieroj tra {1} -modoj</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Neniuj Voidstrap-modoj ankoraŭ estas instalitaj</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Modkodo</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Foliumu kaj redaktu la kodon de viaj Voidstrap-modoj</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} konservita, la mod reŝargiĝas nun</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Dosiero</value>
@@ -9220,9 +8001,6 @@ Interkovritaj modoj povas fari Roblox aspekti aŭ konduti strange, sed ĉi tio n
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Alklaku rapidmezurilon</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Vigla brilo</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Krei labortablan ŝparvojon</value>
   </data>
@@ -9237,9 +8015,6 @@ Interkovritaj modoj povas fari Roblox aspekti aŭ konduti strange, sed ĉi tio n
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Kopii la ligilon de la ludo</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Ŝparvojo</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Administri</value>
@@ -9646,9 +8421,6 @@ Interkovritaj modoj povas fari Roblox aspekti aŭ konduti strange, sed ĉi tio n
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Montras kiom da ludantoj estas en via servilo en via Discord-profilo.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Anstataŭigu teksturojn, sonojn, modelojn kaj aliajn ludajn dosierojn per viaj propraj.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Importi ZIP</value>
   </data>
@@ -9657,9 +8429,6 @@ Interkovritaj modoj povas fari Roblox aspekti aŭ konduti strange, sed ĉi tio n
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Aldonu modifon, aŭ importu unu kun dosierujoj content, ExtraContent aŭ PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Modifoj pli alte en la listo havas prioritaton. Trenu modifon por reordigi ĝin.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Validas por</value>
@@ -10074,12 +8843,6 @@ Ludantoj: {2}</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Ludu aŭ paŭzu</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Montri ludajn novaĵojn ĉe malfermo</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Aŭtomate malfermas la panelon de ludaj novaĵoj kiam la surmetaĵo malfermiĝas.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Muzika insulo</value>
   </data>
@@ -10319,9 +9082,6 @@ Ludantoj: {2}</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Remalfermi Voidstrap post kiam Roblox fermiĝas</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Revenigas Voidstrap al la Hejma paĝo kiam vi fermas Roblox, anstataŭ eliri.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU-GPL-Licenco 3.0</value>
@@ -10665,30 +9425,6 @@ Ludantoj: {2}</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integriĝoj</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Riĉa Ĉeesto</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Montru vian Roblox-agadon en Discord. Neniam ensalutu al Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Montru spertonomon</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Montru la nunan sperton en via stato.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Montru pasitan tempon</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Montru kiom longe la sesio funkcias.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Butono Aliĝi</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Lasu amikojn aliĝi al via nuna sperto.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion subteno</value>
   </data>
@@ -10787,9 +9523,6 @@ Ludantoj: {2}</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Tuj</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Rulas la klienton Android Roblox sur Linux x86_64 kaj ARM64 tra Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap ne povis fin instali en ĉi tiu loko.{0}
@@ -11250,11 +9983,6 @@ Ekzemplo:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade uzas sian Vulkan-ombrumilan dukton en Mocktail sen tuŝi la ombrumilojn de Roblox. Sober ne estas subtenata.
-
-Ŝalti RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade rulas la oficialan ReShade kiel surmetaĵon super Roblox. Ĝi neniam enigas ion ajn en la klienton de Roblox.
 
 Ŝalti RiShade?</value>
   </data>
@@ -11867,9 +10595,6 @@ Ekzemplo:
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Malŝlosita ĉe {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Kaj ni ne povas forgesi viajn amikojn: tiujn, kiujn vi aliĝis, kaj tiuj, kiuj aliĝis al vi.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>VIA ROBLOX</value>
   </data>
@@ -11878,12 +10603,6 @@ Ekzemplo:
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Amu ilin. Festiĝu kun ili. Aliĝu al ili sen kapo.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>KALANKULO</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Nur du amikoj spertas pintan teamlaboron.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Ludante {0}</value>
@@ -11902,12 +10621,6 @@ Ekzemplo:
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} mesaĝoj</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} babilejo</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} babiloj</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>AVATAR STILO</value>

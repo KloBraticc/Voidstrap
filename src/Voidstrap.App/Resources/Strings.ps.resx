@@ -125,17 +125,8 @@
 
 Windows به له تاسو څخه وغواړي چې د سند حذف کول تایید کړي. د پاکولو بشپړولو لپاره هو کلیک وکړئ نوRoblox په نورمال ډول پرمخ ځي.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap نشي کولی په اتوماتيک ډول {0}نسخه ته تازه کړي. مهرباني وکړئ دا په لاسي ډول د ویب پاڼې څخه ډاونلوډ او چلولو سره تازه کړئ.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox اوس مهال روان دی، او د بل مثال په لاره اچول به دا وتړي. ایا تاسو ډاډه یاست چې لانچ ته دوام ورکړئ؟</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox ممکن همدا اوس ښکته وي. د نورو معلوماتو لپاره {0} وګورئ.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>اتصال نشي رامینځته کیدی ، کوم چې احتمال د ضعیف انټرنیټ اتصال یا د فایر وال بلاک په ګوته کوي. که ستاسو اړیکه ښه وي، مهرباني وکړئ ډاډ ترلاسه کړئ چې ستاسو انټي ویروس د Voidstrapبلاک نه کوي.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>تاسو باید لومړی د غیر نصبولو دمخه Voidstrap نصب کړئ.</value>
@@ -152,21 +143,9 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>د Robloxسره نښلول ...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>د {product}نصب کول ...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>د WebView2نصب کول، مهرباني وکړئ انتظار وکړئ ...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>د {product}پیل کول ...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>د {product}لوړول ...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>د وروستي Voidstrapترلاسه کول ...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>د نورو پیښو په انتظار...</value>
@@ -186,14 +165,8 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>خالي</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>په یوه ځانګړې لوبه پرمخ</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>د لوبې ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>کله چې لوبه بنده شي اتومات بند شي</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>ساده</value>
@@ -218,9 +191,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>د{0} نسخه {1} نور ملاتړ نه کوي</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>د{0} نسخه {1} ندی پیژندل شوی</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} نشي کولی د {1}ماشوم ولري</value>
@@ -337,9 +307,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
     <value>د دودیز بوټسټریپر په ترتیب کولو کې پاتې راغلی: {0}.
  روانی ته Defaulting.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>کومه دودیزه موضوع نه ده ټاکل شوې.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>نوم بدل کړئ</value>
   </data>
@@ -399,9 +366,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>د لاګ فایل خلاص کړئ</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>متفرقه</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>نوم</value>
   </data>
@@ -448,10 +412,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>ځای</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>ځای: {0}
-د نورو معلوماتو لپاره کلیک وکړئ</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>د عامه سرور سره وصل شوی</value>
   </data>
@@ -467,23 +427,11 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>ځای {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • ځای {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>د{0} سرورونه سکین شوي</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>تازه کړئ</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>نور سرورونه پورته کړئ</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>بشپړ سرورونه پټ کړئ</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>د ښار، هیواد یا سرور ID لټون وکړئ</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>ډیری لوبغاړي</value>
@@ -496,9 +444,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>ګډون وکړئ</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>اوسنۍ</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>د عامه سرورونو بارول</value>
@@ -524,29 +469,8 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>د{0} لوبغاړي</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms، FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>نامعلوم</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>غوره لوبه</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>غوره لوبه</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>بلاک شوی</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>ستاسو څخه د {0} ms په اړه</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>تر اوسه پورې د {0} سرورونه موقعیت لري</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>د {1} سرورونو{0} موقعیت لري</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>تاسو {0}ته لیږدول</value>
@@ -590,9 +514,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>تاسو دلته یاست</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>د لوبې براوزر</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>ادامه ورکړئ</value>
   </data>
@@ -601,9 +522,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>لټون</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>د Roblox لوبو لټون وکړئ</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>د لوبو بار کول</value>
@@ -614,20 +532,11 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>هیڅ د خوښې وړ لوبې خوندي ندي</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>د نوم په واسطه د Roblox لوبې لټون وکړئ</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>د {0}لپاره هیڅ لوبه ونه موندل شوه</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>لوبې نشي پورته کولی</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} لوبه کوي</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>ګډون وکړئ</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Fast Flagاضافه کړئ</value>
@@ -856,17 +765,11 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap لا دمخه روان دی</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>تاسو کولی شئ دا مختلف، ریٹرو، یا حتی د Robloxپه څیر ښکاري.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>بوټسټرپر</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>نور متنوع دودیز انتخابونه تنظیم کړئ.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>اصلاح کول</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>د 16px څخه تر 128px سایزونو سره باید د څو اندازې .ico فایل وي. د دې کارولو لپاره آیکون د 'ګمرک' په توګه تنظیم کړئ.</value>
@@ -891,12 +794,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>عکس</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>مخکتنه</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>غوره کړئ چې دا څنګه ښکاري. تیاره موضوع په میراث / ویسټا کې نه پلي کیږي.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>سټایل</value>
@@ -925,9 +822,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>د Roblox بیا نصبولو ته زور ورکړئ</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>بوټسټرپر</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>نوي اضافه کړئ</value>
   </data>
@@ -936,13 +830,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>شاته</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>د دې ناوړه ګټه اخیستنه کولی شي د بې ثباتۍ یا غیر متوقع شیانو پیښو لامل شي.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>په احتیاط سره وکاروئ.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>ځینې بیرغونه چې تاسو یې د واردولو هڅه کوئ دمخه یې ارزښتونه ټاکلي دي. ایا تاسو غواړئ د دوی اوسني ارزښتونه په وارداتو کې تعریف شوي سره ولیکئ؟
@@ -954,14 +841,8 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>غوره شوی ړنګول</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>خپل Fast Flagsاداره کړئ. د سمون لپاره په کالم دوه ځله کلیک وکړئ.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>JSONصادر کړئ</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>د{0}داخلول د اعتبار وړ ندي ځکه چې نوم یوازې لیکونه، شمیرې، او انډر سکورونه لري</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>هغه JSON چې تاسو داخل کړی د اعتبار وړ نه ښکاري. مهرباني وکړئ دا دوه ځله وګورئ او بیا هڅه وکړئ.
@@ -970,25 +851,14 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>د '{0}' داخلول د اعتبار وړ ندي ځکه چې نوم باید د FFlag، DFInt او داسې نورو سره پیل شي</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>کلپ بورډ ته کاپي شوی.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>تاسو داسې بریښي چې خورا لوی ترتیب وارد کوئ. تاسو باید یوازې هغه ترتیبونه وارد کړئ چې تاسو په بشپړ ډول پوهیږئ. په ړوند ډول د نورو خلکو لخوا جوړ شوي ترتیباتو کې مه پیسټ کړئ. که تاسو دوام ورکړئ، تاسو به ډیر احتمال د ثبات مسلو سره پای ته ورسیږئ او د غیر متوقع بدلونونو سره مخ شئ.
-
-ایا تاسو ډاډه یاست چې دوام ورکړئ؟</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>لټون</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>مخکینۍ بیرغونه وښایاست</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>دFast Flag مدیر</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>بیرته تګ</value>
@@ -1007,46 +877,11 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>کنټرول کړئ چې څنګه ځانګړي Roblox انجن پیرامیټونه او ځانګړتیاوې تنظیم شوي.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>خپل Fast Flagsاداره کړئ. په احتیاط سره وکاروئ.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>د Fast Flagsپه اړه نور معلومات زده کړئ، دا پریزیټ څه کوي، او څنګه یې کارول کیږي.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>د Alt+Enter په کارولو سره دDirect3D ځانګړی بشپړ سکرین په ډیفالټ فعال دی.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>د فرار مینو غوره نسخه</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox ستاسو د رینډینګ کیفیت کموي پدې پورې اړه لري چې ستاسو نندارتون په Windowsکې څنګه اندازه کیږي.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>د نندارې اندازه کولو سره د رینډینګ کیفیت ساتل</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>د ډیفالټ لپاره 0 ته وټاکئ که تاسو غواړئ د Robloxاصلي چوکاټ انلاکر وکاروئ.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>د چوکاټ حد</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>د [کیبورډ شارټ کټونو] ({0}) سره ټګل شوی. د هغه ګروپ ID داخل کړئ چې تاسو پکې یاست.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>د GUI پټول</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>غوره شوی یو به په ټولو لوبو کې ځواکمن شي. [خبردار اوسئ، ممکن د روښنايي مسلو لامل شي!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>د رڼا ټیکنالوژۍ غوره کول</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>د وړاندې کولو حالت</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
     <value>د موډونو اداره کولو او جوړولو په اړه معلومات وګورئ.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>فونټ غوره کړئ...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>د فونټ اندازه د انجن ترتیباتو ټب کې تنظیم کیدی شي.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>هغه فایل چې تاسو غوره کړی د اعتبار وړ فونټ فایل نه ښکاري.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>پلي شوي فونټ لرې کړئ</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>دودیز فونټ وکاروئ</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>دلته دودیز Roblox موډونه اداره کړئ.</value>
   </data>
@@ -1249,26 +1069,11 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>ټول Voidstrap انٹرفیس هرې ژبې ته وژباړئ. اصلي ژباړې لومړی کارول کیږي، او پاتې متن په ژوندۍ ژباړل کیږي.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>د Discord RPCs اتومات ژباړه</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>د ټاکل شوې ژبې په کارولو سره د Discord Rich Presence متن په اتومات ډول وژباړئ.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>د غیر ملاتړ شوي Roblox ژبو کارولو ته اجازه ورکړئ</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>یوازې د Roblox ویب پاڼې څخه پیل شوي لوبو باندې تطبیق کیږي.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + نوی UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>رینډینګ او ګرافیک</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>د کارن انٹرفیس او ترتیب</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Voidstrap ته اجازه ورکړئ چې د Fast Flagsاداره کړي</value>
@@ -1278,15 +1083,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>د الیاس کولو ضد کیفیت (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>د پروسس کولو وروسته اغیزې غیر فعال کړئ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>د بشپړ سکرین سرلیک بار غیر فعال کړئ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>دا د ښودلو مخه نیسي کله چې تاسو خپل موږک د سکرین سر ته حرکت کوئ.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>د جوړښت کیفیت</value>
@@ -1303,41 +1099,12 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>کچه 3 (لوړ)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>د لوبغاړو سیوري غیر فعال کړئ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>د فونټ اندازه</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>ډیفالټ ارزښت 1 دی. تنظیم کړئ که تاسو دودیز فونټ کاروئ.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>د ځمکې جوړښت غیر فعال کړئ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>د واښو حرکت غیر فعال کړئ</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap د Robloxډاونلوډ کولو توان نلري</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>په دې وخت کېRoblox نشي ډاونلوډ کیدی. مهرباني وکړئ د لا زیاتو معلوماتو لپاره لاندې مرسته پاڼه ولولئ: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>له فایل څخه وارد کړئ</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON، TXT، او مارک ډاون فایلونه</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>د '{0}' داخلول د اعتبار وړ ندي ځکه چې ارزښت باید بولین وي (یا 'ریښتیا' یا 'غلط')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>د{0}داخلول د اعتبار وړ ندي ځکه چې ارزښت باید یو شمیر وي</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>د دې لانچ لپاره به د لاګ فایل ونه لیکل شي ځکه چې Voidstrap نشي کولی په '{0}' کې فولډر ته ولیکي</value>
@@ -1350,9 +1117,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>سیسټم ډیفالټ</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>د '{0}' داخلول د اعتبار وړ ندي ځکه چې د ځای فلټر سم شکل نه دی شوی.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>دVoidstrap انسټالر</value>
@@ -1378,12 +1142,6 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
 
 دا نصبولو پروسه به چټکه او ساده وي، او تاسو به د نصب کولو وروسته د Voidstrapهر ډول ترتیبات ترتیب کړئ.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>مهرباني وکړئ د دوام لپاره 'بل' کلیک وکړئ.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>تاسو هڅه کوئ چې د Voidstrapنسخه {0} نصب کړئ، مګر وروستۍ نسخه شتون لري {1}ده. ایا تاسو غواړئ دا ډاونلوډ کړئ؟</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>غوره کړئ چیرې چې نصب کړئ</value>
@@ -1444,18 +1202,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Robloxپیل کړئ</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>ترتیبات تنظیم کړئ</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>ستونزه لرئ؟</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>د مرستې لپاره ویکي وګورئ</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>تاسو اوس مهال د WebView2 چلولو وخت نلرئ. د Roblox ځینې ځانګړتیاوې به د دې پرته په سمه توګه کار ونکړي، لکه د ډیسټاپ ایپ. ایا تاسو غواړئ دا اوس ډاونلوډ کړئ؟</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap نشي کولی د ډیسټاپ او سټارټ مینو لپاره شارټ کټونه رامینځته کړي. هڅه وکړئ دوی وروسته د ترتیباتو له لارې رامینځته کړئ.</value>
   </data>
@@ -1464,9 +1210,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
 
 که نه، نو مهرباني وکړئ د دې فورک ساتونکو ته دا استثنا راپور کړئ. دا دVoidstrap د GitHub مسلو ته راپور مه ورکوئ، ځکه چې دا یو غیر رسمي جوړښت دی.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>دا عمومي شارټ کټونه دي چې د څو انتخاب لانچ مینو راوړي. د ځانګړو دندو لپاره شارټ کټونه وروسته په ترتیباتو کې رامینځته کیدی شي.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>تنظیم کړئ چې څنګه Voidstrap په اسانۍ سره پیل کیدی شي.</value>
@@ -1508,9 +1251,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="About.Translators.Title" xml:space="preserve">
     <value>ژباړونکي</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>تاسو نه خوندي شوي بدلونونه لرئ. ایا تاسو ډاډه یاست چې پرته له خوندي کولو بندول غواړئ؟</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>د Voidstrap نسخه چې تاسو یې پیل کړې د هغه نسخې څخه پخوانۍ ده چې تاسو اوس مهال نصب کړې. د
 مسلې ممکن واقع شي او ستاسو تنظیمات بدل شي. د بیا نصبولو سپارښتنه کیږي.
@@ -1518,14 +1258,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox په پیل کولو کې پاتې راغلی.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox ټکر شوی.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>د دې په اړه د معلوماتو لپاره چې دا ولې پیښ کیدی شي او دا څنګه حل کیدی شي، مهرباني وکړئ [دا د مرستې مقاله]({0}) ولولئ.
-
-وګورئ چې ایا Roblox د [اصلي لانچر] ({1}) سره کار کوي. که دا نه وي، نو دا د Voidstrap مسله نده. که دا وي، نو د مرستې مقالې ته مراجعه وکړئ.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>د شبکې د خطا له امله ډاټا نشي پورته کولی.</value>
@@ -1536,39 +1268,17 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>دVoidstrap ملاتړي</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>دا هغه خلک دي چې د Ko-fi له لارې یې د Voidstrap ملاتړ کړی. دلته له ټولو څخه یوه لویه مننه!
-دلته هر سړی د دوی د عمومي ژمنې له مخې درجه بندي کیږي.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>ستاسو ترتیبات نشي پورته کیدی. دوی د ډیفالټ ترتیب ته بیا تنظیم شوي.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>ستاسو Fast Flags نشي پورته کولی. دوی د ډیفالټ ترتیب ته بیا تنظیم شوي.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>د لوبې تاریخ</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>بیا یوځای کیدل</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>ستاسو اوسنۍ لوبه به ستاسو د Discord شتون کې ونه ښیې ځکه چې د لوبې معلوماتو بارولو پرمهال یوه تېروتنه رامنځته شوه.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>ستاسو د لوبې تاریخ وروستۍ 5 ورځې. ځینې سرورونه ممکن نور شتون ونلري.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>د سرور ځای پوښتنه نشي کولی. تاسو ممکن ډیر ژر په لوبو کې ګډون وکړئ.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>مهرباني وکړئ وروسته بیا هڅه وکړئ.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>د دې لانچ لپاره، Roblox به د نوي کولو لپاره ونه کتل شي، او په موډونو کې بدلونونه به پلي نشي.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>ځکه چې Roblox نصب یا لوړولو ته اړتیا لري، Voidstrap دوام نشي کولی.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap مخکې له دې ځای ته نصب شوی او اوس هم شتون لري، که څه هم انسټالر نشي کولی پخوانی اجرایوي بیرته راوباسي. 
@@ -1611,24 +1321,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap نشي کولی د Windows راجستر ته ولیکي. یو انټي ویروس احتمال لري مداخله وکړي او ستونزې رامینځته کړي. مهرباني وکړئ وګورئ چې ډاډ ترلاسه کړئ چې هیڅ شی شتون نلري چې دVoidstrap عملیات محدود کړي.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>میاشتنی</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>یو بند</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>پخپله د Voidstrapچلند پورې اړوند اختیارونه تنظیم کړئ.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Voidstrapته د تحلیلونو لیږل فعال کړئ</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>دا بې نومه دی او هیڅ بد ندی، ژمنه. د بصیرت لپاره چې Voidstrap څه راټولوي او ولې، د Voidstrap [د محرمیت پالیسي]({0}) وګورئ.</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>تجزیات</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>هرڅه په ډیفالټ کې تنظیم کړئ</value>
   </data>
@@ -1653,10 +1345,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
     <value>نصب کړئ</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>زموږ د ګډوډ سرور سره یوځای شئ</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>شبیه</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>دFast Flag بیک اپ</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>د ګړندي بیرغ بیک اپ خوندي او بار کړئ.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>دFast Flag مدیر</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>اوسني بیرغونه خوندي کړئ</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>د FFlag بیک اپ</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>بار</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>د Roblox اپ گریڈ لغوه کول.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>د بلوکس شیډ ملاتړ</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>د غوره فعالیت لپاره، یو ملاتړ شوي ګرافیک کارت ته اړتیا ده.
-دا ځانګړتیا د شیډرونو لپاره اړینه ده چې په سمه توګه کار وکړي.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>چینل</value>
@@ -1707,12 +1373,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>ګمرک</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap د Roblox د لوړولو هڅه وکړه مګر نشي کولی ځکه چې د Roblox فایلونه لاهم کارول کیږي.
-
-مهرباني وکړئ هر هغه غوښتنلیکونه بند کړئ چې ممکن د Roblox فایلونه کاروي، او بیا پیل کړئ.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>زپ آرشیف</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
     <value>صادرول</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>د تشخیص ډاټا صادر کړئ</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>هغه معلومات راټول کړئ چې آنلاین اپلوډ کیدی شي د ستونزې حل کولو لپاره چې تاسو یې لرئ.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>دVoidstrap ترتیب</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>ټول Voidstrap log</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>یو څه احتمال لري چې د انټرنیټ سره وصل کیدو څخه د Voidstrap مخه ونیسي.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>د پیوستون وخت پای ته رسیدلی، کوم چې کولی شي د انټرنیټ ضعیف اتصال یا د فایر وال بلاک په ګوته کړي.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>د Roblox او Voidstrapلپاره د ځای پرځای کولو او نصبولو ترتیبات بدل کړئ.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>چینل</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>د پلي کولو چینل غوره کړئ. بدلون مه کوئ تر هغه چې تاسو پوه شئ چې تاسو څه کوئ.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>نسخه</value>
@@ -1756,146 +1390,14 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>دRoblox نوي کول</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>کله چې غیر فعال شي د Roblox پیرودونکی به نوي نسخې ته لوړ نشي.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>کښته کول</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>د بوټسټریپر ډاونلوډ کولو حالت</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>د ډاونلوډ تار بدل کړئ. {0} د بسته نوم دی، {1} د کڅوړو اندازه ډاونلوډ شوی او {2} د کڅوړو ټوله اندازه ده.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>د Roblox ټیلی میټری غیر فعال کړئ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>په یاد ولرئ چې دا یوازې د Roblox ځینې ټیلی میټري غیر فعالوي.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>پریلوډ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>ډیری جوړښتونه او فونټونه پری لوډ کوي (خبرداری: ممکن د بارولو وخت ډیر کړي!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>پرتې جامې</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>د نورو لوبغاړو اوتارونو له وړاندې کولو څخه د پرت شوي جامو مخه ونیسئ.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>د روبلوکس لومړني لاسرسي ډارک موډ فعالوي</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>ټیلی میټری</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>پریلوډ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>پرتونه</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>کروم UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>کله چې غیر فعال شي Roblox به زاړه ټاپ بار وکاروي.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>اوسني FFlags پاک کړئ</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>دا چینل زوړ دی، او احتمال لري چې نور تازه نشي. مهرباني وکړئ بل چینل وکاروئ.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>هغه چینل چې تاسو اوس په ({0}) کې یاست پخوانی دی، او داسې ښکاري چې نور تازه معلومات نه ترلاسه کوي.\n
-ایا تاسو غواړئ د ډیفالټ چینل ({1}) ته لاړ شئ؟</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>د اتوماتیک چینل بدلون عمل</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox یا Voidstrap ممکن ستاسو د خوښې چینل بدلولو هڅه وکړي.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>په اتوماتيک ډول بدل کړئ</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>تل عاجل</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>هیڅکله بدلون مه کوئ</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Debug</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox مینو</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>د ګمرکي ټګلونو سره د Roblox مینو ډیبلوټ کړئ</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>ګمارل</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR بدلول</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>د فیډبیک تڼۍ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>د ژبې ټاکونکی</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>د هپټیک تڼۍ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>د چوکاټ پوښ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>د چټ ژباړه</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>د VR حالت ټوګل غیر فعالولو ته اجازه ورکوي.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>د ژباړې کیفیت په اړه د فیډبیک سپارلو لپاره تڼۍ پټوي.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>د هپټیک فیډبیک ب featuresې غیر فعالوي ، لکه د کنټرولرونو لپاره وایبریشنونه.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox هڅه کوي چې ستاسو چینل {0}ته وټاکي، په هرصورت ستاسو اوسنی غوره چینل {1}دی.
-
-ایا تاسو غواړئ خپل غوره چینل {0}ته واړوئ؟</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>د مینو څخه د FPS پری سیټونه لرې کوي.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>لوبغاړو ته اجازه ورکوي چې د انٹرفیس ژباړې غیر فعال کړي.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>د چیٹ پیغامونو اتوماتیک ژباړه غیر فعالوي.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>د بیرغ حالت</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>د چلولو په وخت کې د ټاکل شوي بیرغونو ارزښتونه وښایاست. هر بیرغ د کوما سره جلا شوی.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>سټوډیو</value>
@@ -1921,20 +1423,8 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="Common.Time" xml:space="preserve">
     <value>وخت</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>نسخه هش</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>د ځانګړي هش څخه نسخه ډاونلوډ کولو لپاره Voidstrap مجبور کړئ. مهرباني وکړئ بدلون مه کوئ که تاسو نه پوهیږئ چې دا څه کوي.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>خوندي او لانچ کړئ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>د پینګ ماتول</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>د Roblox کنسول ته تفصيلي پینګ معلومات لیږي.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>لانچ کول د ورک شوي پیرودونکي له امله ناکام شو.
@@ -1943,26 +1433,8 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>د لوبغاړو ثبتونه</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>ټاکل شوی چینل یا شتون نلري یا شخصي دی</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>هغه چینل چې تاسو اوس په ({0}) کې یاست اوس د عامه کارولو څخه منع شوی دی. تاسو به اوس په ډیفالټ چینل ({1}) کې اوسئ.</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>د وروستي ځای پرځای کولو معلومات ترلاسه کول، مهرباني وکړئ انتظار وکړئ ...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>پیغام</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>د پیغام لوګو</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>د لوبغاړو لخوا پدې وروستیو کې لیږل شوي پیغامونه ښیې.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>د سیډرونو لپاره د بلاکس شیډ ملاتړ ته اړتیا ده.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>د Voidstrapسره د Bloxshade کارولو لپاره مننه</value>
@@ -1991,12 +1463,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>وروستي تازه معلومات او اعلانونه</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>خبرونه پورته کول...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>د خبر جزیات</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>معلول</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>د Sober کارول ډیفالټ د Sober کنټرول لاندې ترتیب پریږدي. د اوور رایډ لرې کول هغه ارزښت بحالوي چې د Voidstrap بیک اپ شوی.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>د اووررایډونو تنظیم کولو دمخه د Soberلومړی چل بشپړ کړئ ، بیا د دوی بدلولو دمخه Soberوتړئ. خوندي شوي بدلونونه د بل ځل Soberپیل کیږي پلي کیږي.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>ناسته او فعالیت</value>
@@ -2038,18 +1498,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>د تجربې پریښودو وروسته Sober بندوي.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>اجازه راکړئ چې Sober د Discord Rich Presenceله لارې د لوبې فعالیت خپور کړي.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord د یوځای کیدو تڼۍ</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>اجازه راکړئ چې Sober په Discord Rich Presenceکې د یوځای کیدو تڼۍ شاملې کړي.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>د لوبې موډ ادغام</value>
@@ -2083,12 +1531,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>فعالیت</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>د سرور موقعیت شاخص</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>د لوبې کولو پرمهال د Soberسرور موقعیت شاخص ښیې.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>د ټچ حالت</value>
@@ -2171,9 +1613,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>پس منظر لرې کړئ</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>هغه موضوع غوره کړئ چې په هر Voidstrap کړکۍ کې کارول کیږي.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>دودیز کړئ</value>
   </data>
@@ -2253,9 +1692,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="Mtu.Restore" xml:space="preserve">
     <value>بیا رغول</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>تازه کړئ</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>د Windows شبکې اډاپټر لوستل ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>یو معتبر شارټ کټ نوم وکاروئ پرته له سلیش یا خوندي فایل نومونو.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>د دې نوم سره یو شارټ کټ لا دمخه شتون لري. یو بل نوم غوره کړئ.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>د شارټ کټ آیکون غوره کړئ</value>
@@ -2576,7 +2009,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="FlagSearch.Message13" xml:space="preserve"><value>د بیرغ فایل اندازه ناسمه ده</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>د بیرغ فایل د لوستلو پرمهال بدل شو</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>د بیرغ داخلول ډیر لوی دی</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>{flags.Count} بیرغونه {dialog.FileName}ته صادر شوي</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>صادرات بشپړ شول</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>د بیرغونو په صادرولو کې تېروتنه:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>د صادرولو تېروتنه</value></data>
@@ -2655,12 +2087,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>نامعلوم</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>آنلاین</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>آفلاین</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>چک شوی: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>لوبه</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>فرعي ځای</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>په دې تجربه کې نور ځایونه ومومئ.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>فرعي ځایونه بار کړئ</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>جوړونکی باید مستقیم یوځای کیدو ته اجازه ورکړي. ځینې فرعي ځایونه د لوبې ټیلیپورټ ته اړتیا لري.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>د لوبې ID دننه کړئ ترڅو خپل فرعي ځایونه په اوتومات ډول پورته کړي.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>د بیا هڅه کولو لپاره دا ټب بیا خلاص کړئ.</value></data>
@@ -2825,12 +2250,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>د پاڼې لاندې</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz مجازی نندارتون</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>اصلي سکرین منعکس کوي پداسې حال کې چې Roblox چلیږي او کله چې Roblox وتړل شي بیا یې بحالوي. فزیکي سکرین خپل د تازه کولو حد ساتي.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>مورنۍ ژبه</value>
   </data>
@@ -2872,15 +2291,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>مخکی</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>کور</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>کتابتون</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>خبرونه</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>د تازه معلوماتو لپاره وګورئ</value>
@@ -2998,9 +2408,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>هغه څه وټاکئ چې خوندي کول او لانچ باید پیل شي.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>هرې پاڼې یا ترتیب ته لاړ شئ.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>پاڼې او ترتیبات وپلټئ</value>
@@ -3431,9 +2838,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>نور پورته کړئ</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>بیرته موډ پیکونو ته</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>لخوا</value>
   </data>
@@ -3445,9 +2849,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>زما موډونو ته تطبیق کړئ</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>د Voidstrapلپاره غوښتنه وکړئ</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>د Fleasion لپاره غوښتنه وکړئ</value>
@@ -3470,14 +2871,8 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>زما موډونه</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>یو موډل اضافه کړئ</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>لیست تازه کړئ</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>د موډ کتابتون فولډر خلاص کړئ</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>لټون موډونه...</value>
@@ -3485,23 +2880,14 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>موډ اضافه کړئ</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>نور موډ کړنې</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>کتابتون خلاص کړئ</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>OR</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>د پلي کولو امر بدلولو لپاره موډ کش کړئ</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>دا موډ فعال یا غیر فعال کړئ</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>پېژندنه:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>دا موډ پیک وګورئ</value>
@@ -3557,9 +2943,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>ښودل</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>د سکرین رنګ</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>سنتریشن</value>
   </data>
@@ -3574,9 +2957,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>منفي ګرم دی، مثبت ګرم دی.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>سمول او چوکاټونه</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>د الیاس کولو ضد</value>
@@ -3617,15 +2997,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>سکرین بیا رنګ کوي نو د رنګونو جلا کول اسانه دي</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>پروتانوپیا (سور/شین)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (سور/شین)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>تریتانوپیا (زیړ / نیلي)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>ځواک</value>
   </data>
@@ -3634,9 +3005,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>ښیې چې کوم رنګ ړانده خلک د سمولو پرځای ګوري.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>د لوبې وسایلو کې</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>ساعت</value>
@@ -3968,12 +3336,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>پاک</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>د سرچینو کنټرول</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>د Robloxلپاره خوندي مهالویش او حافظې کنټرولونه</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU حد</value>
   </data>
@@ -3985,12 +3347,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>د تمرکز په وخت کې Roblox ته لومړیتوب ورکړئ</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>د شالید سرچینې کارول</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Roblox او Voidstrap روښانه وساتئ کله چې دوی فعال نه وي</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>سرچینې کم کړئ کله چې Roblox غیر متمرکز وي</value>
@@ -4111,12 +3467,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>څنګه د Roblox لوبې کړکۍ ستاسو سکرین ډکوي</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>پوښونه په ځانګړي بشپړ سکرین کې پټ دي</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>ستاسو د Windows موږک کرسر او هر پوښښ پټ دی</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>په Linuxکې XWayland ته اړتیا لري</value>
@@ -4289,12 +3639,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>په بخار کې اضافه کړئ</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>د حساب بدلونکی</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>د Roblox حسابونه جوړ کړئ، بیک اپ کړئ او بدل کړئ.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>هغه لوبې وګورئ چې تاسو پدې وروستیو کې لوبیدلي دي.</value>
   </data>
@@ -4345,9 +3689,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>ستاسو د براوزر څخه د لوبې سره یوځای کول مستقیم Roblox خلاصوي، او د Voidstrap څخه پیل کول د Roblox پیل کولو سره تړل کیږي. د لوبې Voidstrap فیچر کې پوښښ او هر بل کار کول بندوي.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>ښودنه او ریزولوشن</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>پیژني</value>
@@ -4736,9 +4077,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>ټول غوره توبونه ډیفالټ ته راستانه کړئ.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>د ترتیباتو فایل</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>د ترتیباتو فایل بند کړئ</value>
   </data>
@@ -4903,30 +4241,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>تازه Roblox خبرونه</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>هر Roblox اعلان وګورئ</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>ټول خبرونه وپلټئ</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>په کتلاګ کې نوی</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>په Roblox کتلاګ کې هر نوی توکي وګورئ</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>نور وګورئ</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>د نوي کتلاګ توکي پورته کول...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>په اوس وخت کې هیڅ نوي کتلاګ توکي نشته.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>محدود</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>لوبې ته دوام ورکړئ</value>
@@ -5141,48 +4455,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>ځای</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>دRoblox حساب بدلونکی</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>په توګه لاسلیک شوی</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>دا حساب اضافه کړئ</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>ننوتل</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>خوندي شوي حسابونه د نوم ، یادداشت یا کارونکي ID لخوا وپلټئ</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>د کوکیز په واسطه وارد کړئ</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>د دې .ROBLOSEURITY کوکي څخه حساب وارد کړئ</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>د بشپړ .ROBLOSEURITY ارزښت پیسټ کړئ، یوازې هغه کوکیز پیسټ کړئ چې تاسو یې لرئ.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|خبرداری: دا شریک مه کوئ...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>اوسنۍ</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>یو یادښت اضافه کړئ</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>سویچ</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>د کارونکي ID کاپي کړئ</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>خوندي شوی حساب لرې کړئ</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>مدیر خلاص کړئ</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>په بل پروګرام کې یې ترمیم کړئ. هلته خوندي کول دا کړکۍ تازه کوي.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>لانچر</value>
   </data>
@@ -5501,17 +4770,11 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>RATING</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>ژانر</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>اعظمي لوبغاړي</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>لیدنه</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>جوړ کړی</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>تازه شوی</value>
@@ -5584,9 +4847,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>همدا اوس یوه لوبه پیل کړئ یا د بیا کارولو وړ ډیسټاپ شارټ کټ رامینځته کړئ</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>منزل</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>د Roblox لوبې URLڅخه د ځای ID وکاروئ.</value>
@@ -5819,9 +5079,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>د لوبې نوم، جوړونکي، یا ځای ID لخوا لټون وکړئ ...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>ډاونلوډونه</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>نصب شوی</value>
   </data>
@@ -5846,9 +5103,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>اډون</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion، په توسیعونو کې خلاص کړئ</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade، په توسیعونو کې خلاص کړئ</value>
   </data>
@@ -5866,33 +5120,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>د فایلونو تصدیق کول</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>زما presets</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>یو مخکینۍ وارد کړئ</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>دا پری سیټ صادر کړئ</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>د ReShade ini وارد کړئ</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>ټاکل شوی مخکینۍ ړنګ کړئ</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>د خوندي کولو لپاره دې لید ته نوم ورکړئ</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>هر څه بند کړئ</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>یو ساده مګر پرمختللی بلکسسټراپ فورک.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>مننه، ایریک</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>اصلي مرسته کونکي</value>
@@ -6113,13 +5340,7 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>فعاله</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>د سرور اندازه</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>چټ</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
     <value>چټ</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
@@ -6133,9 +5354,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>نوي Voidstrap تازه معلومات او اعلانونه به دلته ښکاره شي</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>نور ولولئ</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>مخکې</value>
@@ -6290,15 +5508,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>مسوده</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>اضافي پاڼې په اړخ بار کې د نور لاندې ګروپ شوي.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>د لوبې ترتیباتو کې د Robloxخپل ځان ایډیټ کړئ.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>د Voidstrap خبرونه، تازه معلومات او د فورم پوسټونه ولولئ.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>د FFlags ځانګړتیاو په اړه معلومات وړاندې کوي.</value>
   </data>
@@ -6319,9 +5528,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>خپرونه، سرچینه او مسایل.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>د بیک اپ په اړه راپور</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>څخه غوښتنه وکړئ</value>
@@ -6358,15 +5564,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>CSV ډاونلوډ کړئ</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>ترتیب:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>فلټر:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>کیڼ:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>د لټون تجربې</value>
@@ -6685,9 +5882,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>د ژوندی سکرین ډریګ حالت</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>هر ډول پوښښ کارت مستقیم ستاسو د لوبې کړکۍ کې کش کړئ. Esc فشار ورکړئ یا بشپړ شوي کلیک وکړئ.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>مقناطیسي سنیپ</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>کراسشیر</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>د ډاک پینل</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>د سکرین څنډه د ډاک کړئ</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>غوره کړئ چې ایا د سیشن ډاک د لوبې له ښکته یا پورتنۍ برخې څخه سلایډ کیږي.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>لاندې</value>
@@ -6841,9 +6029,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>د مرکز تشه</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>ریټیکل رنګ</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>افقی مرکز آفسیټ</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>د کراسشیر بیا مرکز</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>د چوکاټ تولید HUD وښایاست</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>په ریښتیني وخت کې FPS، رامینځته شوي چوکاټونه ، او په لوبې کې د انجن ټیلی میټري ښیې.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>د دودیز HUD موقعیت وکاروئ</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>د چوکاټ تولید ټیلی میټری بکس هرچیرې په سکرین کې ځای په ځای کولو ته اجازه ورکوي.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>د هرې وسیلې کړکۍ لپاره چې د سیشن ډاک څخه خلاص شوي خوندي شوي موقعیتونه او پن حالتونه اداره کړئ.</value>
@@ -7231,9 +6404,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>دودیز کیبورډ WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>د کلیدي کلیکونو لپاره دودیز .wav آډیو فایل غوره کړئ</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>د کیبورډ غږ حجم</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>دودیز موږک WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>د موږک کلیکونو لپاره دودیز .wav آډیو فایل غوره کړئ</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>د موږک غږ حجم</value>
@@ -7291,12 +6458,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>د کیسټروک پوښښ لپاره دودیز موضوعات رامینځته کړئ ، تنظیم کړئ او ترمیم کړئ.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>موضوع او بڼه</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>د ښودنې او غږ اختیارونه</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>د نوي کیسټروک موضوع</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>د موضوع کنټرولونه</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>خام JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>د خام JSONتطبیق کړئ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>رنګونه او برشونه</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>کلیدي پس منظر (ډیفالټ)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>کلیدي پس منظر (فشار شوی)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>د کلیدي متن رنګ (ډیفالټ)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>د کلیدي متن رنګ (فشار شوی)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>د CPS کاونټر رنګ (ډیفالټ)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>د CPS کاونټر رنګ (فشار شوی)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>د کلیدي سرحد رنګ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>ګلو / اکسنټ رنګ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>جیومیټری او ګلو</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>جیومیټری</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>د سرحد ضخامت</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>د کونج وړانګې</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>د ګلو وړانګې</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>روښانه شفافیت</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>اغیزې او ټایپوګرافي</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>شاته شیشه / اکریلیک</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>د اسکواش پیمانه فشار ورکړئ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>د فونټ کورنۍ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>د فونټ وزن</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>متقابل ژوندی لید</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>هر کلی کلیک وکړئ یا د متحرکاتو او غږ لیدو لپاره د ازموینې ترتیب وکاروئ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>د ازموینې ترتیب</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>بیرته راګرځول</value>
@@ -7392,9 +6478,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>د سیسټم تلفظ وکاروئ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>اکسینټ</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>د موضوع نوم خالي نه وي.</value>
@@ -7423,23 +6506,8 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>د دې نوم سره یوه موضوع لا دمخه شتون لري یا نوم غلط دی.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>دودیز انځورونه</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>د کلیدي پس منظر انځور</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>فشار شوی کلیدي انځور</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>د انځور سټریچ</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>د انځور شفافیت</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>د کوډ بڼه</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>د انځور فایل اضافه کړئ</value>
@@ -7447,59 +6515,14 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>فولډر خلاص کړئ</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>ټوټه داخل کړئ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>روښانه</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>د اعتبار وړ JSON کوډ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>د نحوي تېروتنه</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>د موضوع کوډ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Keycap Customizer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>کیکیپ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Keycap انځور</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>فشار شوی کیکیپ انځور</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>عرض</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>لوړوالی</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>د کونج وړانګې</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>دودیز لیبل</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>لیبل پټ کړئ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>ژبه</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>کوډ په بریالیتوب سره تجزیه شو</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>په کوډ کې د نحوي تېروتنه</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>کوډ پلي کړئ</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 خوشې کول!</value>
@@ -7521,42 +6544,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>په توسیعونو کې خلاص کړئ</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>په RTX ګرافیک کارتونو کې NVIDIA DLSS کاروي. لومړی ډاونلوډ شاوخوا 170 MB دی.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>د DLSS فایلونو ډاونلوډ کول، دا یو دقیقه وخت نیسي ...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS نصب شوی. دا بل ځل باریږي کله چې RiShade پیل شي.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS لرې شو.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS نشي بدلیدلی: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS د NVIDIA RTX ګرافیک کارت ته اړتیا لري.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>دRoblox چلولو وخت</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>غوره کړئ چې څنګه Voidstrap په Linuxکې Roblox چلوي. تاسو کولی شئ هر وخت د Roblox نسخه مینو څخه بدل کړئ.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober او Vinegar (سپارښتنه)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober د Roblox Android نسخه لوبوي او Vinegar Roblox Studioچلوي.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary د Roblox او Roblox Studio macOS نسخې چلوي. دا نوی او لاهم تجربه لرونکی دی.</value>
@@ -7710,14 +6697,8 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>د ملاتړ فایل نشي رامینځته کیدی: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>شخصي سرورونه</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>شخصي سرورونه</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>هر شخصي سرور چې تاسو یې لرئ یا بلنه ورکړل شوي، د لوبې له مخې ترتیب شوی.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>ستاسو شخصي سرورونه پورته کول</value>
@@ -7766,26 +6747,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>سرورونه: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>د AI ژور ماډل</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>د ژور ماډل ډاونلوډ کول: {0}٪</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>د ژور ماډل چمتو دی. دا بل ځل کارول کیږي کله چې Roblox پیل شي.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>د ژور ماډل ډاونلوډ نشي کولی: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>د RiShadeلپاره RiDepth فعال کړئ؟ دا د AI ژور ماډل دی چې د Robloxلپاره جوړ شوی، او اغیزې چې ژورې ته اړتیا لري، لکه د محیطي شتون، د ساحې ژوروالی او انعکاس، د دې سره خورا ښه ښکاري.
-
-دا د {0} MB ډاونلوډ کوي. که تاسو رد کړئ، جوړ شوی اټکل کارول کیږي. تاسو کولی شئ دا وروسته د RiShadeپاڼې کې بدل کړئ.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>د لا زیاتو دقیقو ژورو اغیزو لپاره RiDepth کاروي. بل ځل چې Roblox پیل کیږي پلي کیږي.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>غږ</value>
@@ -7961,9 +6922,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>د سټوډیو پلگ ان|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>بیرته پلگ ان ته</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>د خالق پلورنځي پرانیزئ</value>
   </data>
@@ -7984,21 +6942,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>اعظمي کړئ</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>مخکینۍ</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>په RiShade presets فولډر کې هیڅ پری سیټ ونه موندل شو.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>مخکینۍ تطبیق شوی.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>مخکینی خوندي شوی. دا بل ځل پلي کیږي چې RiShade پیل کیږي.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>دا مخکینۍ انتخاب نشي کیدی.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>د حساب مدیریت</value>
@@ -8177,20 +7120,11 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>هیڅ نقشه نصب نه ده</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>اوورلی کیلي</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>د لوبې کولو پرمهال د ReShade مینو خلاص او بندوي. په بکس کلیک وکړئ، بیا یوه کیلي فشار ورکړئ.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>یو کیلي فشار ورکړئ، Esc لغوه کوي</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} لا دمخه د بل اپلیکیشن لخوا کارول کیږي.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>خوندي شوی، د ReShade مینو اوس د {0}سره خلاصیږي.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>پلگ ان خپور کړئ</value>
@@ -8303,12 +7237,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>خپرول ناکام شول: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"خپل حسد کنټرولول تاسو ته دا درکوي چې د بل چا رڼا ستاسو لپاره کم نه کوي."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>میامیوتو موشی</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>عکسونه بدل کړئ</value>
   </data>
@@ -8357,35 +7285,11 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>ترسره شو</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>ستاسو د ګرافیک کارت ډیر ضعیف دی چې د RiShade په اسانۍ سره پرمخ بوځي. ایا تاسو غواړئ د ReShade فعالیت حالت فعال کړئ؟ اغیزې په چټکۍ سره پرمخ ځي، او تاسو کولی شئ دا په هر وخت کې د ReShade پوښښ کې بند کړئ.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>AI سره وصل کړئ</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>هر هغه AI اپلیکیشن ته اجازه ورکړئ چې د MCP ملاتړ کوي دا په ریښتیني وخت کې لوستل او ایډیټ کړئ</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>هر هغه AI ایپ وصل کړئ چې د MCP ملاتړ کوي ، لکه کرسر ، VS کوډ ، وینډ سرف ، یا LM سټوډیو ، نو دا کولی شي په ریښتیني وخت کې د Voidstrap ایډیټرونه ولولي او ایډیټ کړي.
-
-دا سرور په خپل AI ایپ کې د MCP ترتیباتو کې اضافه کړئ:
-
-{0}
-
- Voidstrap او مدیر خلاص وساتئ پداسې حال کې چې AI کار کوي. د دې بدلونونه سمدلاسه په مخکتنه کې څرګندیږي او یوازې ډیسک ته لیکل کیږي کله چې خوندي شي.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>هر هغه AI ایپ وصل کړئ چې د MCP ملاتړ کوي ، لکه کرسر ، VS کوډ ، وینډ سرف ، یا LM سټوډیو ، نو دا کولی شي په ریښتیني وخت کې د Voidstrap ایډیټرونه ولولي او ایډیټ کړي.
-
-دا سرور په خپل AI ایپ کې د MCP ترتیباتو کې اضافه کړئ (مخکې له دې ستاسو په کلپ بورډ کې کاپي شوی):
-
-{0}
-
- Voidstrap او مدیر خلاص وساتئ پداسې حال کې چې AI کار کوي. د دې بدلونونه سمدلاسه په مخکتنه کې څرګندیږي او یوازې ډیسک ته لیکل کیږي کله چې خوندي شي.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>د {0}سره نښلول</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>د Voidstrapسره وصل کولو لپاره کوم AI ایپ غوره کړئ</value>
@@ -8598,9 +7502,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>نصب شوي موډونه</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>دا موډ فعال دی مګر پورته شوی نه دی. لاندې ستونزې وګورئ.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>وروستي ستونزې</value>
   </data>
@@ -8672,9 +7573,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>خوندي شوي {0}/{1} او بیا بار شوي موډونه.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>نه خوندي شوي بدلونونه</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>فعال موډ پینل</value>
@@ -8770,9 +7668,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>هیڅ موډل ستاسو د لټون سره سمون نه خوري.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>د @{0}لخوا</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>نصب کړئ</value>
@@ -8939,9 +7834,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>هغه ویب پاڼې چې ورسره اړیکه لري</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>فایلونه</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>چالانول</value>
   </data>
@@ -8957,104 +7849,8 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>ستاسو د Roblox حساب کاروي (یوازې لوستل، هیڅکله ستاسو ننوتل نه ګوري)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>دVoidstrap اپلیکیشن کوډ</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>هر Voidstrap سرچینه فایل</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>د Voidstrap کوډ هر فولډر او فایل براوز کړئ. ایډیټونه ستاسو د Voidstrap ډیټا فولډر لاندې د کاپي په توګه خوندي شوي ، روان ایپ هیڅکله نه بدلیږي او هیڅکله له ترمیم څخه نه غورځیږي ، او کاپي یوځای صادریږي کله چې تاسو غواړئ رامینځته کړئ.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>د فایل نومونه او کوډونه وپلټئ</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>لټون</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>فایلونه وپلټئ</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>ټول صادر کړئ</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>د بشپړ سرچینې ونه ولیکئ، د خپلو سمونونو سره، په هغه فولډر کې چې تاسو یې غوره کوئ</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>کاپي خوندي کړئ</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>اصلي ته بیا تنظیم کړئ</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>د لوستلو لپاره ښي خوا ته یو فایل غوره کړئ</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>دا جوړونه د سرچینې لیست نه لري، د Voidstrap بشپړ جوړښت پرمخ وړئ او بیا هڅه وکړئ</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>د سرچینې لیست په دې جوړښت کې شتون نلري</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>ترمیم شوی کاپي خوندي شوی</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>د Voidstrap کوډ څخه{0} فایلونه، د {1} ترمیم شوي کاپي خوندي شوي</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>فایل نشي لوستل کیدی: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} حروف{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>د دې جوړونې څخه اصلي</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>، ستاسو ترمیم شوی کاپي ښودل</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} د ترمیم شوي کاپي په توګه خوندي شوی، د دې بدلون چلولو لپاره بیا رغونې ته اړتیا ده</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>روان ایپ خپل کوډ کارولو ته دوام ورکوي. ټول صادر کړئ او صادر شوي فولډر جوړ کړئ ترڅو خپل ترمیم پرمخ بوځي.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>{0} د دې جوړیدو څخه اصلي فایل ته بیرته تنظیم کړئ؟</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>د لټون لپاره لږترلږه 2 حروف ټایپ کړئ</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} د {1}لپاره لوبه کوي</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>لټون نشي چلولی: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>د Voidstrap سرچینې صادرولو لپاره فولډر غوره کړئ</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>{0} فایلونه {1}ته صادر شوي</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>صادر شوي {0} فایلونه اوس فولډر خلاص کړئ؟</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>سرچینه نشي صادرولی: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>فولډر نشي خلاصیدلی: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>کاپي نشي خوندي کیدی: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>د اپلیکیشن کوډ</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>په اپلیکیشن کې د هر Voidstrap سرچینې فایل براوز او ایډیټ کړئ</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>دا موډ هغه فایلونه ځای په ځای کوي چې نور فعال شوي موډونه هم ځای په ځای کوي:
@@ -9075,26 +7871,11 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>دVoidstrap موډ کوډ</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>هر Voidstrap mod فایل</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>د هر نصب شوي Voidstrap موډ کوډ براوز او ایډیټ کړئ. خوندي شوي بدلونونه سمدلاسه موډ ریلوډ کړئ.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} د {1} موډونو کې فایلونه</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>هیڅ Voidstrap موډونه لاهم ندي نصب شوي</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>د موډ کوډ</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>د خپل Voidstrap موډونو کوډ براوز او ایډیټ کړئ</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} خوندي شوی، موډ اوس بیا پورته کیږي</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>دوتنه</value>
@@ -9220,9 +8001,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>د سرعت میټر کلیک وکړئ</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>متحرک چمک</value>
-  </data>
 
 <data name="Library.CreateShortcut" xml:space="preserve">
   <value>ډیسکټاپ لنډلار جوړ کړه</value>
@@ -9238,9 +8016,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
 </data>
 <data name="Library.CopyGameLink" xml:space="preserve">
   <value>د لوبې لینک کاپي کړئ</value>
-</data>
-<data name="Library.Shortcut" xml:space="preserve">
-  <value>لنډلار</value>
 </data>
 <data name="Library.Manage" xml:space="preserve">
   <value>اداره</value>
@@ -9647,9 +8422,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>ستاسو په Discord پروفایل کې ښیي چې ستاسو په سرور کې څو لوبغاړي دي.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>بڼې، غږونه، ماډلونه او د لوبې نورې دوتنې په خپلو دوتنو بدلې کړئ.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>ZIP راوړل</value>
   </data>
@@ -9658,9 +8430,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>یو موډ ورزیات کړئ، یا هغه موډ راوړئ چې content، ExtraContent یا PlatformContent فولډرونه لري.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>په لېست کې پورته موډونه لومړیتوب لري. د ترتیب بدلولو لپاره موډ کش کړئ.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>پلي کېږي پر</value>
@@ -10075,12 +8844,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>لوبه وکړئ یا وقفه وکړئ</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>د خلاصولو پر مهال د لوبې خبرونه وښایه</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>کله چې پوښ خلاص شي، د لوبې د خبرونو تخته په اتومات ډول خلاصوي.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>د موسیقۍ ټاپو</value>
   </data>
@@ -10320,9 +9083,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>د Roblox له تړلو وروسته Voidstrap بیا پرانیزئ</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>کله چې Roblox وتړئ، Voidstrap د وتلو پر ځای بېرته کور پاڼې ته راځي.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>د GNU GPL جواز 3.0</value>
@@ -10666,30 +9426,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>ادغامونه</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>د بډایه شتون اختلاف</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>خپل د روبلوکس فعالیت په ډیسکارډ کې وښایاست. هیڅکله Discord ته لاسلیک مه کوئ.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>د تجربې نوم وښایاست</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>اوسنۍ تجربه په خپل حالت کې ښکاره کړئ.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>تېر شوی وخت وښایاست</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>ښکاره کړئ چې ناسته څومره وخت روانه ده.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>د یوځای کیدو تڼۍ</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>اجازه راکړئ ملګري ستاسو د اوسني تجربې سره یوځای شي.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion ملاتړ</value>
   </data>
@@ -10788,9 +9524,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>سمدستي</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>د Android Roblox مراجع په Linux x86_64 او ARM64 د Mocktail له لارې چلوي</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap نشي کولی پدې ځای کې نصب کول پای ته ورسوي.{0}
@@ -11251,11 +9984,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade پرته له دې چې د Roblox شېډرونو ته لاس ورکړي، په Mocktail کې خپل د Vulkan شېډر پایپ‌لاین کاروي. Sober ملاتړ نه لري.
-
-RiShade فعال شي؟</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade رسمي ReShade د Roblox پر سر د پوښ په توګه چلوي. دا هېڅکله د Roblox پېرېدونکي ته څه نه ننباسي.
 
 RiShade فعال شي؟</value>
   </data>
@@ -11868,9 +10596,6 @@ RiShade فعال شي؟</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>په {0:MMM d, yyyy} کې خلاص شوی</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>او موږ نشو کولی ستاسو ملګري هیر کړو: هغه څوک چې تاسو یوځای شوي، او هغه څوک چې تاسو سره یوځای شوي.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ستاسو روبلوکس</value>
   </data>
@@ -11879,12 +10604,6 @@ RiShade فعال شي؟</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>د هغوی قدر وکړئ. د دوی سره ګوند وکړئ. د سر پورته کولو پرته له دوی سره یوځای شئ.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>سایډکیک</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>یوازې دوه ملګري د لوړ ټیم کار تجربه کوي.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>{0} غږول</value>
@@ -11903,12 +10622,6 @@ RiShade فعال شي؟</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} پیغامونه</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} چیٹ</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} چیټونه</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>د اوتار سټایل</value>

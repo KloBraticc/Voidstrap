@@ -125,17 +125,8 @@
 
 Sedan ber Windows dig bekräfta att certifikatet ska tas bort. Klicka på Yes för att slutföra rensningen så att Roblox fortsätter att fungera som vanligt.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap kunde inte automatiskt uppdatera till version {0}. Uppdatera Roblox manuellt genom att ladda ner och köra Roblox från webbsidan.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox körs för närvarande och att starta en annan instans kommer att stänga den. Är du säker på att du vill fortsätta att starta?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox kan vara nere just nu. Se {0} för mer information.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>En anslutning kunde inte upprättas, vilket pekar på att du har en dålig internetuppkoppling eller att anslutningen blir blockerad av en brandvägg. Om din internetanslutning funkar bra, se till att något antivirusprogram inte blockerar Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Du måste installera Voidstrap först innan du avinstallerar.</value>
@@ -152,21 +143,9 @@ Sedan ber Windows dig bekräfta att certifikatet ska tas bort. Klicka på Yes f�
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Ansluter till Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Installerar {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Installerar WebView2, vänta...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Startar {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Uppgraderar {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Skaffar den nyaste Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Väntar på andra instanser...</value>
@@ -180,14 +159,8 @@ Sedan ber Windows dig bekräfta att certifikatet ska tas bort. Klicka på Yes f�
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Tom</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Kör i ett specifikt spel</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>Spel-ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Stäng automatiskt när spelet stängs</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Enkel</value>
@@ -209,9 +182,6 @@ Sedan ber Windows dig bekräfta att certifikatet ska tas bort. Klicka på Yes f�
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Versionen {0} {1} stöds inte längre</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Versionen {0} {1} känns inte igen</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} kan inte ha ett underordnat element {1}</value>
@@ -328,9 +298,6 @@ Sedan ber Windows dig bekräfta att certifikatet ska tas bort. Klicka på Yes f�
     <value>Det gick inte att ställa in anpassad bootstrapper: {0}.
  Återgår till Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Inget anpassat tema valt.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Byt namn</value>
   </data>
@@ -384,9 +351,6 @@ Sedan ber Windows dig bekräfta att certifikatet ska tas bort. Klicka på Yes f�
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Öppna loggfil</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Övrigt</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Namn</value>
   </data>
@@ -430,10 +394,6 @@ Sedan ber Windows dig bekräfta att certifikatet ska tas bort. Klicka på Yes f�
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Plats</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Plats: {0}
-Klicka för mer information</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Ansluten till en offentlig server</value>
   </data>
@@ -449,23 +409,11 @@ Klicka för mer information</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Plats {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0}  •  Plats {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} servrar skannade</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Uppdatera</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Läs in fler servrar</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Dölj fulla servrar</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Sök stad, land eller server-ID</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Flest spelare</value>
@@ -478,9 +426,6 @@ Klicka för mer information</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Gå med</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Nuvarande</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Läser in offentliga servrar</value>
@@ -506,26 +451,8 @@ Klicka för mer information</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} spelare</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Okänd</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Bästa matchning</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Bästa matchning</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Blockerad</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Ungefär {0} ms från dig</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>{0} servrar lokaliserade hittills</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} av {1} servrar lokaliserade</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Flyttar dig till {0}</value>
@@ -569,9 +496,6 @@ Klicka för mer information</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Du är här</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Spelbläddrare</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Fortsätt</value>
   </data>
@@ -580,9 +504,6 @@ Klicka för mer information</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Sök</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Sök Roblox-spel</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Läser in spel</value>
@@ -593,20 +514,11 @@ Klicka för mer information</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Inga favoritspel sparade</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Sök efter ett Roblox-spel med namn</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Inga spel hittades för {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Kunde inte läsa in spel</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} spelar</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Gå med</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Lägg till Fast Flag</value>
@@ -777,17 +689,11 @@ Vill du uppdatera din nuvarande installerade version?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap är redan igång</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Du kan få den att se annorlunda, retro eller bara som Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Startprogram</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Konfigurera andra övriga anpassningsbara alternativ.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Anpassning</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Måste vara en multistorlek .ico-fil med storlekarna 16px till 128px. Sätt ikon till "Egen" för att använda den.</value>
@@ -812,12 +718,6 @@ Vill du uppdatera din nuvarande installerade version?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Ikon</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Förhandsvisning</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Välj hur det ska se ut. Mörkt tema fungerar inte med Gammal/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Stil</value>
@@ -846,9 +746,6 @@ Vill du uppdatera din nuvarande installerade version?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Tvinga Robloxominstallation</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Startprogram</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Lägg till ny</value>
   </data>
@@ -857,13 +754,6 @@ Vill du uppdatera din nuvarande installerade version?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Tillbaka</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Missbruk av detta kan leda till instabilitet eller att oväntade saker händer.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Använd försiktigt.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Vissa av flaggorna du försöker importera har redan inställda värden. Vill du skriva över deras nuvarande värden med de du importerar?
@@ -875,14 +765,8 @@ Det finns {0} motstridiga flaggor:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Radera valda</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Hantera dina egna Fast Flags. Dubbelklicka på en kolumn för att redigera den.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Exportera JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Flaggan '{0}' är inte giltig eftersom namnet endast kan innehålla bokstäver, siffror och understreck</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Den JSON du har skrivit in verkar inte vara giltig. Dubbelkolla den och försök igen.
@@ -891,25 +775,14 @@ Mer information:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Flaggan '{0}' är inte giltig eftersom namnet måste börja med FFlag, DFInt, o.s.v.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Kopierat till urklipp.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Du verkar importera en mycket stor konfiguration. Du bör bara importera konfigurationer som du helt förstår. Klistra INTE blint in konfigurationer gjorda av andra människor. Om du fortsätter kommer du med stor sannolikhet att få stabilitetsproblem och stöta på oväntade förändringar.
-
-Är du säker på att du vill fortsätta?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Sök</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Visa förinställningsflaggor</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast flag-redigerare</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Gå tillbaka</value>
@@ -928,46 +801,11 @@ Använd INTE detta för att importera stora "flagglistor" gjorda av andra person
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Ändra hur vissa specifika Roblox parametrar och funktioner är konfigurerade.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Hantera dina egna Fast Flags. Använd försiktigt.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Lär dig mer om Fast Flags, vad förinställningarna gör och hur du använder dem.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Exklusiv helskärm i Direct3D med Alt+Enter är aktiverad som standard.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Föredragen escapemeny-version</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox sänker din renderingskvalitet beroende på hur din skärm är skalad i Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Behåll renderingskvalitet med skärmskalning</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Sätt till 0 för standard om du vill använda Roblox inbyggda bildfrekvensupplåsare.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Bildfrekvensgräns</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Växlas med [kortkommandon]({0}). Ange ID för en grupp som du är med i.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Aktivera möjligheten att dölja GUIs</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Vald ljusteknologi kommer tvingas igång i alla spel. [Var försiktig, detta kan skapa ljusproblem!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Föredragen ljusteknik</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Renderingsläge</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>Motorinställningar</value>
@@ -1076,21 +914,6 @@ Om du väljer "Nej" ignoreras denna varning och installationen fortsätter.</val
     <value>Visa information om att hantera och skapa moddar.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Välj typsnitt...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Typsnittsstorlek kan justeras i fliken Motorinställningar.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Den fil du har valt verkar inte vara en giltig typsnittsfil.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Ta bort applicerat typsnitt</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Använd eget typsnitt</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Hantera egna Roblox moddar här.</value>
   </data>
@@ -1170,26 +993,11 @@ Viss text kanske inte är översatt till det valda språket.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Översätt hela Voidstrap-gränssnittet till valfritt språk. Inbyggda översättningar används först och resten av texten översätts direkt.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Översätt Discord-RPC automatiskt</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Översätter texten i Discord Rich Presence automatiskt till det valda språket.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Tillåt användning av Roblox-språk som inte stöds</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Gäller endast spel som startas från Roblox-webbsidan.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Ny UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Rendering och Grafik</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Användargränssnitt och Layout</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Tillåt Voidstrap att hantera Fast Flags</value>
@@ -1199,15 +1007,6 @@ Viss text kanske inte är översatt till det valda språket.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Anti-aliasing-kvalitet (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Stäng av postprocessingseffekter</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Stäng av helskärmstitelrad</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Stoppar den från att visas när du rör din mus till toppen av skärmen.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Texturkvalitet</value>
@@ -1224,41 +1023,12 @@ Viss text kanske inte är översatt till det valda språket.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Nivå 3 (Högsta)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Stäng av spelarskuggor</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Typsnittsstorlek</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Standardvärde är 1. Ändra om du använder ett eget typsnitt.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Stäng av terrängtexturer</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Inaktivera grässvajande</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap kan inte ladda ner Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Roblox kan inte laddas ner just nu. Läs denna hjälpartikel för mer information: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Importera från fil</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON-filer</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Flaggan '{0}' är inte giltig eftersom värdet måste vara en boolesk ('True' eller 'False')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Flaggan '{0}' är inte giltig eftersom värdet måste vara ett nummer</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Ingen loggfil skapas för denna starten eftersom Voidstrap inte kan skriva till mappen på '{0}'</value>
@@ -1271,9 +1041,6 @@ Viss text kanske inte är översatt till det valda språket.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Systemstandard</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Flaggan '{0}' är inte giltig eftersom platsfiltret inte är formaterat korrekt.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap-installationsguiden</value>
@@ -1299,12 +1066,6 @@ Viss text kanske inte är översatt till det valda språket.</value>
 
 Installationen går snabbt och enkelt, och efteråt kan du ändra alla inställningar i Voidstrap.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Klicka på "Nästa" för att fortsätta.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Du försöker installera version {0} av Voidstrap, men den senaste tillgängliga versionen är {1}. Vill du ladda ner den istället?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Välj var Voidstrap ska installeras</value>
@@ -1365,18 +1126,6 @@ Allt som är låst eller används rensas automatiskt så snart det frigörs.</va
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Starta Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Konfigurera inställningar</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Har du ett problem?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Se wikin för hjälp</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Du har för närvarande inte WebView2 installerat. Vissa Roblox funktioner kommer inte att fungera korrekt utan det, såsom skrivbordsappen. Vill du installera det nu?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap kunde inte skapa genvägar på skrivbordet och för Start-menyn. Försök att skapa dem senare genom inställningarna.</value>
   </data>
@@ -1385,9 +1134,6 @@ Allt som är låst eller används rensas automatiskt så snart det frigörs.</va
 
 Annars så rapportera detta felmeddelande till de ansvariga för denna fork. Rapportera INTE detta på Voidstraps egna GitHub sida, eftersom detta är en inofficiell version av Voidstrap.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Dessa är generella genvägar som visar en flervalsmeny. Genvägar för specifika funktioner kan skapas senare i inställningarna.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Konfigurera hur Voidstrap kan startas enklare.</value>
@@ -1429,9 +1175,6 @@ Annars så rapportera detta felmeddelande till de ansvariga för denna fork. Rap
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Översättare</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Du har osparade ändringar. Är du säker på att du vill stänga utan att spara?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Den version av Voidstrap du har startat är äldre än den version du just nu har installerat.
 Problem kan uppstå och dina inställningar kan ändras. En ominstallation rekommenderas.
@@ -1439,14 +1182,6 @@ Problem kan uppstå och dina inställningar kan ändras. En ominstallation rekom
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox misslyckades med att starta.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox har kraschat.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>För information om varför detta sker och hur det kan lösas, se [denna hjälpartikel]({0}).
-
-Kontrollera att Roblox fungerar med [det vanliga startprogrammet]({1}). Om varken Voidstrap eller det vanliga startprogrammer funkar så är detta inte ett Voidstrap-fel. Om det gör det, hänvisa till hjälpartikeln.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Kunde inte ladda data på grund av ett nätverksfel.</value>
@@ -1457,39 +1192,17 @@ Kontrollera att Roblox fungerar med [det vanliga startprogrammet]({1}). Om varke
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Supportrar</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Dessa är de människor som har stött Voidstrap genom Ko-fi. Ett stort tack till alla här!
-Varje person här ordnas efter hur mycket de har donerat.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Dina inställningar kunde inte laddas. De har återställts till standardkonfigurationen.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Dina Fast Flags kunde inte laddas. De har återställts till standardkonfigurationen.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Spelhistorik</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Omanslut</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Ditt nuvarande spel kommer inte att visas på din Discord-profil eftersom ett fel uppstod när spelinformationen hämtades.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Spelhistorik sparas bara för din nuvarande Roblox session. Spel kommer att visas här när du lämnar dem eller teleporterar inom dem. Du kommer inte att kunna omansluta till alla servrar.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Serverns plats kunde inte visas. Det kan bero på att du ansluter till spel för snabbt.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Vänligen försök igen senare.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>För denna start kommer Voidstrap inte kolla efter Roblox-uppgraderingar, och ändringar av moddar kommer inte att tillämpas.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Roblox behöver installeras eller uppgraderas och Voidstrap kan inte fortsätta.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap har installerats på den här platsen tidigare och är fortfarande installerad här, men installationsprogrammet kan inte skriva över den gamla programfilen. 
@@ -1532,24 +1245,6 @@ Ta manuellt bort Voidstrap.exe från installationsplatsen eller försök starta 
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap kan inte skriva till Windows-registret. Det beror förmodligen på ett antivirus som orsakar problem. Kontrollera att det inte finns något som skulle begränsa Voidstraps funktion.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Månadsvis</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Engångsdonationer</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Konfigurera alternativ relaterade till Voidstraps beteende i sig.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Skicka telemetri</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Det är anonymt och inget ont. För att se vad vi samlar in och varför, se vår [integritetspolicy]({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Telemetri</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Återställ allt till standard</value>
   </data>
@@ -1574,41 +1269,15 @@ Vill du aktivera testläge?</value>
     <value>Installera</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Gå med på vår Discord-server</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Ikoner</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
-  </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag-säkerhetskopior</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Spara och ladda Fast Flag-säkerhetskopior.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag-redigerare</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Spara nuvarande flags</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag-säkerhetskopior</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Ladda</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Avbryter Roblox-uppgradering.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade-stöd</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>För optimal prestanda krävs ett grafikkort som stöds.
-Den här funktionen är nödvändig för att shaders ska fungera korrekt.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kanal</value>
@@ -1619,12 +1288,6 @@ Den här funktionen är nödvändig för att shaders ska fungera korrekt.</value
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Anpassad</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap kunde inte uppdatera Roblox eftersom Roblox filer fortfarande används.
-
-Var vänlig och stäng applikationer som kan använda Roblox filer, och starta sedan om Voidstrap.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip-arkiv</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1633,172 +1296,17 @@ Var vänlig och stäng applikationer som kan använda Roblox filer, och starta s
     <value>Exportera</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Exportera diagnostikdata</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Samla in information som kan laddas upp online för att felsöka ett problem.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap-konfiguration</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Alla Voidstrap-loggar</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Någonting hindrar förmodligen Voidstrap från att ansluta till internet.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Anslutningen tog för lång tid, vilket kan peka på en dålig internetuppkoppling eller en block från din brandvägg.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Ändra distributions- och installationsinställningar för Roblox och Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Kanal</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Välj distributionskanal. Ändra inte om du inte vet vad du gör.</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox-uppdateringar</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>När det är inaktiverat kommer Roblox-klienten inte att uppgraderas till en nyare version.</value>
   </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Hämtar</value>
   </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Bootstrapperns nedladdningsstatus</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Ändra nedladdningstexten. {0} är paketnamnet, {1} är storleken på nedladdade paket och {2} är paketens totala storlek.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Inaktivera Roblox-telemetri</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Obs! Detta inaktiverar bara en del av Roblox-telemetrin.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Förinläsning</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Förinläser de flesta texturer och teckensnitt (Varning: kan öka laddningstiden!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Skiktad klädsel</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Förhindrar att skiktad klädsel renderas på andra spelares avatarer.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Mörkt läge</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Aktiverar Robloxs early access DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetri</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Mörkt läge</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Förinläsning</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Skiktad</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>När det är inaktiverat kommer Roblox att använda den gamla toppmenyn.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Rensa nuvarande FFlags</value>
-  </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Den här kanalen är inaktuell och uppdateras förmodligen inte längre. Använd en annan kanal.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Kanalen du för närvarande använder ({0}) är inaktuell och verkar inte längre få uppdateringar.\n
-Vill du byta till standardkanalen ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Åtgärd vid automatisk kanaländring</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox eller Voidstrap kan försöka ändra din föredragna kanal.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Ändra automatiskt</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Fråga alltid</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Ändra aldrig</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Felsökning</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox-meny</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Snabba upp Roblox-menyn med anpassade reglage</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Distribution</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR-växel</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Återkopplingsknapp</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Språkväljare</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Haptikknapp</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Bildfrekvensgräns</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Chattöversättning</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Möjliggör inaktivering av VR-läge.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Döljer knappen för att skicka feedback om översättningens kvalitet.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Inaktiverar haptiska feedback-funktioner, t.ex. vibrationer för handkontroller.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox försöker ställa in din kanal till {0}, men din nuvarande föredragna kanal är {1}.
-
-Vill du byta din föredragna kanal till {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Tar bort FPS-förinställningar från menyn.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Tillåter spelare att inaktivera gränssnittsöversättning.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Inaktiverar automatisk översättning av chattmeddelanden.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Flag-status</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Visa värden för angivna flags under körning. Varje flag är kommaseparerad.</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Spelarloggar</value>
@@ -1818,20 +1326,8 @@ Vill du byta din föredragna kanal till {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Tid</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Versions-hash</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Tvinga Voidstrap att ladda ner versionen från en specifik hash. Ändra inte om du inte vet vad detta gör.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Spara och starta</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Ping-uppdelning</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Skickar detaljerad ping-information till Roblox-konsolen.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Start misslyckades på grund av saknad klient.
@@ -1840,26 +1336,8 @@ Vill du byta din föredragna kanal till {0}?</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Spelarloggar</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Den angivna kanalen finns inte eller är privat</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Kanalen du för närvarande använder ({0}) har begränsats från offentlig användning. Du kommer nu att vara på standardkanalen ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Hämtar senaste distributionsinformation, vänligen vänta...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Meddelande</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Meddelandeloggar</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Visar nyligen skickade meddelanden från spelare.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Bloxshade-stöd krävs för shaders.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Tack för att du använder Bloxshade med Voidstrap</value>
@@ -1888,12 +1366,6 @@ Vill du byta din föredragna kanal till {0}?</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Senaste uppdateringar och meddelanden</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Läser in nyheter...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Nyhetsdetaljer</value>
-  </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Konfigurera de Linux-miljöer som Voidstrap startar Roblox med. Sober kör spelaren, Vinegar kör Studio. Voidstrap ändrar bara alternativ som du uttryckligen åsidosätter.</value>
   </data>
@@ -1905,12 +1377,6 @@ Vill du byta din föredragna kanal till {0}?</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Inaktiverad</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Använd Sobers standard låter Sober styra inställningen. Om du tar bort en åsidosättning återställs värdet som Voidstrap säkerhetskopierade.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Slutför Sobers första start innan du anger åsidosättningar och stäng sedan Sober innan du ändrar dem. Sparade ändringar tillämpas nästa gång Sober startar.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Session och aktivitet</value>
@@ -1932,15 +1398,6 @@ Vill du byta din föredragna kanal till {0}?</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Stänger Sober efter att du har lämnat en upplevelse.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Låter Sober visa spelaktivitet via Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discords gå med-knapp</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Låter Sober lägga till en gå med-knapp i Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode-integration</value>
@@ -1974,12 +1431,6 @@ Vill du byta din föredragna kanal till {0}?</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Prestanda</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Indikator för serverplats</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Visar Sobers indikator för serverplats när du spelar.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Pekläge</value>
@@ -2062,9 +1513,6 @@ Vill du byta din föredragna kanal till {0}?</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Ta bort bakgrund</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Välj temat som används i alla Voidstrap-fönster.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Anpassa</value>
   </data>
@@ -2138,9 +1586,6 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Återställ</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Uppdatera</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Läser Windows nätverkskort...</value>
   </data>
@@ -2197,9 +1642,6 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Använd ett giltigt genvägsnamn utan snedstreck eller reserverade filnamn.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Det finns redan en genväg med det här namnet. Välj ett annat namn.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Välj en ikon för genvägen</value>
@@ -2615,9 +2057,6 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   <data name="FlagSearch.Message15" xml:space="preserve">
     <value>Flagginmatningen är för stor</value>
   </data>
-  <data name="FlagSearch.Message16" xml:space="preserve">
-    <value>Exporterade {flags.Count} flaggor till {dialog.FileName}</value>
-  </data>
   <data name="FlagSearch.Message17" xml:space="preserve">
     <value>Exporten är klar</value>
   </data>
@@ -2763,9 +2202,6 @@ Skriv exakt frasen som visas nedan för att godkänna begränsningarna och forts
   </data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve">
     <value>Hitta de andra platserna i den här upplevelsen.</value>
-  </data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve">
-    <value>Läs in underplatser</value>
   </data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve">
     <value>Skaparen måste tillåta direkta anslutningar. Vissa underplatser kräver en teleport i spelet.</value>
@@ -2996,12 +2432,6 @@ Vad vill du göra?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Under sidan</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Virtuell 240 Hz-skärm</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Speglar huvudskärmen medan Roblox körs och återställer den när Roblox stängs. Den fysiska skärmen behåller sin egen uppdateringsgräns.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Originalspråk</value>
   </data>
@@ -3043,15 +2473,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Framåt</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>HEM</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>BIBLIOTEK</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>NYHETER</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Sök efter uppdateringar</value>
@@ -3169,9 +2590,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Välj vad Spara och starta ska öppna.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Hoppa till valfri sida eller inställning.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Sök sidor och inställningar</value>
@@ -3602,9 +3020,6 @@ Vad vill du göra?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Läs in fler</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Tillbaka till moddpaket</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>   av </value>
   </data>
@@ -3616,9 +3031,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Tillämpa i Mina moddar</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Tillämpa för Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Tillämpa för Fleasion</value>
@@ -3641,14 +3053,8 @@ Vad vill du göra?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Mina moddar</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Lägg till en modd</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Uppdatera listan</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Öppna moddbibliotekets mapp</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Sök moddar...</value>
@@ -3656,23 +3062,14 @@ Vad vill du göra?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Lägg till modd</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Fler moddåtgärder</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Öppna biblioteket</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>ELLER</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Dra modden för att ändra tillämpningsordningen</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Aktivera eller inaktivera den här modden</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>   ID: </value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Visa det här moddpaketet</value>
@@ -3728,9 +3125,6 @@ Vad vill du göra?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Visning</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Skärmfärg</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Mättnad</value>
   </data>
@@ -3745,9 +3139,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Negativt är kallare, positivt är varmare.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Utjämning och bildrutor</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Kantutjämning</value>
@@ -3788,15 +3179,6 @@ Vad vill du göra?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Färgar om skärmen så att färger blir lättare att skilja åt</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopi (röd/grön)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopi (röd/grön)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopi (blå/gul)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Styrka</value>
   </data>
@@ -3805,9 +3187,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Visar vad färgblinda ser i stället för att korrigera det.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Verktyg i spelet</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Klocka</value>
@@ -4139,12 +3518,6 @@ Vad vill du göra?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Rensa</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Resurskontroll</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Säker schemaläggning och minneskontroll för Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>CPU gräns för Roblox</value>
   </data>
@@ -4156,12 +3529,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Prioritera Roblox med fokus</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Resursanvändning i bakgrunden</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Håll Roblox och Voidstrap lättare när de inte är aktiva</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Minska resurser när Roblox saknar fokus</value>
@@ -4282,12 +3649,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Hur Roblox spelfönster fyller skärmen</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Överlägg döljs i exklusiv helskärm</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Din Windows muspekare och alla överlägg döljs</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Kräver XWayland på Linux</value>
@@ -4460,12 +3821,6 @@ Vad vill du göra?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Lägg till i Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Kontoväxlare</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Skapa, säkerhetskopiera och växla Roblox konton.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Visa spel du nyligen har spelat.</value>
   </data>
@@ -4516,9 +3871,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Att ansluta till ett spel från webbläsaren öppnar Roblox direkt, och start från Voidstrap stänger det när Roblox har startat. Överlägg och alla andra Voidstrap funktioner i spelet slutar fungera.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Skärm och upplösning</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Identifiera</value>
@@ -4907,9 +4259,6 @@ Vad vill du göra?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Återställ alla inställningar till standard.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Inställningsfil</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Lås inställningsfilen</value>
   </data>
@@ -5074,30 +4423,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Senaste nytt från Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Se alla meddelanden från Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Utforska alla nyheter</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Nytt i katalogen</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Se alla nya föremål i Roblox-katalogen</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Visa mer</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Laddar nya katalogföremål...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Inga nya katalogföremål just nu.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Begränsad</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Fortsätt spela</value>
@@ -5312,48 +4637,6 @@ Vad vill du göra?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Plats</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox kontoväxlare</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Inloggad som</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Lägg till det här kontot</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Logga ut</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Sök sparade konton efter namn, anteckning eller användar ID</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Importera med cookie</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Importera ett konto från dess .ROBLOSECURITY cookie</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Klistra in ett fullständigt .ROBLOSECURITY värde. Klistra bara in dina egna cookies.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|WARNING: DO NOT SHARE THIS...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>AKTUELL</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Lägg till en anteckning</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Byt</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Kopiera användar ID</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Ta bort sparat konto</value>
-  </data>
   <data name="Ui.Misc.ClickToChangeThisColour" xml:space="preserve">
     <value>Klicka för att ändra den här färgen</value>
   </data>
@@ -5476,9 +4759,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Öppna redigeraren</value>
-  </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Redigera i ett annat program. Att spara där uppdaterar det här fönstret.</value>
   </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Startprogram</value>
@@ -5624,17 +4904,11 @@ Vad vill du göra?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>BETYG</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Genre</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Max spelare</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Besök</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Skapad</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Uppdaterad</value>
@@ -5707,9 +4981,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Starta ett spel nu eller skapa en återanvändbar skrivbordsgenväg</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Mål</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Använd place ID från Roblox-spelets URL.</value>
@@ -5942,9 +5213,6 @@ Vad vill du göra?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Sök på spelnamn, skapare eller place ID...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Nedladdningar</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Installerat</value>
   </data>
@@ -5969,9 +5237,6 @@ Vad vill du göra?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Tillägg</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, öppna i Tillägg</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, öppna i Tillägg</value>
   </data>
@@ -5989,33 +5254,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Verifiera filer</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Mina förinställningar</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Importera en förinställning</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Exportera den här förinställningen</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Importera en ReShade-ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Ta bort vald förinställning</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Namnge utseendet för att spara det</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Stäng av allt</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>En enkel men avancerad fork av Corestrap.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Tack, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Huvudbidragsgivare</value>
@@ -6236,14 +5474,8 @@ Vad vill du göra?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Aktiv</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Serverstorlek</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Chatt</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Chattar</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Laddar dina chattar</value>
@@ -6256,9 +5488,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Nya Voidstrap-uppdateringar och meddelanden visas här</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Läs mer</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Tidigare</value>
@@ -6413,15 +5642,6 @@ Vad vill du göra?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Utkast</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Extra sidor grupperade under Mer i sidofältet.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Redigera Roblox egna spelinställningar.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Läs Voidstrap-nyheter, uppdateringar och foruminlägg.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Information om FFlags och funktioner.</value>
   </data>
@@ -6442,9 +5662,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Versioner, källkod och ärenden.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Rapportera vid säkerhetskopia</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Använd från</value>
@@ -6481,15 +5698,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Ladda ned CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Sortera:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Filter:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Lämnade: </value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Sök upplevelser</value>
@@ -6856,9 +6064,6 @@ Fel: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Direkt skärmdragningsläge</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Dra valfritt kort direkt över spelfönstret. Tryck på Esc eller klicka på Klar när du är färdig.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Magnetisk fästning</value>
   </data>
@@ -6931,9 +6136,6 @@ Fel: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Hårkors</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen vy</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Dockpaneler</value>
   </data>
@@ -6966,9 +6168,6 @@ Fel: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Dockans skärmkant</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Välj om sessionsdockan glider in från nederkanten eller överkanten.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Nederkant</value>
@@ -7012,9 +6211,6 @@ Fel: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Mittavstånd</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Siktesfärg</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Horisontell mittförskjutning</value>
   </data>
@@ -7023,18 +6219,6 @@ Fel: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Centrera hårkors</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Visa Frame Generation HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Visar FPS i realtid, genererade bildrutor och telemetri i spelet.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Använd anpassad HUD position</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Gör det möjligt att placera telemetrirutan var som helst på skärmen.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Hantera sparade positioner och fäststatus för varje verktygsfönster i sessionsdockan.</value>
@@ -7363,9 +6547,6 @@ Fel: {0}</value>
   <data name="Common.OK" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Pinga {0} ms, FPS {1}</value>
-  </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
     <value>Roblox (~2014)</value>
   </data>
@@ -7438,9 +6619,6 @@ Fel: {0}</value>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
   </data>
@@ -7449,9 +6627,6 @@ Fel: {0}</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Nykter</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord rik närvaro</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -7470,12 +6645,6 @@ Fel: {0}</value>
   </data>
   <data name="FlagSearch.Label42" xml:space="preserve">
     <value>Status</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Online</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Offline</value>
   </data>
   <data name="ServerInfo.PlayerCount.MaxOnly" xml:space="preserve">
     <value>Max {0}</value>
@@ -7540,9 +6709,6 @@ Fel: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Anpassat tangentbord WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Välj en anpassad .wav-ljudfil för nyckelklick</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Tangentbords ljudvolym</value>
   </data>
@@ -7563,9 +6729,6 @@ Fel: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Anpassad mus WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Välj en anpassad .wav-ljudfil för musklick</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Musens ljudvolym</value>
@@ -7600,12 +6763,6 @@ Fel: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Skapa, anpassa och redigera anpassade teman för tangenttryckningsöverlägget.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Tema &amp; Utseende</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Display- och ljudalternativ</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Nytt tangenttryckningstema</value>
   </data>
@@ -7614,81 +6771,6 @@ Fel: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Temakontroller</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Rå JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Använd Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Färger &amp; Borstar</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Nyckelbakgrund (standard)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Tangentbakgrund (tryckt)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Nyckeltextfärg (standard)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Nyckeltextfärg (tryckt)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS Counter Color (standard)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS Counter Color (pressad)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Nyckelkantsfärg</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Glow / Accent Färg</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometri &amp; Glöd</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometri</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Gränstjocklek</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Hörnradie</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Glödradie</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Glöd opacitet</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Effekter och typografi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Bakgrund Glas / Akryl</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Tryck på Squash Scale</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Typsnittsfamilj</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Teckensnittsvikt</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Interaktiv Live Preview</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Klicka på valfri tangent eller använd Testsekvens för att förhandsgranska animationer och ljud</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Testsekvens</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Återgå</value>
@@ -7701,9 +6783,6 @@ Fel: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Använd System Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ACCENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Temanamnet får inte vara tomt.</value>
@@ -7732,23 +6811,8 @@ Fel: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Ett tema med det namnet finns redan eller så är namnet ogiltigt.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Anpassade bilder</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Nyckelbakgrundsbild</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Tryckt tangentbild</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Bildsträcka</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Bildopacitet</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Formatera kod</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Lägg till bildfil</value>
@@ -7756,59 +6820,14 @@ Fel: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Öppna mapp</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Infoga utdrag</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Rensa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Giltig JSON-kod</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Syntaxfel</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Temakod</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Anpassning av tangenter</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Tangent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Keycap bild</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Nedtryckt Keycap Bild</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Bredd</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Höjd</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Hörnradie</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Anpassad etikett</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Dölj etikett</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Språk</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Koden har tolkats</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Syntaxfel i koden</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Använd kod</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 är här!</value>
@@ -7830,42 +6849,6 @@ Fel: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Öppna i Tillägg</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Använder NVIDIA DLSS på RTX grafikkort. Första nedladdningen är cirka 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Laddar ner DLSS filerna, det kan ta en minut...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS är installerat. Det laddas nästa gång RiShade startar.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS har tagits bort.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS kunde inte ändras: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS kräver ett NVIDIA RTX grafikkort.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Körmiljö för Roblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Välj hur Voidstrap kör Roblox på Linux. Du kan byta när som helst i menyn för Roblox-version.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober och Vinegar (rekommenderas)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober kör Android-versionen av Roblox och Vinegar kör Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary kör macOS-versionerna av Roblox och Roblox Studio. Det är nytt och fortfarande experimentellt.</value>
@@ -8019,14 +7002,8 @@ Skicka filen till den som hjälper dig. Personliga uppgifter som datorns använd
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Supportfilen kunde inte skapas: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>PRIVATA SERVRAR</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Privata servrar</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Alla privata servrar som du äger eller har bjudits in till, sorterade efter spel.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Läser in dina privata servrar</value>
@@ -8075,26 +7052,6 @@ Skicka filen till den som hjälper dig. Personliga uppgifter som datorns använd
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Servrar: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI-djupmodell</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Laddar ner djupmodellen: {0} %</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Djupmodellen är klar. Den används nästa gång Roblox startar.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Djupmodellen kunde inte laddas ner: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Slå på RiDepth för RiShade? Det är en AI-djupmodell gjord för Roblox, och effekter som behöver djup, som ambient occlusion, skärpedjup och reflektioner, ser mycket bättre ut med den.
-
-Den laddar ner {0} MB. Om du tackar nej används den inbyggda uppskattningen. Du kan ändra detta senare på RiShade-sidan.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Använder RiDepth för mer exakta djupeffekter. Gäller nästa gång Roblox startar.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Ljud</value>
@@ -8270,9 +7227,6 @@ Den laddar ner {0} MB. Om du tackar nej används den inbyggda uppskattningen. Du
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studio-tillägg|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Tillbaka till tilläggen</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Öppna i Creator Store</value>
   </data>
@@ -8293,21 +7247,6 @@ Den laddar ner {0} MB. Om du tackar nej används den inbyggda uppskattningen. Du
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Maximera</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Förinställning</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Inga förinställningar hittades i mappen för RiShade förinställningar.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Förinställningen har tillämpats.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Förinställningen har sparats. Den tillämpas nästa gång RiShade startar.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Det gick inte att välja den här förinställningen.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Kontohanterare</value>
@@ -8486,20 +7425,11 @@ Den laddar ner {0} MB. Om du tackar nej används den inbyggda uppskattningen. Du
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Inga kartor installerade</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Överlagringstangent</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Öppnar och stänger ReShade-menyn medan du spelar. Klicka på rutan och tryck sedan på en tangent.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Tryck på en tangent, Esc avbryter</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} används redan av en annan app.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Sparat, ReShade-menyn öppnas nu med {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Publicera plugin</value>
@@ -8612,12 +7542,6 @@ Den laddar ner {0} MB. Om du tackar nej används den inbyggda uppskattningen. Du
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Publiceringen misslyckades: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>”När du kontrollerar din avundsjuka inser du att någon annans ljus inte dämpar ditt.”</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Byt ikoner</value>
   </data>
@@ -8666,35 +7590,11 @@ Den laddar ner {0} MB. Om du tackar nej används den inbyggda uppskattningen. Du
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Klar</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Ditt grafikkort är för svagt för att köra RiShade smidigt. Vill du slå på ReShades prestandaläge? Effekterna går snabbare, och du kan stänga av det när som helst i ReShade-överlägget.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Anslut AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Låt valfri AI-app med stöd för MCP läsa och redigera detta i realtid</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Anslut valfri AI-app som stöder MCP, som Cursor, VS Code, Windsurf eller LM Studio, så att den kan läsa och redigera Voidstraps redigerare i realtid.
-
-Lägg till den här servern i MCP-inställningarna i din AI-app:
-
-{0}
-
-Håll Voidstrap och redigeraren öppna medan AI:n arbetar. Ändringarna visas direkt i förhandsgranskningen och skrivs bara till disken när den sparar.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Anslut valfri AI-app som stöder MCP, som Cursor, VS Code, Windsurf eller LM Studio, så att den kan läsa och redigera Voidstraps redigerare i realtid.
-
-Lägg till den här servern i MCP-inställningarna i din AI-app (redan kopierat till urklipp):
-
-{0}
-
-Håll Voidstrap och redigeraren öppna medan AI:n arbetar. Ändringarna visas direkt i förhandsgranskningen och skrivs bara till disken när den sparar.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Anslut till {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Välj vilken AI-app du vill ansluta till Voidstrap</value>
@@ -8907,9 +7807,6 @@ Voidstrap-moddar kan ändra hur Voidstrap fungerar och ändra dess inställninga
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Installerade moddar</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Den här modden är på men lästes inte in. Se problemen nedan.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Senaste problem</value>
   </data>
@@ -8981,9 +7878,6 @@ Voidstrap-moddar kan ändra hur Voidstrap fungerar och ändra dess inställninga
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Sparade {0}/{1} och laddade om moddar.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Osparade ändringar</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Aktiva moddpaneler</value>
@@ -9079,9 +7973,6 @@ Voidstrap-moddar kan ändra hur Voidstrap fungerar och ändra dess inställninga
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Inga moddar matchar din sökning.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>av @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Installera</value>
@@ -9248,9 +8139,6 @@ Installera ändå?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Webbplatser som kontaktas</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Filer</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Slå på</value>
   </data>
@@ -9266,104 +8154,8 @@ Installera ändå?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Använder ditt Roblox-konto (endast läsning, ser aldrig din inloggning)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap appkod</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Varje Voidstrap kallfil</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Bladdra bland alla mappar och filer i Voidstraps kallkod. Andringar sparas som en kopia i din Voidstrap datamapp, den aktiva appen andras aldrig och kraschar aldrig av en andring, och kopiorna exporteras tillsammans nar du vill bygga dem.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Sok filnamn och kod</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Sok</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Bladdra bland filer</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Exportera allt</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Skriv hela kalltradet med dina andringar till en mapp du valjer</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Spara kopia</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Aterstall till original</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Valj en fil till vanster for att lasa den</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Detta bygge saknar kallistan, gor ett fullstandigt bygge av Voidstrap och forsok igen</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Kallistan ar inte tillganglig i detta bygge</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Redigerad kopia sparad</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} filer fran Voidstrap koden, {1} sparade redigerade kopior</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Filen kunde inte lasas: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} tecken{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, original fran detta bygge</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, visar din redigerade kopia</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0}  sparad som redigerad kopia, ett nytt bygge kravs for att kora denna andring</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Den aktiva appen fortsatter anvanda sin egen kod. Exportera allt och bygg den exporterade mappen for att kora dina andringar.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Aterstalla {0} till originalfilen fran detta bygge?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Skriv minst 2 tecken for att soka</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} traffar for {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Sokningen misslyckades: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Valj en mapp att exportera Voidstrap kallkoden till</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Exporterade {0} filer till {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Exporterade {0} filer. Oppna mappen nu?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Kallkoden kunde inte exporteras: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Mappen kunde inte oppnas: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Kopian kunde inte sparas: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Appkod</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Bladdra och redigera varje Voidstrap kallfil direkt i appen</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Denna modd ersatter filer som andra aktiverade moddar ocksa ersatter:
@@ -9384,26 +8176,11 @@ Overlappande moddar kan fa Roblox att se ut eller bete sig markligt, men det kan
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap modkod</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Alla filer för Voidstrap mods</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Bläddra i och redigera koden för varje installerad Voidstrap mod. Sparade ändringar laddar om modden direkt.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} filer i {1} mods</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Inga Voidstrap mods har installerats än</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Modkod</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Bläddra i och redigera koden för dina Voidstrap mods</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} sparad, modden laddas om</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Arkiv</value>
@@ -9529,9 +8306,6 @@ Tillåta?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Klickhastighetsmätare</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Animerat sken</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Skapa genväg på skrivbordet</value>
   </data>
@@ -9546,9 +8320,6 @@ Tillåta?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Kopiera spellänk</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Genväg</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Hantera</value>
@@ -9955,9 +8726,6 @@ Tillåta?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Visar på din Discord-profil hur många spelare som är på din server.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Ersätt texturer, ljud, modeller och andra spelfiler med dina egna.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Importera ZIP</value>
   </data>
@@ -9966,9 +8734,6 @@ Tillåta?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Lägg till en modd, eller importera en som innehåller mapparna content, ExtraContent eller PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Moddar högre upp i listan har företräde. Dra en modd för att ändra ordningen.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Gäller för</value>
@@ -10383,12 +9148,6 @@ Installera SteamVR nu?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Spela eller pausa</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Visa spelnyheter vid öppning</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Öppnar panelen med spelnyheter automatiskt när överlägget öppnas.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Musikö</value>
   </data>
@@ -10628,9 +9387,6 @@ Installera SteamVR nu?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Öppna Voidstrap igen när Roblox stängs</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Tar tillbaka Voidstrap till startsidan när du stänger Roblox, i stället för att avsluta.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU-GPL-licens 3.0</value>
@@ -10974,30 +9730,6 @@ Installera SteamVR nu?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integrationer</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord rik närvaro</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Visa din Roblox-aktivitet i Discord. Logga aldrig in på Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Visa upplevelsens namn</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Visa den aktuella upplevelsen i din status.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Visa förfluten tid</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Visa hur länge sessionen har pågått.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Gå med-knapp</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Låt vänner gå med i din nuvarande upplevelse.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion stöd</value>
   </data>
@@ -11096,9 +9828,6 @@ Installera SteamVR nu?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Omedelbar</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Kör Android Roblox-klienten på Linux x86_64 och ARM64 till Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap kunde inte slutföra installationen på den här platsen.{0}
@@ -11559,11 +10288,6 @@ Exempel:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade använder sin Vulkan-shaderpipeline i Mocktail utan att röra Roblox shaders. Sober stöds inte.
-
-Aktivera RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade kör det officiella ReShade som ett överlägg ovanpå Roblox. Det injicerar aldrig något i Roblox-klienten.
 
 Aktivera RiShade?</value>
   </data>
@@ -12176,9 +10900,6 @@ Aktivera RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Upplåst på {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Och vi kan inte glömma dina vänner: de du gick med och de som gick med dig.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>DIN ROBLOX</value>
   </data>
@@ -12187,12 +10908,6 @@ Aktivera RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Vårda dem. Festa med dem. Gå med dem utan att vara uppmärksam.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>SIDEKICK</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Bara två kompisar som upplever topparbete i lagarbete.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Spelar {0}</value>
@@ -12211,12 +10926,6 @@ Aktivera RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} meddelanden</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} chatt</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} chattar</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>AVATAR STIL</value>

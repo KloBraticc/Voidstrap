@@ -125,17 +125,8 @@
 
 Windows zai tambaye ku don tabbatar da share takaddun shaida na gaba. Danna Ee don gama tsaftacewa don hakaRoblox ya ci gaba da gudana akai-akai.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap ya kasa sabuntawa ta atomatik zuwa sigar {0}. Da fatan za a sabunta shi da hannu ta hanyar zazzagewa da gudanar da shi daga gidan yanar gizon.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox yana gudana a halin yanzu, kuma ƙaddamar da wani misali zai rufe shi. Shin kun tabbata kuna son ci gaba da ƙaddamarwa?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox na iya raguwa a yanzu. Duba {0} don ƙarin bayani.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Ba za a iya yin haɗin kai ba, wanda wataƙila yana nuna rashin haɗin intanet ko toshewar Tacewar zaɓi. Idan haɗin ku yana da kyau, da fatan za a tabbatar cewa riga-kafi naka baya toshe Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Dole ne ka fara shigar da Voidstrap kafin cirewa.</value>
@@ -152,21 +143,9 @@ Windows zai tambaye ku don tabbatar da share takaddun shaida na gaba. Danna Ee d
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Ana haɗi zuwa Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Ana shigar da {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Ana shigar da WebView2, da fatan za a jira...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Fara {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Ana haɓaka {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Samun sabon Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Ana jiran sauran misalan...</value>
@@ -186,14 +165,8 @@ Windows zai tambaye ku don tabbatar da share takaddun shaida na gaba. Danna Ee d
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Blank</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Gudu akan takamaiman wasa</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ID Game</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Rufe atomatik lokacin da wasan ya rufe</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Sauƙi</value>
@@ -218,9 +191,6 @@ Windows zai tambaye ku don tabbatar da share takaddun shaida na gaba. Danna Ee d
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} sigar {1} baya samun tallafi</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Ba a gane sigar{0} {1} ba</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} ba zai iya samun ɗa na {1}ba</value>
@@ -337,9 +307,6 @@ Windows zai tambaye ku don tabbatar da share takaddun shaida na gaba. Danna Ee d
     <value>An kasa saita bootstrapper na al'ada: {0}.
  Tsoho zuwa Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Babu jigon al'ada da aka zaɓa.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Sake suna</value>
   </data>
@@ -399,9 +366,6 @@ Windows zai tambaye ku don tabbatar da share takaddun shaida na gaba. Danna Ee d
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Buɗe fayil ɗin log</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Daban-daban</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Suna</value>
   </data>
@@ -448,10 +412,6 @@ Windows zai tambaye ku don tabbatar da share takaddun shaida na gaba. Danna Ee d
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Wuri</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Wuri: {0}
-Danna don ƙarin bayani</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Haɗa zuwa uwar garken jama'a</value>
   </data>
@@ -467,23 +427,11 @@ Danna don ƙarin bayani</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Matsayi {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Wuri {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>An duba sabobin{0}</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Sake sabuntawa</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Loda ƙarin sabobin</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Ɓoye cikakkun sabar</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Bincika birni, ƙasa ko ID na uwar garke</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Yawancin 'yan wasa</value>
@@ -496,9 +444,6 @@ Danna don ƙarin bayani</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Shiga</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>A halin yanzu</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Ana loda sabobin jama'a</value>
@@ -524,29 +469,8 @@ Danna don ƙarin bayani</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>'Yan wasan{0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Ba a sani ba</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Mafi dacewa</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Mafi dacewa</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>An katange</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Game da {0} ms daga gare ku</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Ana samun sabar {0} zuwa yanzu</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} na sabobin {1} suna nan</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Matsar da ku zuwa {0}</value>
@@ -590,9 +514,6 @@ Danna don ƙarin bayani</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Kuna nan</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Mai binciken wasan</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Ci gaba</value>
   </data>
@@ -601,9 +522,6 @@ Danna don ƙarin bayani</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Bincika</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Bincika wasannin Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Ana loda wasanni</value>
@@ -614,20 +532,11 @@ Danna don ƙarin bayani</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Babu wasannin da aka fi so da aka ajiye</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Nemo wasan Roblox da suna</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Babu wasannin da aka samo don {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>An kasa loda wasanni</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} yana wasa</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Shiga</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Ƙara Fast Flag</value>
@@ -856,17 +765,11 @@ Kuna so ku haɓaka sigar ku a halin yanzu?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap ya riga ya gudana</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Kuna iya sanya shi ya bambanta, retro, ko ma kamar Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Tsara wasu zaɓuɓɓukan da za a iya daidaita su daban-daban.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Keɓancewa</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Dole ne ya zama fayil mai girman girman .ico mai girman 16px zuwa 128px. Saita Icon azaman 'Custom' don amfani dashi.</value>
@@ -891,12 +794,6 @@ Kuna so ku haɓaka sigar ku a halin yanzu?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Ikon</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Dubawa</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Zaɓi yadda ya kamata ya kasance. Jigon duhu baya aiki ga Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Salo</value>
@@ -925,9 +822,6 @@ Kuna so ku haɓaka sigar ku a halin yanzu?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Tilasta sake shigar da Roblox</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Ƙara sabo</value>
   </data>
@@ -936,13 +830,6 @@ Kuna so ku haɓaka sigar ku a halin yanzu?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Baya</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Yin rashin amfani da wannan na iya haifar da rashin kwanciyar hankali ko abubuwan da ba a zata ba.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Yi amfani da hankali.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Wasu tutocin da kuke ƙoƙarin shigo da su sun riga sun saita ƙima. Kuna so ku sake rubuta ƙimar su ta yanzu tare da waɗanda aka ayyana a cikin shigo da kaya?
@@ -954,14 +841,8 @@ Akwai ma'anar tuta masu karo da {0} :
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Share zaba</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Sarrafa naku Fast Flags. Danna shafi sau biyu don gyarawa.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Fitar da JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Shigar da '{0}' ba ta aiki ba saboda sunan zai iya ƙunsar haruffa kawai, lambobi, da ƙaranci</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>JSON da kuka shigar baya bayyana yana aiki. Da fatan za a gwada sau biyu kuma a sake gwadawa.
@@ -970,25 +851,14 @@ Akwai ma'anar tuta masu karo da {0} :
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Shigar da '{0}' ba ta aiki ba saboda dole ne sunan ya fara da FFlag, DFINt, da sauransu</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>An kwafi zuwa allo.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Kuna da alama ana shigo da tsari mai girma sosai. Ya kamata ku kasance kawai ana shigo da saitunan da kuka fahimta sosai. KAR a liƙa a makance a cikin saitunan da wasu mutane suka yi. Idan kun ci gaba, tabbas za ku iya ƙarewa da al'amuran kwanciyar hankali kuma ku gamu da sauye-sauyen da ba zato ba tsammani.
-
-Ka tabbata kana son ci gaba?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Bincika</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Nuna tutocin da aka saita</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>EditanFast Flag</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Komawa</value>
@@ -1007,46 +877,11 @@ KADA KA yi amfani da wannan don shigo da manyan "jerin tuta" da wasu mutane suka
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Sarrafa yadda takamaiman sigogin injin Roblox da fasali ke daidaita su.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Sarrafa naku Fast Flags. Yi amfani da hankali.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Ƙara koyo game da Fast Flags, abin da waɗannan saitattun ke yi, da yadda ake amfani da su.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D keɓaɓɓen cikakken allo ta amfani da Alt+Enter an kunna ta tsohuwa.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Sigar menu ɗin da aka fi so</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox yana rage ingancin ma'anar ku dangane da yadda aka daidaita nunin ku a cikin Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Kiyaye ingancin nunawa tare da sikelin nuni</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Saita zuwa 0 don rashin daidaituwa idan kuna son amfani da mabuɗin firam na asali na Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Ƙayyadaddun iyaka</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>An kunna tare da [gajerun hanyoyin allo]({0}). Shigar id na ƙungiyar da kuke ciki.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Boye GUIs</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Zaɓaɓɓen ɗaya za a kunna shi a cikin duk wasannin. [Hattara, na iya haifar da matsalolin haske!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Fasahar haske da aka fi so</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Yanayin nunawa</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Zaɓi 'A'a' zai yi watsi da wannan gargaɗin kuma ya ci gaba da shigarwa.</value
     <value>Duba bayani game da sarrafawa da ƙirƙirar mods.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Zaɓi font...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Ana iya daidaita girman font a cikin Saitunan Injin.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Fayil ɗin da kuka zaɓa baya bayyana a matsayin ingantaccen fayil ɗin rubutu.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Cire rubutun da aka yi amfani da shi</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Yi amfani da font na al'ada</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Sarrafa mods Roblox na al'ada anan.</value>
   </data>
@@ -1249,26 +1069,11 @@ Ba za a iya fassara wasu rubutu zuwa yaren da aka fi so ba.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Fassara gabaɗayan ƙirar Voidstrap zuwa kowane harshe. Ana fara amfani da fassarori na asali, kuma sauran rubutun ana fassara su kai tsaye.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Fassara ta atomatik Discord RPCs</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Fassara rubutu ta atomatik ta Discord Rich Presence ta amfani da yaren da aka zaɓa.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Bada izinin amfani da harsunan Roblox mara tallafi</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Ya shafi wasannin da aka ƙaddamar daga gidan yanar gizon Roblox kawai.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Sabon UI)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Yin zane da zane-zane</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Interface mai amfani da Layout</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Bada Voidstrap don sarrafa Fast Flags</value>
@@ -1278,15 +1083,6 @@ Ba za a iya fassara wasu rubutu zuwa yaren da aka fi so ba.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Ingancin Anti-aliasing (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Kashe tasirin bayan aiwatarwa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Kashe sandar taken cikakken allo</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Yana hana shi nunawa a duk lokacin da ka matsar da linzamin kwamfuta zuwa saman allon.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>ingancin rubutu</value>
@@ -1303,41 +1099,12 @@ Ba za a iya fassara wasu rubutu zuwa yaren da aka fi so ba.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Mataki na 3 (Mafi girma)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Kashe inuwar mai kunnawa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Girman rubutu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Tsohuwar ƙimar ita ce 1. Daidaita idan kuna amfani da font na al'ada.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Kashe laushin ƙasa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Kashe motsin ciyawa</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap ya kasa sauke Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Ba za a iya saukeRoblox a wannan lokacin ba. Da fatan za a karanta shafin taimako mai zuwa don ƙarin bayani: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Shigo daga fayil</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT, da fayilolin Markdown</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Shigar da '{0}' ba ta aiki ba saboda dole ne ƙimar ta zama boolean (ko dai 'Gaskiya' ko 'Ƙarya')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Shigar da '{0}' ba ta aiki saboda dole ne ƙimar ta zama lamba</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Babu fayil ɗin log ɗin da za a rubuta don wannan ƙaddamarwa saboda Voidstrap ya kasa rubutawa zuwa babban fayil a '{0}'</value>
@@ -1350,9 +1117,6 @@ Ba za a iya fassara wasu rubutu zuwa yaren da aka fi so ba.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Tsoffin tsarin</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Shigar da '{0}' ba ta aiki kamar yadda ba a tsara tace wurin daidai ba.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Mai sakawaVoidstrap</value>
@@ -1378,12 +1142,6 @@ Ba za a iya fassara wasu rubutu zuwa yaren da aka fi so ba.</value>
 
 Wannan tsarin shigarwa zai yi sauri da sauƙi, kuma za ku iya saita kowane saitunan Voidstrapbayan shigarwa.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Da fatan za a danna 'Next' don ci gaba.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Kuna ƙoƙarin shigar da nau'in {0} na Voidstrap, amma sabuwar sigar da ake samu ita ce {1}. Kuna so ku sauke shi?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Zaɓi inda za a girka don</value>
@@ -1444,18 +1202,6 @@ Duk wani abu da aka kulle ko ana amfani dashi za'a goge shi ta atomatik da zarar
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Kaddamar da Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Sanya saituna</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Kuna da matsala?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Duba Wiki don taimako</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>A halin yanzu baku shigar da lokacin gudu na WebView2 ba. Wasu fasalulluka na Roblox ba za su yi aiki da kyau ba tare da shi ba, kamar manhajar tebur. Kuna so ku sauke shi yanzu?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap ya kasa ƙirƙirar gajerun hanyoyi don menu na Desktop da Fara. Gwada ƙirƙirar su daga baya ta hanyar saitunan.</value>
   </data>
@@ -1464,9 +1210,6 @@ Duk wani abu da aka kulle ko ana amfani dashi za'a goge shi ta atomatik da zarar
 
 Idan ba haka ba, to da fatan za a ba da rahoton wannan keɓanta ga masu kula da wannan cokali mai yatsa. KADA KA bayar da rahoton wannan ga al'amuranVoidstrap na GitHub , saboda wannan gini ne mara tushe.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Waɗannan gajerun hanyoyi ne na gaba ɗaya waɗanda ke kawo menu na ƙaddamar da zaɓi mai yawa. Ana iya ƙirƙirar gajerun hanyoyi don takamaiman ayyuka daga baya a cikin saitunan.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Tsara yadda za'a iya ƙaddamar da Voidstrap cikin sauri.</value>
@@ -1508,9 +1251,6 @@ Idan ba haka ba, to da fatan za a ba da rahoton wannan keɓanta ga masu kula da 
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Masu fassara</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Kuna da canje-canje marasa ajiya. Shin kun tabbata kuna son rufewa ba tare da yin ajiya ba?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Sigar Voidstrap da kuka ƙaddamar ya girmi sigar da kuka shigar a halin yanzu. Matsalolin
 na iya faruwa kuma ana iya canza saitunan ku. Ana ba da shawarar sake shigarwa.
@@ -1518,14 +1258,6 @@ Ka tabbata kana son ci gaba?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ya kasa ƙaddamarwa.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox ya fadi.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Don bayani game da dalilin da yasa wannan zai iya faruwa da kuma yadda za'a iya warware wannan, da fatan za a karanta [wannan labarin taimako]({0}).
-
-Bincika idan Roblox yana aiki tare da [mai ƙaddamarwa na asali]({1}). Idan ba haka ba, to wannan ba batun Voidstrap bane. Idan ya yi, to koma zuwa labarin taimako.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>An kasa loda bayanai saboda kuskuren hanyar sadarwa.</value>
@@ -1536,39 +1268,17 @@ Bincika idan Roblox yana aiki tare da [mai ƙaddamarwa na asali]({1}). Idan ba h
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Magoya bayanVoidstrap</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Waɗannan su ne mutanen da suka goyi bayan Voidstrap ta hanyar Ko-fi. Babban godiya ga kowa a nan!
-Kowane mutum a nan yana da matsayi ta gaba ɗaya alkawarinsa.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Ba za a iya loda saitunanku ba. An sake saita su zuwa saitunan tsoho.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Ba za a iya lodawa Fast Flags naku ba. An sake saita su zuwa saitunan tsoho.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Tarihin wasan</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Sake shiga</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Wasan ku na yanzu ba zai nuna a gaban ku na Discord ba saboda kuskure ya faru lokacin loda bayanan wasan.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Kwanaki 5 na ƙarshe na tarihin wasanku. Wasu sabobin na iya daina samuwa.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Ba za a iya tambayar wurin uwar garken ba. Wataƙila kuna shiga wasanni da sauri.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Da fatan za a sake gwadawa daga baya.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Don wannan ƙaddamarwa, Roblox ba za a bincika don haɓakawa ba, kuma ba za a yi amfani da canje-canje ga mods ba.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Saboda ana buƙatar shigar ko haɓaka Roblox , Voidstrap ba zai iya ci gaba ba.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>An shigar daVoidstrap zuwa wannan wurin a baya kuma har yanzu yana nan, duk da haka mai sakawa ba zai iya sake rubuta tsohuwar aiwatarwa ba. 
@@ -1611,24 +1321,6 @@ Da fatan za a share Voidstrap.exe da hannu daga wurin da aka girka ko gwada sake
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap ya kasa rubutawa zuwa rijistar Windows . Wataƙila riga-kafi na iya yin kutse kuma yana haifar da matsala. Da fatan za a bincika don tabbatar da cewa babu wani abu da zai hana aikinVoidstrap .</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>kowane wata</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Kashe ɗaya</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Sanya zaɓuɓɓukan da suka danganci halayen Voidstrapkanta.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Kunna aika bincike zuwa Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Ba a san suna ba kuma ba wani mugun abu ba ne, alkawari. Don fahimtar abin da Voidstrap ke tattarawa da kuma dalilin da yasa, duba Voidstrap 's [manufofin sirri]({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Bincike</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Sake saita komai zuwa abubuwan da basu dace ba</value>
   </data>
@@ -1653,10 +1345,6 @@ Kuna son kunna yanayin gwaji?</value>
     <value>Shigar</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Shiga uwar garken discord ɗin mu</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Gumaka</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Kuna son kunna yanayin gwaji?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>AjiyayyenFast Flag</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Ajiye da loda da sauri tuta Ajiyayyen.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>EditanFast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Ajiye tutoci na yanzu</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag Ajiyayyen</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Loda</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Soke haɓakawa Roblox .</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Taimakon Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Don ingantaccen aiki, ana buƙatar katin zane mai goyan baya.
-Wannan fasalin yana da mahimmanci don shaders suyi aiki da kyau.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Tashoshi</value>
@@ -1707,12 +1373,6 @@ Wannan fasalin yana da mahimmanci don shaders suyi aiki da kyau.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Custom</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap yayi ƙoƙarin haɓaka Roblox amma ya kasa saboda har yanzu ana amfani da fayilolin Roblox .
-
-Da fatan za a rufe duk wani aikace-aikacen da ƙila ke amfani da fayilolin Roblox , kuma a sake buɗewa.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Taskar Zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Da fatan za a rufe duk wani aikace-aikacen da ƙila ke amfani da fayilolin Roblo
     <value>fitarwa</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Fitar da bayanan bincike</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Tara bayanan da za'a iya lodawa akan layi don magance matsalar da kuke ciki.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>TsarinVoidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Duk rajistan ayyukan Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Wataƙila wani abu yana hana Voidstrap haɗawa zuwa intanit.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Haɗin ya ƙare, wanda zai iya nuna rashin kyawun haɗin intanet ko toshewar wuta.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Canja saitunan turawa da shigarwa don Roblox &amp; Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Tashoshi</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Zaɓi tashar turawa. Kada ku canza sai kun san abin da kuke yi.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Sigar</value>
@@ -1756,146 +1390,14 @@ Da fatan za a rufe duk wani aikace-aikacen da ƙila ke amfani da fayilolin Roblo
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>Siffar Guid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Abubuwan haɓakawa naRoblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Lokacin da aka kashe Roblox abokin ciniki ba zai haɓaka zuwa sabon sigar ba.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Ana saukewa</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Matsayin saukar da Bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Canja zaren zazzagewa. {0} sunan fakiti ne, an zazzage {1} girman fakiti kuma {2} shine jimlar girman fakiti.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Kashe Roblox telemetry</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Lura wannan yana hana wasu daga cikin na'urorin wayar salula na Roblox kawai.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Preload</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Ana saukar da Mafi yawan Rubutun Rubutun da Haruffa (Gargadi: Zai Iya Ƙara Lokacin Loading!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Tufafin mai leda</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Hana suturar da aka ɗora a kan avatars na sauran 'yan wasa.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Yana kunna farkon damar roblox DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetry</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Preload</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Leda</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Lokacin da aka kashe Roblox zai yi amfani da tsohuwar mashaya na sama.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Share FFlags na Yanzu</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Wannan tashar ta ƙare, kuma wataƙila ba a sabunta ta ba. Da fatan za a yi amfani da wata tashar.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Tashar da kuke a halin yanzu ({0}) ta ƙare, kuma da alama ba ta ƙara samun sabuntawa.\n
-Kuna so ku canza zuwa tsohuwar tashar ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Canjin tashar ta atomatik</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox ko Voidstrap na iya ƙoƙarin canza tashar da kuka fi so.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Canza ta atomatik</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Koyaushe faɗakarwa</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Kar a taɓa canzawa</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Gyara kuskure</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Menu naRoblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Debloat Roblox menu tare da al'ada toggles</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Aiwatar da aiki</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR canzawa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Maɓallin martani</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Zaɓin harshe</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Maɓallin Haptics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Tsararren hula</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Taɗi ta fassara</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Yana ba da damar musaki yanayin VR.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Yana ɓoye maɓallin don ƙaddamar da martani kan ingancin fassarar.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Yana kashe fasalulluka na amsa haptic, kamar girgiza don masu sarrafawa.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox yana ƙoƙarin saita tashar ku zuwa {0}, duk da haka tashar da kuka fi so shine {1}.
-
-Kuna so ku canza tashar da kuka fi so zuwa {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Yana cire saitattun FPS daga menu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Yana ba 'yan wasa damar musaki fassarar mu'amala.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Yana kashe fassarar atomatik na saƙonnin taɗi.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Jihar tuta</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Nuna ƙimar ƙayyadaddun tutoci yayin lokacin aiki. An raba kowace tuta waƙafi.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
@@ -1921,20 +1423,8 @@ Kuna so ku canza tashar da kuka fi so zuwa {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Lokaci</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Sigar zanta</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Tilasta Voidstrap don zazzage sigar daga takamaiman hash. Don Allah kar a canza idan ba ku da masaniyar abin da wannan yake yi.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Ajiye kuma Kaddamar</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Ping rushewa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Yana aika cikakken bayanin ping zuwa na'urar wasan bidiyo na Roblox .</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>An kasa ƙaddamarwa saboda rashin abokin ciniki.
@@ -1943,26 +1433,8 @@ Da fatan za a ba da damar haɓakawa na Roblox .</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Rukunin wasa</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Tashar da aka ƙayyade ko dai babu shi ko kuma na sirri ne</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Tashar da kuke a halin yanzu ({0}) an taƙaita ta daga amfanin jama'a. Yanzu za ku kasance kan tsohuwar tashar ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Ana samun sabon bayanan tura bayanai, da fatan za a jira...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Sako</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Rukunin saƙo</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Nuna saƙonnin da 'yan wasa suka aika kwanan nan.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Ana buƙatar tallafin Bloxshade don shaders.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Na gode don amfani da Bloxshade tare da Voidstrap</value>
@@ -1991,12 +1463,6 @@ Da fatan za a ba da damar haɓakawa na Roblox .</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Sabbin sabuntawa da sanarwa</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Ana loda labarai...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Cikakken Bayani</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Da fatan za a ba da damar haɓakawa na Roblox .</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>An kashe</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Yi amfani da tsohowar Sober yana barin saiti ƙarƙashin ikon Sober . Cire abin rufewa yana dawo da ƙimar da Voidstrap ta yi tanadi.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Kammala gudu na farko na Soberkafin saita sokewa, sannan rufe Soberkafin canza su. Canje-canjen da aka adana suna amfani da lokacin farawa na gaba Sober.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Zama da aiki</value>
@@ -2038,18 +1498,6 @@ Da fatan za a ba da damar haɓakawa na Roblox .</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Yana rufe Sober bayan barin gwaninta.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Bari Sober ya buga ayyukan wasa ta hanyar Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Maɓallin haɗinDiscord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Bari Sober ya haɗa maɓallin haɗin kai a cikin Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Haɗin GameMode</value>
@@ -2083,12 +1531,6 @@ Da fatan za a ba da damar haɓakawa na Roblox .</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Ayyuka</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Alamar wurin uwar garke</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Yana nuna alamar wurin uwar garken Soberyayin wasa.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Yanayin taɓawa</value>
@@ -2171,9 +1613,6 @@ Da fatan za a ba da damar haɓakawa na Roblox .</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Cire bangon baya</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Zaɓi jigon da aka yi amfani da shi a kowane taga Voidstrap .</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Keɓance</value>
   </data>
@@ -2253,9 +1692,6 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Maida</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Sake sabuntawa</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Ana karanta adaftar cibiyar sadarwa ta Windows ...</value>
   </data>
@@ -2312,9 +1748,6 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Yi amfani da ingantaccen sunan gajeriyar hanya ba tare da skeke ko sunayen fayil da aka tanada ba.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Akwai gajeriyar hanya mai wannan sunan. Zaɓi wani suna daban.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Zaɓi gunkin gajeriyar hanya</value>
@@ -2576,7 +2009,6 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Girman fayil ɗin tutar ba daidai ba ne</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Fayil ɗin tuta ya canza yayin da ake karanta shi</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Shigar da tuta ya yi girma da yawa</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>An fitar da tutocin {flags.Count} zuwa {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Fitar Kammala</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Kuskuren fitar da tutoci:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Kuskuren fitarwa</value></data>
@@ -2655,12 +2087,6 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Ba a sani ba</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Kan layi</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Offline</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Saukewa: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Wasan</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Wuri na ƙasa</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Nemo sauran wurare a cikin wannan gogewar.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Load da wuraren zama</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Dole ne mahalicci ya ba da izinin shiga kai tsaye. Wasu wurare na ƙasa suna buƙatar tashar teleport na wasan.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Shigar da ID na wasa don loda wuraren da ke ƙarƙashinsa ta atomatik.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Sake buɗe wannan shafin don sake gwadawa.</value></data>
@@ -2825,12 +2250,6 @@ Me kuke so ku yi?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Karkashin shafi</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz Virtual nuni</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Madubi babban allo yayin da Roblox ke gudana kuma yana mayar da shi lokacin da Roblox ya rufe. Allon jiki yana kiyaye iyakar wartsakewa.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Harshe</value>
   </data>
@@ -2872,15 +2291,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Gaba</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>GIDA</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>LABARI</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>LABARAI</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Duba Sabuntawa</value>
@@ -2998,9 +2408,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Zaɓi abin da Ajiye da ƙaddamarwa yakamata ya fara.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Tsallaka zuwa kowane shafi ko saiti.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Bincika shafuka da saituna</value>
@@ -3431,9 +2838,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Ƙara ƙarin</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Koma zuwa fakitin mod</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>ta</value>
   </data>
@@ -3445,9 +2849,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Aiwatar zuwa Mods nawa</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Nemi don Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Aiwatar don Fleasion</value>
@@ -3470,14 +2871,8 @@ Me kuke so ku yi?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Mods na</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Ƙara na'ura</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Sake sabunta lissafin</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Bude babban fayil ɗin ɗakin karatu na mod</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Bincika Mods...</value>
@@ -3485,23 +2880,14 @@ Me kuke so ku yi?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Ƙara Mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Ƙarin ayyuka na mod</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Bude Laburare</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>KO</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Jawo mod don canza oda</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Kunna ko kashe wannan yanayin</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>ID:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Duba wannan fakitin na zamani</value>
@@ -3557,9 +2943,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Nunawa</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Launin allo</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Jikewa</value>
   </data>
@@ -3574,9 +2957,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Korau ya fi sanyaya, tabbatacce ya fi zafi.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Smoothing da firam</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Santsin gefuna</value>
@@ -3617,15 +2997,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Yana sake canza launi don haka launuka suna da sauƙin rarrabewa</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (ja/kore)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (ja/kore)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (blue/rawaya)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Ƙarfi</value>
   </data>
@@ -3634,9 +3005,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Yana nuna abin da makafi suke gani maimakon gyara shi.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>A cikin kayan aikin wasan</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Agogo</value>
@@ -3968,12 +3336,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Tsaftace</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Gudanar da albarkatu</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Amintaccen tsari da sarrafa ƙwaƙwalwar ajiya don Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>IyakarRoblox CPU</value>
   </data>
@@ -3985,12 +3347,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Ba da fifiko ga Roblox yayin da aka mai da hankali</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Amfani da albarkatun bangon baya</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Ka kiyaye Roblox da Voidstrap haske lokacin da basa aiki</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Rage albarkatu lokacin da Roblox ba a mai da hankali ba</value>
@@ -4111,12 +3467,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Yadda taga wasan Roblox ya cika allonku</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>An ɓoye masu rufi a cikin keɓantaccen allo</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Siginan linzamin kwamfuta na Windows da kowane mai rufi suna ɓoye</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Yana buƙatar XWayland akan Linux</value>
@@ -4289,12 +3639,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Ƙara zuwa Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Mai sauya asusu</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Ƙirƙiri, adanawa, da canza asusun Roblox .</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Duba wasannin da kuka buga kwanan nan.</value>
   </data>
@@ -4345,9 +3689,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Shiga wasa daga mai binciken ku yana buɗe Roblox kai tsaye, kuma ƙaddamarwa daga Voidstrap yana rufe shi da zarar an fara Roblox . Littattafai da kowane nau'in fasalin wasan Voidstrap sun daina aiki.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Nuni da Ƙaddamarwa</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Gane</value>
@@ -4736,9 +4077,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Mayar da duk abubuwan da aka zaɓa zuwa tsoho.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Fayil Saituna</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Kulle fayil ɗin saituna</value>
   </data>
@@ -4903,30 +4241,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Sabbin Labaran Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Duba kowace sanarwar Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Bincika duk labarai</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Sabo akan Kasidar</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Duba kowane sabon abu akan kasida ta Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Duba ƙarin</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Ana loda sabon katalogi...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Babu sabon katalogi a yanzu.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Iyakance</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Ci gaba da yin wasa</value>
@@ -5141,48 +4455,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Wuri</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox Mai Sauya Asusu</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Shiga a matsayin</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Ƙara wannan asusun</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Fita</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Bincika ajiyayyun asusu ta suna, bayanin kula, ko ID na mai amfani</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Shigo da kuki</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Shigo da asusu daga kuki na .ROBLOSECURITY</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Manna cikakken ƙimar .ROBLOSECURITY, liƙa kukis ɗin da kuka mallaka kawai.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|GARGADI: KAR KU RABA WANNAN...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>YANZU</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Ƙara bayanin kula</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Sauya</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Kwafi ID mai amfani</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Cire asusun ajiya</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Bude Edita</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Gyara a cikin wani shirin. Ajiye wurin yana sabunta wannan taga.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Launcher</value>
   </data>
@@ -5501,17 +4770,11 @@ Me kuke so ku yi?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>RATING</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Salon</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Mafi yawan 'yan wasa</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Ziyara</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Ƙirƙiri</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>An sabunta</value>
@@ -5584,9 +4847,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Kaddamar da wasa yanzu ko ƙirƙirar gajeriyar hanyar tebur mai sake amfani da ita</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Makomawa</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Yi amfani da ID na wurin daga wasan Roblox URL.</value>
@@ -5819,9 +5079,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Bincika ta sunan wasa, mahalicci, ko ID na wuri...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Zazzagewa</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>An shigar</value>
   </data>
@@ -5846,9 +5103,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Addons</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, buɗe a cikin Extensions</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, bude a Extensions</value>
   </data>
@@ -5866,33 +5120,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Tabbatar da fayiloli</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Abubuwan da aka tsara na</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Shigo da saiti</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Fitar da wannan saiti</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Shigo da ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Share saitattun da aka zaɓa</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Sunan wannan kallon don adana shi</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Kashe komai</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Corestrap mai sauƙi amma ci gaba.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Na gode Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Manyan Masu Taimakawa</value>
@@ -6113,13 +5340,7 @@ Me kuke so ku yi?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Mai aiki</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Girman uwar garken</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>Taɗi</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
     <value>Taɗi</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
@@ -6133,9 +5354,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Sabbin sabuntawa na Voidstrap da sanarwa za su bayyana a nan</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Kara karantawa</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Tun da farko</value>
@@ -6290,15 +5508,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Daftarin aiki</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Ƙarin shafukan da aka haɗa ƙarƙashin Ƙari a cikin labarun gefe.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Shirya Robloxna kansa a cikin saitunan wasan.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Karanta labarai na Voidstrap , sabuntawa da kuma abubuwan dandalin tattaunawa.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Yana ba da bayani kan Fasalolin FFlags.</value>
   </data>
@@ -6319,9 +5528,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Saki, tushen da batutuwa.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Rahoton madadin</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Aiwatar Daga</value>
@@ -6358,15 +5564,6 @@ Me kuke so ku yi?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Zazzage CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Tsara:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Tace:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Hagu:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Bincika abubuwan kwarewa</value>
@@ -6685,9 +5882,6 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Yanayin Jawo allo kai tsaye</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Jawo kowane katin da aka rufe kai tsaye a saman taga wasan ku. Danna Esc ko danna Anyi An gama.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Mannewa ta maganadisu</value>
   </data>
@@ -6760,9 +5954,6 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Crosshair</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>Farashin HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Fanalolin dock</value>
   </data>
@@ -6795,9 +5986,6 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Dock allon gefen</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Zaɓi ko tashar tashar jiragen ruwa ta shiga daga ƙasa ko saman wasan.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Kasa</value>
@@ -6841,9 +6029,6 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Tazarar tsakiya</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Launi mai launi</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Tsare-tsare na tsakiya</value>
   </data>
@@ -6852,18 +6037,6 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Crosshair na baya-bayan nan</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Nuna Frame Generation HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Nuna ainihin lokacin FPS, firam ɗin da aka ƙirƙira, da na'urar daukar hoto a cikin wasan.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Yi amfani da matsayin HUD na al'ada</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Yana ba da damar sanya akwatin na'urar sadarwa ta Frame Generation ko'ina akan allo.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Sarrafa wuraren da aka ajiye da fitin jihohi don kowane taga kayan aiki da aka buɗe daga tashar tashar.</value>
@@ -7231,9 +6404,6 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Allon madannai na al'ada WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Zaɓi fayil ɗin mai jiwuwa .wav na al'ada don danna maɓalli</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Ƙarar sautin allo</value>
   </data>
@@ -7254,9 +6424,6 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Custom linzamin kwamfuta WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Zaɓi fayil ɗin mai jiwuwa .wav na al'ada don danna linzamin kwamfuta</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Ƙarar sautin linzamin kwamfuta</value>
@@ -7291,12 +6458,6 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Ƙirƙiri, tsarawa, da shirya jigogi na al'ada don mabuɗin maɓalli.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Jigo &amp; Bayyanar</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Nuni &amp; Zaɓuɓɓukan Sauti</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Sabuwar Jigon Maɓalli</value>
   </data>
@@ -7305,81 +6466,6 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Gudanar da Jigo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Farashin JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Aiwatar da Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Launuka &amp; goge baki</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Mabuɗin Bayani (Tsoffin)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Bayanin Maɓalli (An danna)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Launi Rubutun Maɓalli (Tsoffin)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Launi Rubutun Maɓalli (An danna)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Launi Mai ƙidayar CPS (Tsoffin)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Launi na CPS (An danna)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Launin Iyakar Maɓalli</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Launi mai haske / lafazi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometry &amp; Haske</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometry</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Kauri iyaka</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Radius Kusurwa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Hasken Radius</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Hasken Haske</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Tasiri &amp; Rubutun rubutu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Gilashin Backdrop / Acrylic</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Latsa Sikelin Squash</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Iyalin Font</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Nauyin Font</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Preview Live Mai Mu'amala</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Danna kowane maɓalli ko yi amfani da Jerin Gwaji don samfotin raye-raye da sauti</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Jerin Gwaji</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Komawa</value>
@@ -7392,9 +6478,6 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Yi amfani da Lafazin Tsarin</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>ACCENT</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Sunan jigo ba zai iya zama fanko ba.</value>
@@ -7423,23 +6506,8 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Tuni akwai jigo mai wannan sunan ko sunan ba shi da inganci.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Hotunan Al'ada</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Maɓalli Hoton Fage</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Hoton Maɓalli da aka danna</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Mirgine Hoto</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Halin Hoto</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Lambar Tsarin</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Ƙara Fayil Hoto</value>
@@ -7447,59 +6515,14 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Buɗe Jaka</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Saka Snippet</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Share</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Ingantacciyar lambar JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Kuskuren daidaitawa</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Lambar Jigo</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Maɓalli Customizer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Maɓalli</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Hoton Maɓalli</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Hoton Tafiyar Maɓalli</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Nisa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Tsayi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Radius Kusurwa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Label na Musamman</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Ɓoye Label</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Harshe</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>An tantance lambar cikin nasara</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Kuskuren daidaitawa a lamba</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Aiwatar da Code</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>SakinRiShade V2!</value>
@@ -7521,42 +6544,6 @@ Voidstrap ba zai iya rubutawa zuwa babban fayil ɗin tebur ba.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Bude a Extensions</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Yana amfani da NVIDIA DLSS akan katunan zane na RTX. Zazzagewar farko kusan 170 MB ne.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Zazzage fayilolin DLSS, wannan na iya ɗaukar minti ɗaya...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>An shigar da DLSS. Yana ɗaukar lokaci na gaba RiShade ya fara.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>An cire DLSS.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>Ba za a iya canza DLSS ba: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS yana buƙatar katin zane na NVIDIA RTX.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Lokacin aikiRoblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Zaɓi yadda Voidstrap ke tafiyar da Roblox akan Linux. Kuna iya canzawa a kowane lokaci daga menu na sigar Roblox .</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober da Vinegar (an ba da shawarar)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober yana kunna nau'in Android na Roblox kuma Vinegar yana gudanar da Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary yana gudanar da nau'ikan macOS na Roblox da Roblox Studio. Sabo ne kuma har yanzu gwaji ne.</value>
@@ -7710,14 +6697,8 @@ Aika waccan fayil ɗin ga duk wanda yake taimakon ku. An cire bayanan sirri kama
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Ba za a iya ƙirƙirar fayil ɗin tallafi ba: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>SABON ARZIKI</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Sabar masu zaman kansu</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Kowane uwar garken sirri da kuka mallaka ko aka gayyace ku zuwa gare shi, an tsara shi ta hanyar wasa.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Ana loda sabobin ku masu zaman kansu</value>
@@ -7766,26 +6747,6 @@ Aika waccan fayil ɗin ga duk wanda yake taimakon ku. An cire bayanan sirri kama
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Sabar: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Tsarin zurfin AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Zazzage samfurin zurfin: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Tsarin zurfin yana shirye. Ana amfani da shi lokaci na gaba Roblox ya fara.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Ba za a iya sauke samfurin zurfin ba: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Kunna RiDepth don RiShade? Yana da samfurin zurfin AI da aka yi don Roblox, da kuma tasirin da ke buƙatar zurfin, kamar occlusion na yanayi, zurfin filin da tunani, ya fi kyau tare da shi.
-
-Yana saukar da {0} MB. Idan kun ƙi, ana amfani da ginanniyar ƙima. Kuna iya canza wannan daga baya akan shafin RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Yana amfani da RiDepth don ƙarin ingantaccen tasiri mai zurfi. Yana aiki lokaci na gaba Roblox ya fara.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Sauti</value>
@@ -7961,9 +6922,6 @@ Yana saukar da {0} MB. Idan kun ƙi, ana amfani da ginanniyar ƙima. Kuna iya ca
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studio plugins|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Komawa ga plugins</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Bude akan Shagon Mahalicci</value>
   </data>
@@ -7984,21 +6942,6 @@ Yana saukar da {0} MB. Idan kun ƙi, ana amfani da ginanniyar ƙima. Kuna iya ca
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Girma</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Saita</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Babu saitattun da aka samu a cikin babban fayil ɗin saiti na RiShade .</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>An yi amfani da saiti.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>An ajiye saiti. Yana aiki lokaci na gaba RiShade ya fara.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Ba za a iya zaɓar wannan saiti ba.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Gudanar da asusun</value>
@@ -8177,20 +7120,11 @@ Yana saukar da {0} MB. Idan kun ƙi, ana amfani da ginanniyar ƙima. Kuna iya ca
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Ba a shigar da taswira ba</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Maɓalli mai rufi</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Yana buɗewa kuma yana rufe menu na ReShade yayin da kuke wasa. Danna akwatin, sannan danna maɓalli.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Danna maɓalli, Esc ya soke</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>An riga an yi amfani da{0} ta wani app.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Ajiye, menu na ReShade yanzu yana buɗewa tare da {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Buga plugin</value>
@@ -8303,12 +7237,6 @@ Yana saukar da {0} MB. Idan kun ƙi, ana amfani da ginanniyar ƙima. Kuna iya ca
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>An kasa bugawa: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>"Kame kishinka yana sa ka gane cewa hasken wani ba ya dushe naka."</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Canza gumaka</value>
   </data>
@@ -8357,35 +7285,11 @@ Yana saukar da {0} MB. Idan kun ƙi, ana amfani da ginanniyar ƙima. Kuna iya ca
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Anyi</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Katin zane-zanen ku ya yi rauni sosai don gudanar da RiShade lafiya. Kuna son kunna yanayin aikin ReShade ? Tasirin yana gudana da sauri, kuma kuna iya kashe shi a kowane lokaci a cikin rufin ReShade .</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Haɗa AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Bari duk wani aikace-aikacen AI da ke goyan bayan MCP ya karanta kuma ya gyara wannan a ainihin lokacin</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Haɗa duk wani aikace-aikacen AI da ke goyan bayan MCP, kamar Cursor, VS Code, Windsurf, ko LM Studio, don haka yana iya karantawa da gyara masu gyara Voidstrap a ainihin lokacin.
-
-Ƙara wannan uwar garke zuwa saitunan MCP a cikin AI app:
-
-{0}
-
-Ci gaba da Voidstrap da edita a buɗe yayin da AI ke aiki. Canje-canjensa suna nunawa a cikin samfoti nan da nan kuma ana rubuta su zuwa faifai kawai lokacin da yake adanawa.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Haɗa duk wani aikace-aikacen AI da ke goyan bayan MCP, kamar Cursor, VS Code, Windsurf, ko LM Studio, don haka yana iya karantawa da gyara masu gyara Voidstrap a ainihin lokacin.
-
-Ƙara wannan uwar garken zuwa saitunan MCP a cikin AI app (an riga an kwafi zuwa allon allo):
-
-{0}
-
-Ci gaba da Voidstrap da edita a buɗe yayin da AI ke aiki. Canje-canjensa suna nunawa a cikin samfoti nan da nan kuma ana rubuta su zuwa faifai kawai lokacin da yake adanawa.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Haɗa zuwa {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Zaɓi abin AI don haɗawa zuwa Voidstrap</value>
@@ -8598,9 +7502,6 @@ Ci gaba da Voidstrap da edita a buɗe yayin da AI ke aiki. Canje-canjensa suna n
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>An shigar da mods</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Wannan mod yana kunne amma bai yi lodi ba. Dubi matsalolin da ke ƙasa.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Matsalolin kwanan nan</value>
   </data>
@@ -8672,9 +7573,6 @@ Ci gaba da Voidstrap da edita a buɗe yayin da AI ke aiki. Canje-canjensa suna n
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Ajiye {0}/{1} kuma an sake loda mods.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Canje-canjen da ba a ajiye su ba</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Mod masu aiki</value>
@@ -8770,9 +7668,6 @@ Ci gaba da Voidstrap da edita a buɗe yayin da AI ke aiki. Canje-canjensa suna n
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Babu mods da ya dace da bincikenku.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>da @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Shigar</value>
@@ -8939,9 +7834,6 @@ Shigar ko ta yaya?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Yanar gizo yana hulɗa</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Fayiloli</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Kunna</value>
   </data>
@@ -8957,104 +7849,8 @@ Shigar ko ta yaya?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Yana amfani da asusun ku na Roblox (karanta kawai, bai taɓa ganin shigar ku ba)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Lambar App naVoidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Kowane fayil tushen Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Bincika kowane babban fayil da fayil na lambar Voidstrap . Ana adana gyare-gyare azaman kwafi ƙarƙashin babban fayil ɗin bayanan ku na Voidstrap , ƙa'idar da ke gudana ba ta canzawa kuma ba ta taɓa faɗuwa daga gyarawa, kuma ana fitar da kwafin tare lokacin da kuke son gina su.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Bincika sunayen fayil da lamba</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Bincika</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Nemo fayiloli</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Fitar duka</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Rubuta cikakken bishiyar tushe, tare da gyare-gyarenku, cikin babban fayil da kuka zaɓa</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Ajiye kwafi</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Sake saita zuwa na asali</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Zaɓi fayil a hagu don karanta shi</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Wannan ginin baya ɗaukar jerin tushen, gudanar da cikakken ginin Voidstrap kuma sake gwadawa</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Babu lissafin tushen a cikin wannan ginin</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>An adana kwafin da aka gyara</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>Fayilolin{0} daga lambar Voidstrap , an adana kwafi na {1}</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Ba za a iya karanta fayil ɗin ba: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} haruffa{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, asali daga wannan ginin</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, nuna kwafin ku da aka gyara</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>An adana{0} azaman kwafin da aka gyara, ana buƙatar sake ginawa don gudanar da wannan canjin</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Manhajar da ke gudana tana ci gaba da amfani da lambar ta. Fitar da duka kuma gina babban fayil ɗin da aka fitar don gudanar da gyaran ku.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Sake saita {0} zuwa ainihin fayil ɗin wannan ginin?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Buga aƙalla haruffa 2 don bincika</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>Matches na{0} don {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Binciken ya kasa gudana: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Zaɓi babban fayil don fitarwa tushen Voidstrap zuwa ciki</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>An fitar da fayilolin {0} zuwa {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Fayilolin {0} da aka fitar. Bude babban fayil ɗin yanzu?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Ba za a iya fitar da tushen ba: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Ba za a iya buɗe babban fayil ɗin ba: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Ba za a iya ajiye kwafin ba: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Lambar App</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Bincika kuma gyara kowane fayil na tushen Voidstrap a cikin app</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Wannan mod ɗin yana maye gurbin fayiloli waɗanda sauran mods ɗin da aka kunna suma suna maye gurbin:
@@ -9075,26 +7871,11 @@ Mods masu ruɗewa na iya sa Roblox ya yi kama da mummuna, amma wannan ba zai iya
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Lambar mod na Voidstrap</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Kowane fayil na Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Bincika kuma shirya lambar kowane nau'in Voidstrap da aka shigar. Canje-canje da aka adana a sake shigar da na'urar nan da nan.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>Fayilolin{0} a fadin {1} mods</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Babu Voidstrap mods da aka shigar tukuna</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Lambar mod</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Bincika kuma shirya lambar na mods na Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>An adana{0} , mod ɗin yana sake yin lodi yanzu</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Fayil</value>
@@ -9220,9 +8001,6 @@ Bada shi?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Danna gudun mita</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Haske mai rai</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Ƙirƙiri gajeriyar hanyar tebur</value>
@@ -9238,9 +8016,6 @@ Bada shi?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Kwafi hanyar haɗin wasa</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Gajeriyar hanya</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Sarrafa</value>
@@ -9647,9 +8422,6 @@ Bada shi?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Yana nuna yawan ƴan wasa a sabar ka a bayanan Discord ɗinka.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Maye gurbin laushi, sauti, samfura da sauran fayilolin wasa da naka.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Shigo da ZIP</value>
   </data>
@@ -9658,9 +8430,6 @@ Bada shi?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Ƙara mod, ko shigo da wanda ke da manyan fayiloli content, ExtraContent ko PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Mods da ke sama a jerin suna da fifiko. Ja mod don sake tsara shi.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Yana shafar</value>
@@ -10075,12 +8844,6 @@ Shigar SteamVR yanzu?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Kunna ko dakata</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Nuna labaran wasa yayin buɗewa</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Yana buɗe allon labaran wasa kai tsaye idan an buɗe abin rufewa.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Tsibirin kiɗa</value>
   </data>
@@ -10320,9 +9083,6 @@ Shigar SteamVR yanzu?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Sake buɗe Voidstrap bayan an rufe Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Yana dawo da Voidstrap a shafin Gida idan ka rufe Roblox, maimakon fita.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Lasisi na GNU GPL 3.0</value>
@@ -10666,30 +9426,6 @@ Shigar SteamVR yanzu?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Haɗin kai</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Rikici Rigar Kasancewar</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Nuna ayyukan Roblox ɗin ku a cikin Discord. Kar a taɓa shiga Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Nuna sunan gwaninta</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Nuna ƙwarewar halin yanzu a matsayin ku.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Nuna lokacin da ya wuce</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Nuna tsawon lokacin da zaman ya gudana.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Maballin shiga</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Bari abokai su shiga gwaninta na yanzu.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Taimakon fata</value>
   </data>
@@ -10788,9 +9524,6 @@ Shigar SteamVR yanzu?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Nan take</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Yana gudanar da abokin ciniki na Android Roblox akan Linux x86_64 da ARM64 ta Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>XP1X ya kasa gama shigarwa zuwa wannan wurin.{0}
@@ -11251,11 +9984,6 @@ Misali:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade yana amfani da hanyar shaders ɗinsa na Vulkan a kan Mocktail ba tare da taɓa shaders na Roblox ba. Ba a goyon bayan Sober.
-
-A kunna RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade yana gudanar da ReShade na hukuma a matsayin abin rufe saman Roblox. Ba ya taɓa saka komai cikin abokin cinikin Roblox.
 
 A kunna RiShade?</value>
   </data>
@@ -11868,9 +10596,6 @@ A kunna RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>An buɗe akan {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Kuma ba za mu iya mantawa da abokanka: waɗanda kuka shiga, da waɗanda suka haɗa ku ba.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ROBLOX na ku</value>
   </data>
@@ -11879,12 +10604,6 @@ A kunna RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Kula da su. Biki tare da su. Haɗa su ba tare da kai sama ba.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>MATAIMAKI</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Abokai biyu kawai suna fuskantar aikin haɗin gwiwa.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Yin wasa {0}</value>
@@ -11903,12 +10622,6 @@ A kunna RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>saƙonnin {0:N0}{1}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>Taɗi {0}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>Bayanin {0}</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>SALON AVATAR</value>

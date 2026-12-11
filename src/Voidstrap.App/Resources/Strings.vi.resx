@@ -125,17 +125,8 @@
 
 Tiếp theo, Windows sẽ yêu cầu bạn xác nhận việc xóa chứng chỉ. Hãy nhấn Yes để hoàn tất việc dọn dẹp để Roblox tiếp tục chạy bình thường.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap không thể tự động cập nhật lên phiên bản {0}. Xin hãy tải về chương trình cài đặt và cập nhật thủ công.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Tiến trình Roblox hiện tại đang chạy, và việc khởi động tiến trình Roblox khác sẽ đóng nó. Bạn có chắc chắn muốn tiếp tục khởi động không?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox có thể đang có vấn đề. Xem {0} để có thêm thông tin.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Không thể kết nối, có thể là do kết nối internet kém hoặc bị chặn bởi tường lửa. Nếu kết nối của bạn bình thường, vui lòng kiểm tra lại xem phần mềm diệt virus có chặn Voidstrap không.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Bạn phải cài đặt Voidstrap trước khi gỡ cài đặt nó.</value>
@@ -152,21 +143,9 @@ Tiếp theo, Windows sẽ yêu cầu bạn xác nhận việc xóa chứng chỉ
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Đang kết nối đến Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Đang cài đặt {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Đang cài đặt WebView2, xin hãy chờ đợi...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Đang khởi động {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Đang cập nhật {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Đang tải xuống phiên bản mới nhất của Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Đang đợi các tiến trình khác...</value>
@@ -180,14 +159,8 @@ Tiếp theo, Windows sẽ yêu cầu bạn xác nhận việc xóa chứng chỉ
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Trống</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Chạy trên trò chơi cụ thể</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>ID trò chơi</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Tự động đóng khi game đóng</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Đơn giản</value>
@@ -209,9 +182,6 @@ Tiếp theo, Windows sẽ yêu cầu bạn xác nhận việc xóa chứng chỉ
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Phiên bản {0} {1} không còn được hỗ trợ</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Phiên bản {0} {1} không được nhận dạng</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} không thể có phần tử con {1}</value>
@@ -328,9 +298,6 @@ Tiếp theo, Windows sẽ yêu cầu bạn xác nhận việc xóa chứng chỉ
     <value>Không thể thiết lập bootstrapper tuỳ chỉnh: {0}.
  Quay lại Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Chưa chọn chủ đề tuỳ chỉnh.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Đổi tên</value>
   </data>
@@ -387,9 +354,6 @@ Tiếp theo, Windows sẽ yêu cầu bạn xác nhận việc xóa chứng chỉ
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Mở tệp log</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Khác</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Tên </value>
   </data>
@@ -433,10 +397,6 @@ Tiếp theo, Windows sẽ yêu cầu bạn xác nhận việc xóa chứng chỉ
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Vị trí</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Được đặt tại: {0}
-Bấm để biết thêm thông tin</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Đã kết nối đến máy chủ công khai</value>
   </data>
@@ -452,23 +412,11 @@ Bấm để biết thêm thông tin</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Địa điểm {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0}  •  Địa điểm {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>Đã quét {0} máy chủ</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Làm mới</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Tải thêm máy chủ</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Ẩn máy chủ đã đầy</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Tìm thành phố, quốc gia hoặc ID máy chủ</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Nhiều người chơi nhất</value>
@@ -481,9 +429,6 @@ Bấm để biết thêm thông tin</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Tham gia</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Hiện tại</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Đang tải máy chủ công khai</value>
@@ -509,26 +454,8 @@ Bấm để biết thêm thông tin</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} người chơi</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Không rõ</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Phù hợp nhất</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Phù hợp nhất</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Đã chặn</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Cách bạn khoảng {0} ms</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Đã định vị {0} máy chủ cho đến nay</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>Đã định vị {0} trên {1} máy chủ</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Đang chuyển bạn đến {0}</value>
@@ -572,9 +499,6 @@ Bấm để biết thêm thông tin</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Bạn đang ở đây</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Trình duyệt trò chơi</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Tiếp tục</value>
   </data>
@@ -583,9 +507,6 @@ Bấm để biết thêm thông tin</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Tìm kiếm</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Tìm trò chơi Roblox</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Đang tải trò chơi</value>
@@ -596,20 +517,11 @@ Bấm để biết thêm thông tin</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Chưa lưu trò chơi yêu thích nào</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Tìm trò chơi Roblox theo tên</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Không tìm thấy trò chơi nào cho {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Không thể tải trò chơi</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} đang chơi</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Tham gia</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Thêm Fast Flag</value>
@@ -799,17 +711,11 @@ Bạn có muốn nâng cấp phiên bản đã cài đặt không?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap đang hoạt động</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Bạn có thể làm nó khác biệt, có thể theo phong cách cổ điển, hoặc có thể làm nó nhìn y hệt như Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Trình khởi động</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Tùy chỉnh những lựa chọn khác có thể chỉnh sửa.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Tùy chỉnh</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Phải là tệp .ico đa dạng về kích thước từ 16px đến 128px. Đặt biểu tượng thành 'Tùy chỉnh' để sử dụng.</value>
@@ -834,12 +740,6 @@ Bạn có muốn nâng cấp phiên bản đã cài đặt không?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Biểu tượng</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Xem trước</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Chọn cách hiển thị. Giao diện tối không áp dụng cho Legacy và Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Giao diện</value>
@@ -868,9 +768,6 @@ Bạn có muốn nâng cấp phiên bản đã cài đặt không?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Bắt buộc cài đặt lại Roblox</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Trình khởi động</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Thêm mới</value>
   </data>
@@ -879,13 +776,6 @@ Bạn có muốn nâng cấp phiên bản đã cài đặt không?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Quay lại</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Sử dụng sai cách có thể dẫn đến mất ổn định hay những điều không mong muốn.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Sử dụng một cách cẩn thận.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Một số Flag bạn đang nhập vào đã có những giá trị được định sẵn. Bạn có muốn ghi đè giá trị hiện tại của chúng với những giá trị sau đây được đề ra trong bản nhập vào?
@@ -897,14 +787,8 @@ Có {0} Flag đang xung đột:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Xoá</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Quản lý Fast Flag của bạn. Nhấn đúp chuột vào một cột để chỉnh sửa.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Xuất JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Flag '{0}' không hợp lệ vì tên chỉ có thể chứa chữ cái, số và dấu gạch dưới</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>JSON mà bạn đã nhập có vẻ không hợp lệ. Vui lòng kiểm tra lần nữa và thử lại.
@@ -913,25 +797,14 @@ Thông tin thêm:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Flag '{0}' không hợp lệ vì tên phải bắt đầu với FFlag, DFInt, v. v</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Đã sao chép vào bộ nhớ tạm.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Có vẻ như bạn đang nhập một cấu hình rất lớn. Bạn chỉ nên nhập những cấu hình mà bạn chắc chắn hiểu. KHÔNG dán một cách bừa bãi các cấu hình do người khác tạo. Nếu tiếp tục, rất có thể bạn sẽ gặp phải vấn đề về độ ổn định và gặp phải những thay đổi không mong muốn.
-
-Bạn có chắc chắn muốn tiếp tục không?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Tìm kiếm</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Hiển thị các flag cài sẵn</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Trình chỉnh sửa Fast Flag</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Quay lại</value>
@@ -950,46 +823,11 @@ Bạn có chắc chắn muốn tiếp tục không?</value>
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Kiểm soát cụ thể các cấu hình, các thông số và tính năng của Roblox.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Quản lý Fast Flag của bạn. Sử dụng với sự thận trọng.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Tìm hiểu thêm về Fast Flag, tác dụng của các cài đặt này và cách sử dụng chúng.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Chế độ toàn màn hình độc quyền Direct3D bằng Alt+Enter được bật theo mặc định.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Phiên bản menu thoát ưa thích</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox giảm chất lượng hiển thị của bạn tùy thuộc vào cách hiển thị được điều chỉnh trong Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Giữ chất lượng hiển thị với tỷ lệ hiển thị</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Đặt thành 0 nếu muốn sử dụng bộ mở khóa khung hình mặc định của Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Giới hạn tốc độ khung hình</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Bật tắt bằng [phím tắt]({0}). Nhập ID của một nhóm mà bạn tham gia.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Bật tính năng ẩn giao diện người dùng</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Chọn một cái sẽ bắc buộc bật trong tất cả các trò chơi. [Hãy cẩn thận, có thể gây ra các lỗi ánh sáng!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Công nghệ ánh sáng ưa thích</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Chế độ kết xuất</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>Cài đặt Engine</value>
@@ -1098,21 +936,6 @@ Chọn 'Không' sẽ bỏ qua cảnh báo này và tiếp tục cài đặt.</va
     <value>Xem thông tin về cách quản lý và tạo mod.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Chọn phông chữ...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Kích cỡ phong chữ có thể được điều chỉnh trong phần Cài Đặt Engine.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Tệp bạn đã chọn có vẻ không phải là tệp phông chữ hợp lệ.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Xoá phông chữ đã áp dụng</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Dùng phông chữ tuỳ chỉnh</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Quản lí và tùy chỉnh mod Roblox ở đây.</value>
   </data>
@@ -1192,26 +1015,11 @@ Một số văn bản có thể chưa được dịch sang ngôn ngữ bạn ch�
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Dịch toàn bộ giao diện Voidstrap sang bất kỳ ngôn ngữ nào. Bản dịch có sẵn được dùng trước, phần văn bản còn lại được dịch trực tiếp.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Tự động dịch Discord RPC</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Tự động dịch văn bản Discord Rich Presence sang ngôn ngữ đã chọn.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Cho phép sử dụng các ngôn ngữ không được hỗ trợ</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Chỉ áp dụng với các trò chơi được khởi động từ trang web Roblox.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (Phiên bản 4 + Giao diện người dùng mới)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Kết xuất và chất lượng</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Giao diện người dùng và bố cục</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Cho phép Voidstrap quản lý Fast Flag</value>
@@ -1221,15 +1029,6 @@ Một số văn bản có thể chưa được dịch sang ngôn ngữ bạn ch�
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Chất lượng khử răng cưa (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Vô hiệu hóa các hiệu ứng xử lý hậu kỳ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Tắt thanh tiêu đề toàn màn hình</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Ngăn không cho thanh tiêu đề hiển thị mỗi khi bạn di chuyển chuột lên đầu màn hình.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Chất lượng bề mặt</value>
@@ -1246,41 +1045,12 @@ Một số văn bản có thể chưa được dịch sang ngôn ngữ bạn ch�
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Mức 3 (Cao nhất)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Vô hiệu hóa bóng của người chơi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Kích cỡ phông chữ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Giá trị mặc định là 1. Điều chỉnh nó nếu bạn dùng phông chữ tùy chình.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Vô hiệu hóa cấu tạo bề mặt địa hình</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Tắt chuyển động cỏ</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap không thể tải xuống Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Không thể tải xuống Roblox ngay bây giờ. Xin hãy đọc trang trợ giúp để biết thêm thông tin: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Nhập từ tệp</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>Các tệp JSON</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Giá trị '{0}' không hợp lệ vì giá trị phải là boolean ("True" hoặc "False")</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Giá trị '{0}' không hợp lệ vì giá trị phải là một chữ số</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Tệp log mới sẽ không được tạo cho lần khởi chạy này vì Voidstrap không thể ghi vào thư mục tại '{0}'</value>
@@ -1293,9 +1063,6 @@ Một số văn bản có thể chưa được dịch sang ngôn ngữ bạn ch�
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Mặc định hệ thống</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Giá trị '{0}' không hợp lệ vì bộ lọc trải nghiệm không được định dạng đúng.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Trình cài đặt Voidstrap</value>
@@ -1321,12 +1088,6 @@ Một số văn bản có thể chưa được dịch sang ngôn ngữ bạn ch�
 
 Quá trình cài đặt sẽ nhanh và đơn giản, sau đó bạn có thể cấu hình mọi cài đặt của Voidstrap.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Bấm 'Tiếp' để tiếp tục.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Bạn đang cố cài đặt phiên bản {0} của Voidstrap, nhưng phiên bản mới nhất hiện tại là {1}. Bạn có muốn tải về không?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Chọn nơi để cài đặt</value>
@@ -1387,18 +1148,6 @@ Mọi thứ đang bị khóa hoặc đang được sử dụng sẽ tự động
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Khởi chạy Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Cài đặt cấu hình</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Đang gặp vấn đề?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Xem trang Wiki để tìm trợ giúp</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Hiện tại bạn chưa cài đặt WebView2 runtime. Một số tính năng của Roblox sẽ không hoạt động bình thường nếu không có nó, chẳng hạn như ứng dụng trên màn hình chính. Bạn có muốn tải nó ngay bây giờ không?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap không thể tạo phím tắt cho màn hình chính và Start Menu. Hãy thử tạo chúng thông qua cài đặt.</value>
   </data>
@@ -1407,9 +1156,6 @@ Mọi thứ đang bị khóa hoặc đang được sử dụng sẽ tự động
 
 Nếu không, thì hãy báo cáo vấn đề này đến người quản lí của bản sao này. ĐỪNG báo cáo vấn đề này đến GitHub của Voidstrap, bởi vì đây là một bản sao không chính thức.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Đây là các phím tắt chung giúp mở menu khởi chạy với nhiều lựa chọn. Các phím tắt cho các chức năng cụ thể có thể được tạo sau trong phần cài đặt.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Cấu hình cách Voidstrap có thể được khởi chạy.</value>
@@ -1451,9 +1197,6 @@ Nếu không, thì hãy báo cáo vấn đề này đến người quản lí c�
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Các phiên dịch viên</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Bạn có những thay đổi chưa được lưu. Bạn có chắc chắn muốn đóng mà không lưu không?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Phiên bản Voidstrap mà bạn khởi chạy cũ hơn so với phiên bản bạn đã cài đặt.
 Có thể xảy ra sự cố và các tùy chỉnh của bạn có thể bị thay đổi. Khuyến khích nên cài đặt lại.
@@ -1461,14 +1204,6 @@ Bạn có muốn tiếp tục không?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Không thể khởi chạy Roblox.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox đã sập.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Để biết thông tin về lý do tại sao lại phát sinh lỗi này và cách giải quyết nó, vui lòng đọc [trợ giúp]({0}).
-
-Kiểm tra xem Roblox có hoạt động với [trình khởi chạy gốc]({1}) không. Nếu không, thì đây không phải là lỗi của Voidstrap. Nếu có, hãy tham khảo bài viết trợ giúp.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Không thể tải dữ liệu vì lỗi mạng.</value>
@@ -1479,39 +1214,17 @@ Kiểm tra xem Roblox có hoạt động với [trình khởi chạy gốc]({1})
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Những người hỗ trợ</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Đây là những người đã hỗ trợ Voidstrap qua Ko-fi. Một lời cảm ơn tới tất cả mọi người ở đây!
-Thứ hạng của mỗi người ở đây dựa vào mức đóng góp của họ.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Không thể tải những Cài Đặt của bạn. Chúng đã được đặt lại về cấu hình mặc định.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Không thể tải Fast Flag của bạn. Chúng đã được đặt lại về cấu hình mặc định.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Lịch sử trò chơi</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Tham gia lại</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Trò chơi hiện tại của bạn sẽ không hiển thị trên Discord vì đã xảy ra lỗi khi tải thông tin trò chơi.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Lịch sử trò chơi chỉ được ghi lại cho phiên Roblox hiện tại. Trò chơi sẽ xuất hiện ở đây khi bạn thoát hoặc dịch chuyển trong đó. Không phải tất cả máy chủ có thể được tham gia lại.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Không thể truy vấn vị trí máy chủ. Có thể bạn đang tham gia trò chơi quá nhanh.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Vui lòng thử lại sau.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Trong lần chạy này, Roblox sẽ không được kiểm tra để cập nhật, và những thay đổi đối với các mod sẽ không áp dụng.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Vì Roblox cần được cài đặt hoặc cập nhật, Voidstrap không thể tiếp tục.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap đã được cài đặt vào vị trí này trước đây và vẫn còn ở đó, tuy nhiên trình cài đặt không thể ghi đè lên tệp cài đặt cũ. 
@@ -1554,24 +1267,6 @@ Vui lòng xóa thủ công Voidstrap.exe khỏi vị trí cài đặt hoặc th�
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap không thể ghi vào Registry của Windows. Có thể một phần mềm diệt virus đang can thiệp và gây ra vấn đề. Vui lòng kiểm tra để đảm bảo không có gì làm ảnh hưởng Voidstrap.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Hàng tháng</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Một lần</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Tùy chỉnh những lựa chọn liên quan tới cách hoạt động của Voidstrap.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Bật gửi dữ liệu phân tích</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Mọi thứ đều ẩn danh và không có gì xấu xa cả, thật đấy. Để biết chúng tôi thu thập những gì và lý do, hãy xem [chính sách quyền riêng tư]({0}) của chúng tôi.</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Phân tích</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Đặt tất cả cài đặt về mặc định</value>
   </data>
@@ -1596,41 +1291,15 @@ Bạn có muốn bật chế độ thử nghiệm không?</value>
     <value>Cài đặt</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Tham gia máy chủ Discord của chúng tôi</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Biểu tượng</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
-  </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Bản sao lưu Fast Flag</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Lưu và tải các bản sao lưu Fast Flag.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Trình chỉnh sửa Fast Flag</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Lưu flags hiện tại</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>Bản sao lưu FFlag</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Tải</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Đang hủy nâng cấp Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Hỗ trợ Bloxshade</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Để có hiệu suất tối ưu, cần card đồ họa được hỗ trợ.
-Tính năng này cần thiết để shader hoạt động đúng cách.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kênh</value>
@@ -1644,12 +1313,6 @@ Tính năng này cần thiết để shader hoạt động đúng cách.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Tùy chỉnh</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap không thể cập nhật Roblox vì các tập tin của Roblox đang được sử dụng
-
-Xin hãy đóng các ứng dụng đang sử dụng các tập tin của Roblox, và khởi động động lại.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Nén thành tệp Zip</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1658,175 +1321,20 @@ Xin hãy đóng các ứng dụng đang sử dụng các tập tin của Roblox,
     <value>Xuất ra</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Xuất dữ liệu chẩn đoán</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Thu thập thông tin có thể tải lên trực tuyến để khắc phục sự cố bạn gặp phải.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Cấu hình Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Tất cả nhật ký Voidstrap</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Có gì đó đang ngăn chặn Voidstrap kết nối đến Internet.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Kết nối đã bị gián đoạn, có thể là bởi kết nối mạng không ổn định hoặc là đã bị chặn bởi tường lửa.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Thay đổi cài đặt triển khai và cài đặt cho Roblox và Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Kênh</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Chọn kênh triển khai. Đừng thay đổi nếu bạn không biết mình đang làm gì.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Phiên bản</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Cập nhật Roblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Khi tắt, client Roblox sẽ không nâng cấp lên phiên bản mới hơn.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Đang tải xuống</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Trạng thái tải bootstrapper</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Thay đổi chuỗi tải xuống. {0} là tên gói, {1} là kích thước các gói đã tải và {2} là tổng kích thước các gói.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Tắt telemetry của Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Lưu ý: tính năng này chỉ tắt một phần telemetry của Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Tải sẵn</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Tải sẵn hầu hết texture và phông chữ (Cảnh báo: có thể tăng thời gian tải!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Quần áo phân lớp</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Ngăn quần áo phân lớp hiển thị trên avatar của người chơi khác.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Chế độ tối</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Kích hoạt DarkMode truy cập sớm của Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Đo từ xa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Chế độ tối</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Tải sẵn</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Phân lớp</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Khi tắt, Roblox sẽ dùng thanh trên cũ.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Xoá FFlags hiện tại</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Kênh này đã lỗi thời và có thể không còn được cập nhật. Vui lòng dùng kênh khác.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Kênh bạn đang sử dụng ({0}) đã lỗi thời và dường như không còn nhận được cập nhật.\n
-Bạn có muốn chuyển sang kênh mặc định ({1}) không?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Hành động đổi kênh tự động</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox hoặc Voidstrap có thể cố thay đổi kênh ưa thích của bạn.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Tự động đổi</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Luôn hỏi</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Không bao giờ đổi</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Gỡ lỗi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Menu Roblox</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Tinh giản menu Roblox bằng các nút bật/tắt tuỳ chỉnh</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Triển khai</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>Chuyển đổi VR</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Nút phản hồi</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Bộ chọn ngôn ngữ</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Nút haptics</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Giới hạn framerate</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Dịch trò chuyện</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Cho phép tắt nút chuyển đổi chế độ VR.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Ẩn nút gửi phản hồi về chất lượng dịch.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Tắt các tính năng phản hồi haptic, như rung cho bộ điều khiển.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox đang cố thiết lập kênh của bạn thành {0}, tuy nhiên kênh ưa thích hiện tại của bạn là {1}.
-
-Bạn có muốn chuyển kênh ưa thích sang {0} không?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Loại bỏ các preset FPS khỏi menu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Cho phép người chơi tắt dịch giao diện.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Tắt dịch tự động tin nhắn trò chuyện.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Trạng thái flag</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Hiển thị giá trị của các flag được chỉ định trong runtime. Mỗi flag phân tách bằng dấu phẩy.</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Nhật ký người chơi</value>
@@ -1846,20 +1354,8 @@ Bạn có muốn chuyển kênh ưa thích sang {0} không?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Thời gian</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Hash phiên bản</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Buộc Voidstrap tải xuống phiên bản từ một hash cụ thể. Vui lòng không thay đổi nếu bạn không biết nó làm gì.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Lưu và khởi chạy</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Chi tiết ping</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Gửi thông tin ping chi tiết đến bảng điều khiển Roblox.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Khởi chạy thất bại do thiếu client.
@@ -1868,26 +1364,8 @@ Bạn có muốn chuyển kênh ưa thích sang {0} không?</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Nhật ký người chơi</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Kênh được chỉ định không tồn tại hoặc riêng tư</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Kênh bạn đang sử dụng ({0}) hiện đã bị hạn chế khỏi việc sử dụng công cộng. Bạn sẽ ở trên kênh mặc định ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Đang lấy thông tin triển khai mới nhất, vui lòng chờ...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Tin nhắn</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Nhật ký tin nhắn</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Hiển thị các tin nhắn gần đây do người chơi gửi.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Cần hỗ trợ Bloxshade cho shader.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Cảm ơn bạn đã sử dụng Bloxshade với Voidstrap</value>
@@ -1916,12 +1394,6 @@ Bạn có muốn chuyển kênh ưa thích sang {0} không?</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Cập nhật và thông báo mới nhất</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Đang tải tin tức...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Chi tiết tin tức</value>
-  </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Cấu hình môi trường chạy Linux mà Voidstrap dùng để khởi chạy Roblox. Sober chạy trình chơi, Vinegar chạy Studio. Voidstrap chỉ thay đổi những tùy chọn bạn ghi đè rõ ràng.</value>
   </data>
@@ -1933,12 +1405,6 @@ Bạn có muốn chuyển kênh ưa thích sang {0} không?</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Tắt</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Dùng mặc định của Sober để Sober kiểm soát cài đặt. Xóa ghi đè sẽ khôi phục giá trị mà Voidstrap đã sao lưu.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Hãy hoàn tất lần chạy đầu tiên của Sober trước khi đặt ghi đè, sau đó đóng Sober trước khi thay đổi. Các thay đổi đã lưu sẽ áp dụng vào lần mở Sober tiếp theo.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Phiên và hoạt động</value>
@@ -1960,15 +1426,6 @@ Bạn có muốn chuyển kênh ưa thích sang {0} không?</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Đóng Sober sau khi rời khỏi một trải nghiệm.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Cho phép Sober hiển thị hoạt động trong trò chơi qua Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Nút tham gia trên Discord</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Cho phép Sober thêm nút tham gia vào Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>Tích hợp GameMode</value>
@@ -2002,12 +1459,6 @@ Bạn có muốn chuyển kênh ưa thích sang {0} không?</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Hiệu năng</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Chỉ báo vị trí máy chủ</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Hiển thị chỉ báo vị trí máy chủ của Sober khi chơi.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Chế độ cảm ứng</value>
@@ -2090,9 +1541,6 @@ Bạn có muốn chuyển kênh ưa thích sang {0} không?</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Xóa nền</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Chọn chủ đề dùng cho mọi cửa sổ Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Tùy chỉnh</value>
   </data>
@@ -2166,9 +1614,6 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Khôi phục</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Làm mới</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Đang đọc bộ điều hợp mạng Windows...</value>
   </data>
@@ -2225,9 +1670,6 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Dùng tên lối tắt hợp lệ, không có dấu gạch chéo hoặc tên tệp dành riêng.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Đã có lối tắt cùng tên. Hãy chọn tên khác.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Chọn biểu tượng lối tắt</value>
@@ -2649,9 +2091,6 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="FlagSearch.Message15" xml:space="preserve">
     <value>Dữ liệu flag quá lớn</value>
   </data>
-  <data name="FlagSearch.Message16" xml:space="preserve">
-    <value>Đã xuất {flags.Count} flag sang {dialog.FileName}</value>
-  </data>
   <data name="FlagSearch.Message17" xml:space="preserve">
     <value>Xuất hoàn tất</value>
   </data>
@@ -2744,12 +2183,6 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Không rõ</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Trực tuyến</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Ngoại tuyến</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Đã kiểm tra: {0}</value>
   </data>
@@ -2806,9 +2239,6 @@ Nhập chính xác cụm từ bên dưới để chấp nhận hạn chế này 
   </data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve">
     <value>Tìm địa điểm khác trong trải nghiệm này.</value>
-  </data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve">
-    <value>Tải địa điểm con</value>
   </data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve">
     <value>Người tạo phải cho phép tham gia trực tiếp. Một số địa điểm con cần dịch chuyển trong trò chơi.</value>
@@ -3042,12 +2472,6 @@ Bạn muốn làm gì?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Dưới trang</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>Màn hình ảo 240 Hz</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Phản chiếu màn hình chính khi Roblox đang chạy và khôi phục khi Roblox đóng. Màn hình vật lý vẫn giữ giới hạn tần số quét của riêng nó.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Ngôn ngữ gốc</value>
   </data>
@@ -3089,15 +2513,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Tiến</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>TRANG CHỦ</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>THƯ VIỆN</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>TIN TỨC</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Kiểm tra cập nhật</value>
@@ -3215,9 +2630,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Chọn những gì Lưu và khởi chạy sẽ mở.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Chuyển đến bất kỳ trang hoặc cài đặt nào.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Tìm trang và cài đặt</value>
@@ -3648,9 +3060,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Tải thêm</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Quay lại gói mod</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>   bởi </value>
   </data>
@@ -3662,9 +3071,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Áp dụng vào Mod của tôi</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Áp dụng cho Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Áp dụng cho Fleasion</value>
@@ -3687,14 +3093,8 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Mod của tôi</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Thêm mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Làm mới danh sách</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Mở thư mục thư viện mod</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Tìm mod...</value>
@@ -3702,23 +3102,14 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Thêm mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Thao tác mod khác</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Mở thư viện</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>HOẶC</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Kéo mod để thay đổi thứ tự áp dụng</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Bật hoặc tắt mod này</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>   ID: </value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Xem gói mod này</value>
@@ -3774,9 +3165,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Hiển thị</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Màu màn hình</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Độ bão hòa</value>
   </data>
@@ -3791,9 +3179,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Âm là lạnh hơn, dương là ấm hơn.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Làm mượt và khung hình</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Khử răng cưa</value>
@@ -3834,15 +3219,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Đổi màu màn hình để dễ phân biệt màu hơn</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Mù màu đỏ (đỏ/xanh lá)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Mù màu xanh lá (đỏ/xanh lá)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Mù màu xanh dương (xanh dương/vàng)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Cường độ</value>
   </data>
@@ -3851,9 +3227,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Hiển thị những gì người mù màu nhìn thấy thay vì chỉnh sửa.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Công cụ trong trò chơi</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Đồng hồ</value>
@@ -4185,12 +3558,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Dọn</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Kiểm soát tài nguyên</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Lập lịch và kiểm soát bộ nhớ an toàn cho Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Giới hạn CPU của Roblox</value>
   </data>
@@ -4202,12 +3569,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Ưu tiên Roblox khi được chọn</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Sử dụng tài nguyên nền</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Giữ Roblox và Voidstrap nhẹ hơn khi chúng không hoạt động</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Giảm tài nguyên khi Roblox không được chọn</value>
@@ -4328,12 +3689,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Cách cửa sổ trò chơi Roblox lấp đầy màn hình</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Lớp phủ bị ẩn trong toàn màn hình độc quyền</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Con trỏ chuột Windows và mọi lớp phủ bị ẩn</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Cần XWayland trên Linux</value>
@@ -4506,12 +3861,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Thêm vào Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Chuyển đổi tài khoản</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Tạo, sao lưu và chuyển đổi tài khoản Roblox.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Xem các trò chơi bạn chơi gần đây.</value>
   </data>
@@ -4562,9 +3911,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Tham gia trò chơi từ trình duyệt sẽ mở thẳng Roblox, còn khởi chạy từ Voidstrap sẽ đóng nó ngay khi Roblox bắt đầu. Lớp phủ và mọi tính năng Voidstrap khác trong trò chơi ngừng hoạt động.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Màn hình và độ phân giải</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Nhận diện</value>
@@ -4953,9 +4299,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Đưa mọi tùy chọn về mặc định.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Tệp cài đặt</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Khóa tệp cài đặt</value>
   </data>
@@ -5120,30 +4463,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Tin tức Roblox mới nhất</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Xem mọi thông báo của Roblox</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Khám phá mọi tin tức</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Mới trong danh mục</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Xem mọi vật phẩm mới trong danh mục Roblox</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Xem thêm</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Đang tải vật phẩm mới trong danh mục...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Hiện chưa có vật phẩm mới trong danh mục.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Giới hạn</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Tiếp tục chơi</value>
@@ -5358,48 +4677,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Địa điểm</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Trình chuyển tài khoản Roblox</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Đã đăng nhập với</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Thêm tài khoản này</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Đăng xuất</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Tìm tài khoản đã lưu theo tên, ghi chú hoặc ID người dùng</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Nhập bằng cookie</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Nhập tài khoản từ cookie .ROBLOSECURITY của nó</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Dán toàn bộ giá trị .ROBLOSECURITY. Chỉ dán cookie của chính bạn.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|WARNING: DO NOT SHARE THIS...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>HIỆN TẠI</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Thêm ghi chú</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Chuyển</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Sao chép ID người dùng</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Xóa tài khoản đã lưu</value>
-  </data>
   <data name="Ui.Misc.ClickToChangeThisColour" xml:space="preserve">
     <value>Nhấp để đổi màu này</value>
   </data>
@@ -5522,9 +4799,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Mở trình soạn thảo</value>
-  </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Chỉnh sửa trong chương trình khác. Lưu ở đó sẽ cập nhật cửa sổ này.</value>
   </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Trình khởi chạy</value>
@@ -5670,17 +4944,11 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>ĐÁNH GIÁ</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Thể loại</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Số người chơi tối đa</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Lượt truy cập</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Ngày tạo</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Ngày cập nhật</value>
@@ -5753,9 +5021,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Khởi chạy trò chơi ngay hoặc tạo lối tắt trên màn hình nền để dùng lại</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Đích</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Dùng place ID từ URL trò chơi Roblox.</value>
@@ -5988,9 +5253,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Tìm theo tên trò chơi, người tạo hoặc place ID...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Tải xuống</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Đã cài đặt</value>
   </data>
@@ -6015,9 +5277,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Tiện ích bổ sung</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, mở trong Tiện ích mở rộng</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, mở trong Tiện ích mở rộng</value>
   </data>
@@ -6035,33 +5294,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Xác minh tệp</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Thiết lập sẵn của tôi</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Nhập thiết lập sẵn</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Xuất thiết lập sẵn này</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Nhập ini ReShade</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Xóa thiết lập sẵn đã chọn</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Đặt tên cho giao diện này để lưu</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Tắt tất cả</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Một bản fork Corestrap đơn giản nhưng nâng cao.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Cảm ơn, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Người đóng góp chính</value>
@@ -6282,14 +5514,8 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Đang hoạt động</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Kích thước máy chủ</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Trò chuyện</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Cuộc trò chuyện</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Đang tải cuộc trò chuyện</value>
@@ -6302,9 +5528,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Bản cập nhật và thông báo mới của Voidstrap sẽ hiện ở đây</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Đọc thêm</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Trước đó</value>
@@ -6459,15 +5682,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Bản nháp</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Các trang bổ sung được nhóm trong Thêm ở thanh bên.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Sửa cài đặt trong trò chơi của chính Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Đọc tin tức, cập nhật và bài đăng diễn đàn của Voidstrap.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Thông tin về FFlags và tính năng.</value>
   </data>
@@ -6488,9 +5702,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Bản phát hành, mã nguồn và sự cố.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Báo cáo khi sao lưu</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Áp dụng từ</value>
@@ -6527,15 +5738,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Tải CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Sắp xếp:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Lọc:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Đã rời: </value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Tìm trải nghiệm</value>
@@ -6902,9 +6104,6 @@ Lỗi: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Chế độ Kéo Màn hình Trực tiếp</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Kéo bất kỳ thẻ lớp phủ nào trực tiếp trên cửa sổ trò chơi. Nhấn Esc hoặc Xong khi hoàn tất.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Hút Từ tính</value>
   </data>
@@ -6977,9 +6176,6 @@ Lỗi: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Tâm ngắm</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>HUD FrameGen</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Bảng công cụ</value>
   </data>
@@ -7012,9 +6208,6 @@ Lỗi: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Cạnh màn hình của thanh phiên</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Chọn để thanh phiên trượt ra từ cạnh dưới hoặc cạnh trên của trò chơi.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Dưới</value>
@@ -7058,9 +6251,6 @@ Lỗi: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Khoảng hở tâm</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Màu tâm ngắm</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Lệch tâm ngang</value>
   </data>
@@ -7069,18 +6259,6 @@ Lỗi: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Căn giữa lại Tâm ngắm</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Hiện HUD Tạo khung hình</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Hiển thị FPS thời gian thực, khung hình được tạo và thông số kỹ thuật trong trò chơi.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Dùng vị trí HUD tùy chỉnh</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Cho phép đặt hộp thông số Tạo khung hình ở bất kỳ đâu trên màn hình.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Quản lý vị trí đã lưu và trạng thái ghim cho từng cửa sổ công cụ mở từ thanh phiên.</value>
@@ -7406,9 +6584,6 @@ Lỗi: {0}</value>
   <data name="Common.OK" xml:space="preserve">
     <value>được rồi</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} mili giây, FPS {1}</value>
-  </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
     <value>Roblox (~2014)</value>
   </data>
@@ -7457,9 +6632,6 @@ Lỗi: {0}</value>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>Hướng dẫn phiên bản</value>
   </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Giao diện người dùng Chrome</value>
-  </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
   </data>
@@ -7468,9 +6640,6 @@ Lỗi: {0}</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Tỉnh táo</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Sự hiện diện phong phú của Discord</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -7541,9 +6710,6 @@ Lỗi: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Bàn phím tùy chỉnh WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Chọn tệp âm thanh .wav tùy chỉnh cho các lần bấm phím</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Âm lượng bàn phím</value>
   </data>
@@ -7564,9 +6730,6 @@ Lỗi: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Chuột tùy chỉnh WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Chọn tệp âm thanh .wav tùy chỉnh cho nhấp chuột</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Âm lượng của chuột</value>
@@ -7601,12 +6764,6 @@ Lỗi: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Tạo, tùy chỉnh và chỉnh sửa các chủ đề tùy chỉnh cho lớp phủ tổ hợp phím.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Chủ đề &amp; Giao diện</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Tùy chọn hiển thị và âm thanh</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Chủ đề gõ phím mới</value>
   </data>
@@ -7615,81 +6772,6 @@ Lỗi: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Điều khiển chủ đề</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>JSON thô</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Áp dụng JSON thô</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Màu sắc &amp; Cọ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Nền phím (Mặc định)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Nền phím (Đã nhấn)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Màu văn bản chính (Mặc định)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Màu văn bản chính (Đã nhấn)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>Màu bộ đếm CPS (Mặc định)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>Màu truy cập CPS (Đã nhấn)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Màu viền chính</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Màu phát sáng / nhấn</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Hình học &amp; Phát sáng</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Hình học</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Độ dày viền</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Bán kính góc</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Bán kính phát sáng</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Độ mờ sáng</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Hiệu ứng &amp; Kiểu chữ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Phông Nền Kính/Acrylic</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Nhấn cân bí đao</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Họ phông chữ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Trọng lượng phông chữ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Xem trước trực tiếp tương tác</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Bấm vào phím bất kỳ hoặc sử dụng Trình tự kiểm tra để xem trước hình ảnh động và âm thanh</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Trình tự kiểm tra</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Hoàn nguyên</value>
@@ -7702,9 +6784,6 @@ Lỗi: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Sử dụng giọng hệ thống</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>TRUNG TÂM</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Tên chủ đề không được để trống.</value>
@@ -7733,23 +6812,8 @@ Lỗi: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Chủ đề có tên đó đã tồn tại hoặc tên không hợp lệ.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Hình ảnh tùy chỉnh</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Hình nền chính</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Hình ảnh phím được nhấn</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Kéo dãn hình ảnh</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Độ mờ của hình ảnh</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Mã định dạng</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Thêm tập tin hình ảnh</value>
@@ -7757,59 +6821,14 @@ Lỗi: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Mở thư mục</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Chèn đoạn mã</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Xóa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Mã JSON hợp lệ</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Lỗi cú pháp</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Mã chủ đề</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Tùy chỉnh keycap</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>nắp bàn phím</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Hình ảnh bàn phím</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Hình ảnh keycap được nhấn</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Chiều rộng</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Chiều cao</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Bán kính góc</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Nhãn tùy chỉnh</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Ẩn nhãn</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Ngôn ngữ</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Mã được phân tích thành công</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Lỗi cú pháp trong mã</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Áp dụng mã</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 đã ra mắt!</value>
@@ -7831,42 +6850,6 @@ Lỗi: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Mở trong Tiện ích mở rộng</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Dùng NVIDIA DLSS trên card đồ họa RTX. Lần tải đầu tiên khoảng 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Đang tải các tệp DLSS, việc này có thể mất một phút...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>Đã cài đặt DLSS. DLSS sẽ được tải vào lần tới RiShade khởi động.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>Đã gỡ DLSS.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>Không thể thay đổi DLSS: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS cần card đồ họa NVIDIA RTX.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Môi trường chạy Roblox</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Chọn cách Voidstrap chạy Roblox trên Linux. Bạn có thể chuyển đổi bất cứ lúc nào trong menu phiên bản Roblox.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober và Vinegar (khuyên dùng)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober chạy phiên bản Android của Roblox và Vinegar chạy Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary chạy phiên bản macOS của Roblox và Roblox Studio. Công cụ này còn mới và vẫn đang thử nghiệm.</value>
@@ -8020,14 +7003,8 @@ Hãy gửi tệp đó cho người đang giúp bạn. Các thông tin cá nhân 
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Không thể tạo tệp hỗ trợ: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>MÁY CHỦ RIÊNG</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Máy chủ riêng</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Mọi máy chủ riêng mà bạn sở hữu hoặc được mời vào, sắp xếp theo trò chơi.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Đang tải máy chủ riêng của bạn</value>
@@ -8076,26 +7053,6 @@ Hãy gửi tệp đó cho người đang giúp bạn. Các thông tin cá nhân 
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Máy chủ: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Mô hình độ sâu AI</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Đang tải mô hình độ sâu: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Mô hình độ sâu đã sẵn sàng. Nó sẽ được dùng ở lần khởi động Roblox tiếp theo.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Không thể tải mô hình độ sâu: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Bật RiDepth cho RiShade? Đây là mô hình độ sâu AI dành riêng cho Roblox, và các hiệu ứng cần độ sâu như che khuất môi trường, độ sâu trường ảnh và phản chiếu sẽ đẹp hơn nhiều.
-
-Dung lượng tải xuống là {0} MB. Nếu bạn từ chối, ước tính tích hợp sẽ được dùng. Bạn có thể thay đổi điều này sau trong trang RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Dùng RiDepth để hiệu ứng chiều sâu chính xác hơn. Áp dụng vào lần tới bạn mở Roblox.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Âm thanh</value>
@@ -8271,9 +7228,6 @@ Dung lượng tải xuống là {0} MB. Nếu bạn từ chối, ước tính t�
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Plugin Studio|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Quay lại danh sách plugin</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Mở trên Creator Store</value>
   </data>
@@ -8294,21 +7248,6 @@ Dung lượng tải xuống là {0} MB. Nếu bạn từ chối, ước tính t�
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Phóng to</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Cài đặt sẵn</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Không tìm thấy cài đặt sẵn nào trong thư mục cài đặt sẵn của RiShade.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Đã áp dụng cài đặt sẵn.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Đã lưu cài đặt sẵn. Cài đặt sẽ được áp dụng vào lần tới RiShade khởi động.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Không thể chọn cài đặt sẵn này.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Quản lý tài khoản</value>
@@ -8487,20 +7426,11 @@ Dung lượng tải xuống là {0} MB. Nếu bạn từ chối, ước tính t�
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Chưa cài đặt bản đồ nào</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Phím lớp phủ</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Mở và đóng menu ReShade khi bạn chơi. Nhấp vào ô, sau đó nhấn một phím.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Nhấn một phím, Esc để hủy</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} đã được ứng dụng khác sử dụng.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Đã lưu, menu ReShade giờ mở bằng {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Xuất bản plugin</value>
@@ -8613,12 +7543,6 @@ Dung lượng tải xuống là {0} MB. Nếu bạn từ chối, ước tính t�
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Xuất bản thất bại: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>“Kiểm soát lòng đố kỵ giúp bạn nhận ra rằng ánh sáng của người khác không làm lu mờ ánh sáng của bạn.”</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Đổi biểu tượng</value>
   </data>
@@ -8667,35 +7591,11 @@ Dung lượng tải xuống là {0} MB. Nếu bạn từ chối, ước tính t�
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Xong</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Card đồ họa của bạn quá yếu để chạy RiShade mượt mà. Bạn có muốn bật chế độ hiệu năng của ReShade không? Hiệu ứng sẽ chạy nhanh hơn và bạn có thể tắt nó bất cứ lúc nào trong lớp phủ ReShade.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Kết nối AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Cho phép bất kỳ ứng dụng AI nào hỗ trợ MCP đọc và chỉnh sửa nội dung này theo thời gian thực</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Kết nối bất kỳ ứng dụng AI nào hỗ trợ MCP, chẳng hạn như Cursor, VS Code, Windsurf hoặc LM Studio, để ứng dụng đó có thể đọc và chỉnh sửa các trình chỉnh sửa của Voidstrap theo thời gian thực.
-
-Thêm máy chủ này vào phần cài đặt MCP trong ứng dụng AI của bạn:
-
-{0}
-
-Hãy giữ Voidstrap và trình chỉnh sửa luôn mở trong khi AI làm việc. Các thay đổi sẽ hiển thị ngay trong bản xem trước và chỉ được ghi vào ổ đĩa khi AI lưu lại.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Kết nối bất kỳ ứng dụng AI nào hỗ trợ MCP, chẳng hạn như Cursor, VS Code, Windsurf hoặc LM Studio, để ứng dụng đó có thể đọc và chỉnh sửa các trình chỉnh sửa của Voidstrap theo thời gian thực.
-
-Thêm máy chủ này vào phần cài đặt MCP trong ứng dụng AI của bạn (đã sao chép vào bộ nhớ tạm của bạn):
-
-{0}
-
-Hãy giữ Voidstrap và trình chỉnh sửa luôn mở trong khi AI làm việc. Các thay đổi sẽ hiển thị ngay trong bản xem trước và chỉ được ghi vào ổ đĩa khi AI lưu lại.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Kết nối với {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Chọn ứng dụng AI để kết nối với Voidstrap</value>
@@ -8908,9 +7808,6 @@ Mod Voidstrap có thể thay đổi cách Voidstrap hoạt động và thay đ�
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Mod đã cài đặt</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Mod này đang bật nhưng không tải được. Hãy xem các sự cố bên dưới.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Sự cố gần đây</value>
   </data>
@@ -8982,9 +7879,6 @@ Mod Voidstrap có thể thay đổi cách Voidstrap hoạt động và thay đ�
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Đã lưu {0}/{1} và tải lại các mod.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Thay đổi chưa lưu</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Bảng mod đang hoạt động</value>
@@ -9080,9 +7974,6 @@ Mod Voidstrap có thể thay đổi cách Voidstrap hoạt động và thay đ�
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Không có mod nào khớp với tìm kiếm của bạn.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>của @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Cài đặt</value>
@@ -9249,9 +8140,6 @@ Vẫn cài đặt?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Các trang web mà nó kết nối</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Tệp</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Bật</value>
   </data>
@@ -9267,104 +8155,8 @@ Vẫn cài đặt?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Dùng tài khoản Roblox của bạn (chỉ đọc, không bao giờ thấy thông tin đăng nhập)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Ma nguon ung dung Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Moi tep nguon Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Duyet tung thu muc va tep trong ma nguon Voidstrap. Cac chinh sua duoc luu duoi dang ban sao trong thu muc du lieu Voidstrap cua ban, ung dung dang chay khong bao gio bi thay doi va khong bao gio bi loi do chinh sua, va cac ban sao duoc xuat cung nhau khi ban muon bien dich.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Tim ten tep va ma nguon</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Tim kiem</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Duyet tep</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Xuat tat ca</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Ghi toan bo cay ma nguon cung cac chinh sua cua ban vao thu muc duoc chon</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Luu ban sao</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Khoi phuc ve ban goc</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Chon mot tep o ben trai de xem</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Ban dung nay khong mang danh sach ma nguon, hay bien dich day du Voidstrap va thu lai</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Danh sach ma nguon khong kha dung trong ban dung nay</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Da luu ban sao da chinh sua</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} tep tu ma nguon Voidstrap, da luu {1} ban sao da sua</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Khong the doc tep: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} ky tu{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, ban goc tu ban dung nay</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, dang hien thi ban sao da sua</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0}  da luu duoi dang ban sao, can bien dich lai de ap dung thay doi</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Ung dung dang chay van tiep tuc su dung ma nguon rieng. Hay xuat tat ca va bien dich thu muc duoc xuat de chay cac chinh sua cua ban.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Khoi phuc {0} ve tep goc tu ban dung nay?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Nhap it nhat 2 ky tu de tim kiem</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} ket qua phu hop cho {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Khong the thuc hien tim kiem: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Chon thu muc de xuat ma nguon Voidstrap</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Da xuat {0} tep den {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Da xuat {0} tep. Mo thu muc ngay bay gio?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Khong the xuat ma nguon: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Khong the mo thu muc: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Khong the luu ban sao: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Ma ung dung</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Duyet va chinh sua tung tep nguon Voidstrap ngay trong ung dung</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Mod nay thay the cac tep ma cac mod dang bat khac cung thay the:
@@ -9385,26 +8177,11 @@ Cac mod bi chong cheo co the khien Roblox hien thi hoac hoat dong bat thuong, nh
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Mã mod Voidstrap</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Tất cả tệp mod Voidstrap</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Duyệt và chỉnh sửa mã của mọi mod Voidstrap đã cài. Thay đổi đã lưu sẽ tải lại mod ngay.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} tệp trong {1} mod</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Chưa cài mod Voidstrap nào</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Mã mod</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Duyệt và chỉnh sửa mã các mod Voidstrap của bạn</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>Đã lưu {0}, đang tải lại mod</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Tệp</value>
@@ -9530,9 +8307,6 @@ Cho phép?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Đồng hồ tốc độ nhấp</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Ánh sáng động</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Tạo lối tắt trên màn hình nền</value>
   </data>
@@ -9547,9 +8321,6 @@ Cho phép?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Sao chép liên kết trò chơi</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Lối tắt</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Quản lý</value>
@@ -9956,9 +8727,6 @@ Cho phép?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Hiển thị số người chơi trong máy chủ của bạn trên hồ sơ Discord của bạn.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Thay họa tiết, âm thanh, mô hình và các tệp trò chơi khác bằng tệp của riêng bạn.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Nhập ZIP</value>
   </data>
@@ -9967,9 +8735,6 @@ Cho phép?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Thêm mod, hoặc nhập mod có thư mục content, ExtraContent hoặc PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Mod ở cao hơn trong danh sách được ưu tiên. Kéo mod để sắp xếp lại.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Áp dụng cho</value>
@@ -10384,12 +9149,6 @@ Cài đặt SteamVR ngay bây giờ?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Chơi hoặc tạm dừng</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Hiện tin tức trò chơi khi mở</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Tự động mở bảng tin tức trò chơi khi lớp phủ được mở.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Đảo nhạc</value>
   </data>
@@ -10629,9 +9388,6 @@ Cài đặt SteamVR ngay bây giờ?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Mở lại Voidstrap sau khi đóng Roblox</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Đưa Voidstrap trở lại trang Chủ khi bạn đóng Roblox, thay vì thoát.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>Giấy phép GNU GPL 3.0</value>
@@ -10975,30 +9731,6 @@ Cài đặt SteamVR ngay bây giờ?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Tích hợp</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Sự hiện diện phong phú của Discord</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Hiển thị hoạt động Roblox của bạn trong Discord. Không bao giờ đăng nhập vào Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Hiển thị tên trải nghiệm</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Hiển thị trải nghiệm hiện tại trong trạng thái của bạn.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Hiển thị thời gian đã trôi qua</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Hiển thị thời gian phiên đã chạy.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Nút tham gia</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Hãy để bạn bè tham gia trải nghiệm hiện tại của bạn.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Hỗ trợ bọ chét</value>
   </data>
@@ -11097,9 +9829,6 @@ Cài đặt SteamVR ngay bây giờ?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>ngay lập tức</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Chạy máy khách Android Roblox trên Linux x86_64 và ARM64 đến Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap không thể hoàn tất cài đặt vào vị trí này.{0}
@@ -11560,11 +10289,6 @@ Ví dụ:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade dùng đường ống shader Vulkan của mình trên Mocktail mà không chạm vào shader của Roblox. Không hỗ trợ Sober.
-
-Bật RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade chạy ReShade chính thức dưới dạng lớp phủ bên trên Roblox. Nó không bao giờ chèn bất cứ thứ gì vào máy khách Roblox.
 
 Bật RiShade?</value>
   </data>
@@ -12177,9 +10901,6 @@ Bật RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Đã mở khóa trên {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Và chúng tôi không thể quên bạn bè của bạn: những người bạn đã tham gia và những người đã tham gia cùng bạn.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ROBLOX CỦA BẠN</value>
   </data>
@@ -12188,12 +10909,6 @@ Bật RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Hãy trân trọng họ. Tiệc tùng với họ. Tham gia cùng họ mà không cần quan tâm.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>CỘNG SỰ</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Chỉ có hai người bạn trải qua tinh thần đồng đội đỉnh cao.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Đang chơi {0}</value>
@@ -12212,12 +10927,6 @@ Bật RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>Tin nhắn {0:N0}{1}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>Trò chuyện {0}</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>Trò chuyện {0}</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>PHONG CÁCH AVATAR</value>

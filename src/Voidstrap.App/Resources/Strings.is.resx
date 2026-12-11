@@ -125,17 +125,8 @@
 
 Windows mun biðja þig um að staðfesta eyðingu vottorðsins næst. Smelltu á Já til að klára hreinsunina svoRoblox haldi áfram að keyra eðlilega.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap gat ekki uppfært sjálfkrafa í útgáfu {0}. Vinsamlegast uppfærðu það handvirkt með því að hlaða því niður og keyra það af vefsíðunni.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox er í gangi núna og að ræsa annað tilvik mun loka því. Ertu viss um að þú viljir halda áfram ræsingu?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox gæti verið niðri núna. Sjá {0} fyrir frekari upplýsingar.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Ekki tókst að koma á tengingu, sem bendir líklega til lélegrar nettengingar eða eldveggsblokkar. Ef tengingin þín er í lagi, vinsamlegast vertu viss um að vírusvörnin þín loki ekki Voidstrap.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Þú verður fyrst að setja upp Voidstrap áður en þú fjarlægir.</value>
@@ -152,21 +143,9 @@ Windows mun biðja þig um að staðfesta eyðingu vottorðsins næst. Smelltu �
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Tengist Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Setur upp {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Setur upp WebView2, vinsamlegast bíddu...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Byrjar {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Uppfærsla {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Að fá nýjasta Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Bíð eftir öðrum tilvikum...</value>
@@ -186,14 +165,8 @@ Windows mun biðja þig um að staðfesta eyðingu vottorðsins næst. Smelltu �
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Autt</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Keyra á ákveðnum leik</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>Auðkenni leikja</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Sjálfvirk lokun þegar leiknum lýkur</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Einfalt</value>
@@ -218,9 +191,6 @@ Windows mun biðja þig um að staðfesta eyðingu vottorðsins næst. Smelltu �
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} útgáfa {1} er ekki lengur studd</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} útgáfa {1} er ekki þekkt</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} getur ekki átt barn af {1}</value>
@@ -337,9 +307,6 @@ Windows mun biðja þig um að staðfesta eyðingu vottorðsins næst. Smelltu �
     <value>Mistókst að setja upp sérsniðna ræsibúnað: {0}.
  sjálfgefið í Fluent.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Ekkert sérsniðið þema valið.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Endurnefna</value>
   </data>
@@ -399,9 +366,6 @@ Windows mun biðja þig um að staðfesta eyðingu vottorðsins næst. Smelltu �
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Opnaðu log skrá</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Ýmislegt</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Nafn</value>
   </data>
@@ -448,10 +412,6 @@ Windows mun biðja þig um að staðfesta eyðingu vottorðsins næst. Smelltu �
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Staðsetning</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Staðsetning: {0}
-Smelltu til að fá frekari upplýsingar</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Tengdur við opinberan netþjón</value>
   </data>
@@ -467,23 +427,11 @@ Smelltu til að fá frekari upplýsingar</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Staður {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0} • Settu {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} netþjónar skanaðir</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Endurnýja</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Hlaða fleiri netþjónum</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Fela fulla netþjóna</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Leitaðu að borg, landi eða auðkenni netþjóns</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Flestir leikmenn</value>
@@ -496,9 +444,6 @@ Smelltu til að fá frekari upplýsingar</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Vertu með</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Núverandi</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Hleður opinberum netþjónum</value>
@@ -524,29 +469,8 @@ Smelltu til að fá frekari upplýsingar</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} leikmenn</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Óþekkt</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Besta samsvörun</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Besta samsvörun</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Lokað</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Um {0} ms frá þér</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>Staðsettir {0} netþjónar hingað til</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0} af {1} netþjónum staðsettir</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Færir þig til {0}</value>
@@ -590,9 +514,6 @@ Smelltu til að fá frekari upplýsingar</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Þú ert hér</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Leikur vafri</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Halda áfram</value>
   </data>
@@ -601,9 +522,6 @@ Smelltu til að fá frekari upplýsingar</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Leita</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Leitaðu að Roblox leikjum</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Hleður leikjum</value>
@@ -614,20 +532,11 @@ Smelltu til að fá frekari upplýsingar</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Engir uppáhaldsleikir vistaðir</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Leitaðu að Roblox leik eftir nafni</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Engir leikir fundust fyrir {0}</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Gat ekki hlaðið leikjum</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} að spila</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Vertu með</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Bættu við Fast Flag</value>
@@ -856,17 +765,11 @@ Viltu uppfæra útgáfuna þína sem nú er uppsett?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap er þegar í gangi</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Þú getur látið það líta öðruvísi út, aftur, eða jafnvel bara eins og Roblox.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Bootstrapper</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Stilltu aðra ýmsa sérhannaða valkosti.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Sérsniðin</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Verður að vera fjölstærð .ico skrá með stærðum 16px til 128px. Stilltu táknið sem 'Sérsniðið' til að nota það.</value>
@@ -891,12 +794,6 @@ Viltu uppfæra útgáfuna þína sem nú er uppsett?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Táknmynd</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Forskoðun</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Veldu hvernig það ætti að líta út. Myrkt þema á ekki við Legacy/Vista.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Stíll</value>
@@ -925,9 +822,6 @@ Viltu uppfæra útgáfuna þína sem nú er uppsett?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Þvingaðu Roblox enduruppsetningu</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Bootstrapper</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Bæta við nýjum</value>
   </data>
@@ -936,13 +830,6 @@ Viltu uppfæra útgáfuna þína sem nú er uppsett?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Til baka</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Misnotkun á þessu getur leitt til óstöðugleika eða óvænta hluti sem gerast.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Notaðu með varúð.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Sumir fánanna sem þú ert að reyna að flytja inn eru nú þegar með ákveðin gildi. Viltu skrifa yfir núverandi gildi þeirra með þeim sem eru skilgreind í innflutningnum?
@@ -954,14 +841,8 @@ Viltu uppfæra útgáfuna þína sem nú er uppsett?</value>
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Eyða völdum</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Stjórnaðu þínu eigin Fast Flags. Tvísmelltu á dálk til að breyta.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Flytja út JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Færslan fyrir '{0}' er ekki gild þar sem nafnið getur aðeins innihaldið bókstafi, tölustafi og undirstrik</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>JSON sem þú hefur slegið inn virðist ekki vera gild. Vinsamlegast athugaðu það og reyndu aftur.
@@ -970,25 +851,14 @@ Nánari upplýsingar:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Færslan fyrir '{0}' er ekki gild þar sem nafnið verður að byrja á FFlag, DFInt o.s.frv.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Afritað á klippiborð.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Þú virðist vera að flytja inn mjög stóra uppsetningu. Þú ættir aðeins að flytja inn stillingar sem þú skilur að fullu. EKKI líma í blindni í stillingar sem aðrir hafa gert. Ef þú heldur áfram muntu mjög líklega lenda í stöðugleikavandamálum og lenda í óvæntum breytingum.
-
-Ertu viss um að þú viljir halda áfram?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Leita</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Sýna forstillta fána</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag ritstjóri</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Farðu til baka</value>
@@ -1007,46 +877,11 @@ Ekki nota þetta til að flytja inn stóra "fánalista" gerðir af öðru fólki
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Stjórnaðu því hvernig tilteknar Roblox vélarfæribreytur og eiginleikar eru stilltir.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Stjórnaðu þínu eigin Fast Flags. Notaðu með varúð.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Lærðu meira um Fast Flags, hvað þessar forstillingar gera og hvernig á að nota þær.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D einkarétt á öllum skjánum með Alt+Enter er sjálfgefið virkt.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Valin útgáfa af flýtivalmynd</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox dregur úr flutningsgæðum þínum eftir því hvernig skjárinn þinn er skalaður í Windows.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Varðveittu gæði flutnings með skjástærð</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Stilltu á 0 fyrir sjálfgefnar stillingar ef þú vilt nota innfæddan rammahraðaopnunarbúnað Roblox.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Framerate takmörk</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Skipt með [flýtilykla]({0}). Sláðu inn auðkenni hóps sem þú ert í.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Felur GUI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Valinn einn verður virkjaður í öllum leikjum. [Varist, gæti valdið lýsingarvandamálum!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Æskileg ljósatækni</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Rekstrarhamur</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>FastFlags</value>
@@ -1155,21 +990,6 @@ Ef þú velur 'Nei' mun þessi viðvörun hunsa og uppsetningin heldur áfram.</
     <value>Sjá upplýsingar um að stjórna og búa til mods.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Veldu leturgerð...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Leturstærð er hægt að breyta í vélstillingar flipanum.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Skráin sem þú hefur valið virðist ekki vera gild leturgerð.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Fjarlægðu beitt leturgerð</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Notaðu sérsniðna leturgerð</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Stjórnaðu sérsniðnum Roblox mods hér.</value>
   </data>
@@ -1249,26 +1069,11 @@ Sum texti gæti ekki verið þýddur á valið tungumál.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Þýddu allt Voidstrap viðmótið á hvaða tungumál sem er. Innfæddar þýðingar eru notaðar fyrst og textinn sem eftir er er þýddur í beinni.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Sjálfvirk þýðing á Discord RPC</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Þýddu Discord Rich Presence texta sjálfkrafa með því að nota valið tungumál.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Leyfa notkun á óstuddum Roblox tungumálum</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Á aðeins við um leiki sem eru opnir af Roblox vefsíðunni.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + Nýtt viðmót)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Rending og grafík</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Notendaviðmót og útlit</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Leyfa Voidstrap að stjórna Fast Flags</value>
@@ -1278,15 +1083,6 @@ Sum texti gæti ekki verið þýddur á valið tungumál.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Anti-aliasing gæði (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Slökktu á eftirvinnsluáhrifum</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Slökktu á titilstiku á öllum skjánum</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Kemur í veg fyrir að það birtist þegar þú færir músina efst á skjáinn.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Áferð gæði</value>
@@ -1303,41 +1099,12 @@ Sum texti gæti ekki verið þýddur á valið tungumál.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Stig 3 (hæsta)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Slökktu á leikmannaskuggum</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Leturstærð</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Sjálfgefið gildi er 1. Stilltu ef þú notar sérsniðið leturgerð.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Slökktu á landslagsáferð</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Slökktu á grashreyfingu</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap getur ekki hlaðið niður Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Ekki er hægt að hlaða niðurRoblox eins og er. Vinsamlegast lestu eftirfarandi hjálparsíðu fyrir frekari upplýsingar: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Flytja inn úr skrá</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON, TXT og Markdown skrár</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Færslan fyrir '{0}' er ekki gild þar sem gildið verður að vera boolean (annaðhvort 'True' eða 'False')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Færslan fyrir '{0}' er ekki gild þar sem gildið verður að vera tala</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Engin logskrá verður skrifuð fyrir þessa ræsingu vegna þess að Voidstrap getur ekki skrifað í möppuna á '{0}'</value>
@@ -1350,9 +1117,6 @@ Sum texti gæti ekki verið þýddur á valið tungumál.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Kerfi Sjálfgefið</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Færslan fyrir '{0}' er ekki gild þar sem staðsían er ekki rétt sniðin.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap uppsetningarforrit</value>
@@ -1378,12 +1142,6 @@ Sum texti gæti ekki verið þýddur á valið tungumál.</value>
 
 Þetta uppsetningarferli verður fljótlegt og einfalt og þú munt geta stillt hvaða stillingar Voidstrapsem er eftir uppsetningu.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Vinsamlegast smelltu á 'Næsta' til að halda áfram.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Þú ert að reyna að setja upp útgáfu {0} af Voidstrap, en nýjasta útgáfan sem til er er {1}. Viltu hlaða því niður?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Veldu hvar á að setja upp</value>
@@ -1444,18 +1202,6 @@ Allt sem er læst eða í notkun verður hreinsað upp sjálfkrafa þegar því 
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Ræstu Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Stilltu stillingar</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Ertu í vandræðum?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Sjá Wiki til að fá hjálp</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Þú ert ekki með WebView2 keyrslutímann uppsettan. Sumir Roblox eiginleikar virka ekki rétt án þess, eins og skrifborðsforritið. Viltu hlaða því niður núna?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap gat ekki búið til flýtileiðir fyrir skjáborðið og upphafsvalmyndina. Prófaðu að búa til þær síðar í gegnum stillingarnar.</value>
   </data>
@@ -1464,9 +1210,6 @@ Allt sem er læst eða í notkun verður hreinsað upp sjálfkrafa þegar því 
 
 Ef ekki, vinsamlegast tilkynntu þessa undantekningu til umsjónarmanna þessa gaffals. EKKI tilkynna þetta til GitHub vandamálaVoidstrap , þar sem þetta er óopinber smíði.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Þetta eru almennar flýtileiðir sem koma upp fjölvals ræsivalmynd. Hægt er að búa til flýtileiðir fyrir sérstakar aðgerðir síðar í stillingunum.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Stilltu hvernig hægt er að ræsa Voidstrap auðveldlega.</value>
@@ -1508,9 +1251,6 @@ Ef ekki, vinsamlegast tilkynntu þessa undantekningu til umsjónarmanna þessa g
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Þýðendur</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Þú ert með óvistaðar breytingar. Ertu viss um að þú viljir loka án þess að vista?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Útgáfan af Voidstrap sem þú hefur sett af stað er eldri en útgáfan sem þú hefur sett upp núna.
 vandamál geta komið upp og stillingum þínum gæti verið breytt. Mælt er með enduruppsetningu.
@@ -1518,14 +1258,6 @@ Ertu viss um að þú viljir halda áfram?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Ekki tókst að ræsaRoblox .</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox hefur hrunið.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Fyrir upplýsingar um hvers vegna þetta gæti gerst og hvernig hægt er að leysa þetta, vinsamlegast lestu [þessa hjálpargrein]({0}).
-
-Athugaðu hvort Roblox virkar með [upprunalega ræsiforritinu]({1}). Ef það gerir það ekki, þá er þetta ekki Voidstrap mál. Ef það gerir það skaltu vísa í hjálpargreinina.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Gat ekki hlaðið gögnum vegna netvillu.</value>
@@ -1536,39 +1268,17 @@ Athugaðu hvort Roblox virkar með [upprunalega ræsiforritinu]({1}). Ef það g
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>StuðningsmennVoidstrap</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Þetta er fólkið sem hefur stutt Voidstrap í gegnum Ko-fi. Kærar þakkir til allra hér!
-Sérhver einstaklingur hér er raðað eftir heildarheiti sínu.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Ekki var hægt að hlaða stillingunum þínum. Þau hafa verið endurstillt í sjálfgefna stillingu.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Ekki var hægt að hlaða Fast Flags . Þau hafa verið endurstillt í sjálfgefna stillingu.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Leiksaga</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Skráðu þig aftur</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Núverandi leikur þinn mun ekki birtast á Discord viðveru þinni vegna þess að villa kom upp við að hlaða leikupplýsingunum.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Síðustu 5 daga leikjasögu þinnar. Sumir netþjónar eru hugsanlega ekki lengur tiltækir.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Ekki var hægt að spyrjast fyrir um staðsetningu miðlarans. Þú gætir verið of fljótt að taka þátt í leikjum.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Vinsamlegast reyndu aftur síðar.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Fyrir þessa ræsingu verður Roblox ekki athugað fyrir uppfærslur og breytingar á mods verða ekki notaðar.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Vegna þess að Roblox þarf að setja upp eða uppfæra getur Voidstrap ekki haldið áfram.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap hefur verið sett upp á þessum stað áður og er enn til staðar, þó getur uppsetningarforritið ekki skrifað yfir gamla keyrsluna. 
@@ -1611,24 +1321,6 @@ Vinsamlegast eyddu Voidstrap.exe handvirkt af uppsetningarstaðnum eða reyndu a
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap getur ekki skrifað í Windows Registry. Vírusvarnarefni truflar líklega og veldur vandamálum. Vinsamlegast athugaðu hvort það sé ekkert sem myndi takmarka virkniVoidstrap .</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Mánaðarlega</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Einskipti</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Stilltu valkosti sem tengjast sjálfri hegðun Voidstrap.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Virkjaðu sendingu greiningar til Voidstrap</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Það er nafnlaust og ekkert illt, lofa. Fyrir innsýn í hverju Voidstrap safnar og hvers vegna, sjá [persónuverndarstefnu] Voidstrap ({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Greining</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Endurstilla allt í sjálfgefna stillingar</value>
   </data>
@@ -1653,10 +1345,6 @@ Viltu virkja prófunarham?</value>
     <value>Settu upp</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Vertu með í discord þjóninum okkar</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Táknmyndir</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
@@ -1667,33 +1355,11 @@ Viltu virkja prófunarham?</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag öryggisafrit</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Vistaðu og hlaðaðu afritum með hröðum fána.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag ritstjóri</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Vistaðu núverandi fána</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag öryggisafrit</value>
-  </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Hlaða</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Hættir við Roblox uppfærslu.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade stuðningur</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Til að ná sem bestum árangri þarf stutt skjákort.
-Þessi eiginleiki er nauðsynlegur til að skyggingar virki rétt.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Rás</value>
@@ -1707,12 +1373,6 @@ Viltu virkja prófunarham?</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Sérsniðin</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap reyndi að uppfæra Roblox en getur það ekki vegna þess að skrár Roblox eru enn í notkun.
-
-Vinsamlegast lokaðu öllum forritum sem kunna að nota skrár Roblox og endurræstu.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip skjalasafn</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1721,34 +1381,8 @@ Vinsamlegast lokaðu öllum forritum sem kunna að nota skrár Roblox og endurr�
     <value>Útflutningur</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Flytja út greiningargögn</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Safnaðu upplýsingum sem hægt er að hlaða upp á netinu til að leysa vandamál sem þú ert með.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap stillingar</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Allir Voidstrap logs</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Eitthvað kemur líklega í veg fyrir að Voidstrap geti tengst internetinu.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Tímamörk rann út fyrir tenginguna, sem gæti bent til lélegrar nettengingar eða eldveggsblokkunar.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Breyttu uppsetningar- og uppsetningarstillingum fyrir Roblox og Voidstrap.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Rás</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Veldu dreifingarrás. Ekki breyta nema þú vitir hvað þú ert að gera.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Útgáfa</value>
@@ -1756,146 +1390,14 @@ Vinsamlegast lokaðu öllum forritum sem kunna að nota skrár Roblox og endurr�
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Roblox uppfærslur</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Þegar það er óvirkt mun Roblox viðskiptavinur ekki uppfæra í nýrri útgáfu.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Niðurhal</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Bootstrapper niðurhalsstaða</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Breyta niðurhalsstreng. {0} er nafn pakka, {1} er niðurhalað pakkastærð og {2} er heildarstærð pakka.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Slökktu á Roblox fjarmælingu</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Athugaðu að þetta slekkur aðeins á sumum Roblox fjarmælingum.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Forhlaða</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Forhleður flestar áferð og leturgerðir (Viðvörun: Getur aukið hleðslutíma!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Lagskiptur fatnaður</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Komið í veg fyrir að lagskiptur fatnaður birtist á avatar annarra leikmanna.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Virkjar snemma aðgang roblox DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Fjarmæling</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Forhlaða</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Lagskipt</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome UI</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Þegar það er óvirkt mun Roblox nota gamla toppstikuna.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Hreinsaðu núverandi FFlags</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Þessi rás er úrelt og er líklega ekki lengur uppfærð. Vinsamlegast notaðu aðra rás.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Rásin sem þú ert á núna ({0}) er úrelt og virðist ekki lengur fá uppfærslur.\n
-Viltu skipta yfir í sjálfgefna rás ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Sjálfvirk rásabreyting</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox eða Voidstrap gætu reynt að breyta valinni rás.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Breyta sjálfkrafa</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Alltaf hvetja</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Breyttu aldrei</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Villuleit</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox valmynd</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Debloat Roblox valmynd með sérsniðnum rofum</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Dreifing</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR skipta</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Ábending hnappur</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Tungumálavali</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Haptics hnappur</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Framerate loki</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Spjallþýðing</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Leyfir að slökkva á VR stillingu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Felur hnappinn til að senda inn athugasemdir um gæði þýðingar.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Slökkva á haptic feedback eiginleika, svo sem titring fyrir stýringar.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox er að reyna að stilla rásina þína á {0}, en núverandi valin rás þín er {1}.
-
-Vilt þú skipta um valinn rás yfir í {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Fjarlægir FPS forstillingar úr valmyndinni.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Leyfir spilurum að slökkva á viðmótsþýðingu.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Slökkva á sjálfvirkri þýðingu spjallskilaboða.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Fánaríki</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Sýna gildi tilgreindra fána á keyrslutíma. Hver fáni er aðskilinn með kommum.</value>
   </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Stúdíó</value>
@@ -1921,20 +1423,8 @@ Vilt þú skipta um valinn rás yfir í {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Tími</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Útgáfa kjötkássa</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Þvingaðu Voidstrap til að hlaða niður útgáfu úr tilteknu kjötkássa. Vinsamlegast ekki breyta ef þú hefur ekki hugmynd um hvað þetta gerir.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Vista og ræsa</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Ping sundurliðun</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Sendir nákvæmar ping upplýsingar til Roblox stjórnborðsins.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Ræsing mistókst vegna þess að biðlari vantaði.
@@ -1943,26 +1433,8 @@ Vinsamlegast virkjaðu Roblox uppfærslur.</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Leikmannaskrár</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Tilgreind rás er annað hvort ekki til eða er einkarekin</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Rásin sem þú ert núna á ({0}) hefur nú verið takmörkuð frá almennri notkun. Þú verður nú á sjálfgefna rásinni ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Sækir nýjustu dreifingarupplýsingarnar, vinsamlegast bíddu...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Skilaboð</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Skilaboðaskrár</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Sýnir nýlega send skilaboð frá leikmönnum.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Bloxshade stuðningur er nauðsynlegur fyrir shaders.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Þakka þér fyrir að nota Bloxshade með Voidstrap</value>
@@ -1991,12 +1463,6 @@ Vinsamlegast virkjaðu Roblox uppfærslur.</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Nýjustu uppfærslur og tilkynningar</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Hleður fréttum...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Upplýsingar um fréttir</value>
-  </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
   </data>
@@ -2011,12 +1477,6 @@ Vinsamlegast virkjaðu Roblox uppfærslur.</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Öryrkjar</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Notaðu Sober sjálfgefið skilur eftir stillingu undir stjórn Sober . Að fjarlægja hnekking endurheimtir gildið sem Voidstrap tók afrit af.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Ljúktu fyrstu keyrslu Soberáður en þú stillir yfirriður, lokaðu síðan Soberáður en þú breytir þeim. Vistaðar breytingar eiga við næst þegar Soberbyrjar.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Fundur og starfsemi</value>
@@ -2038,18 +1498,6 @@ Vinsamlegast virkjaðu Roblox uppfærslur.</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Lokar Sober eftir að hafa skilið eftir reynslu.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Gerir Sober kleift að birta leikjavirkni í gegnum Discord Rich Presence.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord join hnappur</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Lætur Sober innihalda tengingarhnapp í Discord Rich Presence.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode samþætting</value>
@@ -2083,12 +1531,6 @@ Vinsamlegast virkjaðu Roblox uppfærslur.</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Frammistaða</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Staðsetningarvísir miðlara</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Sýnir staðsetningarvísir Sobermiðlara meðan á spilun stendur.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Snertistilling</value>
@@ -2171,9 +1613,6 @@ Vinsamlegast virkjaðu Roblox uppfærslur.</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Fjarlægðu bakgrunn</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Veldu þemað sem notað er í hverjum Voidstrap glugga.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Sérsníða</value>
   </data>
@@ -2253,9 +1692,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Endurheimta</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Endurnýja</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Að lesa Windows netkort...</value>
   </data>
@@ -2312,9 +1748,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Notaðu gilt flýtileiðarheiti án skástrik eða frátekin skráarnöfn.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Flýtileið með þessu nafni er þegar til. Veldu annað nafn.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Veldu flýtileiðartákn</value>
@@ -2576,7 +2009,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="FlagSearch.Message13" xml:space="preserve"><value>Stærð fánaskráar er ógild</value></data>
   <data name="FlagSearch.Message14" xml:space="preserve"><value>Fánaskráin breyttist á meðan verið var að lesa hana</value></data>
   <data name="FlagSearch.Message15" xml:space="preserve"><value>Inntak fána er of stórt</value></data>
-  <data name="FlagSearch.Message16" xml:space="preserve"><value>Flutt út {flags.Count} fánar til {dialog.FileName}</value></data>
   <data name="FlagSearch.Message17" xml:space="preserve"><value>Útflutningi lokið</value></data>
   <data name="FlagSearch.Message18" xml:space="preserve"><value>Villa við að flytja út fána:</value></data>
   <data name="FlagSearch.Message19" xml:space="preserve"><value>Útflutningsvilla</value></data>
@@ -2655,12 +2087,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Óþekkt</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Á netinu</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Ótengdur</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Merkt: {0}</value>
   </data>
@@ -2712,7 +2138,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Shortcuts.GameTab" xml:space="preserve"><value>Leikur</value></data>
   <data name="Shortcuts.SubplaceTab" xml:space="preserve"><value>Undirstaða</value></data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve"><value>Finndu aðra staði í þessari upplifun.</value></data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve"><value>Hlaða undirstaði</value></data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve"><value>Höfundur verður að leyfa bein sameiningu. Sumir undirstaðir krefjast fjarflutnings í leiknum.</value></data>
   <data name="Shortcuts.SubplaceInitial" xml:space="preserve"><value>Sláðu inn leikjaauðkenni til að hlaða undirstaði þess sjálfkrafa.</value></data>
   <data name="Shortcuts.SubplaceRetry" xml:space="preserve"><value>Opnaðu þennan flipa aftur til að reyna aftur.</value></data>
@@ -2825,12 +2250,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Undir síðu</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz sýndarskjár</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Speglar aðalskjáinn á meðan Roblox keyrir og endurheimtir hann þegar Roblox lokar. Líkamlegi skjárinn heldur sínum eigin endurnýjunarmörkum.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>móðurmál</value>
   </data>
@@ -2872,15 +2291,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Áfram</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>HEIM</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>BÓKASAFN</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>FRÉTTIR</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Leitaðu að uppfærslum</value>
@@ -2998,9 +2408,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Veldu hvað Vista og ræsa ætti að byrja.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Farðu á hvaða síðu eða stillingu sem er.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Leita á síðum og stillingum</value>
@@ -3431,9 +2838,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Hlaða meira</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Aftur í mod pakka</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>af</value>
   </data>
@@ -3445,9 +2849,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Sækja um My Mods</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Sæktu um Voidstrap</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Sækja um Fleasion</value>
@@ -3470,14 +2871,8 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Mods mín</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Bættu við mod</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Endurnýjaðu listann</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Opnaðu mod library möppuna</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Leita að mods...</value>
@@ -3485,23 +2880,14 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Bæta við Mod</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Fleiri mod aðgerðir</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Opna bókasafn</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>EÐA</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Dragðu mod til að breyta beita röð</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Virkja eða slökkva á þessu modi</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>auðkenni:</value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Skoðaðu þennan mod pakka</value>
@@ -3557,9 +2943,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Skjár</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Skjár litur</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Mettun</value>
   </data>
@@ -3574,9 +2957,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Neikvætt er svalara, jákvætt er hlýrra.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Sléttun og rammar</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Brúnajöfnun</value>
@@ -3617,15 +2997,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Endurlitar skjáinn svo auðveldara sé að greina liti í sundur</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (rautt/grænt)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (rautt/grænt)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (blátt/gult)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Styrkur</value>
   </data>
@@ -3634,9 +3005,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Sýnir það sem litblindir sjá frekar en að leiðrétta það.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Í leikjaverkfærum</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Klukka</value>
@@ -3968,12 +3336,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Hreint</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Auðlindastýringar</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Örugg tímasetning og minnisstýringar fyrir Roblox</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU takmörk</value>
   </data>
@@ -3985,12 +3347,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Forgangsraðaðu Roblox meðan þú ert einbeittur</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Aðfanganotkun í bakgrunni</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Haltu Roblox og Voidstrap léttari þegar þeir eru ekki virkir</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Draga úr auðlindum þegar Roblox er einbeittur</value>
@@ -4111,12 +3467,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Hvernig Roblox leikglugginn fyllir skjáinn þinn</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Yfirlög eru falin í einkaréttum fullum skjá</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Windows músarbendillinn þinn og sérhver yfirborð eru falin</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Þarf XWayland á Linux</value>
@@ -4289,12 +3639,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Bæta við Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Reikningsskipti</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Búðu til, afritaðu og skiptu um Roblox reikninga.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Skoðaðu leiki sem þú hefur spilað nýlega.</value>
   </data>
@@ -4345,9 +3689,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Með því að taka þátt í leik úr vafranum þínum opnast Roblox beint og ræsing frá Voidstrap lokar honum þegar Roblox byrjar. Yfirlögn og hver önnur Voidstrap eiginleiki í leiknum hætta að virka.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Skjár og upplausn</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Þekkja</value>
@@ -4736,9 +4077,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Endurstilla allar stillingar í sjálfgefnar stillingar.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Stillingarskrá</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Læsa stillingaskrá</value>
   </data>
@@ -4903,30 +4241,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Nýjustu Roblox fréttir</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Sjá allar Roblox tilkynningar</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Skoðaðu allar fréttir</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Nýtt í vörulistanum</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Sjáðu hvert nýtt atriði í Roblox vörulistanum</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Sjá meira</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Hleður nýjum vörulistahlutum...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Engar nýjar vörulistavörur núna.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Takmarkað</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Halda áfram að spila</value>
@@ -5141,48 +4455,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Staður</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox reikningsskiptari</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Skráður inn sem</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Bættu þessum reikningi við</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Skráðu þig út</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Leitaðu í vistuðum reikningum eftir nafni, athugasemd eða notandaauðkenni</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Flytja inn með kex</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Flytja inn reikning úr .ROBLOSECURITY vafraköku hans</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Límdu fullt .ROBLOSECURITY gildi, límdu aðeins kökur sem þú átt.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|VIÐVÖRUN: EKKI DEILA ÞESSU...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>NÚVERANDI</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Bættu við athugasemd</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Skipta</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Afritaðu notandaauðkenni</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Fjarlægðu vistaðan reikning</value>
-  </data>
   <data name="Ui.Session.CommunityRating" xml:space="preserve">
     <value>RoReview</value>
   </data>
@@ -5354,9 +4626,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Opnaðu Editor</value>
   </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Breyta í öðru forriti. Vitun þar uppfærir þennan glugga.</value>
-  </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Sjósetja</value>
   </data>
@@ -5501,17 +4770,11 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>EINMINNI</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Tegund</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Max leikmenn</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Heimsóknir</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Búið til</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Uppfært</value>
@@ -5584,9 +4847,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Ræstu leik núna eða búðu til endurnotanlega skjáborðsflýtileið</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Áfangastaður</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Notaðu staðkennið úr Roblox leiknum URL.</value>
@@ -5819,9 +5079,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Leitaðu eftir nafni leiks, skapara eða auðkenni stað...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Niðurhal</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Uppsett</value>
   </data>
@@ -5846,9 +5103,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Viðbætur</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, opið í Extensions</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, opið í Extensions</value>
   </data>
@@ -5866,33 +5120,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Staðfestu skrár</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Forstillingar mínar</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Flytja inn forstillingu</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Flytja þessa forstillingu út</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Flytja inn ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Eyddu völdum forstillingu</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Nefndu þetta útlit til að vista það</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Slökktu á öllu</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Einfaldur en háþróaður Corestrap gaffal.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Þakka þér, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Helstu þátttakendur</value>
@@ -6113,13 +5340,7 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Virkur</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Stærð netþjóns</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>Spjall</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
     <value>Spjall</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
@@ -6133,9 +5354,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Nýjar Voidstrap uppfærslur og tilkynningar munu birtast hér</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Lestu meira</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Fyrr</value>
@@ -6290,15 +5508,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Drög</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Aukasíður flokkaðar undir Meira í hliðarstikunni.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Breyttu eigin Robloxí leikstillingum.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Lestu Voidstrap fréttir, uppfærslur og spjallfærslur.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Veitir upplýsingar um eiginleika FFlags.</value>
   </data>
@@ -6319,9 +5528,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Útgáfur, heimild og tölublöð.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Skýrsla um öryggisafrit</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Sækja um frá</value>
@@ -6358,15 +5564,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Sækja CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Raða:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Sía:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Vinstri:</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Leitarupplifanir</value>
@@ -6685,9 +5882,6 @@ Villa: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Dragahamur fyrir lifandi skjá</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Dragðu hvaða yfirlagsspil sem er beint yfir leikgluggann þinn. Ýttu á Esc eða smelltu á Lokið þegar því er lokið.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Segulfesting</value>
   </data>
@@ -6760,9 +5954,6 @@ Villa: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Krosshár</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Spjöld stiku</value>
   </data>
@@ -6795,9 +5986,6 @@ Villa: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Brún skjás á bryggju</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Veldu hvort lotubryggjan rennur inn neðst eða ofan í leiknum.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Neðst</value>
@@ -6841,9 +6029,6 @@ Villa: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Miðjubil</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Litur á reipi</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Lárétt miðja frávik</value>
   </data>
@@ -6852,18 +6037,6 @@ Villa: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Endursetja Crosshair</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Sýna Frame Generation HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Sýnir rauntíma FPS, myndaða ramma og fjarmælingar vélar í leik.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Notaðu sérsniðna HUD stöðu</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Gerir kleift að setja Frame Generation fjarmælingaboxið hvar sem er á skjánum.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Hafa umsjón með vistuðum stöðum og pinnastöðu fyrir hvern verkfæraglugga sem opnaður er frá setubryggjunni.</value>
@@ -7231,9 +6404,6 @@ Villa: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Sérsniðið lyklaborð WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Veldu sérsniðna .wav hljóðskrá fyrir takkasmelli</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Hljóðstyrkur hljómborðs</value>
   </data>
@@ -7254,9 +6424,6 @@ Villa: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Sérsniðin mús WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Veldu sérsniðna .wav hljóðskrá fyrir músarsmelli</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Hljóðstyrkur músar</value>
@@ -7291,12 +6458,6 @@ Villa: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Búðu til, sérsníddu og breyttu sérsniðnum þemum fyrir ásláttaryfirlögnina.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Þema &amp; útlit</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Skjár og hljóðvalkostir</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Nýtt ásláttarþema</value>
   </data>
@@ -7305,81 +6466,6 @@ Villa: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Þemastýringar</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Hrár JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Notaðu Raw JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Litir og burstar</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Bakgrunnur lykils (sjálfgefið)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Lykilbakgrunnur (ýtt)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Lykiltextalitur (sjálfgefið)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Lykill textalitur (ýtt)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS teljara litur (sjálfgefið)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS teljara litur (pressaður)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Lykill Border Litur</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Ljómi / hreim litur</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Rúmfræði og ljómi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Rúmfræði</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Border Þykkt</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Hornradíus</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Glóa radíus</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Glóa ógagnsæi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Áhrif og leturfræði</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Bakgrunnsgler / Akrýl</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Ýttu á Squash Scale</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Leturfjölskylda</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Leturþyngd</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Gagnvirkt Live Preview</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Smelltu á hvaða takka sem er eða notaðu Test Sequence til að forskoða hreyfimyndir og hljóð</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Prófaröð</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Til baka</value>
@@ -7392,9 +6478,6 @@ Villa: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Notaðu System Accent</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>HREIM</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Nafn þema má ekki vera autt.</value>
@@ -7423,23 +6506,8 @@ Villa: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Þema með því nafni er þegar til eða nafnið er ógilt.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Sérsniðnar myndir</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Lykill Bakgrunnsmynd</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Ýtt á takkamynd</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Myndteygja</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Ógegnsæi myndar</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Snið kóða</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Bæta við myndskrá</value>
@@ -7447,59 +6515,14 @@ Villa: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Opna möppu</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Settu inn brot</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Hreinsa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Gildir JSON kóða</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Setningafræðivilla</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Þemakóði</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Keycap Customizer</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Lyklahúfur</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Keycap mynd</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Ýtt á takkamynd</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Breidd</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Hæð</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Hornradíus</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Sérsniðið merki</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Fela merki</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Tungumál</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Kóði þáttaður</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Setningafræðivilla í kóða</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Notaðu kóða</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 útgáfa!</value>
@@ -7521,42 +6544,6 @@ Villa: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Opið í viðbótum</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Notar NVIDIA DLSS á RTX skjákortum. Fyrsta niðurhal er um 170 MB.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Að hala niður DLSS skránum, þetta getur tekið eina mínútu...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS er uppsett. Það hleðst næst þegar RiShade byrjar.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS var fjarlægt.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>Ekki var hægt að breyta DLSS: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS þarf NVIDIA RTX skjákort.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox keyrslutími</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Veldu hvernig Voidstrap keyrir Roblox á Linux. Þú getur skipt hvenær sem er úr Roblox útgáfu valmyndinni.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober og Vinegar (mælt með)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober spilar Android útgáfuna af Roblox og Vinegar keyrir Roblox Studio.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary keyrir macOS útgáfur af Roblox og Roblox Studio. Það er nýtt og enn tilraunakennt.</value>
@@ -7710,14 +6697,8 @@ Sendu þá skrá til þess sem er að hjálpa þér. Persónulegar upplýsingar 
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Ekki tókst að búa til stuðningsskrána: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>EINKAÞJÓNARAR</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Einkaþjónar</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Sérhver einkaþjónn sem þú átt eða var boðið á, raðað eftir leik.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Hleður einkaþjónum þínum</value>
@@ -7766,26 +6747,6 @@ Sendu þá skrá til þess sem er að hjálpa þér. Persónulegar upplýsingar 
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Netþjónar: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI dýptarlíkan</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Sækir dýptarlíkanið: {0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Dýptarlíkanið er tilbúið. Það er notað næst þegar Roblox byrjar.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Ekki var hægt að hlaða niður dýptarlíkaninu: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Kveiktu á RiDepth fyrir RiShade? Þetta er gervigreind dýptarlíkan gert fyrir Robloxog áhrif sem þurfa dýpt, eins og lokun umhverfisins, dýptarskerpu og endurkast, líta mun betur út með því.
-
-Það halar niður {0} MB. Ef þú hafnar er innbyggða matið notað. Þú getur breytt þessu síðar á RiShadesíðunni.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Notar RiDepth fyrir nákvæmari dýptaráhrif. Gildir næst þegar Roblox byrjar.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Hljóð</value>
@@ -7961,9 +6922,6 @@ Sendu þá skrá til þess sem er að hjálpa þér. Persónulegar upplýsingar 
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Stúdíó viðbætur|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Aftur í viðbætur</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Opið í Creator Store</value>
   </data>
@@ -7984,21 +6942,6 @@ Sendu þá skrá til þess sem er að hjálpa þér. Persónulegar upplýsingar 
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Hámarka</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Forstillt</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>Engar forstillingar fundust í RiShade forstillingarmöppunni.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Forstilling beitt.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Forstilling vistuð. Það á við næst þegar RiShade byrjar.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Ekki var hægt að velja þessa forstillingu.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Reikningsstjórnun</value>
@@ -8177,20 +7120,11 @@ Sendu þá skrá til þess sem er að hjálpa þér. Persónulegar upplýsingar 
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Engin kort uppsett</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Yfirlagslykill</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Opnar og lokar ReShade valmyndinni á meðan þú spilar. Smelltu á reitinn og ýttu síðan á takka.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Ýttu á takka, Esc hættir við</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} er þegar notað af öðru forriti.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Vistað, ReShade valmyndin opnast nú með {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Birta viðbót</value>
@@ -8303,12 +7237,6 @@ Sendu þá skrá til þess sem er að hjálpa þér. Persónulegar upplýsingar 
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Útgáfa mistókst: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>„Að hafa stjórn á afbrýðisemi þinni gerir þér grein fyrir að ljós einhvers annars deyfir ekki þitt.</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Skiptu um tákn</value>
   </data>
@@ -8357,35 +7285,11 @@ Sendu þá skrá til þess sem er að hjálpa þér. Persónulegar upplýsingar 
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Búið</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Skjákortið þitt er of veikt til að keyra RiShade vel. Viltu kveikja á ReShade frammistöðuham? Áhrif ganga hraðar og þú getur slökkt á þeim hvenær sem er í ReShade yfirborðinu.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Tengdu gervigreind</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Leyfðu hvaða gervigreindarforriti sem er sem styður MCP að lesa og breyta þessu í rauntíma</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Tengdu hvaða gervigreindarforrit sem er sem styður MCP, svo sem Bendill, VS Code, Windsurf eða LM Studio, svo það geti lesið og breytt Voidstrap ritstjórum í rauntíma.
-
-Bættu þessum netþjóni við MCP stillingarnar í gervigreindarforritinu þínu:
-
-{0}
-
-Haltu Voidstrap og ritlinum opnum á meðan gervigreindin virkar. Breytingar þess birtast strax í forskoðuninni og eru aðeins skrifaðar á diskinn þegar hann vistar.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Tengdu hvaða gervigreindarforrit sem er sem styður MCP, svo sem Bendill, VS Code, Windsurf eða LM Studio, svo það geti lesið og breytt Voidstrap ritstjórum í rauntíma.
-
-Bættu þessum netþjóni við MCP stillingarnar í gervigreindarforritinu þínu (þegar afritað á klemmuspjaldið):
-
-{0}
-
-Haltu Voidstrap og ritlinum opnum á meðan gervigreindin virkar. Breytingar þess birtast strax í forskoðuninni og eru aðeins skrifaðar á diskinn þegar hann vistar.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Tengstu við {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Veldu hvaða gervigreindarforrit til að tengjast Voidstrap</value>
@@ -8598,9 +7502,6 @@ Haltu Voidstrap og ritlinum opnum á meðan gervigreindin virkar. Breytingar þe
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Uppsett mods</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Þetta mod er á en hlaðið ekki. Sjá vandamálin hér að neðan.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Nýleg vandamál</value>
   </data>
@@ -8672,9 +7573,6 @@ Haltu Voidstrap og ritlinum opnum á meðan gervigreindin virkar. Breytingar þe
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Vistað {0}/{1} og endurhlaða mods.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Óvistaðar breytingar</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Virkar stillingarrúður</value>
@@ -8770,9 +7668,6 @@ Haltu Voidstrap og ritlinum opnum á meðan gervigreindin virkar. Breytingar þe
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Engin mods passa við leitina þína.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>eftir @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Settu upp</value>
@@ -8939,9 +7834,6 @@ Setja samt upp?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Vefsíður sem það hefur samband við</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Skrár</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Kveiktu á</value>
   </data>
@@ -8957,104 +7849,8 @@ Setja samt upp?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Notar Roblox reikninginn þinn (aðeins lesið, sér aldrei innskráninguna þína)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap app kóða</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Sérhver Voidstrap frumskrá</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Skoðaðu hverja möppu og skrá með Voidstrap kóðanum. Breytingar eru vistaðar sem afrit undir Voidstrap gagnamöppunni þinni, keyrsluforritið breytist aldrei og hrynur aldrei úr breytingu og afritin eru flutt út saman þegar þú vilt byggja þau.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Leitaðu að skráarnöfnum og kóða</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Leita</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Skoðaðu skrár</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Flytja allt út</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Skrifaðu allt upprunatréð, með breytingum þínum, í möppu sem þú velur</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Vista afrit</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Endurstillt í upprunalegt horf</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Veldu skrá til vinstri til að lesa hana</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Þessi smíði ber ekki upprunalistann, keyrðu fulla byggingu af Voidstrap og reyndu aftur</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Upprunalistinn er ekki tiltækur í þessari byggingu</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Breytt afrit vistað</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} skrár úr Voidstrap kóðanum, {1} breytt afrit vistuð</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Ekki var hægt að lesa skrána: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0} {1} stafir{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, upprunalega úr þessari byggingu</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, sem sýnir breytta afritið þitt</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0} vistað sem breytt afrit, endurbygging er nauðsynleg til að keyra þessa breytingu</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Hlaupandi appið heldur áfram að nota sinn eigin kóða. Flyttu allt út og byggðu útfluttu möppuna til að keyra breytinguna þína.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Endurstilla {0} aftur í upprunalegu skrána úr þessari byggingu?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Sláðu inn að minnsta kosti 2 stafi til að leita</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} passar fyrir {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Leitin gat ekki keyrt: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Veldu möppu til að flytja Voidstrap upprunann út í</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Flyttu út {0} skrár til {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Útfluttar {0} skrár. Opna möppuna núna?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Ekki var hægt að flytja upprunann út: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Ekki tókst að opna möppuna: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Ekki tókst að vista afritið: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>App kóða</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Skoðaðu og breyttu hverri Voidstrap frumskrá í appinu</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Þetta mod kemur í stað skráa sem önnur virkt mods koma einnig í stað:
@@ -9075,26 +7871,11 @@ Skarast mods geta látið Roblox líta út eða hegða sér undarlega, en þetta
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap Mod Kóði</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Sérhver Voidstrap mod skrá</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Skoðaðu og breyttu kóðanum fyrir hvert uppsett Voidstrap mod. Vistaðar breytingar endurhlaða mótið strax.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} skrár yfir {1} mods</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Engin Voidstrap mods eru sett upp ennþá</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Mod kóða</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Skoðaðu og breyttu kóðanum á Voidstrap modunum þínum</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} vistað, modið endurhlaðast núna</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Skrá</value>
@@ -9220,9 +8001,6 @@ Leyfa það?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Smelltu á hraðamæli</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Líflegur ljómi</value>
-  </data>
 
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Búa til flýtileið á skjáborð</value>
@@ -9238,9 +8016,6 @@ Leyfa það?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Afrita tengil leiks</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Flýtileið</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Stjórna</value>
@@ -9647,9 +8422,6 @@ Leyfa það?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Sýnir á Discord prófílnum þínum hversu margir spilarar eru á þjóninum þínum.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Skiptu út áferðum, hljóðum, líkönum og öðrum leikjaskrám fyrir þínar eigin.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Flytja inn ZIP</value>
   </data>
@@ -9658,9 +8430,6 @@ Leyfa það?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Bættu við mod, eða fluttu inn mod með möppunum content, ExtraContent eða PlatformContent.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Modar ofar á listanum hafa forgang. Dragðu mod til að breyta röðinni.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Gildir um</value>
@@ -10075,12 +8844,6 @@ Settu upp SteamVR núna?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Spila eða gera hlé</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Sýna leikjafréttir við opnun</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Opnar leikjafréttaspjaldið sjálfkrafa þegar yfirlagið opnast.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Tónlistareyja</value>
   </data>
@@ -10320,9 +9083,6 @@ Settu upp SteamVR núna?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Opna Voidstrap aftur eftir að Roblox lokast</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Færir Voidstrap aftur á heimasíðuna þegar þú lokar Roblox, í stað þess að hætta.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL leyfi 3.0</value>
@@ -10666,30 +9426,6 @@ Settu upp SteamVR núna?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Samþættingar</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rík nærvera</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Sýndu Roblox virkni þína í Discord. Skráðu þig aldrei inn á Discord.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Sýna nafn upplifunar</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Sýndu núverandi upplifun í stöðu þinni.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Sýna liðinn tíma</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Sýna hversu lengi lotan hefur verið í gangi.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Join hnappur</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Leyfðu vinum að taka þátt í núverandi reynslu þinni.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Flóastuðningur</value>
   </data>
@@ -10788,9 +9524,6 @@ Settu upp SteamVR núna?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Strax</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Keyrir Android Roblox biðlarann ​​á Linux x86_64 og ARM64 í gegnum Mocktail</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap gat ekki klárað uppsetningu á þessum stað.{0}
@@ -11251,11 +9984,6 @@ Dæmi:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade notar Vulkan-skyggjaleiðslu sína í Mocktail án þess að snerta skyggja Roblox. Sober er ekki stutt.
-
-Virkja RiShade?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade keyrir opinbera ReShade sem yfirlag ofan á Roblox. Það sprautar aldrei neinu inn í Roblox-biðlarann.
 
 Virkja RiShade?</value>
   </data>
@@ -11868,9 +10596,6 @@ Virkja RiShade?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Opnað á {0:MMM d, yyyy}</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Og við megum ekki gleyma vinum þínum: þeim sem þú gekkst til liðs við og þá sem gengu til liðs við þig.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>ROBLOX ÞINN</value>
   </data>
@@ -11879,12 +10604,6 @@ Virkja RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Þykja vænt um þá. Djamma með þeim. Gakktu til liðs við þá án höfuðs.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>HÁLIÐARKJÁR</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Bara tveir vinir upplifa hámarks teymisvinnu.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Spila {0}</value>
@@ -11903,12 +10622,6 @@ Virkja RiShade?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} skilaboð</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} spjall</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} spjall</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>AVATAR STÍLL</value>

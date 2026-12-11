@@ -125,17 +125,8 @@
 
 Seuraavaksi Windows pyytää sinua vahvistamaan varmenteen poistamisen. Valitse Yes, jotta siivous valmistuu ja Roblox toimii edelleen normaalisti.</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap ei pystynyt automaattisesti päivittämään versioon {0}. Ole hyvä ja päivitä se manuaalisesti lataamalla ja suorittamalla sen verkkosivulta.</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox on tällä hetkellä käynnissä, ja toisen instanssin käynnistäminen tulee sulkemaan aiemman. Oletko varma, että haluat jatkaa?</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox saattaa olla tällä hetkellä alhaalla. Katso {0} saadaksesi lisätietoja.</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>Yhteyttä ei voitu luoda, mikä todennäköisesti merkitsee huonoa internetyhteyttä tai palomuurin estoon. Jos yhteytesi on kunnossa, varmista, ettei virustentorjuntasi estä Voidstrapia.</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>Sinun pitää asentaa Voidstrap ennen poistamista.</value>
@@ -152,21 +143,9 @@ Seuraavaksi Windows pyytää sinua vahvistamaan varmenteen poistamisen. Valitse 
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>Yhdistetään Robloxiin...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>Asennetaan {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>Asennetaan WebView2, odota hetki...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>Käynnistetään {product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>Päivitetään {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>Haetaan uusinta Voidstrap-versiota...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>Odotetaan muita instansseja...</value>
@@ -180,14 +159,8 @@ Seuraavaksi Windows pyytää sinua vahvistamaan varmenteen poistamisen. Valitse 
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>Tyhjä</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>Suorita tietyssä pelissä</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>Pelin ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>Sulje automaattisesti, kun peli sulkeutuu</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>Yksinkertainen</value>
@@ -209,9 +182,6 @@ Seuraavaksi Windows pyytää sinua vahvistamaan varmenteen poistamisen. Valitse 
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>Versiota {0} {1} ei enää tueta</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>Versiota {0} {1} ei tunnistettu</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} ei voi olla {1} alielementti</value>
@@ -328,9 +298,6 @@ Seuraavaksi Windows pyytää sinua vahvistamaan varmenteen poistamisen. Valitse 
     <value>Mukautetun bootstrapperin asennus epäonnistui: {0}.
  Palautetaan Fluentiin.</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>Mukautettua teemaa ei ole valittu.</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>Nimeä uudelleen</value>
   </data>
@@ -384,9 +351,6 @@ Seuraavaksi Windows pyytää sinua vahvistamaan varmenteen poistamisen. Valitse 
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>Avaa lokitiedosto</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>Muut</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>Nimi</value>
   </data>
@@ -430,10 +394,6 @@ Seuraavaksi Windows pyytää sinua vahvistamaan varmenteen poistamisen. Valitse 
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>Sijainti</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>Sijainti: {0}
-Klikkaa saadaksesi lisätietoja</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>Yhdistetty julkiseen palvelimeen</value>
   </data>
@@ -449,23 +409,11 @@ Klikkaa saadaksesi lisätietoja</value>
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>Paikka {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0}  •  Paikka {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>{0} palvelinta skannattu</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>Päivitä</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>Lataa lisää palvelimia</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>Piilota täydet palvelimet</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>Hae kaupunkia, maata tai palvelimen tunnusta</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>Eniten pelaajia</value>
@@ -478,9 +426,6 @@ Klikkaa saadaksesi lisätietoja</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>Liity</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>Nykyinen</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>Ladataan julkisia palvelimia</value>
@@ -506,26 +451,8 @@ Klikkaa saadaksesi lisätietoja</value>
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} pelaajaa</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>Tuntematon</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>Paras osuma</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>Paras osuma</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>Estetty</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>Noin {0} ms sinusta</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>{0} palvelinta paikannettu tähän mennessä</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>{0}/{1} palvelinta paikannettu</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>Siirretään sinut kohteeseen {0}</value>
@@ -569,9 +496,6 @@ Klikkaa saadaksesi lisätietoja</value>
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>Olet tässä</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>Peliselain</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>Jatka</value>
   </data>
@@ -580,9 +504,6 @@ Klikkaa saadaksesi lisätietoja</value>
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>Hae</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>Hae Roblox-pelejä</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>Ladataan pelejä</value>
@@ -593,20 +514,11 @@ Klikkaa saadaksesi lisätietoja</value>
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>Ei tallennettuja suosikkipelejä</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>Hae Roblox-peliä nimellä</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>Haulla {0} ei löytynyt pelejä</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>Pelejä ei voitu ladata</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} pelaa</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>Liity</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>Lisää Fast Flag</value>
@@ -787,17 +699,11 @@ Haluatko päivittää tällä hetkellä asennetun version?</value>
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap on jo käynnissä</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>Voit saada sen näyttämään erilaiselta, retrolta, tai jopa juuri kuin Robloxilta.</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>Käynnistysohjelma</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>Määritä muita sekalaisia kustomoitavia asetuksia.</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>Kustomisaatio</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>Täytyy olla monikokoinen .ico-tiedosto, joka on kooltaan 16px-128px. Aseta kuvake asetukseen "Mukautettu" käyttääksesi sitä.</value>
@@ -822,12 +728,6 @@ Haluatko päivittää tällä hetkellä asennetun version?</value>
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>Kuvake</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>Esikatselu</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>Valitse, miltä sen pitäisi näyttää. Tumma teema ei toimi vanha/Vista-tyylien kanssa.</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>Tyyli</value>
@@ -856,9 +756,6 @@ Haluatko päivittää tällä hetkellä asennetun version?</value>
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>Pakota Robloxin uudelleenasennus</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>Käynnistysohjelma</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>Lisää uusi</value>
   </data>
@@ -867,13 +764,6 @@ Haluatko päivittää tällä hetkellä asennetun version?</value>
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>Takaisin</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>Tämän väärinkäyttö saattaa johtaa epävakauteen tai odottamattomien asioiden tapahtumiseen.</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>Käytä varovaisuudella.</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>Joillain tuomillasi flageilla on jo asetettu arvo. Haluaisitko korvata niiden tämänhetkiset arvot niillä, jotka on määritetty tuonnissa?
@@ -885,14 +775,8 @@ Löytyi {0} ristiriitaista flag-määritystä:
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>Poista valitut</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>Hallitse omia Fast Flagejasi. Tuplaklikkaa saraketta muokataksesi.</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>Vie JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>Merkintä flagille '{0}' ei kelpaa, koska nimi voi sisältää vain kirjaimia, numeroita ja alaviivoja</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>Syöttämäsi JSON ei näytä kelpaavan. Tarkista se uudestaan ja yritä uudelleen.
@@ -901,25 +785,14 @@ Lisätietoa:
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>Merkintä flagille '{0}' ei kelpaa, koska nimen alussa täytyy olla FFlag, DFInt, jne.</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>Kopioitu leikepöydälle.</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>Näyttäisit olevasi tuomassa hyvin suuren konfiguraation. Kannattaisi tuoda vain konfiguraatioita, jotka ymmärrät täysin. ÄLÄ sokeasti liitä toisten luomia konfiguraatioita. Jos jatkat, kohtaat luultavasti epävakautta ja odottamattomia muutoksia.
-
-Haluatko varmasti jatkaa?</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>Hae</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>Näytä esiasetus-flagit</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag-editori</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>Takaisin</value>
@@ -938,46 +811,11 @@ Haluatko varmasti jatkaa?</value>
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>Ohjaa miten Roblox-pelimoottorin parametrit ja ominaisuudet ovat määritelty.</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>Hallitse omia Fast Flagejasi. Käytä varovasti.</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>Opi lisää Fast Flageista, mitä nämä esiasetukset tekevät, ja miten käyttää niitä.</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>Direct3D n yksinomainen koko näyttö Alt+Enter yhdistelmällä on oletuksena käytössä.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>Suosittu escape-valikon versio</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox vähentää renderöintilaatua riippuen siitä, miten näyttö on skaalattu Windowsissa.</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>Säilytä renderöinnin laatua näytön skaalauksella</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>Aseta nollaksi oletuksille, jos tahdot käyttää Robloxin natiivia kuvataajuusvapauttajaa.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>Kuvataajuuden rajoitus</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>Vaihdetaan [pikanäppäimillä]({0}). Anna sellaisen ryhmän ID, jossa olet jäsenenä.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>Antaa sinun piilottaa pelin GUI:t</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>Valinta pakotetaan päälle kaikissa peleissä. [Varo, tämä saattaa aiheuttaa valaistusongelmia!]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>Suosittu valaistusteknologia</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>Renderöintitila</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>Pelimoottorin asetukset</value>
@@ -1086,21 +924,6 @@ Vastaus 'Ei' ohittaa tämän varoituksen ja jatkaa asentamista.</value>
     <value>Katso tietoa modien hallitsemisesta ja tekemisestä.</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>Valitse fontti...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>Fonttikokoa voi säätää Pelimoottorin asetukset -välilehdellä.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>Valitsemasi tiedosto ei näytä olevan fonttitiedosto.</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>Poista asetettu fontti</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>Käytä mukautettua fonttia</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>Hallitse mukautettuja Roblox-modeja täällä.</value>
   </data>
@@ -1180,26 +1003,11 @@ Osaa tekstistä ei ehkä ole käännetty valitsemallesi kielelle.</value>
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>Käännä koko Voidstrapin käyttöliittymä mille tahansa kielelle. Valmiita käännöksiä käytetään ensin, ja loput tekstistä käännetään reaaliajassa.</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>Käännä Discord RPC:t automaattisesti</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>Kääntää Discord Rich Presencen tekstin automaattisesti valitulle kielelle.</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>Salli tukemattomien Roblox-kielien käyttö</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>Koskee vain pelejä, jotka on käynnistetty Roblox-sivustolta.</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023 (V4 + uusi käyttöliittymä)</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>Renderönti ja grafiikat</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>Käyttöliittymä ja asettelu</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>Salli Voidstrapin hallita Fast Flageja</value>
@@ -1209,15 +1017,6 @@ Osaa tekstistä ei ehkä ole käännetty valitsemallesi kielelle.</value>
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>Reunanpehmennyksen laatu (MSAA)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>Poista jälkikäsittelyefektit käytöstä</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>Poista koko näytön otsikkopalkki käytöstä</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>Estää tämän näkymästä, kun liikuttaa hiiren näytön yläreunaan.</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>Tekstuurilaatu</value>
@@ -1234,41 +1033,12 @@ Osaa tekstistä ei ehkä ole käännetty valitsemallesi kielelle.</value>
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>Taso 3 (Korkein)</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>Poista pelaajien varjot käytöstä</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>Fonttikoko</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>Oletusarvo on 1. Säädä, jos käytät kustomoitua fonttia.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>Poista maaston tekstuurit käytöstä</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>Poista ruohon liike käytöstä</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap ei voi ladata Robloxia</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>Robloxia ei voi ladata tällä hetkellä. Ole hyvä ja lue seuraava ohjesivu saadaksesi lisätietoja: {0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>Tuo tiedostosta</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON-tiedostot</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>Merkintä flagille '{0}' ei kelpaa, koska arvon pitää olla totuusarvomuuttuja (joko 'True' tai 'False')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>Merkintä flagille '{0}' ei kelpaa, koska arvon pitää olla numero</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>Lokitiedostoa ei tulla kirjoittamaan tälle käynnistykselle, koska Voidstrap ei voi kirjoittaa kansioon '{0}'</value>
@@ -1281,9 +1051,6 @@ Osaa tekstistä ei ehkä ole käännetty valitsemallesi kielelle.</value>
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>Järjestelmän oletus</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>Merkintä flagille '{0}' ei ole kelvollinen, koska pelisuodatin ei ole muotoiltu oikein.</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrapin asennusohjelma</value>
@@ -1309,12 +1076,6 @@ Osaa tekstistä ei ehkä ole käännetty valitsemallesi kielelle.</value>
 
 Asennus on nopea ja yksinkertainen, ja voit muuttaa mitä tahansa Voidstrapin asetuksia asennuksen jälkeen.</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>Klikkaa 'Seuraava' jatkaaksesi.</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>Yrität asentaa Voidstrapin versiota {0}, mutta viimeisin versio on {1}. Haluaisitko ladata sen?</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Valitse, mihin asennetaan</value>
@@ -1375,18 +1136,6 @@ Kaikki lukitut tai käytössä olevat tiedostot siivotaan automaattisesti, kun n
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>Käynnistä Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>Muokkaa asetuksia</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>Koetko ongelmia?</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>Tarkista wiki saadaksesi apua</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>Sinulla ei tällä hetkellä ole WebView2-ajoympäristöä asennettuna. Jotkin Robloxin ominaisuudet, kuten työpöytäohjelma, eivät toimi ilman sitä. Haluaisitko ladata sen nyt?</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap ei pystynyt luomaan pikakuvakkeita työpöydälle ja aloitusvalikkoon. Yritä luoda ne myöhemmin asetuksista.</value>
   </data>
@@ -1395,9 +1144,6 @@ Kaikki lukitut tai käytössä olevat tiedostot siivotaan automaattisesti, kun n
 
 Jos ei, ole hyvä ja raportoi tämä poikkeus tämän forkin ylläpitäjille. ÄLÄ raportoi tätä Voidstrapin GitHub-issueihin, koska tämä on epävirallinen koontiversio.</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>Nämä ovat yleisiä pikakuvakkeita, jotka tuovat esiin monivalintaisen käynnistysvalikon. Pikakuvakkeet tietyille toiminnoille voidaan luoda myöhemmin asetuksista.</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>Määritä, miten Voidstrap voidaan käynnistää helposti.</value>
@@ -1439,9 +1185,6 @@ Jos ei, ole hyvä ja raportoi tämä poikkeus tämän forkin ylläpitäjille. Ä
   <data name="About.Translators.Title" xml:space="preserve">
     <value>Kääntäjät</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>Sinulla on tallentamattomia muutoksia. Oletko varma, että tahdot sulkea tallentamatta?</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>Käynnistämäsi Voidstrap-versio on vanhempi kuin versio, joka sinulla on tällä hetkenä asennettuna.
 Ongelmia voi esiintyä ja asetuksesi saattavat muuttua. Uudelleenasennus on suositeltavaa.
@@ -1449,14 +1192,6 @@ Oletko varma, että tahdot jatkaa?</value>
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox ei onnistunut käynnistymään.</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox on kaatunut.</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>Saadaksesi tietoa siitä, miksi tämä saattaisi tapahtua ja kuinka sen voi ratkaista, lue [tämä ohjeartikkeli}({0}).
-
-Tarkista, toimiiko Roblox [alkuperäisellä käynnistysohjelmalla]({1}). Jos ei, tämä ei ole vika Voidstrapissa. Jos toimii, viittaa ohjeartikkeliin.</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>Dataa ei voitu ladata verkkovirheen vuoksi.</value>
@@ -1467,39 +1202,17 @@ Tarkista, toimiiko Roblox [alkuperäisellä käynnistysohjelmalla]({1}). Jos ei,
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>Tukijat</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>Nämä henkilöt ovat tukeneet Voidstrapia Ko-fin kautta. Suuret kiitokset kaikille, ketkä olevat tässä!
-Jokainen henkilö tässä on sijoitettu kokonaislahjoituksensa mukaisesti.</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>Asetuksiasi ei voitu ladata. Ne on palatutettu oletuksiin.</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>Fast Flagisi ei voitu ladata. Ne on palautettu oletuksiin.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>Pelihistoria</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>Liity uudelleen</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>Tämänhetkinen pelisi ei näy Discord-profiilissasi, koska pelin tietoja ladattaessa tapahtui virhe.</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>Pelihistoria tallennetaan ainoastaan nykyiselle Roblox-istunnollesi. Pelit ilmestyvät tänne, kun lähdet niistä tai teleporttaat niiden sisällä. Kaikki palvelimet eivät ole uudelleenliityttäviä.</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>Palvelimen sijaintia ei voitu hakea. Saatat liittyä peleihin liian nopeasti.</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>Yritä myöhemmin uudelleen.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>Tänä käynnistyksenä Robloxin päivityksiä ei tarkisteta, eivätkä muutokset modeihin astu voimaan.</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>Koska Roblox on asennettava tai päivitettävä, Voidstrap ei voi jatkaa.</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap on asennettu tähän sijaintiin ennen ja on edelleen läsnä, mutta asennusohjelma ei voi korvata vanhaa ohjelmaa.
@@ -1542,24 +1255,6 @@ Ole hyvä ja poista Voidstrap.exe manuaalisesti asennussijainnista tai käynnist
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap ei pysty kirjoittamaan Windowsin rekisteriin. Antivirusohjelma todennäköisesti häiritsee ja aiheuttaa ongelmia. Ole hyvä ja tarkista, ettei ole mitään, joka rajoittaisi Voidstrapin toimintaa.</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>Kuukausittainen</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>Kertamaksu</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>Määritä Voidstrapin käyttäytymiseen liittyviä asetuksia.</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>Ota analytiikan lähetys käyttöön</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>Se on anonyymiä eikä mitään pahaa, lupaamme. Lisätietoja siitä, mitä me keräämme ja miksi löytyy [yksityisyyskäytännöstämme]({0}).</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>Analytiikka</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>Palauta kaikki oletuksiin</value>
   </data>
@@ -1584,41 +1279,15 @@ Haluaisitko ottaa testaustilan käyttöön?</value>
     <value>Asentaa</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>Liity Discord-palvelimellemme</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>Kuvakkeet</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
-  </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag -varmuuskopiot</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>Tallenna ja lataa Fast Flag -varmuuskopioita.</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag -editori</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>Tallenna nykyiset flags</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag-varmuuskopiot</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Lataa</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox-päivitys peruutetaan.</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade-tuki</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>Optimaalisen suorituskyvyn saavuttamiseksi tarvitaan tuettu näytönohjain.
-Tämä toiminto on välttämätön varjostimien toiminnalle.</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>Kanava</value>
@@ -1632,12 +1301,6 @@ Tämä toiminto on välttämätön varjostimien toiminnalle.</value>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Mukautettu</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap yritti päivittää Robloxin, mutta ei voi, koska Robloxin tiedostot ovat vielä käytössä.
-
-Sulje kaikki sovellukset, jotka saattavat käyttää Robloxin tiedostoja, ja käynnistä Voidstrap sitten uudelleen.</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip-arkisto</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1646,175 +1309,20 @@ Sulje kaikki sovellukset, jotka saattavat käyttää Robloxin tiedostoja, ja kä
     <value>Vie</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>Vie diagnostiikkatiedot</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>Kerää tietoja, jotka voidaan ladata verkkoon ongelman ratkaisemiseksi.</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap-määritys</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>Kaikki Voidstrap-lokit</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>Jokin todennäköisesti estää Voidstrapia yhdistämästä internetiin.</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>Yhteys aikakatkaistiin, mikä voisi merkitä huonoa internetyhteyttä tai palomuurin estoa.</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>Muuta Robloxin ja Voidstrapin jakelu- ja asennusasetuksia.</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>Kanava</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>Valitse jakelukanava. Älä muuta sitä, ellet tiedä mitä teet.</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>Versio</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>Robloxin päivitykset</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>Kun pois käytöstä, Roblox-asiakas ei päivity uudempaan versioon.</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>Ladataan</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Bootstrapperin lataustila</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>Muuta latausmerkkijonoa. {0} on paketin nimi, {1} on ladattujen pakettien koko ja {2} on pakettien kokonaiskoko.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>Poista Roblox-telemetria käytöstä</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>Huomaa: tämä poistaa käytöstä vain osan Roblox-telemetriasta.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>Esilataus</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>Lataa esiin useimmat tekstuurit ja fontit (Varoitus: voi pidentää latausaikaa!)</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>Kerrosvaatteet</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>Estää kerrosvaatteiden renderöinnin muiden pelaajien avatareihin.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>Tumma tila</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>Aktivoi Robloxin varhaisen pääsyn DarkModen</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>Telemetria</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>Tumma tila</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>Esilataus</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>Kerroksittain</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>Kun pois käytöstä, Roblox käyttää vanhaa ylintä palkkia.</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>Tyhjennä nykyiset FFlags</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>Tämä kanava on vanhentunut, eikä sitä todennäköisesti enää päivitetä. Käytä toista kanavaa.</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>Kanava, jota tällä hetkellä käytät ({0}), on vanhentunut eikä näytä enää saavan päivityksiä.\n
-Haluatko vaihtaa oletuskanavalle ({1})?</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>Automaattisen kanavanvaihdon toiminto</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox tai Voidstrap saattaa yrittää muuttaa suosikkikanavaasi.</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>Muuta automaattisesti</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>Kysy aina</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>Älä koskaan muuta</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>Vianjäljitys</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox-valikko</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>Siisti Roblox-valikko mukautetuilla kytkimillä</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>Käyttöönotto</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR-vaihto</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>Palautepainike</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>Kielen valinta</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>Värinäpalautepainike</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>Ruudunpäivitysraja</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>Chatin käännös</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>Sallii VR-tilan vaihdon poistamisen käytöstä.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>Piilottaa painikkeen palautteen lähettämiseen käännöksen laadusta.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>Poistaa haptisen palautteen, kuten ohjaimien värinät, käytöstä.</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox yrittää asettaa kanavasi tilaan {0}, mutta nykyinen suosikkikanavasi on {1}.
-
-Haluatko vaihtaa suosikkikanavaksi {0}?</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>Poistaa FPS-esiasetukset valikosta.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>Sallii pelaajien poistaa käyttöliittymän käännöksen käytöstä.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>Poistaa chat-viestien automaattisen käännöksen käytöstä.</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Flag-tila</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>Näytä määritettyjen flagien arvot ajonaikana. Jokainen flag erotettu pilkulla.</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Pelaajien lokit</value>
@@ -1834,20 +1342,8 @@ Haluatko vaihtaa suosikkikanavaksi {0}?</value>
   <data name="Common.Time" xml:space="preserve">
     <value>Aika</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>Versio-hash</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>Pakota Voidstrap lataamaan versio tietystä hashista. Älä muuta, jos et tiedä mitä tämä tekee.</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Tallenna ja käynnistä</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Pingin erittely</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>Lähettää yksityiskohtaiset ping-tiedot Roblox-konsoliin.</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>Käynnistys epäonnistui puuttuvan asiakkaan vuoksi.
@@ -1856,26 +1352,8 @@ Haluatko vaihtaa suosikkikanavaksi {0}?</value>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Pelaajien lokit</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>Määritettyä kanavaa ei ole olemassa tai se on yksityinen</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>Kanava, jota tällä hetkellä käytät ({0}), on nyt rajoitettu yleisestä käytöstä. Olet nyt oletuskanavalla ({1}).</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>Haetaan uusinta käyttöönottotietoa, odota...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>Viesti</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>Viestilokit</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>Näyttää pelaajien viimeksi lähettämät viestit.</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>Bloxshade-tuki vaaditaan varjostimille.</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>Kiitos, että käytät Bloxshadea Voidstrapin kanssa</value>
@@ -1904,12 +1382,6 @@ Haluatko vaihtaa suosikkikanavaksi {0}?</value>
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>Uusimmat päivitykset ja ilmoitukset</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>Ladataan uutisia...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>Uutisen tiedot</value>
-  </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Määritä Linux-ympäristöt, joilla Voidstrap käynnistää Robloxin. Sober suorittaa pelaajan, Vinegar suorittaa Studion. Voidstrap muuttaa vain asetuksia, jotka ohitat nimenomaisesti.</value>
   </data>
@@ -1921,12 +1393,6 @@ Haluatko vaihtaa suosikkikanavaksi {0}?</value>
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>Pois käytöstä</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>Käytä Soberin oletusta jättää asetuksen Soberin hallintaan. Ohituksen poistaminen palauttaa arvon, jonka Voidstrap varmuuskopioi.</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>Suorita Soberin ensimmäinen käynnistys ennen ohitusten asettamista ja sulje Sober ennen niiden muuttamista. Tallennetut muutokset otetaan käyttöön, kun Sober käynnistyy seuraavan kerran.</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>Istunto ja toiminta</value>
@@ -1948,15 +1414,6 @@ Haluatko vaihtaa suosikkikanavaksi {0}?</value>
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>Sulkee Soberin, kun poistut kokemuksesta.</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>Sallii Soberin näyttää pelitoiminnan Discord Rich Presencen kautta.</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discordin liittymispainike</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>Sallii Soberin lisätä liittymispainikkeen Discord Rich Presenceen.</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode-integraatio</value>
@@ -1990,12 +1447,6 @@ Haluatko vaihtaa suosikkikanavaksi {0}?</value>
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>Suorituskyky</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>Palvelimen sijainnin ilmaisin</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>Näyttää Soberin palvelimen sijainnin ilmaisimen pelatessa.</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>Kosketustila</value>
@@ -2078,9 +1529,6 @@ Haluatko vaihtaa suosikkikanavaksi {0}?</value>
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>Poista tausta</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>Valitse teema, jota käytetään kaikissa Voidstrapin ikkunoissa.</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Mukauta</value>
   </data>
@@ -2154,9 +1602,6 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="Mtu.Restore" xml:space="preserve">
     <value>Palauta</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>Päivitä</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>Luetaan Windowsin verkkosovittimia...</value>
   </data>
@@ -2213,9 +1658,6 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>Käytä kelvollista pikakuvakkeen nimeä ilman vinoviivoja tai varattuja tiedostonimiä.</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>Tämänniminen pikakuvake on jo olemassa. Valitse toinen nimi.</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>Valitse pikakuvakkeen kuvake</value>
@@ -2637,9 +2079,6 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="FlagSearch.Message15" xml:space="preserve">
     <value>Flag-syöte on liian suuri</value>
   </data>
-  <data name="FlagSearch.Message16" xml:space="preserve">
-    <value>{flags.Count} flagia viety kohteeseen {dialog.FileName}</value>
-  </data>
   <data name="FlagSearch.Message17" xml:space="preserve">
     <value>Vienti valmis</value>
   </data>
@@ -2732,12 +2171,6 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>Tuntematon</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>Verkossa</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>Ei verkossa</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>Tarkistettu: {0}</value>
   </data>
@@ -2794,9 +2227,6 @@ Kirjoita alla näkyvä lause täsmälleen hyväksyäksesi rajoitukset ja jatkaak
   </data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve">
     <value>Etsi tämän kokemuksen muut paikat.</value>
-  </data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve">
-    <value>Lataa alipaikat</value>
   </data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve">
     <value>Tekijän on sallittava suorat liittymiset. Jotkin alipaikat vaativat pelin sisäisen teleportin.</value>
@@ -3030,12 +2460,6 @@ Mitä haluat tehdä?</value>
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>Sivun alla</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz:n virtuaalinäyttö</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Peilaa päänäytön Robloxin ollessa käynnissä ja palauttaa sen, kun Roblox suljetaan. Fyysinen näyttö säilyttää oman virkistystaajuusrajansa.</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>Alkuperäinen kieli</value>
   </data>
@@ -3077,15 +2501,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>Eteenpäin</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>ETUSIVU</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>KIRJASTO</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>UUTISET</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>Tarkista päivitykset</value>
@@ -3203,9 +2618,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>Valitse, mitä Tallenna ja käynnistä avaa.</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>Siirry mille tahansa sivulle tai asetukseen.</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>Hae sivuja ja asetuksia</value>
@@ -3636,9 +3048,6 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>Lataa lisää</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>Takaisin modipaketteihin</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>   tekijä </value>
   </data>
@@ -3650,9 +3059,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>Käytä kohteessa Omat modit</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>Käytä Voidstrapissa</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>Käytä Fleasionissa</value>
@@ -3675,14 +3081,8 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>Omat modit</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>Lisää modi</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>Päivitä luettelo</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>Avaa modikirjaston kansio</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>Etsi modeja...</value>
@@ -3690,23 +3090,14 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>Lisää modi</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>Lisää moditoimintoja</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>Avaa kirjasto</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>TAI</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>Muuta käyttöjärjestystä vetämällä modia</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>Ota tämä modi käyttöön tai poista se käytöstä</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>   ID: </value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>Näytä tämä modipaketti</value>
@@ -3762,9 +3153,6 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>Näyttö</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>Näytön väri</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>Kylläisyys</value>
   </data>
@@ -3779,9 +3167,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>Negatiivinen on viileämpi, positiivinen lämpimämpi.</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>Pehmennys ja ruudut</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>Reunanpehmennys</value>
@@ -3822,15 +3207,6 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>Värittää näytön uudelleen, jotta värit on helpompi erottaa</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>Protanopia (punainen/vihreä)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>Deuteranopia (punainen/vihreä)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>Tritanopia (sininen/keltainen)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>Voimakkuus</value>
   </data>
@@ -3839,9 +3215,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>Näyttää, mitä värisokeat näkevät, sen sijaan että korjaisi sen.</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>Pelinsisäiset työkalut</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>Kello</value>
@@ -4173,12 +3546,6 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>Tyhjennä</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>Resurssien hallinta</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>Turvallinen ajoitus ja muistinhallinta Robloxille</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Robloxin suoritinraja</value>
   </data>
@@ -4190,12 +3557,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>Priorisoi aktiivista Robloxia</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>Resurssien käyttö taustalla</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>Pidä Roblox ja Voidstrap kevyempinä, kun ne eivät ole aktiivisia</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Vähennä resursseja, kun Roblox ei ole aktiivinen</value>
@@ -4316,12 +3677,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Miten Robloxin peli-ikkuna täyttää näytön</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>Peittokuvat ovat piilossa yksinomaisessa koko näytön tilassa</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>Windowsin hiiren osoitin ja kaikki peittokuvat ovat piilossa</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Vaatii XWaylandin Linuxissa</value>
@@ -4494,12 +3849,6 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>Lisää Steamiin</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>Tilinvaihtaja</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>Luo, varmuuskopioi ja vaihda Roblox-tilejä.</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>Näytä äskettäin pelaamasi pelit.</value>
   </data>
@@ -4550,9 +3899,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>Peliin liittyminen selaimesta avaa Robloxin suoraan, ja Voidstrapista käynnistettäessä se sulkeutuu heti, kun Roblox käynnistyy. Peittokuvat ja kaikki muut Voidstrapin pelinsisäiset toiminnot lakkaavat toimimasta.</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>Näyttö ja tarkkuus</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>Tunnista</value>
@@ -4941,9 +4287,6 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>Palauta kaikki asetukset oletuksiin.</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>Asetustiedosto</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>Lukitse asetustiedosto</value>
   </data>
@@ -5108,30 +4451,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>Uusimmat Roblox-uutiset</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>Katso kaikki Robloxin tiedotteet</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>Tutustu kaikkiin uutisiin</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>Uutta katalogissa</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>Katso kaikki Roblox-katalogin uudet tuotteet</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>Näytä lisää</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>Ladataan uusia katalogituotteita...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>Ei uusia katalogituotteita juuri nyt.</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>Rajoitettu</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>Jatka pelaamista</value>
@@ -5346,48 +4665,6 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>Paikka</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox-tilinvaihtaja</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>Kirjautuneena käyttäjänä</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>Lisää tämä tili</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>Kirjaudu ulos</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>Hae tallennettuja tilejä nimen, muistiinpanon tai käyttäjätunnuksen mukaan</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>Tuo evästeellä</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>Tuo tili sen .ROBLOSECURITY-evästeestä</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>Liitä koko .ROBLOSECURITY-arvo. Liitä vain omia evästeitäsi.</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|WARNING: DO NOT SHARE THIS...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>NYKYINEN</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>Lisää muistiinpano</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>Vaihda</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>Kopioi käyttäjätunnus</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>Poista tallennettu tili</value>
-  </data>
   <data name="Ui.Misc.ClickToChangeThisColour" xml:space="preserve">
     <value>Vaihda tämä väri napsauttamalla</value>
   </data>
@@ -5510,9 +4787,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>Avaa editori</value>
-  </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>Muokkaa toisessa ohjelmassa. Siellä tallentaminen päivittää tämän ikkunan.</value>
   </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>Käynnistin</value>
@@ -5658,17 +4932,11 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>ARVIO</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>Lajityyppi</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>Pelaajia enintään</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>Käynnit</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>Luotu</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>Päivitetty</value>
@@ -5741,9 +5009,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>Käynnistä peli nyt tai luo uudelleenkäytettävä pikakuvake työpöydälle</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>Kohde</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>Käytä Roblox-pelin URL-osoitteen place ID:tä.</value>
@@ -5976,9 +5241,6 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>Hae pelin nimen, tekijän tai place ID:n mukaan...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>Lataukset</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>Asennettu</value>
   </data>
@@ -6003,9 +5265,6 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>Lisäosat</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion, avaa laajennuksissa</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade, avaa laajennuksissa</value>
   </data>
@@ -6023,33 +5282,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>Tarkista tiedostot</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>Omat esiasetukset</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>Tuo esiasetus</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>Vie tämä esiasetus</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>Tuo ReShade-ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>Poista valittu esiasetus</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>Nimeä tämä ulkoasu tallentaaksesi sen</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>Poista kaikki käytöstä</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>Yksinkertainen mutta edistynyt Corestrap-haara.</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>Kiitos, Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>Tärkeimmät tekijät</value>
@@ -6270,14 +5502,8 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>Aktiivinen</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>Palvelimen koko</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
     <value>Chat</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
-    <value>Keskustelut</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
     <value>Ladataan keskustelujasi</value>
@@ -6290,9 +5516,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>Uudet Voidstrap-päivitykset ja tiedotteet näkyvät täällä</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>Lue lisää</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>Aiemmin</value>
@@ -6447,15 +5670,6 @@ Mitä haluat tehdä?</value>
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>Luonnos</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>Sivupalkin Lisää-kohtaan ryhmitellyt lisäsivut.</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>Muokkaa Robloxin omia pelinsisäisiä asetuksia.</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>Lue Voidstrapin uutisia, päivityksiä ja foorumiviestejä.</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>Tietoa FFlageista ja ominaisuuksista.</value>
   </data>
@@ -6476,9 +5690,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>Julkaisut, lähdekoodi ja ongelmat.</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>Ilmoita varmuuskopiossa</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>Käytä lähteestä</value>
@@ -6515,15 +5726,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>Lataa CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>Lajittele:</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>Suodata:</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>Poistuneet: </value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>Hae kokemuksia</value>
@@ -6890,9 +6092,6 @@ Virhe: {0}</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>Suora näytöllä vetotila</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>Vedä mitä tahansa korttia suoraan peli ikkunan päällä. Paina Esc tai Valmis kun olet valmis.</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>Magneettinen kiinnitys</value>
   </data>
@@ -6965,9 +6164,6 @@ Virhe: {0}</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>Tähtäin</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>FrameGen näyttö</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>Telakan paneelit</value>
   </data>
@@ -7000,9 +6196,6 @@ Virhe: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>Telakan näytön reuna</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>Valitse liukuuko istuntotelakka esiin pelin ala vai yläreunasta.</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>Alareuna</value>
@@ -7046,9 +6239,6 @@ Virhe: {0}</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>Keskiväli</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>Tähtäimen väri</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>Vaakapoikkeama keskeltä</value>
   </data>
@@ -7057,18 +6247,6 @@ Virhe: {0}</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>Keskitä tähtäin</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>Näytä Frame Generation HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>Näyttää reaaliaikaisen FPS lukeman, luodut ruudut ja telemetrian pelissä.</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>Käytä mukautettua HUD sijaintia</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>Sallii Frame Generation tietolaatikon sijoittamisen minne tahansa näytöllä.</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>Hallitse tallennettuja sijainteja ja kiinnityksiä jokaiselle telakan työkaluikkunalle.</value>
@@ -7397,9 +6575,6 @@ Virhe: {0}</value>
   <data name="Common.OK" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>Ping {0} ms, FPS {1}</value>
-  </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
     <value>Roblox (~2014)</value>
   </data>
@@ -7457,9 +6632,6 @@ Virhe: {0}</value>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
   </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome-käyttöliittymä</value>
-  </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>Studio</value>
   </data>
@@ -7468,9 +6640,6 @@ Virhe: {0}</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Raitis</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -7541,9 +6710,6 @@ Virhe: {0}</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>Mukautettu WAV-näppäimistö</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>Valitse mukautettu .wav-äänitiedosto näppäinpainalluksia varten</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>Näppäimistön äänenvoimakkuus</value>
   </data>
@@ -7564,9 +6730,6 @@ Virhe: {0}</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>Mukautettu hiiri WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>Valitse mukautettu .wav-äänitiedosto hiiren napsautuksia varten</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>Hiiren äänenvoimakkuus</value>
@@ -7601,12 +6764,6 @@ Virhe: {0}</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>Luo, mukauta ja muokkaa mukautettuja teemoja näppäinpainalluksille.</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>Teema ja ulkoasu</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>Näyttö- ja ääniasetukset</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>Uusi näppäinpainallusten teema</value>
   </data>
@@ -7615,81 +6772,6 @@ Virhe: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>Teeman säätimet</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>Raaka JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>Ota Raw JSON käyttöön</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>Värit &amp; Siveltimet</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>Näppäintausta (oletus)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>Näppäintausta (painattu)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>Avaintekstin väri (oletus)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>Näppäintekstin väri (painattu)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS-laskurin väri (oletus)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS-laskurin väri (painettu)</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>Näppäinreunuksen väri</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>Hehku / korostusväri</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>Geometria ja hehku</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>Geometria</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>Reunan paksuus</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>Kulman säde</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>Hehkun säde</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>Hehkuva opasiteetti</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>Tehosteet ja typografia</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>Tausta lasi / akryyli</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>Paina squashvaakaa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>Fonttiperhe</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>Fontin paino</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>Interaktiivinen live-esikatselu</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>Napsauta mitä tahansa näppäintä tai käytä Test Sequence -toimintoa animaatioiden ja äänen esikatseluun</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>Testisekvenssi</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>Palauta</value>
@@ -7702,9 +6784,6 @@ Virhe: {0}</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>Käytä System Accent -toimintoa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>AKSENTTI</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>Teeman nimi ei voi olla tyhjä.</value>
@@ -7733,23 +6812,8 @@ Virhe: {0}</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>Samanniminen teema on jo olemassa tai nimi on virheellinen.</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>Mukautetut kuvat</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>Näppäintaustakuva</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>Painettu näppäinkuva</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>Kuvan venytys</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>Kuvan peittävyys</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>Muotokoodi</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>Lisää kuvatiedosto</value>
@@ -7757,59 +6821,14 @@ Virhe: {0}</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>Avaa kansio</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>Lisää katkelma</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>Selkeä</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>Kelvollinen JSON-koodi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>Syntaksivirhe</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>Teeman koodi</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>Näppäimen muokkaus</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>Avainsuojus</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>Näppäimistön kuva</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>Painettu näppäinkansikuva</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>Leveys</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>Korkeus</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>Kulman säde</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>Mukautettu etiketti</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>Piilota etiketti</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>Kieli</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>Koodi jäsennetty onnistuneesti</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>Syntaksivirhe koodissa</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>Käytä koodia</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 on julkaistu!</value>
@@ -7831,42 +6850,6 @@ Virhe: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Avaa Laajennuksissa</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>Käyttää NVIDIA DLSS:ää RTX näytönohjaimissa. Ensimmäinen lataus on noin 170 Mt.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>Ladataan DLSS tiedostoja, tämä voi kestää minuutin...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS on asennettu. Se ladataan, kun RiShade käynnistyy seuraavan kerran.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>DLSS poistettiin.</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>DLSS:ää ei voitu muuttaa: {0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS vaatii NVIDIA RTX näytönohjaimen.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Robloxin suoritusympäristö</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>Valitse, miten Voidstrap suorittaa Robloxia Linuxissa. Voit vaihtaa milloin tahansa Roblox-version valikosta.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober ja Vinegar (suositeltu)</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober suorittaa Robloxin Android-version ja Vinegar suorittaa Roblox Studion.</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary suorittaa Robloxin ja Roblox Studion macOS-versioita. Se on uusi ja yhä kokeellinen.</value>
@@ -8020,14 +7003,8 @@ Lähetä tiedosto sille, joka auttaa sinua. Henkilötiedot, kuten tietokoneesi k
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>Tukitiedostoa ei voitu luoda: {0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>YKSITYISET PALVELIMET</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>Yksityiset palvelimet</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>Kaikki yksityiset palvelimet, jotka omistat tai joihin sinut on kutsuttu, pelin mukaan järjestettynä.</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>Ladataan yksityisiä palvelimiasi</value>
@@ -8076,26 +7053,6 @@ Lähetä tiedosto sille, joka auttaa sinua. Henkilötiedot, kuten tietokoneesi k
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>Palvelimet: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>Tekoälyn syvyysmalli</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>Ladataan syvyysmallia: {0} %</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>Syvyysmalli on valmis. Sitä käytetään, kun Roblox käynnistyy seuraavan kerran.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>Syvyysmallia ei voitu ladata: {0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>Otetaanko RiDepth käyttöön RiShadessa? Se on Roblox-peleille tehty tekoälyn syvyysmalli, ja syvyyttä tarvitsevat tehosteet, kuten ympäristön varjostus, syväterävyys ja heijastukset, näyttävät sen kanssa paljon paremmilta.
-
-Ladattava koko on {0} Mt. Jos kieltäydyt, käytetään sisäänrakennettua arviota. Voit muuttaa tätä myöhemmin RiShade-sivulla.</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>Käyttää RiDepthiä tarkempiin syvyystehosteisiin. Tulee voimaan, kun käynnistät Robloxin seuraavan kerran.</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>Ääni</value>
@@ -8271,9 +7228,6 @@ Ladattava koko on {0} Mt. Jos kieltäydyt, käytetään sisäänrakennettua arvi
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studion lisäosat|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>Takaisin lisäosiin</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>Avaa Creator Storessa</value>
   </data>
@@ -8294,21 +7248,6 @@ Ladattava koko on {0} Mt. Jos kieltäydyt, käytetään sisäänrakennettua arvi
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>Suurenna</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>Esiasetus</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShaden esiasetuskansiosta ei löytynyt esiasetuksia.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>Esiasetus otettu käyttöön.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>Esiasetus tallennettu. Se otetaan käyttöön, kun RiShade käynnistyy seuraavan kerran.</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>Tätä esiasetusta ei voitu valita.</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>Tilien hallinta</value>
@@ -8487,20 +7426,11 @@ Ladattava koko on {0} Mt. Jos kieltäydyt, käytetään sisäänrakennettua arvi
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>Karttoja ei ole asennettu</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>Peittokuvan näppäin</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>Avaa ja sulkee ReShade-valikon pelatessasi. Napsauta ruutua ja paina sitten näppäintä.</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Paina näppäintä, Esc peruuttaa</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} on jo toisen sovelluksen käytössä.</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>Tallennettu, ReShade-valikko avautuu nyt näppäimellä {0}.</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>Julkaise lisäosa</value>
@@ -8613,12 +7543,6 @@ Ladattava koko on {0} Mt. Jos kieltäydyt, käytetään sisäänrakennettua arvi
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>Julkaisu epäonnistui: {0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>”Kun hallitset kateutesi, ymmärrät, ettei toisen valo himmennä omaasi.”</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>Miyamoto Musashi</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>Vaihda kuvakkeita</value>
   </data>
@@ -8667,35 +7591,11 @@ Ladattava koko on {0} Mt. Jos kieltäydyt, käytetään sisäänrakennettua arvi
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>Valmis</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>Näytönohjaimesi on liian heikko RiShaden sujuvaan käyttöön. Haluatko ottaa ReShaden suorituskykytilan käyttöön? Tehosteet toimivat nopeammin, ja voit poistaa sen käytöstä milloin tahansa ReShaden peittokuvassa.</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>Yhdistä tekoäly</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>Anna minkä tahansa MCP-tukea käyttävän tekoälysovelluksen lukea ja muokata tätä reaaliajassa</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>Yhdistä mikä tahansa MCP-yhteensopiva tekoälysovellus, kuten Cursor, VS Code, Windsurf tai LM Studio, jotta se voi lukea ja muokata Voidstrapin muokkaimia reaaliajassa.
-
-Lisää tämä palvelin tekoälysovelluksesi MCP-asetuksiin:
-
-{0}
-
-Pidä Voidstrap ja muokkain avoinna, kun tekoäly työskentelee. Sen tekemät muutokset näkyvät esikatselussa heti, ja ne kirjoitetaan levylle vasta tallennettaessa.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>Yhdistä mikä tahansa MCP-yhteensopiva tekoälysovellus, kuten Cursor, VS Code, Windsurf tai LM Studio, jotta se voi lukea ja muokata Voidstrapin muokkaimia reaaliajassa.
-
-Lisää tämä palvelin tekoälysovelluksesi MCP-asetuksiin (kopioitu jo leikepöydällesi):
-
-{0}
-
-Pidä Voidstrap ja muokkain avoinna, kun tekoäly työskentelee. Sen tekemät muutokset näkyvät esikatselussa heti, ja ne kirjoitetaan levylle vasta tallennettaessa.</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>Yhdistä: {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>Valitse tekoälysovellus, jonka yhdistät Voidstrapiin</value>
@@ -8908,9 +7808,6 @@ Voidstrap-modit voivat muuttaa Voidstrapin toimintaa ja sen asetuksia. Ota käyt
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>Asennetut modit</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>Tämä modi on käytössä, mutta se ei latautunut. Katso ongelmat alta.</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>Viimeaikaiset ongelmat</value>
   </data>
@@ -8982,9 +7879,6 @@ Voidstrap-modit voivat muuttaa Voidstrapin toimintaa ja sen asetuksia. Ota käyt
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>Tallennettiin {0}/{1} ja ladattiin modit uudelleen.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>Tallentamattomia muutoksia</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>Aktiiviset modipaneelit</value>
@@ -9080,9 +7974,6 @@ Voidstrap-modit voivat muuttaa Voidstrapin toimintaa ja sen asetuksia. Ota käyt
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>Hakuasi vastaavia modeja ei ole.</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>tekijä @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>Asenna</value>
@@ -9249,9 +8140,6 @@ Asennetaanko silti?</value>
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>Sivustot, joihin se ottaa yhteyttä</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>Tiedostot</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>Ota käyttöön</value>
   </data>
@@ -9267,104 +8155,8 @@ Asennetaanko silti?</value>
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>Käyttää Roblox-tiliäsi (vain luku, ei koskaan näe kirjautumistasi)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap sovelluskoodi</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>Jokainen Voidstrap lahdetiedosto</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>Selaa kaikkia Voidstrap lahdekoodin kansioita ja tiedostoja. Muokkaukset tallennetaan kopiona Voidstrap datakansioosi, kaynnissa oleva sovellus ei koskaan muutu eika kaadu muokkauksesta, ja kopiot viedaan yhdessa kun haluat koota ne.</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>Etsi tiedostonimia ja koodia</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>Haku</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>Selaa tiedostoja</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>Vie kaikki</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>Kirjoita koko lahdepuu muokkauksineen valitsemaasi kansioon</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>Tallenna kopio</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>Palauta alkuperaiseen</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>Valitse tiedosto vasemmalta lukeaksesi sen</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>Tassa versiossa ei ole lahdeluetteloa, rakenna Voidstrap kokonaan ja yrita uudelleen</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>Lahdeluettelo ei ole saatavilla tassa versiossa</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>Muokattu kopio tallennettu</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>{0} tiedostoa Voidstrap koodista, {1} muokattua kopiota tallennettu</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>Tiedostoa ei voitu lukea: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} merkkia{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>, alkuperainen tasta versiosta</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>, nayttaa muokatun kopiosi</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0}  tallennettu muokattuna kopiona, uusi koonti vaaditaan muutoksen ajamiseksi</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>Kaynnissa oleva sovellus kayttaa edelleen omaa koodiaan. Vie kaikki ja kokoa viety kansio ajaaksesi muokkauksesi.</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>Palautetaanko {0} taman version alkuperaiseen tiedostoon?</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>Kirjoita vahintaan 2 merkkia hakeaksesi</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>{0} tulosta haulle {1}</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>Hakua ei voitu suorittaa: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>Valitse kansio Voidstrap lahdekoodin vientia varten</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>Viety {0} tiedostoa kohteeseen {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>Viety {0} tiedostoa. Avataanko kansio nyt?</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>Lahdekoodia ei voitu vieda: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>Kansiota ei voitu avata: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>Kopiota ei voitu tallentaa: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>Sovelluskoodi</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>Selaa ja muokkaa jokaista Voidstrap lahdetiedostoa sovelluksen sisalla</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>Tama modi korvaa tiedostoja, joita korvaavat myos muut kaytossa olevat modit:
@@ -9385,26 +8177,11 @@ Paallekkaiset modit voivat saada Robloxiin outoa ulkoasua tai toimintaa, mutta t
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap-modien koodi</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>Kaikki Voidstrap-modien tiedostot</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>Selaa ja muokkaa jokaisen asennetun Voidstrap-modin koodia. Tallennetut muutokset lataavat modin heti uudelleen.</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{0} tiedostoa, {1} modia</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>Voidstrap-modeja ei ole vielä asennettu</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>Modien koodi</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>Selaa ja muokkaa Voidstrap-modiesi koodia</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>{0} tallennettu, modi ladataan uudelleen</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>Tiedosto</value>
@@ -9530,9 +8307,6 @@ Sallitaanko?</value>
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>Napsautusnopeusmittari</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>Animoitu hehku</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>Luo työpöytäoikotie</value>
   </data>
@@ -9547,9 +8321,6 @@ Sallitaanko?</value>
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>Kopioi pelin linkki</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>Oikotie</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>Hallitse</value>
@@ -9956,9 +8727,6 @@ Sallitaanko?</value>
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>Näyttää Discord-profiilissasi, montako pelaajaa palvelimellasi on.</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>Korvaa tekstuurit, äänet, mallit ja muut pelitiedostot omillasi.</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>Tuo ZIP</value>
   </data>
@@ -9967,9 +8735,6 @@ Sallitaanko?</value>
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>Lisää modi tai tuo modi, jossa on content, ExtraContent tai PlatformContent kansioita.</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>Listassa ylempänä olevat modit ovat etusijalla. Vedä modia muuttaaksesi järjestystä.</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Koskee</value>
@@ -10384,12 +9149,6 @@ Asennetaan SteamVR nyt?</value>
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>Toista tai keskeytä</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>Näytä pelin uutiset avattaessa</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>Avaa pelin uutispaneelin automaattisesti, kun peittokuva avautuu.</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>Musiikkisaari</value>
   </data>
@@ -10629,9 +9388,6 @@ Asennetaan SteamVR nyt?</value>
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Avaa Voidstrap uudelleen, kun Roblox suljetaan</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>Tuo Voidstrap takaisin aloitussivulle, kun suljet Roblox, sen sijaan että se sulkeutuisi.</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU-GPL-lisenssi 3.0</value>
@@ -10975,30 +9731,6 @@ Asennetaan SteamVR nyt?</value>
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>Integraatiot</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>Discord Rich Presence</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>Näytä Roblox-toimintasi Discordissa. Älä koskaan kirjaudu sisään Discordiin.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>Näytä kokemuksen nimi</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>Näytä nykyinen kokemus tilassasi.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>Näytä kulunut aika</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>Näytä kuinka kauan istunto on ollut käynnissä.</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>Liity -painike</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>Anna ystävien liittyä nykyiseen kokemukseesi.</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>Fleasion tuki</value>
   </data>
@@ -11097,9 +9829,6 @@ Asennetaan SteamVR nyt?</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Välitön</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>Suorittaa Android Roblox -asiakasohjelman Linux x86_64:ssä ja ARM64 - Mocktail:ssä</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap ei voinut viimeistellä asennusta tähän paikkaan.{0}
@@ -11560,11 +10289,6 @@ Esimerkki:
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade käyttää Vulkan-varjostinputkeaan Mocktailissa koskematta Robloxin varjostimiin. Soberia ei tueta.
-
-Otetaanko RiShade käyttöön?</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade ajaa virallista ReShadea Robloxin päällä peittokuvana. Se ei koskaan syötä mitään Roblox-asiakasohjelmaan.
 
 Otetaanko RiShade käyttöön?</value>
   </data>
@@ -12177,9 +10901,6 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Avattu {0:MMM d, yyyy}:lla</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Emmekä voi unohtaa ystäviäsi: niitä, joihin liityit, ja niitä, jotka liittyivät sinuun.</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>SINUN ROBLOXSI</value>
   </data>
@@ -12188,12 +10909,6 @@ Otetaanko RiShade käyttöön?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Arvosta niitä. Juhli heidän kanssaan. Liity heihin ilman varoitusta.</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>APULAINEN</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Vain kaksi kaveria kokevat huippuluokan tiimityötä.</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>Toistaa {0}</value>
@@ -12212,12 +10927,6 @@ Otetaanko RiShade käyttöön?</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} viestit</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} chat</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0}-keskustelut</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>AVATAR-TYYLI</value>

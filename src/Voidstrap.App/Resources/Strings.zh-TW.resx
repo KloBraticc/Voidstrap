@@ -125,17 +125,8 @@
 
 接下來 Windows 會請你確認刪除該憑證。請按一下 Yes 完成清理，讓 Roblox 繼續正常運作。</value>
   </data>
-  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
-    <value>Voidstrap 未能自動更新到版本 {0}。請自行到官方網站下載最新版本並執行它來手動更新。</value>
-  </data>
   <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
     <value>Roblox 當前正在運行，開啟另一個窗口將會關掉它。您確定要繼續開啟嗎？</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
-    <value>Roblox 的伺服器可能已經炸了。請參考 {0} 來了解更多資訊。</value>
-  </data>
-  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
-    <value>無法連線，這可能是因為您的網路問題或者是防火牆設定，如果您的網路連線沒問題，請確認你的防毒軟體沒有干預 Voidstrap 的網路權限。</value>
   </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>您要先安裝Voidstrap才能解除安裝。</value>
@@ -152,21 +143,9 @@
   <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
     <value>正在連接至Roblox...</value>
   </data>
-  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
-    <value>正在安裝 {product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
-    <value>正在安裝WebView2，請稍候...</value>
-  </data>
   <data name="Bootstrapper.Status.Starting" xml:space="preserve">
     <value>正在啟動{product}...</value>
     <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
-  </data>
-  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
-    <value>正在更新{product}...</value>
-  </data>
-  <data name="Bootstrapper.Status.UpgradingVoidstrap" xml:space="preserve">
-    <value>正在取得最新的Voidstrap...</value>
   </data>
   <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
     <value>正在等待其他Roblox程式...</value>
@@ -180,14 +159,8 @@
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>空白</value>
   </data>
-  <data name="Menu.Integrations.Custom.SpecifyGame" xml:space="preserve">
-    <value>在特定遊戲上執行</value>
-  </data>
   <data name="Menu.Integrations.Custom.GameID" xml:space="preserve">
     <value>遊戲 ID</value>
-  </data>
-  <data name="Menu.Integrations.Custom.AutoCloseOnGame" xml:space="preserve">
-    <value>遊戲關閉時自動關閉</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
     <value>簡單</value>
@@ -209,9 +182,6 @@
   </data>
   <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
     <value>{0} 版本 {1} 不再支援</value>
-  </data>
-  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
-    <value>{0} 版本 {1} 無法識別</value>
   </data>
   <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
     <value>{0} 不能有子元素 {1}</value>
@@ -328,9 +298,6 @@
     <value>無法設定自訂 bootstrapper：{0}.
  預設使用 Fluent。</value>
   </data>
-  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
-    <value>未選擇自訂主題。</value>
-  </data>
   <data name="Common.Rename" xml:space="preserve">
     <value>重新命名</value>
   </data>
@@ -387,9 +354,6 @@
   <data name="Common.OpenLogFile" xml:space="preserve">
     <value>打開日誌文件</value>
   </data>
-  <data name="Common.Miscellaneous" xml:space="preserve">
-    <value>其他</value>
-  </data>
   <data name="Common.Name" xml:space="preserve">
     <value>名稱</value>
   </data>
@@ -433,10 +397,6 @@
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>地區</value>
   </data>
-  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
-    <value>地區：{0} 
-點擊查看更多</value>
-  </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>已連接至公共伺服器</value>
   </data>
@@ -452,23 +412,11 @@
   <data name="ContextMenu.ServerBrowser.Place" xml:space="preserve">
     <value>地點 {0}</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.GameDetails" xml:space="preserve">
-    <value>{0}  •  地點 {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ScanSummary" xml:space="preserve">
-    <value>已掃描 {0} 個伺服器</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Refresh" xml:space="preserve">
     <value>重新整理</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.LoadMore" xml:space="preserve">
-    <value>載入更多伺服器</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.ExcludeFull" xml:space="preserve">
     <value>隱藏已滿的伺服器</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Search" xml:space="preserve">
-    <value>搜尋城市、國家或伺服器 ID</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Sort.Population" xml:space="preserve">
     <value>玩家最多</value>
@@ -481,9 +429,6 @@
   </data>
   <data name="ContextMenu.ServerBrowser.Join" xml:space="preserve">
     <value>加入</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Current" xml:space="preserve">
-    <value>目前</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Loading" xml:space="preserve">
     <value>正在載入公開伺服器</value>
@@ -509,29 +454,8 @@
   <data name="ContextMenu.ServerBrowser.CapacityUnknown" xml:space="preserve">
     <value>{0} 名玩家</value>
   </data>
-  <data name="ContextMenu.ServerBrowser.Metrics" xml:space="preserve">
-    <value>延遲 {0} ms，FPS {1}</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Unknown" xml:space="preserve">
-    <value>未知</value>
-  </data>
   <data name="ContextMenu.ServerBrowser.Sort.Best" xml:space="preserve">
     <value>最佳配對</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.BestMatch" xml:space="preserve">
-    <value>最佳配對</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Blocked" xml:space="preserve">
-    <value>已封鎖</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.EstimatedPing" xml:space="preserve">
-    <value>距離你約 {0} ms</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.Probing" xml:space="preserve">
-    <value>目前已定位 {0} 個伺服器</value>
-  </data>
-  <data name="ContextMenu.ServerBrowser.ProbeSummary" xml:space="preserve">
-    <value>已定位 {0} / {1} 個伺服器</value>
   </data>
   <data name="ContextMenu.ServerBrowser.Joining" xml:space="preserve">
     <value>正在將你轉移到 {0}</value>
@@ -575,9 +499,6 @@
   <data name="ContextMenu.ServerBrowser.YouAreHere" xml:space="preserve">
     <value>你在這裡</value>
   </data>
-  <data name="ContextMenu.GameBrowser.Title" xml:space="preserve">
-    <value>遊戲瀏覽器</value>
-  </data>
   <data name="ContextMenu.GameBrowser.Continue" xml:space="preserve">
     <value>繼續</value>
   </data>
@@ -586,9 +507,6 @@
   </data>
   <data name="ContextMenu.GameBrowser.Search" xml:space="preserve">
     <value>搜尋</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.SearchPlaceholder" xml:space="preserve">
-    <value>搜尋 Roblox 遊戲</value>
   </data>
   <data name="ContextMenu.GameBrowser.Loading" xml:space="preserve">
     <value>正在載入遊戲</value>
@@ -599,20 +517,11 @@
   <data name="ContextMenu.GameBrowser.NoFavorites" xml:space="preserve">
     <value>沒有已儲存的最愛遊戲</value>
   </data>
-  <data name="ContextMenu.GameBrowser.SearchPrompt" xml:space="preserve">
-    <value>依名稱搜尋 Roblox 遊戲</value>
-  </data>
   <data name="ContextMenu.GameBrowser.NoResults" xml:space="preserve">
     <value>找不到與 {0} 相關的遊戲</value>
   </data>
   <data name="ContextMenu.GameBrowser.Failed" xml:space="preserve">
     <value>無法載入遊戲</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Playing" xml:space="preserve">
-    <value>{0} 人正在玩</value>
-  </data>
-  <data name="ContextMenu.GameBrowser.Join" xml:space="preserve">
-    <value>加入</value>
   </data>
   <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
     <value>新增Fast Flag</value>
@@ -796,17 +705,11 @@
   <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
     <value>Voidstrap已經在執行中</value>
   </data>
-  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
-    <value>你可以讓它看起來與眾不同，如經典，亦或者就像Roblox。</value>
-  </data>
   <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
     <value>啟動器</value>
   </data>
   <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
     <value>設置其他各種各樣的可自訂的選項。</value>
-  </data>
-  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
-    <value>自定義</value>
   </data>
   <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
     <value>必須是一個包含大小從16px到128px的多尺寸.ico文件。設定圖標時選擇“自定義”選項以使用它。</value>
@@ -831,12 +734,6 @@
   </data>
   <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
     <value>圖標</value>
-  </data>
-  <data name="Menu.Appearance.Preview" xml:space="preserve">
-    <value>預覽</value>
-  </data>
-  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
-    <value>選擇主題外觀，深色主題不可以套用在經典/Vista主題上。</value>
   </data>
   <data name="Menu.Appearance.Style.Title" xml:space="preserve">
     <value>外貌</value>
@@ -865,9 +762,6 @@
   <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
     <value>強制重新安裝Roblox</value>
   </data>
-  <data name="Menu.Behaviour.Title" xml:space="preserve">
-    <value>啟動器</value>
-  </data>
   <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
     <value>增加</value>
   </data>
@@ -876,13 +770,6 @@
   </data>
   <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
     <value>返回</value>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
-    <value>錯誤地使用此功能會導致不穩定/意料之外的事情發生。</value>
-    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
-    <value>小心使用。</value>
   </data>
   <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
     <value>有些你嘗試去導入的flags已經設置了值。請問你要不要用你導入的值來覆蓋目前的值？
@@ -894,14 +781,8 @@
   <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
     <value>刪除所選擇的内容</value>
   </data>
-  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
-    <value>管理您的FastFlag，雙擊一個欄位來編輯。</value>
-  </data>
   <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
     <value>導出 JSON</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
-    <value>您所輸入'{0}'的條目無效，名字中只能包含字母，數字和下劃綫。</value>
   </data>
   <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
     <value>您所輸入的JSON無效，請仔細檢查它並再試一次。
@@ -910,25 +791,14 @@
 {0}</value>
     <comment>{0} is an exception message</comment>
   </data>
-  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
-    <value>您所輸入'{0}'的條目無效，名字必須以 "FFlag"，"DFInt"，等作開頭。</value>
-  </data>
   <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
     <value>已複製到剪貼板。</value>
-  </data>
-  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
-    <value>您似乎正在導入一個非常龐大的配置表。您應該只導入您完全理解的配置表。請不要盲目地貼上他人製作的配置表。如果繼續，很可能會導致穩定性問題，並且可能會遇到意外的變化。
-
-您確定要繼續嗎？</value>
   </data>
   <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
     <value>搜尋</value>
   </data>
   <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
     <value>顯示預設的Flags</value>
-  </data>
-  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
-    <value>Fast Flag 編輯器</value>
   </data>
   <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
     <value>返回上一步</value>
@@ -947,46 +817,11 @@
   <data name="Menu.FastFlags.Description" xml:space="preserve">
     <value>控制Roblox引擎的特定參數和功能的設定。</value>
   </data>
-  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
-    <value>管理您的Fast Flags；請小心使用。</value>
-    <comment>Title is Menu.FastFlagEditor.Title</comment>
-  </data>
-  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
-    <value>了解更多有關Fast Flags的資訊，了解這些預設的功能以及如何使用它們。</value>
-    <comment>Title is Common.Help</comment>
-  </data>
-  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
-    <value>預設已啟用透過 Alt+Enter 進入的 Direct3D 獨佔全螢幕。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.EscapeMenuVersion.Title" xml:space="preserve">
-    <value>首選的ESC選單版本</value>
-  </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
     <value>Roblox會根據顯示縮放來降低渲染品質；啟用此選項將禁用此功能。</value>
   </data>
   <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
     <value>透過顯示縮放來保持渲染質量</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Description" xml:space="preserve">
-    <value>如果您想使用Roblox原本就有的幀率解鎖器，將數字設置為0以使用默認設置。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FPSLimit.Title" xml:space="preserve">
-    <value>幀數（FPS）上限</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Description" xml:space="preserve">
-    <value>使用[鍵盤快捷鍵]({0})切換。請輸入你所在群組的 ID。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.HideGuis.Title" xml:space="preserve">
-    <value>啟用隱藏介面功能</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Description" xml:space="preserve">
-    <value>此選擇會強制在全部遊戲使用。[小心，這可能會造成遊戲內的照明問題！]({0})</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.LightingTechnology.Title" xml:space="preserve">
-    <value>首選的照明技術</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
-    <value>渲染模式</value>
   </data>
   <data name="Menu.FastFlags.Title" xml:space="preserve">
     <value>引擎設定</value>
@@ -1095,21 +930,6 @@
     <value>查看關於如何管理和創造模組的資訊。</value>
     <comment>Title is Common.Help</comment>
   </data>
-  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
-    <value>選擇字體...</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
-    <value>字體大小可在 “引擎設定” 中進行調整。</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
-    <value>你選擇的文件不是一個有效的字體文件。</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
-    <value>移除已套用的字體</value>
-  </data>
-  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
-    <value>使用自訂字體</value>
-  </data>
   <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
     <value>在這管理Roblox自訂模組。</value>
   </data>
@@ -1189,26 +1009,11 @@
   <data name="Menu.Appearance.Language.AutoTranslateLanguage.Description" xml:space="preserve">
     <value>將整個 Voidstrap 介面翻譯成任何語言。優先使用內建翻譯，其餘文字即時翻譯。</value>
   </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate" xml:space="preserve">
-    <value>自動翻譯 Discord RPC</value>
-  </data>
-  <data name="Menu.Appearance.Language.RpcAutoTranslate.Description" xml:space="preserve">
-    <value>自動將 Discord Rich Presence 文字翻譯成所選語言。</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
-    <value>允許使用Roblox官方不支援的語言</value>
-  </data>
-  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
-    <value>只適用於從Roblox網站啟動的遊戲。</value>
-  </data>
   <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
     <value>2023（V4 + 最新UI）</value>
   </data>
   <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
     <value>渲染和畫質</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
-    <value>使用者介面與布局</value>
   </data>
   <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
     <value>允許Voidstrap管理Fast Flags</value>
@@ -1218,15 +1023,6 @@
   </data>
   <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
     <value>反鋸齒等級（MSAA）</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisablePostFX.Title" xml:space="preserve">
-    <value>禁用後期處理效果</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Title" xml:space="preserve">
-    <value>關閉視窗標題列</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
-    <value>阻止在滑鼠移上頂部的時候出現標題列。</value>
   </data>
   <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
     <value>紋理品質</value>
@@ -1243,41 +1039,12 @@
   <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
     <value>等級 3（最高）</value>
   </data>
-  <data name="Menu.FastFlags.Presets.DisablePlayerShadows.Title" xml:space="preserve">
-    <value>關閉玩家陰影</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Title" xml:space="preserve">
-    <value>字體大小</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FontPadding.Description" xml:space="preserve">
-    <value>預設值為1。如果使用自訂字體，可進行調整。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableTerrainTextures.Title" xml:space="preserve">
-    <value>關閉地形材質</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DisableGrass.Title" xml:space="preserve">
-    <value>停用草地動畫</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
-    <value>Voidstrap無法下載Roblox</value>
-  </data>
-  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
-    <value>目前無法下載Roblox。請閱讀此說明頁面以獲取更多資訊：{0}</value>
-    <comment>{0} is a URL</comment>
-  </data>
   <data name="Common.ImportFromFile" xml:space="preserve">
     <value>從文件匯入</value>
   </data>
   <data name="FileTypes.JSONFiles" xml:space="preserve">
     <value>JSON 文件</value>
     <comment>Allows selection of JSON, TXT, and Markdown files (*.json;*.txt;*.md)</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
-    <value>'{0}'的條目無效；內容必須是布林值 ('True' 或 'False')</value>
-    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
-    <value>'{0}'的條目無效；內容必須是數字</value>
   </data>
   <data name="Logger.NoWriteMode" xml:space="preserve">
     <value>這次啟動的日誌文件沒有被寫入因為Voidstrap未能寫入至在'{0}'的文件夾</value>
@@ -1290,9 +1057,6 @@
   </data>
   <data name="Common.SystemDefault" xml:space="preserve">
     <value>系統預設</value>
-  </data>
-  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
-    <value>'{0}' 的條件無效，因為位置過濾器的條件格式不正確。</value>
   </data>
   <data name="Installer.Title" xml:space="preserve">
     <value>Voidstrap 安裝程式</value>
@@ -1318,12 +1082,6 @@
 
 安裝過程快速又簡單，安裝後你可以設定 Voidstrap 的任何選項。</value>
     <comment>{0} and {1} are URLs</comment>
-  </data>
-  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
-    <value>請點擊 “下一步” 以繼續。</value>
-  </data>
-  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
-    <value>您正在嘗試安裝 Voidstrap 的 {0} 版本，但是最新版本是 {1} 。您想下載嗎？</value>
   </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>選擇安裝位置</value>
@@ -1384,18 +1142,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
     <value>啟動 Roblox</value>
   </data>
-  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
-    <value>更改設定</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
-    <value>遇到問題了嗎？</value>
-  </data>
-  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
-    <value>查看 Wiki 以獲取幫助</value>
-  </data>
-  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
-    <value>您目前未安裝 WebView2 執行階段。某些 Roblox 功能（例如桌面應用程式）在沒有它的情況下將無法正常運行。您想現在下載 WebView2 嗎？</value>
-  </data>
   <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
     <value>Voidstrap 無法為桌面和開始功能表創建捷徑。請稍後通過設置創建捷徑。</value>
   </data>
@@ -1404,9 +1150,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
 
 如果沒有，請向此分支的維護者報告此異常。請勿在 Voidstrap 的 GitHub 上開 Issues，因為這是一個非官方的版本。</value>
     <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
-  </data>
-  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
-    <value>這些是調出多選啟動菜單的一般快捷鍵。特定功能的快捷鍵可以在設定中稍後創建。</value>
   </data>
   <data name="Menu.Shortcuts.Description" xml:space="preserve">
     <value>設定 Voidstrap 的快速啟動方式。</value>
@@ -1448,9 +1191,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="About.Translators.Title" xml:space="preserve">
     <value>翻譯人員</value>
   </data>
-  <data name="Menu.UnsavedChanges" xml:space="preserve">
-    <value>您有未儲存的變更。確定要在不儲存的情況下關閉嗎？</value>
-  </data>
   <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
     <value>您啟動的 Voidstrap 版本比當前已安裝的版本舊。
 可能會發生問題，並且您的設定可能會被更改，請建議重新安裝。
@@ -1458,14 +1198,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
     <value>Roblox 啟動失敗。</value>
-  </data>
-  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
-    <value>Roblox 已崩潰。</value>
-  </data>
-  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
-    <value>要了解出現此問題的可能原因及解決方法，請閱讀[這篇說明文章]({0})。
-
-請檢查 Roblox 能否透過[原版啟動器]({1})執行。如果不能，這就不是 Voidstrap 的問題。如果可以，請參閱說明文章。</value>
   </data>
   <data name="Common.NetworkError" xml:space="preserve">
     <value>由於網絡錯誤，無法載入數據。</value>
@@ -1476,39 +1208,17 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="About.Supporters.Title" xml:space="preserve">
     <value>贊助者</value>
   </data>
-  <data name="About.Supporters.Description" xml:space="preserve">
-    <value>這些是使用 Ko-fi 來支持 Voidstrap 的贊助者們；在此由衷感謝每一個協助 Voidstrap 發展的贊助者們！
-（在此處的人都按其總捐款額來排名）</value>
-  </data>
-  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
-    <value>無法載入您的設置 。它們已被重設為默認設置。</value>
-  </data>
-  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
-    <value>無法載入您的 Flast Flags 。它們已被重設為默認設置。</value>
-  </data>
   <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
     <value>遊戲歷史</value>
   </data>
   <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
     <value>重新加入</value>
   </data>
-  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
-    <value>由於載入遊戲資訊時發生錯誤，您當前的遊戲將不會在您的 Discord 活動狀態上顯示。</value>
-  </data>
   <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
     <value>遊戲歷史僅在您當前的 Roblox 工作階段中記錄下來。當您離開遊戲或在遊戲中傳送時，您所遊玩的遊戲將出現在這裡。並非所有伺服器都可以重新加入。</value>
   </data>
-  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
-    <value>無法查詢伺服器位置。您可能加入遊戲的速度太快了。</value>
-  </data>
   <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
     <value>請稍後再試。</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
-    <value>此次啟動將不會檢查 Roblox 更新，對模組的更改將不會被套用。</value>
-  </data>
-  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
-    <value>因為 Roblox 需要安裝或更新，Voidstrap 無法繼續執行。</value>
   </data>
   <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
     <value>Voidstrap 之前已安裝到此位置並且仍然存在，但安裝程式無法覆蓋舊的可執行文件。
@@ -1551,24 +1261,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Dialog.RegistryWriteError" xml:space="preserve">
     <value>Voidstrap 無法寫入進 Windows 登錄檔。可能是防毒軟體干擾並導致問題。請檢查是否有任何會限制 Voidstrap 操作的應用程式。</value>
   </data>
-  <data name="About.Supporters.Monthly" xml:space="preserve">
-    <value>每月</value>
-  </data>
-  <data name="About.Supporters.OneOff" xml:space="preserve">
-    <value>一次性</value>
-  </data>
-  <data name="Menu.Voidstrap.Description" xml:space="preserve">
-    <value>調整 Voidstrap 自身行為相關的選項。</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Title" xml:space="preserve">
-    <value>允許 Voidstrap 對數據進行分析</value>
-  </data>
-  <data name="Menu.Voidstrap.Analytics.Description" xml:space="preserve">
-    <value>這是匿名的，絕對沒有像政府一樣幹走您的個人資料。我們收集的內容和其原因，請參考我們的[隱私政策]({0})。</value>
-  </data>
-  <data name="Common.Analytics" xml:space="preserve">
-    <value>數據分析</value>
-  </data>
   <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
     <value>將所有設定重設為預設值</value>
   </data>
@@ -1593,41 +1285,15 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
     <value>安裝</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
-  <data name="LaunchMenu.Donate" xml:space="preserve">
-    <value>加入我們的 Discord 伺服器</value>
-    <comment>Call-to-action button</comment>
-  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>圖示</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
-  </data>
-  <data name="Menu_FlagProfiles_Title" xml:space="preserve">
-    <value>Fast Flag 備份</value>
-  </data>
-  <data name="Menu_FlagProfiles_Description" xml:space="preserve">
-    <value>儲存與載入 Fast Flag 備份。</value>
-  </data>
-  <data name="Common_FastFlags" xml:space="preserve">
-    <value>Fast Flag 編輯器</value>
-  </data>
-  <data name="Menu_FastFlagProfiles_Save" xml:space="preserve">
-    <value>儲存目前的 flags</value>
-  </data>
-  <data name="Menu.FastFlagEditor.ProfilesDescription" xml:space="preserve">
-    <value>FFlag 備份</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>載入</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>正在取消 Roblox 升級。</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Title" xml:space="preserve">
-    <value>Bloxshade 支援</value>
-  </data>
-  <data name="Menu.Behaviour.RenameToEurotrucks.Description" xml:space="preserve">
-    <value>為獲得最佳效能，需要支援的顯示卡。
-此功能對於著色器正常運作至關重要。</value>
   </data>
   <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
     <value>頻道</value>
@@ -1641,12 +1307,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>自訂</value>
   </data>
-  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
-    <value>Voidstrap 目前無法更新 Roblox；因為當前 Roblox 的文件被其他佔用。
-
-請關閉任何可能正在使用 Roblox 程式文件的應用程式，然後重新啟動 Voidstrap。</value>
-    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
-  </data>
   <data name="FileTypes.ZipArchive" xml:space="preserve">
     <value>Zip 壓縮檔</value>
     <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
@@ -1655,175 +1315,20 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
     <value>導出</value>
     <comment>Currently used under the "Voidstrap" settings tab for the button to export diagnostic data</comment>
   </data>
-  <data name="Menu.Voidstrap.ExportData.Title" xml:space="preserve">
-    <value>匯出診斷資料</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.Description" xml:space="preserve">
-    <value>收集可在線上傳以排查您遇到的問題的資訊。</value>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportConfig" xml:space="preserve">
-    <value>Voidstrap 設定</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Menu.Voidstrap.ExportData.ExportLogs" xml:space="preserve">
-    <value>所有 Voidstrap 日誌</value>
-    <comment>Label that appears next to a checkbox</comment>
-  </data>
-  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
-    <value>可能有東西正在阻止 Voidstrap 去連接網路。</value>
-  </data>
-  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
-    <value>連接超時。這可能是因為較差的網路或被防火牆阻止連線。</value>
-  </data>
   <data name="Menu.Channel.Description" xml:space="preserve">
     <value>變更 Roblox 和 Voidstrap 的部署與安裝設定。</value>
-  </data>
-  <data name="Common.Channel" xml:space="preserve">
-    <value>頻道</value>
-  </data>
-  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
-    <value>選擇部署頻道。如果不清楚用途，請勿變更。</value>
   </data>
   <data name="Common.Version" xml:space="preserve">
     <value>版本</value>
   </data>
-  <data name="Menu.Channel.RobloxUpgrades" xml:space="preserve">
-    <value>更新 Roblox</value>
-  </data>
-  <data name="Menu.Channel.RobloxUpgrades.Description" xml:space="preserve">
-    <value>停用後，Roblox 客戶端不會升級到新版本。</value>
-  </data>
   <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
     <value>下載中</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
-    <value>Bootstrapper 下載狀態</value>
-  </data>
-  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
-    <value>變更下載字串。{0} 是套件名稱，{1} 是已下載套件大小，{2} 是套件的總大小。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Title" xml:space="preserve">
-    <value>停用 Roblox 遙測</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry.Description" xml:space="preserve">
-    <value>注意：這只會停用部分 Roblox 遙測。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Title" xml:space="preserve">
-    <value>預載</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload.Description" xml:space="preserve">
-    <value>預載大多數材質與字體（警告：可能會增加載入時間！）</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Title" xml:space="preserve">
-    <value>分層服裝</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered.Description" xml:space="preserve">
-    <value>防止分層服裝在其他玩家頭像上渲染。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Title" xml:space="preserve">
-    <value>深色模式</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode.Description" xml:space="preserve">
-    <value>啟用 Roblox 搶先體驗的 DarkMode</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Telemetry" xml:space="preserve">
-    <value>遙測</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.DarkMode" xml:space="preserve">
-    <value>深色模式</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Preload" xml:space="preserve">
-    <value>預載</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Layered" xml:space="preserve">
-    <value>分層</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Description" xml:space="preserve">
-    <value>停用後，Roblox 將使用舊頂部列。</value>
-  </data>
-  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
-    <value>清除目前的 FFlags</value>
   </data>
   <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
     <value>該頻道已過時，可能不再更新。請使用其他頻道。</value>
   </data>
-  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
-    <value>您目前使用的頻道 ({0}) 已過時，似乎不再接收更新。\n
-您想切換到預設頻道 ({1}) 嗎？</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
-    <value>自動變更頻道的動作</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
-    <value>Roblox 或 Voidstrap 可能會嘗試變更您的首選頻道。</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
-    <value>自動變更</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
-    <value>永遠詢問</value>
-  </data>
-  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
-    <value>永不變更</value>
-  </data>
-  <data name="Common.Debug" xml:space="preserve">
-    <value>偵錯</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
-    <value>Roblox 選單</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
-    <value>透過自訂開關精簡 Roblox 選單</value>
-  </data>
   <data name="Common.Deployment" xml:space="preserve">
     <value>部署</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Title" xml:space="preserve">
-    <value>VR 切換</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Title" xml:space="preserve">
-    <value>意見回饋按鈕</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Title" xml:space="preserve">
-    <value>語言選擇器</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Title" xml:space="preserve">
-    <value>震動按鈕</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Title" xml:space="preserve">
-    <value>幀率上限</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Title" xml:space="preserve">
-    <value>聊天翻譯</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.VRToggle.Description" xml:space="preserve">
-    <value>允許停用 VR 模式切換。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.SoothsayerCheck.Description" xml:space="preserve">
-    <value>隱藏用於提交翻譯品質回饋的按鈕。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Haptics.Description" xml:space="preserve">
-    <value>停用觸覺回饋功能，例如控制器振動。</value>
-  </data>
-  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
-    <value>Roblox 正在嘗試將您的頻道設定為 {0}，但您目前的首選頻道是 {1}。
-
-您想將首選頻道變更為 {0} 嗎？</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.Framerate.Description" xml:space="preserve">
-    <value>從選單中移除 FPS 預設。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.LanguageSelector.Description" xml:space="preserve">
-    <value>允許玩家停用介面翻譯。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.IngameMenu.ChatTranslation.Description" xml:space="preserve">
-    <value>停用聊天訊息的自動翻譯。</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Title" xml:space="preserve">
-    <value>Flag 狀態</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.FlagState.Description" xml:space="preserve">
-    <value>在執行時顯示指定 flag 的值。每個 flag 用逗號分隔。</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>玩家日誌</value>
@@ -1843,20 +1348,8 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Common.Time" xml:space="preserve">
     <value>時間</value>
   </data>
-  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
-    <value>版本雜湊</value>
-  </data>
-  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
-    <value>強制 Voidstrap 從特定雜湊下載版本。如不了解請勿更改。</value>
-  </data>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>儲存並啟動</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Title" xml:space="preserve">
-    <value>Ping 詳細</value>
-  </data>
-  <data name="Menu.FastFlags.Presets.PingBreakdown.Description" xml:space="preserve">
-    <value>向 Roblox 控制台發送詳細 ping 資訊。</value>
   </data>
   <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
     <value>由於缺少客戶端，啟動失敗。
@@ -1865,26 +1358,8 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>玩家日誌</value>
   </data>
-  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
-    <value>指定的頻道不存在或為私人</value>
-  </data>
-  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
-    <value>您目前使用的頻道 ({0}) 現已被限制公開使用。您現在將在預設頻道 ({1}) 上。</value>
-  </data>
-  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
-    <value>正在取得最新部署資訊，請稍候...</value>
-  </data>
   <data name="Common.Message" xml:space="preserve">
     <value>訊息</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Title" xml:space="preserve">
-    <value>訊息日誌</value>
-  </data>
-  <data name="ContextMenu.MessageLogs.Description" xml:space="preserve">
-    <value>顯示玩家最近發送的訊息。</value>
-  </data>
-  <data name="Menu.Behaviour.AnselBanner" xml:space="preserve">
-    <value>著色器需要 Bloxshade 支援。</value>
   </data>
   <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
     <value>感謝您將 Bloxshade 與 Voidstrap 一起使用</value>
@@ -1913,12 +1388,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Menu.News.LatestUpdates" xml:space="preserve">
     <value>最新更新與公告</value>
   </data>
-  <data name="Menu.News.Loading" xml:space="preserve">
-    <value>正在載入新聞...</value>
-  </data>
-  <data name="Menu.News.DialogTitle" xml:space="preserve">
-    <value>新聞詳情</value>
-  </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>設定 Voidstrap 用來啟動 Roblox 的 Linux 執行環境。Sober 執行玩家用戶端，Vinegar 執行 Studio。Voidstrap 只會變更你明確覆寫的選項。</value>
   </data>
@@ -1930,12 +1399,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Menu.Sober.Disabled" xml:space="preserve">
     <value>已停用</value>
-  </data>
-  <data name="Menu.Sober.DefaultNotice" xml:space="preserve">
-    <value>使用 Sober 預設值時由 Sober 控制該設定。移除覆寫會還原 Voidstrap 備份的值。</value>
-  </data>
-  <data name="Menu.Sober.RuntimeNotice" xml:space="preserve">
-    <value>請先完成 Sober 的首次執行再設定覆寫，並在變更前關閉 Sober。儲存的變更會在下次啟動 Sober 時生效。</value>
   </data>
   <data name="Menu.Sober.Group.Session" xml:space="preserve">
     <value>工作階段與活動</value>
@@ -1957,15 +1420,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Menu.Sober.CloseOnLeave.Description" xml:space="preserve">
     <value>離開體驗後關閉 Sober。</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Description" xml:space="preserve">
-    <value>允許 Sober 透過 Discord Rich Presence 顯示遊戲活動。</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Title" xml:space="preserve">
-    <value>Discord 加入按鈕</value>
-  </data>
-  <data name="Menu.Sober.DiscordJoin.Description" xml:space="preserve">
-    <value>允許 Sober 在 Discord Rich Presence 中加入加入按鈕。</value>
   </data>
   <data name="Menu.Sober.GameMode.Title" xml:space="preserve">
     <value>GameMode 整合</value>
@@ -1999,12 +1453,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Menu.Sober.GraphicsMode.Performance" xml:space="preserve">
     <value>效能</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Title" xml:space="preserve">
-    <value>伺服器位置指示器</value>
-  </data>
-  <data name="Menu.Sober.ServerLocation.Description" xml:space="preserve">
-    <value>遊玩時顯示 Sober 的伺服器位置指示器。</value>
   </data>
   <data name="Menu.Sober.TouchMode.Title" xml:space="preserve">
     <value>觸控模式</value>
@@ -2087,9 +1535,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
     <value>移除背景</value>
   </data>
-  <data name="Installer.Appearance.Theme.Description" xml:space="preserve">
-    <value>選擇所有 Voidstrap 視窗使用的主題。</value>
-  </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>自訂</value>
   </data>
@@ -2163,9 +1608,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Mtu.Restore" xml:space="preserve">
     <value>還原</value>
   </data>
-  <data name="Mtu.Refresh" xml:space="preserve">
-    <value>重新整理</value>
-  </data>
   <data name="Mtu.Loading" xml:space="preserve">
     <value>正在讀取 Windows 網路介面卡...</value>
   </data>
@@ -2222,9 +1664,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Menu.Shortcuts.InvalidName" xml:space="preserve">
     <value>請使用不含斜線或保留檔名的有效捷徑名稱。</value>
-  </data>
-  <data name="Menu.Shortcuts.NameExists" xml:space="preserve">
-    <value>已有同名的捷徑。請選擇其他名稱。</value>
   </data>
   <data name="Menu.Shortcuts.ChooseIcon" xml:space="preserve">
     <value>選擇捷徑圖示</value>
@@ -2646,9 +2085,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="FlagSearch.Message15" xml:space="preserve">
     <value>Flag 輸入太大</value>
   </data>
-  <data name="FlagSearch.Message16" xml:space="preserve">
-    <value>已將 {flags.Count} 個 Flag 匯出到 {dialog.FileName}</value>
-  </data>
   <data name="FlagSearch.Message17" xml:space="preserve">
     <value>匯出完成</value>
   </data>
@@ -2741,12 +2177,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="ContextMenu.GameHistory.StatusUnknown" xml:space="preserve">
     <value>未知</value>
   </data>
-  <data name="ContextMenu.GameHistory.Online" xml:space="preserve">
-    <value>線上</value>
-  </data>
-  <data name="ContextMenu.GameHistory.Offline" xml:space="preserve">
-    <value>離線</value>
-  </data>
   <data name="ContextMenu.GameHistory.CheckedAt" xml:space="preserve">
     <value>檢查時間：{0}</value>
   </data>
@@ -2803,9 +2233,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Shortcuts.SubplaceDescription" xml:space="preserve">
     <value>尋找此體驗中的其他地點。</value>
-  </data>
-  <data name="Shortcuts.LoadSubplaces" xml:space="preserve">
-    <value>載入子地點</value>
   </data>
   <data name="Shortcuts.SubplaceAccess" xml:space="preserve">
     <value>創作者必須允許直接加入。部分子地點需要在遊戲內傳送。</value>
@@ -3036,12 +2463,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Appearance.Backdrop.UnderPage" xml:space="preserve">
     <value>頁面下方</value>
   </data>
-  <data name="Menu.MacVirtualDisplay.Title" xml:space="preserve">
-    <value>240 Hz 虛擬顯示器</value>
-  </data>
-  <data name="Menu.MacVirtualDisplay.Description" xml:space="preserve">
-    <value>Roblox 執行時鏡像主螢幕，並在 Roblox 關閉時還原。實體螢幕保持其自身的更新率上限。</value>
-  </data>
   <data name="Menu.Appearance.Language.NativeStatus" xml:space="preserve">
     <value>原始語言</value>
   </data>
@@ -3083,15 +2504,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Main.Forward" xml:space="preserve">
     <value>下一頁</value>
-  </data>
-  <data name="Ui.Main.TabHome" xml:space="preserve">
-    <value>首頁</value>
-  </data>
-  <data name="Ui.Main.TabLibrary" xml:space="preserve">
-    <value>收藏庫</value>
-  </data>
-  <data name="Ui.Main.TabNews" xml:space="preserve">
-    <value>新聞</value>
   </data>
   <data name="Ui.Main.CheckForUpdates" xml:space="preserve">
     <value>檢查更新</value>
@@ -3209,9 +2621,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Main.ChooseRobloxVersionHint" xml:space="preserve">
     <value>選擇「儲存並啟動」要啟動的項目。</value>
-  </data>
-  <data name="Ui.Main.SearchHint" xml:space="preserve">
-    <value>跳至任何頁面或設定。</value>
   </data>
   <data name="Ui.Main.SearchTitle" xml:space="preserve">
     <value>搜尋頁面和設定</value>
@@ -3642,9 +3051,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Mods.LoadMore" xml:space="preserve">
     <value>載入更多</value>
   </data>
-  <data name="Ui.Mods.BackToModPacks" xml:space="preserve">
-    <value>返回模組包</value>
-  </data>
   <data name="Ui.Mods.By" xml:space="preserve">
     <value>   作者 </value>
   </data>
@@ -3656,9 +3062,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Mods.ApplyToMyMods" xml:space="preserve">
     <value>套用到我的模組</value>
-  </data>
-  <data name="Ui.Mods.ApplyForVoidstrap" xml:space="preserve">
-    <value>為 Voidstrap 套用</value>
   </data>
   <data name="Ui.Mods.ApplyForFleasion" xml:space="preserve">
     <value>為 Fleasion 套用</value>
@@ -3681,14 +3084,8 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Mods.MyMods" xml:space="preserve">
     <value>我的模組</value>
   </data>
-  <data name="Ui.Mods.AddAMod" xml:space="preserve">
-    <value>新增模組</value>
-  </data>
   <data name="Ui.Mods.RefreshTheList" xml:space="preserve">
     <value>重新整理清單</value>
-  </data>
-  <data name="Ui.Mods.OpenTheModLibraryFolder" xml:space="preserve">
-    <value>開啟模組庫資料夾</value>
   </data>
   <data name="Ui.Mods.SearchMods" xml:space="preserve">
     <value>搜尋模組...</value>
@@ -3696,23 +3093,14 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Mods.AddMod" xml:space="preserve">
     <value>新增模組</value>
   </data>
-  <data name="Ui.Mods.MoreModActions" xml:space="preserve">
-    <value>更多模組動作</value>
-  </data>
   <data name="Ui.Mods.OpenLibrary" xml:space="preserve">
     <value>開啟模組庫</value>
-  </data>
-  <data name="Ui.Mods.Or" xml:space="preserve">
-    <value>或</value>
   </data>
   <data name="Ui.Mods.DragModToChangeApplyOrder" xml:space="preserve">
     <value>拖曳模組以變更套用順序</value>
   </data>
   <data name="Ui.Mods.EnableOrDisableThisMod" xml:space="preserve">
     <value>啟用或停用此模組</value>
-  </data>
-  <data name="Ui.Mods.Id" xml:space="preserve">
-    <value>   ID: </value>
   </data>
   <data name="Ui.Mods.ViewThisModPack" xml:space="preserve">
     <value>檢視此模組包</value>
@@ -3768,9 +3156,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Mods.Display" xml:space="preserve">
     <value>顯示</value>
   </data>
-  <data name="Ui.Mods.ScreenColor" xml:space="preserve">
-    <value>畫面色彩</value>
-  </data>
   <data name="Ui.Mods.Saturation" xml:space="preserve">
     <value>飽和度</value>
   </data>
@@ -3785,9 +3170,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Mods.NegativeIsCoolerPositiveIsWarmer" xml:space="preserve">
     <value>負值較冷，正值較暖。</value>
-  </data>
-  <data name="Ui.Mods.SmoothingAndFrames" xml:space="preserve">
-    <value>平滑與影格</value>
   </data>
   <data name="Ui.Mods.AntiAliasing" xml:space="preserve">
     <value>反鋸齒</value>
@@ -3828,15 +3210,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Mods.RecolorsTheScreenSoColorsAre" xml:space="preserve">
     <value>重新調整畫面色彩，讓顏色更容易分辨</value>
   </data>
-  <data name="Ui.Mods.ProtanopiaRedGreen" xml:space="preserve">
-    <value>紅色盲 (紅/綠)</value>
-  </data>
-  <data name="Ui.Mods.DeuteranopiaRedGreen" xml:space="preserve">
-    <value>綠色盲 (紅/綠)</value>
-  </data>
-  <data name="Ui.Mods.TritanopiaBlueYellow" xml:space="preserve">
-    <value>藍色盲 (藍/黃)</value>
-  </data>
   <data name="Ui.Mods.Strength" xml:space="preserve">
     <value>強度</value>
   </data>
@@ -3845,9 +3218,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Mods.ShowsWhatColorBlindPeopleSee" xml:space="preserve">
     <value>顯示色盲者看到的樣子，而不是進行校正。</value>
-  </data>
-  <data name="Ui.Mods.InGameTools" xml:space="preserve">
-    <value>遊戲內工具</value>
   </data>
   <data name="Ui.Mods.Clock" xml:space="preserve">
     <value>時鐘</value>
@@ -4179,12 +3549,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Bootstrapper.Clean" xml:space="preserve">
     <value>清理</value>
   </data>
-  <data name="Ui.Bootstrapper.ResourceControls" xml:space="preserve">
-    <value>資源控制</value>
-  </data>
-  <data name="Ui.Bootstrapper.SafeSchedulingAndMemoryControlsFor" xml:space="preserve">
-    <value>為 Roblox 提供安全的排程和記憶體控制</value>
-  </data>
   <data name="Ui.Bootstrapper.RobloxCPULimit" xml:space="preserve">
     <value>Roblox CPU 限制</value>
   </data>
@@ -4196,12 +3560,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Bootstrapper.PrioritizeRobloxWhileFocused" xml:space="preserve">
     <value>優先處理在焦點上的 Roblox</value>
-  </data>
-  <data name="Ui.Bootstrapper.BackgroundResourceUse" xml:space="preserve">
-    <value>背景資源使用</value>
-  </data>
-  <data name="Ui.Bootstrapper.KeepRobloxAndVoidstrapLighterWhen" xml:space="preserve">
-    <value>在 Roblox 和 Voidstrap 未使用時減輕負擔</value>
   </data>
   <data name="Ui.Bootstrapper.ReduceResourcesWhenRobloxIsUnfocused" xml:space="preserve">
     <value>Roblox 失去焦點時減少資源</value>
@@ -4322,12 +3680,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Bootstrapper.HowTheRobloxGameWindowFills" xml:space="preserve">
     <value>Roblox 遊戲視窗如何填滿螢幕</value>
-  </data>
-  <data name="Ui.Bootstrapper.OverlaysAreHiddenInExclusiveFullscreen" xml:space="preserve">
-    <value>獨佔全螢幕時會隱藏疊加層</value>
-  </data>
-  <data name="Ui.Bootstrapper.YourWindowsMouseCursorAndEvery" xml:space="preserve">
-    <value>你的 Windows 滑鼠游標和所有疊加層都會隱藏</value>
   </data>
   <data name="Ui.Bootstrapper.NeedsXWaylandOnLinux" xml:space="preserve">
     <value>Linux 上需要 XWayland</value>
@@ -4500,12 +3852,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Integrations.AddToSteam" xml:space="preserve">
     <value>加入 Steam</value>
   </data>
-  <data name="Ui.Integrations.AccountSwitcher" xml:space="preserve">
-    <value>帳號切換器</value>
-  </data>
-  <data name="Ui.Integrations.CreateBackUpAndSwitchRoblox" xml:space="preserve">
-    <value>建立、備份和切換 Roblox 帳號。</value>
-  </data>
   <data name="Ui.Integrations.ViewGamesYouRecentlyPlayed" xml:space="preserve">
     <value>檢視你最近玩過的遊戲。</value>
   </data>
@@ -4556,9 +3902,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Channel.JoiningAGameFromYourBrowser" xml:space="preserve">
     <value>從瀏覽器加入遊戲會直接開啟 Roblox，從 Voidstrap 啟動時會在 Roblox 啟動後關閉 Voidstrap。疊加層和其他所有遊戲內 Voidstrap 功能將停止運作。</value>
-  </data>
-  <data name="Ui.Channel.DisplayAndResolution" xml:space="preserve">
-    <value>顯示器和解析度</value>
   </data>
   <data name="Ui.Channel.Identify" xml:space="preserve">
     <value>識別</value>
@@ -4947,9 +4290,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Gbs.RestoreAllPreferencesToDefault" xml:space="preserve">
     <value>將所有偏好設定還原為預設值。</value>
   </data>
-  <data name="Ui.Gbs.SettingsFile" xml:space="preserve">
-    <value>設定檔</value>
-  </data>
   <data name="Ui.Gbs.LockSettingsFile" xml:space="preserve">
     <value>鎖定設定檔</value>
   </data>
@@ -5114,30 +4454,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Home.LatestRobloxNews" xml:space="preserve">
     <value>最新 Roblox 新聞</value>
-  </data>
-  <data name="Ui.Home.SeeEveryRobloxAnnouncement" xml:space="preserve">
-    <value>查看所有 Roblox 公告</value>
-  </data>
-  <data name="Ui.Home.ExploreAllNews" xml:space="preserve">
-    <value>瀏覽所有新聞</value>
-  </data>
-  <data name="Ui.Home.NewOnTheCatalog" xml:space="preserve">
-    <value>目錄新品</value>
-  </data>
-  <data name="Ui.Home.SeeEveryNewItemOnThe" xml:space="preserve">
-    <value>查看 Roblox 目錄中的所有新物品</value>
-  </data>
-  <data name="Ui.Home.SeeMore" xml:space="preserve">
-    <value>查看更多</value>
-  </data>
-  <data name="Ui.Home.LoadingNewCatalogItems" xml:space="preserve">
-    <value>正在載入目錄新品...</value>
-  </data>
-  <data name="Ui.Home.NoNewCatalogItemsRightNow" xml:space="preserve">
-    <value>目前沒有新的目錄物品。</value>
-  </data>
-  <data name="Ui.Home.Limited" xml:space="preserve">
-    <value>限量</value>
   </data>
   <data name="Ui.Home.ContinuePlaying" xml:space="preserve">
     <value>繼續遊玩</value>
@@ -5352,48 +4668,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Session.Place" xml:space="preserve">
     <value>地點</value>
   </data>
-  <data name="Ui.Session.RobloxAccountSwitcher" xml:space="preserve">
-    <value>Roblox 帳號切換器</value>
-  </data>
-  <data name="Ui.Session.SignedInAs" xml:space="preserve">
-    <value>登入身分</value>
-  </data>
-  <data name="Ui.Session.AddThisAccount" xml:space="preserve">
-    <value>新增此帳號</value>
-  </data>
-  <data name="Ui.Session.SignOut" xml:space="preserve">
-    <value>登出</value>
-  </data>
-  <data name="Ui.Session.SearchSavedAccountsByNameNote" xml:space="preserve">
-    <value>依名稱、備註或使用者 ID 搜尋已儲存的帳號</value>
-  </data>
-  <data name="Ui.Session.ImportByCookie" xml:space="preserve">
-    <value>透過 Cookie 匯入</value>
-  </data>
-  <data name="Ui.Session.ImportAnAccountFromItsROBLOSECURITY" xml:space="preserve">
-    <value>透過 .ROBLOSECURITY Cookie 匯入帳號</value>
-  </data>
-  <data name="Ui.Session.PasteAFullROBLOSECURITYValueOnly" xml:space="preserve">
-    <value>貼上完整的 .ROBLOSECURITY 值。只貼上屬於你自己的 Cookie。</value>
-  </data>
-  <data name="Ui.Session.WARNINGDONOTSHARETHIS" xml:space="preserve">
-    <value>_|WARNING: DO NOT SHARE THIS...</value>
-  </data>
-  <data name="Ui.Session.CURRENT" xml:space="preserve">
-    <value>目前</value>
-  </data>
-  <data name="Ui.Session.AddANote" xml:space="preserve">
-    <value>新增備註</value>
-  </data>
-  <data name="Ui.Session.Switch" xml:space="preserve">
-    <value>切換</value>
-  </data>
-  <data name="Ui.Session.CopyUserID" xml:space="preserve">
-    <value>複製使用者 ID</value>
-  </data>
-  <data name="Ui.Session.RemoveSavedAccount" xml:space="preserve">
-    <value>移除已儲存的帳號</value>
-  </data>
   <data name="Ui.Misc.ClickToChangeThisColour" xml:space="preserve">
     <value>點擊以變更此顏色</value>
   </data>
@@ -5516,9 +4790,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Misc.OpenEditor" xml:space="preserve">
     <value>開啟編輯器</value>
-  </data>
-  <data name="Ui.Misc.EditInAnotherProgramSavingThere" xml:space="preserve">
-    <value>在其他程式中編輯。在那裡儲存會更新此視窗。</value>
   </data>
   <data name="Ui.Misc.Launcher" xml:space="preserve">
     <value>啟動器</value>
@@ -5664,17 +4935,11 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Pages.RATING" xml:space="preserve">
     <value>評分</value>
   </data>
-  <data name="Ui.Pages.Genre" xml:space="preserve">
-    <value>類型</value>
-  </data>
   <data name="Ui.Pages.MaxPlayers" xml:space="preserve">
     <value>玩家上限</value>
   </data>
   <data name="Ui.Pages.Visits" xml:space="preserve">
     <value>造訪次數</value>
-  </data>
-  <data name="Ui.Pages.Created" xml:space="preserve">
-    <value>建立時間</value>
   </data>
   <data name="Ui.Pages.Updated" xml:space="preserve">
     <value>更新時間</value>
@@ -5747,9 +5012,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Pages.LaunchAGameNowOrCreate" xml:space="preserve">
     <value>立即啟動遊戲，或建立可重複使用的桌面捷徑</value>
-  </data>
-  <data name="Ui.Pages.Destination" xml:space="preserve">
-    <value>目的地</value>
   </data>
   <data name="Ui.Pages.UseThePlaceIDFromThe" xml:space="preserve">
     <value>使用 Roblox 遊戲網址中的 place ID。</value>
@@ -5982,9 +5244,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Pages.SearchByGameNameCreatorOr" xml:space="preserve">
     <value>依遊戲名稱、創作者或 place ID 搜尋...</value>
   </data>
-  <data name="Ui.Pages.Downloads" xml:space="preserve">
-    <value>下載</value>
-  </data>
   <data name="Ui.Pages.Installed" xml:space="preserve">
     <value>已安裝</value>
   </data>
@@ -6009,9 +5268,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Pages.Addons" xml:space="preserve">
     <value>附加元件</value>
   </data>
-  <data name="Ui.Pages.FleasionOpenInExtensions" xml:space="preserve">
-    <value>Fleasion，在擴充功能中開啟</value>
-  </data>
   <data name="Ui.Pages.RiShadeOpenInExtensions" xml:space="preserve">
     <value>RiShade，在擴充功能中開啟</value>
   </data>
@@ -6029,33 +5285,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Pages.VerifyFiles" xml:space="preserve">
     <value>驗證檔案</value>
-  </data>
-  <data name="Ui.Pages.MyPresets" xml:space="preserve">
-    <value>我的預設集</value>
-  </data>
-  <data name="Ui.Pages.ImportAPreset" xml:space="preserve">
-    <value>匯入預設集</value>
-  </data>
-  <data name="Ui.Pages.ExportThisPreset" xml:space="preserve">
-    <value>匯出此預設集</value>
-  </data>
-  <data name="Ui.Pages.ImportAReShadeIni" xml:space="preserve">
-    <value>匯入 ReShade ini</value>
-  </data>
-  <data name="Ui.Pages.DeleteTheSelectedPreset" xml:space="preserve">
-    <value>刪除所選預設集</value>
-  </data>
-  <data name="Ui.Pages.NameThisLookToSaveIt" xml:space="preserve">
-    <value>為此外觀命名以儲存</value>
-  </data>
-  <data name="Ui.Pages.TurnEverythingOff" xml:space="preserve">
-    <value>全部關閉</value>
-  </data>
-  <data name="Ui.Misc2.ASimpleYetAdvancedCorestrapFork" xml:space="preserve">
-    <value>一個簡單卻強大的 Corestrap 分支。</value>
-  </data>
-  <data name="Ui.Misc2.ThankYouErik" xml:space="preserve">
-    <value>謝謝你，Erik</value>
   </data>
   <data name="Ui.Misc2.MainContributors" xml:space="preserve">
     <value>主要貢獻者</value>
@@ -6276,13 +5505,7 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Misc2.Active" xml:space="preserve">
     <value>活躍</value>
   </data>
-  <data name="Ui.Misc2.ServerSize" xml:space="preserve">
-    <value>伺服器規模</value>
-  </data>
   <data name="Ui.Misc2.Chat" xml:space="preserve">
-    <value>聊天</value>
-  </data>
-  <data name="Ui.Misc2.Chats" xml:space="preserve">
     <value>聊天</value>
   </data>
   <data name="Ui.Misc2.LoadingYourChats" xml:space="preserve">
@@ -6296,9 +5519,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Misc2.NewVoidstrapUpdatesAndAnnouncementsWill" xml:space="preserve">
     <value>新的 Voidstrap 更新和公告會顯示在這裡</value>
-  </data>
-  <data name="Ui.Misc2.ReadMore" xml:space="preserve">
-    <value>閱讀更多</value>
   </data>
   <data name="Ui.Misc2.Earlier" xml:space="preserve">
     <value>更早</value>
@@ -6453,15 +5673,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Misc2.Draft" xml:space="preserve">
     <value>草稿</value>
   </data>
-  <data name="Ui.Misc2.ExtraPagesGroupedUnderMoreIn" xml:space="preserve">
-    <value>在側邊欄更多下分組的額外頁面。</value>
-  </data>
-  <data name="Ui.Misc2.EditRobloxSOwnInGame" xml:space="preserve">
-    <value>編輯 Roblox 本身的遊戲內設定。</value>
-  </data>
-  <data name="Ui.Misc2.ReadVoidstrapNewsUpdatesAndForum" xml:space="preserve">
-    <value>閱讀 Voidstrap 新聞、更新和論壇文章。</value>
-  </data>
   <data name="Ui.Misc2.ProvidesInfoOnFFlagsFeatures" xml:space="preserve">
     <value>關於 FFlags 和功能的資訊。</value>
   </data>
@@ -6482,9 +5693,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Misc2.ReleasesSourceAndIssues" xml:space="preserve">
     <value>發行版本、原始碼和問題。</value>
-  </data>
-  <data name="Ui.Misc2.ReportOnBackup" xml:space="preserve">
-    <value>在備份時回報</value>
   </data>
   <data name="Ui.Misc2.ApplyFrom" xml:space="preserve">
     <value>套用來源</value>
@@ -6521,15 +5729,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   </data>
   <data name="Ui.Misc3.DownloadCSV" xml:space="preserve">
     <value>下載 CSV</value>
-  </data>
-  <data name="Ui.Misc3.Sort" xml:space="preserve">
-    <value>排序：</value>
-  </data>
-  <data name="Ui.Misc3.Filter" xml:space="preserve">
-    <value>篩選：</value>
-  </data>
-  <data name="Ui.Misc3.Left" xml:space="preserve">
-    <value>離開：</value>
   </data>
   <data name="Ui.Misc3.SearchExperiences" xml:space="preserve">
     <value>搜尋體驗</value>
@@ -6896,9 +6095,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.OverlayStudio.LiveScreenDragTitle" xml:space="preserve">
     <value>即時螢幕拖曳模式</value>
   </data>
-  <data name="Ui.OverlayStudio.LiveScreenDragHint" xml:space="preserve">
-    <value>直接在遊戲視窗上拖動任意疊加層卡片。完成後按 Esc 或點擊完成。</value>
-  </data>
   <data name="Ui.OverlayStudio.MagneticSnap" xml:space="preserve">
     <value>磁吸對齊</value>
   </data>
@@ -6971,9 +6167,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.OverlayStudio.LayerCrosshair" xml:space="preserve">
     <value>準星</value>
   </data>
-  <data name="Ui.OverlayStudio.LayerFrameGen" xml:space="preserve">
-    <value>畫格生成 HUD</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerPanels" xml:space="preserve">
     <value>停靠列面板</value>
   </data>
@@ -7006,9 +6199,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   </data>
   <data name="Ui.OverlayStudio.DockEdge" xml:space="preserve">
     <value>停靠列螢幕邊緣</value>
-  </data>
-  <data name="Ui.OverlayStudio.DockEdgeHint" xml:space="preserve">
-    <value>選擇工作階段停靠列從遊戲視窗底部還是頂部滑出。</value>
   </data>
   <data name="Ui.OverlayStudio.BottomEdge" xml:space="preserve">
     <value>底部</value>
@@ -7052,9 +6242,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.OverlayStudio.CrosshairGap" xml:space="preserve">
     <value>中心間距</value>
   </data>
-  <data name="Ui.OverlayStudio.CrosshairColor" xml:space="preserve">
-    <value>準星顏色</value>
-  </data>
   <data name="Ui.OverlayStudio.CrosshairOffsetX" xml:space="preserve">
     <value>水平中心偏移</value>
   </data>
@@ -7063,18 +6250,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   </data>
   <data name="Ui.OverlayStudio.CenterCrosshair" xml:space="preserve">
     <value>準星重新置中</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHud" xml:space="preserve">
-    <value>顯示畫格生成 HUD</value>
-  </data>
-  <data name="Ui.OverlayStudio.EnableFrameGenHudHint" xml:space="preserve">
-    <value>在遊戲內顯示即時 FPS、生成畫格數與引擎遙測資訊。</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPos" xml:space="preserve">
-    <value>使用自訂 HUD 位置</value>
-  </data>
-  <data name="Ui.OverlayStudio.CustomFrameGenPosHint" xml:space="preserve">
-    <value>允許將畫格生成遙測資訊框放置在螢幕任意位置。</value>
   </data>
   <data name="Ui.OverlayStudio.PanelsDescription" xml:space="preserve">
     <value>管理從工作階段停靠列開啟的每個工具視窗的儲存位置與釘選狀態。</value>
@@ -7454,9 +6629,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>版本指南</value>
   </data>
-  <data name="Menu.FastFlags.Presets.Chromeui.Title" xml:space="preserve">
-    <value>Chrome使用者介面</value>
-  </data>
   <data name="Common.Studio" xml:space="preserve">
     <value>工作室</value>
   </data>
@@ -7465,9 +6637,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>清醒</value>
-  </data>
-  <data name="Menu.Sober.DiscordRpc.Title" xml:space="preserve">
-    <value>不和諧豐富的存在</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>羅布樂思 VNG</value>
@@ -7541,9 +6710,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.Keystrokes.KeyboardCustomWav" xml:space="preserve">
     <value>自訂鍵盤 WAV</value>
   </data>
-  <data name="Ui.Keystrokes.KeyboardCustomWavHint" xml:space="preserve">
-    <value>選擇用於按鍵點擊的自訂 .wav 音訊文件</value>
-  </data>
   <data name="Ui.Keystrokes.KeyboardVolume" xml:space="preserve">
     <value>鍵盤音量</value>
   </data>
@@ -7564,9 +6730,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   </data>
   <data name="Ui.Keystrokes.MouseCustomWav" xml:space="preserve">
     <value>自訂滑鼠 WAV</value>
-  </data>
-  <data name="Ui.Keystrokes.MouseCustomWavHint" xml:space="preserve">
-    <value>選擇用於滑鼠點擊的自訂 .wav 音訊文件</value>
   </data>
   <data name="Ui.Keystrokes.MouseVolume" xml:space="preserve">
     <value>滑鼠音量</value>
@@ -7601,12 +6764,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.Keystrokes.ThemeCreatorDescription" xml:space="preserve">
     <value>建立、自訂和編輯按鍵覆蓋的自訂主題。</value>
   </data>
-  <data name="Ui.Keystrokes.ThemeAndAppearance" xml:space="preserve">
-    <value>主題與外觀</value>
-  </data>
-  <data name="Ui.Keystrokes.DisplayAndSound" xml:space="preserve">
-    <value>顯示和聲音選項</value>
-  </data>
   <data name="Ui.Keystrokes.AddTheme.Title" xml:space="preserve">
     <value>新的擊鍵主題</value>
   </data>
@@ -7615,81 +6772,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   </data>
   <data name="Ui.Keystrokes.Editor.ThemeControls" xml:space="preserve">
     <value>主題控制</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.RawJson" xml:space="preserve">
-    <value>原始 JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyRawJson" xml:space="preserve">
-    <value>應用原始 JSON</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ColorsAndBrushes" xml:space="preserve">
-    <value>顏色和畫筆</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBg" xml:space="preserve">
-    <value>關鍵背景（預設）</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBg" xml:space="preserve">
-    <value>關鍵背景（按下）</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyText" xml:space="preserve">
-    <value>按键文本颜色（默认）</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedText" xml:space="preserve">
-    <value>按键文字颜色（按下）</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CpsText" xml:space="preserve">
-    <value>CPS 计数器颜色（默认）</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedCpsText" xml:space="preserve">
-    <value>CPS 计数器颜色（按下）</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderColor" xml:space="preserve">
-    <value>鍵邊框顏色</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowColor" xml:space="preserve">
-    <value>發光/強調色</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GeometryAndGlow" xml:space="preserve">
-    <value>幾何與發光</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Geometry" xml:space="preserve">
-    <value>幾何</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BorderThickness" xml:space="preserve">
-    <value>邊框厚度</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.CornerRadius" xml:space="preserve">
-    <value>轉角半徑</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowRadius" xml:space="preserve">
-    <value>發光半徑</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.GlowOpacity" xml:space="preserve">
-    <value>發光不透明度</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.EffectsAndTypography" xml:space="preserve">
-    <value>效果和版式</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.BackdropGlass" xml:space="preserve">
-    <value>背景玻璃/壓克力</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PressSquashScale" xml:space="preserve">
-    <value>按壁球規模</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontFamily" xml:space="preserve">
-    <value>字體家族</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FontWeight" xml:space="preserve">
-    <value>字體粗細</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.InteractivePreview" xml:space="preserve">
-    <value>互動式即時預覽</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.PreviewHint" xml:space="preserve">
-    <value>點擊任意鍵或使用測試序列預覽動畫和聲音</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.TestSequence" xml:space="preserve">
-    <value>測試順序</value>
   </data>
   <data name="Ui.Keystrokes.Editor.Revert" xml:space="preserve">
     <value>恢復</value>
@@ -7702,9 +6784,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   </data>
   <data name="Ui.Keystrokes.Editor.UseAccent" xml:space="preserve">
     <value>使用系統重音</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.AccentLabel" xml:space="preserve">
-    <value>口音</value>
   </data>
   <data name="Ui.Keystrokes.AddTheme.ErrorEmpty" xml:space="preserve">
     <value>主題名稱不能為空。</value>
@@ -7733,23 +6812,8 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.Keystrokes.RenameError" xml:space="preserve">
     <value>具有該名稱的主題已存在或該名稱無效。</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.CustomImages" xml:space="preserve">
-    <value>自訂影像</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyBackgroundImage" xml:space="preserve">
-    <value>關鍵背景圖片</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeyPressedBackgroundImage" xml:space="preserve">
-    <value>按鍵影像</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ImageStretch" xml:space="preserve">
-    <value>影像拉伸</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ImageOpacity" xml:space="preserve">
     <value>影像不透明度</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.FormatJson" xml:space="preserve">
-    <value>格式代碼</value>
   </data>
   <data name="Ui.Keystrokes.Editor.AddImage" xml:space="preserve">
     <value>新增圖像文件</value>
@@ -7757,59 +6821,14 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.Keystrokes.Editor.OpenFolder" xml:space="preserve">
     <value>打開資料夾</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.InsertSnippet" xml:space="preserve">
-    <value>插入片段</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Clear" xml:space="preserve">
-    <value>清除</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonValid" xml:space="preserve">
-    <value>有效的 JSON 程式碼</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.JsonInvalid" xml:space="preserve">
-    <value>語法錯誤</value>
-  </data>
   <data name="Ui.Keystrokes.Editor.ThemeCode" xml:space="preserve">
     <value>主題代碼</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomizer" xml:space="preserve">
-    <value>鍵帽定制器</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.SelectKeycap" xml:space="preserve">
-    <value>鍵帽</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapImage" xml:space="preserve">
-    <value>鍵帽圖片</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapPressedImage" xml:space="preserve">
-    <value>按下鍵帽圖像</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapWidth" xml:space="preserve">
-    <value>寬度</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHeight" xml:space="preserve">
-    <value>身高</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCornerRadius" xml:space="preserve">
-    <value>轉角半徑</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapCustomLabel" xml:space="preserve">
-    <value>客製化標籤</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.KeycapHideLabel" xml:space="preserve">
-    <value>隱藏標籤</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.Language" xml:space="preserve">
-    <value>語言</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeValid" xml:space="preserve">
     <value>程式碼解析成功</value>
   </data>
   <data name="Ui.Keystrokes.Editor.CodeInvalid" xml:space="preserve">
     <value>程式碼中的語法錯誤</value>
-  </data>
-  <data name="Ui.Keystrokes.Editor.ApplyCode" xml:space="preserve">
-    <value>申請代碼</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.Title" xml:space="preserve">
     <value>RiShade V2 正式推出！</value>
@@ -7831,42 +6850,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>在擴充功能中開啟</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Title" xml:space="preserve">
-    <value>NVIDIA DLSS</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Description" xml:space="preserve">
-    <value>在 RTX 顯示卡上使用 NVIDIA DLSS。首次下載約 170 MB。</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Downloading" xml:space="preserve">
-    <value>正在下載 DLSS 檔案，可能需要一分鐘...</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Ready" xml:space="preserve">
-    <value>DLSS 已安裝，會在 RiShade 下次啟動時載入。</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Removed" xml:space="preserve">
-    <value>已移除 DLSS。</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.Failed" xml:space="preserve">
-    <value>無法變更 DLSS：{0}</value>
-  </data>
-  <data name="Ui.RiShade.Dlss.NeedsRtx" xml:space="preserve">
-    <value>DLSS 需要 NVIDIA RTX 顯示卡。</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Title" xml:space="preserve">
-    <value>Roblox 執行環境</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Description" xml:space="preserve">
-    <value>選擇 Voidstrap 在 Linux 上執行 Roblox 的方式。你可以隨時在 Roblox 版本選單中切換。</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Sober" xml:space="preserve">
-    <value>Sober 與 Vinegar（建議）</value>
-  </data>
-  <data name="Installer.Linux.Runtime.SoberHint" xml:space="preserve">
-    <value>Sober 執行 Android 版 Roblox，Vinegar 執行 Roblox Studio。</value>
-  </data>
-  <data name="Installer.Linux.Runtime.Rosemary" xml:space="preserve">
-    <value>Rosemary</value>
   </data>
   <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
     <value>Rosemary 執行 macOS 版 Roblox 與 Roblox Studio。它是新專案，目前仍在實驗階段。</value>
@@ -8020,14 +7003,8 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.Main.SupportFileFailed" xml:space="preserve">
     <value>無法建立支援檔案：{0}</value>
   </data>
-  <data name="Ui.Main.TabServers" xml:space="preserve">
-    <value>私人伺服器</value>
-  </data>
   <data name="PrivateServers.Title" xml:space="preserve">
     <value>私人伺服器</value>
-  </data>
-  <data name="PrivateServers.Hint" xml:space="preserve">
-    <value>你擁有或受邀加入的所有私人伺服器，依遊戲排列。</value>
   </data>
   <data name="PrivateServers.Loading" xml:space="preserve">
     <value>正在載入你的私人伺服器</value>
@@ -8076,26 +7053,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   </data>
   <data name="PrivateServers.Count" xml:space="preserve">
     <value>伺服器：{0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Title" xml:space="preserve">
-    <value>AI 深度模型</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Downloading" xml:space="preserve">
-    <value>正在下載深度模型：{0}%</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Ready" xml:space="preserve">
-    <value>深度模型已準備好，會在下次啟動 Roblox 時使用。</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.Failed" xml:space="preserve">
-    <value>無法下載深度模型：{0}</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthPrompt" xml:space="preserve">
-    <value>要為 RiShade 啟用 RiDepth 嗎？這是專為 Roblox 打造的 AI 深度模型，環境光遮蔽、景深和反射等需要深度的效果使用它後會好看得多。
-
-需要下載 {0} MB。如果你拒絕，將使用內建估算。你可以稍後在 RiShade 頁面變更此設定。</value>
-  </data>
-  <data name="Ui.RiShade.DepthModel.RiDepthDescription" xml:space="preserve">
-    <value>使用 RiDepth 讓深度效果更準確。下次啟動 Roblox 時生效。</value>
   </data>
   <data name="Ui.Sound.Tab" xml:space="preserve">
     <value>聲音</value>
@@ -8271,9 +7228,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.Mods.StudioPlugins.FileFilter" xml:space="preserve">
     <value>Studio 外掛程式|*.rbxm;*.rbxmx;*.lua;*.luau</value>
   </data>
-  <data name="Ui.Mods.StudioPlugins.Back" xml:space="preserve">
-    <value>返回外掛程式</value>
-  </data>
   <data name="Ui.Mods.StudioPlugins.OpenStore" xml:space="preserve">
     <value>在 Creator Store 開啟</value>
   </data>
@@ -8294,21 +7248,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   </data>
   <data name="Ui.TitleBar.Maximize" xml:space="preserve">
     <value>最大化</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Title" xml:space="preserve">
-    <value>預設集</value>
-  </data>
-  <data name="Ui.RiShade.Preset.None" xml:space="preserve">
-    <value>RiShade 預設集資料夾中找不到預設集。</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Applied" xml:space="preserve">
-    <value>已套用預設集。</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Saved" xml:space="preserve">
-    <value>已儲存預設集，將在 RiShade 下次啟動時套用。</value>
-  </data>
-  <data name="Ui.RiShade.Preset.Failed" xml:space="preserve">
-    <value>無法選擇此預設集。</value>
   </data>
   <data name="Accounts.Title" xml:space="preserve">
     <value>帳號管理</value>
@@ -8487,20 +7426,11 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
     <value>尚未安裝地圖</value>
   </data>
-  <data name="Ui.RiShade.OverlayKey.Title" xml:space="preserve">
-    <value>覆蓋層按鍵</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Description" xml:space="preserve">
-    <value>在你遊玩時開啟和關閉 ReShade 選單。點一下方框，然後按下一個按鍵。</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>請按下一個按鍵，按 Esc 取消</value>
   </data>
   <data name="Ui.RiShade.OverlayKey.InUse" xml:space="preserve">
     <value>{0} 已被其他應用程式使用。</value>
-  </data>
-  <data name="Ui.RiShade.OverlayKey.Saved" xml:space="preserve">
-    <value>已儲存，現在按 {0} 就能開啟 ReShade 選單。</value>
   </data>
   <data name="Ui.Mods.StudioPlugins.Publish" xml:space="preserve">
     <value>發布外掛程式</value>
@@ -8613,12 +7543,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.Mods.StudioPlugins.PublishFailed" xml:space="preserve">
     <value>發布失敗：{0}</value>
   </data>
-  <data name="Ui.Misc2.MusashiQuote" xml:space="preserve">
-    <value>「控制住嫉妒，你就會明白，別人的光芒並不會讓你的光芒黯淡。」</value>
-  </data>
-  <data name="Ui.Misc2.MusashiQuoteAuthor" xml:space="preserve">
-    <value>宮本武藏</value>
-  </data>
   <data name="Ui.ModGen.SwapIcons" xml:space="preserve">
     <value>替換圖示</value>
   </data>
@@ -8667,35 +7591,11 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.ModGen.Done" xml:space="preserve">
     <value>完成</value>
   </data>
-  <data name="Ui.RiShade.PerformancePrompt" xml:space="preserve">
-    <value>你的顯示卡效能不足，無法流暢執行 RiShade。要開啟 ReShade 效能模式嗎？開啟後效果會跑得更快，你也可以隨時在 ReShade 疊加畫面中關閉它。</value>
-  </data>
   <data name="Ui.Mcp.Connect" xml:space="preserve">
     <value>連接 AI</value>
   </data>
   <data name="Ui.Mcp.ConnectTooltip" xml:space="preserve">
     <value>讓任何支援 MCP 的 AI 應用程式即時讀取與編輯此內容</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessage" xml:space="preserve">
-    <value>連接任何支援 MCP 的 AI 應用程式（例如 Cursor、VS Code、Windsurf 或 LM Studio），即可即時讀取與編輯 Voidstrap 編輯器。
-
-將此伺服器加入你的 AI 應用程式的 MCP 設定中：
-
-{0}
-
-在 AI 運作期間，請保持開啟 Voidstrap 與編輯器。變更內容會立即顯示在預覽畫面中，且只有在儲存時才會寫入磁碟。</value>
-  </data>
-  <data name="Ui.Mcp.ConnectMessageCopied" xml:space="preserve">
-    <value>連接任何支援 MCP 的 AI 應用程式（例如 Cursor、VS Code、Windsurf 或 LM Studio），即可即時讀取與編輯 Voidstrap 編輯器。
-
-將此伺服器加入你的 AI 應用程式的 MCP 設定中（已複製到剪貼簿）：
-
-{0}
-
-在 AI 運作期間，請保持開啟 Voidstrap 與編輯器。變更內容會立即顯示在預覽畫面中，且只有在儲存時才會寫入磁碟。</value>
-  </data>
-  <data name="Ui.Mcp.ConnectTo" xml:space="preserve">
-    <value>連線至 {0}</value>
   </data>
   <data name="Ui.Mcp.ChooseClient" xml:space="preserve">
     <value>選擇要連接到 Voidstrap 的 AI 應用程式</value>
@@ -8908,9 +7808,6 @@ Voidstrap 模組可以變更 Voidstrap 的運作方式和設定。請只啟用�
   <data name="Ui.VoidstrapMods.Installed" xml:space="preserve">
     <value>已安裝的模組</value>
   </data>
-  <data name="Ui.VoidstrapMods.NotLoaded" xml:space="preserve">
-    <value>這個模組已啟用，但沒有載入。請查看下方的問題。</value>
-  </data>
   <data name="Ui.VoidstrapMods.RecentProblems" xml:space="preserve">
     <value>最近的問題</value>
   </data>
@@ -8982,9 +7879,6 @@ Voidstrap 模組可以變更 Voidstrap 的運作方式和設定。請只啟用�
   </data>
   <data name="Ui.VoidstrapMods.SavedMessage" xml:space="preserve">
     <value>已儲存 {0}/{1} 並重新載入模組。</value>
-  </data>
-  <data name="Ui.VoidstrapMods.UnsavedIndicator" xml:space="preserve">
-    <value>未儲存的變更</value>
   </data>
   <data name="Ui.VoidstrapMods.ActivePanes" xml:space="preserve">
     <value>作用中模組面板</value>
@@ -9080,9 +7974,6 @@ Voidstrap 模組可以變更 Voidstrap 的運作方式和設定。請只啟用�
   </data>
   <data name="Ui.VoidstrapMods.LibraryEmpty" xml:space="preserve">
     <value>沒有符合搜尋的模組。</value>
-  </data>
-  <data name="Ui.VoidstrapMods.LibraryBy" xml:space="preserve">
-    <value>作者 @{0}</value>
   </data>
   <data name="Ui.VoidstrapMods.LibraryInstall" xml:space="preserve">
     <value>安裝</value>
@@ -9249,9 +8140,6 @@ Voidstrap 會在安裝前依照模組庫核對每個檔案,並在啟用模組前
   <data name="Ui.VoidstrapMods.LibraryWebsites" xml:space="preserve">
     <value>會連線的網站</value>
   </data>
-  <data name="Ui.VoidstrapMods.LibraryFiles" xml:space="preserve">
-    <value>檔案</value>
-  </data>
   <data name="Ui.VoidstrapMods.LibraryEnable" xml:space="preserve">
     <value>開啟</value>
   </data>
@@ -9267,104 +8155,8 @@ Voidstrap 會在安裝前依照模組庫核對每個檔案,並在啟用模組前
   <data name="Ui.VoidstrapMods.LibraryRobloxAccess" xml:space="preserve">
     <value>使用你的 Roblox 帳號(唯讀,看不到你的登入資訊)</value>
   </data>
-  <data name="Ui.AppCode.Title" xml:space="preserve">
-    <value>Voidstrap 應用程式代碼</value>
-  </data>
-  <data name="Ui.AppCode.Header" xml:space="preserve">
-    <value>每個 Voidstrap 原始檔</value>
-  </data>
-  <data name="Ui.AppCode.Description" xml:space="preserve">
-    <value>瀏覽 Voidstrap 原始碼的每個資料夾和檔案。編輯內容將儲存為 Voidstrap 資料資料夾中的複本，執行中的應用程式絕不會被修改，也不會因編輯而當機，當您想建置時可以將複本一併匯出。</value>
-  </data>
-  <data name="Ui.AppCode.SearchPlaceholder" xml:space="preserve">
-    <value>搜尋檔名和代碼</value>
-  </data>
   <data name="Ui.AppCode.Search" xml:space="preserve">
     <value>搜尋</value>
-  </data>
-  <data name="Ui.AppCode.BrowseFiles" xml:space="preserve">
-    <value>瀏覽檔案</value>
-  </data>
-  <data name="Ui.AppCode.ExportAll" xml:space="preserve">
-    <value>全部匯出</value>
-  </data>
-  <data name="Ui.AppCode.ExportAllTooltip" xml:space="preserve">
-    <value>將包含您編輯內容的完整原始碼樹寫入所選資料夾</value>
-  </data>
-  <data name="Ui.AppCode.SaveCopy" xml:space="preserve">
-    <value>儲存複本</value>
-  </data>
-  <data name="Ui.AppCode.ResetToOriginal" xml:space="preserve">
-    <value>重設為原始檔</value>
-  </data>
-  <data name="Ui.AppCode.EditorEmpty" xml:space="preserve">
-    <value>在左側選取檔案以閱讀</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailable" xml:space="preserve">
-    <value>此組建不包含原始檔清單，請完整建置 Voidstrap 後再試</value>
-  </data>
-  <data name="Ui.AppCode.SourceUnavailableShort" xml:space="preserve">
-    <value>原始檔清單在此組建中不可用</value>
-  </data>
-  <data name="Ui.AppCode.EditedBadge" xml:space="preserve">
-    <value>已儲存編輯後的複本</value>
-  </data>
-  <data name="Ui.AppCode.SourceHint" xml:space="preserve">
-    <value>來自 Voidstrap 原始碼的 {0} 個檔案，已儲存 {1} 個編輯複本</value>
-  </data>
-  <data name="Ui.AppCode.ReadFailed" xml:space="preserve">
-    <value>無法讀取檔案: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FileOpened" xml:space="preserve">
-    <value>{0}  {1} 個字元{2}</value>
-  </data>
-  <data name="Ui.AppCode.FileOriginal" xml:space="preserve">
-    <value>，此組建的原始檔案</value>
-  </data>
-  <data name="Ui.AppCode.FileEdited" xml:space="preserve">
-    <value>，正在顯示您的編輯複本</value>
-  </data>
-  <data name="Ui.AppCode.Saved" xml:space="preserve">
-    <value>{0}  已儲存為編輯複本，需重新建置才能套用此變更</value>
-  </data>
-  <data name="Ui.AppCode.SavedFooter" xml:space="preserve">
-    <value>執行中的應用程式會繼續使用自身的代碼。匯出全部並建置匯出的資料夾以套用變更。</value>
-  </data>
-  <data name="Ui.AppCode.ResetConfirm" xml:space="preserve">
-    <value>將 {0} 重設為此組建的原始檔案？</value>
-  </data>
-  <data name="Ui.AppCode.SearchShort" xml:space="preserve">
-    <value>輸入至少 2 個字元以進行搜尋</value>
-  </data>
-  <data name="Ui.AppCode.SearchResults" xml:space="preserve">
-    <value>找到 {0} 個與 {1} 相符的項目</value>
-  </data>
-  <data name="Ui.AppCode.SearchFailed" xml:space="preserve">
-    <value>搜尋未能執行: {0}</value>
-  </data>
-  <data name="Ui.AppCode.ExportPickerTitle" xml:space="preserve">
-    <value>選擇要匯出 Voidstrap 原始碼的資料夾</value>
-  </data>
-  <data name="Ui.AppCode.Exported" xml:space="preserve">
-    <value>已將 {0} 個檔案匯出至 {1}</value>
-  </data>
-  <data name="Ui.AppCode.OpenExportedFolder" xml:space="preserve">
-    <value>已匯出 {0} 個檔案。現在要開啟資料夾嗎？</value>
-  </data>
-  <data name="Ui.AppCode.ExportFailed" xml:space="preserve">
-    <value>無法匯出原始碼: {0}</value>
-  </data>
-  <data name="Ui.AppCode.FolderOpenFailed" xml:space="preserve">
-    <value>無法開啟資料夾: {0}</value>
-  </data>
-  <data name="Ui.AppCode.SaveFailed" xml:space="preserve">
-    <value>無法儲存複本: {0}</value>
-  </data>
-  <data name="Ui.AppCode.OpenButton" xml:space="preserve">
-    <value>應用程式代碼</value>
-  </data>
-  <data name="Ui.AppCode.OpenButtonTooltip" xml:space="preserve">
-    <value>在應用程式內瀏覽並編輯每個 Voidstrap 原始檔</value>
   </data>
   <data name="Ui.AppCode.ConflictWarning" xml:space="preserve">
     <value>此模組替換了其他已啟用的模組也替換的檔案:
@@ -9385,26 +8177,11 @@ Voidstrap 會在安裝前依照模組庫核對每個檔案,並在啟用模組前
   <data name="Ui.ModCode.Title" xml:space="preserve">
     <value>Voidstrap 模組程式碼</value>
   </data>
-  <data name="Ui.ModCode.Header" xml:space="preserve">
-    <value>所有 Voidstrap 模組檔案</value>
-  </data>
-  <data name="Ui.ModCode.Description" xml:space="preserve">
-    <value>瀏覽並編輯每個已安裝 Voidstrap 模組的程式碼。儲存變更後模組會立即重新載入。</value>
-  </data>
-  <data name="Ui.ModCode.Hint" xml:space="preserve">
-    <value>{1} 個模組中的 {0} 個檔案</value>
-  </data>
-  <data name="Ui.ModCode.Empty" xml:space="preserve">
-    <value>尚未安裝 Voidstrap 模組</value>
-  </data>
   <data name="Ui.ModCode.OpenButton" xml:space="preserve">
     <value>模組程式碼</value>
   </data>
   <data name="Ui.ModCode.OpenButtonTooltip" xml:space="preserve">
     <value>瀏覽並編輯你的 Voidstrap 模組程式碼</value>
-  </data>
-  <data name="Ui.ModCode.Saved" xml:space="preserve">
-    <value>已儲存 {0}，正在重新載入模組</value>
   </data>
   <data name="Ui.VsEditor.File" xml:space="preserve">
     <value>檔案</value>
@@ -9530,9 +8307,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.Keystrokes.Editor.ExampleCps" xml:space="preserve">
     <value>點擊速度計</value>
   </data>
-  <data name="Ui.Keystrokes.Editor.ExampleAnimated" xml:space="preserve">
-    <value>動畫光暈</value>
-  </data>
   <data name="Library.CreateShortcut" xml:space="preserve">
     <value>建立桌面捷徑</value>
   </data>
@@ -9547,9 +8321,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   </data>
   <data name="Library.CopyGameLink" xml:space="preserve">
     <value>複製遊戲連結</value>
-  </data>
-  <data name="Library.Shortcut" xml:space="preserve">
-    <value>捷徑</value>
   </data>
   <data name="Library.Manage" xml:space="preserve">
     <value>管理</value>
@@ -9956,9 +8727,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Menu.Integrations.ShowDiscordPartySize.Description" xml:space="preserve">
     <value>在你的 Discord 個人檔案中顯示你所在伺服器的玩家人數。</value>
   </data>
-  <data name="Menu.Mods.Managed.Description" xml:space="preserve">
-    <value>用你自己的檔案替換材質、音效、模型和其他遊戲檔案。</value>
-  </data>
   <data name="Menu.Mods.Managed.ImportZip" xml:space="preserve">
     <value>匯入 ZIP</value>
   </data>
@@ -9967,9 +8735,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   </data>
   <data name="Menu.Mods.Managed.EmptyHint" xml:space="preserve">
     <value>新增模組，或匯入含有 content、ExtraContent 或 PlatformContent 資料夾的模組。</value>
-  </data>
-  <data name="Menu.Mods.Managed.PriorityHint" xml:space="preserve">
-    <value>清單中較上方的模組優先。拖曳模組即可調整順序。</value>
   </data>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>套用於</value>
@@ -10384,12 +9149,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.Island.PlayPause" xml:space="preserve">
     <value>播放或暫停</value>
   </data>
-  <data name="Ui.SessionNotify.DockNews.Title" xml:space="preserve">
-    <value>開啟時顯示遊戲新聞</value>
-  </data>
-  <data name="Ui.SessionNotify.DockNews.Hint" xml:space="preserve">
-    <value>開啟疊加層時自動開啟遊戲新聞面板。</value>
-  </data>
   <data name="Ui.MusicIsland.Title" xml:space="preserve">
     <value>音樂島</value>
   </data>
@@ -10629,9 +9388,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   </data>
   <data name="Ui.Channel.ReopenAfterRobloxCloses" xml:space="preserve">
     <value>Roblox 關閉後重新開啟 Voidstrap</value>
-  </data>
-  <data name="Ui.Channel.ReopenAfterRobloxCloses.Description" xml:space="preserve">
-    <value>關閉 Roblox 後，Voidstrap 會回到首頁，而不是直接結束。</value>
   </data>
   <data name="Menu.About.Licenses.GPL3" xml:space="preserve">
     <value>GNU GPL 許可證 3.0</value>
@@ -10975,30 +9731,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Menu.Mocktail.Group.Integrations" xml:space="preserve">
     <value>整合</value>
   </data>
-  <data name="Menu.Mocktail.DiscordRpc.Title" xml:space="preserve">
-    <value>不和諧豐富的存在</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordRpc.Description" xml:space="preserve">
-    <value>在 Discord 中顯示您的 Roblox 活動。切勿登入 Discord。</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Title" xml:space="preserve">
-    <value>顯示體驗名稱</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowPlace.Description" xml:space="preserve">
-    <value>在您的狀態中顯示目前的體驗。</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Title" xml:space="preserve">
-    <value>顯示經過的時間</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordShowElapsed.Description" xml:space="preserve">
-    <value>顯示會話已運行多長時間。</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Title" xml:space="preserve">
-    <value>加入按鈕</value>
-  </data>
-  <data name="Menu.Mocktail.DiscordJoin.Description" xml:space="preserve">
-    <value>讓朋友加入您目前的體驗。</value>
-  </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
     <value>跳蚤支持</value>
   </data>
@@ -11097,9 +9829,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>即時</value>
-  </data>
-  <data name="Installer.Linux.Runtime.MocktailHint" xml:space="preserve">
-    <value>透過Mocktail在Linux、x86_64和ARM64上運行Android、Roblox客戶端</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
     <value>Voidstrap 无法完成到此位置的安装。{0}
@@ -11560,11 +10289,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   </data>
   <data name="Ui.RiShade.Linux.EnablePrompt" xml:space="preserve">
     <value>RiShade 在 Mocktail 上使用其 Vulkan 著色器管線，不更動 Roblox 的著色器。不支援 Sober。
-
-啟用 RiShade？</value>
-  </data>
-  <data name="Ui.RiShade.EnablePrompt" xml:space="preserve">
-    <value>RiShade 以疊加層形式在 Roblox 上方執行官方 ReShade，絕不會向 Roblox 用戶端注入任何內容。
 
 啟用 RiShade？</value>
   </data>
@@ -12177,9 +10901,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>在 {0:MMM d, yyyy} 上解鎖</value>
   </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>我們不能忘記您的朋友：您加入的朋友以及加入您的朋友。</value>
-  </data>
   <data name="Ui.Wrapped.YourRoblox" xml:space="preserve">
     <value>你的羅布樂思</value>
   </data>
@@ -12188,12 +10909,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>珍惜他們。和他們一起聚會。毫無顧慮地加入他們。</value>
-  </data>
-  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
-    <value>夥伴</value>
-  </data>
-  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>只有兩位經歷巔峰團隊合作的朋友。</value>
   </data>
   <data name="Ui.Wrapped.Playing" xml:space="preserve">
     <value>玩 {0}</value>
@@ -12212,12 +10927,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
     <value>{0:N0}{1} 訊息</value>
-  </data>
-  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0} 聊天</value>
-  </data>
-  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0} 聊天記錄</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>頭像風格</value>
