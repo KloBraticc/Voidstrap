@@ -37,6 +37,17 @@ namespace Voidstrap.UI.ViewModels.Pages
         private string _playerCount = "--";
         private bool _isPurchased;
 
+        private string _shownName = string.Empty;
+        private string _shownCreator = string.Empty;
+        private string? _shownThumbnail;
+        private long? _shownPrice;
+        private string _shownPriceBadge = string.Empty;
+        private string _shownPriceTooltip = string.Empty;
+        private Visibility _shownRobuxIcon = Visibility.Collapsed;
+        private Visibility _shownPurchasedIcon = Visibility.Collapsed;
+        private Visibility _shownPriceVisibility = Visibility.Collapsed;
+        private string _shownPriceAmount = string.Empty;
+
         private readonly Action<HistoryGameEntry>? _favoriteChanged;
 
         public HistoryGameEntry(
@@ -49,6 +60,16 @@ namespace Voidstrap.UI.ViewModels.Pages
             _datacenterOptions = datacenterOptions;
             _favoriteChanged = favoriteChanged;
             _selectedDatacenter = FindSavedDatacenter();
+            _shownName = Name;
+            _shownCreator = CreatorName;
+            _shownThumbnail = ThumbnailUrl;
+            _shownPrice = Price;
+            _shownPriceAmount = PriceAmountDisplay;
+            _shownPriceBadge = PriceBadgeText;
+            _shownPriceTooltip = PriceTooltip;
+            _shownRobuxIcon = RobuxIconVisibility;
+            _shownPurchasedIcon = PurchasedIconVisibility;
+            _shownPriceVisibility = PriceVisibility;
         }
 
         public bool IsFavorite => Integrations.FavoriteGames.Contains(PlaceId);
@@ -126,6 +147,10 @@ namespace Voidstrap.UI.ViewModels.Pages
                 if (_isPurchased != value)
                 {
                     _isPurchased = value;
+                    _shownPriceBadge = PriceBadgeText;
+                    _shownPriceTooltip = PriceTooltip;
+                    _shownRobuxIcon = RobuxIconVisibility;
+                    _shownPurchasedIcon = PurchasedIconVisibility;
                     OnPropertyChanged(nameof(IsPurchased));
                     OnPropertyChanged(nameof(PriceBadgeText));
                     OnPropertyChanged(nameof(RobuxIconVisibility));
@@ -154,6 +179,8 @@ namespace Voidstrap.UI.ViewModels.Pages
             get => _likePercent;
             set
             {
+                if (_likePercent == value)
+                    return;
                 _likePercent = value;
                 OnPropertyChanged(nameof(LikePercent));
             }
@@ -164,6 +191,8 @@ namespace Voidstrap.UI.ViewModels.Pages
             get => _playerCount;
             set
             {
+                if (_playerCount == value)
+                    return;
                 _playerCount = value;
                 OnPropertyChanged(nameof(PlayerCount));
             }
@@ -234,19 +263,69 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         public void RefreshDetails()
         {
-            OnPropertyChanged(nameof(Name));
-            OnPropertyChanged(nameof(CreatorName));
-            OnPropertyChanged(nameof(ThumbnailUrl));
-            OnPropertyChanged(nameof(HasThumbnail));
-            OnPropertyChanged(nameof(Price));
-            OnPropertyChanged(nameof(IsPurchased));
-            OnPropertyChanged(nameof(PriceDisplay));
-            OnPropertyChanged(nameof(PriceAmountDisplay));
-            OnPropertyChanged(nameof(PriceBadgeText));
-            OnPropertyChanged(nameof(RobuxIconVisibility));
-            OnPropertyChanged(nameof(PurchasedIconVisibility));
-            OnPropertyChanged(nameof(PriceTooltip));
-            OnPropertyChanged(nameof(PriceVisibility));
+            string name = Name;
+            if (_shownName != name)
+            {
+                _shownName = name;
+                OnPropertyChanged(nameof(Name));
+            }
+            string creator = CreatorName;
+            if (_shownCreator != creator)
+            {
+                _shownCreator = creator;
+                OnPropertyChanged(nameof(CreatorName));
+            }
+            string? thumbnail = ThumbnailUrl;
+            if (_shownThumbnail != thumbnail)
+            {
+                _shownThumbnail = thumbnail;
+                OnPropertyChanged(nameof(ThumbnailUrl));
+                OnPropertyChanged(nameof(HasThumbnail));
+            }
+            long? price = Price;
+            if (_shownPrice != price)
+            {
+                _shownPrice = price;
+                OnPropertyChanged(nameof(Price));
+                OnPropertyChanged(nameof(PriceDisplay));
+                OnPropertyChanged(nameof(PriceVisibility));
+            }
+            string priceAmount = PriceAmountDisplay;
+            if (_shownPriceAmount != priceAmount)
+            {
+                _shownPriceAmount = priceAmount;
+                OnPropertyChanged(nameof(PriceAmountDisplay));
+            }
+            string priceBadge = PriceBadgeText;
+            if (_shownPriceBadge != priceBadge)
+            {
+                _shownPriceBadge = priceBadge;
+                OnPropertyChanged(nameof(PriceBadgeText));
+            }
+            string priceTooltip = PriceTooltip;
+            if (_shownPriceTooltip != priceTooltip)
+            {
+                _shownPriceTooltip = priceTooltip;
+                OnPropertyChanged(nameof(PriceTooltip));
+            }
+            Visibility robuxIcon = RobuxIconVisibility;
+            if (_shownRobuxIcon != robuxIcon)
+            {
+                _shownRobuxIcon = robuxIcon;
+                OnPropertyChanged(nameof(RobuxIconVisibility));
+            }
+            Visibility purchasedIcon = PurchasedIconVisibility;
+            if (_shownPurchasedIcon != purchasedIcon)
+            {
+                _shownPurchasedIcon = purchasedIcon;
+                OnPropertyChanged(nameof(PurchasedIconVisibility));
+            }
+            Visibility priceVisibility = PriceVisibility;
+            if (_shownPriceVisibility != priceVisibility)
+            {
+                _shownPriceVisibility = priceVisibility;
+                OnPropertyChanged(nameof(PriceVisibility));
+            }
         }
     }
 
@@ -330,11 +409,14 @@ namespace Voidstrap.UI.ViewModels.Pages
 
     internal sealed partial class HomePageViewModel : NotifyPropertyChangedViewModel
     {
-        private readonly string _historyFilePath = Paths.ServerHistory;
+        private static readonly string _historyFilePath = Paths.ServerHistory;
         private const int MaxHistoryEntries = 50;
         private const int FirstPaintHistoryCards = 9;
         private const int HistoryCardBatch = 9;
         private int _historyGeneration;
+        private int _loading;
+        private static int _activeLoads;
+        private int _reloadPending;
 
         private readonly ObservableCollection<HistoryGameEntry> _gameHistory = new();
         private GenericTriState _loadState = GenericTriState.Unknown;
@@ -557,6 +639,7 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         public HomePageViewModel()
         {
+            EnsureDiscoverCacheLoaded();
             RestoreDiscover();
             RefreshCommand = new AsyncRelayCommand(() => LoadAsync(force: true));
             ClearCommand = new RelayCommand(ClearHistory);
@@ -842,50 +925,91 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         private static Dictionary<long, string>? _cachedLikes;
 
+        private static readonly object LikesLock = new();
+
         private static readonly TimeSpan NetworkLoadFreshWindow = TimeSpan.FromSeconds(90.0);
+
+        internal static bool HasRecentNetworkData =>
+            Volatile.Read(ref _activeLoads) > 0
+            || (
+                _lastNetworkLoadUtc != DateTime.MinValue
+                && DateTime.UtcNow - _lastNetworkLoadUtc < NetworkLoadFreshWindow
+            );
 
         public Task LoadAsync() => LoadAsync(force: false);
 
         public async Task LoadAsync(bool force)
         {
-            Error = string.Empty;
-            Task discoverTask = SafeAsync(LoadDiscoverAsync, "Discover");
-
-            List<ActivityData> entries;
-            try
+            const string LOG_IDENT = "HomePageViewModel::Load";
+            if (Interlocked.CompareExchange(ref _loading, 1, 0) != 0)
             {
-                entries = await RenderHistoryFromDiskAsync();
-                LoadState = GenericTriState.Successful;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("HomePageViewModel::LoadAsync", ex);
-                Error = $"Failed to load history: {ex.Message}";
-                LoadState = GenericTriState.Failed;
-                entries = new List<ActivityData>();
-            }
-
-            ApplyCachedHistoryDetails();
-            ApplyCachedCatalog();
-            ApplyCachedNews();
-            PrefetchVisibleThumbnails();
-
-            bool fresh =
-                !force && _lastNetworkLoadUtc != DateTime.MinValue && DateTime.UtcNow - _lastNetworkLoadUtc < NetworkLoadFreshWindow;
-
-            Task datacenterTask = SafeAsync(LoadDatacenterOptionsAsync, "Datacenters");
-
-            if (fresh)
-            {
-                await datacenterTask.ConfigureAwait(true);
+                if (force)
+                    Interlocked.Exchange(ref _reloadPending, 1);
                 return;
             }
+            long started = Environment.TickCount64;
+            Interlocked.Increment(ref _activeLoads);
+            try
+            {
+                Error = string.Empty;
 
-            Task enrichTask = SafeAsync(() => EnrichHistoryAsync(entries), "Enrich");
+                List<ActivityData> entries;
+                try
+                {
+                    entries = await RenderHistoryFromDiskAsync();
+                    LoadState = GenericTriState.Successful;
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteException("HomePageViewModel::LoadAsync", ex);
+                    Error = $"Failed to load history: {ex.Message}";
+                    LoadState = GenericTriState.Failed;
+                    entries = new List<ActivityData>();
+                }
 
-            await Task.WhenAll(datacenterTask, enrichTask, discoverTask).ConfigureAwait(true);
-            _lastNetworkLoadUtc = DateTime.UtcNow;
-            PrefetchVisibleThumbnails();
+                ApplyCachedHistoryDetails();
+                ApplyCachedCatalog();
+                ApplyCachedNews();
+                PrefetchVisibleThumbnails();
+
+                bool fresh =
+                    !force && _lastNetworkLoadUtc != DateTime.MinValue && DateTime.UtcNow - _lastNetworkLoadUtc < NetworkLoadFreshWindow;
+
+                App.Logger.WriteLine(
+                    LOG_IDENT,
+                    "Cached homepage content shown in "
+                        + (Environment.TickCount64 - started)
+                        + " ms for "
+                        + entries.Count
+                        + " history entries"
+                );
+
+                if (fresh)
+                {
+                    await SafeAsync(LoadDatacenterOptionsAsync, "Datacenters").ConfigureAwait(true);
+                    return;
+                }
+
+                await Application.Current.Dispatcher.InvokeAsync(
+                    () => { },
+                    System.Windows.Threading.DispatcherPriority.Background
+                );
+
+                Task discoverTask = SafeAsync(LoadDiscoverAsync, "Discover");
+                Task datacenterTask = SafeAsync(LoadDatacenterOptionsAsync, "Datacenters");
+                Task enrichTask = SafeAsync(() => EnrichHistoryAsync(entries), "Enrich");
+
+                await enrichTask.ConfigureAwait(true);
+                _lastNetworkLoadUtc = DateTime.UtcNow;
+                await Task.WhenAll(datacenterTask, discoverTask).ConfigureAwait(true);
+            }
+            finally
+            {
+                Volatile.Write(ref _loading, 0);
+                Interlocked.Decrement(ref _activeLoads);
+                if (Interlocked.Exchange(ref _reloadPending, 0) != 0)
+                    _ = LoadAsync(true);
+            }
         }
 
         private void ApplyCachedHistoryDetails()
@@ -911,19 +1035,20 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         private static async Task SafeAsync(Func<Task> work, string stage)
         {
+            const string LOG_IDENT = "HomePageViewModel::Load";
             long started = Environment.TickCount64;
             try
             {
                 await work().ConfigureAwait(false);
                 App.Logger.WriteLine(
-                    "HomePageViewModel::Load",
+                    LOG_IDENT,
                     stage + " stage finished in " + (Environment.TickCount64 - started) + " ms"
                 );
             }
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("HomePageViewModel::Load", stage + " stage failed: " + ex.Message);
+                App.Logger.WriteLine(LOG_IDENT, stage + " stage failed: " + ex.Message);
             }
         }
 
@@ -1049,18 +1174,31 @@ namespace Voidstrap.UI.ViewModels.Pages
         {
             try
             {
-                List<string> historyUrls = new List<string>();
-                foreach (var entry in _gameHistory)
+                PrefetchEntries(_gameHistory.Take(FirstPaintHistoryCards).Select(entry => entry.Data).ToList());
+                if (!string.IsNullOrEmpty(FeaturedGame?.ThumbnailUrl))
+                    DynamicRenderSystem.Prefetch(FeaturedGame!.ThumbnailUrl!, 1024);
+                foreach (DiscoverGameEntry game in Recommended)
                 {
-                    if (historyUrls.Count >= 12)
-                        break;
-                    string? url = entry.ThumbnailUrl;
-                    if (!string.IsNullOrEmpty(url))
-                        historyUrls.Add(url);
+                    if (!string.IsNullOrEmpty(game.ThumbnailUrl))
+                        DynamicRenderSystem.Prefetch(game.ThumbnailUrl!, 512);
                 }
-                Voidstrap.Utility.DynamicRenderSystem.Prefetch(historyUrls, 256);
             }
             catch { }
+        }
+
+        internal static void PrefetchEntries(IReadOnlyList<ActivityData> entries)
+        {
+            int queued = 0;
+            foreach (ActivityData entry in entries)
+            {
+                if (queued >= 12)
+                    break;
+                string? url = entry.UniverseDetails?.Thumbnail?.ImageUrl;
+                if (string.IsNullOrEmpty(url))
+                    continue;
+                DynamicRenderSystem.Prefetch(url, 512);
+                queued++;
+            }
         }
 
         private void NotifyCollectionsChanged()
@@ -1092,41 +1230,10 @@ namespace Voidstrap.UI.ViewModels.Pages
             if (ids.Count == 0)
                 return;
 
-            var likeById = new Dictionary<long, string>();
-
-            try
-            {
-                string url = $"https://games.roblox.com/v1/games/votes?universeIds={string.Join(",", ids)}";
-                string json = await Voidstrap.Utility.Http.GetString(url);
-
-                using var doc = JsonDocument.Parse(json);
-                if (doc.RootElement.TryGetProperty("data", out var data) && data.ValueKind == JsonValueKind.Array)
-                {
-                    foreach (var el in data.EnumerateArray())
-                    {
-                        if (!el.TryGetProperty("id", out var idEl))
-                            continue;
-                        long id = idEl.GetInt64();
-                        long up = el.TryGetProperty("upVotes", out var upEl) ? upEl.GetInt64() : 0;
-                        long down = el.TryGetProperty("downVotes", out var downEl) ? downEl.GetInt64() : 0;
-                        long total = up + down;
-                        likeById[id] = total > 0 ? $"{Math.Round(up * 100.0 / total):0}%" : "--";
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("HomePageViewModel::FetchVotes", ex);
-            }
+            Dictionary<long, string> likeById = await FetchLikesAsync(ids, CancellationToken.None).ConfigureAwait(false);
 
             if (likeById.Count > 0)
-            {
-                Dictionary<long, string> merged =
-                    _cachedLikes != null ? new Dictionary<long, string>(_cachedLikes) : new Dictionary<long, string>();
-                foreach (var pair in likeById)
-                    merged[pair.Key] = pair.Value;
-                _cachedLikes = merged;
-            }
+                MergeCachedLikes(likeById);
             try
             {
                 await Application.Current.Dispatcher.InvokeAsync(() =>
@@ -1144,6 +1251,54 @@ namespace Voidstrap.UI.ViewModels.Pages
             catch { }
         }
 
+        internal static async Task<Dictionary<long, string>> FetchLikesAsync(IReadOnlyCollection<long> ids, CancellationToken token)
+        {
+            Dictionary<long, string> likes = new();
+            if (ids.Count == 0)
+                return likes;
+            try
+            {
+                string url = $"https://games.roblox.com/v1/games/votes?universeIds={string.Join(",", ids)}";
+                string json = await Voidstrap.Utility.Http.GetString(url, token).ConfigureAwait(false);
+
+                using JsonDocument doc = JsonDocument.Parse(json);
+                if (doc.RootElement.TryGetProperty("data", out var data) && data.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (var el in data.EnumerateArray())
+                    {
+                        if (!el.TryGetProperty("id", out var idEl))
+                            continue;
+                        long id = idEl.GetInt64();
+                        long up = el.TryGetProperty("upVotes", out var upEl) ? upEl.GetInt64() : 0;
+                        long down = el.TryGetProperty("downVotes", out var downEl) ? downEl.GetInt64() : 0;
+                        long total = up + down;
+                        likes[id] = total > 0 ? $"{Math.Round(up * 100.0 / total):0}%" : "--";
+                    }
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("HomePageViewModel::FetchLikes", ex);
+            }
+            return likes;
+        }
+
+        internal static void MergeCachedLikes(Dictionary<long, string> likes)
+        {
+            lock (LikesLock)
+            {
+                Dictionary<long, string> merged =
+                    _cachedLikes != null ? new Dictionary<long, string>(_cachedLikes) : new Dictionary<long, string>();
+                foreach (var pair in likes)
+                    merged[pair.Key] = pair.Value;
+                _cachedLikes = merged;
+            }
+        }
+
         private static string FormatCount(long count)
         {
             if (count >= 1_000_000)
@@ -1153,7 +1308,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             return count.ToString();
         }
 
-        private List<ActivityData> ReadFromFile()
+        internal static List<ActivityData> ReadFromFile()
         {
             try
             {

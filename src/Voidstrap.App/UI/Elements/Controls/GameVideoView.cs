@@ -25,6 +25,13 @@ public sealed class GameVideoView : ContentControl
         new PropertyMetadata(null, OnVideoPathChanged)
     );
 
+    public static readonly DependencyProperty StartDelayMillisecondsProperty = DependencyProperty.Register(
+        nameof(StartDelayMilliseconds),
+        typeof(int),
+        typeof(GameVideoView),
+        new PropertyMetadata(0)
+    );
+
     private static readonly DependencyPropertyKey IsVideoLoadingPropertyKey = DependencyProperty.RegisterReadOnly(
         nameof(IsVideoLoading),
         typeof(bool),
@@ -66,6 +73,14 @@ public sealed class GameVideoView : ContentControl
 
     private string? _playingPath;
 
+    private DispatcherTimer? _startDelayTimer;
+
+    private string? _startPendingPath;
+
+    private string? _delayedPath;
+
+    private bool _delayElapsed;
+
     public GameVideoView()
     {
         Loaded += Control_Loaded;
@@ -77,6 +92,12 @@ public sealed class GameVideoView : ContentControl
     {
         get => (string?)GetValue(VideoPathProperty);
         set => SetValue(VideoPathProperty, value);
+    }
+
+    public int StartDelayMilliseconds
+    {
+        get => (int)GetValue(StartDelayMillisecondsProperty);
+        set => SetValue(StartDelayMillisecondsProperty, value);
     }
 
     public bool IsVideoLoading => (bool)GetValue(IsVideoLoadingProperty);
@@ -153,15 +174,60 @@ public sealed class GameVideoView : ContentControl
         if (!IsVisible || string.IsNullOrEmpty(VideoPath) || _hostWindow?.WindowState == System.Windows.WindowState.Minimized)
             Teardown();
         else if (Voidstrap.Utility.Platform.UsesPortableUi || _webViewUnavailable || GpuInventory.IsVirtualMachine)
-            StartPortable(VideoPath);
+        {
+            if (!TryScheduleStart(VideoPath))
+                StartPortable(VideoPath);
+        }
         else if (_view == null && !_starting && !_deferred)
         {
+            if (TryScheduleStart(VideoPath))
+                return;
             SetVideoLoading(true);
             _deferred = true;
             Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, StartDeferred);
         }
         else
             _ = StartAsync(VideoPath);
+    }
+
+    private bool TryScheduleStart(string path)
+    {
+        if (StartDelayMilliseconds <= 0 || _view != null || _media != null)
+            return false;
+        if (_delayElapsed && _delayedPath == path)
+            return false;
+        if (_startDelayTimer != null && _startPendingPath == path)
+            return true;
+        _startPendingPath = path;
+        _delayedPath = path;
+        _delayElapsed = false;
+        SetVideoLoading(true);
+        _startDelayTimer ??= new DispatcherTimer(DispatcherPriority.Background);
+        _startDelayTimer.Stop();
+        _startDelayTimer.Tick -= StartDelay_Tick;
+        _startDelayTimer.Tick += StartDelay_Tick;
+        _startDelayTimer.Interval = TimeSpan.FromMilliseconds(StartDelayMilliseconds);
+        _startDelayTimer.Start();
+        return true;
+    }
+
+    private void StartDelay_Tick(object? sender, EventArgs e)
+    {
+        if (_startDelayTimer != null)
+        {
+            _startDelayTimer.Stop();
+            _startDelayTimer.Tick -= StartDelay_Tick;
+        }
+        string? path = _startPendingPath;
+        _startPendingPath = null;
+        if (path == null || VideoPath != path)
+        {
+            _delayElapsed = false;
+            SetVideoLoading(false);
+            return;
+        }
+        _delayElapsed = _delayedPath == path;
+        Refresh();
     }
 
     private bool _deferred;
@@ -171,6 +237,8 @@ public sealed class GameVideoView : ContentControl
     private void StartDeferred()
     {
         _deferred = false;
+        if (_startPendingPath != null)
+            return;
         if (IsLoaded && IsVisible && !string.IsNullOrEmpty(VideoPath) && _hostWindow?.WindowState != System.Windows.WindowState.Minimized)
             _ = StartAsync(VideoPath);
     }
@@ -357,6 +425,15 @@ public sealed class GameVideoView : ContentControl
     private void Teardown()
     {
         SetVideoLoading(false);
+        if (_startDelayTimer != null)
+        {
+            _startDelayTimer.Stop();
+            _startDelayTimer.Tick -= StartDelay_Tick;
+            _startDelayTimer = null;
+        }
+        _startPendingPath = null;
+        _delayedPath = null;
+        _delayElapsed = false;
         if (_frameTimer != null)
         {
             _frameTimer.Stop();

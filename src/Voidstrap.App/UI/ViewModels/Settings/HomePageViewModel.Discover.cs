@@ -146,6 +146,25 @@ namespace Voidstrap.UI.ViewModels.Pages
 
         private static DiscoverCache? _discoverCache;
 
+        private static readonly object DiscoverCacheLock = new();
+
+        private static bool _discoverCacheLoaded;
+
+        internal static void EnsureDiscoverCacheLoaded()
+        {
+            lock (DiscoverCacheLock)
+            {
+                if (_discoverCacheLoaded)
+                    return;
+                _discoverCacheLoaded = true;
+                if (_discoverCache == null)
+                {
+                    DiscoverCache? saved = ReadDiscoverCache();
+                    _discoverCache = saved?.Recommended != null ? saved : null;
+                }
+            }
+        }
+
         private static string DiscoverCachePath => Path.Combine(Paths.Cache, "HomeDiscover.json");
 
         private static DiscoverCacheGame ToCache(DiscoverGameEntry game) =>
@@ -168,12 +187,19 @@ namespace Voidstrap.UI.ViewModels.Pages
             const string LOG_IDENT = "HomePageViewModel::ReadDiscoverCache";
             try
             {
-                if (File.Exists(DiscoverCachePath))
-                    return JsonSerializer.Deserialize<DiscoverCache>(File.ReadAllText(DiscoverCachePath));
+                if (!File.Exists(DiscoverCachePath))
+                    return null;
+                if (new FileInfo(DiscoverCachePath).Length > 1024 * 1024)
+                    return null;
+                return JsonSerializer.Deserialize<DiscoverCache>(File.ReadAllText(DiscoverCachePath));
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is JsonException)
             {
                 App.Logger.WriteLine(LOG_IDENT, "The saved discover list could not be read: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The saved discover list was ignored: " + ex.Message);
             }
             return null;
         }
@@ -184,25 +210,28 @@ namespace Voidstrap.UI.ViewModels.Pages
                 return;
             foreach (DiscoverCacheGame game in _discoverCache.Recommended)
                 Recommended.Add(FromCache(game));
-            if (_discoverCache.Featured != null && GameVideoStore.IsPlayableVideo(_discoverCache.FeaturedVideoPath))
-            {
-                _featuredGame = FromCache(_discoverCache.Featured);
+            if (_discoverCache.Featured == null)
+                return;
+            _featuredGame = FromCache(_discoverCache.Featured);
+            if (GameVideoStore.IsPlayableVideo(_discoverCache.FeaturedVideoPath))
                 _featuredVideoPath = _discoverCache.FeaturedVideoPath;
-            }
         }
 
         private static void SaveDiscover(DiscoverCache cache)
         {
             const string LOG_IDENT = "HomePageViewModel::SaveDiscover";
-            _discoverCache = cache;
-            try
+            lock (DiscoverCacheLock)
             {
-                Directory.CreateDirectory(Paths.Cache);
-                File.WriteAllText(DiscoverCachePath, JsonSerializer.Serialize(cache));
-            }
-            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "The discover list could not be saved: " + ex.Message);
+                _discoverCache = cache;
+                try
+                {
+                    Directory.CreateDirectory(Paths.Cache);
+                    File.WriteAllText(DiscoverCachePath, JsonSerializer.Serialize(cache));
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "The discover list could not be saved: " + ex.Message);
+                }
             }
         }
 
@@ -216,10 +245,9 @@ namespace Voidstrap.UI.ViewModels.Pages
             {
                 if (_discoverCache == null && Recommended.Count == 0)
                 {
-                    DiscoverCache? saved = await Task.Run(ReadDiscoverCache).ConfigureAwait(true);
-                    if (saved != null && _discoverCache == null && Recommended.Count == 0)
+                    await Task.Run(EnsureDiscoverCacheLoaded).ConfigureAwait(true);
+                    if (_discoverCache != null && Recommended.Count == 0)
                     {
-                        _discoverCache = saved;
                         RestoreDiscover();
                         OnPropertyChanged(nameof(RecommendedVisibility));
                         OnPropertyChanged(nameof(FeaturedGame));
@@ -304,6 +332,19 @@ namespace Voidstrap.UI.ViewModels.Pages
                 }
                 App.Logger.WriteLine(LOG_IDENT, "None of the top games has a trailer video");
                 bool keepFeatured = GameVideoStore.IsPlayableVideo(_discoverCache?.FeaturedVideoPath);
+                DiscoverGameEntry? fallbackFeatured =
+                    featuredCandidates.FirstOrDefault(game => !string.IsNullOrEmpty(game.ThumbnailUrl))
+                    ?? featuredCandidates.FirstOrDefault();
+                if (fallbackFeatured != null && !keepFeatured)
+                {
+                    await Application.Current.Dispatcher.InvokeAsync(() =>
+                    {
+                        FeaturedGame = fallbackFeatured;
+                        FeaturedVideoPath = null;
+                    });
+                    SaveDiscover(new DiscoverCache(ToCache(fallbackFeatured), null, picks.Select(ToCache).ToList()));
+                    return;
+                }
                 if (!keepFeatured)
                 {
                     await Application.Current.Dispatcher.InvokeAsync(() =>

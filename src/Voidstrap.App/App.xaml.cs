@@ -1280,7 +1280,11 @@ public partial class App : Application
         if (!LaunchSettings.UninstallFlag.Active)
             Voidstrap.Integrations.RobloxFavorites.StartBackgroundCheck(_lifetimeCancellation.SafeToken());
         if (!LaunchSettings.UninstallFlag.Active && !LaunchSettings.IsHelperInvocation)
+        {
             TryStartup("Plugins", Voidstrap.Integrations.Plugins.PluginHost.Start);
+            if (LaunchSettings.RobloxLaunchMode == LaunchMode.None)
+                TryStartup("Homepage warm up", () => Voidstrap.Utility.HomePageWarmup.Start(_lifetimeCancellation.SafeToken()));
+        }
         _ = Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(LogStartupTimeline));
         LaunchHandler.ProcessLaunchArgs();
     }

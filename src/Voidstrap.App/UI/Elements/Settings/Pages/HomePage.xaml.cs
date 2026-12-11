@@ -44,6 +44,10 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private async void OnHomePageLoaded(object sender, RoutedEventArgs e)
         {
+            const string LOG_IDENT = "HomePage::Loaded";
+            long started = Environment.TickCount64;
+            PreviewKeyDown -= HomePage_PreviewKeyDown;
+            PreviewKeyDown += HomePage_PreviewKeyDown;
             _viewModel.RiShadeReleaseRequested -= OnRiShadeReleaseRequested;
             _viewModel.RiShadeReleaseRequested += OnRiShadeReleaseRequested;
             Voidstrap.Integrations.FavoriteGames.Changed -= OnFavoriteGameChanged;
@@ -53,6 +57,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             Voidstrap.Integrations.Plugins.PluginAnchors.ApplyAll();
             await _viewModel.LoadAsync();
             Voidstrap.Integrations.Plugins.PluginAnchors.ApplyAll();
+            App.Logger.WriteLine(LOG_IDENT, "Home refresh finished in " + (Environment.TickCount64 - started) + " ms");
         }
 
         private void ExploreNews_Click(object sender, RoutedEventArgs e)

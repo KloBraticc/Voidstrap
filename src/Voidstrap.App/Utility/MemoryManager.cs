@@ -171,6 +171,7 @@ namespace Voidstrap.Utility
             SetLowPriority(true);
             SetLowMemoryPriority(true);
             SetEfficiencyMode(true);
+            TryTrimImageCache(0L);
             if (_currentTier != MemoryTier.Deep)
             {
                 _currentTier = MemoryTier.Deep;
@@ -247,13 +248,13 @@ namespace Voidstrap.Utility
                     break;
 
                 case MemoryTier.Medium:
-                    TryTrimImageCache(2L * 1024 * 1024);
+                    TryTrimImageCache(Platform.IsLinux ? 2L * 1024 * 1024 : 6L * 1024 * 1024);
                     GC.Collect(2, GCCollectionMode.Optimized, blocking: false);
                     BeginBackgroundMode();
                     break;
 
                 case MemoryTier.Deep:
-                    TryTrimImageCache(0L);
+                    TryTrimImageCache(Platform.IsLinux ? 2L * 1024 * 1024 : 6L * 1024 * 1024);
                     GC.Collect(2, GCCollectionMode.Optimized, blocking: false);
                     if (Platform.IsLinux)
                     {
