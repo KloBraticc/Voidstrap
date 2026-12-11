@@ -10781,4 +10781,19 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ΤΥΛΙΓΜΕΝΟ</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Συνομιλία {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>Συνομιλίες {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Και δεν μπορούμε να ξεχάσουμε τους φίλους σας: αυτούς στους οποίους συμμετείχατε και αυτούς που ενώθηκαν μαζί σας.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ΣΥΝΤΡΟΦΟΣ</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Μόλις δύο φίλοι βιώνουν κορυφαία ομαδική εργασία.</value>
+  </data>
 </root>

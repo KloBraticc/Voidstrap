@@ -11088,4 +11088,19 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ЗАВЕРТАННЫЙ</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} чат</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} чаты</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>И мы не можем забыть ваших друзей: тех, к которым присоединились вы, и тех, кто присоединился к вам.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ПОРУЧНИК</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Всего два приятеля, переживающие пик командной работы.</value>
+  </data>
 </root>

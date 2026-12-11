@@ -10782,4 +10782,19 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ЗАВИТЕН</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Разговор на {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} разговори</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>И не можеме да ги заборавиме вашите пријатели: оние на кои им се придруживте и оние кои ви се придружија.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>СТРАНИЧКИ</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Само двајца пријатели доживуваат врвна тимска работа.</value>
+  </data>
 </root>

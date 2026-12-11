@@ -10782,4 +10782,19 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ຫໍ່</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} ສົນທະນາ</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} ສົນທະນາ</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>ແລະ​ພວກ​ເຮົາ​ບໍ່​ສາ​ມາດ​ລືມ​ຫມູ່​ເພື່ອນ​ຂອງ​ທ່ານ​: ຄົນ​ທີ່​ທ່ານ​ໄດ້​ເຂົ້າ​ຮ່ວມ​, ແລະ​ຜູ້​ທີ່​ໄດ້​ເຂົ້າ​ຮ່ວມ​ກັບ​ທ່ານ​.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ຂ້າງຄຽງ</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>ພຽງ​ແຕ່​ສອງ​ຫມູ່​ເພື່ອນ​ປະ​ສົບ​ການ​ເຮັດ​ວຽກ​ເປັນ​ທີມ​ສູງ​ສຸດ​.</value>
+  </data>
 </root>

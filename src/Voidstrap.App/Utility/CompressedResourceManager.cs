@@ -26,6 +26,9 @@ public sealed class CompressedResourceManager : ResourceManager
         _baseName = baseName;
     }
 
+    public override string? GetString(string name, CultureInfo? culture) =>
+        base.GetString(name, culture) ?? base.GetString(name, CultureInfo.InvariantCulture);
+
     protected override ResourceSet? InternalGetResourceSet(CultureInfo culture, bool createIfNotExists, bool tryParents)
     {
         for (CultureInfo current = culture; !current.Equals(CultureInfo.InvariantCulture); current = current.Parent)

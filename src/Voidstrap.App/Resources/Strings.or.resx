@@ -10782,4 +10782,19 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ଗୁଡ଼ାଇ |</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} ଚାଟ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} ଚାଟ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>ଏବଂ ଆମେ ଆପଣଙ୍କର ବନ୍ଧୁମାନଙ୍କୁ ଭୁଲି ପାରିବୁ ନାହିଁ: ଆପଣ ଯୋଗ ଦେଇଥିବା ଏବଂ ଆପଣଙ୍କ ସହିତ ଯୋଗ ଦେଇଥିବା ବ୍ୟକ୍ତି |</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ସାଇଡିକିକ୍ |</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>ଶିଖର ଦଳ କାର୍ଯ୍ୟକୁ ଅନୁଭବ କରୁଥିବା କେବଳ ଦୁଇଟି ପାଲ୍ |</value>
+  </data>
 </root>

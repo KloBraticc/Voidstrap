@@ -10783,4 +10783,19 @@ Bulela RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>TS'ELISITSOE</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Tlhaloso: {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>Lipuisano tsa {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>'Me re ke ke ra lebala metsoalle ea hau: bao u ba keneng, le ba u kopantseng.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>MOTHO YA KA THOKO</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Ke balekane ba babeli feela ba nang le ts'ebetso e phahameng ea sehlopha.</value>
+  </data>
 </root>

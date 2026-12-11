@@ -10781,4 +10781,19 @@ RiShade চালু করবেন?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>মোড়ানো</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} চ্যাট</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} চ্যাট</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>এবং আমরা আপনার বন্ধুদের ভুলতে পারি না: আপনি যাদের সাথে যোগ দিয়েছেন এবং যারা আপনার সাথে যোগ দিয়েছেন।</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>সাইডকিক</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>মাত্র দুই বন্ধু পিক টিমওয়ার্ক অভিজ্ঞতা.</value>
+  </data>
 </root>

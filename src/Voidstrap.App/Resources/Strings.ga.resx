@@ -10782,4 +10782,19 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>Fillte</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} comhrá</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} comhráite</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Agus ní féidir linn dearmad a dhéanamh ar do chairde: na cinn a tháinig isteach chugat, agus na cinn a tháinig isteach chugat.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>SIDEKICK</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Níl ach beirt chairde ag fulaingt buaicobair foirne.</value>
+  </data>
 </root>

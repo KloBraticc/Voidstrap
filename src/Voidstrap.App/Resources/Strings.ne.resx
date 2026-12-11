@@ -10782,4 +10782,19 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>लपेटिएको</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} च्याट</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} च्याटहरू</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>र हामी तपाईका साथीहरूलाई बिर्सन सक्दैनौं: जसलाई तपाई सामेल हुनुभयो, र जो तपाईसँग सामेल हुनुभयो।</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>साइडकिक</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>केवल दुई साथीहरूले शिखर टोली कार्यको अनुभव गरिरहेका छन्।</value>
+  </data>
 </root>

@@ -11088,4 +11088,19 @@ RiShade inschakelen?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>VERPAKT</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0}-chat</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0}-chats</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>En we mogen je vrienden niet vergeten: degenen met wie je lid bent geworden, en degenen die zich bij je hebben aangesloten.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ZIJKICK</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Slechts twee vrienden die topteamwerk ervaren.</value>
+  </data>
 </root>

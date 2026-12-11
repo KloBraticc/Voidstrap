@@ -11088,4 +11088,19 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>包まれた</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} チャット</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} チャット</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>そして、私たちはあなたの友達、あなたが参加した人たち、そしてあなたに加わった人たちを忘れることはできません。</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>サイドキック</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>最高のチームワークを経験しているたった 2 人の友人。</value>
+  </data>
 </root>

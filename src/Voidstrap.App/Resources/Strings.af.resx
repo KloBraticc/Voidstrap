@@ -10781,4 +10781,19 @@ Aktiveer RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>TOEGEWEKEL</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} gesels</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} geselsies</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>En ons kan nie jou vriende vergeet nie: dié by wie jy aangesluit het, en dié wat by jou aangesluit het.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>SIDESKIP</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Net twee pelle ervaar top spanwerk.</value>
+  </data>
 </root>

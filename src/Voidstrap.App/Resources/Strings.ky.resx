@@ -10784,4 +10784,19 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ОРУЛГАН</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} чат</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} чаттар</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Жана биз сиздин досторуңузду унута албайбыз: сиз кошулгандарды жана сизге кошулгандарды.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ЖАРДАМЧЫ</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Эки эле достор командалык иштин туу чокусун башташат.</value>
+  </data>
 </root>

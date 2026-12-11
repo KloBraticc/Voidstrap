@@ -11088,4 +11088,19 @@ Włączyć RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>OWINIĘTY</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Czat {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>Czaty {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Nie możemy też zapomnieć o Twoich przyjaciołach: tych, do których dołączyłeś, i tych, którzy dołączyli do Ciebie.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>POMOCNIK</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Tylko dwóch kumpli doświadczających szczytowej pracy zespołowej.</value>
+  </data>
 </root>

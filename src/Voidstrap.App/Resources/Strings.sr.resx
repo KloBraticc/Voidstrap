@@ -10784,4 +10784,19 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ВРАППЕД</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} ћаскање</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} ћаскања</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>И не можемо заборавити ваше пријатеље: оне којима сте се придружили, и оне који су вам се придружили.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>СИДЕКИЦК</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Само два другара доживљавају врхунски тимски рад.</value>
+  </data>
 </root>

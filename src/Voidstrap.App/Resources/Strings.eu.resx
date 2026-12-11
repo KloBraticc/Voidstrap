@@ -10781,4 +10781,19 @@ RiShade gaitu?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>BILDUTA</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} txata</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} txatak</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Eta ezin ditugu ahaztu zure lagunak: sartu zinetenak, eta zurekin elkartu zirenak.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ALBOKOA</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Bi lagun besterik ez, talde-lan gorena bizi duten.</value>
+  </data>
 </root>

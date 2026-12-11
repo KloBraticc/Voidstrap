@@ -10781,4 +10781,19 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ЗАВУТАНА</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Чат {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>Чаты {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>І мы не можам забыць вашых сяброў: тых, да якіх вы далучыліся, і тых, якія далучыліся да вас.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>НАРУШНІК</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Толькі два сябры адчуваюць пік сумеснай працы.</value>
+  </data>
 </root>

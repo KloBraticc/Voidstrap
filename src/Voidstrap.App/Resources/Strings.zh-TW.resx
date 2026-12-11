@@ -11087,4 +11087,19 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>包裹的</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} 聊天</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} 聊天記錄</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>我們不能忘記您的朋友：您加入的朋友以及加入您的朋友。</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>夥伴</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>只有兩位經歷巔峰團隊合作的朋友。</value>
+  </data>
 </root>

@@ -11087,4 +11087,19 @@ Bật RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ĐÓNG</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Trò chuyện {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>Trò chuyện {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Và chúng tôi không thể quên bạn bè của bạn: những người bạn đã tham gia và những người đã tham gia cùng bạn.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>CỘNG SỰ</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Chỉ có hai người bạn trải qua tinh thần đồng đội đỉnh cao.</value>
+  </data>
 </root>

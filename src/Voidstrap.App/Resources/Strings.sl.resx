@@ -10782,4 +10782,19 @@ Omogočim RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ZAVIT</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} klepet</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} klepeti</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>In ne moremo pozabiti vaših prijateljev: tistih, ki ste se jim pridružili, in tistih, ki so se vam pridružili.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>POMOČNIK</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Samo dva prijatelja, ki doživljata vrhunsko timsko delo.</value>
+  </data>
 </root>

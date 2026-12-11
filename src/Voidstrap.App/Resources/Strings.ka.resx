@@ -10782,4 +10782,19 @@ Uptime: {1}
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>შეფუთული</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} ჩატი</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} ჩეთები</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>და ჩვენ არ შეგვიძლია დავივიწყოთ თქვენი მეგობრები: ვინც შემოგიერთდით და ვინც შემოგიერთდათ.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>გვერდითი</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>მხოლოდ ორი მეგობარი განიცდის გუნდურ მუშაობას.</value>
+  </data>
 </root>

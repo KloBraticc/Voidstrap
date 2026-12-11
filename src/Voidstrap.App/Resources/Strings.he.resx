@@ -10782,4 +10782,19 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>עָטוּף</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>צ'אט {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>צ'אטים של {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>ואנחנו לא יכולים לשכוח את החברים שלך: את אלה שהצטרפת, ואת אלה שהצטרפו אליך.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>צד קיק</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>רק שני חברים חווים עבודת צוות שיא.</value>
+  </data>
 </root>

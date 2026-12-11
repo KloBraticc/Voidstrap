@@ -11087,4 +11087,19 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>SARILI</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} sohbet</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} sohbetleri</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Ve arkadaşlarınızı da unutamayız: sizin katıldığınız ve size katılanları.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>YARDIMCI</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Ekip çalışmasının zirvesini yaşayan sadece iki arkadaş.</value>
+  </data>
 </root>

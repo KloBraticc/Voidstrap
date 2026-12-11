@@ -10781,4 +10781,19 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>చుట్టి</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} చాట్</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} చాట్‌లు</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>మరియు మేము మీ స్నేహితులను మరచిపోలేము: మీరు చేరిన వారిని మరియు మీతో చేరిన వారిని.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>సైడ్‌కిక్</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>కేవలం ఇద్దరు స్నేహితులు గరిష్ట జట్టుకృషిని అనుభవిస్తున్నారు.</value>
+  </data>
 </root>

@@ -10781,4 +10781,19 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>פארוויקלט</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} שמועסן</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} טשאַץ</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>און מיר קענען נישט פאַרגעסן דיין פריינט: די וואָס איר האָט זיך איינגעשריבן, און די וואס האָבן זיך איינגעשריבן איר.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>באַגלייטער</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>נאָר צוויי פרענדז דערפאַרונג שפּיץ צוזאַמענאַרבעט.</value>
+  </data>
 </root>

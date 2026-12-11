@@ -10782,4 +10782,19 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>KA TAKAI</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} korerorero</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} nga korerorero</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>A e kore e taea e matou te wareware i o hoa: te hunga i uru mai koe, me te hunga i uru mai ki a koe.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>TAHAKI</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Tokorua noa nga hoa e kaha ana ki te mahi tahi.</value>
+  </data>
 </root>

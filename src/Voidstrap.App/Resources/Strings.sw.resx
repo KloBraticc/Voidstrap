@@ -10783,4 +10783,19 @@ Washa RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>IMEFUNGWA</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Gumzo la {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>Soga za {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Na hatuwezi kusahau marafiki zako: wale uliojiunga nao, na wale waliojiunga nawe.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>MCHEZAJI WA PEMBENI</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Wenzake wawili tu wanaopitia kazi ya pamoja ya kilele.</value>
+  </data>
 </root>

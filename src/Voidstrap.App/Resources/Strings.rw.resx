@@ -10782,4 +10782,19 @@ Gufungura RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>YANDITSWE</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Ikiganiro cya {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>Ibiganiro bya {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Ntidushobora kwibagirwa inshuti zawe: abo winjiye, hamwe nuwifatanije nawe.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>KURUHANDE</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Amapali abiri gusa yiboneye gukorera hamwe.</value>
+  </data>
 </root>

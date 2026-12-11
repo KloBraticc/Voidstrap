@@ -10783,4 +10783,19 @@ Vula i-RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ISOGWE</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} incoko</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} iincoko</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Kwaye asinakubalibala abahlobo bakho: abo ubajoyinile, kunye nabo bazibandakanye nawe.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>UMMI ECALENI</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Abahlobo nje ababini abafumana umsebenzi weqela.</value>
+  </data>
 </root>

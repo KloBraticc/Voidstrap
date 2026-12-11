@@ -11088,4 +11088,19 @@ Activezi RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ÎMBLACHET</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Chat {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>Chat-uri {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Și nu-ți putem uita prietenii: cei la care te-ai alăturat și cei care ți s-au alăturat.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>TOVARASUL</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Doar doi prieteni care se confruntă cu lucrul în echipă de vârf.</value>
+  </data>
 </root>

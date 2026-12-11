@@ -10782,4 +10782,19 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>गुंडाळले</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} चॅट</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} गप्पा</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>आणि आम्ही तुमच्या मित्रांना विसरू शकत नाही: ज्यांना तुम्ही सामील झालात आणि जे तुमच्यात सामील झाले आहेत.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>साइडकिक</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>फक्त दोन मित्र शिखर टीमवर्क अनुभवत आहेत.</value>
+  </data>
 </root>

@@ -11087,4 +11087,19 @@ RiShade فعال شود؟</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>پیچیده شده</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>چت {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>چت های {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>و ما نمی توانیم دوستان شما را فراموش کنیم: آنهایی که به آنها پیوستید و کسانی که به شما پیوستند.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>جانبی</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>فقط دو دوست اوج کار تیمی را تجربه می کنند.</value>
+  </data>
 </root>

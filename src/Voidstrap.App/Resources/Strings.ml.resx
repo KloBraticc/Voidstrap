@@ -10782,4 +10782,19 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>പൊതിഞ്ഞു</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} ചാറ്റ്</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} ചാറ്റുകൾ</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>നിങ്ങളുടെ സുഹൃത്തുക്കളെ ഞങ്ങൾക്ക് മറക്കാൻ കഴിയില്ല: നിങ്ങൾ ചേർന്നവരും നിങ്ങളോടൊപ്പം ചേർന്നവരും.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>സൈഡ്കിക്ക്</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>രണ്ട് സുഹൃത്തുക്കൾ മാത്രമാണ് മികച്ച ടീം വർക്ക് അനുഭവിക്കുന്നത്.</value>
+  </data>
 </root>

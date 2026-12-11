@@ -11088,4 +11088,19 @@ Aktifkan RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>DIBUNGKUS</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Obrolan {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>Obrolan {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Dan kami tidak bisa melupakan teman-teman Anda: mereka yang bergabung dengan Anda, dan mereka yang bergabung dengan Anda.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>SAHABAT KARIB</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Hanya dua sahabat yang mengalami kerja tim puncak.</value>
+  </data>
 </root>

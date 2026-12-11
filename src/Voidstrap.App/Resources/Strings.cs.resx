@@ -11087,4 +11087,19 @@ Zapnout RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ZABALENO</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Chat {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} chaty</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>A nemůžeme zapomenout na vaše přátele: na ty, ke kterým jste se přidali, a na ty, kteří se přidali k vám.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>POMOCNÍK</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Jen dva kamarádi zažívají špičkovou týmovou práci.</value>
+  </data>
 </root>

@@ -10782,4 +10782,19 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ඔතා</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} කතාබස්</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} කතාබස්</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>තවද අපට ඔබේ මිතුරන් අමතක කළ නොහැක: ඔබ එක් වූ අය සහ ඔබ සමඟ එක් වූ අය.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>පැත්තකි</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>මිතුරන් දෙදෙනෙකු පමණක් උපරිම කණ්ඩායම් වැඩ අත්විඳිති.</value>
+  </data>
 </root>

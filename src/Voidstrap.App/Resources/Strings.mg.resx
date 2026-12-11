@@ -10782,4 +10782,19 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>nofonosina</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Vidin'ny {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>Ireo singa mifandraika amin'ny {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Ary tsy azonay hadinoina ny namanao: ireo nanatevin-daharana anao, ary ireo niaraka taminao.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>SIDEKICK</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Namana roa ihany no niaina fiaraha-miasa ambony indrindra.</value>
+  </data>
 </root>

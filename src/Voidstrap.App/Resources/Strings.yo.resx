@@ -10783,4 +10783,19 @@ Apeere:
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>Ti a we</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>iwiregbe {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} iwiregbe</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Ati pe a ko le gbagbe awọn ọrẹ rẹ: awọn ti o darapo, ati awọn ti o darapọ mọ ọ.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ẸGBẸGBẸ</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Awọn ọrẹ meji nikan ni iriri iṣẹ-ṣiṣe ẹgbẹ ti o ga julọ.</value>
+  </data>
 </root>

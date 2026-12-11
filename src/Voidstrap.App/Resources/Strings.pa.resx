@@ -10782,4 +10782,19 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ਲਪੇਟਿਆ</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} ਚੈਟ</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} ਚੈਟਸ</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>ਅਤੇ ਅਸੀਂ ਤੁਹਾਡੇ ਦੋਸਤਾਂ ਨੂੰ ਨਹੀਂ ਭੁੱਲ ਸਕਦੇ: ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਸ਼ਾਮਲ ਕੀਤਾ ਸੀ, ਅਤੇ ਉਹ ਜੋ ਤੁਹਾਡੇ ਨਾਲ ਸ਼ਾਮਲ ਹੋਏ ਸਨ।</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ਸਾਈਡਿਕਿਕ</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>ਸਿਰਫ਼ ਦੋ ਦੋਸਤ ਚੋਟੀ ਦੇ ਟੀਮ ਵਰਕ ਦਾ ਅਨੁਭਵ ਕਰ ਰਹੇ ਹਨ।</value>
+  </data>
 </root>

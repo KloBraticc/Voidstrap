@@ -10782,4 +10782,19 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>រុំ</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} ជជែក</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} ជជែក</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>ហើយយើងមិនអាចបំភ្លេចមិត្តរបស់អ្នកបានទេ៖ អ្នកដែលអ្នកបានចូលរួម និងអ្នកដែលចូលរួមជាមួយអ្នក។</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>SIDEKICK</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>មានតែមិត្តពីរនាក់ប៉ុណ្ណោះដែលមានបទពិសោធន៍ការងារជាក្រុមខ្ពស់បំផុត។</value>
+  </data>
 </root>

@@ -10781,4 +10781,19 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>போர்த்தப்பட்டது</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} அரட்டை</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} அரட்டைகள்</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>உங்கள் நண்பர்களை எங்களால் மறக்க முடியாது: நீங்கள் இணைந்தவர்கள் மற்றும் உங்களுடன் இணைந்தவர்கள்.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>பக்கவாட்டு</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>இரண்டு நண்பர்கள் மட்டுமே சிறந்த குழுப்பணியை அனுபவிக்கின்றனர்.</value>
+  </data>
 </root>

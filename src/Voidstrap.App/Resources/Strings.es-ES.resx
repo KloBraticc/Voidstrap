@@ -11087,4 +11087,19 @@ Ejemplo:
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ENVUELTO</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>charla {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>charlas {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Y no podemos olvidar a tus amigos: los que te uniste y los que se unieron a ti.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>COMPAÑERO</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Solo dos amigos que disfrutan del máximo trabajo en equipo.</value>
+  </data>
 </root>

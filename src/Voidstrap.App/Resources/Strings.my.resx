@@ -10781,4 +10781,19 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ထုပ်ထားသည်။</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} ချတ်</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} ချတ်များ</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>ပြီးတော့ မင်းရဲ့သူငယ်ချင်းတွေကို ငါတို့မေ့လို့မရဘူး။ မင်းနဲ့တွဲခဲ့တဲ့သူတွေနဲ့ မင်းကိုတွဲထားတဲ့သူတွေ။</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ဆိုက်ကိတ်</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>အပေါင်းအသင်း နှစ်ယောက်သာ အထွတ်အထိပ် အဖွဲ့လိုက် လုပ်နေရသည်။</value>
+  </data>
 </root>

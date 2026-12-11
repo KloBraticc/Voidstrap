@@ -10781,4 +10781,19 @@ Galluogi RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>WEDI EI WRTHIO</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>sgwrs {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} sgyrsiau</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Ac ni allwn anghofio eich ffrindiau: y rhai y gwnaethoch ymuno â chi, a'r rhai a ymunodd â chi.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>SIDEKICK</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Dim ond dau ffrind sy'n profi gwaith tîm brig.</value>
+  </data>
 </root>

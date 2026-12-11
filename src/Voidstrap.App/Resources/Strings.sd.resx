@@ -10782,4 +10782,19 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ويڙهيل</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} چيٽ</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} چيٽ</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>۽ اسان توهان جي دوستن کي وساري نٿا سگهون: جن کي توهان شامل ڪيو، ۽ جيڪي توهان سان شامل ٿيا.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>سائڊڪِڪ</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>صرف ٻه دوست چوٽي ٽيم ورڪ جو تجربو ڪري رهيا آهن.</value>
+  </data>
 </root>

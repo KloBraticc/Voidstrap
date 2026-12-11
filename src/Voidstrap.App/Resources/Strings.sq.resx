@@ -10782,4 +10782,19 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>E mbështjellur</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Biseda {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>Biseda {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Dhe ne nuk mund t'i harrojmë miqtë tuaj: ata që u bashkuat dhe ata që ju bashkuan.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>NDIHMËS</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Vetëm dy shokë po përjetojnë kulmin e punës ekipore.</value>
+  </data>
 </root>

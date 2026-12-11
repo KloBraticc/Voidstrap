@@ -11086,4 +11086,19 @@ Activer RiShade ?</value>
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ENVELOPPÉ</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>Bavarder avec {0}</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>Discussions {0}</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Et nous ne pouvons pas oublier vos amis : ceux que vous avez rejoints et ceux qui vous ont rejoint.</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>Acolyte</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Juste deux amis qui font l'expérience d'un travail d'équipe de pointe.</value>
+  </data>
 </root>

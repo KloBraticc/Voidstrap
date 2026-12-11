@@ -10782,4 +10782,19 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
     <value>ՓԱԹԵՐՎԱԾ</value>
   </data>
+  <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
+    <value>{0} զրույց</value>
+  </data>
+  <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
+    <value>{0} զրույցներ</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
+    <value>Եվ մենք չենք կարող մոռանալ ձեր ընկերներին. նրանց, ում միացել եք, և նրանց, ովքեր միացել են ձեզ:</value>
+  </data>
+  <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
+    <value>ԿՈՂՄԻԿ</value>
+  </data>
+  <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
+    <value>Ընդամենը երկու ընկերներ, որոնք գագաթնակետին թիմային աշխատանք են զգում:</value>
+  </data>
 </root>
