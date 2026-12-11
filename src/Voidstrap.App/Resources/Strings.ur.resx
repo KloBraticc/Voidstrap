@@ -3573,12 +3573,6 @@ Roblox ڈاؤن لوڈ ہو جائے گا۔ آپ لانچ کرنے سے پہلے
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>بلند آواز اور خاموش Roblox آڈیو کو متوازن رکھیں۔</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>ٹیلی میٹری بلاکر</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Roblox ٹیلی میٹری کو مسدود کریں۔ ایڈمنسٹریٹر تک رسائی ایک بار درکار ہے۔</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS انلاکر</value>
   </data>

@@ -3795,12 +3795,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Cân bằng âm thanh to và nhỏ của Roblox.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Chặn đo từ xa</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Chặn đo từ xa của Roblox. Cần quyền quản trị một lần.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>Mở khóa FPS</value>
   </data>

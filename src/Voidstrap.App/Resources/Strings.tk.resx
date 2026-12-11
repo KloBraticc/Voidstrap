@@ -3573,12 +3573,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Gaty we asuda Roblox sesini deňleşdiriň.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Telemetri bloklaýjy</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Roblox telemetriýasyny bloklaň. Dolandyryjynyň ygtyýary bir gezek gerek.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS gulpy</value>
   </data>

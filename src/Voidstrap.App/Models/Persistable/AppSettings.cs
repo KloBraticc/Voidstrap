@@ -103,7 +103,6 @@ namespace Voidstrap.Models.Persistable
         public bool CheckForUpdates { get; set; } = true;
         public bool AssetWarpPreloadFlagsOwned { get; set; }
         public Dictionary<string, string?> AssetWarpPreloadFlagBackup { get; set; } = [];
-        public bool BlockRobloxTelemetry { get; set; }
         public bool SpotifySignedIn { get; set; }
 
         public bool SpotifyMiniPlayer { get; set; }

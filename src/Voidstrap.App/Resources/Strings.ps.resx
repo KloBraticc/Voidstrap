@@ -3573,12 +3573,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>په لوړ غږ او خاموش Roblox آډیو توازن کړئ.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>د ټیلی میټری بلاکر</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>د Roblox ټیلی میټری بلاک کړئ. د مدیر لاسرسی یو ځل اړین دی.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS انلاکر</value>
   </data>

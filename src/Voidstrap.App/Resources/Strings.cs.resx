@@ -3780,12 +3780,6 @@ Co chcete udělat?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Vyrovná hlasité a tiché zvuky Robloxu.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Blokování telemetrie</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Zablokuje telemetrii Robloxu. Jednou je potřeba přístup správce.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>Odemknutí FPS</value>
   </data>

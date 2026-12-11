@@ -3765,12 +3765,6 @@ Apakah yang anda mahu lakukan?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Mengimbangkan audio Roblox yang kuat dan perlahan.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Penyekat telemetri</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Menyekat telemetri Roblox. Akses pentadbir diperlukan sekali.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>Pembuka had FPS</value>
   </data>

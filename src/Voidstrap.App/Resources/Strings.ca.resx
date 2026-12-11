@@ -3573,12 +3573,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Equilibra l'àudio Roblox fort i silenciós.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Bloquejador de telemetria</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Bloqueja la telemetria Roblox. L'accés d'administrador és necessari una vegada.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>DesbloquejadorFPS</value>
   </data>

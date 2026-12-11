@@ -3573,12 +3573,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Ampifandanja ny feo Roblox mafy sy mangina.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Mpanakana telemetry</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Block Roblox telemetry. Ilaina indray mandeha ny fidirana amin'ny mpitantana.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>MpamoronaFPS</value>
   </data>

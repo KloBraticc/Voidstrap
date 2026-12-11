@@ -9,7 +9,6 @@ public static class SettingsKeyResolver
 	private static readonly Dictionary<string, string> Aliases = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
 	{
 		["ActivityTrackingEnabled"] = "EnableActivityTracking",
-		["BlockTelemetry"] = "BlockRobloxTelemetry",
 		["Dialog"] = "BootstrapperStyle",
 		["DisableAppPatchEnabled"] = "UseDisableAppPatch",
 		["disablecrashhandleryayyysocool"] = "DisableCrash",

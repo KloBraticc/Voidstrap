@@ -3798,12 +3798,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Roblox の大きな音と小さな音のバランスを整えます。</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>テレメトリブロッカー</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Roblox のテレメトリをブロックします。管理者権限が一度だけ必要です。</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS アンロッカー</value>
   </data>

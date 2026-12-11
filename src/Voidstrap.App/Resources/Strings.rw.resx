@@ -3573,12 +3573,6 @@ Urashaka gukora iki?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Kuringaniza amajwi menshi kandi atuje Roblox.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Guhagarika telemetrie</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Hagarika telemeteri Roblox. Ubuyobozi bukenewe rimwe.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS gufungura</value>
   </data>

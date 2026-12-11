@@ -3801,12 +3801,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Вирівнює гучні й тихі звуки Roblox.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Блокувальник телеметрії</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Блокує телеметрію Roblox. Один раз потрібні права адміністратора.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>Розблокування FPS</value>
   </data>

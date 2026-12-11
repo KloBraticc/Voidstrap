@@ -3573,12 +3573,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Cydbwyso sain Roblox uchel a thawel.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Atalydd telemetreg</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Bloc telemetreg Roblox . Mae angen mynediad gweinyddwr unwaith.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>datgloyddFPS</value>
   </data>

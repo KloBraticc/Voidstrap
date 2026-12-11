@@ -3573,12 +3573,6 @@ Roblox ડાઉનલોડ થશે જ્યારે તમે તેને
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>મોટેથી અને શાંત Roblox ઑડિઓને સંતુલિત કરો.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>ટેલિમેટ્રી બ્લોકર</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>બ્લોક Roblox ટેલિમેટ્રી. એડમિનિસ્ટ્રેટર એક્સેસ એકવાર જરૂરી છે.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS અનલોકર</value>
   </data>

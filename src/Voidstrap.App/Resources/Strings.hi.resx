@@ -3573,12 +3573,6 @@ Roblox डाउनलोड हो जाएगा। आप लॉन्च �
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>तेज़ और शांत Roblox ऑडियो को संतुलित करें।</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>टेलीमेट्री अवरोधक</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Roblox टेलीमेट्री को ब्लॉक करें। एक बार व्यवस्थापक पहुंच की आवश्यकता है.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS अनलॉकर</value>
   </data>

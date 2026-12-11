@@ -3731,12 +3731,6 @@ Was möchtest du tun?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Gleicht laute und leise Roblox Töne aus.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Telemetrie Blocker</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Blockiert die Telemetrie von Roblox. Einmalig werden Administratorrechte benötigt.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS Entsperrung</value>
   </data>

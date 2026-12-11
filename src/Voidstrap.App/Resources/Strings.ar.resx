@@ -3819,12 +3819,6 @@
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>يوازن بين الأصوات العالية والهادئة في Roblox.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>حاجب القياس عن بعد</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>يحجب القياس عن بعد في Roblox. يلزم وصول المسؤول مرة واحدة.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>إلغاء قفل FPS</value>
   </data>

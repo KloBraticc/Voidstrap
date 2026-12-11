@@ -3777,12 +3777,6 @@ O que você gostaria de fazer?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Equilibra áudio alto e baixo do Roblox.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Bloqueador de telemetria</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Bloqueia a telemetria do Roblox. Acesso de administrador é necessário uma vez.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>Desbloqueio de FPS</value>
   </data>

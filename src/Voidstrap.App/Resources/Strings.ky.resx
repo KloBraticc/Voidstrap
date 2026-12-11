@@ -3573,12 +3573,6 @@ Roblox , аныVoidstrap аркылуу биринчи жолу ишке кир�
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Катуу жана тынч Roblox аудиону баланстаңыз.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Телеметриялык блокатор</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Блок Roblox телеметриясы. Администратор мүмкүнчүлүгү бир жолу керек.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS кулпусун ачкыч</value>
   </data>

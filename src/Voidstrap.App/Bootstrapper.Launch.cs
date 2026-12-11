@@ -118,20 +118,6 @@ public partial class Bootstrapper
         {
             if (!_safeMode && RobloxAssetCache.ConsumeStorageCleared())
                 await RestoreStoragePatchesAsync(ct);
-            if (App.Settings.Prop.BlockRobloxTelemetry && !TelemetryBlocker.IsApplied())
-            {
-                if (ProcessElevation.IsAdministrator())
-                {
-                    TelemetryBlocker.Apply();
-                }
-                else
-                {
-                    App.Logger.WriteLine(
-                        LOG_IDENT,
-                        "Telemetry block entries are missing and Voidstrap is not elevated, skipping reassert"
-                    );
-                }
-            }
             if (!_safeMode)
                 await LaunchCustomIntegrations(LOG_IDENT, preLaunch: true, ct);
             if (_launchMode == LaunchMode.Player && !_noConnection)

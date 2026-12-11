@@ -1531,11 +1531,11 @@ public partial class App : Application
                 return;
             }
             AssetWarpLegacyCleanup.Run();
-            if (Voidstrap.Integrations.TelemetryBlocker.IsApplied() && !Voidstrap.Integrations.TelemetryBlocker.Set(false))
+            if (!Voidstrap.Integrations.TelemetryBlockCleanup.Remove())
             {
                 Logger.WriteLine(
                     "App::RunFactoryReset",
-                    "The telemetry block in the hosts file could not be removed, continuing the reset. Voidstrap clears it on a later start or when Block Roblox telemetry is turned off"
+                    "The legacy telemetry block in the hosts file could not be removed, continuing the reset. Voidstrap tries again on a later start"
                 );
             }
             Voidstrap.Integrations.RobloxAppStorage.Reset();
@@ -1604,21 +1604,12 @@ public partial class App : Application
 
     private static void ClearLeftoverTelemetryBlock()
     {
-        if (!Voidstrap.Integrations.TelemetryBlocker.IsApplied())
+        if (!Voidstrap.Integrations.TelemetryBlockCleanup.IsApplied())
         {
             return;
         }
-        if (!Voidstrap.Utility.ProcessElevation.IsAdministrator())
+        if (Voidstrap.Integrations.TelemetryBlockCleanup.Remove())
         {
-            Logger.WriteLine(
-                "App::OnStartup",
-                "The hosts telemetry block is still active from the previous install, run Voidstrap as administrator to clear it"
-            );
-            return;
-        }
-        if (Voidstrap.Integrations.TelemetryBlocker.Remove())
-        {
-            Settings.Prop.BlockRobloxTelemetry = false;
             Logger.WriteLine("App::OnStartup", "Cleared the hosts telemetry block left over from the previous install");
         }
     }
@@ -1775,7 +1766,7 @@ public partial class App : Application
     {
         TryStartup("Controller service", UI.ControllerService.Initialize);
         InstallEnabledOverlays();
-        TryStartup("Telemetry blocker", () => Task.Run(Voidstrap.Integrations.TelemetryBlocker.SyncSettingFromState));
+        TryStartup("Roblox telemetry restore", () => Task.Run(Voidstrap.Integrations.TelemetryBlockCleanup.RunAtStartup));
         if (Voidstrap.Utility.Platform.SupportsAudioDucking)
         {
             TryStartup("Audio ducking", Voidstrap.Integrations.AudioDucker.ApplyFromSettings);

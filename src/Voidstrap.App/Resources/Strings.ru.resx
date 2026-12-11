@@ -3792,12 +3792,6 @@ Roblox будет скачан при первом запуске через Voi
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Выравнивает громкие и тихие звуки Roblox.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Блокировщик телеметрии</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Блокирует телеметрию Roblox. Один раз нужны права администратора.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>Разблокировка FPS</value>
   </data>

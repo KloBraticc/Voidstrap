@@ -3573,12 +3573,6 @@ Roblox sa stiahne, keď ho prvýkrát spustíte cez Voidstrap. Pred spustením m
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Vyvážte hlasný a tichý zvuk Roblox.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Telemetrický blokátor</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Bloková telemetria Roblox. Prístup správcu je potrebný raz.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>OdomykačFPS</value>
   </data>

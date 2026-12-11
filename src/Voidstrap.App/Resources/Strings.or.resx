@@ -3573,12 +3573,6 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>ଉଚ୍ଚ ଏବଂ ଶାନ୍ତ Roblox ଅଡିଓକୁ ସନ୍ତୁଳିତ କରନ୍ତୁ |</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>ଟେଲିମେଟ୍ରି ବ୍ଲକର୍ |</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Roblox ଟେଲିମେଟ୍ରିକୁ ଅବରୋଧ କରନ୍ତୁ | ଆଡମିନିଷ୍ଟ୍ରେଟର୍ ଆକ୍ସେସ୍ ଥରେ ଆବଶ୍ୟକ |</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS ଅନଲକର୍ |</value>
   </data>

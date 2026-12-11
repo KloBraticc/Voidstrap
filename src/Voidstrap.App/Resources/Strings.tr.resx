@@ -3789,12 +3789,6 @@ Ne yapmak istersiniz?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Roblox'taki yüksek ve alçak sesleri dengeler.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Telemetri engelleyici</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Roblox telemetrisini engeller. Bir kez yönetici erişimi gerekir.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS kilidi açıcı</value>
   </data>

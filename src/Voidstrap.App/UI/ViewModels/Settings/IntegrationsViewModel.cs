@@ -38,8 +38,6 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
     private readonly bool _ownsWatcher;
     private readonly CancellationTokenSource _lifetimeCts = new();
     private bool _disposed;
-    private bool _blockTelemetry;
-    private int _telemetryVersion;
 
     private CustomIntegration? _selectedCustomIntegration;
 
@@ -410,22 +408,6 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
                 }
             }
             OnPropertyChanged(nameof(SnapTapKeys));
-        }
-    }
-
-    public bool BlockTelemetry
-    {
-        get { return _blockTelemetry; }
-        set
-        {
-            if (_blockTelemetry == value)
-            {
-                return;
-            }
-            _blockTelemetry = value;
-            OnPropertyChanged(nameof(BlockTelemetry));
-            int version = Interlocked.Increment(ref _telemetryVersion);
-            _ = ApplyTelemetrySettingAsync(value, version);
         }
     }
 
@@ -1036,7 +1018,6 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
     {
         _watcher = watcher;
         _ownsWatcher = ownsWatcher;
-        _blockTelemetry = App.Settings.Prop.BlockRobloxTelemetry;
         OpenHistoryWindowCommand = new RelayCommand(OpenHistoryWindow);
         MusicWindowCommand = new RelayCommand(MusicPlayerWindow);
         GrantSnapTapAccessCommand = new AsyncRelayCommand(GrantSnapTapAccessAsync);
@@ -1195,47 +1176,6 @@ public class IntegrationsViewModel : NotifyPropertyChangedViewModel, IDisposable
                 SelectedCustomIntegration.Location = openFileDialog.FileName;
                 OnPropertyChanged(nameof(SelectedCustomIntegration));
             }
-        }
-    }
-
-    private async Task ApplyTelemetrySettingAsync(bool value, int version)
-    {
-        try
-        {
-            bool applied = await TelemetryBlocker.SetAsync(value, _lifetimeCts.SafeToken()).ConfigureAwait(false);
-            if (_disposed || version != Volatile.Read(ref _telemetryVersion))
-            {
-                return;
-            }
-            await Application.Current.Dispatcher.InvokeAsync(() =>
-            {
-                if (_disposed || version != Volatile.Read(ref _telemetryVersion))
-                {
-                    return;
-                }
-                if (applied)
-                {
-                    App.Settings.Prop.BlockRobloxTelemetry = value;
-                    App.Settings.SaveDeferred();
-                    return;
-                }
-                _blockTelemetry = !value;
-                OnPropertyChanged(nameof(BlockTelemetry));
-                string reason =
-                    !Voidstrap.Utility.Platform.IsWindows && !string.IsNullOrWhiteSpace(TelemetryBlocker.LastLinuxFailure)
-                        ? TelemetryBlocker.LastLinuxFailure + "."
-                        : "Administrator approval is required to edit the hosts file.";
-                Frontend.ShowMessageBox(
-                    (value ? "Voidstrap could not enable the telemetry blocker. " : "Voidstrap could not disable the telemetry blocker. ")
-                        + reason,
-                    MessageBoxImage.Warning
-                );
-            });
-        }
-        catch (OperationCanceledException) { }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("IntegrationsViewModel::ApplyTelemetrySetting", ex);
         }
     }
 

@@ -3789,12 +3789,6 @@ Roblox ще бъде изтеглен, когато го стартирате з
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Балансира силните и тихите звуци в Roblox.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Блокиране на телеметрията</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Блокира телеметрията на Roblox. Еднократно са нужни администраторски права.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>Отключване на FPS</value>
   </data>

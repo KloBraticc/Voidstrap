@@ -3573,12 +3573,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>मोठ्याने आणि शांत Roblox ऑडिओ संतुलित करा.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>टेलीमेट्री ब्लॉकर</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Roblox टेलिमेट्री ब्लॉक करा. प्रशासक प्रवेश एकदा आवश्यक आहे.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS अनलॉकर</value>
   </data>

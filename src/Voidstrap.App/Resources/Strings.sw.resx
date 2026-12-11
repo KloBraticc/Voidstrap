@@ -3573,12 +3573,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Sawazisha sauti kubwa na tulivu ya Roblox.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Kizuizi cha Telemetry</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Zuia Roblox telemetry. Ufikiaji wa msimamizi unahitajika mara moja.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>Kifungua kinywa chaFPS</value>
   </data>

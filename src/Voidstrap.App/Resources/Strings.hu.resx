@@ -3795,12 +3795,6 @@ Mit szeretnél tenni?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Kiegyenlíti a Roblox hangos és halk hangjait.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Telemetria blokkoló</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Letiltja a Roblox telemetriáját. Egyszer rendszergazdai hozzáférés szükséges.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS feloldás</value>
   </data>

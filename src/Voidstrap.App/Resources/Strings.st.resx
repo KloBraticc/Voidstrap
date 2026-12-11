@@ -3573,12 +3573,6 @@ U ka rata ho etsa eng?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Leka-lekanya molumo o phahameng le o khutsitseng oa Roblox.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Sethibela telemetry</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Thibela Roblox telemetry. Phihlello ea batsamaisi e hlokahala hang.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>Se notlolla saFPS</value>
   </data>

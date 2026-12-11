@@ -3573,12 +3573,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>დააბალანსეთ ხმამაღალი და მშვიდი Roblox აუდიო.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>ტელემეტრიის ბლოკატორი</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Roblox ტელემეტრიის დაბლოკვა. ადმინისტრატორის წვდომა საჭიროა ერთხელ.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS განბლოკერი</value>
   </data>

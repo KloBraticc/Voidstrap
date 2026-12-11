@@ -180,16 +180,8 @@ public static class LaunchHandler
         }
         if (App.LaunchSettings.TelemetryBlockFlag.Active)
         {
-            bool enable = !string.Equals(App.LaunchSettings.TelemetryBlockFlag.Data, "off", StringComparison.OrdinalIgnoreCase);
-            App.Logger.WriteLine("LaunchHandler::ProcessLaunchArgs", "Applying telemetry block state: " + (enable ? "on" : "off"));
-            if (enable)
-            {
-                TelemetryBlocker.Apply();
-            }
-            else
-            {
-                TelemetryBlocker.Remove();
-            }
+            App.Logger.WriteLine("LaunchHandler::ProcessLaunchArgs", "Removing the legacy telemetry block from the hosts file");
+            TelemetryBlockCleanup.Remove();
             App.Terminate();
             return;
         }

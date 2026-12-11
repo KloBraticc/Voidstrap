@@ -3573,12 +3573,6 @@ Roblox ለመጀመሪያ ጊዜ በVoidstrap በኩል ሲያስጀምሩት �
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>ጮክ ያለ እና ጸጥታ ያለው Roblox ኦዲዮ ሚዛን።</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>ቴሌሜትሪ ማገጃ</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Roblox ቴሌሜትሪ አግድ። የአስተዳዳሪ መዳረሻ አንድ ጊዜ ያስፈልጋል።</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS መክፈቻ</value>
   </data>

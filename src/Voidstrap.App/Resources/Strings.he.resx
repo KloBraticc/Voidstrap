@@ -3573,12 +3573,6 @@ Roblox יוריד כשתפעיל אותו דרך Voidstrap בפעם הראשונ
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>איזון אודיו Roblox חזק ושקט.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>חוסם טלמטריה</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>חסום טלמטריית Roblox. נדרשת גישת מנהל פעם אחת.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>פתיחת נעילה של FPS</value>
   </data>

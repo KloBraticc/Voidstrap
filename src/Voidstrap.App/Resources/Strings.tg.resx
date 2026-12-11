@@ -3573,12 +3573,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Аудиои Roblox баланд ва оромро мувозинат кунед.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Блокери телеметрия</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Блоки Roblox телеметрия. Дастрасии администратор як маротиба лозим аст.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>ҚулфиFPS</value>
   </data>

@@ -3573,12 +3573,6 @@
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Εξισορροπήστε τον δυνατό και αθόρυβο ήχο Roblox.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Αναστολέας τηλεμετρίας</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Μπλοκ τηλεμετρίας Roblox. Η πρόσβαση διαχειριστή απαιτείται μία φορά.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>ΞεκλείδωμαFPS</value>
   </data>

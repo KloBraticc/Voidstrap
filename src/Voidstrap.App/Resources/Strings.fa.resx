@@ -3825,12 +3825,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>صداهای بلند و آرام Roblox را متعادل می‌کند.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>مسدودکننده تله‌متری</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>تله‌متری Roblox را مسدود می‌کند. یک بار دسترسی مدیر لازم است.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>آزادکننده FPS</value>
   </data>

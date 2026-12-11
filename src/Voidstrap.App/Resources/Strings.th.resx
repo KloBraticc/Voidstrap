@@ -3786,12 +3786,6 @@ Roblox จะถูกดาวน์โหลดเมื่อคุณเป�
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>ปรับสมดุลเสียงดังและเบาของ Roblox</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>ตัวบล็อกการส่งข้อมูล</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>บล็อกการส่งข้อมูลของ Roblox ต้องใช้สิทธิ์ผู้ดูแลระบบหนึ่งครั้ง</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>ปลดล็อก FPS</value>
   </data>

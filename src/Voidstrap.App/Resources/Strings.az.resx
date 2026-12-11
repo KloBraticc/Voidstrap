@@ -3573,12 +3573,6 @@ Nə etmək istərdiniz?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Yüksək və sakit Roblox səsini balanslaşdırın.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Telemetriya blokeri</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Blok Roblox telemetriyası. Administrator girişi bir dəfə tələb olunur.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS kilidini açan</value>
   </data>

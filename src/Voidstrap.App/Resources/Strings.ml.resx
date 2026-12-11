@@ -3573,12 +3573,6 @@ Roblox നിങ്ങൾ ആദ്യമായിVoidstrap വഴി ലോഞ�
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>ഉച്ചത്തിലുള്ളതും ശാന്തവുമായ Roblox ഓഡിയോ ബാലൻസ് ചെയ്യുക.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>ടെലിമെട്രി ബ്ലോക്കർ</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Roblox ടെലിമെട്രി തടയുക. അഡ്മിനിസ്ട്രേറ്റർ ആക്സസ് ഒരിക്കൽ ആവശ്യമാണ്.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS അൺലോക്കർ</value>
   </data>

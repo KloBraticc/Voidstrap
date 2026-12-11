@@ -3573,12 +3573,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Ibbilanċja l-awdjo Roblox qawwi u kwiet.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Imblokkatur tat-telemetrija</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Blokk Roblox telemetrija. Aċċess għall-amministratur huwa meħtieġ darba.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS unlocker</value>
   </data>

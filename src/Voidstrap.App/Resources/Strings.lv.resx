@@ -3573,12 +3573,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Līdzsvaro skaļu un klusu Roblox audio.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Telemetrijas bloķētājs</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Bloķēt Roblox telemetriju. Administratora piekļuve ir nepieciešama vienreiz.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS atbloķētājs</value>
   </data>

@@ -3573,12 +3573,6 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>يۇقىرى ئاۋازلىق ۋە جىمجىت Roblox ئاۋازنى تەڭپۇڭلاشتۇرۇڭ.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>تېلېگراف توسقۇچى</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Roblox تېلېفونىنى توسۇڭ. باشقۇرغۇچى زىيارەت قىلىش بىر قېتىم لازىم.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS قۇلۇپ ئېچىش</value>
   </data>

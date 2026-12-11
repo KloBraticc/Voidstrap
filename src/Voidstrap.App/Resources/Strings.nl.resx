@@ -3756,12 +3756,6 @@ Wat wil je doen?</value>
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>Brengt luid en zacht Roblox geluid in balans.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Telemetrieblokkering</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Blokkeert Roblox telemetrie. Eenmalig zijn beheerdersrechten nodig.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS ontgrendeling</value>
   </data>

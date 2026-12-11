@@ -3573,12 +3573,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Integrations.BalanceLoudAndQuietRobloxAudio" xml:space="preserve">
     <value>ඝෝෂාකාරී සහ නිහඬ Roblox ශ්‍රව්‍ය සමතුලිත කරන්න.</value>
   </data>
-  <data name="Ui.Integrations.TelemetryBlocker" xml:space="preserve">
-    <value>Telemetry අවහිරකරු</value>
-  </data>
-  <data name="Ui.Integrations.BlockRobloxTelemetryAdministratorAccessIs" xml:space="preserve">
-    <value>Roblox ටෙලිමිතිය අවහිර කරන්න. පරිපාලක ප්රවේශය එක් වරක් අවශ්ය වේ.</value>
-  </data>
   <data name="Ui.Integrations.FPSUnlocker" xml:space="preserve">
     <value>FPS අගුළු ඇරීම</value>
   </data>
