@@ -25,13 +25,6 @@ public sealed class GameVideoView : ContentControl
         new PropertyMetadata(null, OnVideoPathChanged)
     );
 
-    public static readonly DependencyProperty StartDelayMillisecondsProperty = DependencyProperty.Register(
-        nameof(StartDelayMilliseconds),
-        typeof(int),
-        typeof(GameVideoView),
-        new PropertyMetadata(0)
-    );
-
     private static readonly DependencyPropertyKey IsVideoLoadingPropertyKey = DependencyProperty.RegisterReadOnly(
         nameof(IsVideoLoading),
         typeof(bool),
@@ -73,13 +66,9 @@ public sealed class GameVideoView : ContentControl
 
     private string? _playingPath;
 
-    private DispatcherTimer? _startDelayTimer;
+    private long _videoStartTicks;
 
-    private string? _startPendingPath;
-
-    private string? _delayedPath;
-
-    private bool _delayElapsed;
+    private long _loadedTicks;
 
     public GameVideoView()
     {
@@ -92,12 +81,6 @@ public sealed class GameVideoView : ContentControl
     {
         get => (string?)GetValue(VideoPathProperty);
         set => SetValue(VideoPathProperty, value);
-    }
-
-    public int StartDelayMilliseconds
-    {
-        get => (int)GetValue(StartDelayMillisecondsProperty);
-        set => SetValue(StartDelayMillisecondsProperty, value);
     }
 
     public bool IsVideoLoading => (bool)GetValue(IsVideoLoadingProperty);
@@ -142,6 +125,7 @@ public sealed class GameVideoView : ContentControl
 
     private void Control_Loaded(object sender, RoutedEventArgs e)
     {
+        _loadedTicks = Environment.TickCount64;
         AttachHostWindow(Window.GetWindow(this));
         Refresh();
     }
@@ -174,74 +158,59 @@ public sealed class GameVideoView : ContentControl
         if (!IsVisible || string.IsNullOrEmpty(VideoPath) || _hostWindow?.WindowState == System.Windows.WindowState.Minimized)
             Teardown();
         else if (Voidstrap.Utility.Platform.UsesPortableUi || _webViewUnavailable || GpuInventory.IsVirtualMachine)
-        {
-            if (!TryScheduleStart(VideoPath))
-                StartPortable(VideoPath);
-        }
-        else if (_view == null && !_starting && !_deferred)
-        {
-            if (TryScheduleStart(VideoPath))
-                return;
-            SetVideoLoading(true);
-            _deferred = true;
-            Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, StartDeferred);
-        }
+            StartPortable(VideoPath);
         else
             _ = StartAsync(VideoPath);
     }
 
-    private bool TryScheduleStart(string path)
-    {
-        if (StartDelayMilliseconds <= 0 || _view != null || _media != null)
-            return false;
-        if (_delayElapsed && _delayedPath == path)
-            return false;
-        if (_startDelayTimer != null && _startPendingPath == path)
-            return true;
-        _startPendingPath = path;
-        _delayedPath = path;
-        _delayElapsed = false;
-        SetVideoLoading(true);
-        _startDelayTimer ??= new DispatcherTimer(DispatcherPriority.Background);
-        _startDelayTimer.Stop();
-        _startDelayTimer.Tick -= StartDelay_Tick;
-        _startDelayTimer.Tick += StartDelay_Tick;
-        _startDelayTimer.Interval = TimeSpan.FromMilliseconds(StartDelayMilliseconds);
-        _startDelayTimer.Start();
-        return true;
-    }
+    private static readonly object EnvironmentLock = new();
 
-    private void StartDelay_Tick(object? sender, EventArgs e)
+    private static Task<CoreWebView2Environment>? _environmentTask;
+
+    internal static void Prewarm()
     {
-        if (_startDelayTimer != null)
-        {
-            _startDelayTimer.Stop();
-            _startDelayTimer.Tick -= StartDelay_Tick;
-        }
-        string? path = _startPendingPath;
-        _startPendingPath = null;
-        if (path == null || VideoPath != path)
-        {
-            _delayElapsed = false;
-            SetVideoLoading(false);
+        if (_webViewUnavailable || Voidstrap.Utility.Platform.UsesPortableUi || GpuInventory.IsVirtualMachine)
             return;
-        }
-        _delayElapsed = _delayedPath == path;
-        Refresh();
+        Dispatcher? dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher == null || dispatcher.HasShutdownStarted)
+            return;
+        dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => _ = ObserveEnvironmentAsync()));
     }
 
-    private bool _deferred;
+    private static Task<CoreWebView2Environment> GetEnvironmentAsync()
+    {
+        lock (EnvironmentLock)
+            return _environmentTask ??= CreateEnvironmentAsync();
+    }
+
+    private static async Task<CoreWebView2Environment> CreateEnvironmentAsync()
+    {
+        string folder = Path.Combine(Paths.Cache, "GameVideoWebView");
+        Directory.CreateDirectory(folder);
+        return await CoreWebView2Environment
+            .CreateAsync(null, folder, new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required"))
+            .ConfigureAwait(false);
+    }
+
+    private static async Task ObserveEnvironmentAsync()
+    {
+        const string LOG_IDENT = "GameVideoView::Prewarm";
+        try
+        {
+            long started = Environment.TickCount64;
+            await GetEnvironmentAsync();
+            App.Logger.WriteLine(
+                LOG_IDENT,
+                "The game video engine is ready after " + (Environment.TickCount64 - started) + " ms"
+            );
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The game video engine is not available: " + ex.Message);
+        }
+    }
 
     private static bool _webViewUnavailable;
-
-    private void StartDeferred()
-    {
-        _deferred = false;
-        if (_startPendingPath != null)
-            return;
-        if (IsLoaded && IsVisible && !string.IsNullOrEmpty(VideoPath) && _hostWindow?.WindowState != System.Windows.WindowState.Minimized)
-            _ = StartAsync(VideoPath);
-    }
 
     private void StartPortable(string path)
     {
@@ -307,15 +276,11 @@ public sealed class GameVideoView : ContentControl
         _starting = true;
         Teardown();
         SetVideoLoading(true);
+        _videoStartTicks = Environment.TickCount64;
         WebView2CompositionControl? view = null;
         try
         {
-            string folder = Path.Combine(Paths.Cache, "GameVideoWebView");
-            CoreWebView2Environment environment = await CoreWebView2Environment.CreateAsync(
-                null,
-                folder,
-                new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required")
-            );
+            CoreWebView2Environment environment = await GetEnvironmentAsync();
             view = new WebView2CompositionControl { DefaultBackgroundColor = System.Drawing.Color.Transparent };
             Content = view;
             _pendingView = view;
@@ -348,7 +313,7 @@ public sealed class GameVideoView : ContentControl
             await File.WriteAllTextAsync(
                 Path.Combine(Path.GetDirectoryName(path)!, page),
                 "<!doctype html><html><body style=\"margin:0;background:transparent;overflow:hidden\">"
-                    + $"<video src=\"{source}\" autoplay muted loop playsinline style=\"width:100vw;height:100vh;object-fit:cover;pointer-events:none;visibility:hidden\" onloadeddata=\"this.style.visibility='visible';chrome.webview.postMessage('video-ready')\" onerror=\"chrome.webview.postMessage('video-error')\"></video>"
+                    + $"<video src=\"{source}\" autoplay muted loop playsinline preload=\"auto\" style=\"width:100vw;height:100vh;object-fit:cover;pointer-events:none;visibility:hidden\" onloadeddata=\"this.style.visibility='visible';chrome.webview.postMessage('video-ready')\" onerror=\"chrome.webview.postMessage('video-error')\"></video>"
                     + "</body></html>"
             );
             if (!ReferenceEquals(Content, view) || !IsVisible || VideoPath != path)
@@ -405,10 +370,19 @@ public sealed class GameVideoView : ContentControl
         string? message = e.TryGetWebMessageAsString();
         if (message == "video-ready")
         {
+            long started = _videoStartTicks;
+            long loaded = _loadedTicks;
             Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
             {
                 if (ReferenceEquals(_view?.CoreWebView2, sender) && VideoPath == path)
+                {
                     SetVideoLoading(false);
+                    long now = Environment.TickCount64;
+                    App.Logger.WriteLine(
+                        LOG_IDENT,
+                        "The game video appeared " + (now - loaded) + " ms after the page opened, playback setup took " + (now - started) + " ms"
+                    );
+                }
             }));
             return;
         }
@@ -425,15 +399,6 @@ public sealed class GameVideoView : ContentControl
     private void Teardown()
     {
         SetVideoLoading(false);
-        if (_startDelayTimer != null)
-        {
-            _startDelayTimer.Stop();
-            _startDelayTimer.Tick -= StartDelay_Tick;
-            _startDelayTimer = null;
-        }
-        _startPendingPath = null;
-        _delayedPath = null;
-        _delayElapsed = false;
         if (_frameTimer != null)
         {
             _frameTimer.Stop();

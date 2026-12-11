@@ -1283,7 +1283,10 @@ public partial class App : Application
         {
             TryStartup("Plugins", Voidstrap.Integrations.Plugins.PluginHost.Start);
             if (LaunchSettings.RobloxLaunchMode == LaunchMode.None)
+            {
                 TryStartup("Homepage warm up", () => Voidstrap.Utility.HomePageWarmup.Start(_lifetimeCancellation.SafeToken()));
+                TryStartup("Game video warm up", Voidstrap.UI.Elements.Controls.GameVideoView.Prewarm);
+            }
         }
         _ = Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(LogStartupTimeline));
         LaunchHandler.ProcessLaunchArgs();

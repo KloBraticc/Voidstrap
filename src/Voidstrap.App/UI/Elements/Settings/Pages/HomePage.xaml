@@ -529,7 +529,7 @@
                             <Border Height="320" util:ResponsiveLayout.AspectRatio="3.2" MinHeight="300" MaxHeight="440" CornerRadius="14" util:RoundedClip.Radius="14" Background="#FF0B0B0D" Visibility="{Binding FeaturedVisibility}" Tag="{Binding FeaturedGame}" Cursor="Hand" MouseLeftButtonUp="GameThumbnail_Click">
                                 <Grid util:RoundedClip.Radius="14">
                                     <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding FeaturedGame.ThumbnailUrl}"/>
-                                    <controls:GameVideoView VideoPath="{Binding FeaturedVideoPath}" StartDelayMilliseconds="1200" IsHitTestVisible="False"/>
+                                    <controls:GameVideoView VideoPath="{Binding FeaturedVideoPath}" IsHitTestVisible="False"/>
                                     <Border IsHitTestVisible="False">
                                         <Border.Background>
                                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
