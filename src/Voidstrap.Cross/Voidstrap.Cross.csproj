@@ -572,6 +572,10 @@
 		<None Include="$(LinuxGlfwLibrary)" Condition="Exists('$(LinuxGlfwLibrary)')" Link="libglfw.so.3" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
 	</ItemGroup>
 
+	<Target Name="RequireFreeBSDX64" BeforeTargets="PrepareForBuild" Condition="$(RuntimeIdentifier.StartsWith('freebsd')) And !$(RuntimeIdentifier.EndsWith('-x64'))">
+		<Error Text="Only freebsd-x64 builds are supported. The FreeBSD native libraries are built for x64." />
+	</Target>
+
 	<Target Name="RequireFreeBSDGraphicsLibraries" BeforeTargets="AssignTargetPaths" Condition="$(RuntimeIdentifier.StartsWith('freebsd')) And '$(DesignTimeBuild)' != 'true'">
 		<Error Condition="!Exists('$(LinuxWgpuLibrary)') Or !Exists('$(LinuxGlfwLibrary)')" Text="FreeBSD builds need libwgpu_native.so and libglfw.so.3 in external/LibreWPF/freebsd-x64. Build them with build/Packaging/Linux/build-wgpu-native.sh and build-glfw-native.sh on FreeBSD." />
 		<Error Condition="'$(VoidstrapFreeBSDNativeDirectory)' != '' And (!Exists('$(LinuxEditorCompatLibrary)') Or !Exists('$(VoidImageLibrary)') Or !Exists('$(VoidClipLibrary)') Or !Exists('$(VoidRpcLibrary)') Or !Exists('$(VoidLogLibrary)') Or !Exists('$(VoidStateLibrary)'))" Text="The FreeBSD native libraries are missing from $(VoidstrapFreeBSDNativeDirectory)" />

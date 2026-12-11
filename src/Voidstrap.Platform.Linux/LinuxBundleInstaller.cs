@@ -327,6 +327,10 @@ public static partial class LinuxBundleInstaller
 		{
 			return true;
 		}
+		if (HostSystem.IsFreeBSD)
+		{
+			return false;
+		}
 
 		return ManagedRoots.Any(root => normalized.Equals(root, StringComparison.Ordinal) || normalized.StartsWith(root + "/", StringComparison.Ordinal));
 	}

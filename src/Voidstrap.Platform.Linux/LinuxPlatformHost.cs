@@ -17,6 +17,7 @@ namespace Voidstrap.Platform.Linux;
 public sealed partial class LinuxPlatformHost : IPlatformHost
 {
 	private readonly LinuxSoberRuntimeProvider _soberPlayerRuntime;
+	private readonly LinuxRosemaryRuntimeProvider _rosemaryPlayerRuntime;
 	private IRobloxRuntimeProvider _playerRuntime;
 	public LinuxPlatformHost()
 		: this(new SystemProcessService(), null, LinuxRuntimeEnvironmentInfo.Detect())
@@ -41,10 +42,13 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 		SecureStore = new LinuxSecureStore(Processes);
 		LinuxSoberRuntimeProvider playerRuntime = new(Processes, runtimeEnvironment);
 		LinuxVinegarStudioRuntimeProvider studioRuntime = new(Processes, runtimeEnvironment);
+		LinuxRosemaryRuntimeProvider rosemaryPlayerRuntime = new(Processes, RuntimeKind.Player);
+		LinuxRosemaryRuntimeProvider rosemaryStudioRuntime = new(Processes, RuntimeKind.Studio);
 		_soberPlayerRuntime = playerRuntime;
+		_rosemaryPlayerRuntime = rosemaryPlayerRuntime;
 		MocktailRuntime = new LinuxMocktailRuntimeProvider(Processes);
-		_playerRuntime = playerRuntime;
-		StudioRuntime = studioRuntime;
+		_playerRuntime = HostSystem.IsFreeBSD ? rosemaryPlayerRuntime : playerRuntime;
+		StudioRuntime = HostSystem.IsFreeBSD ? rosemaryStudioRuntime : studioRuntime;
 		LinuxProtocolRegistration protocolRegistration = new(Processes, (LinuxPaths)Paths);
 		ProtocolRegistration = protocolRegistration;
 		Updater = updater ?? new UnavailablePlatformUpdater(CreateUpdaterCapability());
@@ -64,8 +68,8 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 				Overlay.Capability,
 				Input.Capability,
 				AudioSession.Capability,
-				playerRuntime.PrerequisiteCapability,
-				studioRuntime.PrerequisiteCapability,
+				HostSystem.IsFreeBSD ? rosemaryPlayerRuntime.PrerequisiteCapability : playerRuntime.PrerequisiteCapability,
+				HostSystem.IsFreeBSD ? rosemaryStudioRuntime.PrerequisiteCapability : studioRuntime.PrerequisiteCapability,
 				protocolRegistration.Capability));
 	}
 
@@ -85,6 +89,11 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 
 	public void SelectPlayerRuntime(string runtime, string? mocktailExecutable = null)
 	{
+		if (HostSystem.IsFreeBSD)
+		{
+			_playerRuntime = _rosemaryPlayerRuntime;
+			return;
+		}
 		MocktailRuntime.SetExecutablePath(mocktailExecutable);
 		_playerRuntime = string.Equals(runtime, "mocktail", StringComparison.OrdinalIgnoreCase)
 			&& LinuxMocktailRuntimeProvider.IsSupportedHost
@@ -118,7 +127,8 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 		CapabilityDescriptor studioPrerequisite,
 		CapabilityDescriptor protocolRegistration)
 	{
-		yield return Available(FeatureId.DesktopShell, HostSystem.IsFreeBSD ? "Native FreeBSD desktop support is available" : "Native Linux desktop support is available");
+		string systemName = HostSystem.IsFreeBSD ? "FreeBSD" : "Linux";
+		yield return Available(FeatureId.DesktopShell, "Native " + systemName + " desktop support is available");
 		yield return CreateEmbeddedBrowserCapability();
 		if (HostSystem.IsFreeBSD)
 		{
@@ -145,9 +155,9 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 		yield return audioSession;
 		yield return CreateResourceOptimizationCapability();
 		yield return CreateAssetInjectionCapability(playerPrerequisite, studioPrerequisite);
-		yield return new CapabilityDescriptor(FeatureId.FrameGeneration, CapabilityState.Unavailable, "Windows frame generation is not available on Linux");
-		yield return new CapabilityDescriptor(FeatureId.VirtualController, CapabilityState.Unavailable, "Windows virtual controller support is not available on Linux");
-		yield return new CapabilityDescriptor(FeatureId.ExtensionNativeAssets, CapabilityState.RequiresExternalRuntime, "Extensions require Linux native assets");
+		yield return new CapabilityDescriptor(FeatureId.FrameGeneration, CapabilityState.Unavailable, "Windows frame generation is not available on " + systemName);
+		yield return new CapabilityDescriptor(FeatureId.VirtualController, CapabilityState.Unavailable, "Windows virtual controller support is not available on " + systemName);
+		yield return new CapabilityDescriptor(FeatureId.ExtensionNativeAssets, CapabilityState.RequiresExternalRuntime, "Extensions require " + systemName + " native assets");
 	}
 
 	private static CapabilityDescriptor CreateRuntimeCapability(CapabilityDescriptor prerequisite, string reason, string requiredAction)
@@ -160,10 +170,10 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 	private static CapabilityDescriptor CreateRosemaryCapability(FeatureId feature)
 	{
 		if (!LinuxRosemary.IsSupportedHost)
-			return new CapabilityDescriptor(feature, CapabilityState.Unavailable, "Rosemary only runs on x86_64 FreeBSD");
+			return new CapabilityDescriptor(feature, CapabilityState.Unavailable, "Rosemary only runs on x86_64 FreeBSD, this machine is " + RuntimeInformation.OSArchitecture);
 		return LinuxRosemary.IsRuntimeInstalled
 			? new CapabilityDescriptor(feature, CapabilityState.Experimental, "Roblox runs through Rosemary", null, true)
-			: new CapabilityDescriptor(feature, CapabilityState.RequiresExternalRuntime, "Requires Rosemary", "Build Rosemary and put the rosemary binary on PATH", true);
+			: new CapabilityDescriptor(feature, CapabilityState.RequiresExternalRuntime, "Rosemary is not installed. Voidstrap downloads it automatically on the first launch.", "Install Rosemary", true);
 	}
 
 	private static CapabilityDescriptor CreateAssetInjectionCapability(CapabilityDescriptor playerPrerequisite, CapabilityDescriptor studioPrerequisite)
@@ -208,7 +218,10 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 
 	private static CapabilityDescriptor CreateEmbeddedBrowserCapability()
 	{
-		return LinuxWebViewRuntimeDetector.Detect() switch
+		LinuxWebViewRuntime runtime = LinuxWebViewRuntimeDetector.Detect();
+		if (HostSystem.IsFreeBSD && runtime == LinuxWebViewRuntime.None)
+			return new CapabilityDescriptor(FeatureId.EmbeddedBrowser, CapabilityState.Unavailable, "The embedded browser requires the webkit2-gtk_41 package on FreeBSD");
+		return runtime switch
 		{
 			LinuxWebViewRuntime.WpeWebKit => new CapabilityDescriptor(FeatureId.EmbeddedBrowser, CapabilityState.Experimental, "WPE WebKit provides basic browser and bridge support. Full document start injection is still being migrated", null, true),
 			LinuxWebViewRuntime.WebKitGtk => new CapabilityDescriptor(FeatureId.EmbeddedBrowser, CapabilityState.Experimental, "WebKitGTK fallback provides basic browser and bridge support. Full document start injection is still being migrated", null, true),
@@ -220,8 +233,8 @@ public sealed partial class LinuxPlatformHost : IPlatformHost
 	{
 		string? executable = processes.FindExecutable("notify-send");
 		CapabilityDescriptor capability = executable is null
-			? new CapabilityDescriptor(FeatureId.Notifications, CapabilityState.RequiresExternalRuntime, "A Linux desktop notification service is unavailable", "Install notify-send")
-			: new CapabilityDescriptor(FeatureId.Notifications, CapabilityState.Available, "Linux desktop notifications are available");
+			? new CapabilityDescriptor(FeatureId.Notifications, CapabilityState.RequiresExternalRuntime, "A desktop notification service is unavailable", "Install notify-send")
+			: new CapabilityDescriptor(FeatureId.Notifications, CapabilityState.Available, "Desktop notifications are available");
 		return new ProcessNotificationService(
 			processes,
 			capability,
@@ -2481,8 +2494,12 @@ public sealed partial class LinuxProtocolRegistration : IProtocolRegistration
 			}
 			if (file.LinkTarget is not null || (file.Attributes & FileAttributes.ReparsePoint) != 0)
 			{
-				failure = OperationResult.Fail("ApplicationPathInvalid", "The protocol handler application must be a regular file");
-				return false;
+				if (file.ResolveLinkTarget(true) is not FileInfo target || !target.Exists || (target.Attributes & FileAttributes.Directory) != 0)
+				{
+					failure = OperationResult.Fail("ApplicationPathInvalid", "The protocol handler application must be a regular file");
+					return false;
+				}
+				path = target.FullName;
 			}
 
 			if (HostSystem.UsesLinuxHost)

@@ -28,7 +28,7 @@ public static unsafe partial class LinuxPcmPlayback
 
     public static bool TryPlay(string streamName, byte[] pcm, uint sampleRate, byte channels)
     {
-        if (!OperatingSystem.IsLinux() || pcm.Length == 0 || sampleRate == 0 || channels == 0)
+        if (!(OperatingSystem.IsLinux() || OperatingSystem.IsFreeBSD()) || pcm.Length == 0 || sampleRate == 0 || channels == 0)
             return false;
 
         nint stream = 0;

@@ -130,6 +130,15 @@ public static partial class LinuxGpuCatalog
 		return raw;
 	}
 
+	private static string FindPciConf()
+	{
+		if (System.IO.File.Exists("/usr/sbin/pciconf"))
+			return "/usr/sbin/pciconf";
+		if (System.IO.File.Exists("/sbin/pciconf"))
+			return "/sbin/pciconf";
+		return "pciconf";
+	}
+
 	private static List<(string Node, string Address, string VendorId, string ProductId, bool IsPrimary)> ReadPciDevices()
 	{
 		List<(string Node, string Address, string VendorId, string ProductId, bool IsPrimary)> raw = [];
@@ -138,7 +147,7 @@ public static partial class LinuxGpuCatalog
 		{
 			using Process process = new()
 			{
-				StartInfo = new ProcessStartInfo("pciconf", "-l")
+				StartInfo = new ProcessStartInfo(FindPciConf(), "-l")
 				{
 					RedirectStandardOutput = true,
 					UseShellExecute = false,

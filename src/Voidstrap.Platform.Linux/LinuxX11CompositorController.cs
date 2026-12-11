@@ -480,7 +480,7 @@ public static partial class LinuxX11CompositorController
 			return false;
 
 		long deadline = Environment.TickCount64 + 1500;
-		while (Environment.TickCount64 < deadline && Directory.Exists("/proc/" + running.Value.Pid.ToString(CultureInfo.InvariantCulture)))
+		while (Environment.TickCount64 < deadline && ProcessExists(running.Value.Pid))
 			Thread.Sleep(50);
 
 		restore = new RestoreRecord("standalone", running.Value.Executable, running.Value.Arguments, running.Value.Cwd, running.Value.Name);
@@ -528,8 +528,23 @@ public static partial class LinuxX11CompositorController
 			log?.Invoke("Could not restart standalone X11 compositor " + Path.GetFileName(executable));
 	}
 
+	private static bool ProcessExists(int processId)
+	{
+		try
+		{
+			using Process process = Process.GetProcessById(processId);
+			return !process.HasExited;
+		}
+		catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
+		{
+			return false;
+		}
+	}
+
 	private static (int Pid, string Name, string Executable, string[] Arguments, string? Cwd)? FindRunningStandaloneCompositor()
 	{
+		if (HostSystem.IsFreeBSD)
+			return FindRunningStandaloneCompositorFreeBSD();
 		string? currentUid = ReadCurrentUid();
 		try
 		{
@@ -578,6 +593,44 @@ public static partial class LinuxX11CompositorController
 				}
 
 				return (pid, matched, parts[0], parts.Skip(1).ToArray(), cwd);
+			}
+		}
+		catch (Exception)
+		{
+		}
+		return null;
+	}
+
+	private static (int Pid, string Name, string Executable, string[] Arguments, string? Cwd)? FindRunningStandaloneCompositorFreeBSD()
+	{
+		try
+		{
+			foreach (int pid in Voidstrap.Core.UnixSystem.ProcessIds())
+			{
+				if (pid <= 1)
+					continue;
+				string? comm = Voidstrap.Core.UnixSystem.ProcessName(pid);
+				string? matched = null;
+				foreach (string candidate in StandaloneCompositors)
+				{
+					if (string.Equals(comm, candidate, StringComparison.OrdinalIgnoreCase))
+					{
+						matched = candidate;
+						break;
+					}
+				}
+				if (matched is null)
+					continue;
+
+				string? commandLine = Voidstrap.Core.UnixSystem.CommandLine(pid);
+				if (string.IsNullOrWhiteSpace(commandLine))
+					continue;
+				string[] parts = commandLine.TrimEnd('\0').Split('\0');
+				if (parts.Length == 0 || string.IsNullOrWhiteSpace(parts[0]))
+					continue;
+
+				string executable = Voidstrap.Core.UnixSystem.ExecutablePath(pid) ?? parts[0];
+				return (pid, matched, executable, parts.Skip(1).ToArray(), null);
 			}
 		}
 		catch (Exception)

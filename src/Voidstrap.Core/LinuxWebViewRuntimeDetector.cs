@@ -18,6 +18,7 @@ public static class LinuxWebViewRuntimeDetector
 {
 	private static readonly string[] WpeWebKitLibraries = ["libwpewebkit-2.0.so.1.0", "libwpewebkit-2.0.so.1", "libwpewebkit-2.0.so", "libWPEWebKit-1.1.so.0", "libWPEWebKit-1.1.so"];
 	private static readonly string[] WebKitGtkLibraries = ["libwebkit2gtk-4.1.so.0", "libwebkit2gtk-4.0.so.37", "libwebkit2gtk-4.0.so"];
+	private static readonly string[] FreeBSDWebKitGtkLibraries = ["libwebkit2gtk-4.1.so.0"];
 
 	public static LinuxWebViewRuntime Detect()
 	{
@@ -31,7 +32,7 @@ public static class LinuxWebViewRuntimeDetector
 			return LinuxWebViewRuntime.WpeWebKit;
 		}
 
-		return CanLoadAny(WebKitGtkLibraries)
+		return CanLoadAny(HostSystem.IsFreeBSD ? FreeBSDWebKitGtkLibraries : WebKitGtkLibraries)
 			? LinuxWebViewRuntime.WebKitGtk
 			: LinuxWebViewRuntime.None;
 	}
@@ -40,7 +41,7 @@ public static class LinuxWebViewRuntimeDetector
 	{
 		return HostSystem.UsesLinuxHost
 			&& !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("DISPLAY"))
-			&& CanLoadAny(WebKitGtkLibraries);
+			&& CanLoadAny(HostSystem.IsFreeBSD ? FreeBSDWebKitGtkLibraries : WebKitGtkLibraries);
 	}
 
 	private static readonly object SearchGate = new();

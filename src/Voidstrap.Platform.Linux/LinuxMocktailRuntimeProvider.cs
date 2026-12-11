@@ -323,8 +323,8 @@ public sealed class LinuxMocktailRuntimeProvider : IRobloxRuntimeProvider
 			version,
 			ApplicationId,
 			MocktailDataRoot(true),
-			new CapabilityDescriptor(FeatureId.RobloxPlayer, HostSystem.IsFreeBSD ? CapabilityState.Experimental : CapabilityState.Available,
-				"Mocktail is installed", IsExperimental: HostSystem.IsFreeBSD || RuntimeInformation.ProcessArchitecture == Architecture.Arm64));
+			new CapabilityDescriptor(FeatureId.RobloxPlayer, CapabilityState.Available,
+				"Mocktail is installed", IsExperimental: RuntimeInformation.ProcessArchitecture == Architecture.Arm64));
 	}
 
 	private static string? ParseFlatpakVersion(string? output)

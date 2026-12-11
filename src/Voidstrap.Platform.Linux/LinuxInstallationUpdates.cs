@@ -133,6 +133,8 @@ public static partial class LinuxInstallationUpdates
 		cancellationToken.ThrowIfCancellationRequested();
 		if (LinuxFlatpakHost.IsSandboxed)
 			return OperationResult.Fail("WebKitRuntimeUnavailable", "The Flatpak runtime does not provide WebKitGTK");
+		if (HostSystem.IsFreeBSD)
+			return OperationResult.Fail("WebKitRuntimeUnavailable", "The embedded browser is not available on FreeBSD");
 
 		string[] distributionIds = [];
 		try

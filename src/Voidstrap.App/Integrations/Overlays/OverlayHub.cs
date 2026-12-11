@@ -596,7 +596,7 @@ namespace Voidstrap.Integrations.Overlays
                 if (!_loggedLinuxHomepageUnavailable)
                 {
                     _loggedLinuxHomepageUnavailable = true;
-                    App.Logger.WriteLine("Overlays", "The Sober homepage renderer needs an available composited X11 or XWayland display");
+                    App.Logger.WriteLine("Overlays", "The Roblox homepage renderer needs an available composited X11 or XWayland display");
                 }
                 ScheduleLinuxHomepageRetry();
                 return false;

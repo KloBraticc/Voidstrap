@@ -15,7 +15,7 @@ internal static class LinuxAudioDucker
     private const float DuckLevel = 0.2f;
     private const int FadeSteps = 4;
     private const int FadeIntervalMs = 150;
-    private const int FocusPollIntervalMs = 250;
+    private const int FocusPollIntervalMs = 500;
     private const int StreamRefreshIntervalMs = 3000;
     private const float RestoreTolerance = 0.02f;
     private const int OwnershipRetryMs = 2000;
@@ -271,8 +271,8 @@ internal static class LinuxAudioDucker
         App.Logger?.WriteLine(
             LOG_IDENT,
             allRestored
-                ? "Sober audio was put back to its normal volume"
-                : "Sober audio could not be put back right now, it will be restored the next time Sober plays"
+                ? "Roblox audio was put back to its normal volume"
+                : "Roblox audio could not be put back right now, it will be restored the next time Roblox plays"
         );
     }
 

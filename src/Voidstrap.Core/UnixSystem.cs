@@ -195,7 +195,7 @@ public static partial class UnixSystem
 
 	public static string? ReadProcFile(int processId, string name)
 	{
-		if (!HostSystem.UsesLinuxHost || processId <= 0 || string.IsNullOrEmpty(name)
+		if (!HostSystem.UsesLinuxHost || HostSystem.IsFreeBSD || processId <= 0 || string.IsNullOrEmpty(name)
 			|| name is "." or ".." || name.AsSpan().ContainsAny('/', '\\', '\0'))
 			return null;
 		return ReadProcText(ProcPath(processId, name));

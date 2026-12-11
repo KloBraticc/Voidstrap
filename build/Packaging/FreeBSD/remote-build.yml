@@ -50,7 +50,7 @@ jobs:
           mem: 12288
           prepare: |
             mkdir -p "${{ github.workspace }}/.freebsd-pkg"
-            env PKG_CACHEDIR="${{ github.workspace }}/.freebsd-pkg" pkg install -y bash git-tiny rust cmake-core pkgconf xorgproto libX11 libxkbcommon
+            env PKG_CACHEDIR="${{ github.workspace }}/.freebsd-pkg" pkg install -y bash binutils git-tiny rust cmake-core ninja pkgconf xorgproto libX11 libxkbcommon
           run: |
             set -e
             ROOT="$PWD"
@@ -69,6 +69,7 @@ jobs:
             mkdir -p /usr/local/dotnet10
             tar -xzf "$ROOT/.freebsd-pkg/$SDK" -C /usr/local/dotnet10 --exclude './sdk' --exclude 'sdk'
             export DOTNET_ROOT=/usr/local/dotnet10
+            export CMAKE_GENERATOR=Ninja
             export CARGO_HOME="$ROOT/.freebsd-cargo/home" VOIDSTRAP_NATIVE_TARGET_ROOT="$ROOT/.freebsd-cargo/target"
             if [ "${{ steps.cargo.outputs.cache-hit }}" = "true" ]; then
               find native -type f -exec touch -t 200001010000 {} +

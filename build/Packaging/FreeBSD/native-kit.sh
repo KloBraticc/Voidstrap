@@ -35,11 +35,19 @@ fetch -q -o "$WORK/sdk.nupkg" "https://api.nuget.org/v3-flatcontainer/librewpf.s
 tar -xf "$WORK/sdk.nupkg" -C "$WORK" targets/ProGPU.Wpf.Sdk.Win32Compat.c
 bash "$ROOT/build/Packaging/Linux/build-native-compat.sh" "$RID" "$OUTPUT/native/libwin32compat.so" "$WORK/targets/ProGPU.Wpf.Sdk.Win32Compat.c"
 
-RUNTIME_VERSION=""
-for id in Microsoft.NETCore.App.Runtime.$RID Microsoft.NETCore.App.Host.$RID Microsoft.AspNetCore.App.Runtime.$RID; do
-  version="$(ls "$PACKS/$id" | sort -V | tail -n 1)"
+RUNTIME_PACK="Microsoft.NETCore.App.Runtime.$RID"
+HOST_PACK="Microsoft.NETCore.App.Host.$RID"
+RUNTIME_VERSION="$(ls "$PACKS/$RUNTIME_PACK" 2>/dev/null | sort -V | tail -n 1 || true)"
+[ -n "$RUNTIME_VERSION" ] || { echo "$RUNTIME_PACK is missing from the .NET SDK"; exit 1; }
+for id in "$RUNTIME_PACK" "$HOST_PACK"; do
+  version="$(ls "$PACKS/$id" 2>/dev/null | sort -V | tail -n 1 || true)"
   [ -n "$version" ] || { echo "$id is missing from the .NET SDK"; exit 1; }
-  [ "$id" != "Microsoft.NETCore.App.Runtime.$RID" ] || RUNTIME_VERSION="$version"
+  if [ "$id" = "$RUNTIME_PACK" ]; then
+    version="$RUNTIME_VERSION"
+  elif [ "$version" != "$RUNTIME_VERSION" ]; then
+    echo "$id has version $version but $RUNTIME_PACK has $RUNTIME_VERSION"
+    exit 1
+  fi
   rm -rf "$WORK/pack"
   mkdir -p "$WORK/pack"
   cp -RL "$PACKS/$id/$version/." "$WORK/pack/"

@@ -1517,11 +1517,17 @@ function Test-FreeBSDKit {
     $keyFile = Join-Path $Path 'key.txt'
     if (-not (Test-Path -LiteralPath $keyFile -PathType Leaf)) { return $false }
     if ((Get-Content -LiteralPath $keyFile -Raw).Trim() -cne $Key) { return $false }
-    if (-not (Test-Path -LiteralPath (Join-Path $Path 'runtime-version.txt') -PathType Leaf)) { return $false }
+    $runtimeFile = Join-Path $Path 'runtime-version.txt'
+    if (-not (Test-Path -LiteralPath $runtimeFile -PathType Leaf)) { return $false }
+    $runtimeVersion = (Get-Content -LiteralPath $runtimeFile -Raw).Trim()
+    if (-not $runtimeVersion) { return $false }
     foreach ($library in @('libwgpu_native.so', 'libglfw.so.3', 'libvoidimage.so', 'libvoidclip.so', 'libvoidrpc.so', 'libvoidlog.so', 'libvoidstate.so', 'libvoidstrapeditorcompat.so', 'libwin32compat.so')) {
         if (-not (Test-Path -LiteralPath (Join-Path $Path "native/$library") -PathType Leaf)) { return $false }
     }
-    return @(Get-ChildItem -LiteralPath (Join-Path $Path 'feed') -File -Filter '*.nupkg' -ErrorAction SilentlyContinue).Count -eq 3
+    foreach ($package in @("microsoft.netcore.app.runtime.freebsd-x64.$runtimeVersion.nupkg", "microsoft.netcore.app.host.freebsd-x64.$runtimeVersion.nupkg")) {
+        if (-not (Test-Path -LiteralPath (Join-Path $Path "feed/$package") -PathType Leaf)) { return $false }
+    }
+    return $true
 }
 
 function Start-FreeBSDKit {

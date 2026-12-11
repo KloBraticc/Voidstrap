@@ -98,11 +98,11 @@ namespace Voidstrap.Integrations.Overlays
         {
             if (forcedX11)
                 return App.Settings.Prop.SoberPreferXWayland
-                    ? "Run Roblox through XWayland is on, starting Sober on X11 so custom cursors and the Roblox window title and icon work"
-                    : "Window helpers or overlays are on, starting Sober on X11 so Voidstrap can display overlays and receive the dock shortcut";
+                    ? "Run Roblox through XWayland is on, starting Roblox on X11 so custom cursors and the Roblox window title and icon work"
+                    : "Window helpers or overlays are on, starting Roblox on X11 so Voidstrap can display overlays and receive the dock shortcut";
             if (LinuxSessionIsWayland && (LinuxRobloxWindow.IsEnabled || LinuxCustomCursorNeedsX11))
-                return "Starting Sober natively on Wayland so the camera keeps the mouse locked, the custom cursor and Roblox window title need Run Roblox through XWayland";
-            return "Starting Sober in its default display mode";
+                return "Starting Roblox natively on Wayland so the camera keeps the mouse locked, the custom cursor and Roblox window title need Run Roblox through XWayland";
+            return "Starting Roblox in its default display mode";
         }
 
         public static bool LinuxCustomCursorNeedsX11 =>

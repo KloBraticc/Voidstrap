@@ -1497,7 +1497,7 @@ public partial class Bootstrapper
                 return false;
             }
 
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            if (Voidstrap.Utility.Platform.UsesLinuxHost && !Voidstrap.Platform.HostSystem.IsFreeBSD)
             {
                 IRobloxRuntimeProvider provider = runtimeKind == RuntimeKind.Player ? host.PlayerRuntime : host.StudioRuntime;
                 RuntimeInstallation installation = await provider.FindInstallationAsync(cancellationToken);

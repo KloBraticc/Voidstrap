@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Formats.Tar;
 using System.IO.Compression;
 using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
@@ -254,7 +255,7 @@ public static partial class LinuxRosemary
 		Path.Combine(ApplicationsRoot, application == RosemaryApplication.Player ? "Roblox.app" : "RobloxStudio.app");
 
 	public static string? InstalledRuntimeVersion => HostSystem.IsFreeBSD
-		? NativeVersion.Value
+		? FindInstalledRuntime().Version ?? NativeVersion.Value
 		: FindInstalledRuntime().Version;
 
 	private static readonly Lazy<string?> NativeVersion = new(ReadNativeVersion);
@@ -323,6 +324,17 @@ public static partial class LinuxRosemary
 	{
 		if (!VersionPattern().IsMatch(version))
 			return null;
+		if (HostSystem.IsFreeBSD)
+		{
+			string directory = Path.Combine(root, version);
+			string[] candidates = [Path.Combine(directory, "bin", NativeExecutableName), Path.Combine(directory, NativeExecutableName)];
+			foreach (string candidate in candidates)
+			{
+				if (IsExecutable(candidate))
+					return candidate;
+			}
+			return null;
+		}
 		string path = Path.Combine(root, version, "AppRun");
 		return IsExecutable(path) ? path : null;
 	}
@@ -341,7 +353,7 @@ public static partial class LinuxRosemary
 	}
 
 	public static string? RuntimeExecutable => HostSystem.IsFreeBSD
-		? FindNativeExecutable()
+		? FindInstalledRuntime().Executable ?? FindNativeExecutable()
 		: FindInstalledRuntime().Executable;
 
 	public static bool IsRuntimeInstalled => RuntimeExecutable != null;
@@ -398,14 +410,6 @@ public static partial class LinuxRosemary
 	{
 		if (!IsSupportedHost)
 			return OperationResult<string>.Fail("RosemaryUnsupported", "Rosemary only runs on x86_64 Linux and FreeBSD, this machine is " + RuntimeInformation.OSArchitecture);
-		if (HostSystem.IsFreeBSD)
-		{
-			string? native = FindNativeExecutable();
-			return native != null
-				? OperationResult<string>.Success(native)
-				: OperationResult<string>.Fail("RosemaryMissing", "Rosemary is not installed, build it with cargo build --release --bin rosemary and put the rosemary binary on PATH");
-		}
-
 		await EnterAsync(RuntimeGate, () => _runtimeActivity, "Waiting for the Rosemary update running in the background", status, cancellationToken).ConfigureAwait(false);
 		Action<string> report = message =>
 		{
@@ -415,6 +419,11 @@ public static partial class LinuxRosemary
 		try
 		{
 			(string? installedVersion, string? installed) = FindInstalledRuntime();
+			if (HostSystem.IsFreeBSD && installed == null)
+			{
+				installed = FindNativeExecutable();
+				installedVersion = installed != null ? NativeVersion.Value : null;
+			}
 			report("Checking for Rosemary updates");
 			RuntimeRelease latest;
 			try
@@ -425,7 +434,7 @@ public static partial class LinuxRosemary
 			{
 				return installed != null
 					? OperationResult<string>.Success(installed)
-					: OperationResult<string>.Fail("RosemaryReleaseUnavailable", "The latest Rosemary release could not be checked: " + ex.Message);
+					: OperationResult<string>.Fail("RosemaryReleaseUnavailable", "Rosemary could not be updated automatically: " + ex.Message + ". You can also install Rosemary yourself and put the rosemary binary on PATH.");
 			}
 
 			if (installed != null && string.Equals(installedVersion, latest.Version, StringComparison.Ordinal))
@@ -440,7 +449,7 @@ public static partial class LinuxRosemary
 			{
 				return installed != null
 					? OperationResult<string>.Success(installed)
-					: OperationResult<string>.Fail("RosemaryInstallFailed", "Rosemary could not be installed: " + ex.Message);
+					: OperationResult<string>.Fail("RosemaryInstallFailed", "Rosemary could not be installed automatically: " + ex.Message + ". You can also install Rosemary yourself and put the rosemary binary on PATH.");
 			}
 		}
 		finally
@@ -723,13 +732,15 @@ public static partial class LinuxRosemary
 		Path.GetFileName(path) == NativeExecutableName
 		|| (Path.GetFileName(path) == "AppRun" && path.StartsWith(RuntimeRoot + Path.DirectorySeparatorChar, StringComparison.Ordinal));
 
-	private sealed record RuntimeRelease(string Version, string AppImageUrl, string AppImageName, string? Digest, string? ChecksumsUrl);
+	private sealed record RuntimeRelease(string Version, string ArchiveUrl, string ArchiveName, string? Digest, string? ChecksumsUrl);
 
 	private static async Task<string> InstallRuntimeAsync(RuntimeRelease release, Action<string>? status, CancellationToken cancellationToken)
 	{
 		string root = RuntimeRoot;
 		string version = release.Version;
 		Directory.CreateDirectory(root);
+		if (HostSystem.IsFreeBSD)
+			return await InstallFreeBSDRuntimeAsync(release, status, cancellationToken).ConfigureAwait(false);
 		if (FindRuntimeExecutable(root, version) is { } cached)
 		{
 			cancellationToken.ThrowIfCancellationRequested();
@@ -742,23 +753,14 @@ public static partial class LinuxRosemary
 		string final = Path.Combine(root, version);
 		try
 		{
-			string? expected = release.Digest;
-			if (expected == null && release.ChecksumsUrl is { } checksumsUrl)
-			{
-				using CancellationTokenSource deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-				deadline.CancelAfter(TimeSpan.FromSeconds(15));
-				string checksums = await Http.GetStringAsync(checksumsUrl, deadline.Token).ConfigureAwait(false);
-				expected = ParseChecksum(checksums, release.AppImageName);
-			}
-			if (expected == null)
-				throw new InvalidDataException("the release has no checksum for " + release.AppImageName);
+			string expected = await ResolveChecksumAsync(release, cancellationToken).ConfigureAwait(false);
 
-			await DownloadFileAsync(release.AppImageUrl, download, "Rosemary " + version, status, cancellationToken).ConfigureAwait(false);
+			await DownloadFileAsync(release.ArchiveUrl, download, "Rosemary " + version, status, cancellationToken).ConfigureAwait(false);
 			string actual;
 			using (FileStream stream = File.OpenRead(download))
 				actual = Convert.ToHexStringLower(await SHA256.HashDataAsync(stream, cancellationToken).ConfigureAwait(false));
 			if (!string.Equals(actual, expected, StringComparison.OrdinalIgnoreCase))
-				throw new InvalidDataException("the downloaded AppImage does not match its published checksum");
+				throw new InvalidDataException("the downloaded Rosemary archive does not match its published checksum");
 
 			status?.Invoke("Installing Rosemary " + version);
 			File.SetUnixFileMode(download, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
@@ -822,6 +824,76 @@ public static partial class LinuxRosemary
 		}
 	}
 
+	private static async Task<string> ResolveChecksumAsync(RuntimeRelease release, CancellationToken cancellationToken)
+	{
+		if (release.Digest != null)
+			return release.Digest;
+		if (release.ChecksumsUrl is { } checksumsUrl)
+		{
+			using CancellationTokenSource deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+			deadline.CancelAfter(TimeSpan.FromSeconds(15));
+			string checksums = await Http.GetStringAsync(checksumsUrl, deadline.Token).ConfigureAwait(false);
+			string? expected = ParseChecksum(checksums, release.ArchiveName);
+			if (expected != null)
+				return expected;
+		}
+		throw new InvalidDataException("the release has no checksum for " + release.ArchiveName);
+	}
+
+	private static async Task<string> InstallFreeBSDRuntimeAsync(RuntimeRelease release, Action<string>? status, CancellationToken cancellationToken)
+	{
+		string root = RuntimeRoot;
+		string version = release.Version;
+		Directory.CreateDirectory(root);
+		if (FindRuntimeExecutable(root, version) is { } cached)
+		{
+			cancellationToken.ThrowIfCancellationRequested();
+			PublishRuntimeVersion(root, version);
+			return cached;
+		}
+
+		string download = Path.Combine(root, ".download-" + Guid.NewGuid().ToString("N"));
+		string extract = Path.Combine(root, ".extract-" + Guid.NewGuid().ToString("N"));
+		string final = Path.Combine(root, version);
+		try
+		{
+			string expected = await ResolveChecksumAsync(release, cancellationToken).ConfigureAwait(false);
+			await DownloadFileAsync(release.ArchiveUrl, download, "Rosemary " + version, status, cancellationToken).ConfigureAwait(false);
+			string actual;
+			using (FileStream stream = File.OpenRead(download))
+				actual = Convert.ToHexStringLower(await SHA256.HashDataAsync(stream, cancellationToken).ConfigureAwait(false));
+			if (!string.Equals(actual, expected, StringComparison.OrdinalIgnoreCase))
+				throw new InvalidDataException("the downloaded Rosemary archive does not match its published checksum");
+
+			status?.Invoke("Installing Rosemary " + version);
+			Directory.CreateDirectory(extract);
+			cancellationToken.ThrowIfCancellationRequested();
+			await TarFile.ExtractToDirectoryAsync(download, extract, true, cancellationToken).ConfigureAwait(false);
+			string? executable = Directory.EnumerateFiles(extract, NativeExecutableName, SearchOption.AllDirectories).FirstOrDefault();
+			if (executable == null)
+				throw new InvalidDataException("the FreeBSD archive holds no rosemary executable");
+
+			string? directory = Path.GetDirectoryName(executable);
+			string source = directory != null && string.Equals(Path.GetFileName(directory), "bin", StringComparison.Ordinal)
+				? Path.GetDirectoryName(directory) ?? extract
+				: extract;
+			cancellationToken.ThrowIfCancellationRequested();
+			if (Directory.Exists(final))
+				TryDelete(final);
+			Directory.Move(source, final);
+
+			string installed = FindRuntimeExecutable(root, version) ?? throw new InvalidDataException("the FreeBSD archive holds no rosemary executable");
+			File.SetUnixFileMode(installed, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+			PublishRuntimeVersion(root, version);
+			return installed;
+		}
+		finally
+		{
+			TryDelete(download);
+			TryDelete(extract);
+		}
+	}
+
 	private static void PublishRuntimeVersion(string root, string version)
 	{
 		string marker = Path.Combine(root, VersionFileName);
@@ -851,8 +923,10 @@ public static partial class LinuxRosemary
 		if (!VersionPattern().IsMatch(version))
 			throw new InvalidDataException("unexpected release tag " + tag);
 
-		string appImageName = "Rosemary-" + version + "-x86_64.AppImage";
-		string? appImageUrl = null;
+		string archiveName = HostSystem.IsFreeBSD
+			? "Rosemary-" + version + "-x86_64-freebsd.tar.gz"
+			: "Rosemary-" + version + "-x86_64.AppImage";
+		string? archiveUrl = null;
 		string? digest = null;
 		string? checksumsUrl = null;
 		foreach (JsonElement asset in document.RootElement.GetProperty("assets").EnumerateArray())
@@ -861,9 +935,15 @@ public static partial class LinuxRosemary
 			string url = asset.GetProperty("browser_download_url").GetString() ?? "";
 			if (!string.Equals(url, DownloadPrefix + tag + "/" + name, StringComparison.Ordinal))
 				continue;
-			if (name == appImageName)
+			bool matches = HostSystem.IsFreeBSD
+				? name.EndsWith(".tar.gz", StringComparison.OrdinalIgnoreCase)
+					&& name.Contains("freebsd", StringComparison.OrdinalIgnoreCase)
+					&& name.Contains("x86_64", StringComparison.OrdinalIgnoreCase)
+				: name == archiveName;
+			if (matches)
 			{
-				appImageUrl = url;
+				archiveName = name;
+				archiveUrl = url;
 				if (asset.TryGetProperty("digest", out JsonElement property)
 					&& property.ValueKind == JsonValueKind.String
 					&& property.GetString() is { } value && value.StartsWith("sha256:", StringComparison.Ordinal)
@@ -873,9 +953,9 @@ public static partial class LinuxRosemary
 			else if (name == "SHA256SUMS")
 				checksumsUrl = url;
 		}
-		if (appImageUrl == null || (digest == null && checksumsUrl == null))
-			throw new InvalidDataException("release " + tag + " has no x86_64 AppImage with checksums");
-		return new(version, appImageUrl, appImageName, digest, checksumsUrl);
+		if (archiveUrl == null || (digest == null && checksumsUrl == null))
+			throw new InvalidDataException("release " + tag + " has no " + (HostSystem.IsFreeBSD ? "FreeBSD archive" : "x86_64 AppImage") + " with checksums");
+		return new(version, archiveUrl, archiveName, digest, checksumsUrl);
 	}
 
 	private static string? ParseChecksum(string checksums, string fileName)

@@ -209,15 +209,17 @@ internal static class LinuxDesktopEntry
             "Type=Application",
             "Name=Voidstrap",
             "GenericName=Roblox Bootstrapper",
-            "Comment=Customize and launch Roblox on Linux",
+            "Comment=" + (Voidstrap.Platform.HostSystem.IsFreeBSD
+                ? "Customize and launch Roblox on FreeBSD"
+                : "Customize and launch Roblox on Linux"),
             "Exec=" + BuildExecValue(executablePath, "") + " %u",
             "Icon=" + IconName,
             "Terminal=false",
             "Categories=Game;",
             "Keywords=roblox;voidstrap;bootstrapper;sober;mocktail;rosemary;",
             "StartupNotify=true",
-            "StartupWMClass=voidstrap",
-            "X-GNOME-WMClass=voidstrap",
+            "StartupWMClass=" + (Voidstrap.Platform.HostSystem.IsFreeBSD ? "Voidstrap" : "voidstrap"),
+            "X-GNOME-WMClass=" + (Voidstrap.Platform.HostSystem.IsFreeBSD ? "Voidstrap" : "voidstrap"),
             "MimeType=x-scheme-handler/roblox;x-scheme-handler/roblox-player;x-scheme-handler/roblox-studio;x-scheme-handler/roblox-studio-auth;x-scheme-handler/voidstrap;",
             "Actions=LaunchRoblox;LaunchRobloxStudio;Settings;",
             "",
@@ -697,8 +699,8 @@ internal static class LinuxDesktopEntry
             "Terminal=false",
             "Categories=Game;",
             "StartupNotify=true",
-            "StartupWMClass=voidstrap",
-            "X-GNOME-WMClass=voidstrap",
+            "StartupWMClass=" + (Voidstrap.Platform.HostSystem.IsFreeBSD ? "Voidstrap" : "voidstrap"),
+            "X-GNOME-WMClass=" + (Voidstrap.Platform.HostSystem.IsFreeBSD ? "Voidstrap" : "voidstrap"),
             "X-Voidstrap-Managed=true",
             ""
         );

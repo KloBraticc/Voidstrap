@@ -127,7 +127,7 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 		if (!HostSystem.UsesLinuxHost)
 			return LinuxInputAccessState.Unsupported;
 		if (!File.Exists("/dev/uinput") && !File.Exists("/dev/input/uinput"))
-			return LinuxInputAccessState.Unsupported;
+			return HostSystem.IsFreeBSD ? LinuxInputAccessState.MissingUinputAccess : LinuxInputAccessState.Unsupported;
 
 		try
 		{
@@ -137,12 +137,15 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 			_ = close(probe);
 
 			bool anyKeyboard = false;
+			bool anyUnreadable = false;
 			foreach (string path in EnumerateEventNodes())
 			{
 				int descriptor = open(path, OpenReadOnly | OpenNonBlocking | OpenCloseOnExec, 0);
 				if (descriptor < 0)
 				{
-					if (HostSystem.IsFreeBSD || IsLikelyKeyboardNode(path))
+					if (HostSystem.IsFreeBSD)
+						anyUnreadable = true;
+					else if (IsLikelyKeyboardNode(path))
 						return LinuxInputAccessState.MissingKeyboardAccess;
 					continue;
 				}
@@ -156,7 +159,9 @@ public sealed unsafe partial class LinuxKeyboardInterceptor : IDisposable
 					_ = close(descriptor);
 				}
 			}
-			return anyKeyboard ? LinuxInputAccessState.Ready : LinuxInputAccessState.NoKeyboards;
+			return anyKeyboard
+				? LinuxInputAccessState.Ready
+				: anyUnreadable ? LinuxInputAccessState.MissingKeyboardAccess : LinuxInputAccessState.NoKeyboards;
 		}
 		catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
 		{
