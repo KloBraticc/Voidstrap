@@ -3990,30 +3990,6 @@ Mit szeretnél tenni?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Mennyi memóriát használhat a Roblox</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Játékfrissítések kézbesítése</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Válaszd ki, mikor kapd meg a Roblox frissítéseit</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normál</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Minden Roblox frissítést a megjelenése utáni következő indításkor kapsz meg</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Korai (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Először a Roblox verziószerverét kérdezi, így az új frissítés azonnal érkezik, nem kell a gyorsítótárazott példányra várni</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Késői (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Minden Roblox frissítés után 1 napig megtartja a verziódat, hogy a korai hibákat kijavítsák, aztán magától frissít. Hiányzó vagy sérült telepítés mindig azonnal frissül</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Hatékonysági mód</value>
   </data>

@@ -568,7 +568,6 @@ namespace Voidstrap.UI.ViewModels.Settings
                     {
                         InstallOnly = true,
                         ForceReinstall = IsInstalled && !UpdateAvailable,
-                        SkipUpdateHold = true,
                         CancellationHandledByCaller = true,
                     };
                     _activeBootstrapper = bootstrapper;

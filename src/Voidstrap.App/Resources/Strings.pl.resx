@@ -3987,30 +3987,6 @@ Co chcesz zrobić?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Ile pamięci może używać Roblox</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Dostarczanie aktualizacji</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Wybierz, kiedy chcesz otrzymywać aktualizacje Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normalnie</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Każdą aktualizację Roblox dostajesz przy następnym uruchomieniu po jej wydaniu</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Wcześnie (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Najpierw pyta serwer wersji Roblox, więc nowa aktualizacja jest wykrywana od razu, zamiast czekać na kopię w pamięci podręcznej</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Później (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Zatrzymuje twoją wersję na 1 dzień po każdej aktualizacji Roblox, aby najpierw naprawiono wczesne błędy, a potem aktualizuje się sam. Brakująca lub uszkodzona instalacja zawsze aktualizuje się od razu</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Tryb wydajności</value>
   </data>

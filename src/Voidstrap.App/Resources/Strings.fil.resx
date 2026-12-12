@@ -3812,30 +3812,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Gaano karaming memory ang puwedeng gamitin ng Roblox</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Paghahatid ng update ng laro</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Piliin kung kailan mo gustong matanggap ang mga update ng Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normal</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Matatanggap mo ang bawat update ng Roblox sa susunod mong paglunsad pagkalabas nito</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Maaga (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Tinatanong muna ang version server ng Roblox, para makuha agad ang bagong update pagkalabas nito sa halip na hintayin ang naka cache na kopya</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Huli (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Pinapanatili ang bersyon mo nang 1 araw pagkatapos ng bawat update ng Roblox para maayos muna ang mga maagang bug, saka kusang nag a update. Ang nawawala o sirang install ay laging agad na ina update</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Mode ng pagtitipid</value>
   </data>

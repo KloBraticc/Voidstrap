@@ -3768,30 +3768,6 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>ווי פיל זיקאָרן Roblox איז ערלויבט צו נוצן</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>שפּיל דערהייַנטיקן עקספּרעס</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>סעלעקטירן ווען איר ווילט באַקומען Roblox שפּיל דערהייַנטיקונגען</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>נאָרמאַל</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>איר באַקומען יעדער Roblox דערהייַנטיקן אויף דיין ווייַטער קאַטער נאָך עס איז באפרייט</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>פרי (אָפּט אין)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>טשעקס Robloxס אייגענע ווערסיע סערווער ערשטער, אַזוי אַ נייַע דערהייַנטיקן איז פּיקט זיך דער מאָמענט עס גייט לעבן אַנשטאָט פון ווארטן פֿאַר די קאַשט קאָפּיע</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>שפּעט (אָפּט אויס)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>האלט די ווערסיע איר האָבן פֿאַר 1 טאָג נאָך יעדער Roblox דערהייַנטיקן אַזוי פרי באַגז ווערן פאַרפעסטיקט ערשטער, און דערהייַנטיקונגען אויף זיך. א פעלנדיק אָדער צעבראכן ינסטאַלירונג שטענדיק דערהייַנטיקט גלייך</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>עפעקטיווקייַט מאָדע</value>
   </data>

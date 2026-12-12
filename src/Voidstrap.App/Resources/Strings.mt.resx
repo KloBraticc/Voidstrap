@@ -3768,30 +3768,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Kemm il-memorja Roblox huwa permess li juża</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Kunsinna tal-Aġġornament tal-Logħba</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Agħżel meta tixtieq tirċievi aġġornamenti tal-logħob Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normali</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Ikollok kull aġġornament Roblox fit-tnedija li jmiss tiegħek wara li tkun rilaxxata</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Kmieni (Opt In)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>L-ewwel jiċċekkja s-server tal-verżjoni ta' Robloxstess, għalhekk aġġornament ġdid jittella' fil-mument li jibda jaħdem minflok ma jistenna l-kopja fil-cache.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Tard (Opt Out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Iżomm il-verżjoni li għandek għal ġurnata wara kull aġġornament Roblox sabiex l-ewwel bugs bikrija jiġu ffissati, imbagħad jaġġornaw waħedhom. Installazzjoni nieqsa jew miksura dejjem taġġorna minnufih</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Mod ta 'effiċjenza</value>
   </data>

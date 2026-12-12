@@ -3960,30 +3960,6 @@ Apakah yang anda mahu lakukan?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Berapa banyak memori yang boleh digunakan Roblox</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Penghantaran kemas kini permainan</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Pilih bila anda mahu menerima kemas kini Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Biasa</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Anda menerima setiap kemas kini Roblox pada pelancaran seterusnya selepas ia dikeluarkan</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Awal (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Bertanya kepada pelayan versi Roblox dahulu, supaya kemas kini baharu diambil sebaik ia dikeluarkan dan bukannya menunggu salinan cache</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Lewat (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Mengekalkan versi anda selama 1 hari selepas setiap kemas kini Roblox supaya pepijat awal dibaiki dahulu, kemudian dikemas kini sendiri. Pemasangan yang hilang atau rosak sentiasa dikemas kini serta merta</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Mod kecekapan</value>
   </data>

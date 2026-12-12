@@ -3768,30 +3768,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Quanta memòria es permet utilitzar Roblox</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Lliurament d'actualitzacions del joc</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Seleccioneu quan voleu rebre actualitzacions del joc Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normal</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Obtindreu cada actualització de Roblox en el proper llançament després de la seva publicació</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Temps (Opt In)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Primer comprova el servidor de versió del propi Roblox, de manera que es recull una nova actualització en el moment en què es posa en marxa en lloc d'esperar la còpia emmagatzemada a la memòria cau</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Tard (desactivar)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Manté la versió que teniu durant 1 dia després de cada actualització de Roblox, de manera que primer es solucionen els errors primerencs i després s'actualitzen per si sols. Una instal·lació que falta o està trencada sempre s'actualitza immediatament</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Mode d'eficiència</value>
   </data>

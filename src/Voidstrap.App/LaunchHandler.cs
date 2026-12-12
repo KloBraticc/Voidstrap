@@ -2030,9 +2030,7 @@ public static class LaunchHandler
                     App.Settings.Prop.PreferredMirror,
                     App.Settings.Prop.IsChannelEnabled ? App.Settings.Prop.Channel : null,
                     App.Settings.Prop.ForceRobloxReinstall,
-                    App.Settings.Prop.UpdateRoblox,
-                    string.Equals(App.Settings.Prop.RobloxUpdateDelivery, "Early", StringComparison.OrdinalIgnoreCase),
-                    latest => HoldMacUpdate(runtimeKind, latest)
+                    App.Settings.Prop.UpdateRoblox
                 );
                 Voidstrap.Platform.OperationResult<string> ensured = await installer.EnsureLatestAsync(
                     runtimeKind,
@@ -2766,32 +2764,6 @@ public static class LaunchHandler
         {
             App.Logger.WriteLine("LaunchHandler::ClosePortableLaunchDialog", "The launch dialog could not be closed: " + ex.Message);
         }
-    }
-
-    private static bool HoldMacUpdate(Voidstrap.Platform.RuntimeKind kind, string latest)
-    {
-        if (!string.Equals(App.Settings.Prop.RobloxUpdateDelivery, "Late", StringComparison.OrdinalIgnoreCase))
-            return false;
-        Voidstrap.Models.Persistable.AppState state =
-            kind == Voidstrap.Platform.RuntimeKind.Player ? App.State.Prop.Player : App.State.Prop.Studio;
-        if (state.HeldVersionGuid != latest)
-        {
-            state.HeldVersionGuid = latest;
-            state.HeldVersionFirstSeenUtc = DateTime.UtcNow;
-            App.State.Save();
-        }
-        TimeSpan hold = TimeSpan.FromDays(1);
-        TimeSpan remaining = state.HeldVersionFirstSeenUtc + hold - DateTime.UtcNow;
-        if (remaining <= TimeSpan.Zero || remaining > hold)
-        {
-            App.Logger.WriteLine("LaunchHandler::UpdateDelivery", "Late delivery hold is over, installing " + latest);
-            return false;
-        }
-        App.Logger.WriteLine(
-            "LaunchHandler::UpdateDelivery",
-            $"Late delivery is holding {latest} for about {Math.Ceiling(remaining.TotalHours)} more hours"
-        );
-        return true;
     }
 
     private static void ShowPortableLaunchFailure(string message)

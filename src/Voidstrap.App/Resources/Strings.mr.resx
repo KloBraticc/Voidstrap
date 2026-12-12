@@ -3768,30 +3768,6 @@ Roblox तुम्ही प्रथमचVoidstrap द्वारे लॉ�
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox किती मेमरी वापरण्याची परवानगी आहे</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>गेम अद्यतन वितरण</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>तुम्हाला Roblox गेम अपडेट कधी मिळवायचे आहेत ते निवडा</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>सामान्य</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>तुम्हाला प्रत्येक Roblox अपडेट तुमच्या पुढच्या लॉन्चवर ते रिलीज झाल्यानंतर मिळेल</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>लवकर (निवड करा)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>प्रथम Robloxचे स्वतःचे व्हर्जन सर्व्हर तपासते, त्यामुळे कॅश्ड कॉपीची वाट पाहण्याऐवजी ते लाइव्ह झाल्यावर नवीन अपडेट उचलले जाते.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>उशीरा (निवड रद्द)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>प्रत्येक Roblox अपडेटनंतर तुमच्याकडे असलेली आवृत्ती 1 दिवसासाठी ठेवते त्यामुळे लवकर बग प्रथम निराकरण होतात, नंतर स्वतःच अपडेट होतात. गहाळ किंवा तुटलेली स्थापना नेहमी लगेच अपडेट होते</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>कार्यक्षमता मोड</value>
   </data>

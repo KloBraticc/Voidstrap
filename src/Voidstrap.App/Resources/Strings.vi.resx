@@ -3990,30 +3990,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Lượng bộ nhớ Roblox được phép dùng</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Phân phối bản cập nhật</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Chọn thời điểm bạn muốn nhận bản cập nhật Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Bình thường</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Bạn nhận mỗi bản cập nhật Roblox ở lần khởi chạy tiếp theo sau khi phát hành</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Sớm (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Hỏi máy chủ phiên bản của Roblox trước, để bản cập nhật mới được nhận ngay khi ra mắt thay vì chờ bản lưu đệm</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Muộn (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Giữ phiên bản của bạn 1 ngày sau mỗi bản cập nhật Roblox để lỗi sớm được sửa trước, rồi tự cập nhật. Bản cài bị thiếu hoặc hỏng luôn được cập nhật ngay</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Chế độ hiệu quả</value>
   </data>

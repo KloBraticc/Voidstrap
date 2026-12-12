@@ -63,8 +63,6 @@ public partial class Bootstrapper
 
     public bool ForceReinstall { get; init; }
 
-    public bool SkipUpdateHold { get; init; }
-
     public bool IsCancelled => _cancelTokenSource.IsCancellationRequested;
 
     private int _userRequestedCancellation;
@@ -175,53 +173,6 @@ public partial class Bootstrapper
     private readonly List<int> _integrationAutoclosePids = [];
 
     public bool IsStudioLaunch => _launchMode != LaunchMode.Player;
-
-    private static readonly TimeSpan LateDeliveryHold = TimeSpan.FromDays(1);
-
-    private string ApplyUpdateDelivery(string latest, bool forceManifest)
-    {
-        const string LOG_IDENT = "Bootstrapper::UpdateDelivery";
-
-        AppState state = AppData.State;
-        string installed = state.VersionGuid;
-        bool late = string.Equals(App.Settings.Prop.RobloxUpdateDelivery, "Late", StringComparison.OrdinalIgnoreCase);
-        if (
-            !late
-            || SkipUpdateHold
-            || forceManifest
-            || string.IsNullOrEmpty(installed)
-            || installed == latest
-            || !IsValidVersionGuid(installed)
-            || MustUpgrade
-            || ReinstallRequested
-        )
-        {
-            if (!string.IsNullOrEmpty(state.HeldVersionGuid))
-            {
-                state.HeldVersionGuid = string.Empty;
-                state.HeldVersionFirstSeenUtc = default;
-                App.State.Save();
-            }
-            return latest;
-        }
-        if (state.HeldVersionGuid != latest)
-        {
-            state.HeldVersionGuid = latest;
-            state.HeldVersionFirstSeenUtc = DateTime.UtcNow;
-            App.State.Save();
-        }
-        TimeSpan remaining = state.HeldVersionFirstSeenUtc + LateDeliveryHold - DateTime.UtcNow;
-        if (remaining <= TimeSpan.Zero || remaining > LateDeliveryHold)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "Late delivery hold is over, installing " + latest);
-            return latest;
-        }
-        App.Logger.WriteLine(
-            LOG_IDENT,
-            $"Late delivery is holding {latest} for about {Math.Ceiling(remaining.TotalHours)} more hours, launching the installed {installed}"
-        );
-        return installed;
-    }
 
     private bool MustUpgrade
     {
@@ -1218,7 +1169,7 @@ public partial class Bootstrapper
         {
             throw new InvalidDataException("VersionGuid has an invalid format");
         }
-        _latestVersionGuid = ApplyUpdateDelivery(clientVersion.VersionGuid, forceManifest);
+        _latestVersionGuid = clientVersion.VersionGuid;
         string installFolderName =
             App.Settings.Prop.StaticDirectory && !string.IsNullOrEmpty(AppData.BinaryType) ? AppData.BinaryType : _latestVersionGuid;
         _latestVersionDirectory = Path.GetFullPath(Path.Combine(AppData.VersionsRoot, installFolderName));

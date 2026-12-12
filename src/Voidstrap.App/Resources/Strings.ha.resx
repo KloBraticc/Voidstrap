@@ -3768,30 +3768,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Nawa ƙwaƙwalwar Roblox aka yarda don amfani</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Isar da Sabunta Wasan</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Zaɓi lokacin da kuke son karɓar sabuntawar wasan Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Na al'ada</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Kuna samun kowane sabuntawa na Roblox akan ƙaddamar da ku na gaba bayan an sake shi</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Da wuri (Fita)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Yana duba sabar sigar ta Roblox da farko, don haka ana ɗaukar sabon sabuntawa lokacin da yake gudana maimakon jiran kwafin da aka adana.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Late (Fita)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Yana kiyaye sigar da kuke da ita na kwana 1 bayan kowace sabuntawa ta Roblox don haka farkon kwaroron roba ya fara gyarawa, sannan sabuntawa da kansa. Shigar da ya ɓace ko karye koyaushe yana ɗaukakawa nan da nan</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Yanayin inganci</value>
   </data>

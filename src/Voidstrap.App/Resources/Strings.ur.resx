@@ -3768,30 +3768,6 @@ Roblox ڈاؤن لوڈ ہو جائے گا۔ آپ لانچ کرنے سے پہلے
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox کتنی میموری استعمال کرنے کی اجازت ہے۔</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>کھیل ہی کھیل میں اپ ڈیٹ ڈلیوری</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>منتخب کریں کہ آپ کب Roblox گیم اپ ڈیٹس حاصل کرنا چاہیں گے۔</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>نارمل</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>آپ کو ہر ایک Roblox اپ ڈیٹ آپ کے اگلے لانچ کے جاری ہونے کے بعد ملتا ہے۔</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>ابتدائی (آپٹ ان)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>پہلے Robloxکے اپنے ورژن سرور کو چیک کرتا ہے، لہذا کیش شدہ کاپی کا انتظار کرنے کی بجائے ایک نئی اپ ڈیٹ اس لمحے لائیو ہو جاتی ہے</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>دیر سے (آپٹ آؤٹ)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>آپ کے پاس موجود ورژن کو ہر Roblox اپ ڈیٹ کے بعد 1 دن کے لیے رکھتا ہے تاکہ ابتدائی کیڑے پہلے ٹھیک ہو جائیں، پھر خود اپ ڈیٹ ہو جائیں۔ غائب یا ٹوٹا ہوا انسٹال ہمیشہ فوراً اپ ڈیٹ ہوجاتا ہے۔</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>کارکردگی کا موڈ</value>
   </data>

@@ -3768,30 +3768,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox කොපමණ මතකයක් භාවිතා කිරීමට අවසර දී තිබේද</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>ක්‍රීඩා යාවත්කාලීන බෙදා හැරීම</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>ඔබ Roblox ක්‍රීඩා යාවත්කාලීන ලබා ගැනීමට කැමති විට තෝරන්න</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>සාමාන්යයි</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>එය නිකුත් කිරීමෙන් පසු ඔබේ මීළඟ දියත් කිරීමේදී ඔබට සෑම Roblox යාවත්කාලීනයක්ම ලැබේ</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>කලින් (ඉවත් වන්න)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Robloxගේම අනුවාද සේවාදායකය පළමුව පරීක්ෂා කරයි, එබැවින් හැඹිලිගත පිටපත බලා සිටීම වෙනුවට එය සජීවී වන මොහොතේ නව යාවත්කාලීනයක් ලබා ගනී</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>ප්‍රමාද (ඉවත් වීම)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>එක් එක් Roblox යාවත්කාලීන කිරීමෙන් පසු ඔබ සතුව ඇති අනුවාදය දින 1ක් තබා ගනී, එවිට මුල් දෝෂ පළමුව නිවැරදි කර, පසුව එයම යාවත්කාලීන වේ. නැතිවූ හෝ කැඩුණු ස්ථාපනයක් සෑම විටම වහාම යාවත්කාලීන වේ</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>කාර්යක්ෂමතා මාදිලිය</value>
   </data>

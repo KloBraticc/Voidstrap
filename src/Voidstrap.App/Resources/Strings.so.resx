@@ -3768,30 +3768,6 @@ Maxaad jeclaan lahayd inaad samayso?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Intee in le'eg xusuusta Roblox loo oggol yahay in la isticmaalo</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Gaarsiinta Cusboonaysiinta Ciyaarta</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Dooro goorta aad rabto in aad hesho ciyaarta Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Caadi ah</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Waxaad heleysaa cusbooneysiin kasta oo Roblox ah bilaabistaada xigta ka dib marka la sii daayo</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Goor hore (Ka dooro)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Marka hore waxay hubisaa serferka nooca u gaarka ah ee Roblox, sidaa darteed cusboonaysiin cusub ayaa la soo qaadaa marka uu si toos ah u socdo halkii la sugi lahaa nuqulka kaydsan</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Soo daahay (Ka bixid)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Waxay haysaa nooca aad haysato 1 maalin kadib cusboonaysiinta Roblox kasta si ay cayayaanka hore u hagaajiyaan marka hore, ka dibna iskii u cusbooneysiiyo. Ku rakib maqan ama jabay had iyo jeer waa cusbooneysiiyaa isla markaaba</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Habka hufnaanta</value>
   </data>

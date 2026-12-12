@@ -4020,30 +4020,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox مجاز است چه مقدار حافظه استفاده کند</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>تحویل به‌روزرسانی بازی</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>انتخاب کنید چه زمانی به‌روزرسانی‌های Roblox را دریافت کنید</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>عادی</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>هر به‌روزرسانی Roblox را در اجرای بعدی پس از انتشار دریافت می‌کنید</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>زودهنگام (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>ابتدا از سرور نسخه Roblox می‌پرسد تا به‌روزرسانی جدید به محض انتشار گرفته شود و منتظر نسخه کش‌شده نماند</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>دیرهنگام (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>پس از هر به‌روزرسانی Roblox نسخه شما را 1 روز نگه می‌دارد تا خطاهای اولیه رفع شوند، سپس خودش به‌روز می‌شود. نصب گم‌شده یا خراب همیشه فوراً به‌روز می‌شود</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>حالت بهره‌وری</value>
   </data>

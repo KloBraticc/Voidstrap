@@ -3984,30 +3984,6 @@ Ne yapmak istersiniz?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox'un ne kadar bellek kullanabileceği</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Oyun güncellemesi teslimi</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Roblox güncellemelerini ne zaman almak istediğinizi seçin</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normal</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Her Roblox güncellemesini yayımlandıktan sonraki ilk açılışta alırsınız</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Erken (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Önce Roblox'un sürüm sunucusunu sorgular, böylece yeni güncelleme önbellekteki kopyayı beklemeden yayımlandığı anda alınır</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Geç (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Erken hatalar düzeltilsin diye her Roblox güncellemesinden sonra sürümünüzü 1 gün korur, sonra kendi güncellenir. Eksik veya bozuk bir kurulum her zaman hemen güncellenir</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Verimlilik modu</value>
   </data>

@@ -3768,30 +3768,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox எவ்வளவு நினைவகம் பயன்படுத்த அனுமதிக்கப்படுகிறது</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>விளையாட்டு புதுப்பிப்பு டெலிவரி</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Roblox கேம் புதுப்பிப்புகளை எப்போது பெற விரும்புகிறீர்கள் என்பதைத் தேர்ந்தெடுக்கவும்</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>இயல்பானது</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>ஒவ்வொரு Roblox புதுப்பிப்பும் வெளியான பிறகு உங்கள் அடுத்த வெளியீட்டில் கிடைக்கும்</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>முன்கூட்டியே (தேர்வு)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Robloxஇன் சொந்தப் பதிப்புச் சேவையகத்தை முதலில் சரிபார்க்கிறது, எனவே தற்காலிகச் சேமித்த நகலுக்காகக் காத்திருப்பதற்குப் பதிலாக அது நேரலையில் இருக்கும் தருணத்தில் புதிய புதுப்பிப்பு எடுக்கப்படும்.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>தாமதம் (விலகு)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>ஒவ்வொரு Roblox புதுப்பித்தலுக்குப் பிறகும் உங்களிடம் உள்ள பதிப்பை 1 நாளுக்கு வைத்திருக்கும், எனவே ஆரம்பப் பிழைகள் முதலில் சரி செய்யப்படும், பிறகு தானாகவே புதுப்பிக்கப்படும். விடுபட்ட அல்லது உடைந்த நிறுவல் எப்போதும் உடனடியாக புதுப்பிக்கப்படும்</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>செயல்திறன் முறை</value>
   </data>

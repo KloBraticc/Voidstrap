@@ -68,9 +68,6 @@ public static class Deployment
     {
         ValidateBinaryType(binaryType);
         Exception? lastError = null;
-        IEnumerable<string> hosts = string.Equals(App.Settings.Prop.RobloxUpdateDelivery, "Early", StringComparison.OrdinalIgnoreCase)
-            ? Enumerable.Reverse(ClientSettingsHosts)
-            : ClientSettingsHosts;
         foreach (HttpClient http in new[] { SharedHttp, Voidstrap.Utility.FilteredNetworkHttp.Client })
         {
             if (lastError != null && !IsUnreachableError(lastError, cancellationToken))
@@ -80,7 +77,7 @@ public static class Deployment
                     "Deployment::GetInfo",
                     "Roblox deployment services were not reachable, retrying through encrypted DNS and a split TLS handshake"
                 );
-            foreach (string host in hosts)
+            foreach (string host in ClientSettingsHosts)
             {
                 string path = string.Equals(channel, "production", StringComparison.OrdinalIgnoreCase)
                     ? "/v2/client-version/" + binaryType

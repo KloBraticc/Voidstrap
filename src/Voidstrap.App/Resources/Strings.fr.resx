@@ -3911,30 +3911,6 @@ Que souhaitez-vous faire ?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Quantité de mémoire que Roblox peut utiliser</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Distribution des mises à jour</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Choisissez quand recevoir les mises à jour de Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normale</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Vous recevez chaque mise à jour de Roblox au lancement suivant sa publication</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Anticipé (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Interroge d'abord le serveur de versions de Roblox, pour détecter une nouvelle mise à jour dès sa sortie au lieu d'attendre la copie en cache</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Tardif (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Garde votre version 1 jour après chaque mise à jour de Roblox pour que les premiers bugs soient corrigés, puis met à jour tout seul. Une installation absente ou cassée est toujours mise à jour immédiatement</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Mode efficacité</value>
   </data>

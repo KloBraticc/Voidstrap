@@ -3768,30 +3768,6 @@ Roblox သည် ၎င်းကိုVoidstrap မှတစ်ဆင့် ပ�
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Memory Roblox မည်မျှသုံးခွင့်ရှိသည်။</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>ဂိမ်းအပ်ဒိတ် ပေးပို့ခြင်း။</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Roblox ဂိမ်းအပ်ဒိတ်များကို လက်ခံရယူလိုသည့်အခါ ရွေးချယ်ပါ။</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>ပုံမှန်</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>၎င်းကိုထွက်ပြီးနောက်တွင် သင်၏နောက်ထပ်လွှင့်တင်မှုတွင် Roblox အပ်ဒိတ်တစ်ခုစီကို သင်ရရှိမည်ဖြစ်သည်။</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>အစောပိုင်း (ဝင်ပါ)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Roblox၏ကိုယ်ပိုင်ဗားရှင်းဆာဗာကို ဦးစွာစစ်ဆေးပါ၊ ထို့ကြောင့် ကက်ရှ်မိတ္တူကိုစောင့်ဆိုင်းမည့်အစား ၎င်းသည် တိုက်ရိုက်လွှင့်သည့်အခိုက်အတန့်အသစ်တစ်ခုကို အပ်ဒိတ်အသစ်တစ်ခုအား ကောက်ယူပါသည်။</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>နောက်ကျ (ထွက်ရန်)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Roblox အပ်ဒိတ်တစ်ခုစီတိုင်းပြီးနောက် 1 ရက်အကြာတွင် သင့်တွင်ရှိသော ဗားရှင်းကို သိမ်းဆည်းထားပါက အစောပိုင်း bug များကို ဦးစွာပြင်ဆင်ပြီးနောက် ၎င်းကိုယ်တိုင် အပ်ဒိတ်လုပ်ပါ။ ပျောက်ဆုံးနေသော သို့မဟုတ် ပျက်နေသော ထည့်သွင်းမှုတစ်ခုသည် ချက်ချင်းဆိုသလို အပ်ဒိတ်လုပ်သည်။</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>စွမ်းဆောင်ရည်မုဒ်</value>
   </data>

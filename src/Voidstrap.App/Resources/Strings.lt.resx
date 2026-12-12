@@ -4020,30 +4020,6 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Kiek atminties gali naudoti Roblox</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Žaidimo atnaujinimų pristatymas</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Pasirinkite, kada gauti Roblox atnaujinimus</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Įprastai</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Kiekvieną Roblox atnaujinimą gaunate kitą kartą paleidę po jo išleidimo</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Anksti (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Pirmiausia klausia Roblox versijų serverio, todėl naujas atnaujinimas paimamas iškart, nelaukiant talpyklos kopijos</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Vėlai (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Po kiekvieno Roblox atnaujinimo 1 dieną laiko jūsų versiją, kad ankstyvos klaidos būtų ištaisytos, tada atsinaujina pats. Trūkstamas ar sugadintas diegimas visada atnaujinamas iškart</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Efektyvumo režimas</value>
   </data>

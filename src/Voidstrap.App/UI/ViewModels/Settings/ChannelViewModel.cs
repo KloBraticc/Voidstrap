@@ -982,52 +982,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         }
     }
 
-    public bool UpdateDeliveryNormal
-    {
-        get => UpdateDelivery is not ("Early" or "Late");
-        set
-        {
-            if (value)
-                UpdateDelivery = "Normal";
-        }
-    }
-
-    public bool UpdateDeliveryEarly
-    {
-        get => UpdateDelivery == "Early";
-        set
-        {
-            if (value)
-                UpdateDelivery = "Early";
-        }
-    }
-
-    public bool UpdateDeliveryLate
-    {
-        get => UpdateDelivery == "Late";
-        set
-        {
-            if (value)
-                UpdateDelivery = "Late";
-        }
-    }
-
-    private string UpdateDelivery
-    {
-        get => App.Settings.Prop.RobloxUpdateDelivery ?? "Normal";
-        set
-        {
-            if (App.Settings.Prop.RobloxUpdateDelivery == value)
-                return;
-            App.Settings.Prop.RobloxUpdateDelivery = value;
-            App.Settings.SaveDeferred();
-            App.Logger.WriteLine("ChannelViewModel", "Roblox update delivery set to " + value);
-            OnPropertyChanged(nameof(UpdateDeliveryNormal));
-            OnPropertyChanged(nameof(UpdateDeliveryEarly));
-            OnPropertyChanged(nameof(UpdateDeliveryLate));
-        }
-    }
-
     public bool ForceRobloxReinstallation
     {
         get { return App.Settings.Prop.ForceRobloxReinstall; }

@@ -3768,30 +3768,6 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox কতটা মেমরি ব্যবহার করার অনুমতি আছে</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>খেলা আপডেট ডেলিভারি</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>আপনি কখন Roblox গেম আপডেট পেতে চান তা নির্বাচন করুন৷</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>স্বাভাবিক</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>আপনি এটি প্রকাশ করার পরে আপনার পরবর্তী লঞ্চে প্রতিটি Roblox আপডেট পাবেন</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>তাড়াতাড়ি (অপ্ট ইন)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>প্রথমে Roblox এর নিজস্ব সংস্করণ সার্ভার চেক করে, তাই ক্যাশড কপির জন্য অপেক্ষা করার পরিবর্তে এটি লাইভ হওয়ার মুহূর্তে একটি নতুন আপডেট নেওয়া হয়</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>দেরিতে (অনির্বাচন)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>প্রতিটি Roblox আপডেটের পরে আপনার কাছে থাকা সংস্করণটি 1 দিনের জন্য রাখে যাতে প্রাথমিক বাগগুলি প্রথমে ঠিক করা হয়, তারপরে নিজে থেকেই আপডেট হয়৷ একটি অনুপস্থিত বা ভাঙা ইনস্টল সবসময় অবিলম্বে আপডেট হয়</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>দক্ষতা মোড</value>
   </data>

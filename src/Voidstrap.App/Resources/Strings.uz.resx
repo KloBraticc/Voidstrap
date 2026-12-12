@@ -3768,30 +3768,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox xotirasidan qancha foydalanishga ruxsat berilgan</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>O'yinni yangilash yetkazib berish</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Roblox oʻyin yangilanishlarini qachon olishni xohlayotganingizni tanlang</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Oddiy</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Har bir Roblox yangilanishi chiqarilgandan keyin keyingi ishga tushirilganda olasiz</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Erta (Ro'yxatdan o'tish)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Avval Robloxning o'z versiya serverini tekshiradi, shuning uchun keshlangan nusxani kutish o'rniga yangi yangilanish jonli efirga chiqqanda olinadi.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Kech (O'chirish)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Har bir Roblox yangilanishidan so‘ng sizda mavjud bo‘lgan versiyani 1 kun davomida saqlaydi, shuning uchun avval xatolar tuzatiladi, so‘ngra o‘z-o‘zidan yangilanadi. Yo'qolgan yoki buzilgan o'rnatish har doim darhol yangilanadi</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Samaradorlik rejimi</value>
   </data>

@@ -3768,30 +3768,6 @@ Roblox ಅನ್ನು ನೀವು ಮೊದಲ ಬಾರಿಗೆVoidstrap ಮ
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>ಎಷ್ಟು ಮೆಮೊರಿ Roblox ಅನ್ನು ಬಳಸಲು ಅನುಮತಿಸಲಾಗಿದೆ</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>ಗೇಮ್ ಡೆಲಿವರಿ ನವೀಕರಿಸಿ</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>ನೀವು Roblox ಆಟದ ನವೀಕರಣಗಳನ್ನು ಯಾವಾಗ ಸ್ವೀಕರಿಸಲು ಬಯಸುತ್ತೀರಿ ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>ಸಾಮಾನ್ಯ</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>ಬಿಡುಗಡೆಯಾದ ನಂತರ ನಿಮ್ಮ ಮುಂದಿನ ಉಡಾವಣೆಯಲ್ಲಿ ನೀವು ಪ್ರತಿ Roblox ನವೀಕರಣವನ್ನು ಪಡೆಯುತ್ತೀರಿ</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>ಆರಂಭಿಕ (ಆಯ್ಕೆ)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Robloxನ ಸ್ವಂತ ಆವೃತ್ತಿಯ ಸರ್ವರ್ ಅನ್ನು ಮೊದಲು ಪರಿಶೀಲಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಕ್ಯಾಶ್ ಮಾಡಿದ ಪ್ರತಿಗಾಗಿ ಕಾಯುವ ಬದಲು ಅದು ಲೈವ್ ಆಗುವ ಕ್ಷಣದಲ್ಲಿ ಹೊಸ ನವೀಕರಣವನ್ನು ತೆಗೆದುಕೊಳ್ಳಲಾಗುತ್ತದೆ</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>ತಡವಾಗಿ (ಆಯ್ಕೆಯಿಂದ ಹೊರಗುಳಿಯಿರಿ)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>ಪ್ರತಿ Roblox ಅಪ್ಡೇಟ್ನ ನಂತರ ನೀವು ಹೊಂದಿರುವ ಆವೃತ್ತಿಯನ್ನು 1 ದಿನದವರೆಗೆ ಇರಿಸುತ್ತದೆ ಆದ್ದರಿಂದ ಆರಂಭಿಕ ದೋಷಗಳನ್ನು ಮೊದಲು ಸರಿಪಡಿಸಲಾಗುತ್ತದೆ, ನಂತರ ಅದರದೇ ಆದ ನವೀಕರಣಗಳು. ಕಾಣೆಯಾದ ಅಥವಾ ಮುರಿದ ಸ್ಥಾಪನೆಯು ಯಾವಾಗಲೂ ತಕ್ಷಣವೇ ನವೀಕರಿಸುತ್ತದೆ</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>ದಕ್ಷತೆಯ ಮೋಡ್</value>
   </data>

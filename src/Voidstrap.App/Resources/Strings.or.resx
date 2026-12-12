@@ -3768,30 +3768,6 @@ Roblox ଡାଉନଲୋଡ୍ ହେବ | ଲଞ୍ଚ କରିବା ପୂ�
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox କେତେ ସ୍ମୃତି ବ୍ୟବହାର କରିବାକୁ ଅନୁମତିପ୍ରାପ୍ତ |</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>ଖେଳ ଅଦ୍ୟତନ ବିତରଣ |</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>ଯେତେବେଳେ ଆପଣ Roblox ଖେଳ ଅଦ୍ୟତନ ଗ୍ରହଣ କରିବାକୁ ଚାହୁଁଛନ୍ତି ଚୟନ କରନ୍ତୁ |</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>ସାଧାରଣ</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>ଏହା ପ୍ରକାଶ ପାଇବା ପରେ ତୁମର ପରବର୍ତ୍ତୀ ଲଞ୍ଚରେ ପ୍ରତ୍ୟେକ Roblox ଅପଡେଟ୍ ପାଇବ |</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>ପ୍ରାରମ୍ଭ (ଅପ୍ଟ ଇନ୍)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>ପ୍ରଥମେ Robloxର ନିଜସ୍ୱ ସଂସ୍କରଣ ସର୍ଭର ଯାଞ୍ଚ କରେ, ତେଣୁ କ୍ୟାଚ୍ ହୋଇଥିବା କପି ଅପେକ୍ଷା ଅପେକ୍ଷା ଲାଇଭ୍ ହେବା କ୍ଷଣି ଏକ ନୂତନ ଅଦ୍ୟତନ ଉଠାଯାଏ |</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>ବିଳମ୍ବ (ଅପ୍ଟ ଆଉଟ୍)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>ପ୍ରତ୍ୟେକ Roblox ଅପଡେଟ୍ ପରେ ଆପଣଙ୍କ ପାଖରେ ଥିବା ସଂସ୍କରଣକୁ 1 ଦିନ ପାଇଁ ରଖେ ତେଣୁ ପ୍ରାରମ୍ଭିକ ତ୍ରୁଟି ପ୍ରଥମେ ସ୍ଥିର ହୋଇଯାଏ, ତାପରେ ନିଜେ ଅପଡେଟ୍ କରେ | ଏକ ନିଖୋଜ କିମ୍ବା ଭଙ୍ଗା ଇନଷ୍ଟଲ୍ ସବୁବେଳେ ତୁରନ୍ତ ଅପଡେଟ୍ କରେ |</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>ଦକ୍ଷତା ମୋଡ୍ |</value>
   </data>

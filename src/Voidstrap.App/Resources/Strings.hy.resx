@@ -3768,30 +3768,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Որքա՞ն է թույլատրվում օգտագործել Roblox հիշողությունը</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Խաղի թարմացումների առաքում</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Ընտրեք, թե երբ եք ցանկանում ստանալ Roblox խաղի թարմացումները</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Նորմալ</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Դուք ստանում եք յուրաքանչյուր Roblox թարմացում ձեր հաջորդ գործարկումից հետո այն թողարկվելուց հետո</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Վաղ (միացում)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Սկզբում ստուգում է Roblox-ի սեփական տարբերակի սերվերը, այնպես որ նոր թարմացումն ընդունվում է այն պահին, երբ այն սկսում է ակտիվանալ՝ քեշավորված պատճենին սպասելու փոխարեն:</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Ուշ (հրաժարվել)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Պահում է ձեր ունեցած տարբերակը 1 օր յուրաքանչյուր Roblox թարմացումից հետո, որպեսզի սկզբում շտկվեն վաղ վրիպակները, այնուհետև թարմացվեն ինքնուրույն: Բացակայող կամ կոտրված տեղադրումը միշտ թարմացվում է անմիջապես</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Արդյունավետության ռեժիմ</value>
   </data>

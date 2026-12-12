@@ -3768,30 +3768,6 @@ Roblox ડાઉનલોડ થશે જ્યારે તમે તેને
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox કેટલી મેમરીનો ઉપયોગ કરવાની મંજૂરી છે</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>રમત અપડેટ ડિલિવરી</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>તમે Roblox ગેમ અપડેટ્સ ક્યારે પ્રાપ્ત કરવા માંગો છો તે પસંદ કરો</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>સામાન્ય</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>તમે દરેક Roblox અપડેટ તમારા આગલા લોંચ પર રીલીઝ થયા પછી મેળવો છો</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>વહેલું (પસંદ કરો)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>પહેલા Robloxનું પોતાનું વર્ઝન સર્વર તપાસે છે, જેથી કેશ્ડ કોપીની રાહ જોવાને બદલે તે લાઇવ થાય તે ક્ષણે નવું અપડેટ લેવામાં આવે છે.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>મોડું (નાપસંદ કરો)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>દરેક Roblox અપડેટ પછી તમારી પાસે જે વર્ઝન છે તે 1 દિવસ માટે રાખે છે જેથી પ્રારંભિક ભૂલો પહેલા ઠીક થઈ જાય, પછી તેની જાતે અપડેટ થાય. ગુમ થયેલ અથવા તૂટેલું ઇન્સ્ટોલ હંમેશા તરત જ અપડેટ થાય છે</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>કાર્યક્ષમતા મોડ</value>
   </data>

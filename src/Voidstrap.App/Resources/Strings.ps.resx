@@ -3768,30 +3768,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>د Roblox څومره حافظه د کارولو اجازه لري</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>د لوبې تازه تحویلي</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>غوره کړئ کله چې تاسو غواړئ د Roblox لوبې تازه معلومات ترلاسه کړئ</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>نورمال</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>تاسو د خوشې کیدو وروسته په خپل راتلونکي لانچ کې هر Roblox تازه ترلاسه کوئ</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>په پیل کې ( غوره کول )</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>لومړی د Robloxخپل نسخه سرور چیک کوي ، نو یو نوی تازه معلومات هغه وخت غوره کیږي چې دا د زیرمه شوي کاپي انتظار کولو پرځای ژوندۍ کیږي</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>ناوخته (آپټ آؤٹ)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>هغه نسخه چې تاسو یې لرئ د هر Roblox تازه کولو وروسته د 1 ورځې لپاره ساتئ نو لومړني بګونه لومړی حل کیږي ، بیا پخپله تازه کیږي. یو ورک یا مات شوی انسټالټ تل سمدلاسه تازه کیږي</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>د موثریت حالت</value>
   </data>

@@ -24,7 +24,7 @@
               </StackPanel>
             </StackPanel>
           </controls:OptionControl>
-          <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/launching/#update-timing" Header="{resources:Loc Menu_Behaviour_AutoUpdate_Title}" Description="{resources:Loc Menu_Behaviour_AutoUpdate_Description}">
+          <controls:OptionControl Header="{resources:Loc Menu_Behaviour_AutoUpdate_Title}" Description="{resources:Loc Menu_Behaviour_AutoUpdate_Description}">
             <ui:ToggleSwitch IsChecked="{Binding UpdateCheckingEnabled, Mode=TwoWay}" />
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Channel_IncludePreReleaseVersions}" Description="{resources:Loc Ui_Channel_UpdatesToTestBuildsAsSoon}">
@@ -209,22 +209,6 @@
                                             <TextBlock HorizontalAlignment="Right" FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding MemoryMaximumText}" />
                                         </Grid>
                                     </StackPanel>
-                                </StackPanel>
-                            </ui:CardControl.Header>
-                        </ui:CardControl>
-                        <ui:CardControl Margin="0,8,0,0" Focusable="False" IsEnabled="{Binding UpdateRoblox}" Visibility="{x:Static platform:PlatformFeatureVisibility.NotLinux}">
-                            <ui:CardControl.Header>
-                                <StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold" Text="{resources:Loc Ui_Channel_GameUpdateDelivery}" />
-                                    </StackPanel>
-                                    <TextBlock Margin="0,6,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Channel_SelectWhenYouDLikeTo}" />
-                                    <RadioButton Margin="0,10,0,0" GroupName="RobloxUpdateDelivery" FontWeight="SemiBold" Content="{resources:Loc Ui_Channel_Normal}" IsChecked="{Binding UpdateDeliveryNormal, Mode=TwoWay}" />
-                                    <TextBlock Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Channel_YouGetEachRobloxUpdateOn}" />
-                                    <RadioButton Margin="0,12,0,0" GroupName="RobloxUpdateDelivery" FontWeight="SemiBold" Content="{resources:Loc Ui_Channel_EarlyOptIn}" IsChecked="{Binding UpdateDeliveryEarly, Mode=TwoWay}" />
-                                    <TextBlock Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Channel_ChecksRobloxSOwnVersionServer}" />
-                                    <RadioButton Margin="0,12,0,0" GroupName="RobloxUpdateDelivery" FontWeight="SemiBold" Content="{resources:Loc Ui_Channel_LateOptOut}" IsChecked="{Binding UpdateDeliveryLate, Mode=TwoWay}" />
-                                    <TextBlock Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Channel_KeepsTheVersionYouHaveFor}" />
                                 </StackPanel>
                             </ui:CardControl.Header>
                         </ui:CardControl>

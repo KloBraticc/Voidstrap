@@ -3768,30 +3768,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Чӣ қадар хотираи Roblox барои истифода иҷозат дода мешавад</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Интиқоли навсозии бозӣ</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Вақте ки шумо мехоҳед навсозиҳои бозии Roblox-ро қабул кунед, интихоб кунед</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Муқаррарӣ</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Шумо ҳар як навсозии Roblox-ро дар оғози навбатии худ пас аз баровардани он мегиред</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Барвақт (дохил шудан)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Аввалан сервери версияи худи Roblox-ро тафтиш мекунад, аз ин рӯ навсозии нав ҳангоми ба кор даромадани он ба ҷои интизори нусхаи кэш гирифта мешавад.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Дер (даст кашидан)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Версияеро, ки шумо доред, дар тӯли 1 рӯз пас аз ҳар як навсозии Roblox нигоҳ медорад, то аввал хатоҳои барвақт ислоҳ шаванд ва баъд худ аз худ навсозӣ шаванд. Насбкунии гумшуда ё шикаста ҳамеша фавран навсозӣ мешавад</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Реҷаи самаранокӣ</value>
   </data>

@@ -3768,30 +3768,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Faint o gof y caniateir i Roblox ei ddefnyddio</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Cyflwyno Diweddariad Gêm</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Dewiswch pryd yr hoffech chi dderbyn diweddariadau gêm Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Arferol</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Byddwch yn cael pob diweddariad Roblox ar eich lansiad nesaf ar ôl iddo gael ei ryddhau</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Cynnar (optio i mewn)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Gwirio gweinydd fersiwn Robloxei hun yn gyntaf, felly mae diweddariad newydd yn cael ei godi yr eiliad y mae'n mynd yn fyw yn lle aros am y copi wedi'i storio</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Hwyr (optio allan)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Yn cadw'r fersiwn sydd gennych am 1 diwrnod ar ôl pob diweddariad Roblox fel bod bygiau cynnar yn cael eu trwsio yn gyntaf, yna diweddariadau ar eu pen eu hunain. Mae gosodiad coll neu wedi torri bob amser yn diweddaru ar unwaith</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Modd effeithlonrwydd</value>
   </data>

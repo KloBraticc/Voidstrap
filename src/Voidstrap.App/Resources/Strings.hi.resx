@@ -3768,30 +3768,6 @@ Roblox डाउनलोड हो जाएगा। आप लॉन्च �
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox को कितनी मेमोरी उपयोग करने की अनुमति है</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>गेम अपडेट डिलिवरी</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>चुनें कि आप Roblox गेम अपडेट कब प्राप्त करना चाहेंगे</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>सामान्य</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>आपको प्रत्येक Roblox अपडेट उसके रिलीज़ होने के बाद अगले लॉन्च पर मिलता है</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>शीघ्र (ऑप्ट इन)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>पहले Robloxके स्वयं के संस्करण सर्वर की जांच करता है, इसलिए कैश्ड कॉपी की प्रतीक्षा करने के बजाय लाइव होने पर एक नया अपडेट उठाया जाता है</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>देर से (ऑप्ट आउट)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>प्रत्येक Roblox अपडेट के बाद आपके पास मौजूद संस्करण को 1 दिन के लिए रखता है ताकि शुरुआती बग पहले ठीक हो जाएं, फिर अपने आप अपडेट हो जाएं। गुम या टूटा हुआ इंस्टॉल हमेशा तुरंत अपडेट हो जाता है</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>दक्षता मोड</value>
   </data>

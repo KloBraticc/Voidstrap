@@ -4014,30 +4014,6 @@
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>مقدار الذاكرة المسموح لـ Roblox باستخدامها</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>تسليم تحديثات اللعبة</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>اختر متى تريد تلقي تحديثات Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>عادي</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>تحصل على كل تحديث لـ Roblox عند التشغيل التالي بعد صدوره</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>مبكر (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>يسأل خادم إصدارات Roblox أولًا، فيُلتقط التحديث الجديد فور صدوره بدلًا من انتظار النسخة المخزنة</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>متأخر (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>يحتفظ بإصدارك يومًا واحدًا بعد كل تحديث لـ Roblox لتُصلح الأخطاء المبكرة أولًا، ثم يحدّث نفسه. التثبيت المفقود أو التالف يُحدَّث دائمًا فورًا</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>وضع الكفاءة</value>
   </data>

@@ -3768,30 +3768,6 @@ Roblox ਨੂੰ ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾਵੇਗਾ ਜਦੋ
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>ਕਿੰਨੀ ਮੈਮੋਰੀ Roblox ਵਰਤਣ ਦੀ ਇਜਾਜ਼ਤ ਹੈ</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>ਗੇਮ ਅੱਪਡੇਟ ਡਿਲਿਵਰੀ</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>ਚੁਣੋ ਕਿ ਤੁਸੀਂ ਕਦੋਂ Roblox ਗੇਮ ਅੱਪਡੇਟ ਪ੍ਰਾਪਤ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>ਸਧਾਰਣ</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>ਤੁਸੀਂ ਇਸ ਦੇ ਜਾਰੀ ਹੋਣ ਤੋਂ ਬਾਅਦ ਆਪਣੀ ਅਗਲੀ ਲਾਂਚ 'ਤੇ ਹਰੇਕ Roblox ਅਪਡੇਟ ਪ੍ਰਾਪਤ ਕਰਦੇ ਹੋ</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>ਜਲਦੀ (ਚੋਣ-ਇਨ)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>ਪਹਿਲਾਂ Robloxਦੇ ਆਪਣੇ ਸੰਸਕਰਣ ਸਰਵਰ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ, ਇਸਲਈ ਕੈਸ਼ਡ ਕਾਪੀ ਦੀ ਉਡੀਕ ਕਰਨ ਦੀ ਬਜਾਏ ਇੱਕ ਨਵਾਂ ਅੱਪਡੇਟ ਲਾਈਵ ਹੋਣ ਦੇ ਪਲ ਨੂੰ ਚੁੱਕਿਆ ਜਾਂਦਾ ਹੈ।</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>ਦੇਰ ਨਾਲ (ਔਪਟ ਆਊਟ)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>ਹਰੇਕ Roblox ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੇ ਕੋਲ ਮੌਜੂਦ ਸੰਸਕਰਣ ਨੂੰ 1 ਦਿਨ ਲਈ ਰੱਖਦਾ ਹੈ ਤਾਂ ਕਿ ਪਹਿਲਾਂ ਬਗਸ ਠੀਕ ਹੋ ਜਾਣ, ਫਿਰ ਆਪਣੇ ਆਪ ਅੱਪਡੇਟ ਹੋ ਜਾਣ। ਇੱਕ ਗੁੰਮ ਜਾਂ ਟੁੱਟਿਆ ਹੋਇਆ ਇੰਸਟਾਲ ਹਮੇਸ਼ਾ ਤੁਰੰਤ ਅੱਪਡੇਟ ਹੁੰਦਾ ਹੈ</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>ਕੁਸ਼ਲਤਾ ਮੋਡ</value>
   </data>

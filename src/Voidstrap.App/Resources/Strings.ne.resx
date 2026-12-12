@@ -3768,30 +3768,6 @@ Roblox पहिलो पटकVoidstrap मार्फत लन्च गर
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>कति मेमोरी Roblox प्रयोग गर्न अनुमति छ</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>खेल अपडेट डेलिभरी</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>तपाईंले Roblox खेल अद्यावधिकहरू प्राप्त गर्न चाहनुहुन्छ भने चयन गर्नुहोस्</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>सामान्य</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>तपाइँ तपाइँको अर्को लन्चमा प्रत्येक Roblox अपडेट यो रिलीज भएपछि प्राप्त गर्नुहुन्छ</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>प्रारम्भिक (अप्ट इन)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>पहिले Robloxको आफ्नै संस्करण सर्भर जाँच गर्दछ, त्यसैले क्यास प्रतिलिपिको लागि पर्खनुको सट्टा लाइभ हुने क्षणमा नयाँ अपडेट लिइन्छ।</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>ढिलो (अप्ट आउट)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>प्रत्येक Roblox अद्यावधिक पछि 1 दिनको लागि तपाइँसँग भएको संस्करण राख्छ ताकि प्रारम्भिक बगहरू पहिले फिक्स हुन्छन्, त्यसपछि आफै अपडेट हुन्छन्। हराइरहेको वा टुटेको स्थापना जहिले पनि तुरुन्तै अपडेट हुन्छ</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>दक्षता मोड</value>
   </data>

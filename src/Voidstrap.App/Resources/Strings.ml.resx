@@ -3768,30 +3768,6 @@ Roblox നിങ്ങൾ ആദ്യമായിVoidstrap വഴി ലോഞ�
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>എത്ര മെമ്മറി Roblox ഉപയോഗിക്കാൻ അനുവദിച്ചിരിക്കുന്നു</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>ഗെയിം അപ്ഡേറ്റ് ഡെലിവറി</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Roblox ഗെയിം അപ്ഡേറ്റുകൾ എപ്പോൾ ലഭിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>സാധാരണ</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>നിങ്ങളുടെ അടുത്ത ലോഞ്ച് റിലീസ് ചെയ്തതിന് ശേഷം ഓരോ Roblox അപ്ഡേറ്റും നിങ്ങൾക്ക് ലഭിക്കും</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>നേരത്തെ (ഓപ്റ്റ് ഇൻ)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Roblox-ൻ്റെ സ്വന്തം പതിപ്പ് സെർവർ ആദ്യം പരിശോധിക്കുന്നു, അതിനാൽ കാഷെ ചെയ്ത പകർപ്പിനായി കാത്തിരിക്കുന്നതിനുപകരം അത് തത്സമയമാകുമ്പോൾ ഒരു പുതിയ അപ്ഡേറ്റ് എടുക്കും.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>വൈകി (ഒഴിവാക്കുക)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>ഓരോ Roblox അപ്ഡേറ്റിന് ശേഷവും നിങ്ങളുടെ പക്കലുള്ള പതിപ്പ് 1 ദിവസത്തേക്ക് നിലനിർത്തുന്നു, അതിനാൽ ആദ്യകാല ബഗുകൾ ആദ്യം പരിഹരിക്കപ്പെടും, തുടർന്ന് അത് സ്വന്തമായി അപ്ഡേറ്റ് ചെയ്യും. നഷ്ടമായതോ തകർന്നതോ ആയ ഇൻസ്റ്റാളേഷൻ എല്ലായ്പ്പോഴും ഉടനടി അപ്ഡേറ്റ് ചെയ്യുന്നു</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>കാര്യക്ഷമത മോഡ്</value>
   </data>

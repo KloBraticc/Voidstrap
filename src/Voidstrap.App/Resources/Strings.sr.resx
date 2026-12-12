@@ -3768,30 +3768,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Колико меморије Roblox дозвољено је користити</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Испорука ажурирања игре</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Изаберите када желите да примите Roblox ажурирања игре</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Нормално</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Добијате сваки Roblox ажурирање приликом следећег покретања након што буде објављено</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Рано (опт Ин)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Чекови Robloxпрво сопствени сервер верзија, тако да се нова исправка преузима оног тренутка када постане активна уместо да се чека кеширана копија</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Касно (онемогући)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Чува верзију коју имате 1 дан након сваке Roblox ажурирање тако да се ране грешке прво поправе, а затим ажурирања сама. Инсталација која недостаје или је покварена увек се ажурира одмах</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Режим ефикасности</value>
   </data>

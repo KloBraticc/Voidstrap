@@ -3768,30 +3768,6 @@ Wat géift Dir gären maachen?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Wéi vill Erënnerung Roblox erlaabt ze benotzen</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Spill Update Liwwerung</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Wielt wann Dir wëllt Roblox Spillupdates kréien</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normal</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Dir kritt all Roblox Update op Ärem nächste Start nodeems se verëffentlecht ass</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Fréi (Opt In)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Iwwerpréift fir d'éischt dem Robloxsäin eegene Versiounsserver, sou datt en neien Update opgeholl gëtt de Moment wou et live geet anstatt op déi cache Kopie ze waarden</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Spéit (Opt Out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Hält d'Versioun déi Dir hutt fir 1 Dag no all Roblox Update sou datt fréi Käfere fir d'éischt fixéiert ginn, dann eleng aktualiséiert. Eng fehlend oder futtis Installatioun gëtt ëmmer direkt aktualiséiert</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Effizienz Modus</value>
   </data>

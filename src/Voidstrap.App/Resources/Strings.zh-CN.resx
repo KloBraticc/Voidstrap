@@ -3981,30 +3981,6 @@
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox 可使用的内存量</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>游戏更新推送</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>选择何时接收 Roblox 更新</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>正常</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>每次 Roblox 更新发布后，您会在下次启动时收到</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>抢先 (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>优先查询 Roblox 自己的版本服务器，新更新上线即可获取，无需等待缓存副本</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>延后 (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>每次 Roblox 更新后保留当前版本 1 天，以便先修复早期错误，然后自动更新。缺失或损坏的安装始终会立即更新</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>效率模式</value>
   </data>

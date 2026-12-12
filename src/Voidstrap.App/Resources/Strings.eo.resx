@@ -3768,30 +3768,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Kiom da memoro Roblox rajtas uzi</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Livero de Ĝisdatigo de Ludo</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Elektu kiam vi ŝatus ricevi ĝisdatigojn de la ludo Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normala</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Vi ricevas ĉiun ĝisdatigon de Roblox dum via venonta lanĉo post kiam ĝi estas liberigita</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Frue (Aliĝi)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Unue kontrolas la propran version-servilon de Roblox, do nova ĝisdatigo estas prenita en la momento, kiam ĝi ekfunkcias anstataŭ atendi la kaŝmemoritan kopion.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Malfrue (Forigi)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Konservas la version, kiun vi havas dum 1 tago post ĉiu ĝisdatigo de Roblox , por ke fruaj cimoj unue ripariĝu, poste ĝisdatigojn per si mem. Mankanta aŭ rompita instalo ĉiam ĝisdatiĝas tuj</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Efikeca reĝimo</value>
   </data>

@@ -3768,30 +3768,6 @@ Zer egin nahiko zenuke?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox-k zenbat memoria erabil dezakeen</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Jokoaren eguneraketen banaketa</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Hautatu noiz jaso nahi dituzun Roblox jokoen eguneraketak</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normala</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Roblox eguneratze bakoitza kaleratu ondoren hurrengo abiaraztean jasoko duzu</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Goiz (hautatu)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Roblox-ren bertsio-zerbitzaria egiaztatzen du lehenik, beraz, eguneratze berri bat jasotzen da zuzenean jartzen den momentuan, cacheko kopiaren zain egon beharrean.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Berandu (Aukeratu)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Roblox eguneratze bakoitzaren ondoren duzun bertsioa mantentzen du, lehen akatsak lehenik konpondu eta gero bere kabuz eguneratzen dira. Falta den edo hautsitako instalazioa berehala eguneratzen da beti</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Eraginkortasun modua</value>
   </data>

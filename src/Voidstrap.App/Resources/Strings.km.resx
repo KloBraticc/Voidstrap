@@ -3768,30 +3768,6 @@ Roblox នឹងត្រូវបានទាញយក នៅពេលអ្ន
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>តើអង្គចងចាំ Roblox ប៉ុន្មានត្រូវបានអនុញ្ញាតឱ្យប្រើ</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>ការផ្តល់បច្ចុប្បន្នភាពហ្គេម</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>ជ្រើសរើសនៅពេលដែលអ្នកចង់ទទួលបានការអាប់ដេតហ្គេម Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>ធម្មតា។</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>អ្នកទទួលបានការអាប់ដេត Roblox នីមួយៗនៅលើការចាប់ផ្តើមបន្ទាប់របស់អ្នកបន្ទាប់ពីវាត្រូវបានចេញផ្សាយ</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>មុនដំបូង (ជ្រើសរើសចូល)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>ពិនិត្យម៉ាស៊ីនមេកំណែផ្ទាល់ខ្លួនរបស់ Robloxជាមុនសិន ដូច្នេះការអាប់ដេតថ្មីត្រូវបានទទួលយកនៅពេលដែលវាដំណើរការ ជំនួសឱ្យការរង់ចាំការចម្លងដែលបានរក្សាទុក</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>យឺត (ជ្រើសរើសមិនចេញ)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>រក្សាកំណែដែលអ្នកមានរយៈពេល 1 ថ្ងៃបន្ទាប់ពីការអាប់ដេត Roblox នីមួយៗ ដូច្នេះកំហុសដំបូងត្រូវបានជួសជុលជាមុនសិន បន្ទាប់មកធ្វើបច្ចុប្បន្នភាពដោយខ្លួនឯង។ ការដំឡើងដែលបាត់ ឬខូចតែងតែអាប់ដេតភ្លាមៗ</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>របៀបប្រសិទ្ធភាព</value>
   </data>

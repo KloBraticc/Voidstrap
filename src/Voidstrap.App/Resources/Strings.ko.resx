@@ -3993,30 +3993,6 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox가 사용할 수 있는 메모리 양</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>게임 업데이트 제공</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Roblox 업데이트를 받을 시점을 선택하십시오</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>보통</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>각 Roblox 업데이트는 출시 후 다음 실행 시 받습니다</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>빠르게 (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Roblox 자체 버전 서버를 먼저 확인하여 캐시된 사본을 기다리지 않고 새 업데이트를 출시 즉시 받습니다</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>늦게 (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>초기 버그가 먼저 수정되도록 Roblox 업데이트마다 현재 버전을 1일간 유지한 뒤 자동으로 업데이트합니다. 설치가 없거나 손상된 경우에는 항상 즉시 업데이트합니다</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>효율 모드</value>
   </data>

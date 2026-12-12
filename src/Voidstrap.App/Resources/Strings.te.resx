@@ -3768,30 +3768,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox ఎంత మెమరీని ఉపయోగించడానికి అనుమతించబడింది</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>గేమ్ డెలివరీ నవీకరణ</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>మీరు Roblox గేమ్ అప్డేట్లను ఎప్పుడు స్వీకరించాలనుకుంటున్నారో ఎంచుకోండి</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>సాధారణ</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>మీరు మీ తదుపరి లాంచ్లో ప్రతి Roblox అప్డేట్ను విడుదల చేసిన తర్వాత పొందుతారు</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>ముందుగానే (ఆప్ట్ ఇన్)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>ముందుగా Robloxయొక్క స్వంత వెర్షన్ సర్వర్ని తనిఖీ చేస్తుంది, కాష్ చేసిన కాపీ కోసం వేచి ఉండకుండా అది ప్రత్యక్ష ప్రసారం అయిన వెంటనే కొత్త అప్డేట్ తీసుకోబడుతుంది</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>ఆలస్యం (నిలిపివేయండి)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>ప్రతి Roblox అప్డేట్ తర్వాత మీ వద్ద ఉన్న సంస్కరణను 1 రోజు వరకు ఉంచుతుంది, తద్వారా ముందస్తు బగ్లు ముందుగా పరిష్కరించబడతాయి, ఆపై దాని స్వంతంగా నవీకరించబడతాయి. తప్పిపోయిన లేదా విచ్ఛిన్నమైన ఇన్స్టాల్ ఎల్లప్పుడూ వెంటనే నవీకరించబడుతుంది</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>సమర్థత మోడ్</value>
   </data>

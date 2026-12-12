@@ -3768,30 +3768,6 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>قانچىلىك ئىچكى ساقلىغۇچ Roblox ئىشلىتىشكە رۇخسەت قىلىنغان</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>ئويۇن يېڭىلاش</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Roblox ئويۇن يېڭىلانمىلىرىنى تاپشۇرۇۋالماقچى بولغاندا تاللاڭ</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>نورمال</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>ھەر بىر Roblox يېڭىلانمىسى ئېلان قىلىنغاندىن كېيىن كېيىنكى نەشرىڭىزگە ئېرىشىسىز</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>بالدۇر (Opt In)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>ئالدى بىلەن Robloxنىڭ ئۆزىنىڭ نەشرىدىكى مۇلازىمېتىرنى تەكشۈرۈڭ ، شۇڭا يېڭى يېڭىلانما ساقلانغان نۇسخىسىنى ساقلاشنىڭ ئورنىغا بىۋاسىتە قويۇلغاندىن كېيىن ئېلىنىدۇ.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>كېچىكىپ (Opt Out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>ھەر بىر Roblox يېڭىلانغاندىن كېيىن سىزدە بار بولغان نەشرىنى 1 كۈن ساقلايدۇ ، شۇڭا بالدۇر خاتالىقلار ئوڭشىلىدۇ ، ئاندىن ئۆزلۈكىدىن يېڭىلىنىدۇ. يوقاپ كەتكەن ياكى بۇزۇلغان قاچىلاش ھەمىشە يېڭىلىنىدۇ</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>ئۈنۈم ھالىتى</value>
   </data>

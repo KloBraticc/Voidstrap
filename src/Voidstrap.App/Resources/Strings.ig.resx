@@ -3768,30 +3768,6 @@ Kedu ihe ị ga-achọ ime?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Ego ole ebe nchekwa Roblox ekwenyere iji</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Nbunye mmelite egwuregwu</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Họrọ mgbe ịchọrọ ịnweta mmelite egwuregwu Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Nkịtị</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Ị ga-enweta mmelite Roblox ọ bụla na mmalite gị ọzọ mgbe ahapụchara ya</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>N'oge (Nwepu)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Na-enyocha ihe nkesa ụdị nke Roblox nke mbụ, yabụ na-ewelite mmelite ọhụrụ ozugbo ọ na-adị ndụ kama ichere oyiri echekwara.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Emechaa (wepụ)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Na-edobe ụdị ị nwere maka ụbọchị 1 ka emelite Roblox nke ọ bụla ka a na-edozi nrịanrị mbụ, emelitekwa n'onwe ya. Nwụnye efu ma ọ bụ gbajiri agbaji na-emelite mgbe niile ozugbo</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Ụdị arụmọrụ</value>
   </data>

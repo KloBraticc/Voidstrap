@@ -3768,30 +3768,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox näçe ýat ulanmaga rugsat berilýär</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Oýun täzelenişi</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Roblox oýun täzelenmelerini haçan aljakdygyňyzy saýlaň</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Adaty</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Her Roblox täzelenmesini çykandan soň indiki çykaryşyňyzda alarsyňyz</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Ir (Opt)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Ilki bilen Roblox-iň öz wersiýa serwerini barlaýar, şonuň üçin keş täzelenenine garaşmagyň ýerine täze täzelenme göni ýaýlyma çykýar.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Giç (çykmak)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Her Roblox täzelenmesinden soň özüňizdäki wersiýany 1 gün saklaýar, şonuň üçin irki näsazlyklar ilki düzedilýär, soň bolsa täzelenýär. Aitirilen ýa-da döwülen gurnama elmydama derrew täzelenýär</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Netijelilik tertibi</value>
   </data>

@@ -3768,30 +3768,6 @@ Roblox ለመጀመሪያ ጊዜ በVoidstrap በኩል ሲያስጀምሩት �
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>ምን ያህል ማህደረ ትውስታ Roblox መጠቀም ይፈቀዳል</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>የጨዋታ ዝመና አቅርቦት</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>የ Roblox ጨዋታ ዝማኔዎችን መቼ መቀበል እንደሚፈልጉ ይምረጡ</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>መደበኛ</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>እያንዳንዱ የ Roblox ዝማኔ ከተለቀቀ በኋላ በሚቀጥለው ማስጀመሪያዎ ላይ ያገኛሉ</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>ቀደም ብለው (መርጠው ይግቡ)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>መጀመሪያ የ Robloxየራሱን ስሪት አገልጋይ ይፈትሻል፣ ስለዚህ አዲስ ዝመና የሚወሰደው በቀጥታ በሚሰራበት ቅጽበት የተሸጎጠውን ቅጂ ከመጠበቅ ይልቅ ነው።</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>ዘግይቷል (መርጠህ ውጣ)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>ከእያንዳንዱ Roblox ዝመና በኋላ ያለዎትን ስሪት ለ 1 ቀን ያቆያል ስለዚህ ቀደምት ስህተቶች መጀመሪያ እንዲስተካከሉ ከዚያም በራሱ ይሻሻላል። የጠፋ ወይም የተሰበረ ጭነት ሁልጊዜ ይዘምናል።</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>የውጤታማነት ሁነታ</value>
   </data>

@@ -1537,22 +1537,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Channel_HowMuchMemoryRobloxIsAllowed => ResourceManager.GetString("Ui.Channel.HowMuchMemoryRobloxIsAllowed", resourceCulture);
 
-        public static string Ui_Channel_GameUpdateDelivery => ResourceManager.GetString("Ui.Channel.GameUpdateDelivery", resourceCulture);
-
-        public static string Ui_Channel_SelectWhenYouDLikeTo => ResourceManager.GetString("Ui.Channel.SelectWhenYouDLikeTo", resourceCulture);
-
-        public static string Ui_Channel_Normal => ResourceManager.GetString("Ui.Channel.Normal", resourceCulture);
-
-        public static string Ui_Channel_YouGetEachRobloxUpdateOn => ResourceManager.GetString("Ui.Channel.YouGetEachRobloxUpdateOn", resourceCulture);
-
-        public static string Ui_Channel_EarlyOptIn => ResourceManager.GetString("Ui.Channel.EarlyOptIn", resourceCulture);
-
-        public static string Ui_Channel_ChecksRobloxSOwnVersionServer => ResourceManager.GetString("Ui.Channel.ChecksRobloxSOwnVersionServer", resourceCulture);
-
-        public static string Ui_Channel_LateOptOut => ResourceManager.GetString("Ui.Channel.LateOptOut", resourceCulture);
-
-        public static string Ui_Channel_KeepsTheVersionYouHaveFor => ResourceManager.GetString("Ui.Channel.KeepsTheVersionYouHaveFor", resourceCulture);
-
         public static string Ui_Channel_EfficiencyMode => ResourceManager.GetString("Ui.Channel.EfficiencyMode", resourceCulture);
 
         public static string Ui_Channel_RobloxPriority => ResourceManager.GetString("Ui.Channel.RobloxPriority", resourceCulture);

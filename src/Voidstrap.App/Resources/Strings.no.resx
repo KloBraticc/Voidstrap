@@ -3768,30 +3768,6 @@ Hva vil du gjøre?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Hvor mye minne Roblox er tillatt å bruke</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Levering av spilloppdatering</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Velg når du ønsker å motta Roblox-spilloppdateringer</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normal</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Du får hver Roblox-oppdatering ved neste lansering etter at den er utgitt</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Tidlig (Velg på)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Sjekker Robloxsin egen versjonsserver først, så en ny oppdatering hentes i det øyeblikket den går live i stedet for å vente på den hurtigbufrede kopien</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Sent (velg bort)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Beholder versjonen du har i 1 dag etter hver Roblox-oppdatering, slik at tidlige feil blir fikset først, og deretter oppdateres av seg selv. En manglende eller ødelagt installasjon oppdateres alltid med en gang</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Effektivitetsmodus</value>
   </data>

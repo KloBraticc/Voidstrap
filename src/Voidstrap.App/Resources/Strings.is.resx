@@ -3768,30 +3768,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Hversu mikið minni Roblox er heimilt að nota</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Afhending leikuppfærslu</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Veldu hvenær þú vilt fá Roblox leikjauppfærslur</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Eðlilegt</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Þú færð hverja Roblox uppfærslu við næstu útgáfu þína eftir að hún er gefin út</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Snemma (velta inn)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Athugar fyrst eigin útgáfuþjón Roblox, þannig að ný uppfærsla er tekin upp um leið og hún fer í loftið í stað þess að bíða eftir afritinu í skyndiminni</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Seint (afþakka)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Geymir útgáfuna sem þú ert með í 1 dag eftir hverja Roblox uppfærslu þannig að snemmbúnar villur lagast fyrst, síðan uppfærslur af sjálfu sér. Uppsetning sem vantar eða biluð uppfærist alltaf strax</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Skilvirkni háttur</value>
   </data>

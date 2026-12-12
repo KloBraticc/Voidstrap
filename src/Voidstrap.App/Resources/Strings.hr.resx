@@ -3987,30 +3987,6 @@ Roblox će se preuzeti kada ga prvi put pokreneš putem Voidstrapa. Postavke mo�
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Koliko memorije Roblox smije koristiti</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Isporuka ažuriranja igre</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Odaberi kada želiš primati Roblox ažuriranja</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normalno</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Svako Roblox ažuriranje dobivaš pri sljedećem pokretanju nakon objave</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Rano (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Prvo pita Robloxov poslužitelj verzija, pa se novo ažuriranje preuzima čim izađe umjesto čekanja na kopiju iz predmemorije</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Kasno (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Zadržava tvoju verziju 1 dan nakon svakog Roblox ažuriranja kako bi se rane greške ispravile, a zatim se sam ažurira. Nedostajuća ili oštećena instalacija uvijek se odmah ažurira</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Način učinkovitosti</value>
   </data>

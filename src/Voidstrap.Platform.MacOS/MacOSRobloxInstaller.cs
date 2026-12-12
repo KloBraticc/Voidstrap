@@ -12,9 +12,7 @@ public sealed record MacInstallOptions(
 	string? PreferredHost = null,
 	string? Channel = null,
 	bool ForceReinstall = false,
-	bool UpdateRoblox = true,
-	bool EarlyDelivery = false,
-	Func<string, bool>? HoldUpdate = null);
+	bool UpdateRoblox = true);
 
 public sealed partial class MacOSRobloxInstaller
 {
@@ -51,7 +49,7 @@ public sealed partial class MacOSRobloxInstaller
 		(string Version, string Upload, string Channel) latest;
 		try
 		{
-			latest = await GetLatestVersionAsync(channel, options.Channel, options.EarlyDelivery, cancellationToken);
+			latest = await GetLatestVersionAsync(channel, options.Channel, cancellationToken);
 		}
 		catch (Exception ex) when (ex is not OperationCanceledException)
 		{
@@ -64,10 +62,6 @@ public sealed partial class MacOSRobloxInstaller
 		{
 			string? current = await ReadBundleVersionAsync(installedPath!, cancellationToken);
 			if (string.Equals(current, latest.Version, StringComparison.Ordinal))
-			{
-				return OperationResult<string>.Success(installedPath!);
-			}
-			if (!string.IsNullOrEmpty(current) && options.HoldUpdate?.Invoke(latest.Version) == true)
 			{
 				return OperationResult<string>.Success(installedPath!);
 			}
@@ -138,26 +132,26 @@ public sealed partial class MacOSRobloxInstaller
 
 	private static bool IsProduction(string? channel) => string.IsNullOrWhiteSpace(channel) || string.Equals(channel.Trim(), "production", StringComparison.OrdinalIgnoreCase);
 
-	private static async Task<(string Version, string Upload, string Channel)> GetLatestVersionAsync(string binaryType, string? channel, bool early, CancellationToken cancellationToken)
+	private static async Task<(string Version, string Upload, string Channel)> GetLatestVersionAsync(string binaryType, string? channel, CancellationToken cancellationToken)
 	{
 		if (!IsProduction(channel))
 		{
 			try
 			{
-				return await GetVersionFromHostsAsync(binaryType, channel!.Trim(), early, cancellationToken);
+				return await GetVersionFromHostsAsync(binaryType, channel!.Trim(), cancellationToken);
 			}
 			catch (Exception ex) when (ex is not OperationCanceledException)
 			{
 			}
 		}
-		return await GetVersionFromHostsAsync(binaryType, "production", early, cancellationToken);
+		return await GetVersionFromHostsAsync(binaryType, "production", cancellationToken);
 	}
 
-	private static async Task<(string Version, string Upload, string Channel)> GetVersionFromHostsAsync(string binaryType, string channel, bool early, CancellationToken cancellationToken)
+	private static async Task<(string Version, string Upload, string Channel)> GetVersionFromHostsAsync(string binaryType, string channel, CancellationToken cancellationToken)
 	{
 		string path = IsProduction(channel) ? "/v2/client-version/" + binaryType : "/v2/client-version/" + binaryType + "/channel/" + Uri.EscapeDataString(channel);
 		Exception? lastError = null;
-		foreach (string host in early ? Enumerable.Reverse(ClientSettingsHosts) : ClientSettingsHosts)
+		foreach (string host in ClientSettingsHosts)
 		{
 			try
 			{

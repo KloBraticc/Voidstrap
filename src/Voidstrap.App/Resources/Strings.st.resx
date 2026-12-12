@@ -3768,30 +3768,6 @@ U ka rata ho etsa eng?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Ke memori e kae ea Roblox e lumelletsoeng ho e sebelisa</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Phano ea ntlafatso ea lipapali</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Khetha hore na u batla ho fumana lintlafatso tsa papali ea Roblox neng</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Tloaelehileng</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>U fumana ntlafatso e 'ngoe le e' ngoe ea Roblox tlhahisong ea hau e latelang ka mor'a hore e lokolloe</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Esale Pele (Khetha ho Kena)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>E lekola seva sa mofuta oa Roblox pele, ka hona, ntlafatso e ncha e nkuoa ha e qala ho phela ho fapana le ho emela kopi e bolokiloeng.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Late (Khetha ho Tsoa)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>E boloka mofuta oo u nang le ona bakeng sa letsatsi le le leng ka mor'a ntlafatso e 'ngoe le e' ngoe ea Roblox e le hore likokoana-hloko li lokisoe pele, ebe li ntlafatsa ka botsona. Sesebelisoa se sieo kapa se robehileng se lula se ntlafatsoa hang-hang</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Mokhoa o sebetsang hantle</value>
   </data>

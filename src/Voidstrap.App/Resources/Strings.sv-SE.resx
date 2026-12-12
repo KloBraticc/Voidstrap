@@ -3950,30 +3950,6 @@ Vad vill du göra?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Hur mycket minne Roblox får använda</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Leverans av speluppdateringar</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Välj när du vill få Roblox uppdateringar</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normal</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Du får varje Roblox uppdatering vid nästa start efter att den släppts</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Tidigt (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Frågar Roblox egen versionsserver först, så att en ny uppdatering hämtas direkt när den släpps i stället för att vänta på den cachade kopian</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Sent (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Behåller din version i 1 dag efter varje Roblox uppdatering så att tidiga buggar hinner åtgärdas, och uppdaterar sedan av sig själv. En saknad eller trasig installation uppdateras alltid direkt</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Effektivitetsläge</value>
   </data>

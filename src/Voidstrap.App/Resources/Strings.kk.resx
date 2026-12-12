@@ -3768,30 +3768,6 @@ Roblox оныVoidstrap арқылы алғаш рет іске қосқан ке
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox қанша жадты пайдалануға рұқсат етілген</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Ойынды жаңартуды жеткізу</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Roblox ойын жаңартуларын қашан алғыңыз келетінін таңдаңыз</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Қалыпты</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Әрбір Roblox жаңартуын шығарғаннан кейін келесі іске қосу кезінде аласыз</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Ерте (қосу)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Алдымен Robloxнұсқасының серверін тексереді, осылайша жаңа жаңарту кэштелген көшірмені күтудің орнына тікелей іске қосылған кезде алынады.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Кеш (бас тарту)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Сізде бар нұсқаны әрбір Roblox жаңартуынан кейін 1 күн сақтайды, сондықтан ерте қателер алдымен түзетіледі, содан кейін өздігінен жаңартылады. Жетіспейтін немесе бұзылған орнату әрқашан бірден жаңартылады</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Тиімділік режимі</value>
   </data>

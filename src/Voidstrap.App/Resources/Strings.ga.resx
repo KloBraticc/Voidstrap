@@ -3768,30 +3768,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Cé mhéad cuimhne a cheadaítear Roblox a úsáid</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Seachadadh Nuashonraithe Cluiche</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Roghnaigh cathain ar mhaith leat nuashonruithe cluiche Roblox a fháil</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Gnáth</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Gheobhaidh tú gach nuashonrú Roblox ar do chéad seoladh eile tar éis é a scaoileadh</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Luath (Diúltú Isteach)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Seiceálann sé freastalaí an leagain féin Robloxar dtús, mar sin faightear nuashonrú nua nuair a théann sé beo in ionad fanacht leis an gcóip i dtaisce</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Déanach (Diúltaigh Diúltú)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Coinníonn sé an leagan atá agat ar feadh 1 lá tar éis gach nuashonrú Roblox ionas go socrófar fabhtanna luatha ar dtús, ansin nuashonruithe ina n-aonar. Nuashonraítear i gcónaí suiteáil in easnamh nó briste ar an bpointe boise</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Modh éifeachtúlachta</value>
   </data>

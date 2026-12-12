@@ -3768,30 +3768,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Ni kiasi gani cha kumbukumbu Roblox inaruhusiwa kutumia</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Utoaji Mwisho wa Mchezo</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Chagua wakati ungependa kupokea masasisho ya mchezo wa Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Kawaida</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Unapata kila sasisho la Roblox kwenye uzinduzi wako unaofuata baada ya kutolewa</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Mapema (Chagua Kuingia)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Huangalia seva ya toleo la Roblox kwanza, kwa hivyo sasisho jipya linachukuliwa wakati linaonyeshwa moja kwa moja badala ya kungojea nakala iliyohifadhiwa.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Imechelewa (Chagua Kutoka)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Huhifadhi toleo ulilonalo kwa siku 1 baada ya kila sasisho la Roblox ili hitilafu za mapema zirekebishwe kwanza, kisha kusasishwa zenyewe. Usakinishaji unaokosekana au uliovunjika husasishwa mara moja</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Hali ya ufanisi</value>
   </data>

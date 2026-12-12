@@ -3981,30 +3981,6 @@ Roblox จะถูกดาวน์โหลดเมื่อคุณเป�
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>ปริมาณหน่วยความจำที่ Roblox ใช้ได้</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>การส่งอัปเดตเกม</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>เลือกเวลาที่คุณต้องการรับอัปเดต Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>ปกติ</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>คุณจะได้รับแต่ละอัปเดตของ Roblox ในการเปิดครั้งถัดไปหลังเผยแพร่</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>เร็ว (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>ถามเซิร์ฟเวอร์เวอร์ชันของ Roblox ก่อน เพื่อรับอัปเดตใหม่ทันทีที่ออกแทนการรอสำเนาในแคช</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>ช้า (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>เก็บเวอร์ชันของคุณไว้ 1 วันหลังแต่ละอัปเดตของ Roblox เพื่อให้แก้บั๊กช่วงแรกก่อน แล้วจึงอัปเดตเอง การติดตั้งที่หายไปหรือเสียจะอัปเดตทันทีเสมอ</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>โหมดประหยัดพลังงาน</value>
   </data>

@@ -3768,30 +3768,6 @@ Nə etmək istərdiniz?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Nə qədər yaddaş Roblox istifadə etməyə icazə verilir</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Oyun Yeniləmə Çatdırılması</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Roblox oyun yeniləmələrini nə vaxt almaq istədiyinizi seçin</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normal</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Hər bir Roblox yeniləməsi buraxıldıqdan sonra növbəti buraxılışda əldə edirsiniz</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Erkən (Daxil ol)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Əvvəlcə Roblox-nin öz versiya serverini yoxlayır, beləliklə, yeni yeniləmə keşlənmiş nüsxəni gözləmək əvəzinə, canlı yayımlanan anda seçilir.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Gecikmə (İstifadə etmə)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Hər Roblox yeniləməsindən sonra sahib olduğunuz versiyanı 1 gün saxlayır ki, ilkin səhvlər əvvəlcə düzəlsin, sonra öz-özünə yenilənir. Çatışmayan və ya pozulmuş quraşdırma həmişə dərhal yenilənir</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Səmərəlilik rejimi</value>
   </data>

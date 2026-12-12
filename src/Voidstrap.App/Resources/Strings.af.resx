@@ -3768,30 +3768,6 @@ Wat wil jy graag doen?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Hoeveel geheue Roblox mag gebruik</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Game Update aflewering</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Kies wanneer jy Roblox-speletjieopdaterings wil ontvang</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normaal</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Jy kry elke Roblox-opdatering op jou volgende bekendstelling nadat dit vrygestel is</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Vroeg (Teken in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Gaan eers Robloxse eie weergawebediener na, so 'n nuwe opdatering word opgetel sodra dit regstreeks gaan in plaas daarvan om te wag vir die kaskopie</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Laat (Teken uit)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Hou die weergawe wat jy het vir 1 dag na elke Roblox-opdatering sodat vroeë foute eers reggestel word, en dan op sy eie bywerk. 'n Ontbrekende of stukkende installasie word altyd dadelik opgedateer</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Doeltreffendheidsmodus</value>
   </data>

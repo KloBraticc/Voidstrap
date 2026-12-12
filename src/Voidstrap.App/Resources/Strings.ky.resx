@@ -3768,30 +3768,6 @@ Roblox , аныVoidstrap аркылуу биринчи жолу ишке кир�
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Roblox канча эстутум колдонууга уруксат берилет</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Оюнду жаңыртуу</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Roblox оюнунун жаңыртууларын качан алгыңыз келгенин тандаңыз</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Кадимки</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Ар бир Roblox жаңыртуусун ал чыккандан кийин кийинки ишке киргизүүдө аласыз</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Эрте (кошуу)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Адегенде Robloxверсиясынын серверин текшерет, андыктан кэштелген көчүрмөнү күтүүнүн ордуна жаңы жаңыртуу түз эфирге чыкканда алынат.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Кеч (баш тартуу)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Ар бир Roblox жаңыртуудан кийин сизде бар версияны 1 күн сактайт, андыктан алгачкы мүчүлүштүктөр адегенде оңдолот, андан кийин өзүнөн өзү жаңырат. Жок же бузулган орнотуу ар дайым дароо жаңыртылып турат</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Натыйжалуулук режими</value>
   </data>

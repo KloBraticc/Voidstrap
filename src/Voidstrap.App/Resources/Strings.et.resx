@@ -3768,30 +3768,6 @@ Mida sa teha tahaksid?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Kui palju mälu Roblox on lubatud kasutada</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Mängu värskenduse kohaletoimetamine</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Valige, millal soovite saada Roblox mänguvärskendusi</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Tavaline</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Saate iga Roblox värskenduse järgmisel käivitamisel pärast selle avaldamist</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Varajane (lubamine)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Kontrollib esmalt Robloxenda versiooniserverit, nii et vahemällu salvestatud koopia ootamise asemel võetakse uus värskendus kohe kasutusele</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Hilinenud (loobumine)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Säilitab teie versiooni 1 päeva pärast iga Roblox värskendust, nii et esmalt parandatakse varajased vead ja seejärel värskendatakse iseseisvalt. Puuduv või katkine installimine värskendatakse alati kohe</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Tõhususe režiim</value>
   </data>

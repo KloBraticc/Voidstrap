@@ -3966,30 +3966,6 @@ Cosa vuoi fare?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Quanta memoria può usare Roblox</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Distribuzione aggiornamenti</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Scegli quando ricevere gli aggiornamenti di Roblox</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normale</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Ricevi ogni aggiornamento di Roblox all'avvio successivo alla sua pubblicazione</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Anticipato (Opt in)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Interroga prima il server delle versioni di Roblox, così un nuovo aggiornamento viene rilevato appena esce invece di aspettare la copia in cache</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Ritardato (Opt out)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Mantiene la tua versione per 1 giorno dopo ogni aggiornamento di Roblox così i primi bug vengono corretti, poi si aggiorna da solo. Un'installazione mancante o rotta si aggiorna sempre subito</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Modalità efficienza</value>
   </data>

@@ -3768,30 +3768,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Channel.HowMuchMemoryRobloxIsAllowed" xml:space="preserve">
     <value>Cik daudz atmiņas Roblox ir atļauts izmantot</value>
   </data>
-  <data name="Ui.Channel.GameUpdateDelivery" xml:space="preserve">
-    <value>Spēles atjauninājumu piegāde</value>
-  </data>
-  <data name="Ui.Channel.SelectWhenYouDLikeTo" xml:space="preserve">
-    <value>Atlasiet, kad vēlaties saņemt Roblox spēļu atjauninājumus</value>
-  </data>
-  <data name="Ui.Channel.Normal" xml:space="preserve">
-    <value>Normāls</value>
-  </data>
-  <data name="Ui.Channel.YouGetEachRobloxUpdateOn" xml:space="preserve">
-    <value>Katru Roblox atjauninājumu saņemsit nākamajā palaišanas reizē pēc tā izlaišanas</value>
-  </data>
-  <data name="Ui.Channel.EarlyOptIn" xml:space="preserve">
-    <value>Agri (izvēlēties)</value>
-  </data>
-  <data name="Ui.Channel.ChecksRobloxSOwnVersionServer" xml:space="preserve">
-    <value>Vispirms pārbauda paša Roblox versijas serveri, tāpēc jauns atjauninājums tiek paņemts brīdī, kad tas sāk darboties, nevis gaidīt kešatmiņā saglabāto kopiju.</value>
-  </data>
-  <data name="Ui.Channel.LateOptOut" xml:space="preserve">
-    <value>Vēlu (atteikties)</value>
-  </data>
-  <data name="Ui.Channel.KeepsTheVersionYouHaveFor" xml:space="preserve">
-    <value>Saglabā versiju, kas jums ir pieejama 1 dienu pēc katra Roblox atjaunināšanas, lai vispirms tiktu novērstas agrīnās kļūdas, pēc tam tās tiek atjauninātas atsevišķi. Trūkstoša vai bojāta instalācija vienmēr tiek atjaunināta uzreiz</value>
-  </data>
   <data name="Ui.Channel.EfficiencyMode" xml:space="preserve">
     <value>Efektivitātes režīms</value>
   </data>
