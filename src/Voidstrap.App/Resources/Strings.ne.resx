@@ -1426,10 +1426,6 @@ Roblox स्थापना हुनेछ जब तपाईंले यस
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>बचत गर्नुहोस् र लन्च गर्नुहोस्</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>ग्राहक हराएको कारणले सुरु गर्न असफल भयो।
-कृपया Roblox अपग्रेडहरू सक्षम गर्नुहोस्।</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>खेलाडी लगहरू</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox पहिलो पटकVoidstrap मार्फत लन्च गर
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox प्राथमिकता</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>असक्षम हुँदा, Roblox नयाँ संस्करणहरूमा अद्यावधिक हुनेछैन।</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox अद्यावधिकहरू</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>च्यानलहरू</value>

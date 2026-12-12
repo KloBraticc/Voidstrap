@@ -1357,10 +1357,6 @@ Szeretné engedélyezni a teszt üzemmódot?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Mentés és indítás</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Az indítás meghiúsult a hiányzó kliens miatt.
-		Kérjük, engedélyezze a Roblox frissítéseket.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Játékos naplók</value>
   </data>
@@ -3995,12 +3991,6 @@ Mit szeretnél tenni?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox prioritás</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Kikapcsolva a Roblox nem frissül újabb verziókra.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox frissítések</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Csatornák</value>

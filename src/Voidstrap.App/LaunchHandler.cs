@@ -1396,7 +1396,6 @@ public static class LaunchHandler
         );
         Voidstrap.Platform.Linux.RosemaryRobloxOptions options = new(
             App.Settings.Prop.IsChannelEnabled ? App.Settings.Prop.Channel : null,
-            App.Settings.Prop.UpdateRoblox,
             App.Settings.Prop.ForceRobloxReinstall
         );
         System.Diagnostics.Stopwatch prepareClock = System.Diagnostics.Stopwatch.StartNew();
@@ -2029,8 +2028,7 @@ public static class LaunchHandler
                     DownloadConfiguration.NormalizeBuffer(App.Settings.Prop.DownloadBufferKb) * 1024,
                     App.Settings.Prop.PreferredMirror,
                     App.Settings.Prop.IsChannelEnabled ? App.Settings.Prop.Channel : null,
-                    App.Settings.Prop.ForceRobloxReinstall,
-                    App.Settings.Prop.UpdateRoblox
+                    App.Settings.Prop.ForceRobloxReinstall
                 );
                 Voidstrap.Platform.OperationResult<string> ensured = await installer.EnsureLatestAsync(
                     runtimeKind,

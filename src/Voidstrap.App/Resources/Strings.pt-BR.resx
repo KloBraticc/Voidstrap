@@ -1348,10 +1348,6 @@ Gostaria de habilitar o modo de teste?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Salvar e iniciar</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Falha ao iniciar devido à falta do cliente.
-		Por favor, ative as atualizações do Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Logs de jogadores</value>
   </data>
@@ -3977,12 +3973,6 @@ O que você gostaria de fazer?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Prioridade do Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Quando desativado, o Roblox não atualiza para versões mais novas.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Atualizações do Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Canais</value>

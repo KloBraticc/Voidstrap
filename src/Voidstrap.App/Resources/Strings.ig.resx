@@ -1426,10 +1426,6 @@ Mgbe enyere ya aka, ọ ga-amalite na-akpaghị aka Roblox ka emechiri Ntọala,
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Chekwa ma malite</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Mwepụta dara n'ihi onye ahịa efu efu.
-Biko mee nkwalite Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Ndekọ ọkpụkpọ</value>
   </data>
@@ -3773,12 +3769,6 @@ Kedu ihe ị ga-achọ ime?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Ihe mbụRoblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Mgbe nkwarụ, Roblox agaghị emelite na ụdị ọhụrụ.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Mmelite Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Ọwa</value>

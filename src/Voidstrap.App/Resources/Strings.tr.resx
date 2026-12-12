@@ -1351,10 +1351,6 @@ Test modu açmak ister misiniz?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Kaydet ve Başlat</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>İstemci eksik olduğundan başlatılamadı.
-		Lütfen Roblox yükseltmelerini etkinleştirin.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Oyuncu günlükleri</value>
   </data>
@@ -3989,12 +3985,6 @@ Ne yapmak istersiniz?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox önceliği</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Kapalıyken Roblox yeni sürümlere güncellenmez.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox güncellemeleri</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanallar</value>

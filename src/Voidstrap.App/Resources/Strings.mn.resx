@@ -1426,10 +1426,6 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Хадгалаад ажиллуулна уу</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Үйлчлүүлэгч алга болсон тул эхлүүлж чадсангүй.
- Roblox шинэчлэлтийг идэвхжүүлнэ үү.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Тоглогчийн бүртгэл</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox тэргүүлэх чиглэл</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Идэвхгүй болгосон үед Roblox шинэ хувилбар руу шинэчлэхгүй.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox шинэчлэлтүүд</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Сувгууд</value>

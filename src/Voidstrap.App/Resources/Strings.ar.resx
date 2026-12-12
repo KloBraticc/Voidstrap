@@ -1381,10 +1381,6 @@
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>حفظ وتشغيل</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>فشل التشغيل بسبب فقدان العميل.
-		يرجى تمكين ترقيات Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>سجلات اللاعبين</value>
   </data>
@@ -4019,12 +4015,6 @@
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>أولوية Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>عند التعطيل، لن يتحدث Roblox إلى الإصدارات الأحدث.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>تحديثات Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>القنوات</value>

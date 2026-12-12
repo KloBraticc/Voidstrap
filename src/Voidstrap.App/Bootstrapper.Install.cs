@@ -45,16 +45,6 @@ public partial class Bootstrapper
         }
         try
         {
-            if (!App.Settings.Prop.UpdateRoblox)
-            {
-                SetStatus(Strings.Bootstrapper_Status_CancelUpgrade);
-                await Task.Delay(250, ct).ConfigureAwait(continueOnCapturedContext: false);
-                if (!Directory.Exists(_latestVersionDirectory))
-                {
-                    Frontend.ShowMessageBox(Strings.Bootstrapper_Dialog_NoUpgradeWithoutClient, MessageBoxImage.Exclamation);
-                }
-                return;
-            }
             SetStatus(string.IsNullOrEmpty(AppData.State.VersionGuid) ? "Installing Packages" : "Upgrading Packages");
             ApplyOptimizedDownloadDefaults();
             Directory.CreateDirectory(Paths.Base);

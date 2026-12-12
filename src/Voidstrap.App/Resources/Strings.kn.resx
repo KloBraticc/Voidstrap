@@ -1426,10 +1426,6 @@ Roblox ನೀವು ಅದನ್ನು ಮೊದಲ ಬಾರಿಗೆVoidstrap 
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>ಉಳಿಸಿ ಮತ್ತು ಪ್ರಾರಂಭಿಸಿ</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>ಕ್ಲೈಂಟ್ ಕಾಣೆಯಾದ ಕಾರಣ ಲಾಂಚ್ ವಿಫಲವಾಗಿದೆ.
-ದಯವಿಟ್ಟು Roblox ನವೀಕರಣಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>ಆಟಗಾರರ ದಾಖಲೆಗಳು</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox ಅನ್ನು ನೀವು ಮೊದಲ ಬಾರಿಗೆVoidstrap ಮ
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox ಆದ್ಯತೆ</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದಾಗ, Roblox ಹೊಸ ಆವೃತ್ತಿಗಳಿಗೆ ನವೀಕರಿಸುವುದಿಲ್ಲ.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox ನವೀಕರಣಗಳು</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>ಚಾನಲ್ಗಳು</value>

@@ -1333,10 +1333,6 @@ Apakah Anda ingin mengaktifkan mode uji coba?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Simpan dan jalankan</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Peluncuran gagal karena client tidak ada.
-		Silakan aktifkan pembaruan Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Log pemain</value>
   </data>
@@ -3956,12 +3952,6 @@ Apa yang ingin Anda lakukan?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Prioritas Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Jika dimatikan, Roblox tidak akan diperbarui ke versi yang lebih baru.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Pembaruan Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanal</value>

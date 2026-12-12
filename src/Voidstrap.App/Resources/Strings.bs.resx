@@ -1426,10 +1426,6 @@ Dok je omogućen, automatski će pokrenuti Robloxnakon zatvaranja postavki i pon
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Sačuvaj i pokreni</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Pokretanje nije uspjelo zbog nestalog klijenta.
-Molimo omogućite Roblox nadogradnje.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Dnevnici igrača</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox će biti preuzet kada ga prvi put pokrenete preko Voidstrap. Možete pril
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox Prioritet</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Kada je onemogućen, Roblox se neće ažurirati na novije verzije.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox ažuriranja</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanali</value>

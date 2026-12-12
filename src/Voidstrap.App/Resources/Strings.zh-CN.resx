@@ -1351,10 +1351,6 @@
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>保存并启动</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>由于缺少客户端，启动失败。
-		请启用 Roblox 升级。</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>玩家日志</value>
   </data>
@@ -3986,12 +3982,6 @@
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox 优先级</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>禁用后，Roblox 不会更新到更新的版本。</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox 更新</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>频道</value>

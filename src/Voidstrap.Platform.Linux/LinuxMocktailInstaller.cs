@@ -54,7 +54,6 @@ public sealed class LinuxMocktailInstaller
 
 	public async Task<OperationResult<string>> EnsureReadyAsync(
 		RuntimeInstallation currentInstallation,
-		bool allowUpdates,
 		bool forceReinstall,
 		Action<string>? report = null,
 		CancellationToken cancellationToken = default)
@@ -81,7 +80,6 @@ public sealed class LinuxMocktailInstaller
 			{
 				OperationResult<string> flatpakResult = await EnsureFlatpakAsync(
 					currentInstallation.Capability.IsAvailable,
-					allowUpdates,
 					forceReinstall,
 					report,
 					cancellationToken).ConfigureAwait(false);
@@ -93,7 +91,6 @@ public sealed class LinuxMocktailInstaller
 			{
 				return await EnsureManagedAppImageAsync(
 					currentInstallation.Capability.IsAvailable,
-					allowUpdates,
 					forceReinstall,
 					report,
 					cancellationToken).ConfigureAwait(false);
@@ -109,7 +106,6 @@ public sealed class LinuxMocktailInstaller
 
 	private async Task<OperationResult<string>> EnsureFlatpakAsync(
 		bool alreadyAvailable,
-		bool allowUpdates,
 		bool forceReinstall,
 		Action<string>? report,
 		CancellationToken cancellationToken)
@@ -124,9 +120,6 @@ public sealed class LinuxMocktailInstaller
 
 		if (userInstalled && !userFromFlathub)
 		{
-			if (!allowUpdates && !forceReinstall)
-				return OperationResult<string>.Success("Mocktail is already installed from the official repository");
-
 			report?.Invoke(forceReinstall ? "Updating Mocktail" : "Checking for Mocktail updates");
 			OperationResult updated = forceReinstall
 				? await InstallOfficialFlatpakAsync(reinstall: true, cancellationToken).ConfigureAwait(false)
@@ -151,9 +144,6 @@ public sealed class LinuxMocktailInstaller
 
 		if (userFromFlathub || onlySystemInstalled)
 		{
-			if (!allowUpdates && !forceReinstall)
-				return OperationResult<string>.Success("Using the installed Mocktail Flatpak");
-
 			report?.Invoke("Updating Mocktail from the official repository");
 			OperationResult upgraded = await InstallOfficialFlatpakAsync(reinstall: userFromFlathub, cancellationToken).ConfigureAwait(false);
 			if (upgraded.Succeeded)
@@ -232,15 +222,11 @@ public sealed class LinuxMocktailInstaller
 
 	private async Task<OperationResult<string>> EnsureManagedAppImageAsync(
 		bool alreadyAvailable,
-		bool allowUpdates,
 		bool forceReinstall,
 		Action<string>? report,
 		CancellationToken cancellationToken)
 	{
 		bool hasFile = File.Exists(ManagedExecutablePath);
-		if (hasFile && !allowUpdates && !forceReinstall)
-			return OperationResult<string>.Success("Using the installed Mocktail AppImage");
-
 		report?.Invoke(hasFile ? "Checking for Mocktail updates" : "Downloading Mocktail");
 		try
 		{

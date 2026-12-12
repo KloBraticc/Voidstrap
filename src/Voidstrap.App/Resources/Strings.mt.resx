@@ -1426,10 +1426,6 @@ Tixtieq li tippermetti l-mod tat-test?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Ħlief u Tnedija</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>It-tnedija falla minħabba klijent nieqes.
-Jekk jogħġbok abilita l-aġġornamenti Roblox .</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Zkuk tal-plejers</value>
   </data>
@@ -3773,12 +3769,6 @@ X'tixtieq tagħmel?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox Prijorità</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Meta jkun diżattivat, Roblox mhux se jaġġorna għal verżjonijiet aktar ġodda.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox aġġornamenti</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanali</value>

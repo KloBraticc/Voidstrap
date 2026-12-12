@@ -1426,10 +1426,6 @@ Lakoko ti o ti ṣiṣẹ, yoo ṣe ifilọlẹ Roblox laifọwọyi lẹhin tit
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Fipamọ ati Ifilọlẹ</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Ifilọlẹ kuna nitori alabara ti nsọnu.
-Jọwọ mu awọn iṣagbega Roblox ṣiṣẹ.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Player àkọọlẹ</value>
   </data>
@@ -3773,12 +3769,6 @@ Kini iwọ yoo fẹ lati ṣe?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox ayo</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Nigbati o ba jẹ alaabo, Roblox kii yoo ṣe imudojuiwọn si awọn ẹya tuntun.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Awọn imudojuiwọn Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Awọn ikanni</value>

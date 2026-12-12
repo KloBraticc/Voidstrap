@@ -16,7 +16,7 @@ public enum RosemaryApplication
 	Studio
 }
 
-public sealed record RosemaryRobloxOptions(string? Channel = null, bool UpdateRoblox = true, bool ForceReinstall = false);
+public sealed record RosemaryRobloxOptions(string? Channel = null, bool ForceReinstall = false);
 
 public static partial class LinuxRosemary
 {
@@ -475,12 +475,9 @@ public static partial class LinuxRosemary
 			Directory.CreateDirectory(ApplicationsRoot);
 			using FileStream installLock = new(target + ".install.lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
 			string backup = target + ".previous";
-			if (!Directory.Exists(target) && Directory.Exists(backup))
-				Directory.Move(backup, target);
+			RestorePreviousBundle(target, backup);
 
 			bool installed = IsApplicationInstalled(application);
-			if (installed && !options.ForceReinstall && !options.UpdateRoblox)
-				return OperationResult<string>.Success(target);
 			if (installed && RunningProcessIds(application).Count > 0)
 				return RunningAppUpdateResult(target, options);
 
@@ -551,6 +548,12 @@ public static partial class LinuxRosemary
 			_robloxActivity = null;
 			RobloxGate.Release();
 		}
+	}
+
+	private static void RestorePreviousBundle(string target, string backup)
+	{
+		if (!Directory.Exists(target) && Directory.Exists(backup))
+			Directory.Move(backup, target);
 	}
 
 	private static OperationResult<string> RunningAppUpdateResult(string target, RosemaryRobloxOptions options) =>

@@ -293,7 +293,7 @@ internal static partial class Cli
             Voidstrap.Platform.RuntimeInstallation current = await host.MocktailRuntime.FindInstallationAsync();
             Voidstrap.Platform.OperationResult<string> result = await new Voidstrap.Platform.Linux.LinuxMocktailInstaller(
                 host.Processes
-            ).EnsureReadyAsync(current, allowUpdates: true, forceReinstall: repair, report: Console.WriteLine);
+            ).EnsureReadyAsync(current, forceReinstall: repair, report: Console.WriteLine);
             if (!result.Succeeded)
             {
                 Console.Error.WriteLine(result.Failure?.Message ?? "Mocktail could not be installed.");

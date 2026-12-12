@@ -1342,10 +1342,6 @@ Chcete zapnout testovací režim?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Uložit a spustit</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Spuštění selhalo kvůli chybějícímu klientovi.
-		Prosím povolte aktualizace Robloxu.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Záznamy hráčů</value>
   </data>
@@ -3980,12 +3976,6 @@ Co chcete udělat?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Priorita Robloxu</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Když je vypnuto, Roblox se nebude aktualizovat na novější verze.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Aktualizace Robloxu</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanály</value>

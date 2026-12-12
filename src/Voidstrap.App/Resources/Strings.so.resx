@@ -1426,10 +1426,6 @@ Ma jeclaan lahayd inaad karti u yeelato qaabka tijaabada?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Keydi oo bilow</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Daahfurkii wuu guul daraystay sababtoo ah macmiilka maqan
-Fadlan awood cusboonaysiinta Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Diiwaanada ciyaartoyda</value>
   </data>
@@ -3773,12 +3769,6 @@ Maxaad jeclaan lahayd inaad samayso?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Mudnaanta Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Marka la naafo, Roblox ma cusboonaysiin doono noocyada cusub.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Cusboonaysiinta Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanaalka</value>

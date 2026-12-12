@@ -1426,10 +1426,6 @@ Roblox જ્યારે તમે તેનેVoidstrap સાથે પહે
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>સાચવો અને લોન્ચ કરો</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>ગુમ થયેલ ક્લાયંટને કારણે લોન્ચિંગ નિષ્ફળ થયું.
-કૃપા કરીને Roblox અપગ્રેડ્સને સક્ષમ કરો.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>પ્લેયર લોગ્સ</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox ડાઉનલોડ થશે જ્યારે તમે તેને
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox પ્રાધાન્યતા</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>જ્યારે અક્ષમ હોય, ત્યારે Roblox નવા સંસ્કરણો પર અપડેટ થશે નહીં.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox અપડેટ્સ</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>ચેનલો</value>

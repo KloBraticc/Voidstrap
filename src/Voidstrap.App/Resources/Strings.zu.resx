@@ -1424,10 +1424,6 @@ Ungathanda ukunika amandla imodi yokuhlola?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Londoloza bese Wethula</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Ukwethula kuhlulekile ngenxa yeklayenti elilahlekile.
-Sicela unike amandla ukuthuthukiswa kwe-Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Izingodo zabadlali</value>
   </data>
@@ -3769,12 +3765,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Okubalulekile kwe-Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Uma ikhutshaziwe, i-Roblox ngeke ithuthukele ezinguqulweni ezintsha.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Ukushintsha kwe-Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Iziteshi</value>

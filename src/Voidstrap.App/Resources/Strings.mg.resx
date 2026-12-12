@@ -1426,10 +1426,6 @@ Te-handefa fomba fitsapana ve ianao?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Tehirizo ary Alefaso</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Tsy nahomby ny fandefasana noho ny mpanjifa tsy hita.
-Azafady, avelao ny fanavaozana Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Diarin'ny mpilalao</value>
   </data>
@@ -3773,12 +3769,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox laharam-pahamehana</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Rehefa kilemaina, Roblox dia tsy havaozina amin'ny dikan-teny vaovao.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Vaovao mifandraika amin'ny Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Fantsona</value>

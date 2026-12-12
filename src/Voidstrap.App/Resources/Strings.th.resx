@@ -1348,10 +1348,6 @@ Roblox จะถูกติดตั้งเมื่อคุณเปิด�
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>บันทึกและเปิด</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>การเปิดล้มเหลวเนื่องจากไม่พบไคลเอนต์
-		โปรดเปิดใช้งานการอัปเกรด Roblox</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>บันทึกผู้เล่น</value>
   </data>
@@ -3986,12 +3982,6 @@ Roblox จะถูกดาวน์โหลดเมื่อคุณเป�
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>ลำดับความสำคัญของ Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>เมื่อปิด Roblox จะไม่อัปเดตเป็นเวอร์ชันใหม่</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>อัปเดต Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>ช่อง</value>

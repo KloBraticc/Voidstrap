@@ -1351,10 +1351,6 @@ Roblox все още не е инсталиран, това ще се случи
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Запази и стартирай</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Стартирането е неуспешно поради липсващ клиент.
-		Моля, активирайте надстройките на Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Логове на играчите</value>
   </data>
@@ -3989,12 +3985,6 @@ Roblox ще бъде изтеглен, когато го стартирате з
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Приоритет на Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Когато е изключено, Roblox няма да се актуализира до по-нови версии.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Актуализации на Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Канали</value>

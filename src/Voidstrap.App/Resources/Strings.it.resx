@@ -1342,10 +1342,6 @@ Vuoi abilitare la modalità di prova?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Salva e avvia</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Avvio non riuscito a causa del client mancante.
-		Abilita gli aggiornamenti di Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Log dei giocatori</value>
   </data>
@@ -3971,12 +3967,6 @@ Cosa vuoi fare?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Priorità di Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Se disattivato, Roblox non si aggiornerà alle versioni più recenti.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Aggiornamenti di Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Canali</value>

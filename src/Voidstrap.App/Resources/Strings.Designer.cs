@@ -1541,10 +1541,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Channel_RobloxPriority => ResourceManager.GetString("Ui.Channel.RobloxPriority", resourceCulture);
 
-        public static string Ui_Channel_WhenDisabledRobloxWonTUpdate => ResourceManager.GetString("Ui.Channel.WhenDisabledRobloxWonTUpdate", resourceCulture);
-
-        public static string Ui_Channel_RobloxUpdates => ResourceManager.GetString("Ui.Channel.RobloxUpdates", resourceCulture);
-
         public static string Ui_Channel_ChannelsRobloxBuild => ResourceManager.GetString("Ui.Channel.ChannelsRobloxBuild", resourceCulture);
 
         public static string Ui_Channel_EnterDeploymentChannelNameInvalidChannels => ResourceManager.GetString("Ui.Channel.EnterDeploymentChannelNameInvalidChannels", resourceCulture);
@@ -3475,16 +3471,6 @@ namespace Voidstrap.Resources {
         public static string Bootstrapper_ConfirmLaunch {
             get {
                 return ResourceManager.GetString("Bootstrapper.ConfirmLaunch", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Launching failed due to missing client.
-        ///		Please enable Roblox upgrades..
-        /// </summary>
-        public static string Bootstrapper_Dialog_NoUpgradeWithoutClient {
-            get {
-                return ResourceManager.GetString("Bootstrapper.Dialog.NoUpgradeWithoutClient", resourceCulture);
             }
         }
         

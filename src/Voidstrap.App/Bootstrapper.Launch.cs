@@ -768,7 +768,6 @@ public partial class Bootstrapper
             App.State.Prop.LastSafeLaunchResult = string.Empty;
             App.State.Save();
             App.Settings.Prop.ForceRobloxReinstall = true;
-            App.Settings.Prop.UpdateRoblox = true;
             App.Settings.Save();
             App.Logger.WriteLine(
                 LOG_IDENT,
@@ -825,7 +824,6 @@ public partial class Bootstrapper
             App.State.Prop.LastSafeLaunchUtc = DateTime.UtcNow;
             App.State.Save();
             App.Settings.Prop.ForceRobloxReinstall = true;
-            App.Settings.Prop.UpdateRoblox = true;
             App.Settings.Save();
             App.Logger.WriteLine(
                 LOG_IDENT,

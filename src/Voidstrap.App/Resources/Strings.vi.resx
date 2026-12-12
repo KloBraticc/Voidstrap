@@ -1357,10 +1357,6 @@ Bạn có muốn bật chế độ thử nghiệm không?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Lưu và khởi chạy</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Khởi chạy thất bại do thiếu client.
-		Vui lòng bật nâng cấp Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Nhật ký người chơi</value>
   </data>
@@ -3995,12 +3991,6 @@ Bạn muốn làm gì?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Mức ưu tiên Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Khi tắt, Roblox sẽ không cập nhật lên phiên bản mới hơn.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Cập nhật Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kênh</value>

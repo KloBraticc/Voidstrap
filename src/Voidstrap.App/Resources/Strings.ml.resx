@@ -1426,10 +1426,6 @@ Roblox നിങ്ങൾ ആദ്യമായിVoidstrap ഉപയോഗി�
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>സംരക്ഷിച്ച് സമാരംഭിക്കുക</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>ക്ലയൻ്റ് നഷ്ടമായതിനാൽ ലോഞ്ച് ചെയ്യുന്നത് പരാജയപ്പെട്ടു.
-ദയവായി Roblox അപ്ഗ്രേഡുകൾ പ്രാപ്തമാക്കുക.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>പ്ലെയർ ലോഗുകൾ</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox നിങ്ങൾ ആദ്യമായിVoidstrap വഴി ലോഞ�
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox മുൻഗണന</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>പ്രവർത്തനരഹിതമാക്കുമ്പോൾ, Roblox പുതിയ പതിപ്പുകളിലേക്ക് അപ്ഡേറ്റ് ചെയ്യില്ല.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox അപ്ഡേറ്റുകൾ</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>ചാനലുകൾ</value>

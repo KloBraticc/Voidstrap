@@ -1426,10 +1426,6 @@ Roblox ইনস্টল হবে যখন আপনি এটিকে Voids
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>সংরক্ষণ করুন এবং চালু করুন</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>অনুপস্থিত ক্লায়েন্টের কারণে লঞ্চ ব্যর্থ হয়েছে৷
-অনুগ্রহ করে Roblox আপগ্রেডগুলি সক্ষম করুন৷</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>প্লেয়ার লগ</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox ডাউনলোড করা হবে যখন আপনি এট�
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox অগ্রাধিকার</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>অক্ষম করা হলে, Roblox নতুন সংস্করণে আপডেট হবে না।</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox আপডেট</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>চ্যানেলগুলি</value>

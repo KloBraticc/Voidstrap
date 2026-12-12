@@ -1345,10 +1345,6 @@ Haluaisitko ottaa testaustilan käyttöön?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Tallenna ja käynnistä</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Käynnistys epäonnistui puuttuvan asiakkaan vuoksi.
-		Ota Roblox-päivitykset käyttöön.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Pelaajien lokit</value>
   </data>
@@ -3983,12 +3979,6 @@ Mitä haluat tehdä?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Robloxin prioriteetti</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Kun tämä on pois päältä, Roblox ei päivity uudempiin versioihin.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Robloxin päivitykset</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanavat</value>

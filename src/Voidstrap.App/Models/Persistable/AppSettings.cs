@@ -156,7 +156,6 @@ namespace Voidstrap.Models.Persistable
         public int TotalLogicalCores { get; set; } = Environment.ProcessorCount;
         public int TotalPhysicalCores { get; set; } = Environment.ProcessorCount;
         public bool IsChannelEnabled { get; set; } = false;
-        public bool UpdateRoblox { get; set; } = true;
 
         public bool ForceRobloxReinstall { get; set; } = false;
 

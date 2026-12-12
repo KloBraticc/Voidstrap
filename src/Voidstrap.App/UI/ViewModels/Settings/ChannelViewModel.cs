@@ -969,19 +969,6 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         }
     }
 
-    public bool UpdateRoblox
-    {
-        get { return App.Settings.Prop.UpdateRoblox; }
-        set
-        {
-            if (App.Settings.Prop.UpdateRoblox == value)
-                return;
-            App.Settings.Prop.UpdateRoblox = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged(nameof(UpdateRoblox));
-        }
-    }
-
     public bool ForceRobloxReinstallation
     {
         get { return App.Settings.Prop.ForceRobloxReinstall; }

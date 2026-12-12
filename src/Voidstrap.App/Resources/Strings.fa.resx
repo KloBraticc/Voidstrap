@@ -1387,10 +1387,6 @@
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>ذخیره و اجرا</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>راه‌اندازی به دلیل عدم وجود کلاینت ناموفق بود.
-		لطفاً ارتقای Roblox را فعال کنید.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>گزارش بازیکنان</value>
   </data>
@@ -4025,12 +4021,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>اولویت Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>وقتی غیرفعال باشد، Roblox به نسخه‌های جدیدتر به‌روز نمی‌شود.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>به‌روزرسانی‌های Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>کانال‌ها</value>

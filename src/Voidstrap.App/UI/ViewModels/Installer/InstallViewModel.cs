@@ -260,7 +260,7 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
                 Voidstrap.Platform.RuntimeInstallation current = await provider.FindInstallationAsync(cancellation.Token);
                 Voidstrap.Platform.OperationResult<string> result = await new Voidstrap.Platform.Linux.LinuxMocktailInstaller(
                     processes
-                ).EnsureReadyAsync(current, allowUpdates: true, forceReinstall: false, report: status, cancellationToken: cancellation.Token);
+                ).EnsureReadyAsync(current, forceReinstall: false, report: status, cancellationToken: cancellation.Token);
                 App.Logger.WriteLine(
                     "InstallViewModel::DoInstall",
                     result.Succeeded ? (result.Value ?? "Mocktail installed") : (result.Failure?.Message ?? "Mocktail could not be installed")

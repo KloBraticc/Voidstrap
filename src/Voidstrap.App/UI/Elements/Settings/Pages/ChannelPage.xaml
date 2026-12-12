@@ -231,18 +231,6 @@
             </FrameworkElement.Style>
             <ui:ToggleSwitch IsChecked="{Binding ForceRobloxReinstallation, Mode=TwoWay}" />
           </controls:OptionControl>
-                        <controls:OptionControl Description="{resources:Loc Ui_Channel_WhenDisabledRobloxWonTUpdate}" Header="{resources:Loc Ui_Channel_RobloxUpdates}" Visibility="{x:Static platform:PlatformFeatureVisibility.NotLinux}">
-                            <FrameworkElement.Style>
-                                <Style TargetType="{x:Type controls:OptionControl}">
-                                    <Style.Triggers>
-                                        <DataTrigger Value="True" Binding="{Binding ForceRobloxReinstallation, Mode=OneTime}">
-                                            <Setter Property="IsEnabled" Value="False" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </FrameworkElement.Style>
-                            <ui:ToggleSwitch IsChecked="{Binding UpdateRoblox, Mode=TwoWay}" />
-                        </controls:OptionControl>
                         <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
             <HeaderedContentControl.Header>
               <Grid>

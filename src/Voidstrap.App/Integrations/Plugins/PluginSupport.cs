@@ -267,7 +267,6 @@ internal static partial class PluginSettings
         nameof(Voidstrap.Models.Persistable.AppSettings.CheckForUpdates),
         nameof(Voidstrap.Models.Persistable.AppSettings.BackgroundUpdatesEnabled),
         nameof(Voidstrap.Models.Persistable.AppSettings.AllowPreReleaseUpdates),
-        nameof(Voidstrap.Models.Persistable.AppSettings.UpdateRoblox),
         nameof(Voidstrap.Models.Persistable.AppSettings.ConfirmLaunches),
         nameof(Voidstrap.Models.Persistable.AppSettings.LaunchWithoutVoidstrap),
         nameof(Voidstrap.Models.Persistable.AppSettings.RobloxLaunchAtStartup),

@@ -1362,13 +1362,11 @@ public partial class Bootstrapper
     )
     {
         const string logIdent = "Bootstrapper::EnsureMocktailReady";
-        bool allowUpdates = App.Settings.Prop.UpdateRoblox;
         bool forceReinstall = App.Settings.Prop.ForceRobloxReinstall;
         try
         {
             OperationResult<string> result = await new LinuxMocktailInstaller(host.Processes).EnsureReadyAsync(
                 installation,
-                allowUpdates,
                 forceReinstall,
                 report,
                 cancellationToken

@@ -1351,10 +1351,6 @@ Mientras esté activado, se iniciará automáticamente Roblox después de cerrar
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Guardar y ejecutar</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Error al iniciar debido a la falta del cliente.
-		Por favor, habilita las actualizaciones de Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Registros de jugadores</value>
   </data>
@@ -3983,12 +3979,6 @@ Roblox se descargará cuando lo inicies por primera vez a través de Voidstrap. 
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Prioridad de Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Si está desactivado, Roblox no se actualizará a versiones más nuevas.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Actualizaciones de Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Canales</value>

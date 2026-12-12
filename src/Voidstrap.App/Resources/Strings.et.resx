@@ -1426,10 +1426,6 @@ Kas soovite lubada testrežiimi?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Salvesta ja käivita</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Käivitamine nurjus kliendi puudumise tõttu.
-Lubage Roblox versiooniuuendused.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Mängija logid</value>
   </data>
@@ -3773,12 +3769,6 @@ Mida sa teha tahaksid?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox prioriteet</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Kui Roblox on keelatud, ei värskendata seda uuematele versioonidele.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox värskendused</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanalid</value>

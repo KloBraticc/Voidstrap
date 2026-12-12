@@ -1426,10 +1426,6 @@ Viltu virkja prófunarham?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Vista og ræsa</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Ræsing mistókst vegna þess að biðlari vantaði.
-Vinsamlegast virkjaðu Roblox uppfærslur.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Leikmannaskrár</value>
   </data>
@@ -3773,12 +3769,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox forgangur</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Þegar óvirkt er, mun Roblox ekki uppfæra í nýrri útgáfur.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox uppfærslur</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Rásir</value>

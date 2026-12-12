@@ -1426,10 +1426,6 @@ Je, ungependa kuwezesha hali ya jaribio?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Hifadhi na Uzindue</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Imeshindwa kuzindua kwa sababu ya kukosa mteja.
-Tafadhali washa uboreshaji wa Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Kumbukumbu za wachezaji</value>
   </data>
@@ -3773,12 +3769,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Kipaumbele cha Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Ikizimwa, Roblox haitasasisha hadi matoleo mapya zaidi.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Sasisho za Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Vituo</value>

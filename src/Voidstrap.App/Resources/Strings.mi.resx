@@ -1425,10 +1425,6 @@ Kei te pirangi koe ki te whakahohe i te aratau whakamatautau?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Tiaki me te Whakarewa</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>I rahua te whakarewatanga na te ngaro o te kiritaki.
-Whakaaetia te Roblox whakamohoatanga.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Rangitaki kaitākaro</value>
   </data>
@@ -3772,12 +3768,6 @@ Me aha koe?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox Matua</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Ina monokia, kare a Roblox e whakahōu ki nga putanga hou ake.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox whakahōunga</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Hongere</value>

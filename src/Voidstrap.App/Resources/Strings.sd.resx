@@ -1426,10 +1426,6 @@ Roblox انسٽال ٿيندو جڏهن توهان ان کي پهريون ڀير
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>محفوظ ڪريو ۽ لانچ ڪريو</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>ڪلائنٽ غائب ٿيڻ سبب لانچ ڪرڻ ناڪام ٿيو.
-مھرباني ڪري Roblox اپ گريڊ کي فعال ڪريو.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>رانديگر لاگ</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox ڊائون لوڊ ڪيو ويندو جڏهن توهان ان کي پهر�
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox ترجيح</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>جڏهن غير فعال، Roblox نئين نسخن کي اپڊيٽ نه ڪندو.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox اپڊيٽ</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>چينل</value>

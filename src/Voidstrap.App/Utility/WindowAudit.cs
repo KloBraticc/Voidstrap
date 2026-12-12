@@ -7996,9 +7996,9 @@ internal static class WindowAudit
             File.WriteAllText(Path.Combine(target + ".previous", "Contents", "Info.plist"), "audit");
             File.WriteAllText(Path.Combine(target + ".previous", "Contents", "MacOS", "RobloxPlayer"), "audit");
             File.WriteAllText(target + ".version", "1.2.3|legacy-version");
-            var recovered = Voidstrap.Platform.Linux.LinuxRosemary.EnsureRobloxAsync(application, new(UpdateRoblox: false), null)
-                .GetAwaiter().GetResult();
-            if (!recovered.Succeeded || !Directory.Exists(target) || Directory.Exists(target + ".previous")
+            MethodInfo restore = runtime.GetMethod("RestorePreviousBundle", BindingFlags.Static | BindingFlags.NonPublic)!;
+            restore.Invoke(null, [target, target + ".previous"]);
+            if (!Directory.Exists(target) || Directory.Exists(target + ".previous")
                 || Voidstrap.Platform.Linux.LinuxRosemary.InstalledRobloxVersion(application) != "1.2.3")
                 throw new InvalidOperationException("Rosemary did not recover the previous Roblox bundle and its version");
 

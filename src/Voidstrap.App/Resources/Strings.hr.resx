@@ -1354,10 +1354,6 @@ Kada uključen, automatski će pokrenuti Roblox nakon zatvaranja postavki, i pon
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Spremi i pokreni</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Pokretanje nije uspjelo zbog nedostajućeg klijenta.
-		Molimo omogućite nadogradnje Robloxa.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Zapisi igrača</value>
   </data>
@@ -3992,12 +3988,6 @@ Roblox će se preuzeti kada ga prvi put pokreneš putem Voidstrapa. Postavke mo�
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Prioritet Robloxa</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Kad je isključeno, Roblox se neće ažurirati na novije verzije.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox ažuriranja</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanali</value>

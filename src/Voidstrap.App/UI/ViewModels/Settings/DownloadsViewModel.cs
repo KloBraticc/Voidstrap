@@ -677,7 +677,7 @@ namespace Voidstrap.UI.ViewModels.Settings
                     Voidstrap.Platform.RuntimeInstallation current = await host.MocktailRuntime.FindInstallationAsync().ConfigureAwait(true);
                     Voidstrap.Platform.OperationResult<string> prepared = await new Voidstrap.Platform.Linux.LinuxMocktailInstaller(
                         host.Processes
-                    ).EnsureReadyAsync(current, allowUpdates: true, forceReinstall: forceReinstall, report: status).ConfigureAwait(true);
+                    ).EnsureReadyAsync(current, forceReinstall: forceReinstall, report: status).ConfigureAwait(true);
                     if (!prepared.Succeeded)
                     {
                         Frontend.ShowMessageBox(prepared.Failure?.Message ?? "Mocktail could not be updated.", MessageBoxImage.Error);
@@ -827,7 +827,6 @@ namespace Voidstrap.UI.ViewModels.Settings
                     }
                     Voidstrap.Platform.Linux.RosemaryRobloxOptions options = new(
                         App.Settings.Prop.IsChannelEnabled ? App.Settings.Prop.Channel : null,
-                        true,
                         IsInstalled
                     );
                     Voidstrap.Platform.OperationResult<string> roblox = await Voidstrap.Platform.Linux.LinuxRosemary.EnsureRobloxAsync(

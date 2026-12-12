@@ -1426,10 +1426,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Պահպանել և գործարկել</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Գործարկումը ձախողվեց հաճախորդի բացակայության պատճառով:
-Խնդրում ենք միացնել Roblox թարմացումները:</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Խաղացողների տեղեկամատյանները</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox առաջնահերթություն</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Երբ անջատված է, Roblox-ը չի թարմացվի ավելի նոր տարբերակների:</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox թարմացումներ</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Ալիքներ</value>

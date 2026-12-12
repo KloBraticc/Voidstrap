@@ -1248,10 +1248,6 @@ Gusto mo bang i-enable ang "Test Mode"?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>I-save at ilunsad</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Hindi nailunsad dahil sa nawawalang client.
-		Paki-enable ang Roblox upgrades.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Mga log ng player</value>
   </data>
@@ -3817,12 +3813,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Priyoridad ng Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Kapag naka off, hindi mag a update ang Roblox sa mas bagong bersyon.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Mga update ng Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Mga channel</value>

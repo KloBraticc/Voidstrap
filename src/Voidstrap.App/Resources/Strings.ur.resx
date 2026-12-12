@@ -1426,10 +1426,6 @@ Roblox انسٹال ہو جائے گا جب آپ اسے پہلی بارVoidstrap
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>محفوظ کریں اور لانچ کریں۔</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>کلائنٹ غائب ہونے کی وجہ سے لانچنگ ناکام ہو گئی۔
-براہ کرم Roblox اپ گریڈ کو فعال کریں۔</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>پلیئر لاگز</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox ڈاؤن لوڈ ہو جائے گا۔ آپ لانچ کرنے سے پہلے
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox ترجیح</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>غیر فعال ہونے پر، Roblox نئے ورژنز پر اپ ڈیٹ نہیں ہوگا۔</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox اپ ڈیٹس</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>چینلز</value>

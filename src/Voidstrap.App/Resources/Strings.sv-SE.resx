@@ -1329,10 +1329,6 @@ Vill du aktivera testläge?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Spara och starta</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Start misslyckades på grund av saknad klient.
-		Aktivera Roblox-uppgraderingar.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Spelarloggar</value>
   </data>
@@ -3955,12 +3951,6 @@ Vad vill du göra?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox prioritet</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>När det är av uppdateras inte Roblox till nyare versioner.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox uppdateringar</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanaler</value>

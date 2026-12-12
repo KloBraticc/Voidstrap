@@ -1336,10 +1336,6 @@ Wilt u de testmodus inschakelen?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Opslaan en starten</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Starten mislukt vanwege ontbrekende client.
-		Schakel Roblox-upgrades in.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Spelerslogs</value>
   </data>
@@ -3956,12 +3952,6 @@ Wat wil je doen?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox prioriteit</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Als dit uit staat, werkt Roblox niet bij naar nieuwere versies.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox-updates</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanalen</value>

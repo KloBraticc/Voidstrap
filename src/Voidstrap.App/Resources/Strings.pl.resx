@@ -1357,10 +1357,6 @@ Czy chcesz włączyć tryb testowania?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Zapisz i uruchom</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Uruchamianie nie powiodło się z powodu brakującego klienta.
-		Włącz aktualizacje Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Dzienniki graczy</value>
   </data>
@@ -3992,12 +3988,6 @@ Co chcesz zrobić?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Priorytet Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Gdy wyłączone, Roblox nie zaktualizuje się do nowszych wersji.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Aktualizacje Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanały</value>

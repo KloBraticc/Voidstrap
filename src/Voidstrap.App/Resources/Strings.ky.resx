@@ -1426,10 +1426,6 @@ Roblox , аныVoidstrap менен биринчи жолу ишке кирги�
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Сактоо жана ишке киргизүү</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Кардардын жоктугунан улам ишке киргизилген жок.
-Сураныч, Roblox жаңыртууларын иштетиңиз.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Оюнчу журналдары</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox , аныVoidstrap аркылуу биринчи жолу ишке кир�
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox артыкчылыктуу</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Өчүрүлгөндө, Roblox жаңыраак версияларына жаңыртылбайт.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox жаңыртуулары</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Каналдар</value>

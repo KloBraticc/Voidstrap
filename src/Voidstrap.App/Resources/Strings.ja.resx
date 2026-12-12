@@ -1360,10 +1360,6 @@ Roblox は、初めて Voidstrap で起動したときにインストールさ�
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>保存して起動</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>クライアントが見つからないため起動に失敗しました。
-		Robloxアップグレードを有効にしてください。</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>プレイヤーログ</value>
   </data>
@@ -3998,12 +3994,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox の優先度</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>無効にすると、Roblox は新しいバージョンに更新されません。</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox の更新</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>チャンネル</value>

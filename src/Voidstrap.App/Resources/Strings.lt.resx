@@ -1387,10 +1387,6 @@ Ar norėtumėte įjungti bandymo režimą?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Išsaugoti ir paleisti</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Paleidimas nepavyko dėl trūkstamo kliento.
-		Įjunkite „Roblox“ atnaujinimus.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Žaidėjų žurnalai</value>
   </data>
@@ -4025,12 +4021,6 @@ Ką norėtumėte daryti?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox prioritetas</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Išjungus Roblox nebus atnaujinamas į naujesnes versijas.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox atnaujinimai</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanalai</value>

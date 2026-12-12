@@ -1426,10 +1426,6 @@ Roblox ຈະຕິດຕັ້ງເມື່ອທ່ານເປີດມັ�
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>ບັນທຶກແລະເປີດຕົວ</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>ການເປີດຕົວລົ້ມເຫລວເນື່ອງຈາກລູກຄ້າຂາດຫາຍໄປ.
-ກະລຸນາເປີດໃຊ້ການອັບເກຣດ Roblox .</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>ບັນທຶກຜູ້ຫຼິ້ນ</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox ຈະຖືກດາວໂຫຼດເມື່ອທ່ານເປີ�
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>ບູລິມະສິດRoblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>ເມື່ອປິດໃຊ້ງານ, Roblox ຈະບໍ່ອັບເດດເປັນລຸ້ນໃໝ່ກວ່າ.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>ອັບເດດRoblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>ຊ່ອງ</value>

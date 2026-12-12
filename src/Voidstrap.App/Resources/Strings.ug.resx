@@ -1426,10 +1426,6 @@ Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنى
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>ساقلاش ۋە قوزغىتىش</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>خېرىدار يوقاپ كەتكەنلىكتىن قوزغىتىش مەغلۇب بولدى.
- Roblox يېڭىلاشنى قوزغىتىڭ.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>قويغۇچ خاتىرىسى</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox مۇھىملىقى</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>چەكلەنگەندە ، Roblox يېڭى نەشرىگە يېڭىلانمايدۇ.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox يېڭىلانمىلىرى</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>قاناللار</value>

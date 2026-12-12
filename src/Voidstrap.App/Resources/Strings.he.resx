@@ -1426,10 +1426,6 @@ Roblox יותקן כאשר תפעיל אותו עם Voidstrap בפעם הראש�
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>שמור והפעל</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>ההשקה נכשלה בגלל לקוח חסר.
-אנא הפעל שדרוגי Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>יומני שחקן</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox יוריד כשתפעיל אותו דרך Voidstrap בפעם הראשונ
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>עדיפות Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>כאשר הוא מושבת, Roblox לא יתעדכן לגרסאות חדשות יותר.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>עדכוני Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>ערוצים</value>

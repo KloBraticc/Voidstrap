@@ -1354,10 +1354,6 @@ Roblox еще не установлен, это произойдет, когда
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Сохранить и запустить</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Запуск не удался из-за отсутствия клиента.
-		Пожалуйста, включите обновления Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Логи игроков</value>
   </data>
@@ -3992,12 +3988,6 @@ Roblox будет скачан при первом запуске через Voi
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Приоритет Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Если отключено, Roblox не будет обновляться до новых версий.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Обновления Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Каналы</value>

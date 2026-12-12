@@ -82,8 +82,7 @@ public static class LinuxRuntimeChoice
             App.Settings.Prop.MaxDownloadSegments
         );
         Voidstrap.Platform.Linux.RosemaryRobloxOptions options = new(
-            App.Settings.Prop.IsChannelEnabled ? App.Settings.Prop.Channel : null,
-            App.Settings.Prop.UpdateRoblox
+            App.Settings.Prop.IsChannelEnabled ? App.Settings.Prop.Channel : null
         );
         _ = System.Threading.Tasks.Task.Run(async () =>
         {

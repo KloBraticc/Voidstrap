@@ -1426,10 +1426,6 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Захира ва оғоз кунед</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Оғози кор аз сабаби гум шудани муштарӣ ноком шуд.
-Лутфан такмилдиҳии Roblox-ро фаъол созед.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Сабти плеер</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>АфзалиятиRoblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Ҳангоми хомӯш кардан, Roblox ба версияҳои навтар навсозӣ намекунад.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>НавсозиҳоиRoblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Каналҳо</value>

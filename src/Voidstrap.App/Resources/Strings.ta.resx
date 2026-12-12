@@ -1426,10 +1426,6 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>சேமித்து துவக்கவும்</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>கிளையன்ட் இல்லாததால், துவக்க முடியவில்லை.
- Roblox மேம்படுத்தல்களை இயக்கவும்.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>பிளேயர் பதிவுகள்</value>
   </data>
@@ -3773,12 +3769,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox முன்னுரிமை</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>முடக்கப்பட்டால், Roblox புதிய பதிப்புகளுக்குப் புதுப்பிக்கப்படாது.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox புதுப்பிப்புகள்</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>சேனல்கள்</value>

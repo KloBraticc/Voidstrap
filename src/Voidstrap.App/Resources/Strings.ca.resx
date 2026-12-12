@@ -1426,10 +1426,6 @@ Voleu habilitar el mode de prova?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Desa i llança</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>S'ha produït un error en llançar-se perquè falta un client.
-Activeu les actualitzacions Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Registres dels jugadors</value>
   </data>
@@ -3773,12 +3769,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Prioritat Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Quan està desactivat, Roblox no s'actualitzarà a versions més noves.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Actualitzacions de Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Canals</value>

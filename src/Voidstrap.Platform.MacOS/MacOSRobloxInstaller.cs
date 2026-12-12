@@ -11,8 +11,7 @@ public sealed record MacInstallOptions(
 	int BufferBytes = 1 << 20,
 	string? PreferredHost = null,
 	string? Channel = null,
-	bool ForceReinstall = false,
-	bool UpdateRoblox = true);
+	bool ForceReinstall = false);
 
 public sealed partial class MacOSRobloxInstaller
 {
@@ -40,10 +39,6 @@ public sealed partial class MacOSRobloxInstaller
 		string applicationName = player ? "Roblox.app" : "RobloxStudio.app";
 		string displayName = player ? "Roblox" : "Roblox Studio";
 		bool installed = !string.IsNullOrWhiteSpace(installedPath) && Directory.Exists(installedPath);
-		if (installed && !options.ForceReinstall && !options.UpdateRoblox)
-		{
-			return OperationResult<string>.Success(installedPath!);
-		}
 
 		status?.Invoke("Checking for " + displayName + " updates");
 		(string Version, string Upload, string Channel) latest;

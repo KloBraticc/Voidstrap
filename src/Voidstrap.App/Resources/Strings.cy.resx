@@ -1426,10 +1426,6 @@ Hoffech chi alluogi modd prawf?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Cadw a Lansio</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Wedi methu lansio oherwydd cleient coll.
-Galluogwch uwchraddiadau Roblox .</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Logiau chwaraewr</value>
   </data>
@@ -3773,12 +3769,6 @@ Beth hoffech chi ei wneud?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>BlaenoriaethRoblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Pan fydd wedi'i analluogi, ni fydd Roblox yn diweddaru i fersiynau mwy diweddar.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>DiweddariadauRoblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Sianeli</value>

@@ -1339,10 +1339,6 @@ Adakah anda ingin mengaktifkan mod pengujian?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Simpan dan lancarkan</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Pelancaran gagal kerana klien tiada.
-		Sila dayakan naik taraf Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Log pemain</value>
   </data>
@@ -3965,12 +3961,6 @@ Apakah yang anda mahu lakukan?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Keutamaan Roblox</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Apabila dimatikan, Roblox tidak akan dikemas kini ke versi baharu.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Kemas kini Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Saluran</value>

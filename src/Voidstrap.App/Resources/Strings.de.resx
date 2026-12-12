@@ -1317,10 +1317,6 @@ Möchtest du den Testmodus aktivieren?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Speichern und starten</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>Start fehlgeschlagen aufgrund eines fehlenden Clients.
-		Bitte aktiviere Roblox-Upgrades.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Spieler-Logs</value>
   </data>
@@ -3931,12 +3927,6 @@ Was möchtest du tun?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox Priorität</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Wenn deaktiviert, aktualisiert Roblox nicht auf neuere Versionen.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Roblox Updates</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Kanäle</value>

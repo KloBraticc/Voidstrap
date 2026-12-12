@@ -1426,10 +1426,6 @@ O ka thabela ho nolofalletsa mokhoa oa teko?</value>
   <data name="Menu.SaveAndLaunch" xml:space="preserve">
     <value>Boloka le ho Qala</value>
   </data>
-  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
-    <value>E hlolehile ho qala ka lebaka la moreki ea sieo.
-Ka kopo lumella lintlafatso tsa Roblox.</value>
-  </data>
   <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
     <value>Lirafshoa tsa libapali</value>
   </data>
@@ -3773,12 +3769,6 @@ U ka rata ho etsa eng?</value>
   </data>
   <data name="Ui.Channel.RobloxPriority" xml:space="preserve">
     <value>Roblox ea bohlokoa</value>
-  </data>
-  <data name="Ui.Channel.WhenDisabledRobloxWonTUpdate" xml:space="preserve">
-    <value>Ha e holofalitsoe, Roblox e ke ke ea nchafatsa liphetolelong tse ncha.</value>
-  </data>
-  <data name="Ui.Channel.RobloxUpdates" xml:space="preserve">
-    <value>Lintlafatso tsa Roblox</value>
   </data>
   <data name="Ui.Channel.ChannelsRobloxBuild" xml:space="preserve">
     <value>Likanale</value>
