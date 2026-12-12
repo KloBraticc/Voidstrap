@@ -5085,12 +5085,6 @@ Roblox ਨੂੰ ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾਵੇਗਾ ਜਦੋ
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ਫੋਲਡਰ ਇੰਸਟਾਲ ਕਰੋ</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>ਕਲਾਸਿਕ ਗਾਹਕ</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>ਨਕਸ਼ਾ</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>ਇਸਦੇ ਵੇਰਵੇ ਦੇਖਣ ਲਈ ਖੱਬੇ ਪਾਸੇ ਇੱਕ ਸਥਾਪਨਾ ਚੁਣੋ।</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap ਡੈਸਕਟਾਪ ਫੋਲਡਰ ਵਿੱਚ ਨਹੀਂ ਲਿ
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox ਵਿੰਡੋ ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ ਜਾਂ ਸਾਈਨ ਅੱਪ ਕਰੋ। Voidstrap ਤੁਹਾਡੇ ਸਾਈਨ ਇਨ ਹੁੰਦੇ ਹੀ ਖਾਤੇ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰਦਾ ਹੈ।</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>ਕੋਈ ਨਕਸ਼ੇ ਸਥਾਪਤ ਨਹੀਂ ਕੀਤੇ ਗਏ ਹਨ</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>ਇੱਕ ਕੁੰਜੀ ਦਬਾਓ, Esc ਰੱਦ ਹੋ ਜਾਂਦੀ ਹੈ</value>
   </data>
@@ -8428,9 +8419,6 @@ Voidstrap ਲਾਇਬ੍ਰੇਰੀ ਨੂੰ ਸਥਾਪਿਤ ਕਰਨ ਤ
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>ਲਾਗੂ ਹੁੰਦਾ ਹੈ</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>ਕਲਾਸਿਕ ਕਲਾਇੰਟ</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>ਜਦੋਂ ਦੋ ਮੋਡ ਇੱਕੋ ਫਾਈਲ ਬਦਲਦੇ ਹਨ, ਤਾਂ ਸੂਚੀ ਵਿੱਚ ਉੱਪਰ ਵਾਲਾ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।</value>
   </data>
@@ -9219,18 +9207,6 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>ਕੰਟਰੋਲਰ ਵਾਈਬ੍ਰੇਸ਼ਨ ਅਤੇ ਅਡੈਪਟਿਵ ਟਰਿਗਰਸ ਨੂੰ ਕੌਂਫਿਗਰ ਕਰੋ।</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>ਇਸ ਕਲਾਸਿਕ Roblox ਕਲਾਇੰਟ ਨੂੰ Microsoft Visual C++ 2005 Redistributable (x86) ਦੀ ਲੋੜ ਹੈ। ਜਾਰੀ ਰੱਖਣ ਲਈ ਇਸਨੂੰ Microsoft ਤੋਂ ਇੰਸਟਾਲ ਕਰਨਾ ਹੈ?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) ਨੂੰ ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) ਨੂੰ ਸਥਾਪਿਤ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows ਇਸ ਕਲਾਸਿਕ ਕਲਾਇੰਟ ਨੂੰ ਲੋਡ ਨਹੀਂ ਕਰ ਸਕਿਆ। Microsoft ਤੋਂ Microsoft Visual C++ 2005 Redistributable (x86) ਨੂੰ ਸਥਾਪਿਤ ਜਾਂ ਮੁਰੰਮਤ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ 'ਤੇ ਇਸ ਗੇਮ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣਾ ਚਾਹੁੰਦੇ ਹੋ?</value>
   </data>
@@ -9853,9 +9829,6 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>ਸਭ ਕੁਝ</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>ਕਲਾਸਿਕ</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>ਰੇਖਿਕ</value>

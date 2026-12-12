@@ -5081,12 +5081,6 @@ Yintoni ongathanda ukuyenza?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Faka isiqulathi seefayili</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>abathengi Classic</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Imephu</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Khetha ufakelo ekhohlo ukuze ubone iinkcukacha zalo.</value>
   </data>
@@ -7107,9 +7101,6 @@ Thumela loo fayile kuye nabani na okuncedayo. Iinkcukacha zomntu ezifana negama 
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Sayina ungene okanye ubhalise kwifestile ye-Roblox. Voidstrap igcina i-akhawunti nje ukuba ungene.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Akukho mephu zifakiweyo</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Cofa iqhosha, u-Esc uyacima</value>
   </data>
@@ -8421,9 +8412,6 @@ uyayivumela?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Isebenza ku</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Abathengi bakudala</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Xa ii mod ezimbini zitshintsha ifayile enye, kusetyenziswa ephezulu kuluhlu.</value>
   </data>
@@ -9212,18 +9200,6 @@ Faka i-SteamVR ngoku?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Qwalasela ukungcangcazela kwesilawuli kunye nezivuseleli eziguqukayo.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Lo mxhasi wakudala we-Roblox ufuna i-Microsoft Visual C++ 2005 Redistributable (x86). Yifake ukusuka ku-Microsoft ukuqhubeka?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Ikhuphela iMicrosoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Ukufakela i-Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>I-Windows ayikwazanga ukulayisha lo mxhasi wakudala. Faka okanye ulungise i-Microsoft Visual C++ 2005 Redistributable (x86) esuka ku-Microsoft, uze uzame kwakhona.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Uqinisekile ukuba ufuna ukujoyina lo mdlalo?</value>
   </data>
@@ -9848,9 +9824,6 @@ Khetha isiqulathi seefayili esahlukileyo uze uzame kwakhona.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Yonke into</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Yakudala</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Umgca</value>

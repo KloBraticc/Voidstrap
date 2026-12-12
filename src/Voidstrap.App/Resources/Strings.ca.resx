@@ -5085,12 +5085,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Carpeta d'instal·lació</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Clients clàssics</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Mapa</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Trieu una instal·lació a l'esquerra per veure'n els detalls.</value>
   </data>
@@ -7111,9 +7105,6 @@ Envieu aquest fitxer a qui us ajudi. Les dades personals com el nom d'usuari de 
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Inicieu la sessió o registreu-vos a la finestra Roblox. Voidstrap desa el compte tan bon punt inicieu la sessió.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>No hi ha mapes instal·lats</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Premeu una tecla, Esc cancel·la</value>
   </data>
@@ -8427,9 +8418,6 @@ Ho permets?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>S’aplica a</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Clients clàssics</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Quan dos mods substitueixen el mateix fitxer, s’utilitza el que està més amunt.</value>
   </data>
@@ -9218,18 +9206,6 @@ Instal·leu SteamVR ara?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Configureu la vibració del controlador i els disparadors adaptatius.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Aquest client clàssic Roblox necessita el Microsoft Visual C++ 2005 Redistributable (x86). Instal·lar-lo des del Microsoft per continuar?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Descarregant el Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Instal·lació del Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows no ha pogut carregar aquest client clàssic. Instal·leu o repareu el Microsoft Visual C++ 2005 Redistributable (x86) del Microsoft i torneu-ho a provar.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Segur que et vols unir a aquesta partida?</value>
   </data>
@@ -9852,9 +9828,6 @@ Tria una carpeta diferent i torna-ho a provar.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Tot</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Clàssic</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Lineal</value>

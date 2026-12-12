@@ -56,7 +56,6 @@ public partial class RobloxVersionList : UserControl
     {
         return item switch
         {
-            DownloadsViewModel.ClientItem => true,
             DownloadsViewModel.DownloadItem => true,
             DownloadsViewModel.VrItem vr => vr.IsInstalled,
             _ => false
@@ -115,7 +114,6 @@ public partial class RobloxVersionList : UserControl
     {
         DownloadsViewModel.DownloadItem download => (
             download.IsInstalled ? download.UninstallCommand : download.InstallCommand, download.IsInstalled, download.IsBusy),
-        DownloadsViewModel.ClientItem { IsInstalled: true } classic => (classic.UninstallCommand, true, classic.IsBusy),
         DownloadsViewModel.VrItem vr => (vr.IsInstalled ? vr.UninstallCommand : vr.InstallCommand, vr.IsInstalled, vr.IsBusy),
         _ => null
     };

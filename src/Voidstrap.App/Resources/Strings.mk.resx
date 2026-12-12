@@ -5085,12 +5085,6 @@ Roblox ќе се преземе кога ќе го стартувате прек
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Инсталирајте ја папката</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Класични клиенти</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Карта</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Изберете инсталација лево за да ги видите нејзините детали.</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap не можеше да запише во папката на рабо�
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Пријавете се или регистрирајте се во прозорецот Roblox. Voidstrap ја зачувува сметката веднаш штом ќе се најавите.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Нема инсталирани карти</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Притиснете копче, Esc откажува</value>
   </data>
@@ -8428,9 +8419,6 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Се применува на</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Класични клиенти</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Кога два мода ја заменуваат истата датотека, се користи оној што е повисоко.</value>
   </data>
@@ -9219,18 +9207,6 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Конфигурирајте ги вибрациите на контролорот и адаптивните активирања.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>На овој класичен клиент Roblox му треба Microsoft Visual C++ 2005 Redistributable (x86). Да се инсталира од Microsoft за да продолжи?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Преземање на Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Инсталирање на Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows не можеше да го вчита овој класичен клиент. Инсталирајте или поправете го Microsoft Visual C++ 2005 Redistributable (x86) од Microsoft, а потоа обидете се повторно.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Дали навистина сакате да се придружите на оваа игра?</value>
   </data>
@@ -9853,9 +9829,6 @@ Voidstrap ја проверува секоја датотека во библи�
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Сè</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Класичен</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Линеарна</value>

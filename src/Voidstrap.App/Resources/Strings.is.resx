@@ -5085,12 +5085,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Settu upp möppu</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klassískir viðskiptavinir</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Kort</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Veldu uppsetningu til vinstri til að sjá upplýsingar um hana.</value>
   </data>
@@ -7111,9 +7105,6 @@ Sendu þá skrá til þess sem er að hjálpa þér. Persónulegar upplýsingar 
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Skráðu þig inn eða skráðu þig í Roblox glugganum. Voidstrap vistar reikninginn um leið og þú hefur skráð þig inn.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Engin kort uppsett</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Ýttu á takka, Esc hættir við</value>
   </data>
@@ -8428,9 +8419,6 @@ Leyfa það?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Gildir um</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klassískir biðlarar</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Þegar tveir modar skipta út sömu skrá er sá ofar á listanum notaður.</value>
   </data>
@@ -9219,18 +9207,6 @@ Settu upp SteamVR núna?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Stilltu titring stjórnanda og aðlögunarbúnað.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Þessi klassíski Roblox viðskiptavinur þarf Microsoft Visual C++ 2005 Redistributable (x86). Settu hann upp frá Microsoft til að halda áfram?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Að sækja Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Að setja upp Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows gat ekki hlaðið þennan klassíska biðlara. Settu upp eða gerðu við Microsoft Visual C++ 2005 Redistributable (x86) frá Microsoft, reyndu svo aftur.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Ertu viss um að þú viljir taka þátt í þessum leik?</value>
   </data>
@@ -9853,9 +9829,6 @@ Veldu aðra möppu og reyndu aftur.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Allt</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klassískt</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Línuleg</value>

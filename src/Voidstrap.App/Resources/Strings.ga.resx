@@ -5085,12 +5085,6 @@ Cad ba mhaith leat a dhéanamh?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Suiteáil fillteán</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Cliaint clasaiceach</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Léarscáil</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Roghnaigh suiteáil ar chlé chun a shonraí a fheiceáil.</value>
   </data>
@@ -7111,9 +7105,6 @@ Seol an comhad sin chuig cibé duine atá ag cabhrú leat. Baineadh sonraí pear
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Sínigh isteach nó cláraigh i bhfuinneog Roblox . Sábhálann Voidstrap an cuntas a luaithe a bheidh tú sínithe isteach.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Níl aon léarscáileanna suiteáilte</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Brúigh eochair, cealaíonn Esc</value>
   </data>
@@ -8428,9 +8419,6 @@ Ceadaigh é?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Baineann le</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Cliaint chlasaiceacha</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Nuair a athraíonn dhá mhod an comhad céanna, úsáidtear an ceann is airde sa liosta.</value>
   </data>
@@ -9219,18 +9207,6 @@ Suiteáil SteamVR anois?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Cumraigh creathadh rialaitheoir agus truicear oiriúnaitheach.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Tá an Microsoft Visual C++ 2005 Redistributable (x86) ag teastáil ón gcliant clasaiceach seo Roblox. Suiteáil é ó Microsoft chun leanúint ar aghaidh?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>An Microsoft Visual C++ 2005 Redistributable (x86) á íoslódáil</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>An Microsoft Visual C++ 2005 Redistributable (x86) á shuiteáil</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Níorbh fhéidir le Windows an cliant clasaiceach seo a luchtú. Suiteáil nó deisigh an Microsoft Visual C++ 2005 Redistributable (x86) ó Microsoft, ansin bain triail eile as.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>An bhfuil tú cinnte gur mhaith leat páirt a ghlacadh sa chluiche seo?</value>
   </data>
@@ -9853,9 +9829,6 @@ Roghnaigh fillteán eile agus bain triail eile as.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Gach rud</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Clasaiceach</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Líneach</value>

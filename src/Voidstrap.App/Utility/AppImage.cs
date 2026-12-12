@@ -43,10 +43,6 @@ namespace Voidstrap.Utility
             ["https://raw.githubusercontent.com/KloBraticc/RiShade/main/Images/RiShde.png"] = "ext-rishade.png",
             ["https://github.com/rojo-rbx.png"] = "ext-rojo.png",
             ["https://images.rbxcdn.com/905bd722ee0a6ceda3caacde54c0b081.png"] = "studio.png",
-            ["https://static.wikia.nocookie.net/roblox/images/3/3d/2005_Icon.png/revision/latest?cb=20231105222123"] = "client-2007.png",
-            ["https://static.wikia.nocookie.net/roblox/images/1/11/Roblox_2007.PNG_%281%29.png/revision/latest?cb=20221020205633"] =
-                "client-2010.png",
-            ["https://static.wikia.nocookie.net/roblox/images/1/15/2011_Icon.png/revision/latest?cb=20250329002829"] = "client-2013.png",
         };
 
         public static string? EmbeddedAsset(string? url)

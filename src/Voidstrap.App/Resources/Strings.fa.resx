@@ -5289,12 +5289,6 @@ Roblox هنگامی بارگیری می‌شود که برای نخستین با
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>پوشه نصب</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>کلاینت‌های کلاسیک</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>نقشه</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>برای دیدن جزئیات، یک نصب را از سمت چپ انتخاب کنید.</value>
   </data>
@@ -7417,9 +7411,6 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>در پنجرهٔ Roblox وارد شوید یا ثبت‌نام کنید. Voidstrap به محض ورود شما حساب را ذخیره می‌کند.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>هیچ نقشه‌ای نصب نشده است</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>یک کلید را فشار دهید، Esc لغو می‌کند</value>
   </data>
@@ -8733,9 +8724,6 @@ Voidstrap برنامه‌ها، پوشه‌های دیگر و ورود شما ب
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>اعمال روی</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>کلاینت‌های کلاسیک</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>وقتی دو ماد یک فایل را جایگزین کنند، ماد بالاتر در فهرست استفاده می‌شود.</value>
   </data>
@@ -9524,18 +9512,6 @@ SteamVR را الان نصب کنم؟</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>لرزش کنترلر و محرک های تطبیقی ​​را پیکربندی کنید.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>این کلاینت کلاسیک Roblox به Microsoft Visual C++ 2005 Redistributable (x86) نیاز دارد. برای ادامه آن را از Microsoft نصب کنید؟</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>دانلود Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>نصب Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows نتوانست این کلاینت کلاسیک را بارگیری کند. Microsoft Visual C++ 2005 Redistributable (x86) را از Microsoft نصب یا تعمیر کنید، سپس دوباره امتحان کنید.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>آیا مطمئن هستید که می‌خواهید به این بازی بپیوندید؟</value>
   </data>
@@ -10158,9 +10134,6 @@ SteamVR را الان نصب کنم؟</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>همه چیز</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>کلاسیک</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>خطی</value>

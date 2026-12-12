@@ -5085,12 +5085,6 @@ Beth hoffech chi ei wneud?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Gosod ffolder</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Cleientiaid clasurol</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Map</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Dewiswch osodiad ar y chwith i weld ei fanylion.</value>
   </data>
@@ -7111,9 +7105,6 @@ Anfonwch y ffeil honno at bwy bynnag sy'n eich helpu. Cafodd manylion personol f
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Mewngofnodwch neu cofrestrwch yn y ffenestr Roblox . Mae Voidstrap yn cadw'r cyfrif cyn gynted ag y byddwch wedi mewngofnodi.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Dim mapiau wedi'u gosod</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Pwyswch allwedd, mae Esc yn canslo</value>
   </data>
@@ -8427,9 +8418,6 @@ Caniatáu iddo?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Yn berthnasol i</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Cleientiaid clasurol</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Pan fydd dau fod yn disodli’r un ffeil, defnyddir yr un uwch yn y rhestr.</value>
   </data>
@@ -9218,18 +9206,6 @@ Gosod SteamVR nawr?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Ffurfweddu dirgryniad rheolydd a sbardunau addasol.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Mae angen yr Microsoft Visual C++ 2005 Redistributable (x86) ar y cleient clasurol Roblox hwn. Ei osod o Microsoft i barhau?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Wrthi'n lawrlwytho'r Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Gosod yr Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Ni allai Windows lwytho'r cleient clasurol hwn. Gosod neu atgyweirio'r Microsoft Visual C++ 2005 Redistributable (x86) o Microsoft, yna ceisiwch eto.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Ydych chi'n siŵr eich bod chi am ymuno â'r gêm hon?</value>
   </data>
@@ -9852,9 +9828,6 @@ Dewiswch ffolder gwahanol a rhowch gynnig arall arni.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Popeth</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Clasurol</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Llinol</value>

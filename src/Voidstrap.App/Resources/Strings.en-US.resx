@@ -5392,12 +5392,6 @@ What would you like to do?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Install folder</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Classic clients</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Map</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Pick an install on the left to see its details.</value>
   </data>
@@ -7418,9 +7412,6 @@ Send that file to whoever is helping you. Personal details like your computer us
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Sign in or sign up in the Roblox window. Voidstrap saves the account as soon as you are signed in.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>No maps installed</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Press a key, Esc cancels</value>
   </data>
@@ -8737,9 +8728,6 @@ Allow it?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Applies to</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Classic clients</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>When two mods replace the same file, the one higher in the list is used.</value>
   </data>
@@ -9570,18 +9558,6 @@ Install SteamVR now?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Configure controller vibration and adaptive triggers.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>This classic Roblox client needs the Microsoft Visual C++ 2005 Redistributable (x86). Install it from Microsoft to continue?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Downloading the Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Installing the Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows could not load this classic client. Install or repair the Microsoft Visual C++ 2005 Redistributable (x86) from Microsoft, then try again.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Are you sure you want to join this game?</value>
   </data>
@@ -10206,9 +10182,6 @@ Pick a different folder and try again.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Everything</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Classic</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Linear</value>

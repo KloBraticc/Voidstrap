@@ -5229,12 +5229,6 @@ Apakah yang anda mahu lakukan?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Folder pemasangan</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klien klasik</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Peta</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Pilih pemasangan di sebelah kiri untuk melihat butirannya.</value>
   </data>
@@ -7417,9 +7411,6 @@ Hantar fail itu kepada orang yang membantu anda. Butiran peribadi seperti nama p
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Log masuk atau daftar dalam tetingkap Roblox. Voidstrap menyimpan akaun sebaik sahaja anda log masuk.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Tiada peta dipasang</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Tekan satu kekunci, Esc membatalkan</value>
   </data>
@@ -8734,9 +8725,6 @@ Benarkan?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Digunakan untuk</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klien klasik</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Apabila dua mod menggantikan fail yang sama, mod yang lebih atas dalam senarai digunakan.</value>
   </data>
@@ -9525,18 +9513,6 @@ Pasang SteamVR sekarang?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Konfigurasikan getaran pengawal dan pencetus penyesuaian.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Klien klasik Roblox ini memerlukan Microsoft Visual C++ 2005 Redistributable (x86). Adakah anda mahu memasangnya daripada laman web Microsoft untuk meneruskan?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Sedang memuat turun Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Sedang memasang Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows tidak dapat memuatkan klien klasik ini. Pasang atau baiki Microsoft Visual C++ 2005 Redistributable (x86) daripada laman web Microsoft, kemudian cuba lagi.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Adakah anda pasti mahu menyertai permainan ini?</value>
   </data>
@@ -10159,9 +10135,6 @@ Pilih folder lain dan cuba lagi.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Semuanya</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klasik</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Linear</value>

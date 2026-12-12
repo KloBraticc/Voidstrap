@@ -5250,12 +5250,6 @@ Roblox 尚未安裝，這將在您第一次使用 Voidstrap 啟動時進行。�
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>安裝資料夾</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>經典用戶端</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>地圖</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>在左側選擇一個安裝以查看詳細資訊。</value>
   </data>
@@ -7417,9 +7411,6 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>請在 Roblox 視窗中登入或註冊。你登入後 Voidstrap 會立即儲存該帳號。</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>尚未安裝地圖</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>請按下一個按鍵，按 Esc 取消</value>
   </data>
@@ -8733,9 +8724,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>套用於</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>經典用戶端</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>當兩個模組替換同一檔案時，會使用清單中較上方的那個。</value>
   </data>
@@ -9524,18 +9512,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>配置控制器振動和自適應觸發器。</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>這個經典版 Roblox 用戶端需要 Microsoft Visual C++ 2005 Redistributable (x86)。要從 Microsoft 網站安裝後繼續嗎？</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>正在下載 Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>正在安裝 Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows 無法載入這個經典版用戶端。請從 Microsoft 網站安裝或修復 Microsoft Visual C++ 2005 Redistributable (x86)，再試一次。</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>你確定要加入這個遊戲嗎？</value>
   </data>
@@ -10160,9 +10136,6 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>一切</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>經典的</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>線性</value>

@@ -5085,12 +5085,6 @@ Maxaad jeclaan lahayd inaad samayso?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Ku rakib gal</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>macaamiisha Classic</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Maab</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Dooro rakibo dhanka bidix si aad u aragto faahfaahintiisa.</value>
   </data>
@@ -7105,9 +7099,6 @@ U dir faylkaas cid kasta oo ku caawinaysa. Faahfaahinta gaarka ah sida magaca is
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Saxeex ama iska diiwaan geli daaqada Roblox Voidstrap waxay kaydisaa akoontada isla marka aad gasho</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Maab la rakibay</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Riix furaha, Esc way tirtirtay</value>
   </data>
@@ -8422,9 +8413,6 @@ Oggolow?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Waxay khuseysaa</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Macmiilada qadiimiga ah</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Marka laba mod ay beddelaan isla fayl, waxaa la isticmaalaa ka sarreeya liiska.</value>
   </data>
@@ -9213,18 +9201,6 @@ Hadda rakib SteamVR?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Habee gariirada xakamaynta iyo kiciya la qabsiga.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Macmiilkan caadiga ah ee Roblox wuxuu u baahan yahay Microsoft Visual C++ 2005 Redistributable (x86). Ku rakib Microsoft si aad u sii wadato?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Waxaa la soo dejinayaa Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Waxaa la rakibayaa Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows wuu rari waayay macmiilkan caadiga ah. Ku rakib ama dayactir Microsoft Visual C++ 2005 Redistributable (x86) ka Microsoft, ka dibna isku day mar kale.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Ma hubtaa inaad rabto inaad ku biirto ciyaartan?</value>
   </data>
@@ -9849,9 +9825,6 @@ Dooro gal ka duwan oo isku day mar kale.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Wax walba</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Classic</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>toosan</value>

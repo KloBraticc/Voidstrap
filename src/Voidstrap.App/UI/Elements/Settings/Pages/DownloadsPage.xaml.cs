@@ -19,17 +19,17 @@ public partial class DownloadsPage : UiPage
 
     private const double PosterMinWidth = 190.0;
 
-    public static readonly DependencyProperty ClassicColumnsProperty = DependencyProperty.Register(
-        nameof(ClassicColumns),
+    public static readonly DependencyProperty PosterColumnsProperty = DependencyProperty.Register(
+        nameof(PosterColumns),
         typeof(int),
         typeof(DownloadsPage),
         new PropertyMetadata(3)
     );
 
-    public int ClassicColumns
+    public int PosterColumns
     {
-        get => (int)GetValue(ClassicColumnsProperty);
-        set => SetValue(ClassicColumnsProperty, value);
+        get => (int)GetValue(PosterColumnsProperty);
+        set => SetValue(PosterColumnsProperty, value);
     }
 
     public DownloadsPage()
@@ -57,8 +57,8 @@ public partial class DownloadsPage : UiPage
 
         double cards = (showDetail ? width - DetailPanelWidth : width) - 40.0;
         int columns = System.Math.Max(1, (int)(cards / PosterMinWidth));
-        if (columns != ClassicColumns)
-            ClassicColumns = columns;
+        if (columns != PosterColumns)
+            PosterColumns = columns;
     }
 
     private void SearchBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
@@ -85,7 +85,6 @@ public partial class DownloadsPage : UiPage
         string title = item switch
         {
             DownloadsViewModel.DownloadItem download => download.Title + " " + download.Subtitle,
-            DownloadsViewModel.ClientItem client => client.Title + " " + client.Description,
             DownloadsViewModel.VrItem vr => vr.Title + " " + vr.Subtitle + " SteamVR",
             _ => "",
         };
@@ -94,15 +93,13 @@ public partial class DownloadsPage : UiPage
 
     private void ApplyFilters()
     {
-        if (RobloxItems == null || ClassicItems == null)
+        if (RobloxItems == null)
             return;
         int filter = _filter;
         RobloxSection.Visibility = filter == 0 || filter == 1 ? Visibility.Visible : Visibility.Collapsed;
-        ClassicSection.Visibility = filter == 0 || filter == 2 ? Visibility.Visible : Visibility.Collapsed;
-        VrSection.Visibility = _viewModel.HasVr && (filter == 0 || filter == 3) ? Visibility.Visible : Visibility.Collapsed;
+        VrSection.Visibility = _viewModel.HasVr && (filter == 0 || filter == 2) ? Visibility.Visible : Visibility.Collapsed;
         System.Predicate<object>? searchFilter = _search.Length == 0 ? null : _searchFilter;
         SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.Items), searchFilter);
-        SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.ClientItems), searchFilter);
         SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.VrItems), searchFilter);
     }
 
@@ -280,7 +277,6 @@ public partial class DownloadsPage : UiPage
         ImageSource? image = _onVersions ? null : _viewModel.SelectedItem switch
         {
             DownloadsViewModel.DownloadItem d => d.IconImage,
-            DownloadsViewModel.ClientItem c => c.IconImage,
             DownloadsViewModel.VrItem v => v.IconImage,
             _ => null,
         };
@@ -292,7 +288,6 @@ public partial class DownloadsPage : UiPage
         _viewModel.PropertyChanged -= ViewModel_PropertyChanged;
         (Window.GetWindow(this) as MainWindow)?.SetClientBackdrop(null);
         SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.Items), null);
-        SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.ClientItems), null);
         SetFilter(System.Windows.Data.CollectionViewSource.GetDefaultView(_viewModel.VrItems), null);
     }
     private const double HeroCardStep = 264;

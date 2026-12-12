@@ -161,7 +161,6 @@ public sealed class ManagedModItem : NotifyPropertyChangedViewModel
                 return;
             OnPropertyChanged(nameof(AppliesToRoblox));
             OnPropertyChanged(nameof(AppliesToStudio));
-            OnPropertyChanged(nameof(AppliesToClassic));
         }
     }
 
@@ -175,12 +174,6 @@ public sealed class ManagedModItem : NotifyPropertyChangedViewModel
     {
         get => (_targets & ModInstallTargets.Studio) != 0;
         set => RequestTarget(ModInstallTargets.Studio, value);
-    }
-
-    public bool AppliesToClassic
-    {
-        get => (_targets & ModInstallTargets.Classic) != 0;
-        set => RequestTarget(ModInstallTargets.Classic, value);
     }
 
     private void RequestTarget(ModInstallTargets target, bool on)

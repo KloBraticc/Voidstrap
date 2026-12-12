@@ -187,7 +187,7 @@ namespace Voidstrap.Utility
         {
             try
             {
-                if (App.LaunchSettings.OrcRedirectFlag.Active || !File.Exists(SentinelPath) || SentinelOwnerIsRunning())
+                if (!File.Exists(SentinelPath) || SentinelOwnerIsRunning())
                     return;
 
                 File.Delete(SentinelPath);

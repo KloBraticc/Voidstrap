@@ -631,8 +631,8 @@ public sealed class SpotifyEngine
         {
             string profile = Path.Combine(UserDataFolder, "EBWebView", "Default");
             long bytes = await Task.Run(() =>
-                ClassicClients.GetDirectorySize(Path.Combine(profile, "Cache"))
-                + ClassicClients.GetDirectorySize(Path.Combine(profile, "Service Worker", "CacheStorage"))
+                DirectorySize(Path.Combine(profile, "Cache"))
+                + DirectorySize(Path.Combine(profile, "Service Worker", "CacheStorage"))
             );
             if (bytes <= WebCacheBudgetBytes)
                 return;
@@ -643,6 +643,26 @@ public sealed class SpotifyEngine
         {
             App.Logger.WriteLine(LOG_IDENT, "The player cache could not be trimmed: " + ex.GetType().Name);
         }
+    }
+
+    private static long DirectorySize(string directory)
+    {
+        long total = 0;
+        try
+        {
+            if (!Directory.Exists(directory))
+                return 0;
+            foreach (string file in Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories))
+            {
+                try
+                {
+                    total += new FileInfo(file).Length;
+                }
+                catch { }
+            }
+        }
+        catch { }
+        return total;
     }
 #endif
 

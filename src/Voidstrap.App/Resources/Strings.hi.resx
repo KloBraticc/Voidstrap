@@ -5085,12 +5085,6 @@ Roblox डाउनलोड हो जाएगा। आप लॉन्च �
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>फ़ोल्डर स्थापित करें</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>क्लासिक ग्राहक</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>मानचित्र</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>इसका विवरण देखने के लिए बाईं ओर एक इंस्टॉल चुनें।</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox विंडो में साइन इन या साइन अप करें। आपके साइन इन होते ही Voidstrap अकाउंट सेव कर देता है।</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>कोई मानचित्र स्थापित नहीं है</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>एक कुंजी दबाएँ, Esc रद्द हो जाता है</value>
   </data>
@@ -8428,9 +8419,6 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>लागू होता है</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>क्लासिक क्लाइंट</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>जब दो मॉड एक ही फ़ाइल बदलते हैं, तो सूची में ऊपर वाला इस्तेमाल होता है।</value>
   </data>
@@ -9219,18 +9207,6 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>नियंत्रक कंपन और अनुकूली ट्रिगर कॉन्फ़िगर करें।</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>इस क्लासिक Roblox क्लाइंट को Microsoft Visual C++ 2005 Redistributable (x86) की आवश्यकता है। जारी रखने के लिए इसे Microsoft से इंस्टॉल करें?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) डाउनलोड हो रहा है</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) इंस्टॉल हो रहा है</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows इस क्लासिक क्लाइंट को लोड नहीं कर सका। Microsoft से Microsoft Visual C++ 2005 Redistributable (x86) स्थापित करें या मरम्मत करें, फिर पुनः प्रयास करें।</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>क्या आप वाकई इस गेम में शामिल होना चाहते हैं?</value>
   </data>
@@ -9853,9 +9829,6 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>सब कुछ</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>क्लासिक</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>रेखीय</value>

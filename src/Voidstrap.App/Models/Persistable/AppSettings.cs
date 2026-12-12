@@ -623,12 +623,7 @@ namespace Voidstrap.Models.Persistable
         public bool SteamVrEnabledVr { get; set; }
         public string StudioInstallLocation { get; set; } = "";
         public bool StaticDirectory { get; set; } = false;
-        public string ClassicInstallLocation { get; set; } = "";
-        public string ClassicSourceLocation { get; set; } = "";
-        public string ClassicDownloadBaseUrl { get; set; } = "";
-        public string ClassicSelectedMap { get; set; } = "";
         public string LaunchSelectedClient { get; set; } = "";
-        public bool ClassicCommunityContent { get; set; } = false;
         public bool WebAvatarBorder { get; set; } = true;
         public bool WebBannedUserViewer { get; set; } = true;
         public bool WebBulkLeaveGroups { get; set; } = true;

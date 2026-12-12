@@ -7553,34 +7553,23 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         }
         string content;
-        if (
-            base.DataContext is MainWindowViewModel clientVm
-            && !string.IsNullOrEmpty(clientVm.SelectedLaunchClient)
-            && Voidstrap.Utility.ClassicClients.IsClientInstalled(clientVm.SelectedLaunchClient)
-        )
+        bool studio = base.DataContext is MainWindowViewModel mainWindowViewModel && mainWindowViewModel.SelectedLaunchModeIndex == 1;
+        bool installed = IsLaunchTargetInstalled(studio);
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
-            content = Strings.Menu_SaveAndLaunch;
+            Voidstrap.Enums.LaunchMode mode = studio ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player;
+            string runtime = Voidstrap.Utility.LinuxRuntimeChoice.UsesMocktail(mode)
+                ? Strings.Menu_Mocktail_Title
+                : Voidstrap.Utility.LinuxRuntimeChoice.UsesRosemary(mode)
+                    ? "Rosemary"
+                    : studio ? "Vinegar" : "Sober";
+            content = string.Format(installed ? Strings.Menu_SaveAndLaunchRuntime : Strings.Menu_InstallRuntime, runtime);
         }
         else
         {
-            bool studio = base.DataContext is MainWindowViewModel mainWindowViewModel && mainWindowViewModel.SelectedLaunchModeIndex == 1;
-            bool installed = IsLaunchTargetInstalled(studio);
-            if (Voidstrap.Utility.Platform.UsesLinuxHost)
-            {
-                Voidstrap.Enums.LaunchMode mode = studio ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player;
-                string runtime = Voidstrap.Utility.LinuxRuntimeChoice.UsesMocktail(mode)
-                    ? Strings.Menu_Mocktail_Title
-                    : Voidstrap.Utility.LinuxRuntimeChoice.UsesRosemary(mode)
-                        ? "Rosemary"
-                        : studio ? "Vinegar" : "Sober";
-                content = string.Format(installed ? Strings.Menu_SaveAndLaunchRuntime : Strings.Menu_InstallRuntime, runtime);
-            }
-            else
-            {
-                content = (
-                    studio ? (installed ? Strings.Menu_SaveAndLaunchStudio : Strings.Menu_InstallStudio) : (installed ? Strings.Menu_SaveAndLaunch : Strings.Common_Navigation_Install)
-                );
-            }
+            content = (
+                studio ? (installed ? Strings.Menu_SaveAndLaunchStudio : Strings.Menu_InstallStudio) : (installed ? Strings.Menu_SaveAndLaunch : Strings.Common_Navigation_Install)
+            );
         }
         if (!object.Equals(LaunchActionText.Text, content))
         {
@@ -8622,12 +8611,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
 
         DownloadsViewModel downloads = DownloadsViewModel.Shared;
-        if (Voidstrap.Utility.Platform.IsWindows && downloads.ClientItems.Count == 0)
-            downloads.RefreshClassic();
 
         List<object> entries = !Voidstrap.Utility.Platform.IsWindows
             ? [.. downloads.Items]
-            : [.. downloads.Items, .. (downloads.Vr != null ? new object[] { downloads.Vr } : []), .. downloads.ClientItems.Where(client => client.IsInstalled)];
+            : [.. downloads.Items, .. (downloads.Vr != null ? new object[] { downloads.Vr } : [])];
         if (LaunchTargetList.ItemsSource is not IList<object> shown || !shown.SequenceEqual(entries))
             LaunchTargetList.ItemsSource = entries;
         object? current = null;
@@ -8636,10 +8623,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             string code = vm.SelectedLaunchClient;
             if (downloads.Vr != null && string.Equals(code, App.SteamVrLaunchClientCode, StringComparison.Ordinal))
                 current = downloads.Vr;
-            else if (!string.IsNullOrEmpty(code))
-                current = entries.OfType<DownloadsViewModel.ClientItem>().FirstOrDefault(client =>
-                    string.Equals(client.Code, code, StringComparison.OrdinalIgnoreCase)
-                );
             Voidstrap.Enums.LaunchMode mode =
                 vm.SelectedLaunchModeIndex == 1 ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player;
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
@@ -8664,11 +8647,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         foreach (DownloadsViewModel.DownloadItem download in downloads.Items)
             download.RefreshInstallState();
         downloads.Vr?.RefreshInstallState();
-        if (Voidstrap.Utility.Platform.IsWindows)
-        {
-            foreach (DownloadsViewModel.ClientItem client in downloads.ClientItems)
-                client.RefreshInstallState();
-        }
         PopulateLaunchTargets();
     }
 
@@ -8737,13 +8715,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         if (_isClosed)
             return;
-        if (item is DownloadsViewModel.ClientItem { IsInstalled: false } classic
-            && DataContext is MainWindowViewModel viewModel
-            && string.Equals(viewModel.SelectedLaunchClient, classic.Code, StringComparison.OrdinalIgnoreCase))
-        {
-            viewModel.SelectedLaunchClient = "";
-            viewModel.SelectedLaunchModeIndex = 0;
-        }
         RefreshLaunchTargetStates();
         UpdateButtonContent();
     }
@@ -8754,9 +8725,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             switch (item)
             {
-                case DownloadsViewModel.ClientItem client:
-                    mainWindowViewModel.SelectedLaunchClient = client.Code;
-                    break;
                 case DownloadsViewModel.VrItem:
                     mainWindowViewModel.SelectedLaunchClient = App.SteamVrLaunchClientCode;
                     mainWindowViewModel.SelectedLaunchModeIndex = 0;

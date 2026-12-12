@@ -5085,12 +5085,6 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>கோப்புறையை நிறுவவும்</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>கிளாசிக் வாடிக்கையாளர்கள்</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>வரைபடம்</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>அதன் விவரங்களைக் காண இடதுபுறத்தில் நிறுவலைத் தேர்ந்தெடுக்கவும்.</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox சாளரத்தில் உள்நுழையவும் அல்லது பதிவு செய்யவும். நீங்கள் உள்நுழைந்தவுடன் Voidstrap கணக்கைச் சேமிக்கிறது.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>வரைபடங்கள் எதுவும் நிறுவப்படவில்லை</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>விசையை அழுத்தவும், Esc ரத்துசெய்யும்</value>
   </data>
@@ -8427,9 +8418,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>பொருந்தும்</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>கிளாசிக் கிளையன்ட்கள்</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>இரண்டு மோட்கள் ஒரே கோப்பை மாற்றும்போது பட்டியலில் மேலே உள்ளது பயன்படும்.</value>
   </data>
@@ -9218,18 +9206,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>கட்டுப்படுத்தி அதிர்வு மற்றும் தகவமைப்பு தூண்டுதல்களை உள்ளமைக்கவும்.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>இந்த கிளாசிக் Roblox கிளையண்டிற்கு Microsoft Visual C++ 2005 Redistributable (x86) தேவை. தொடர Microsoft இலிருந்து இதை நிறுவவா?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) ஐப் பதிவிறக்குகிறது</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) ஐ நிறுவுகிறது</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows இந்த கிளாசிக் கிளையண்டை ஏற்ற முடியவில்லை. Microsoft இலிருந்து Microsoft Visual C++ 2005 Redistributable (x86) ஐ நிறுவவும் அல்லது சரிசெய்யவும், பிறகு மீண்டும் முயற்சிக்கவும்.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>இந்த விளையாட்டில் சேர விரும்புகிறீர்கள் என்பதில் உறுதியாக இருக்கிறீர்களா?</value>
   </data>
@@ -9852,9 +9828,6 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>எல்லாம்</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>கிளாசிக்</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>நேரியல்</value>

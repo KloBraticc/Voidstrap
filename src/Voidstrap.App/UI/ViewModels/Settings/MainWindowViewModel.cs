@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
@@ -14,9 +12,6 @@ using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Enums;
 using Voidstrap.Models.SettingTasks.Base;
 using Voidstrap.Resources;
-using Voidstrap.UI.Elements.About;
-using Voidstrap.UI.Elements.Settings;
-using Voidstrap.Utility;
 
 namespace Voidstrap.UI.ViewModels.Settings;
 
@@ -150,14 +145,6 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
             string code = SelectedLaunchClient;
             if (IsSteamVrSelection(code))
                 return Strings.Vr_Title;
-            if (IsClassicSelection(code))
-            {
-                var config = ClassicClients.IsClientInstalled(code) ? ClassicClients.GetInstalledConfig(code) : null;
-                if (config != null && !string.IsNullOrWhiteSpace(config.Name))
-                    return config.Name;
-                string? catalogName = ClassicClients.Catalog.FirstOrDefault(entry => string.Equals(entry.Code, code, StringComparison.OrdinalIgnoreCase))?.Name;
-                return string.IsNullOrWhiteSpace(catalogName) ? code : catalogName;
-            }
             if (SelectedLaunchModeIndex != 1)
             {
                 return "Roblox";
@@ -277,11 +264,6 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
         }
         if (!studio)
             Voidstrap.Integrations.SteamVr.RestoreDesktop();
-        if (IsClassicSelection(code))
-        {
-            LaunchClassicClient(code, studio);
-            return;
-        }
         LaunchHandler.LaunchRoblox(studio ? LaunchMode.Studio : LaunchMode.Player);
     }
 
@@ -307,139 +289,6 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
         if (!Voidstrap.Integrations.SteamVr.PrepareLaunch(install))
             App.Logger.WriteLine(LOG_IDENT, "Continuing without starting SteamVR first");
         LaunchHandler.LaunchRoblox(LaunchMode.Player);
-    }
-
-    private static bool IsClassicSelection(string code)
-    {
-        return Voidstrap.Utility.Platform.IsWindows && ClassicClients.IsSupportedClientCode(code);
-    }
-
-    private static void StopVoidstrapRpcForClassic()
-    {
-        try
-        {
-            if (Application.Current == null)
-            {
-                return;
-            }
-            foreach (Window window in Application.Current.Windows)
-            {
-                if (window is Voidstrap.UI.Elements.Settings.MainWindow mainWindow)
-                {
-                    mainWindow.ToggleDiscordRPC(false);
-                    App.Logger.WriteLine("MainWindowViewModel", "Voidstrap RPC stopped because a classic Roblox client is launching.");
-                    break;
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("MainWindowViewModel", "Failed to stop Voidstrap RPC for classic launch: " + ex.Message);
-        }
-    }
-
-    private static void LaunchClassicClient(string code, bool studio)
-    {
-        const string LOG_IDENT = "MainWindowViewModel::LaunchClassicClient";
-
-        StopVoidstrapRpcForClassic();
-        IBootstrapperDialog dialog = App.Settings.Prop.BootstrapperStyle.GetNew();
-        dialog.CancelEnabled = true;
-        dialog.ProgressStyle = System.Windows.Forms.ProgressBarStyle.Marquee;
-        dialog.Message = Strings.Ui_StartingVoidstrap;
-
-        var launchCts = new CancellationTokenSource();
-        int cancelled = 0;
-        dialog.CancelCallback = delegate
-        {
-            if (System.Threading.Interlocked.Exchange(ref cancelled, 1) != 0)
-                return;
-            try { launchCts.Cancel(); } catch { }
-            Task.Run(delegate
-            {
-                try { ClassicClients.ShutdownAll(); }
-                catch (Exception ex) { App.Logger.WriteException(LOG_IDENT, ex); }
-            });
-        };
-
-        Task.Run(async delegate
-        {
-            try
-            {
-                void Status(string message) => dialog.Message = message;
-
-                using (var cts = CancellationTokenSource.CreateLinkedTokenSource(launchCts.Token))
-                {
-                    cts.CancelAfter(TimeSpan.FromMinutes(10));
-                    await ClassicClients.UpdateEverythingAsync(code, Status, delegate (double percent, string message)
-                    {
-                        dialog.ProgressStyle = System.Windows.Forms.ProgressBarStyle.Continuous;
-                        dialog.ProgressMaximum = 100;
-                        dialog.Message = message;
-                        dialog.ProgressValue = (int)percent;
-                    }, cts.Token).ConfigureAwait(false);
-                }
-
-                if (launchCts.IsCancellationRequested)
-                    return;
-
-                dialog.ProgressStyle = System.Windows.Forms.ProgressBarStyle.Marquee;
-                if (studio)
-                {
-                    var config = ClassicClients.GetInstalledConfig(code);
-                    if (config == null || !ClassicClients.HasStudio(config))
-                        throw new InvalidOperationException("The selected ORC client does not include Studio.");
-                    Status("Starting ORC Studio");
-                    Process? studioProcess = await ClassicClients.LaunchAsync(
-                        code, ClientLaunchType.Studio, status: Status, token: launchCts.Token
-                    ).ConfigureAwait(false);
-                    if (studioProcess == null)
-                        throw new InvalidOperationException("ORC Studio could not be started.");
-                    await Task.Delay(2000, launchCts.Token).ConfigureAwait(false);
-                    if (studioProcess.HasExited)
-                    {
-                        studioProcess.Dispose();
-                        throw new InvalidOperationException("ORC Studio closed during startup.");
-                    }
-                    return;
-                }
-
-                var maps = ClassicClients.ListMaps();
-                string map = App.Settings.Prop.ClassicSelectedMap ?? "";
-                if (string.IsNullOrEmpty(map) || !maps.Contains(map))
-                {
-                    map = maps.FirstOrDefault() ?? "";
-                }
-
-                await ClassicClients.PlaySoloAsync(code, map, Status, launchCts.Token).ConfigureAwait(false);
-
-                if (launchCts.IsCancellationRequested)
-                    ClassicClients.ShutdownAll();
-            }
-            catch (OperationCanceledException ex) when (launchCts.IsCancellationRequested || ex.CancellationToken == launchCts.Token)
-            {
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException(LOG_IDENT, ex);
-                Frontend.ShowMessageBox($"Could not launch {code}: {ex.Message}", MessageBoxImage.Error);
-            }
-        }).ContinueWith(delegate
-        {
-            if (cancelled == 0)
-                dialog.CloseBootstrapper();
-            launchCts.Dispose();
-        });
-
-        dialog.ShowBootstrapper();
-
-        try
-        {
-            Voidstrap.Utility.ClassicIntegrations.HideVoidstrap();
-        }
-        catch
-        {
-        }
     }
 
     protected new bool SetProperty<T>(ref T field, T newValue, [CallerMemberName] string? propertyName = null)

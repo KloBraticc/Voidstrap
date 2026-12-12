@@ -5259,12 +5259,6 @@ Bạn muốn làm gì?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Thư mục cài đặt</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Máy khách cổ điển</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Bản đồ</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Chọn một bản cài bên trái để xem chi tiết.</value>
   </data>
@@ -7417,9 +7411,6 @@ Hãy gửi tệp đó cho người đang giúp bạn. Các thông tin cá nhân 
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Đăng nhập hoặc đăng ký trong cửa sổ Roblox. Voidstrap sẽ lưu tài khoản ngay khi bạn đăng nhập.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Chưa cài đặt bản đồ nào</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Nhấn một phím, Esc để hủy</value>
   </data>
@@ -8733,9 +8724,6 @@ Cho phép?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Áp dụng cho</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Ứng dụng cổ điển</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Khi hai mod thay cùng một tệp, mod ở cao hơn trong danh sách sẽ được dùng.</value>
   </data>
@@ -9524,18 +9512,6 @@ Cài đặt SteamVR ngay bây giờ?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Định cấu hình độ rung của bộ điều khiển và kích hoạt thích ứng.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Máy khách Roblox cổ điển này cần Microsoft Visual C++ 2005 Redistributable (x86). Cài đặt nó từ Microsoft để tiếp tục?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Đang tải xuống Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Cài đặt Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows không thể tải ứng dụng khách cổ điển này. Hãy cài đặt hoặc sửa chữa Microsoft Visual C++ 2005 Redistributable (x86) từ Microsoft, sau đó thử lại.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Bạn có chắc muốn tham gia trò chơi này không?</value>
   </data>
@@ -10158,9 +10134,6 @@ Hãy chọn một thư mục khác và thử lại.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Mọi thứ</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Cổ điển</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>tuyến tính</value>

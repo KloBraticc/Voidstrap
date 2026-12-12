@@ -5085,12 +5085,6 @@ Urashaka gukora iki?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Shyiramo ububiko</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Abakiriya ba kera</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Ikarita</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Tora igikoresho ibumoso kugirango ubone ibisobanuro byacyo.</value>
   </data>
@@ -7111,9 +7105,6 @@ Ohereza iyo dosiye kubantu bose bagufasha. Amakuru yihariye nkumukoresha wa muda
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Injira cyangwa wiyandikishe mu idirishya rya Roblox. Voidstrap ibika konte ukimara kwinjira.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Nta makarita yashyizweho</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Kanda urufunguzo, Esc irahagarika</value>
   </data>
@@ -8428,9 +8419,6 @@ Emera?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Bireba</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Abakiriya ba kera</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Iyo mods ebyiri zisimbuje dosiye imwe, ikoreshwa ni iri hejuru ku rutonde.</value>
   </data>
@@ -9219,18 +9207,6 @@ Shyiramo SteamVR ubungubu?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Kugena ibiyobora bigenzura no guhuza n&#x27;imiterere.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Iyi porogaramu ya kera ya Roblox ikeneye Microsoft Visual C++ 2005 Redistributable (x86). Ushaka kuyishyiraho uyikuye ku rubuga rwa Microsoft kugira ngo ukomeze?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Irimo gukuramo Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Irimo gushyiraho Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows ntiyashoboye gufungura iyi porogaramu ya kera. Shyiraho cyangwa usane Microsoft Visual C++ 2005 Redistributable (x86) uyikuye ku rubuga rwa Microsoft, wongere ugerageze.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Urizeye neza ko ushaka kwinjira muri uyu mukino?</value>
   </data>
@@ -9853,9 +9829,6 @@ Toranya ubundi bubiko hanyuma ugerageze.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Byose</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Ibisanzwe</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Umurongo</value>

@@ -5289,12 +5289,6 @@ Ką norėtumėte daryti?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Diegimo aplankas</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klasikiniai klientai</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Žemėlapis</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Pasirinkite diegimą kairėje, kad pamatytumėte išsamią informaciją.</value>
   </data>
@@ -7417,9 +7411,6 @@ Nusiųskite šį failą tam, kas jums padeda. Asmeniniai duomenys, pavyzdžiui, 
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Prisijunkite arba užsiregistruokite Roblox lange. Voidstrap išsaugos paskyrą, kai tik prisijungsite.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Neįdiegta jokių žemėlapių</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Paspauskite klavišą, Esc atšaukia</value>
   </data>
@@ -8734,9 +8725,6 @@ Leisti?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Taikoma</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klasikiniai klientai</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Kai du modai pakeičia tą patį failą, naudojamas aukščiau sąraše esantis.</value>
   </data>
@@ -9525,18 +9513,6 @@ Veikimo laikas: {1}
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Konfigūruokite valdiklio vibraciją ir prisitaikančius paleidiklius.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Šiam klasikiniam Roblox klientui reikalingas Microsoft Visual C++ 2005 Redistributable (x86). Norėdami tęsti, įdiegti jį iš Microsoft?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Atsisiunčiamas Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) įdiegimas</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows nepavyko įkelti šio klasikinio kliento. Įdiekite arba pataisykite Microsoft Visual C++ 2005 Redistributable (x86) iš Microsoft, tada bandykite dar kartą.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Ar tikrai norite prisijungti prie šio žaidimo?</value>
   </data>
@@ -10159,9 +10135,6 @@ Pasirinkite kitą aplanką ir bandykite dar kartą.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Viskas</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klasika</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Linijinis</value>

@@ -5085,12 +5085,6 @@ Roblox sa stiahne, keď ho prvýkrát spustíte cez Voidstrap. Pred spustením m
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Inštalačný priečinok</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klasickí klienti</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Mapa</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Vyberte inštaláciu vľavo a pozrite si jej podrobnosti.</value>
   </data>
@@ -7111,9 +7105,6 @@ Pošlite tento súbor tomu, kto vám pomáha. Osobné údaje, ako je používate
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Prihláste sa alebo sa zaregistrujte v okne Roblox. Voidstrap uloží účet hneď, ako sa prihlásite.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Nie sú nainštalované žiadne mapy</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Stlačte kláves, Esc zruší</value>
   </data>
@@ -8428,9 +8419,6 @@ Povoliť?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Platí pre</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klasických klientov</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Keď dva mody nahrádzajú rovnaký súbor, použije sa ten vyššie v zozname.</value>
   </data>
@@ -9219,18 +9207,6 @@ Nainštalovať SteamVR teraz?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Nakonfigurujte vibrácie ovládača a adaptívne spúšťače.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Tento klasický klient Roblox potrebuje Microsoft Visual C++ 2005 Redistributable (x86). Nainštalovať ho z Microsoft, aby ste mohli pokračovať?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Sťahovanie Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Inštalácia Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows nedokázal načítať tohto klasického klienta. Nainštalujte alebo opravte Microsoft Visual C++ 2005 Redistributable (x86) z Microsoft a skúste to znova.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Naozaj sa chcete pripojiť k tejto hre?</value>
   </data>
@@ -9853,9 +9829,6 @@ Vyberte iný priečinok a skúste to znova.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Všetko</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>klasické</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Lineárne</value>

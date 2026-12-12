@@ -5085,12 +5085,6 @@ Nima qilishni xohlaysiz?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Jildni o'rnatish</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klassik mijozlar</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Xarita</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Tafsilotlarini ko'rish uchun chap tomonda o'rnatishni tanlang.</value>
   </data>
@@ -7111,9 +7105,6 @@ O'sha faylni sizga yordam berayotganlarga yuboring. Undan kompyuteringizning foy
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox oynasida tizimga kiring yoki ro'yxatdan o'ting. Voidstrap tizimga kirganingizdan so'ng hisobni saqlaydi.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Hech qanday xarita oʻrnatilmagan</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Tugmachani bosing, Esc bekor qiladi</value>
   </data>
@@ -8427,9 +8418,6 @@ Ruxsat berasizmi?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Qo‘llaniladi</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klassik mijozlar</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Ikki mod bir faylni almashtirsa, ro‘yxatda yuqoridagisi ishlatiladi.</value>
   </data>
@@ -9218,18 +9206,6 @@ SteamVR hozir o'rnatilsinmi?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Tekshirish moslamasining tebranishini va moslashuvchi triggerlarni sozlang.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Bu klassik Roblox mijozga Microsoft Visual C++ 2005 Redistributable (x86) kerak. Davom etish uchun uni Microsoft dan oʻrnatasizmi?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) yuklab olinmoqda</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) o'rnatilmoqda</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows bu klassik mijozni yuklay olmadi. Microsoft-dan Microsoft Visual C++ 2005 Redistributable (x86)-ni o'rnating yoki ta'mirlang, keyin qayta urinib ko'ring.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Bu o‘yinga qo‘shilishni xohlayotganingizga ishonchingiz komilmi?</value>
   </data>
@@ -9854,9 +9830,6 @@ Boshqa jildni tanlang va qaytadan urining.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Hamma narsa</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klassik</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Chiziqli</value>

@@ -5085,12 +5085,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Papka guruň</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klassiki müşderiler</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Karta</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Jikme-jikliklerini görmek üçin çep tarapdan gurnama saýlaň.</value>
   </data>
@@ -7111,9 +7105,6 @@ roralňyşlyk: {0}</value>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox penjiresine giriň ýa-da hasaba alyň. Voidstrap hasabyňyza giren badyňyza ýazdyrýar.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Kartalar gurulmady</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Esc düwmesini basyň</value>
   </data>
@@ -8427,9 +8418,6 @@ Rugsat beriň?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Degişli</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klassyky müşderiler</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Iki mod şol bir faýly çalyşsa, sanawda ýokardaky ulanylýar.</value>
   </data>
@@ -9218,18 +9206,6 @@ Indi SteamVR guruň?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Dolandyryjy titremäni we uýgunlaşdyrylan triggerleri sazlaň.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Bu klassik Roblox müşderä Microsoft Visual C++ 2005 Redistributable (x86) gerek. Dowam etmek üçin Microsoft-dan guruň?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) ýüklemek</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) gurmak</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows bu klassiki müşderini ýükläp bilmedi. Microsoft-dan Microsoft Visual C++ 2005 Redistributable (x86) guruň ýa-da bejeriň, soňra gaýtadan synanyşyň.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Bu oýna goşulmak isleýändigiňize ynamyňyz barmy?</value>
   </data>
@@ -9852,9 +9828,6 @@ Başga bukjany saýlaň we gaýtadan synanyşyň.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Hemme zat</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klassiki</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Çyzykly</value>

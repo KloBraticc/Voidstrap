@@ -5085,12 +5085,6 @@ Roblox ຈະຖືກດາວໂຫຼດເມື່ອທ່ານເປີ�
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ຕິດຕັ້ງໂຟນເດີ</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>ລູກຄ້າຄລາສສິກ</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>ແຜນທີ່</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>ເລືອກການຕິດຕັ້ງຢູ່ເບື້ອງຊ້າຍເພື່ອເບິ່ງລາຍລະອຽດຂອງມັນ.</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap ບໍ່ສາມາດຂຽນໃສ່ໂຟນເດີ desktop �
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>ເຂົ້າສູ່ລະບົບຫຼືລົງທະບຽນຢູ່ໃນປ່ອງຢ້ຽມ Roblox . Voidstrap ບັນທຶກບັນຊີທັນທີທີ່ທ່ານເຂົ້າສູ່ລະບົບ.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>ບໍ່ມີແຜນທີ່ຕິດຕັ້ງ</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>ກົດປຸ່ມ, Esc ຍົກເລີກ</value>
   </data>
@@ -8428,9 +8419,6 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>ໃຊ້ກັບ</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>ໄຄລເອັນຄລາສສິກ</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>ເມື່ອສອງມັອດປ່ຽນໄຟລ໌ດຽວກັນ ຈະໃຊ້ມັອດທີ່ຢູ່ສູງກວ່າໃນລາຍການ.</value>
   </data>
@@ -9219,18 +9207,6 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>ຕັ້ງຄ່າການສັ່ນສະເທືອນຂອງຕົວຄວບຄຸມ ແລະກະຕຸ້ນການປັບຕົວ.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>ລູກຄ້າ Roblox ຄລາສສິກນີ້ຕ້ອງການ Microsoft Visual C++ 2005 Redistributable (x86). ຕິດຕັ້ງມັນຈາກ Microsoft ເພື່ອສືບຕໍ່?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>ດາວໂຫຼດ Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>ຕິດຕັ້ງ Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows ບໍ່ສາມາດໂຫຼດລູກຄ້າຄລາສສິກນີ້ໄດ້. ຕິດຕັ້ງ ຫຼືສ້ອມແປງ Microsoft Visual C++ 2005 Redistributable (x86) ຈາກ Microsoft, ຈາກນັ້ນລອງອີກຄັ້ງ.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>ທ່ານແນ່ໃຈບໍວ່າຕ້ອງການເຂົ້າຮ່ວມເກມນີ້?</value>
   </data>
@@ -9853,9 +9829,6 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>ທຸກຢ່າງ</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>ຄລາສິກ</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>ເສັ້ນ</value>

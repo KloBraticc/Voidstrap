@@ -291,9 +291,7 @@ namespace Voidstrap.UI.ViewModels.Installer
             IEnumerable<object> studios = downloads.Items.Where(download => download.LaunchMode == LaunchMode.Studio);
             if (!Voidstrap.Utility.Platform.IsWindows)
                 return [.. players, .. studios];
-            if (downloads.ClientItems.Count == 0)
-                downloads.RefreshClassic();
-            return [.. players, .. studios, .. (downloads.Vr != null ? new object[] { downloads.Vr } : []), .. downloads.ClientItems.Where(client => client.IsInstalled)];
+            return [.. players, .. studios, .. (downloads.Vr != null ? new object[] { downloads.Vr } : [])];
         }
 
         public object? CurrentTarget()
@@ -302,14 +300,6 @@ namespace Voidstrap.UI.ViewModels.Installer
             string code = SettingsViewModel.StoredLaunchClient;
             if (downloads.Vr != null && string.Equals(code, App.SteamVrLaunchClientCode, StringComparison.Ordinal))
                 return downloads.Vr;
-            if (Voidstrap.Utility.Platform.IsWindows && !string.IsNullOrEmpty(code))
-            {
-                DownloadsViewModel.ClientItem? client = downloads.ClientItems.FirstOrDefault(item =>
-                    item.IsInstalled && string.Equals(item.Code, code, StringComparison.OrdinalIgnoreCase)
-                );
-                if (client != null)
-                    return client;
-            }
             LaunchMode mode = StudioSelected ? LaunchMode.Studio : LaunchMode.Player;
             if (Voidstrap.Utility.Platform.UsesLinuxHost)
             {
@@ -333,7 +323,6 @@ namespace Voidstrap.UI.ViewModels.Installer
             {
                 DownloadsViewModel.DownloadItem download => download.Title,
                 DownloadsViewModel.VrItem vr => vr.Title,
-                DownloadsViewModel.ClientItem client => client.Title,
                 _ => null,
             };
 
@@ -345,7 +334,6 @@ namespace Voidstrap.UI.ViewModels.Installer
             return target switch
             {
                 DownloadsViewModel.VrItem vr => vr.IconImage,
-                DownloadsViewModel.ClientItem client => client.IconImage,
                 _ => null,
             };
         }
@@ -378,10 +366,6 @@ namespace Voidstrap.UI.ViewModels.Installer
             bool accountSwitchingWasSupported = SavedAccounts.SwitchingSupported;
             switch (target)
             {
-                case DownloadsViewModel.ClientItem client:
-                    App.Settings.Prop.LaunchSelectedClient = client.Code;
-                    App.Settings.Prop.LaunchSelectionIndex = 0;
-                    break;
                 case DownloadsViewModel.VrItem:
                     App.Settings.Prop.LaunchSelectedClient = App.SteamVrLaunchClientCode;
                     App.Settings.Prop.LaunchSelectionIndex = 0;

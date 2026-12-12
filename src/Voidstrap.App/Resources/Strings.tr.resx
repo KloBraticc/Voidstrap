@@ -5253,12 +5253,6 @@ Ne yapmak istersiniz?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Kurulum klasörü</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klasik istemciler</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Harita</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Ayrıntılarını görmek için soldan bir kurulum seçin.</value>
   </data>
@@ -7417,9 +7411,6 @@ Bu dosyayı size yardım eden kişiye gönderin. Bilgisayar kullanıcı adınız
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox penceresinde giriş yapın veya kaydolun. Voidstrap, giriş yaptığınız anda hesabı kaydeder.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Yüklü harita yok</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Bir tuşa basın, Esc iptal eder</value>
   </data>
@@ -8733,9 +8724,6 @@ Voidstrap programları, diğer klasörleri ve Roblox oturumunuzu engeller, ancak
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Uygulandığı yer</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klasik istemciler</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>İki mod aynı dosyayı değiştirdiğinde listede daha yukarıdaki kullanılır.</value>
   </data>
@@ -9524,18 +9512,6 @@ SteamVR şimdi kurulsun mu?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Denetleyici titreşimini ve uyarlanabilir tetikleyicileri yapılandırın.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Bu klasik Roblox istemcisinin Microsoft Visual C++ 2005 Redistributable (x86)'a ihtiyacı var. Devam etmek için Microsoft'dan yüklensin mi?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86)'u indirme</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86)'u yükleme</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows bu klasik istemciyi yükleyemedi. Microsoft'dan Microsoft Visual C++ 2005 Redistributable (x86)'u kurun veya onarın, ardından tekrar deneyin.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Bu oyuna katılmak istediğinizden emin misiniz?</value>
   </data>
@@ -10158,9 +10134,6 @@ Farklı bir klasör seçip tekrar deneyin.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Her şey</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klasik</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Doğrusal</value>

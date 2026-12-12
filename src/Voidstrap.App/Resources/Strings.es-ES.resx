@@ -5247,12 +5247,6 @@ Roblox se descargará cuando lo inicies por primera vez a través de Voidstrap. 
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Carpeta de instalación</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Clientes clásicos</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Mapa</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Elige una instalación a la izquierda para ver sus detalles.</value>
   </data>
@@ -7417,9 +7411,6 @@ Envía ese archivo a quien te esté ayudando. Se eliminaron de él los datos per
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Inicia sesión o regístrate en la ventana de Roblox. Voidstrap guarda la cuenta en cuanto inicies sesión.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>No hay mapas instalados</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Pulsa una tecla, Esc cancela</value>
   </data>
@@ -8733,9 +8724,6 @@ Voidstrap bloquea programas, otras carpetas y tu inicio de sesión de Roblox, pe
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Se aplica a</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Clientes clásicos</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Cuando dos mods sustituyen el mismo archivo, se usa el que está más arriba.</value>
   </data>
@@ -9524,18 +9512,6 @@ Jugadores: {2}</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Configure la vibración del controlador y los disparadores adaptativos.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Este cliente clásico de Roblox necesita el Microsoft Visual C++ 2005 Redistributable (x86). ¿Quieres instalarlo desde el sitio web de Microsoft para continuar?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Descargando el Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Instalando el Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows no ha podido cargar este cliente clásico. Instala o repara el Microsoft Visual C++ 2005 Redistributable (x86) desde el sitio web de Microsoft y vuelve a intentarlo.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>¿Seguro que quieres unirte a esta partida?</value>
   </data>
@@ -10158,9 +10134,6 @@ Elija una carpeta diferente e inténtelo de nuevo.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Todo</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Clásico</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Lineal</value>

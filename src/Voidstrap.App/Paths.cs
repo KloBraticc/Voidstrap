@@ -222,8 +222,6 @@ internal static class Paths
 
     public static string Plugins { get; private set; } = "";
 
-    public static string RobloxClients { get; private set; } = "";
-
     public static string WebViewData { get; private set; } = "";
 
     private static string _robloxLogs = "";
@@ -290,8 +288,6 @@ internal static class Paths
 
     public static string AssetCache { get; private set; } = "";
 
-    public static string ClientImageCache { get; private set; } = "";
-
     public static string SkyboxPack { get; private set; } = "";
 
     public static string CustomSkybox { get; private set; } = "";
@@ -353,7 +349,6 @@ internal static class Paths
         Versions = Path.Combine(RobloxBase, "RblxVersions");
         Mods = Path.Combine(Base, "VoidstrapMods");
         Plugins = Path.Combine(Base, "AppMods");
-        RobloxClients = Path.Combine(offloadRoot, "RobloxClients");
         WebViewData = Path.Combine(LocalAppData, "Voidstrap", "WebView2");
         RobloxLogs = Path.Combine(LocalAppData, "Roblox", "logs");
         InitializeDerivedPaths();
@@ -389,7 +384,6 @@ internal static class Paths
         Versions = Path.Combine(RobloxBase, "RblxVersions");
         Mods = Path.Combine(Data, "VoidstrapMods");
         Plugins = Path.Combine(Data, "AppMods");
-        RobloxClients = Path.Combine(Data, "RobloxClients");
         WebViewData = Path.Combine(Cache, "WebView");
         string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         RobloxLogs =
@@ -422,7 +416,6 @@ internal static class Paths
         NipProfiles = Path.Combine(Data, "NipProfiles");
         Mobile = Path.Combine(Data, "Mobile");
         AssetCache = Path.Combine(Cache, "Assets");
-        ClientImageCache = Path.Combine(Cache, "ClientImages");
         Library = ResolveLibraryRoot();
         ServerHistory = Path.Combine(Library, "ServerHistory.json");
         PlayTimeStore = Path.Combine(Library, "PlayTimeStore.json");
@@ -889,7 +882,6 @@ internal static class Paths
             Plugins,
             Path.Combine(basePath, "AppModData"),
             Path.Combine(basePath, "ModWeb"),
-            RobloxClients,
             WebViewData,
             Temp,
         ];

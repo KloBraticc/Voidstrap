@@ -1144,7 +1144,7 @@ public partial class App : Application
         }
         bool deferSettingsCleanup = OperatingSystem.IsWindows()
             && (LaunchSettings.RobloxLaunchMode == LaunchMode.Player || LaunchSettings.MenuFlag.Active);
-        if (!LaunchSettings.WatcherFlag.Active && !headlessLaunch && !LaunchSettings.OrcRedirectFlag.Active && !deferSettingsCleanup)
+        if (!LaunchSettings.WatcherFlag.Active && !headlessLaunch && !deferSettingsCleanup)
         {
             LaunchHandler.CloseOtherInstances();
         }
@@ -1767,6 +1767,8 @@ public partial class App : Application
         TryStartup("Controller service", UI.ControllerService.Initialize);
         InstallEnabledOverlays();
         TryStartup("Roblox telemetry restore", () => Task.Run(Voidstrap.Integrations.TelemetryBlockCleanup.RunAtStartup));
+        TryStartup("Classic client redirect cleanup", () => Task.Run(Voidstrap.Integrations.OrcHostsCleanup.RunAtStartup));
+        TryStartup("Old Roblox client cleanup", () => Task.Run(Voidstrap.Utility.LegacyClientCleanup.RemoveOldClients));
         if (Voidstrap.Utility.Platform.SupportsAudioDucking)
         {
             TryStartup("Audio ducking", Voidstrap.Integrations.AudioDucker.ApplyFromSettings);
@@ -1786,26 +1788,6 @@ public partial class App : Application
             if (!Voidstrap.Utility.Platform.UsesLinuxHost)
             {
                 _ = Voidstrap.Utility.SavedAccounts.EnsureCurrentAccountSavedAsync(_lifetimeCancellation.SafeToken());
-                TryStartup(
-                    "ORC updater",
-                    () =>
-                        _ = Task.Run(
-                            async delegate
-                            {
-                                Voidstrap.Integrations.ClassicHostRedirect.CleanStaleRedirect();
-                                try
-                                {
-                                    await Voidstrap
-                                        .Utility.ClassicClients.AutoUpdateAllAsync(_lifetimeCancellation.SafeToken())
-                                        .ConfigureAwait(false);
-                                }
-                                catch (Exception ex)
-                                {
-                                    Logger?.WriteLine("App::OrcAutoUpdate", "Auto update failed: " + ex.Message);
-                                }
-                            }
-                        )
-                );
                 _ = CleanupTempAsync(_lifetimeCancellation.SafeToken());
             }
             if (
@@ -1878,28 +1860,12 @@ public partial class App : Application
             _ = Voidstrap.Utility.SavedAccounts.EnsureCurrentAccountSavedAsync(token);
             _ = CleanupTempAsync(token);
             _ = Task.Run(() => _ = Voidstrap.Utility.GpuInventory.HasNvidia, token);
-            _ = RunLinuxOrcUpdaterAsync(token);
             Voidstrap.Utility.LinuxRuntimeChoice.PrefetchRosemary();
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
             Logger.WriteLine("App::LinuxDeferredServices", "Background startup work failed: " + ex.Message);
-        }
-    }
-
-    private static async Task RunLinuxOrcUpdaterAsync(CancellationToken token)
-    {
-        try
-        {
-            await Task.Delay(3000, token).ConfigureAwait(false);
-            await Task.Run(Voidstrap.Integrations.ClassicHostRedirect.CleanStaleRedirect, token).ConfigureAwait(false);
-            await Voidstrap.Utility.ClassicClients.AutoUpdateAllAsync(token).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
-        catch (Exception ex)
-        {
-            Logger.WriteLine("App::OrcAutoUpdate", "Auto update failed: " + ex.Message);
         }
     }
 
@@ -2559,8 +2525,6 @@ public partial class App : Application
         TryShutdown(Voidstrap.Utility.MemoryManager.Shutdown);
         TryShutdown(Voidstrap.Utility.LinuxStartup.Shutdown);
         TryShutdown(Voidstrap.UI.ControllerService.Shutdown);
-        TryShutdown(Voidstrap.Utility.ClassicIntegrations.Stop);
-        TryShutdown(Voidstrap.Integrations.ClassicHostRedirect.RemoveIfStale);
         TryShutdown(Voidstrap.Integrations.RiShade.RiShadeManager.Shutdown);
         TryShutdown(Voidstrap.Integrations.AntiAliasing.AntiAliasingManager.Shutdown);
         TryShutdown(Voidstrap.Integrations.FrameGeneration.FrameGenManager.Shutdown);

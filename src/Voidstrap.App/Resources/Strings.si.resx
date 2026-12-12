@@ -5085,12 +5085,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ෆෝල්ඩරය ස්ථාපනය කරන්න</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>සම්භාව්ය ගනුදෙනුකරුවන්</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>සිතියම</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>එහි විස්තර බැලීමට වම් පසින් ස්ථාපනයක් තෝරන්න.</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox කවුළුව තුළ පුරනය වන්න හෝ ලියාපදිංචි වන්න. Voidstrap ඔබ පුරනය වූ වහාම ගිණුම සුරකියි.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>සිතියම් ස්ථාපනය කර නැත</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>යතුරක් ඔබන්න, Esc අවලංගු වේ</value>
   </data>
@@ -8428,9 +8419,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>අදාළ වේ</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>සම්භාව්‍ය සේවාලාභීන්</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>මොඩ් දෙකක් එකම ගොනුව ප්‍රතිස්ථාපනය කළ විට ලැයිස්තුවේ ඉහළ එක භාවිත වේ.</value>
   </data>
@@ -9219,18 +9207,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>පාලක කම්පනය සහ අනුවර්තන ප්‍රේරක වින්‍යාස කරන්න.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>මෙම සම්භාව්ය Roblox සේවාදායකයාට Microsoft Visual C++ 2005 Redistributable (x86) අවශ්යයි. ඉදිරියට යාමට එය Microsoft වෙතින් ස්ථාපනය කරන්නද?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) බාගත කිරීම</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) ස්ථාපනය කිරීම</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows ට මෙම සම්භාව්ය සේවාලාභියා පූරණය කළ නොහැකි විය. Microsoft වෙතින් Microsoft Visual C++ 2005 Redistributable (x86) ස්ථාපනය කරන්න හෝ අලුත්වැඩියා කරන්න, ඉන්පසු නැවත උත්සාහ කරන්න.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>ඔබට මෙම ක්රීඩාවට එක් වීමට අවශ්ය බව විශ්වාසද?</value>
   </data>
@@ -9853,9 +9829,6 @@ Voidstrap ස්ථාපනය කිරීමට පෙර පුස්තක�
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>හැම දෙයක්ම</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>සම්භාව්ය</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>රේඛීය</value>

@@ -5085,12 +5085,6 @@ Hva vil du gjøre?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Installer mappen</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klassiske kunder</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Kart</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Velg en installasjon til venstre for å se detaljene.</value>
   </data>
@@ -7111,9 +7105,6 @@ Send den filen til den som hjelper deg. Personlige detaljer som datamaskinens br
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Logg på eller registrer deg i Roblox-vinduet. Voidstrap lagrer kontoen så snart du er logget på.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Ingen kart installert</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Trykk på en tast, Esc avbryter</value>
   </data>
@@ -8428,9 +8419,6 @@ Vil du tillate det?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Gjelder for</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klassiske klienter</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Når to mods erstatter samme fil, brukes det som står høyest i listen.</value>
   </data>
@@ -9219,18 +9207,6 @@ Installer SteamVR nå?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Konfigurer kontrollervibrasjon og adaptive triggere.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Denne klassiske Roblox-klienten trenger Microsoft Visual C++ 2005 Redistributable (x86). Installer den fra Microsoft for å fortsette?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Laster ned Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Installerer Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows kunne ikke laste denne klassiske klienten. Installer eller reparer Microsoft Visual C++ 2005 Redistributable (x86) fra Microsoft, og prøv på nytt.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Er du sikker på at du vil bli med i dette spillet?</value>
   </data>
@@ -9853,9 +9829,6 @@ Velg en annen mappe og prøv igjen.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Alt</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klassisk</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Lineær</value>

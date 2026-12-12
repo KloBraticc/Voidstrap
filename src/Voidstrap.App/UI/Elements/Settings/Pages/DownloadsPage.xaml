@@ -169,18 +169,18 @@
                     <Border.InputBindings>
                         <MouseBinding MouseAction="LeftClick" Command="{Binding SelectCommand}" />
                     </Border.InputBindings>
-                    <Border.Background>
-                        <ImageBrush ImageSource="{Binding IconImage}" Stretch="UniformToFill" />
-                    </Border.Background>
-                    <Border CornerRadius="10">
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                <GradientStop Offset="0.35" Color="#00000000" />
-                                <GradientStop Offset="1" Color="#C8000000" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <TextBlock Margin="18,0,18,16" VerticalAlignment="Bottom" Text="{Binding Title}" FontSize="22" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" />
-                    </Border>
+                    <Grid util:RoundedClip.Radius="12">
+                        <Image Source="{Binding IconImage}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <Border CornerRadius="10">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Offset="0.35" Color="#00000000" />
+                                    <GradientStop Offset="1" Color="#C8000000" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Margin="18,0,18,16" VerticalAlignment="Bottom" Text="{Binding Title}" FontSize="22" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" />
+                        </Border>
+                    </Grid>
                 </Border>
                 <DataTemplate.Triggers>
                     <DataTrigger Binding="{Binding IsSelected}" Value="True">
@@ -302,8 +302,7 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <RadioButton GroupName="ManagerFilter" Tag="0" Style="{StaticResource ManagerFilterTabStyle}" Content="{resources:Loc Ui_Downloads_Filter_Everything}" Checked="FilterTab_Checked" IsChecked="True" />
                         <RadioButton GroupName="ManagerFilter" Tag="1" Style="{StaticResource ManagerFilterTabStyle}" Content="Roblox" Checked="FilterTab_Checked" />
-                        <RadioButton GroupName="ManagerFilter" Tag="2" Style="{StaticResource ManagerFilterTabStyle}" Content="{resources:Loc Ui_Downloads_Filter_Classic}" Checked="FilterTab_Checked" />
-                        <RadioButton GroupName="ManagerFilter" Tag="3" Style="{StaticResource ManagerFilterTabStyle}" Content="VR" Checked="FilterTab_Checked" Visibility="{Binding HasVr, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        <RadioButton GroupName="ManagerFilter" Tag="2" Style="{StaticResource ManagerFilterTabStyle}" Content="VR" Checked="FilterTab_Checked" Visibility="{Binding HasVr, Converter={StaticResource BooleanToVisibilityConverter}}" />
                     </StackPanel>
                     <controls:SearchFilterBox Grid.Column="1" Width="260" x:Name="SearchBox" TextChanged="SearchBox_TextChanged" PlaceholderText="{resources:Loc Ui_Pages_SearchYourInstalls}" />
                     <ui:Button Grid.Column="2" Height="36" Margin="10,0,0,0" Padding="14,0" Icon="FolderOpen24" Content="{resources:Loc Ui_Pages_InstallFolder}" Appearance="Secondary" Command="{Binding OpenRootCommand}" />
@@ -317,7 +316,7 @@
                         <ItemsControl x:Name="RobloxItems" ItemsSource="{Binding Items}" ItemTemplate="{StaticResource PosterCardTemplate}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <UniformGrid VerticalAlignment="Top" Columns="{Binding ClassicColumns, RelativeSource={RelativeSource AncestorType=pages:DownloadsPage}}" />
+                                    <UniformGrid VerticalAlignment="Top" Columns="{Binding PosterColumns, RelativeSource={RelativeSource AncestorType=pages:DownloadsPage}}" />
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                         </ItemsControl>
@@ -328,34 +327,12 @@
                         <ItemsControl x:Name="VrItemsList" ItemsSource="{Binding VrItems}" ItemTemplate="{StaticResource PosterCardTemplate}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <UniformGrid VerticalAlignment="Top" Columns="{Binding ClassicColumns, RelativeSource={RelativeSource AncestorType=pages:DownloadsPage}}" />
+                                    <UniformGrid VerticalAlignment="Top" Columns="{Binding PosterColumns, RelativeSource={RelativeSource AncestorType=pages:DownloadsPage}}" />
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                         </ItemsControl>
                     </StackPanel>
 
-                    <StackPanel x:Name="ClassicSection">
-                        <Grid Margin="0,6,0,10">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="{resources:Loc Ui_Pages_ClassicClients}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
-                            <TextBlock Grid.Column="1" Text="{resources:Loc Ui_Pages_Map}" FontSize="12" Opacity="0.7" Margin="0,0,8,0" VerticalAlignment="Center" />
-                            <Grid Grid.Column="2" VerticalAlignment="Center">
-                                <ComboBox MinWidth="170" Padding="10,5" ItemsSource="{Binding ClientMaps}" SelectedItem="{Binding SelectedClassicMap, Mode=TwoWay}" IsEnabled="{Binding HasClientMaps}" />
-                                <TextBlock Margin="12,0,32,0" VerticalAlignment="Center" FontSize="13" IsHitTestVisible="False" Foreground="{DynamicResource TextFillColorDisabledBrush}" Text="{resources:Loc Ui_Pages_NoMapsInstalled}" Visibility="{Binding NoClientMapsVisibility}" />
-                            </Grid>
-                        </Grid>
-                        <ItemsControl x:Name="ClassicItems" ItemsSource="{Binding ClientItems}" ItemTemplate="{StaticResource PosterCardTemplate}">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <UniformGrid VerticalAlignment="Top" Columns="{Binding ClassicColumns, RelativeSource={RelativeSource AncestorType=pages:DownloadsPage}}" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                        </ItemsControl>
-                    </StackPanel>
                 </StackPanel>
             </ui:DynamicScrollViewer>
         </Grid>

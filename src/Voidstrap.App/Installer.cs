@@ -597,7 +597,7 @@ internal sealed partial class Installer
         if (!Voidstrap.Utility.Platform.IsWindows)
             return true;
 
-        string[] roots = [Paths.Versions, Paths.RobloxClients, Paths.Roblox, Path.Combine(Paths.Base, "MultiInstance")];
+        string[] roots = [Paths.Versions, Paths.Roblox, Path.Combine(Paths.Base, "MultiInstance")];
         roots = roots.Select(path => Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar).ToArray();
         List<Process> managed = [];
         foreach (Process process in Process.GetProcesses())
@@ -743,7 +743,8 @@ internal sealed partial class Installer
             if (!options.KeepVersions)
             {
                 TrySafe("versions", () => Paths.DeleteOwnedDirectory(Paths.Versions, basePath));
-                TrySafe("Roblox clients", () => Paths.DeleteOwnedDirectory(Paths.RobloxClients, basePath));
+                TrySafe("old Roblox clients", Voidstrap.Utility.LegacyClientCleanup.RemoveOldClients);
+                TrySafe("classic client redirect", Voidstrap.Integrations.OrcHostsCleanup.RemoveWithElevation);
             }
             TrySafe("protocol handlers", RestoreRobloxHandlers);
             TrySafe(
@@ -894,7 +895,7 @@ internal sealed partial class Installer
             {
                 continue;
             }
-            if (options.KeepVersions && IsSameFolder(target, Paths.Versions, Paths.RobloxClients, Paths.Roblox))
+            if (options.KeepVersions && IsSameFolder(target, Paths.Versions, Paths.Roblox))
             {
                 continue;
             }

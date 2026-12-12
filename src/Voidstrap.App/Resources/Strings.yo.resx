@@ -5085,12 +5085,6 @@ Kini iwọ yoo fẹ lati ṣe?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Fi sori ẹrọ folda</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Classic ibara</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Maapu</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Mu fifi sori ẹrọ ni apa osi lati wo awọn alaye rẹ.</value>
   </data>
@@ -7105,9 +7099,6 @@ Fi faili yẹn ranṣẹ si ẹnikẹni ti o n ṣe iranlọwọ fun ọ. Awọn
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Wọle tabi forukọsilẹ ni window Roblox. Voidstrap fi akọọlẹ pamọ ni kete ti o ti wọle.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Ko si awọn maapu ti a fi sori ẹrọ</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Tẹ bọtini kan, Esc fagilee</value>
   </data>
@@ -8421,9 +8412,6 @@ Gba laaye?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>O kan</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Awọn alabara atijọ</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Nigba ti mod meji ba rọpo faili kanna, eyi to ga ju ninu atokọ ni a lo.</value>
   </data>
@@ -9212,18 +9200,6 @@ Fi sori ẹrọ SteamVR bayi?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Ṣe atunto gbigbọn oludari ati awọn okunfa adaṣe.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Onibara Roblox Ayebaye yii nilo Microsoft Visual C++ 2005 Redistributable (x86). Fi sii lati Microsoft lati tẹsiwaju?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Gbigba lati ayelujara Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>fifi sori ẹrọ Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows ko le fifuye yi Ayebaye ni ose. Fi sori ẹrọ tabi tunṣe Microsoft Visual C++ 2005 Redistributable (x86) lati Microsoft, lẹhinna gbiyanju lẹẹkansi.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Ṣé ó dá ọ lójú pé o fẹ́ darapọ̀ mọ́ eré yìí?</value>
   </data>
@@ -9848,9 +9824,6 @@ Mu folda ti o yatọ ki o tun gbiyanju lẹẹkansi.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Ohun gbogbo</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Alailẹgbẹ</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Laini</value>

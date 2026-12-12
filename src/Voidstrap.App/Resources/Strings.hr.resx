@@ -5256,12 +5256,6 @@ Roblox će se preuzeti kada ga prvi put pokreneš putem Voidstrapa. Postavke mo�
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Mapa instalacije</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klasični klijenti</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Karta</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Odaberi instalaciju lijevo za prikaz pojedinosti.</value>
   </data>
@@ -7417,9 +7411,6 @@ Pošalji tu datoteku osobi koja ti pomaže. Osobni podaci poput korisničkog ime
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Prijavi se ili registriraj u prozoru Robloxa. Voidstrap sprema račun čim se prijaviš.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Nema instaliranih mapa</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Pritisni tipku, Esc poništava</value>
   </data>
@@ -8734,9 +8725,6 @@ Dopustiti?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Primjenjuje se na</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klasični klijenti</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Kad dva moda zamijene istu datoteku, koristi se onaj više na popisu.</value>
   </data>
@@ -9525,18 +9513,6 @@ Instalirati SteamVR sada?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Konfigurirajte vibraciju upravljača i prilagodljive okidače.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Ovaj klasični Roblox klijent treba Microsoft Visual C++ 2005 Redistributable (x86). Želite li ga instalirati s Microsoft za nastavak?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Preuzimanje Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Instalacija Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows nije mogao učitati ovog klasičnog klijenta. Instalirajte ili popravite Microsoft Visual C++ 2005 Redistributable (x86) iz Microsoft, a zatim pokušajte ponovno.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Jesi li siguran da se želiš pridružiti ovoj igri?</value>
   </data>
@@ -10159,9 +10135,6 @@ Odaberite drugu mapu i pokušajte ponovno.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Sve</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>klasična</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Linearno</value>

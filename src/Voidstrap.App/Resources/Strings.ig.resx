@@ -5085,12 +5085,6 @@ Kedu ihe ị ga-achọ ime?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Wụnye nchekwa</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Ndị ahịa kpochapụwo</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Maapụ</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Họrọ ihe nwụnye n'aka ekpe ka ịhụ nkọwa ya.</value>
   </data>
@@ -7105,9 +7099,6 @@ Ziga faịlụ ahụ na onye ọ bụla na-enyere gị aka. E wepụrụ nkọwa
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Banye ma ọ bụ debanye aha na windo Roblox. Voidstrap na-echekwa akaụntụ ahụ ozugbo ị banyere.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Enweghị maapụ arụnyere</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Pịa igodo, Esc kagburu</value>
   </data>
@@ -8422,9 +8413,6 @@ kwe ya?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Na-emetụta</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Ndị ahịa ochie</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Mgbe mods abụọ na-anọchi otu faịlụ, a na-eji nke dị elu na ndepụta.</value>
   </data>
@@ -9213,18 +9201,6 @@ Wụnye SteamVR ugbu a?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Hazie ịma jijiji njikwa na ihe mkpalite.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Nke a kpochapụwo Roblox ahịa chọrọ Microsoft Visual C++ 2005 Redistributable (x86). Wụnye ya site na Microsoft ka ọ gaa n'ihu?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Budata Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Wụnye Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows enweghị ike ibu onye ahịa a kpochapụrụ. Wụnye ma ọ bụ rụzie Microsoft Visual C++ 2005 Redistributable (x86) site na Microsoft, wee nwaa ọzọ.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Ị ji n'aka na ị chọrọ isonye n'egwuregwu a?</value>
   </data>
@@ -9847,9 +9823,6 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Ihe niile</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Omuma</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Linear</value>

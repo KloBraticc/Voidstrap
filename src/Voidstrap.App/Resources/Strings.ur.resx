@@ -5085,12 +5085,6 @@ Roblox ڈاؤن لوڈ ہو جائے گا۔ آپ لانچ کرنے سے پہلے
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>فولڈر انسٹال کریں۔</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>کلاسیکی کلائنٹس</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>نقشہ</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>اس کی تفصیلات دیکھنے کے لیے بائیں جانب انسٹال کو منتخب کریں۔</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap ڈیسک ٹاپ فولڈر میں نہیں لکھ سکتا۔</value>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox ونڈو میں سائن ان کریں یا سائن اپ کریں۔ Voidstrap آپ کے سائن ان ہوتے ہی اکاؤنٹ محفوظ کر لیتا ہے۔</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>کوئی نقشہ نصب نہیں ہے۔</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>ایک کلید دبائیں، Esc منسوخ ہو جاتا ہے۔</value>
   </data>
@@ -8427,9 +8418,6 @@ Voidstrap لائبریری کے خلاف ہر فائل کو انسٹال کرن�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>لاگو ہوتا ہے</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>کلاسک کلائنٹس</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>جب دو موڈز ایک ہی فائل بدلیں تو فہرست میں اوپر والا استعمال ہوتا ہے۔</value>
   </data>
@@ -9218,18 +9206,6 @@ SteamVR ابھی انسٹال کریں؟</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>کنٹرولر وائبریشن اور انکولی محرکات کو ترتیب دیں۔</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>اس کلاسک Roblox کلائنٹ کو Microsoft Visual C++ 2005 Redistributable (x86) کی ضرورت ہے۔ جاری رکھنے کے لیے اسے Microsoft سے انسٹال کریں؟</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) ڈاؤن لوڈ ہو رہا ہے۔</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) انسٹال کرنا</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows اس کلاسک کلائنٹ کو لوڈ نہیں کر سکا۔ Microsoft سے Microsoft Visual C++ 2005 Redistributable (x86) انسٹال یا مرمت کریں، پھر دوبارہ کوشش کریں۔</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>کیا آپ کو یقین ہے کہ آپ اس گیم میں شامل ہونا چاہتے ہیں؟</value>
   </data>
@@ -9852,9 +9828,6 @@ SteamVR ابھی انسٹال کریں؟</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>سب کچھ</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>کلاسک</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>لکیری</value>

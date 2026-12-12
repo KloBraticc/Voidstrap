@@ -5085,12 +5085,6 @@ Roblox به ډاونلوډ شي کله چې تاسو د لومړي ځل لپار
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>فولډر نصب کړئ</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>کلاسیک پیرودونکي</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>نقشه</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>د توضیحاتو لیدلو لپاره په ښي خوا کې انسټالټ غوره کړئ.</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>د Roblox کړکۍ کې لاسلیک یا لاسلیک کړئ. Voidstrap د ننوتلو سره سم حساب خوندي کوي.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>هیڅ نقشه نصب نه ده</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>یو کیلي فشار ورکړئ، Esc لغوه کوي</value>
   </data>
@@ -8428,9 +8419,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>پلي کېږي پر</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>کلاسیک پیرودونکي</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>کله چې دوه موډونه یوه دوتنه بدل کړي، په لېست کې پورتنی کارول کېږي.</value>
   </data>
@@ -9219,18 +9207,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>د کنټرولر کمپن او تطابق محرکونه تنظیم کړئ.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>دا کلاسیک Roblox پیرودونکي Microsoft Visual C++ 2005 Redistributable (x86) ته اړتیا لري. د دوام لپاره یې له Microsoft څخه نصب کړئ؟</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) ډاونلوډ کړئ</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>د Microsoft Visual C++ 2005 Redistributable (x86) نصب کول</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows نشي کولی دا کلاسیک پیرودونکي پورته کړي. له Microsoft څخه Microsoft Visual C++ 2005 Redistributable (x86) نصب یا ترمیم کړئ، بیا بیا هڅه وکړئ.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>ایا ډاډه یاست چې غواړئ په دې لوبه کې ګډون وکړئ؟</value>
   </data>
@@ -9853,9 +9829,6 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>هر څه</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>کلاسیک</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>خطي</value>

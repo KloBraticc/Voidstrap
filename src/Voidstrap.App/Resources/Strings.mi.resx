@@ -5084,12 +5084,6 @@ Me aha koe?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Tāuta kōpaki</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Kiritaki tauhira</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Mapi</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Tīpakohia he tāuta i te taha maui kia kite i ona taipitopito.</value>
   </data>
@@ -7110,9 +7104,6 @@ Tukua taua kōnae ki te tangata e awhina ana ia koe. Ko nga taipitopito whaiaro 
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Waitohu, haina ranei ki te matapihi Roblox. Ka tiakina e Voidstrap te kaute ina haina koe.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Karekau he mapi i whakauruhia</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Pēhia te kī, ka whakakorehia e Esc</value>
   </data>
@@ -8427,9 +8418,6 @@ Whakaaetia?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Ka pā ki</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Ngā kiritaki tawhito</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Ina whakakapi ngā mod e rua i te kōnae kotahi, ka whakamahia te mea kei runga ake.</value>
   </data>
@@ -9218,18 +9206,6 @@ Tāuta SteamVR ināianei?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Whirihorahia te wiri kaiwhakahaere me nga keu urutau.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Kei te hiahia tenei kiritaki Roblox matarohia te Microsoft Visual C++ 2005 Redistributable (x86). Tāutahia mai i te Microsoft kia haere tonu?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Tikiake ana i te Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Te whakauru i te Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Kāore i taea e Windows te uta i tēnei kiritaki matarohia. Tāutahia, whakatikahia rānei te Microsoft Visual C++ 2005 Redistributable (x86) mai i te Microsoft, ka ngana anō.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>E tino hiahia ana koe ki te uru atu ki tēnei kēmu?</value>
   </data>
@@ -9852,9 +9828,6 @@ Tīpakohia he kōpaki kē ka ngana anō.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Nga mea katoa</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Tauhira</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Rarangi</value>

@@ -5262,12 +5262,6 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>설치 폴더</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>클래식 클라이언트</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>지도</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>왼쪽에서 설치 항목을 선택하면 세부 정보가 표시됩니다.</value>
   </data>
@@ -7417,9 +7411,6 @@ Voidstrap이 바탕 화면 폴더에 쓸 수 없습니다.</value>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox 창에서 로그인하거나 가입하십시오. 로그인하는 즉시 Voidstrap이 계정을 저장합니다.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>설치된 맵이 없습니다</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>키를 누르십시오. Esc를 누르면 취소됩니다</value>
   </data>
@@ -8734,9 +8725,6 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>적용 대상</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>클래식 클라이언트</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>두 모드가 같은 파일을 교체하면 목록에서 위에 있는 모드가 사용됩니다.</value>
   </data>
@@ -9525,18 +9513,6 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>컨트롤러 진동 및 적응형 트리거를 구성합니다.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>이 클래식 Roblox 클라이언트에는 Microsoft Visual C++ 2005 Redistributable (x86)가 필요합니다. 계속하려면 Microsoft에서 설치하시겠습니까?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) 다운로드</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) 설치</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows 이 클래식 클라이언트를 로드할 수 없습니다. Microsoft에서 Microsoft Visual C++ 2005 Redistributable (x86)를 설치하거나 복구한 후 다시 시도하십시오.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>이 게임에 참가하시겠습니까?</value>
   </data>
@@ -10159,9 +10135,6 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>모든 것</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>권위 있는</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>선의</value>

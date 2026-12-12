@@ -5220,12 +5220,6 @@ Wat wil je doen?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Installatiemap</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klassieke clients</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Kaart</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Kies links een installatie om de details te zien.</value>
   </data>
@@ -7417,9 +7411,6 @@ Stuur dat bestand naar degene die je helpt. Persoonlijke gegevens zoals de gebru
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Log in of registreer je in het Roblox-venster. Voidstrap slaat het account op zodra je bent ingelogd.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Geen kaarten geïnstalleerd</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Druk op een toets, Esc annuleert</value>
   </data>
@@ -8734,9 +8725,6 @@ Toestaan?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Geldt voor</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klassieke clients</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Als twee mods hetzelfde bestand vervangen, wordt de bovenste in de lijst gebruikt.</value>
   </data>
@@ -9525,18 +9513,6 @@ SteamVR nu installeren?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Configureer controllertrilling en adaptieve triggers.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Deze klassieke Roblox-client heeft de Microsoft Visual C++ 2005 Redistributable (x86) nodig. Installeer deze vanaf Microsoft om door te gaan?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Het downloaden van de Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>De Microsoft Visual C++ 2005 Redistributable (x86) installeren</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows kan deze klassieke client niet laden. Installeer of repareer de Microsoft Visual C++ 2005 Redistributable (x86) van Microsoft en probeer het opnieuw.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Weet je zeker dat je aan dit spel wilt meedoen?</value>
   </data>
@@ -10159,9 +10135,6 @@ Kies een andere map en probeer het opnieuw.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Alles</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klassiek</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Lineair</value>

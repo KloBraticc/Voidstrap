@@ -5085,12 +5085,6 @@ U ka rata ho etsa eng?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Kenya sephutheli</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Bareki ba khale</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>'Mapa</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Khetha instola ka ho le letšehali ho bona lintlha tsa eona.</value>
   </data>
@@ -7105,9 +7099,6 @@ Romela faele eo ho mang kapa mang ea u thusang. Lintlha tsa hau joalo ka lebitso
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Kena kapa ingolise ka fensetere ea Roblox. Voidstrap e boloka akhaonto hang ha o kena.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Ha ho limmapa tse kentsoeng</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Tobetsa konopo, Esc e hlakola</value>
   </data>
@@ -8421,9 +8412,6 @@ E lumella?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>E sebetsa ho</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Bareki ba kgale</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Ha di mod tse pedi di nkela faele e le nngwe, ho sebediswa e kaholimo lenaneng.</value>
   </data>
@@ -9212,18 +9200,6 @@ Kenya SteamVR hona joale?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Lokisa ho thothomela ha selaolo le lithapo tse feto-fetohang.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Moreki enoa oa khale oa Roblox o hloka Microsoft Visual C++ 2005 Redistributable (x86). E kenye ho tloha Microsoft ho tsoela pele?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>E khoasolla Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Ho kenya Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows ha e khone ho kenya moreki enoa oa khale. Kenya kapa u lokise Microsoft Visual C++ 2005 Redistributable (x86) ho tloha Microsoft, ebe u leka hape.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Na u tiisitse hore u batla ho kenela papali ee?</value>
   </data>
@@ -9848,9 +9824,6 @@ Khetha sephutheli se seng 'me u leke hape.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Tsohle</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Ea khale</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Linear</value>

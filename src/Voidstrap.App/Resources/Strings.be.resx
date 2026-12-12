@@ -5085,12 +5085,6 @@ Roblox будзе спампаваны пры першым запуску пра
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Усталяваць тэчку</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Класічныя кліенты</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Карта</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Выберыце ўстаноўку злева, каб убачыць падрабязную інфармацыю.</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Увайдзіце або зарэгіструйцеся ў акне Roblox. Voidstrap захоўвае ўліковы запіс, як толькі вы ўвайшлі ў сістэму.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Карты не ўсталяваны</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Націсніце клавішу, Esc адмяняе</value>
   </data>
@@ -8427,9 +8418,6 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Ужываецца да</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Класічныя кліенты</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Калі два моды замяняюць адзін файл, ужываецца той, што вышэй у спісе.</value>
   </data>
@@ -9218,18 +9206,6 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Наладзьце вібрацыю кантролера і адаптыўныя трыгеры.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Гэтаму класічнаму кліенту Roblox патрэбны Microsoft Visual C++ 2005 Redistributable (x86). Усталяваць яго з Microsoft, каб працягнуць?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Спампоўваецца Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Усталёўваецца Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows не можа загрузіць гэты класічны кліент. Усталюйце або адрамантуйце Microsoft Visual C++ 2005 Redistributable (x86) з Microsoft, затым паўтарыце спробу.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Вы ўпэўнены, што хочаце далучыцца да гэтай гульні?</value>
   </data>
@@ -9852,9 +9828,6 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>усё</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Класіка</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Лінейны</value>

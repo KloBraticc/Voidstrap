@@ -5085,12 +5085,6 @@ Roblox вақте ки шумо онро бори аввал тавассутиV
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Папка насб кунед</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Мизоҷони классикӣ</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Харита</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Барои дидани тафсилоти он насбро дар тарафи чап интихоб кунед.</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Дар равзанаи Roblox ворид шавед ё сабти ном кунед. Voidstrap пас аз ворид шудан шумо ҳисобро захира мекунад.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Ягон харита насб карда нашудааст</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Тугмаро пахш кунед, Esc бекор мекунад</value>
   </data>
@@ -8427,9 +8418,6 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Татбиқ мешавад ба</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Мизоҷони классикӣ</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Вақте ду мод як файлро иваз мекунанд, моди болотар истифода мешавад.</value>
   </data>
@@ -9218,18 +9206,6 @@ SteamVR-ро ҳозир насб кунед?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Вибрацияи контроллер ва триггерҳои мутобиқшавандаро танзим кунед.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Ин муштарии классикии Roblox ба Microsoft Visual C++ 2005 Redistributable (x86) ниёз дорад. Барои идома додани он аз Microsoft насб кунед?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Зеркашӣ кардани Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Насб кардани Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows ин муштарии классикиро бор карда натавонист. Microsoft Visual C++ 2005 Redistributable (x86)-ро аз Microsoft насб кунед ё таъмир кунед, пас аз нав кӯшиш кунед.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Мутмаин ҳастед, ки мехоҳед ба ин бозӣ ҳамроҳ шавед?</value>
   </data>
@@ -9854,9 +9830,6 @@ SteamVR-ро ҳозир насб кунед?</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Ҳама чиз</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Классик</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Хатӣ</value>

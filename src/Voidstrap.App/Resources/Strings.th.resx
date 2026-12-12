@@ -5250,12 +5250,6 @@ Roblox จะถูกดาวน์โหลดเมื่อคุณเป�
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>โฟลเดอร์ติดตั้ง</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>ไคลเอนต์คลาสสิก</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>แผนที่</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>เลือกการติดตั้งทางซ้ายเพื่อดูรายละเอียด</value>
   </data>
@@ -7417,9 +7411,6 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>ลงชื่อเข้าใช้หรือสมัครสมาชิกในหน้าต่าง Roblox Voidstrap จะบันทึกบัญชีทันทีที่คุณลงชื่อเข้าใช้</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>ไม่มีแผนที่ที่ติดตั้ง</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>กดปุ่ม หรือกด Esc เพื่อยกเลิก</value>
   </data>
@@ -8733,9 +8724,6 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>ใช้กับ</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>ไคลเอนต์คลาสสิก</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>เมื่อม็อดสองตัวแทนที่ไฟล์เดียวกัน จะใช้ตัวที่อยู่สูงกว่าในรายการ</value>
   </data>
@@ -9524,18 +9512,6 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>กำหนดค่าการสั่นของคอนโทรลเลอร์และทริกเกอร์แบบปรับได้</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>ไคลเอ็นต์ Roblox แบบคลาสสิกนี้ต้องการ Microsoft Visual C++ 2005 Redistributable (x86) ติดตั้งจาก Microsoft เพื่อดำเนินการต่อหรือไม่</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>กำลังดาวน์โหลด Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>การติดตั้ง Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows ไม่สามารถโหลดไคลเอ็นต์แบบคลาสสิกนี้ได้ ติดตั้งหรือซ่อมแซม Microsoft Visual C++ 2005 Redistributable (x86) จาก Microsoft แล้วลองอีกครั้ง</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>คุณแน่ใจหรือไม่ว่าต้องการเข้าร่วมเกมนี้?</value>
   </data>
@@ -10158,9 +10134,6 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>ทุกอย่าง</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>คลาสสิค</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>เชิงเส้น</value>

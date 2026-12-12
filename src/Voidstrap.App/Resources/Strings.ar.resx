@@ -5283,12 +5283,6 @@
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>مجلد التثبيت</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>العملاء الكلاسيكيون</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>الخريطة</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>اختر تثبيتًا من اليسار لعرض تفاصيله.</value>
   </data>
@@ -7417,9 +7411,6 @@
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>سجّل الدخول أو أنشئ حسابًا في نافذة Roblox. يحفظ Voidstrap الحساب بمجرد تسجيل دخولك.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>لا توجد خرائط مثبتة</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>اضغط على مفتاح، Esc للإلغاء</value>
   </data>
@@ -8733,9 +8724,6 @@
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>ينطبق على</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>العملاء الكلاسيكيون</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>عندما يستبدل تعديلان الملف نفسه، يُستخدم الأعلى في القائمة.</value>
   </data>
@@ -9524,18 +9512,6 @@
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>تكوين اهتزاز وحدة التحكم والمشغلات التكيفية.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>يحتاج هذا العميل الكلاسيكي Roblox إلى Microsoft Visual C++ 2005 Redistributable (x86). هل تريد تثبيته من Microsoft للمتابعة؟</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>تحميل Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>تركيب Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>تعذر على Windows تحميل هذا العميل الكلاسيكي. قم بتثبيت أو إصلاح Microsoft Visual C++ 2005 Redistributable (x86) من Microsoft، ثم حاول مرة أخرى.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>هل أنت متأكد من أنك تريد الانضمام إلى هذه اللعبة؟</value>
   </data>
@@ -10158,9 +10134,6 @@
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>كل شئ</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>كلاسيكي</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>خطي</value>

@@ -181,7 +181,6 @@ public static class McpGuides
 		  Voidstrap.Core           platform neutral models, FastFlag definitions, Roblox install data.
 		  Voidstrap.Cross          the same App sources compiled for Linux (Sober player, Vinegar Studio).
 		  Voidstrap.Desktop.*      per platform hosts (Windows, Linux, macOS) behind Voidstrap.Platform.* abstractions.
-		  ClientServer             helper programs for the session browser and web server features.
 		Two rules hold everywhere: the same code runs on Windows and Linux unless a file says otherwise, and every feature either
 		works completely on Linux or is hidden there.
 

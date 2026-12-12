@@ -16,7 +16,6 @@ public static class ExtensionCatalog
     {
         ExtensionViewModel.TypeExtensions,
         ExtensionViewModel.TypeStudio,
-        ExtensionViewModel.TypeClassic,
     };
 
     private static readonly string[] DisplayOrder =
@@ -27,10 +26,7 @@ public static class ExtensionCatalog
         "studioreshade",
         "rojo",
         "studioplugin",
-        "community",
     };
-
-    public static readonly string[] Targets = { "Roblox Player", "Roblox Studio", "Classic clients" };
 
     public static List<ExtensionEntry> Build(ExtensionViewModel vm)
     {
@@ -52,24 +48,6 @@ public static class ExtensionCatalog
                 CanOpen = App.RiShadeAvailable && !Voidstrap.Utility.Platform.UsesLinuxHost,
                 ComingSoon = !App.RiShadeAvailable,
                 SearchText = "RiShade shaders sky weather visuals effects depth Vulkan Mocktail",
-            },
-            new ExtensionEntry("community", () => vm.communitycontentenabler, value => vm.communitycontentenabler = value)
-            {
-                Name = "Community Content",
-                Author = "Voidstrap community",
-                AuthorIcon = VoidstrapIcon,
-                Type = ExtensionViewModel.TypeClassic,
-                WorksWith = ["Classic clients"],
-                Tags = ["Catalog", "Decals", "Meshes", "Audio", "Maps"],
-                Summary = "Extra catalog items, decals, meshes, audio and maps for the classic Roblox clients.",
-                Description =
-                [
-                    "Classic Roblox clients cannot reach the modern catalog, so this pack ships extra items, decals, meshes, audio and maps made and collected by the community.",
-                    "Enable it and Voidstrap downloads the pack into the classic client content folders. Use Update now whenever a new pack is published.",
-                ],
-                Icon = VoidstrapIcon,
-                CanOpen = false,
-                SearchText = "Community Content catalog items decals meshes audio maps classic Roblox",
             },
             new ExtensionEntry("rojo", () => vm.rojoenabler, value => vm.rojoenabler = value)
             {

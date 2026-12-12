@@ -5081,12 +5081,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Folder ng pag-install</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Mga classic client</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Mapa</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Pumili ng install sa kaliwa para makita ang detalye nito.</value>
   </data>
@@ -7416,9 +7410,6 @@ Ipadala mo ang file na iyon sa tumutulong sa iyo. Inalis dito ang mga personal n
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Mag-sign in o mag-sign up sa window ng Roblox. Ise-save ng Voidstrap ang account kapag naka-sign in ka na.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Walang naka-install na mapa</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Pindutin ang isang key, kinakansela ng Esc</value>
   </data>
@@ -8732,9 +8723,6 @@ Payagan ba?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Para sa</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Mga classic na client</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Kapag dalawang mod ang pumalit sa iisang file, ang mas mataas sa listahan ang gagamitin.</value>
   </data>
@@ -9523,18 +9511,6 @@ I-install ang SteamVR ngayon?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>I-configure ang controller vibration at adaptive trigger.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Ang classic na Roblox client na ito ay nangangailangan ng Microsoft Visual C++ 2005 Redistributable (x86). I-install ito mula sa Microsoft upang magpatuloy?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Dina-download ang Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Pag-install ng Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Hindi ma-load ng Windows ang classic na client na ito. I-install o ayusin ang Microsoft Visual C++ 2005 Redistributable (x86) mula sa Microsoft, pagkatapos ay subukang muli.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Sigurado ka bang gusto mong sumali sa larong ito?</value>
   </data>
@@ -10157,9 +10133,6 @@ Pumili ng ibang folder at subukang muli.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Lahat</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klasiko</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Linear</value>

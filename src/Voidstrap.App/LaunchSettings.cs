@@ -66,7 +66,7 @@ public class LaunchSettings
 
     public LaunchFlag FleasionUninstallFlag { get; } = new LaunchFlag("fleasionuninstall");
 
-    public LaunchFlag OrcRedirectFlag { get; } = new LaunchFlag("orcredirect");
+    public LaunchFlag OrcCleanupFlag { get; } = new LaunchFlag("orccleanup");
 
     public bool IsHelperInvocation =>
         NvApplyFlag.Active
@@ -74,7 +74,7 @@ public class LaunchSettings
         || WindowAuditFlag.Active
         || TelemetryBlockFlag.Active
         || FleasionUninstallFlag.Active
-        || OrcRedirectFlag.Active
+        || OrcCleanupFlag.Active
         || UninstallFlag.Active
         || FactoryResetFlag.Active;
 

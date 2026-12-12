@@ -5085,12 +5085,6 @@ Zer egin nahiko zenuke?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Instalatu karpeta</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Bezero klasikoak</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Mapa</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Aukeratu instalazio bat ezkerreko xehetasunak ikusteko.</value>
   </data>
@@ -7111,9 +7105,6 @@ Bidali fitxategi hori laguntzen dizunari. Zure ordenagailuko erabiltzaile-izena 
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Hasi saioa edo erregistratu Roblox leihoan. Voidstrap-k kontua gordetzen du saioa hasi bezain laster.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Ez dago maparik instalatu</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Sakatu tekla bat, Esc bertan behera uzten da</value>
   </data>
@@ -8427,9 +8418,6 @@ Baimendu al duzu?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Honi aplikatzen zaio</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Bezero klasikoak</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Bi modek fitxategi bera ordezten dutenean, zerrendan gorago dagoena erabiltzen da.</value>
   </data>
@@ -9218,18 +9206,6 @@ SteamVR instalatu orain?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Konfiguratu kontroladorearen bibrazioa eta abiarazle moldagarriak.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Roblox bezero klasiko honek Microsoft Visual C++ 2005 Redistributable (x86) behar du. Microsofttik instalatu nahi duzu jarraitzeko?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) deskargatzen</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) instalatzen</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows-k ezin izan du bezero klasiko hau kargatu. Instalatu edo konpondu Microsoft Visual C++ 2005 Redistributable (x86) Microsoft-tik, eta saiatu berriro.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Ziur zaude joko honetan sartu nahi duzula?</value>
   </data>
@@ -9852,9 +9828,6 @@ Aukeratu beste karpeta bat eta saiatu berriro.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Dena</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klasikoa</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Lineala</value>

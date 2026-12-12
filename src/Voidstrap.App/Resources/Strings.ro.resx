@@ -5241,12 +5241,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Folder de instalare</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Clienți clasici</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Hartă</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Alege o instalare din stânga pentru a vedea detaliile.</value>
   </data>
@@ -7417,9 +7411,6 @@ Trimite acest fișier persoanei care te ajută. Datele personale, cum ar fi nume
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Conectează-te sau înregistrează-te în fereastra Roblox. Voidstrap salvează contul imediat ce te conectezi.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Nicio hartă instalată</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Apasă o tastă, Esc anulează</value>
   </data>
@@ -8734,9 +8725,6 @@ Permiți?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Se aplică pentru</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Clienți clasici</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Când două moduri înlocuiesc același fișier, se folosește cel mai sus din listă.</value>
   </data>
@@ -9525,18 +9513,6 @@ Instalați SteamVR acum?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Configurați vibrația controlerului și declanșatoarele adaptive.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Acest client clasic Roblox are nevoie de Microsoft Visual C++ 2005 Redistributable (x86). Instalați-l de la Microsoft pentru a continua?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Descărcarea Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Instalarea Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows nu a putut încărca acest client clasic. Instalați sau reparați Microsoft Visual C++ 2005 Redistributable (x86) de la Microsoft, apoi încercați din nou.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Sigur vrei să intri în acest joc?</value>
   </data>
@@ -10159,9 +10135,6 @@ Alegeți un alt dosar și încercați din nou.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Tot</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Clasic</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Liniar</value>

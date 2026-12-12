@@ -5085,12 +5085,6 @@ X'tixtieq tagħmel?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Installa folder</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klijenti klassiċi</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Mappa</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Agħżel installazzjoni fuq ix-xellug biex tara d-dettalji tagħha.</value>
   </data>
@@ -7111,9 +7105,6 @@ Ibgħat dak il-fajl lil min qed jgħinek. Dettalji personali bħall-isem tal-ute
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Idħol jew irreġistra fit-tieqa Roblox . Voidstrap jiffranka l-kont hekk kif tkun iffirmat.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Ebda mapep installati</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Agħfas ċavetta, Esc tikkanċella</value>
   </data>
@@ -8428,9 +8419,6 @@ Mods li jikkoinċidu jistgħu jagħmlu Roblox jidhru jew iġibu ruħhom b'mod st
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Japplika għal</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klijenti klassiċi</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Meta żewġ mods jissostitwixxu l-istess fajl, jintuża dak aktar ’il fuq.</value>
   </data>
@@ -9219,18 +9207,6 @@ Installa SteamVR issa?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Ikkonfigura l-vibrazzjoni tal-kontrollur u l-attivaturi adattivi.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Dan il-klijent klassiku Roblox għandu bżonn it-Microsoft Visual C++ 2005 Redistributable (x86). Tinstallah minn Microsoft biex tkompli?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Niżżel l-Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Installazzjoni tal-Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows ma setax jgħabbi dan il-klijent klassiku. Installa jew issewwi t-Microsoft Visual C++ 2005 Redistributable (x86) minn Microsoft, imbagħad erġa' pprova.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Żgur li trid tingħaqad ma’ din il-logħba?</value>
   </data>
@@ -9853,9 +9829,6 @@ Agħżel folder differenti u erġa' pprova.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Kollox</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klassiku</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Lineari</value>

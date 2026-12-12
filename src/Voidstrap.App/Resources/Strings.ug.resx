@@ -5085,12 +5085,6 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>قىسقۇچ ئورنىتىڭ</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>كلاسسىك خېرىدارلار</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>خەرىتە</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>ئۇنىڭ تەپسىلاتلىرىنى كۆرۈش ئۈچۈن سول تەرەپتىن قاچىلاشنى تاللاڭ.</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox كۆزنىكىگە كىرىڭ ياكى تىزىملىتىڭ. Voidstrap سىز كىرگەن ھامان ھېساباتنى تېجەيدۇ.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>خەرىتە ئورنىتىلمىدى</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>بىر كۇنۇپكىنى بېسىڭ ، Esc ئەمەلدىن قالدۇرىدۇ</value>
   </data>
@@ -8427,9 +8418,6 @@ Voidstrap قاچىلاشتىن بۇرۇن ھەر بىر ھۆججەتنى كۈت�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>قوللىنىلىدۇ</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>كلاسسىك خېرىدارلار</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>ئىككى مود بىر ھۆججەتنى ئالماشتۇرسا، تىزىملىكتە يۇقىرىدىكىسى ئىشلىتىلىدۇ.</value>
   </data>
@@ -9218,18 +9206,6 @@ Uptime: {1}
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>كونتروللىغۇچنىڭ تەۋرىنىشى ۋە ماسلىشىشچان قوزغاتقۇچنى سەپلەڭ.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>بۇ كىلاسسىك Roblox خېرىدار Microsoft Visual C++ 2005 Redistributable (x86) غا ئېھتىياجلىق. ئۇنى داۋاملاشتۇرۇش ئۈچۈن Microsoft دىن قاچىلاڭ؟</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) نى چۈشۈرۈش</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) نى ئورنىتىش</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows بۇ كلاسسىك خېرىدارنى يۈكلىيەلمىدى. Microsoft Visual C++ 2005 Redistributable (x86) نى Microsoft دىن قاچىلاڭ ياكى رېمونت قىلىڭ ، ئاندىن قايتا سىناڭ.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>بۇ ئويۇنغا قاتنىشىشنى خالايدىغانلىقىڭىزغا ئىشىنەمسىز؟</value>
   </data>
@@ -9852,9 +9828,6 @@ Uptime: {1}
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>ھەممە نەرسە</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>كلاسسىك</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Linear</value>

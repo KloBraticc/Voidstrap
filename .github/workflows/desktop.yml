@@ -101,17 +101,6 @@ jobs:
           name: windows
           path: artifacts
 
-  client_server:
-    if: github.event_name != 'workflow_dispatch' || !inputs.macos_overlay_only
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
-        with:
-          dotnet-version: 10.0.403
-      - *dependency-cache
-      - run: dotnet build src/ClientServer/ClientServer.slnx -c Debug -warnaserror
-
   macos:
     needs: scope
     runs-on: ${{ matrix.runner }}

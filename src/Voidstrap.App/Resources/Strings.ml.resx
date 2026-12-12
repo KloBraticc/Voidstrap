@@ -5085,12 +5085,6 @@ Roblox നിങ്ങൾ ആദ്യമായിVoidstrap വഴി ലോഞ�
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ഫോൾഡർ ഇൻസ്റ്റാൾ ചെയ്യുക</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>ക്ലാസിക് ക്ലയൻ്റുകൾ</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>മാപ്പ്</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>അതിൻ്റെ വിശദാംശങ്ങൾ കാണുന്നതിന് ഇടതുവശത്തുള്ള ഒരു ഇൻസ്റ്റാളേഷൻ തിരഞ്ഞെടുക്കുക.</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox വിൻഡോയിൽ സൈൻ ഇൻ ചെയ്യുക അല്ലെങ്കിൽ സൈൻ അപ്പ് ചെയ്യുക. നിങ്ങൾ സൈൻ ഇൻ ചെയ്ത ഉടൻ തന്നെ Voidstrap അക്കൗണ്ട് സംരക്ഷിക്കുന്നു.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>മാപ്പുകളൊന്നും ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>ഒരു കീ അമർത്തുക, Esc റദ്ദാക്കുന്നു</value>
   </data>
@@ -8428,9 +8419,6 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>ബാധകം</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>ക്ലാസിക് ക്ലയന്റുകൾ</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>രണ്ട് മോഡുകൾ ഒരേ ഫയൽ മാറ്റുമ്പോൾ ലിസ്റ്റിൽ മുകളിലുള്ളത് ഉപയോഗിക്കും.</value>
   </data>
@@ -9219,18 +9207,6 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>കൺട്രോളർ വൈബ്രേഷനും അഡാപ്റ്റീവ് ട്രിഗറുകളും കോൺഫിഗർ ചെയ്യുക.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>ഈ ക്ലാസിക് Roblox ക്ലയൻ്റിന് Microsoft Visual C++ 2005 Redistributable (x86) ആവശ്യമാണ്. തുടരാൻ Microsoft-ൽ നിന്ന് ഇത് ഇൻസ്റ്റാൾ ചെയ്യണോ?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) ഡൗൺലോഡ് ചെയ്യുന്നു</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) ഇൻസ്റ്റാൾ ചെയ്യുന്നു</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows-ന് ഈ ക്ലാസിക് ക്ലയൻ്റ് ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. Microsoft-ൽ നിന്ന് Microsoft Visual C++ 2005 Redistributable (x86) ഇൻസ്റ്റാൾ ചെയ്യുക അല്ലെങ്കിൽ നന്നാക്കുക, തുടർന്ന് വീണ്ടും ശ്രമിക്കുക.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>ഈ ഗെയിമിൽ ചേരണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ?</value>
   </data>
@@ -9853,9 +9829,6 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>എല്ലാം</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>ക്ലാസിക്</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>ലീനിയർ</value>

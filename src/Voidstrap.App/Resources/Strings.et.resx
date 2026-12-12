@@ -5085,12 +5085,6 @@ Mida sa teha tahaksid?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Installi kaust</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klassikalised kliendid</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Kaart</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Selle üksikasjade nägemiseks valige vasakult installimine.</value>
   </data>
@@ -7111,9 +7105,6 @@ Saatke see fail sellele, kes teid aitab. Isikuandmed, nagu teie arvuti kasutajan
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Logige sisse või registreeruge Roblox aknas. Voidstrap salvestab konto kohe, kui olete sisse logitud.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Kaarte pole installitud</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Vajutage klahvi, Esc tühistab</value>
   </data>
@@ -8427,9 +8418,6 @@ Kas lubada?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Kehtib</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klassikalised kliendid</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Kui kaks modi asendavad sama faili, kasutatakse loendis kõrgemal olevat.</value>
   </data>
@@ -9218,18 +9206,6 @@ Kas installida SteamVR kohe?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Seadistage kontrolleri vibratsioon ja adaptiivsed päästikud.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>See Roblox’i klassikaline klient vajab paketti Microsoft Visual C++ 2005 Redistributable (x86). Kas soovid selle jätkamiseks Microsofti veebisaidilt installida?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) laaditakse alla</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) installimine</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows ei saanud seda klassikalist klienti laadida. Installi või paranda pakett Microsoft Visual C++ 2005 Redistributable (x86) Microsofti veebisaidilt ja proovi uuesti.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Kas soovid kindlasti selle mänguga liituda?</value>
   </data>
@@ -9852,9 +9828,6 @@ Valige mõni muu kaust ja proovige uuesti.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Kõik</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klassikaline</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Lineaarne</value>

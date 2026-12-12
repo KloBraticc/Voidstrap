@@ -84,14 +84,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Main_SettingNotChanged => ResourceManager.GetString("Ui.Main.SettingNotChanged", resourceCulture);
 
-        public static string ClassicClients_VisualCpp_InstallPrompt => ResourceManager.GetString("ClassicClients.VisualCpp.InstallPrompt", resourceCulture);
-
-        public static string ClassicClients_VisualCpp_Downloading => ResourceManager.GetString("ClassicClients.VisualCpp.Downloading", resourceCulture);
-
-        public static string ClassicClients_VisualCpp_Installing => ResourceManager.GetString("ClassicClients.VisualCpp.Installing", resourceCulture);
-
-        public static string ClassicClients_VisualCpp_InstallFailed => ResourceManager.GetString("ClassicClients.VisualCpp.InstallFailed", resourceCulture);
-
         public static string Ui_Main_MarkAllRead => ResourceManager.GetString("Ui.Main.MarkAllRead", resourceCulture);
 
         public static string Ui_Main_ClearAll => ResourceManager.GetString("Ui.Main.ClearAll", resourceCulture);
@@ -2812,10 +2804,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Pages_SearchYourInstalls => ResourceManager.GetString("Ui.Pages.SearchYourInstalls", resourceCulture);
 
         public static string Ui_Pages_InstallFolder => ResourceManager.GetString("Ui.Pages.InstallFolder", resourceCulture);
-
-        public static string Ui_Pages_ClassicClients => ResourceManager.GetString("Ui.Pages.ClassicClients", resourceCulture);
-
-        public static string Ui_Pages_Map => ResourceManager.GetString("Ui.Pages.Map", resourceCulture);
 
         public static string Ui_Pages_PickAnInstallOnTheLeft => ResourceManager.GetString("Ui.Pages.PickAnInstallOnTheLeft", resourceCulture);
 
@@ -7907,7 +7895,6 @@ namespace Voidstrap.Resources {
         public static string Accounts_Premium_Active => ResourceManager.GetString("Accounts.Premium.Active", resourceCulture);
         public static string Accounts_Premium_None => ResourceManager.GetString("Accounts.Premium.None", resourceCulture);
         public static string Accounts_SignIn_RobloxApp => ResourceManager.GetString("Accounts.SignIn.RobloxApp", resourceCulture);
-        public static string Ui_Pages_NoMapsInstalled => ResourceManager.GetString("Ui.Pages.NoMapsInstalled", resourceCulture);
         public static string Ui_Mcp_Connect => ResourceManager.GetString("Ui.Mcp.Connect", resourceCulture);
         public static string Ui_Mcp_ConnectTooltip => ResourceManager.GetString("Ui.Mcp.ConnectTooltip", resourceCulture);
         public static string Ui_Bootstrapper_DefaultWindowIcon => ResourceManager.GetString("Ui.Bootstrapper.DefaultWindowIcon", resourceCulture);
@@ -8861,7 +8848,6 @@ namespace Voidstrap.Resources {
         public static string Menu_Mods_Managed_ImportFolder => ResourceManager.GetString("Menu.Mods.Managed.ImportFolder", resourceCulture);
         public static string Menu_Mods_Managed_EmptyHint => ResourceManager.GetString("Menu.Mods.Managed.EmptyHint", resourceCulture);
         public static string Menu_Mods_Managed_AppliesTo => ResourceManager.GetString("Menu.Mods.Managed.AppliesTo", resourceCulture);
-        public static string Menu_Mods_Managed_TargetClassic => ResourceManager.GetString("Menu.Mods.Managed.TargetClassic", resourceCulture);
         public static string Menu_Mods_Managed_ConflictRule => ResourceManager.GetString("Menu.Mods.Managed.ConflictRule", resourceCulture);
         public static string Menu_Mods_Managed_ImportFailed => ResourceManager.GetString("Menu.Mods.Managed.ImportFailed", resourceCulture);
         public static string Menu_Mods_Managed_ImportEmpty => ResourceManager.GetString("Menu.Mods.Managed.ImportEmpty", resourceCulture);
@@ -9147,7 +9133,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Session_Sort_FewestPlayers => ResourceManager.GetString("Ui.Session.Sort.FewestPlayers", resourceCulture);
         public static string Ui_Session_Sort_LowestPing => ResourceManager.GetString("Ui.Session.Sort.LowestPing", resourceCulture);
         public static string Ui_Downloads_Filter_Everything => ResourceManager.GetString("Ui.Downloads.Filter.Everything", resourceCulture);
-        public static string Ui_Downloads_Filter_Classic => ResourceManager.GetString("Ui.Downloads.Filter.Classic", resourceCulture);
         public static string Ui_CustomTheme_Gradient_Linear => ResourceManager.GetString("Ui.CustomTheme.Gradient.Linear", resourceCulture);
         public static string Ui_CustomTheme_Gradient_Radial => ResourceManager.GetString("Ui.CustomTheme.Gradient.Radial", resourceCulture);
         public static string FlagSearch_ValidationPlaceholder => ResourceManager.GetString("FlagSearch.ValidationPlaceholder", resourceCulture);

@@ -5085,12 +5085,6 @@ Roblox-г анх удааVoidstrap -ээр дамжуулан эхлүүлэх �
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Фолдер суулгах</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Сонгодог үйлчлүүлэгчид</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Газрын зураг</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Дэлгэрэнгүйг харахын тулд зүүн талд байгаа суулгацыг сонго.</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox цонхонд нэвтэрч эсвэл бүртгүүлнэ үү. Voidstrap таныг нэвтэрсэн даруйд бүртгэлээ хадгална.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Газрын зураг суулгаагүй байна</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Товч дарвал Esc цуцлагдана</value>
   </data>
@@ -8428,9 +8419,6 @@ Voidstrap файл бүрийг суулгахаасаа өмнө номын с�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Хамаарах</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Сонгодог клиентүүд</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Хоёр мод нэг файлыг солих үед жагсаалтын дээд талынх нь ашиглагдана.</value>
   </data>
@@ -9219,18 +9207,6 @@ SteamVR-г одоо суулгах уу?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Хянагчийн чичиргээ болон дасан зохицох гохыг тохируулах.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Энэхүү сонгодог Roblox үйлчлүүлэгчид Microsoft Visual C++ 2005 Redistributable (x86) хэрэгтэй байна. Үргэлжлүүлэхийн тулд үүнийг Microsoft-с суулгана уу?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) татаж авч байна</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86)-ийг суулгаж байна</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows энэ сонгодог үйлчлүүлэгчийг ачаалж чадсангүй. Microsoft-ээс Microsoft Visual C++ 2005 Redistributable (x86)-г суулгаж, засаад дахин оролдоно уу.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Та энэ тоглоомд нэгдэхийг үнэхээр хүсэж байна уу?</value>
   </data>
@@ -9855,9 +9831,6 @@ SteamVR-г одоо суулгах уу?</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Бүх зүйл</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Сонгодог</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Шугаман</value>

@@ -5244,12 +5244,6 @@ Co chcete udělat?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Složka instalace</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klasičtí klienti</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Mapa</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Vyberte vlevo instalaci a zobrazte její podrobnosti.</value>
   </data>
@@ -7417,9 +7411,6 @@ Pošlete tento soubor tomu, kdo vám pomáhá. Osobní údaje, jako je uživatel
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Přihlaste se nebo se zaregistrujte v okně Roblox. Voidstrap účet uloží, jakmile budete přihlášeni.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Nejsou nainstalovány žádné mapy</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Stiskněte klávesu, Esc zruší</value>
   </data>
@@ -8733,9 +8724,6 @@ Povolit?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Platí pro</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klasické klienty</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Když dva mody nahrazují stejný soubor, použije se ten výše v seznamu.</value>
   </data>
@@ -9524,18 +9512,6 @@ Nainstalovat SteamVR nyní?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Nakonfigurujte vibrace ovladače a adaptivní spouštěče.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Tento klasický klient Roblox potřebuje Microsoft Visual C++ 2005 Redistributable (x86). Chcete-li pokračovat, nainstalovat jej z Microsoft?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Stahování Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Instalace Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows nemohl načíst tohoto klasického klienta. Nainstalujte nebo opravte Microsoft Visual C++ 2005 Redistributable (x86) z Microsoft a zkuste to znovu.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Opravdu se chcete připojit k této hře?</value>
   </data>
@@ -10158,9 +10134,6 @@ Vyberte jinou složku a zkuste to znovu.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Všechno</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klasický</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Lineární</value>

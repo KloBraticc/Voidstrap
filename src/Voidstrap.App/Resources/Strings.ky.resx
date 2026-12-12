@@ -5085,12 +5085,6 @@ Roblox , аныVoidstrap аркылуу биринчи жолу ишке кир�
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Папканы орнотуу</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Классикалык кардарлар</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Карта</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Анын чоо-жайын көрүү үчүн сол жактагы орнотууну тандаңыз.</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap рабочий папкага жаза алган жок.</value>
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox терезесине кириңиз же катталыңыз. Voidstrap сиз киргениңизден кийин каттоо эсебин сактайт.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Карталар орнотулган жок</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Баскычты басыңыз, Esc жокко чыгарат</value>
   </data>
@@ -8428,9 +8419,6 @@ Voidstrap ар бир файлды орнотуудан мурун китепк�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Колдонулат</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Классикалык кардарлар</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Эки мод бир файлды алмаштырса, тизмеде жогоркусу колдонулат.</value>
   </data>
@@ -9219,18 +9207,6 @@ SteamVR азыр орнотулбу?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Конфигурациялоочу дирилдөө жана адаптациялоочу триггерлер.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Бул классикалык Roblox кардарга Microsoft Visual C++ 2005 Redistributable (x86) керек. Улантуу үчүн аны Microsoftдан орнотуңузбу?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) жүктөп алуу</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) орнотулууда</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows бул классикалык кардарды жүктөй алган жок. Microsoftдан Microsoft Visual C++ 2005 Redistributable (x86) орнотуп же оңдоп, анан кайра аракет кылыңыз.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Бул оюнга кошулгуңуз келеби?</value>
   </data>
@@ -9855,9 +9831,6 @@ SteamVR азыр орнотулбу?</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Баары</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Classic</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Сызыктуу</value>

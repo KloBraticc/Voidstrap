@@ -105,7 +105,6 @@ public partial class ExtensionPage : UiPage
         if (
             e.PropertyName
             is "rishadeenabler"
-                or "communitycontentenabler"
                 or "rojoenabler"
                 or "studiopluginenabler"
                 or nameof(ExtensionViewModel.SwiftTunnelInstalled)
@@ -222,13 +221,12 @@ public partial class ExtensionPage : UiPage
             DetailPrimaryButton.Icon = asset.IsEnabled ? SymbolRegular.Dismiss24 : SymbolRegular.Checkmark24;
             DetailPrimaryButton.Appearance = asset.IsEnabled ? ControlAppearance.Danger : ControlAppearance.Primary;
             DetailPrimaryButton.IsEnabled = asset.CanChange;
-            bool hasAction = asset.CanOpen || asset.Id == "community";
+            bool hasAction = asset.CanOpen;
             DetailOpenButton.Visibility = hasAction ? Visibility.Visible : Visibility.Collapsed;
             DetailOpenButton.IsEnabled = asset.IsEnabled && asset.CanChange;
             DetailOpenButton.Content = asset.Id switch
             {
                 "rishade" => _vm.RiShadeOpenLabel,
-                "community" => "Update now",
                 _ => "Open",
             };
             DetailStatus.Text = asset.StatusLabel;
@@ -393,9 +391,6 @@ public partial class ExtensionPage : UiPage
                 break;
             case "rishade":
                 OpenRiShade();
-                break;
-            case "community":
-                _vm.UpdateCommunityContent();
                 break;
         }
     }

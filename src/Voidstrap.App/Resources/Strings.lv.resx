@@ -5085,12 +5085,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Instalējiet mapi</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klasiskie klienti</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Karte</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Kreisajā pusē izvēlieties instalāciju, lai skatītu informāciju par to.</value>
   </data>
@@ -7111,9 +7105,6 @@ Nosūtiet šo failu ikvienam, kas jums palīdz. No tā tika noņemta personas in
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Pierakstieties vai reģistrējieties Roblox logā. Voidstrap saglabā kontu, tiklīdz esat pierakstījies.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Nav instalēta neviena karte</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Nospiediet taustiņu, Esc atceļ</value>
   </data>
@@ -8428,9 +8419,6 @@ Vai atļaut?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Attiecas uz</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klasiskie klienti</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Ja divi modi aizstāj vienu failu, tiek izmantots tas, kas sarakstā augstāk.</value>
   </data>
@@ -9219,18 +9207,6 @@ Vai instalēt SteamVR tūlīt?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Konfigurējiet kontroliera vibrāciju un adaptīvos trigerus.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Šim klasiskajam Roblox klientam ir vajadzīga pakotne Microsoft Visual C++ 2005 Redistributable (x86). Vai vēlaties to instalēt no Microsoft vietnes, lai turpinātu?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Tiek lejupielādēta pakotne Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Tiek instalēta pakotne Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows nevarēja ielādēt šo klasisko klientu. Instalējiet vai salabojiet pakotni Microsoft Visual C++ 2005 Redistributable (x86) no Microsoft vietnes un mēģiniet vēlreiz.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Vai tiešām vēlaties pievienoties šai spēlei?</value>
   </data>
@@ -9853,9 +9829,6 @@ Izvēlieties citu mapi un mēģiniet vēlreiz.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Viss</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klasika</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Lineārs</value>

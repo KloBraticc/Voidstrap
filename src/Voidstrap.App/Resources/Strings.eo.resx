@@ -5085,12 +5085,6 @@ Kion vi ŝatus fari?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Instalu dosierujon</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klasikaj klientoj</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Mapo</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Elektu instalon maldekstre por vidi ĝiajn detalojn.</value>
   </data>
@@ -7111,9 +7105,6 @@ Sendu tiun dosieron al kiu ajn helpas vin. Personaj detaloj kiel via komputila u
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Ensalutu aŭ aliĝu en la fenestro Roblox . Voidstrap konservas la konton tuj kiam vi estas ensalutinta.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Neniuj mapoj instalitaj</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Premu klavon, Esc nuligas</value>
   </data>
@@ -8427,9 +8418,6 @@ Interkovritaj modoj povas fari Roblox aspekti aŭ konduti strange, sed ĉi tio n
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Validas por</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klasikaj klientoj</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Kiam du modifoj anstataŭigas la saman dosieron, uziĝas tiu pli alte en la listo.</value>
   </data>
@@ -9218,18 +9206,6 @@ Ludantoj: {2}</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Agordi regilon-vibradon kaj adaptajn ellasilon.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Ĉi tiu klasika Roblox-kliento bezonas la Microsoft Visual C++ 2005 Redistributable (x86). Ĉu instali ĝin de Microsoft por daŭrigi?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Elŝutante la Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Instalante la Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows ne povis ŝargi ĉi tiun klasikan klienton. Instalu aŭ riparu la Microsoft Visual C++ 2005 Redistributable (x86) de Microsoft, tiam provu denove.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Ĉu vi certas, ke vi volas aliĝi al ĉi tiu ludo?</value>
   </data>
@@ -9852,9 +9828,6 @@ Elektu alian dosierujon kaj provu denove.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Ĉio</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klasika</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Lineara</value>

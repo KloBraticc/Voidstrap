@@ -5085,12 +5085,6 @@ Wat wil jy graag doen?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Installeer gids</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klassieke kliënte</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Kaart</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Kies 'n installasie aan die linkerkant om die besonderhede daarvan te sien.</value>
   </data>
@@ -7111,9 +7105,6 @@ Stuur daardie lêer aan wie ook al jou help. Persoonlike besonderhede soos jou r
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Meld aan of teken aan in die Roblox-venster. Voidstrap stoor die rekening sodra jy aangemeld is.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Geen kaarte geïnstalleer nie</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Druk 'n sleutel, Esc kanselleer</value>
   </data>
@@ -8427,9 +8418,6 @@ Laat dit toe?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Geld vir</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klassieke kliënte</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Wanneer twee mods dieselfde lêer vervang, word die een hoër in die lys gebruik.</value>
   </data>
@@ -9218,18 +9206,6 @@ Installeer SteamVR nou?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Stel beheerdervibrasie en aanpasbare snellers op.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Hierdie klassieke Roblox kliënt benodig die Microsoft Visual C++ 2005 Redistributable (x86). Installeer dit vanaf Microsoft om voort te gaan?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Laai tans die Microsoft Visual C++ 2005 Redistributable (x86) af</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Die installering van die Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows kon nie hierdie klassieke kliënt laai nie. Installeer of herstel die Microsoft Visual C++ 2005 Redistributable (x86) vanaf Microsoft, en probeer dan weer.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Is jy seker jy wil by hierdie speletjie aansluit?</value>
   </data>
@@ -9852,9 +9828,6 @@ Kies 'n ander vouer en probeer weer.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Alles</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klassiek</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Lineêr</value>

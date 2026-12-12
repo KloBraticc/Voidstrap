@@ -5265,12 +5265,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Папка встановлення</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Класичні клієнти</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Мапа</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Виберіть встановлення ліворуч, щоб побачити подробиці.</value>
   </data>
@@ -7417,9 +7411,6 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Увійдіть або зареєструйтеся у вікні Roblox. Voidstrap збереже обліковий запис одразу після входу.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Немає встановлених карт</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Натисніть клавішу, Esc скасовує</value>
   </data>
@@ -8733,9 +8724,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Застосовується до</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Класичні клієнти</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Коли два моди замінюють один файл, використовується той, що вище в списку.</value>
   </data>
@@ -9524,18 +9512,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Налаштуйте вібрацію контролера та адаптивні тригери.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Для цього класичного клієнта Roblox потрібен Microsoft Visual C++ 2005 Redistributable (x86). Бажаєте встановити його із сайту Microsoft, щоб продовжити?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Завантаження Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Встановлення Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Не вдалося завантажити цей класичний клієнт у Windows. Встановіть або відновіть Microsoft Visual C++ 2005 Redistributable (x86) із сайту Microsoft і спробуйте ще раз.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Ви впевнені, що хочете приєднатися до цієї гри?</value>
   </data>
@@ -10158,9 +10134,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>все</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>класичний</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Лінійний</value>

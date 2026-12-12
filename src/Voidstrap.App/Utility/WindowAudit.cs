@@ -1412,17 +1412,14 @@ internal static class WindowAudit
                 viewModel.SelectedItem = item;
                 Pump(80);
             }
-            viewModel.SelectedItem = new UI.ViewModels.Settings.DownloadsViewModel.ClientItem(
-                viewModel,
-                new ClassicCatalogEntry { Code = "2008", Name = "Classic client" }
-            );
+            viewModel.SelectedItem = viewModel.Vr;
             Pump(150);
             viewModel.SelectedItem = null;
             Pump(80);
             listener.Flush();
             Emit(
                 errors.GetStringBuilder().Length == 0
-                    ? "downloads bindings audit: PASS, native, classic and empty selections have no binding errors"
+                    ? "downloads bindings audit: PASS, native, VR and empty selections have no binding errors"
                     : "downloads bindings audit: FAIL, " + errors.ToString()
             );
         }
@@ -1437,20 +1434,6 @@ internal static class WindowAudit
 
     private static void AuditLogRegressions()
     {
-        using System.Text.Json.JsonDocument document = System.Text.Json.JsonDocument.Parse(
-            """
-			{"legacy":12,"modern":{"Size":42,"Sha256":"abc"},"invalid":{"Size":{},"Sha256":[]},"ignored":null,"last":27}
-			"""
-        );
-        MethodInfo parse = typeof(ClassicClients).GetMethod("ParseInstalledIndex", BindingFlags.NonPublic | BindingFlags.Static)!;
-        System.Collections.IDictionary index = (System.Collections.IDictionary)parse.Invoke(null, [document.RootElement])!;
-        long Size(string key) => (long)index[key]!.GetType().GetProperty("Size")!.GetValue(index[key])!;
-        Emit(
-            index.Count == 4 && Size("legacy") == 12 && Size("modern") == 42 && Size("invalid") == -1 && Size("last") == 27
-                ? "classic index audit: PASS, mixed legacy and structured records survive malformed values"
-                : "classic index audit: FAIL, an index record was lost"
-        );
-
         string name = App.Settings.Prop.BrandName;
         bool autoTranslate = App.Settings.Prop.AutoTranslate;
         try

@@ -5085,12 +5085,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Տեղադրեք թղթապանակը</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Դասական հաճախորդներ</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Քարտեզ</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Ընտրեք տեղադրումը ձախ կողմում՝ դրա մանրամասները տեսնելու համար:</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Մուտք գործեք կամ գրանցվեք Roblox պատուհանում: Voidstrap-ը պահում է հաշիվը հենց որ դուք մուտք գործեք:</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Տեղադրված քարտեզներ չկան</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Սեղմեք ստեղն, Esc-ը չեղարկվում է</value>
   </data>
@@ -8428,9 +8419,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Կիրառվում է</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Դասական հաճախորդներ</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Երբ երկու մոդ փոխարինում են նույն ֆայլը, օգտագործվում է ցանկում վերևինը։</value>
   </data>
@@ -9219,18 +9207,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Կարգավորեք կարգավորիչի թրթռումը և հարմարվողական ձգանները:</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Այս դասական Roblox հաճախորդին անհրաժեշտ է Microsoft Visual C++ 2005 Redistributable (x86): Տեղադրե՞լ այն Microsoft-ից՝ շարունակելու համար:</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Ներբեռնում է Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86)-ի տեղադրում</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows-ը չկարողացավ բեռնել այս դասական հաճախորդը: Տեղադրեք կամ վերանորոգեք Microsoft Visual C++ 2005 Redistributable (x86)-ը Microsoft-ից, ապա նորից փորձեք:</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Վստա՞հ եք, որ ցանկանում եք միանալ այս խաղին։</value>
   </data>
@@ -9853,9 +9829,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Ամեն ինչ</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Դասական</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Գծային</value>

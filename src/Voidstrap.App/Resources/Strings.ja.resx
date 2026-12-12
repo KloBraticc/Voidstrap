@@ -5262,12 +5262,6 @@ Roblox は Voidstrap から初めて起動したときにダウンロードさ�
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>インストールフォルダー</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>クラシッククライアント</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>マップ</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>左側でインストールを選ぶと詳細が表示されます。</value>
   </data>
@@ -7417,9 +7411,6 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Roblox のウィンドウでサインインまたは新規登録してください。サインインするとすぐに Voidstrap がアカウントを保存します。</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>インストール済みのマップはありません</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>キーを押してください。Esc でキャンセルします</value>
   </data>
@@ -8734,9 +8725,6 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>適用先</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>クラシッククライアント</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>2 つの MOD が同じファイルを置き換える場合、リストの上にある方が使われます。</value>
   </data>
@@ -9525,18 +9513,6 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>コントローラーの振動とアダプティブトリガーを設定します。</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>このクラシック版の Roblox クライアントには Microsoft Visual C++ 2005 Redistributable (x86) が必要です。続行するために、Microsoft のサイトからインストールしますか？</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) をダウンロードしています</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) をインストールしています</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows はこのクラシック版のクライアントを読み込めませんでした。Microsoft のサイトから Microsoft Visual C++ 2005 Redistributable (x86) をインストールまたは修復して、もう一度お試しください。</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>このゲームに参加してもよろしいですか？</value>
   </data>
@@ -10159,9 +10135,6 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>すべて</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>クラシック</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>リニア</value>

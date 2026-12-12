@@ -5085,12 +5085,6 @@ Roblox នឹងត្រូវបានទាញយក នៅពេលអ្ន
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ដំឡើងថត</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>អតិថិជនបុរាណ</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>ផែនទី</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>ជ្រើសរើសការដំឡើងនៅខាងឆ្វេង ដើម្បីមើលព័ត៌មានលម្អិតរបស់វា។</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>ចូល ឬចុះឈ្មោះក្នុងបង្អួច Roblox ។ Voidstrap រក្សាទុកគណនីភ្លាមៗនៅពេលអ្នកចូល។</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>មិនបានដំឡើងផែនទីទេ។</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>ចុចគ្រាប់ចុច Esc បោះបង់</value>
   </data>
@@ -8428,9 +8419,6 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>អនុវត្តចំពោះ</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>កម្មវិធីបុរាណ</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>ពេលម៉ូដពីរប្ដូរឯកសារតែមួយ ម៉ូដនៅខាងលើក្នុងបញ្ជីត្រូវបានប្រើ។</value>
   </data>
@@ -9219,18 +9207,6 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>កំណត់រចនាសម្ព័ន្ធរំញ័ររបស់ឧបករណ៍បញ្ជា និងកេះអាដាប់ធ័រ។</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>កម្មវិធី Roblox ជំនាន់ចាស់នេះត្រូវការ Microsoft Visual C++ 2005 Redistributable (x86)។ តើអ្នកចង់ដំឡើងវាពីគេហទំព័រ Microsoft ដើម្បីបន្តឬ?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>កំពុងទាញយក Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>កំពុងដំឡើង Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows មិនអាចផ្ទុកម៉ាស៊ីនភ្ញៀវបុរាណនេះបានទេ។ ដំឡើង ឬជួសជុល Microsoft Visual C++ 2005 Redistributable (x86) ពី Microsoft បន្ទាប់មកព្យាយាមម្តងទៀត។</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>តើអ្នកប្រាកដថាចង់ចូលរួមក្នុងហ្គេមនេះឬ?</value>
   </data>
@@ -9853,9 +9829,6 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>អ្វីគ្រប់យ៉ាង</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>បុរាណ</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>លីនេអ៊ែរ</value>

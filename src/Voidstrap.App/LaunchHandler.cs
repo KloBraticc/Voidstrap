@@ -194,27 +194,11 @@ public static class LaunchHandler
             App.Terminate(code == 0 ? ErrorCode.ERROR_SUCCESS : ErrorCode.ERROR_INSTALL_FAILURE);
             return;
         }
-        if (App.LaunchSettings.OrcRedirectFlag.Active)
+        if (App.LaunchSettings.OrcCleanupFlag.Active)
         {
-            string data = App.LaunchSettings.OrcRedirectFlag.Data ?? "";
-            int separator = data.IndexOf(':');
-            string mode = separator >= 0 ? data.Substring(0, separator) : data;
-            string owner = separator >= 0 ? data.Substring(separator + 1) : "";
-            bool enable = !string.Equals(mode, "off", StringComparison.OrdinalIgnoreCase);
-            App.Logger.WriteLine("LaunchHandler::ProcessLaunchArgs", "Applying classic client host redirect: " + (enable ? "on" : "off"));
-            if (enable)
-            {
-                ClassicHostRedirect.Apply();
-                if (int.TryParse(owner, NumberStyles.Integer, CultureInfo.InvariantCulture, out int ownerPid) && ownerPid > 0)
-                {
-                    ClassicHostRedirect.RemoveWhenSessionEnds(ownerPid);
-                }
-            }
-            else
-            {
-                ClassicHostRedirect.Remove();
-            }
-            App.Terminate();
+            int code = OrcHostsCleanup.Remove() ? 0 : 1;
+            Environment.ExitCode = code;
+            App.Terminate(code == 0 ? ErrorCode.ERROR_SUCCESS : ErrorCode.ERROR_INSTALL_FAILURE);
             return;
         }
         if (App.LaunchSettings.DiscordJoinFlag.Active && App.LaunchSettings.RobloxLaunchMode == LaunchMode.None)

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
-using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
@@ -18,7 +17,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages
     public class ExtensionViewModel : NotifyPropertyChangedViewModel
     {
         public const string TypeAll = "All";
-        public const string TypeClassic = "Classic Roblox";
         public const string TypeExtensions = "Roblox Extensions";
         public const string TypeStudio = "Roblox Studio Extensions";
 
@@ -148,7 +146,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             }
         }
 
-        private int _communityRev;
         private const int ToggleDebounceMs = 450;
         private static volatile bool _userCancel;
 
@@ -224,7 +221,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
         }
 
         public ObservableCollection<string> ExtensionTypes { get; } =
-            new ObservableCollection<string> { TypeAll, TypeClassic, TypeExtensions, TypeStudio };
+            new ObservableCollection<string> { TypeAll, TypeExtensions, TypeStudio };
 
         public string SelectedExtensionType
         {
@@ -259,7 +256,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages
         {
             OnPropertyChanged(nameof(FleasionVisibility));
             OnPropertyChanged(nameof(RiShadeVisibility));
-            OnPropertyChanged(nameof(CommunityContentVisibility));
             OnPropertyChanged(nameof(RojoVisibility));
             OnPropertyChanged(nameof(StudioPluginVisibility));
             OnPropertyChanged(nameof(EmptyStateVisibility));
@@ -283,9 +279,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             ShowType(TypeExtensions)
             && MatchesSearch("RiShade shaders visuals effects bloom tonemap panel Home Roblox Extension not recommended taking images");
 
-        private bool CommunityVisible =>
-            ShowType(TypeClassic) && MatchesSearch("Community Content catalog items decals meshes audio maps classic Roblox clients");
-
         private bool RojoVisible =>
             ShowType(TypeStudio)
             && MatchesSearch("Rojo filesystem sync studio project git version control serve build init plugin Roblox Studio Extensions");
@@ -299,7 +292,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages
         private bool AnyCardVisible =>
             FleasionVisible
             || RiShadeVisible
-            || CommunityVisible
             || RojoVisible
             || StudioPluginVisible
             || (
@@ -392,8 +384,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 OnPropertyChanged();
             }
         }
-
-        public Visibility CommunityContentVisibility => CommunityVisible ? Visibility.Visible : Visibility.Collapsed;
 
         public Visibility RojoVisibility => RojoVisible ? Visibility.Visible : Visibility.Collapsed;
 
@@ -722,38 +712,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 await UninstallFleasionAsync();
         }
 
-        public bool communitycontentenabler
-        {
-            get => App.Settings.Prop.ClassicCommunityContent;
-            set
-            {
-                if (App.Settings.Prop.ClassicCommunityContent == value)
-                    return;
-                App.Settings.Prop.ClassicCommunityContent = value;
-                App.Settings.Save();
-                OnPropertyChanged();
-                _ = DebounceCommunityAsync();
-            }
-        }
-
-        private async Task DebounceCommunityAsync()
-        {
-            int rev = Interlocked.Increment(ref _communityRev);
-            if (!App.Settings.Prop.ClassicCommunityContent)
-                StopAllDownloads();
-            try
-            {
-                await Task.Delay(ToggleDebounceMs);
-            }
-            catch { }
-            if (rev != Volatile.Read(ref _communityRev))
-                return;
-            if (App.Settings.Prop.ClassicCommunityContent)
-                await InstallCommunityContentAsync();
-        }
-
-        public void UpdateCommunityContent() => _ = InstallCommunityContentAsync();
-
         public void StopAllDownloads()
         {
             try
@@ -795,19 +753,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                     App.Settings.Prop.Fleasion = false;
                     App.Settings.Save();
                     OnPropertyChanged(nameof(fleasionenabler));
-                }
-            });
-        }
-
-        private void RevertCommunityToggle()
-        {
-            Application.Current?.Dispatcher.Invoke(() =>
-            {
-                if (App.Settings.Prop.ClassicCommunityContent)
-                {
-                    App.Settings.Prop.ClassicCommunityContent = false;
-                    App.Settings.Save();
-                    OnPropertyChanged(nameof(communitycontentenabler));
                 }
             });
         }
@@ -944,89 +889,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             }
         }
 
-        private async Task InstallCommunityContentAsync()
-        {
-            var (cts, ct) = BeginOperation();
-            string tempZip = Path.Combine(Path.GetTempPath(), "voidstrap-community-content.zip");
-            string tempDir = Path.Combine(Path.GetTempPath(), "voidstrap-community-content");
-            try
-            {
-                await _gate.WaitAsync(ct);
-                try
-                {
-                    if (!ClassicClients.EngineInstalled)
-                    {
-                        Frontend.ShowMessageBox(
-                            "Install a Roblox client from the Downloads page first, then enable Community Content.",
-                            MessageBoxImage.Warning
-                        );
-                        return;
-                    }
-
-                    OnProgressChanged?.Invoke("Preparing community content", -1.0, true);
-                    SafeDelete(tempZip);
-                    SafeDelete(tempZip + ".part");
-                    SafeDeleteDir(tempDir);
-
-                    var urls = new[]
-                    {
-                        "https://codeload.github.com/hereelabs/ORRH-UGC-Repository/zip/refs/heads/main",
-                        "https://github.com/hereelabs/ORRH-UGC-Repository/archive/refs/heads/main.zip",
-                    };
-                    bool ok = await DownloadToFileAsync(urls, tempZip, "Downloading community content", ct);
-                    if (!ok)
-                        return;
-
-                    ct.ThrowIfCancellationRequested();
-                    OnProgressChanged?.Invoke("Installing community content", -1.0, true);
-                    await Task.Run(
-                        () =>
-                            Voidstrap.Utility.SafeZipExtractor.ExtractToDirectory(
-                                tempZip,
-                                tempDir,
-                                maxExpandedBytes: 2147483648L,
-                                token: ct
-                            ),
-                        ct
-                    );
-                    string extracted = Directory.GetDirectories(tempDir).FirstOrDefault() ?? tempDir;
-
-                    await Task.Run(
-                        () =>
-                        {
-                            CopyMerge(Path.Combine(extracted, "data"), Path.Combine(ClassicClients.Root, "data"), ct);
-                            CopyMerge(Path.Combine(extracted, "maps"), Path.Combine(ClassicClients.Root, "maps"), ct);
-                        },
-                        ct
-                    );
-
-                    OnProgressChanged?.Invoke("Community content updated", 1.0, true);
-                    await Task.Delay(700, ct);
-                }
-                finally
-                {
-                    _gate.Release();
-                }
-            }
-            catch (OperationCanceledException)
-            {
-                if (_userCancel)
-                    RevertCommunityToggle();
-            }
-            catch (Exception ex)
-            {
-                Frontend.ShowMessageBox("Could not install community content: " + ex.Message, MessageBoxImage.Error);
-            }
-            finally
-            {
-                SafeDelete(tempZip);
-                SafeDelete(tempZip + ".part");
-                SafeDeleteDir(tempDir);
-                OnProgressChanged?.Invoke("", -1.0, false);
-                EndOperation(cts);
-            }
-        }
-
         private async Task UninstallFleasionAsync()
         {
             var (cts, ct) = BeginOperation();
@@ -1115,50 +977,6 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             {
                 return true;
             }
-        }
-
-        private static void CopyMerge(string source, string target, CancellationToken token)
-        {
-            if (!Directory.Exists(source))
-                return;
-            Directory.CreateDirectory(target);
-            foreach (string file in Directory.GetFiles(source))
-            {
-                token.ThrowIfCancellationRequested();
-                string ext = Path.GetExtension(file).ToLowerInvariant();
-                if (ext == ".dll" || ext == ".md" || ext == ".ps1" || ext == ".gitignore")
-                    continue;
-                File.Copy(file, Path.Combine(target, Path.GetFileName(file)), true);
-                token.ThrowIfCancellationRequested();
-            }
-            foreach (string dir in Directory.GetDirectories(source))
-            {
-                token.ThrowIfCancellationRequested();
-                string name = Path.GetFileName(dir);
-                if (name.StartsWith('.'))
-                    continue;
-                CopyMerge(dir, Path.Combine(target, name), token);
-            }
-        }
-
-        private static void SafeDelete(string path)
-        {
-            try
-            {
-                if (File.Exists(path))
-                    File.Delete(path);
-            }
-            catch { }
-        }
-
-        private static void SafeDeleteDir(string path)
-        {
-            try
-            {
-                if (Directory.Exists(path))
-                    Directory.Delete(path, true);
-            }
-            catch { }
         }
 
         private static void OpenFolder(string path)

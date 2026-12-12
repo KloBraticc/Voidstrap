@@ -92,7 +92,6 @@ internal static partial class LinuxStartup
         "assetwarpcleanup",
         "nvapply",
         "telemetryblock",
-        "orcredirect",
     ];
 
     private static int _confirmed;

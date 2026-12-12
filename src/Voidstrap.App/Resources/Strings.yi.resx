@@ -5085,12 +5085,6 @@ Roblox וועט זיין דאַונלאָודיד ווען איר קאַטער �
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ינסטאַלירן טעקע</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>קלאַסיש קלייאַנץ</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>מאַפּע</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>קלייַבן אַן ינסטאַלל אויף די לינקס צו זען די דעטאַילס.</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>קלאָץ אין אָדער צייכן אַרויף אין די Roblox פֿענצטער. Voidstrap סאַוועס די חשבון ווי באַלד ווי איר זענט לאָגד אין.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>קיין מאַפּס אינסטאַלירן</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>דרוק אַ שליסל, Esc קאַנסאַלז</value>
   </data>
@@ -8427,9 +8418,6 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>גילט פֿאַר</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>קלאַסישע קליענטן</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>ווען צוויי מאָדס פֿאַרבײַטן די זעלבע טעקע, ווערט גענוצט דער העכערער.</value>
   </data>
@@ -9218,18 +9206,6 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>קאַנפיגיער קאָנטראָללער ווייבריישאַן און אַדאַפּטיוו טריגערז.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>דער קלאַסיש Roblox קליענט דאַרף די Microsoft Visual C++ 2005 Redistributable (x86). ינסטאַלירן עס פֿון Microsoft צו פאָרזעצן?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>דאַונלאָודינג די Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>ינסטאָלינג די Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows קען נישט לאָדן דעם קלאַסיש קליענט. ינסטאַלירן אָדער פאַרריכטן די Microsoft Visual C++ 2005 Redistributable (x86) פֿון Microsoft, און פּרובירן ווידער.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>זענט איר זיכער אַז איר ווילט זיך באַטייליקן אין דעם שפּיל?</value>
   </data>
@@ -9852,9 +9828,6 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>אַלץ</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>קלאַסיש</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>לינעאַר</value>

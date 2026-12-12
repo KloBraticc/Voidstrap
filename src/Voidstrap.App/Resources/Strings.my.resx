@@ -5085,12 +5085,6 @@ Roblox သည် ၎င်းကိုVoidstrap မှတစ်ဆင့် ပ�
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>ဖိုင်တွဲကို ထည့်သွင်းပါ။</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>ဂန္တဝင် ဖောက်သည်များ</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>မြေပုံ</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>၎င်း၏အသေးစိတ်အချက်အလက်များကိုကြည့်ရှုရန် ဘယ်ဘက်ရှိ ထည့်သွင်းမှုတစ်ခုကို ရွေးပါ။</value>
   </data>
@@ -7111,9 +7105,6 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>အကောင့်ဝင်ပါ သို့မဟုတ် Roblox ဝင်းဒိုးတွင် စာရင်းသွင်းပါ။ သင်ဝင်ရောက်ပြီးသည်နှင့် Voidstrap သည် အကောင့်ကို သိမ်းဆည်းသည်။</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>မြေပုံများ ထည့်သွင်းထားခြင်းမရှိပါ။</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>သော့ကိုနှိပ်ပါ၊ Esc သည် ပယ်ဖျက်သည်။</value>
   </data>
@@ -8427,9 +8418,6 @@ Voidstrap ဖိုင်တိုင်းကို ၎င်းကိုမထ
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>သက်ဆိုင်သည်</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>ဂန္ထဝင် ကလိုင်းယင့်များ</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>မော့ဒ်နှစ်ခုက ဖိုင်တစ်ခုတည်းကို အစားထိုးလျှင် စာရင်းတွင် အပေါ်ရှိတစ်ခုကို အသုံးပြုသည်။</value>
   </data>
@@ -9218,18 +9206,6 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>ထိန်းချုပ်ကိရိယာတုန်ခါမှုနှင့် လိုက်လျောညီထွေဖြစ်စေသော အစပျိုးမှုများကို စီစဉ်သတ်မှတ်ပါ။</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>ဤဂန္ထဝင် Roblox အသုံးပြုသူသည် Microsoft Visual C++ 2005 Redistributable (x86) လိုအပ်ပါသည်။ ဆက်လုပ်ရန် ၎င်းကို Microsoft မှ ထည့်သွင်းမလား။</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) ကို ဒေါင်းလုပ်ဆွဲနေသည်။</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Microsoft Visual C++ 2005 Redistributable (x86) ကို တပ်ဆင်ခြင်း။</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows သည် ဤဂန္ထဝင် ကလိုင်းယင့်ကို ဖွင့်၍မရပါ။ Microsoft မှ Microsoft Visual C++ 2005 Redistributable (x86) ကို ထည့်သွင်း သို့မဟုတ် ပြုပြင်ပါ၊ ထို့နောက် ထပ်စမ်းကြည့်ပါ။</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>ဒီဂိမ်းမှာ ပါဝင်ဖို့ သေချာပါသလား။</value>
   </data>
@@ -9852,9 +9828,6 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>အရာအားလုံး</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>ဂန္ထဝင်</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>တစ်ပြေးညီ</value>

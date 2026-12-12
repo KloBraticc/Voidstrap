@@ -5085,12 +5085,6 @@ Roblox do të shkarkohet kur ta lëshoni për herë të parë përmes Voidstrap.
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Instaloni dosjen</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klientë klasikë</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Harta</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Zgjidh një instalim në të majtë për të parë detajet e tij.</value>
   </data>
@@ -7111,9 +7105,6 @@ Dërgojani atë skedar kujtdo që ju ndihmon. Të dhënat personale si emri i p�
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Identifikohu ose regjistrohu në dritaren Roblox. Voidstrap ruan llogarinë sapo të regjistroheni.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Nuk ka harta të instaluara</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Shtypni një buton, Esc anulon</value>
   </data>
@@ -8428,9 +8419,6 @@ E lejon atë?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Zbatohet për</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klientët klasikë</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Kur dy mode zëvendësojnë të njëjtin skedar, përdoret ai më lart në listë.</value>
   </data>
@@ -9219,18 +9207,6 @@ Të instalohet SteamVR tani?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Konfiguro dridhjet e kontrolluesit dhe shkasat adaptues.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Ky klient klasik Roblox ka nevojë për Microsoft Visual C++ 2005 Redistributable (x86). Të instalohet nga Microsoft për të vazhduar?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Duke shkarkuar Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Instalimi i Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows nuk mund ta ngarkonte këtë klient klasik. Instaloni ose riparoni Microsoft Visual C++ 2005 Redistributable (x86) nga Microsoft, më pas provoni përsëri.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>A je i sigurt që dëshiron t’i bashkohesh kësaj loje?</value>
   </data>
@@ -9853,9 +9829,6 @@ Zgjidh një dosje tjetër dhe provo sërish.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Gjithçka</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klasike</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Linear</value>

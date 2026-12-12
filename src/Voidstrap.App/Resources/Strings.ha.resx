@@ -5085,12 +5085,6 @@ Me kuke so ku yi?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Shigar babban fayil</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Classic abokan ciniki</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Taswira</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Zaɓi shigarwa a hagu don ganin cikakkun bayanai.</value>
   </data>
@@ -7105,9 +7099,6 @@ Aika waccan fayil ɗin ga duk wanda yake taimakon ku. An cire bayanan sirri kama
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Shiga ko yi rajista a cikin taga Roblox. Voidstrap yana adana asusun da zaran kun shiga.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Ba a shigar da taswira ba</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Danna maɓalli, Esc ya soke</value>
   </data>
@@ -8422,9 +8413,6 @@ Bada shi?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Yana shafar</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Abokan ciniki na gargajiya</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Idan mods biyu suka maye fayil ɗaya, ana amfani da wanda ke sama a jerin.</value>
   </data>
@@ -9213,18 +9201,6 @@ Shigar SteamVR yanzu?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Saita jijjiga mai sarrafawa da abubuwan jan hankali.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Wannan classic Roblox abokin ciniki yana buƙatar Microsoft Visual C++ 2005 Redistributable (x86). Sanya shi daga Microsoft don ci gaba?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Saukewa: Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Ana girka Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows ba zai iya ɗaukar wannan babban abokin ciniki ba. Shigar ko gyara Microsoft Visual C++ 2005 Redistributable (x86) daga Microsoft, sannan a sake gwadawa.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Kun tabbata kuna son shiga wannan wasan?</value>
   </data>
@@ -9847,9 +9823,6 @@ Zaɓi babban fayil daban kuma a sake gwadawa.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Komai</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Classic</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Litattafai</value>

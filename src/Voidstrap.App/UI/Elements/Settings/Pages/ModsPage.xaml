@@ -524,7 +524,6 @@
                               <MenuItem Header="{resources:Loc Menu_Mods_Managed_AppliesTo}">
                                 <MenuItem Header="{resources:Loc Menu_Mods_Managed_TargetRoblox}" IsCheckable="True" StaysOpenOnClick="True" IsChecked="{Binding AppliesToRoblox}" />
                                 <MenuItem Header="{resources:Loc Menu_Mods_Managed_TargetStudio}" IsCheckable="True" StaysOpenOnClick="True" IsChecked="{Binding AppliesToStudio}" />
-                                <MenuItem Header="{resources:Loc Menu_Mods_Managed_TargetClassic}" IsCheckable="True" StaysOpenOnClick="True" IsChecked="{Binding AppliesToClassic}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}" />
                               </MenuItem>
                               <Separator />
                               <MenuItem Header="{resources:Loc Ui_Mods_RemoveMod}" Foreground="{DynamicResource SystemFillColorCriticalBrush}" Command="{Binding PlacementTarget.Tag.RemoveManagedModCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" CommandParameter="{Binding}" />

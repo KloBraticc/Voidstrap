@@ -5256,12 +5256,6 @@ Co chcesz zrobić?</value>
   <data name="Ui.Pages.InstallFolder" xml:space="preserve">
     <value>Folder instalacji</value>
   </data>
-  <data name="Ui.Pages.ClassicClients" xml:space="preserve">
-    <value>Klasyczne klienty</value>
-  </data>
-  <data name="Ui.Pages.Map" xml:space="preserve">
-    <value>Mapa</value>
-  </data>
   <data name="Ui.Pages.PickAnInstallOnTheLeft" xml:space="preserve">
     <value>Wybierz instalację po lewej, aby zobaczyć szczegóły.</value>
   </data>
@@ -7417,9 +7411,6 @@ Wyślij ten plik osobie, która Ci pomaga. Dane osobowe, takie jak nazwa użytko
   <data name="Accounts.SignIn.RobloxApp" xml:space="preserve">
     <value>Zaloguj się lub zarejestruj w oknie Roblox. Voidstrap zapisze konto, gdy tylko się zalogujesz.</value>
   </data>
-  <data name="Ui.Pages.NoMapsInstalled" xml:space="preserve">
-    <value>Brak zainstalowanych map</value>
-  </data>
   <data name="Ui.RiShade.OverlayKey.Press" xml:space="preserve">
     <value>Naciśnij klawisz, Esc anuluje</value>
   </data>
@@ -8734,9 +8725,6 @@ Zezwolić?</value>
   <data name="Menu.Mods.Managed.AppliesTo" xml:space="preserve">
     <value>Dotyczy</value>
   </data>
-  <data name="Menu.Mods.Managed.TargetClassic" xml:space="preserve">
-    <value>Klasyczne klienty</value>
-  </data>
   <data name="Menu.Mods.Managed.ConflictRule" xml:space="preserve">
     <value>Gdy dwa mody podmieniają ten sam plik, używany jest ten wyżej na liście.</value>
   </data>
@@ -9525,18 +9513,6 @@ Zainstalować SteamVR teraz?</value>
   <data name="Ui.Controller.Description" xml:space="preserve">
     <value>Skonfiguruj wibracje kontrolera i wyzwalacze adaptacyjne.</value>
   </data>
-  <data name="ClassicClients.VisualCpp.InstallPrompt" xml:space="preserve">
-    <value>Ten klasyczny klient Roblox potrzebuje Microsoft Visual C++ 2005 Redistributable (x86). Zainstalować go z Microsoft, aby kontynuować?</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Downloading" xml:space="preserve">
-    <value>Pobieranie pliku Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.Installing" xml:space="preserve">
-    <value>Instalowanie Microsoft Visual C++ 2005 Redistributable (x86)</value>
-  </data>
-  <data name="ClassicClients.VisualCpp.InstallFailed" xml:space="preserve">
-    <value>Windows nie mógł załadować tego klasycznego klienta. Zainstaluj lub napraw Microsoft Visual C++ 2005 Redistributable (x86) z Microsoft, a następnie spróbuj ponownie.</value>
-  </data>
   <data name="ContextMenu.GameBrowser.ConfirmJoin" xml:space="preserve">
     <value>Czy na pewno chcesz dołączyć do tej gry?</value>
   </data>
@@ -10159,9 +10135,6 @@ Wybierz inny folder i spróbuj ponownie.</value>
   </data>
   <data name="Ui.Downloads.Filter.Everything" xml:space="preserve">
     <value>Wszystko</value>
-  </data>
-  <data name="Ui.Downloads.Filter.Classic" xml:space="preserve">
-    <value>Klasyczny</value>
   </data>
   <data name="Ui.CustomTheme.Gradient.Linear" xml:space="preserve">
     <value>Liniowy</value>
