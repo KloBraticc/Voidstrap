@@ -13,7 +13,7 @@
 		<SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
 		<PublishTrimmed>false</PublishTrimmed>
 		<SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
-		<ProGpuWpfSystemFormatsNrbfVersion>11.0.0</ProGpuWpfSystemFormatsNrbfVersion>
+		<ProGpuWpfSystemFormatsNrbfVersion>11.0.1</ProGpuWpfSystemFormatsNrbfVersion>
 		<BaseOutputPath Condition="'$(RuntimeIdentifier)' != '' And '$(VoidstrapLinuxPackagingRoot)' == ''">bin-$(RuntimeIdentifier)\</BaseOutputPath>
 		<AssemblyName>Voidstrap</AssemblyName>
 		<RootNamespace>Voidstrap</RootNamespace>
