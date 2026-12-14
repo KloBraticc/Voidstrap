@@ -10666,28 +10666,28 @@ RiShade aktivieren?</value>
     <value>Vollbild</value>
   </data>
   <data name="Ui.Home.Wrapped2026" xml:space="preserve">
-    <value>Leerenriemen umwickelt {0}</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.Title" xml:space="preserve">
-    <value>Leerenriemen umwickelt {0}</value>
+    <value>Voidstrap Wrapped {0}</value>
   </data>
   <data name="Ui.Wrapped.NoAccountMessage" xml:space="preserve">
-    <value>Melden Sie sich bei Roblox an oder geben Sie einen Benutzernamen ein, um Ihr {0} Wrapped zu generieren.</value>
+    <value>Melde dich bei Roblox an oder gib einen Benutzernamen ein, um dein Wrapped {0} zu erstellen.</value>
   </data>
   <data name="Ui.Wrapped.UserNotFound" xml:space="preserve">
-    <value>Dieser Roblox-Benutzer konnte nicht gefunden werden. Überprüfen Sie den Benutzernamen oder die Benutzer-ID und versuchen Sie es erneut.</value>
+    <value>Dieser Roblox-Benutzer wurde nicht gefunden. Prüfe den Benutzernamen oder die Benutzer-ID und versuche es erneut.</value>
   </data>
   <data name="Ui.Wrapped.LoadFailedMessage" xml:space="preserve">
-    <value>Roblox Wrapped konnte momentan nicht geladen werden. Versuchen Sie, die Seite zu aktualisieren oder Ihre Verbindung zu überprüfen.</value>
+    <value>Roblox Wrapped konnte gerade nicht geladen werden. Aktualisiere oder prüfe deine Verbindung.</value>
   </data>
   <data name="Ui.Wrapped.Loading" xml:space="preserve">
-    <value>Sammeln Sie Ihre {0} Roblox Geschichte ...</value>
+    <value>Deine Roblox-Geschichte {0} wird zusammengestellt...</value>
   </data>
   <data name="Ui.Wrapped.SignIn" xml:space="preserve">
-    <value>Anmelden mit Roblox</value>
+    <value>Mit Roblox anmelden</value>
   </data>
   <data name="Ui.Wrapped.LookupPlaceholder" xml:space="preserve">
-    <value>Geben Sie Roblox @username oder die ID ein</value>
+    <value>Roblox-@Benutzername oder ID eingeben</value>
   </data>
   <data name="Ui.Wrapped.LookupAction" xml:space="preserve">
     <value>Laden</value>
@@ -10696,25 +10696,25 @@ RiShade aktivieren?</value>
     <value>Aktualisieren</value>
   </data>
   <data name="Ui.Wrapped.SwitchUserTooltip" xml:space="preserve">
-    <value>Suchen Sie nach einem anderen Roblox-Konto</value>
+    <value>Ein anderes Roblox-Konto nachschlagen</value>
   </data>
   <data name="Ui.Wrapped.PrevTooltip" xml:space="preserve">
     <value>Zurück</value>
   </data>
   <data name="Ui.Wrapped.NextTooltip" xml:space="preserve">
-    <value>Nächste</value>
+    <value>Weiter</value>
   </data>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
-    <value>Erneut abspielen</value>
+    <value>Nochmal ansehen</value>
   </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
-    <value>VOIDSTRAP UMWICKELT {0}</value>
+    <value>VOIDSTRAP WRAPPED {0}</value>
   </data>
   <data name="Ui.Wrapped.ConnectTitle" xml:space="preserve">
-    <value>Verbinden Sie ein Roblox-Konto</value>
+    <value>Roblox-Konto verbinden</value>
   </data>
   <data name="Ui.Wrapped.LookupTitle" xml:space="preserve">
-    <value>Suchen Sie nach einem Roblox-Profil</value>
+    <value>Roblox-Profil nachschlagen</value>
   </data>
   <data name="Ui.Wrapped.ProfileUnavailable" xml:space="preserve">
     <value>Profil nicht verfügbar</value>
@@ -10723,52 +10723,52 @@ RiShade aktivieren?</value>
     <value>Wrapped konnte nicht geladen werden</value>
   </data>
   <data name="Ui.Wrapped.LookupHeader" xml:space="preserve">
-    <value>ODER SUCHEN SIE EIN ÖFFENTLICHES ROBLOX-PROFIL</value>
+    <value>ODER EIN ÖFFENTLICHES ROBLOX-PROFIL NACHSCHLAGEN</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke1" xml:space="preserve">
-    <value>Hoppla, es sieht so aus, als hätten Sie nichts für {0} gehabt. LOL</value>
+    <value>Hoppla, sieht aus, als hättest du {0} nichts gemacht. LOL</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke2" xml:space="preserve">
-    <value>Null. Nichts. Nada. {0} sagte: „Wer ist das?“</value>
+    <value>Null. Nichts. Nada. {0} so: „Wer bist du?“</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke3" xml:space="preserve">
     <value>{0} war eine Geisterstadt und du warst der Geist.</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke4" xml:space="preserve">
-    <value>Keine Abzeichen, keine Öffnungszeiten, keine Chats. Verdächtig ruhig, ehrlich.</value>
+    <value>Keine Abzeichen, keine Stunden, keine Chats. Verdächtig ruhig, ehrlich gesagt.</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke5" xml:space="preserve">
-    <value>Roblox überprüfte die Quittungen und {0} kam leer zurück.</value>
+    <value>Roblox hat die Belege geprüft und {0} war leer.</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke6" xml:space="preserve">
     <value>Wir haben überall gesucht. Sogar unter der Karte. Nichts.</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke7" xml:space="preserve">
-    <value>{0}? Habe noch nie von ihr gehört.</value>
+    <value>{0}? Nie gehört.</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke8" xml:space="preserve">
-    <value>Du hast wirklich „Gras anfassen“ gesagt und es auch so gemeint, oder?</value>
+    <value>Du hast „geh mal raus“ also wirklich ernst genommen, was?</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke9" xml:space="preserve">
     <value>Das Jahr ist passiert. Du warst offenbar woanders.</value>
   </data>
   <data name="Ui.Wrapped.EmptyJoke10" xml:space="preserve">
-    <value>Da es nichts zu verpacken gibt, hier stattdessen diese Nachricht. Glückwunsch.</value>
+    <value>Nichts zum Einpacken, also bekommst du stattdessen diese Nachricht. Glückwunsch.</value>
   </data>
   <data name="Ui.Wrapped.EmptyHint1" xml:space="preserve">
-    <value>Spielen Sie etwas und kommen Sie dann zurück und aktualisieren Sie Ihr {0} Wrapped.</value>
+    <value>Spiel eine Runde und aktualisiere dann dein Wrapped {0}.</value>
   </data>
   <data name="Ui.Wrapped.EmptyHint2" xml:space="preserve">
-    <value>Laden Sie ein Spiel hoch und schenken Sie {0} etwas, das Sie in Erinnerung behalten wird.</value>
+    <value>Starte ein Spiel und gib {0} etwas, woran man sich erinnert.</value>
   </data>
   <data name="Ui.Wrapped.ShortBrand" xml:space="preserve">
-    <value>VERPACKT {0}</value>
+    <value>WRAPPED {0}</value>
   </data>
   <data name="Ui.Wrapped.JoinedYear" xml:space="preserve">
-    <value>Beigetreten {0:yyyy}</value>
+    <value>Dabei seit {0:yyyy}</value>
   </data>
   <data name="Ui.Wrapped.JoinedDate" xml:space="preserve">
-    <value>Beigetreten {0:MMMM d, yyyy}</value>
+    <value>Beigetreten am {0:MMMM d, yyyy}</value>
   </data>
   <data name="Ui.Wrapped.FriendsCount" xml:space="preserve">
     <value>{0:N0} Freunde</value>
@@ -10780,22 +10780,22 @@ RiShade aktivieren?</value>
     <value>Roblox Premium</value>
   </data>
   <data name="Ui.Wrapped.PoweredBy" xml:space="preserve">
-    <value>Dein Jahr auf Roblox, unterstützt durch Roblox-APIs</value>
+    <value>Dein Jahr auf Roblox, mit Daten aus den Roblox-APIs</value>
   </data>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>FAVORIT</value>
   </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
-    <value>ERFAHRUNGEN</value>
+    <value>SPIELE</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
-    <value>Die Roblox-Welten, die sich in {0} wie zu Hause anfühlten.</value>
+    <value>Die Roblox-Welten, in denen du dich {0} zu Hause gefühlt hast.</value>
   </data>
   <data name="Ui.Wrapped.TopGenre" xml:space="preserve">
     <value>Top-Genre: {0}</value>
   </data>
   <data name="Ui.Wrapped.RobloxJourney" xml:space="preserve">
-    <value>ROBLOX-REISE</value>
+    <value>DEINE ROBLOX-REISE</value>
   </data>
   <data name="Ui.Wrapped.DayOnRoblox" xml:space="preserve">
     <value>TAG AUF ROBLOX</value>
@@ -10810,16 +10810,16 @@ RiShade aktivieren?</value>
     <value>SELTENSTES {0}-ABZEICHEN</value>
   </data>
   <data name="Ui.Wrapped.WinRate" xml:space="preserve">
-    <value>{0} GEWINNRATE</value>
+    <value>{0} GEWINNQUOTE</value>
   </data>
   <data name="Ui.Wrapped.WinRateLower" xml:space="preserve">
-    <value>{0}-Gewinnrate</value>
+    <value>{0} Gewinnquote</value>
   </data>
   <data name="Ui.Wrapped.Awarded" xml:space="preserve">
-    <value>{0:N0} AUSGEZEICHNET</value>
+    <value>{0:N0} MAL VERGEBEN</value>
   </data>
   <data name="Ui.Wrapped.UnlockedInGame" xml:space="preserve">
-    <value>Freigeschaltet in {0} auf {1:MMM d, yyyy}</value>
+    <value>Freigeschaltet in {0} am {1:MMM d, yyyy}</value>
   </data>
   <data name="Ui.Wrapped.UnlockedOn" xml:space="preserve">
     <value>Freigeschaltet am {0:MMM d, yyyy}</value>
@@ -10828,16 +10828,16 @@ RiShade aktivieren?</value>
     <value>DEIN ROBLOX</value>
   </data>
   <data name="Ui.Wrapped.Squad" xml:space="preserve">
-    <value>KADER</value>
+    <value>CREW</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
-    <value>Schätzen Sie sie. Feiern Sie mit ihnen. Treten Sie ihnen ohne Vorankündigung bei.</value>
+    <value>Schätze sie. Spiel mit ihnen. Tritt ihrem Spiel ohne Vorwarnung bei.</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
-    <value>{0:N0}{1}-Nachricht</value>
+    <value>{0:N0}{1} Nachricht</value>
   </data>
   <data name="Ui.Wrapped.MessagesCount" xml:space="preserve">
-    <value>{0:N0}{1}-Nachrichten</value>
+    <value>{0:N0}{1} Nachrichten</value>
   </data>
   <data name="Ui.Wrapped.AvatarStyle" xml:space="preserve">
     <value>AVATAR-STIL</value>
@@ -10849,16 +10849,16 @@ RiShade aktivieren?</value>
     <value>{0} Rig</value>
   </data>
   <data name="Ui.Wrapped.EquippedItems" xml:space="preserve">
-    <value>{0:N0} Ausgestattete Gegenstände</value>
+    <value>{0:N0} ausgerüstete Items</value>
   </data>
   <data name="Ui.Wrapped.SavedOutfits" xml:space="preserve">
-    <value>{0:N0} Gespeicherte Outfits</value>
+    <value>{0:N0} gespeicherte Outfits</value>
   </data>
   <data name="Ui.Wrapped.CollectedIn" xml:space="preserve">
-    <value>{0:N0}{1} Gesammelt in {2}</value>
+    <value>{0:N0}{1} gesammelt in {2}</value>
   </data>
   <data name="Ui.Wrapped.Communities" xml:space="preserve">
-    <value>GEMEINSCHAFTEN</value>
+    <value>COMMUNITYS</value>
   </data>
   <data name="Ui.Wrapped.RobloxGroupJoined" xml:space="preserve">
     <value>Roblox-Gruppe beigetreten</value>
@@ -10870,34 +10870,34 @@ RiShade aktivieren?</value>
     <value>PRIMÄRGRUPPE</value>
   </data>
   <data name="Ui.Wrapped.TopGroup" xml:space="preserve">
-    <value>SPITZENGRUPPE</value>
+    <value>TOP-GRUPPE</value>
   </data>
   <data name="Ui.Wrapped.GroupMembers" xml:space="preserve">
-    <value>{0} · {1:N0}-Mitglieder</value>
+    <value>{0} · {1:N0} Mitglieder</value>
   </data>
   <data name="Ui.Wrapped.GroupMembersOnly" xml:space="preserve">
-    <value>{0:N0}-Mitglieder</value>
+    <value>{0:N0} Mitglieder</value>
   </data>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
-    <value>TOP-ERFAHRUNG</value>
+    <value>TOP-SPIEL</value>
   </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX-SIDEKICK</value>
   </data>
   <data name="Ui.Wrapped.FriendsFollowers" xml:space="preserve">
-    <value>FREUNDE &amp; FOLGER</value>
+    <value>FREUNDE &amp; FOLLOWER</value>
   </data>
   <data name="Ui.Wrapped.Followers" xml:space="preserve">
-    <value>{0:N0}-Follower</value>
+    <value>{0:N0} Follower</value>
   </data>
   <data name="Ui.Wrapped.GroupsCount" xml:space="preserve">
-    <value>{0:N0}-Gruppen</value>
+    <value>{0:N0} Gruppen</value>
   </data>
   <data name="Ui.Wrapped.RobloxCommunities" xml:space="preserve">
-    <value>Roblox-Gemeinschaften</value>
+    <value>Roblox-Communitys</value>
   </data>
   <data name="Ui.Wrapped.Share" xml:space="preserve">
-    <value>Aktie</value>
+    <value>Teilen</value>
   </data>
   <data name="Ui.Wrapped.SinceYear" xml:space="preserve">
     <value>Seit {0:yyyy}</value>
@@ -10906,52 +10906,52 @@ RiShade aktivieren?</value>
     <value>von {0}</value>
   </data>
   <data name="Ui.Wrapped.BadgeOne" xml:space="preserve">
-    <value>{0}-Abzeichen</value>
+    <value>{0} Abzeichen</value>
   </data>
   <data name="Ui.Wrapped.Badges" xml:space="preserve">
-    <value>{0}-Abzeichen</value>
+    <value>{0} Abzeichen</value>
   </data>
   <data name="Ui.Wrapped.LikedPercent" xml:space="preserve">
-    <value>{0}% gefällt mir</value>
+    <value>{0}% Likes</value>
   </data>
   <data name="Ui.Wrapped.Played" xml:space="preserve">
     <value>Gespielt</value>
   </data>
   <data name="Ui.Wrapped.SessionOne" xml:space="preserve">
-    <value>{0}-Sitzung</value>
+    <value>{0} Sitzung</value>
   </data>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
-    <value>{0}-Sitzungen</value>
+    <value>{0} Sitzungen</value>
   </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
-    <value>{0}-ABZEICHEN ENTSPERRT</value>
+    <value>{0} FREIGESCHALTETE ABZEICHEN</value>
   </data>
   <data name="Ui.Wrapped.HeroBadgesPeak" xml:space="preserve">
-    <value>Spitzenmonat: {0} ({1} verdient) für alle {2}-Erlebnisse.</value>
+    <value>Bester Monat: {0} ({1} verdient) in {2} Spielen.</value>
   </data>
   <data name="Ui.Wrapped.HeroBadgesSub" xml:space="preserve">
-    <value>Verdient durch {0}-Erfahrungen in {1}.</value>
+    <value>Verdient in {0} Spielen im Jahr {1}.</value>
   </data>
   <data name="Ui.Wrapped.HeroBadgesTag" xml:space="preserve">
-    <value>{0}-ABZEICHEN</value>
+    <value>ABZEICHEN {0}</value>
   </data>
   <data name="Ui.Wrapped.HeroHoursLabel" xml:space="preserve">
-    <value>{0} GESPIELTE STUNDEN</value>
+    <value>GESPIELTE STUNDEN {0}</value>
   </data>
   <data name="Ui.Wrapped.HeroHoursSub" xml:space="preserve">
-    <value>Über {0}-Sitzungen hinweg über {1}-aktive Tage in {2}.</value>
+    <value>In {0} Sitzungen an {1} aktiven Tagen im Jahr {2}.</value>
   </data>
   <data name="Ui.Wrapped.HeroStreakTag" xml:space="preserve">
-    <value>{0}-TÄGIGER STREAK</value>
+    <value>{0} TAGE AM STÜCK</value>
   </data>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
-    <value>{0} SPIELZEIT</value>
+    <value>SPIELZEIT {0}</value>
   </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>TAGE AUF ROBLOX</value>
   </data>
   <data name="Ui.Wrapped.HeroAccountSub" xml:space="preserve">
-    <value>Konto erstellt {0}. Spielen Sie, verdienen Sie Abzeichen und finden Sie Freunde, um Ihr {1} Wrapped auszufüllen.</value>
+    <value>Konto erstellt am {0}. Spiel, sammle Abzeichen und finde Freunde, um dein Wrapped {1} zu füllen.</value>
   </data>
   <data name="Ui.Wrapped.HeroYearTag" xml:space="preserve">
     <value>{0} JAHR AUF ROBLOX</value>
@@ -10963,16 +10963,16 @@ RiShade aktivieren?</value>
     <value>NEU BEI ROBLOX</value>
   </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
-    <value>{0}-Chat</value>
+    <value>{0} Chat</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
-    <value>{0}-Chats</value>
+    <value>{0} Chats</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>KUMPEL</value>
   </data>
   <data name="Ui.Wrapped.SidekickSubtitle" xml:space="preserve">
-    <value>Nur zwei Freunde, die Teamarbeit auf höchstem Niveau erleben.</value>
+    <value>Zwei Kumpels, Teamwork auf höchstem Niveau.</value>
   </data>
   <data name="Accounts.Actions" xml:space="preserve">
     <value>Kontoaktionen</value>
