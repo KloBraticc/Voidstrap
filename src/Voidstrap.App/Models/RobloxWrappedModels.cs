@@ -9,6 +9,14 @@ public enum WrappedLoadStatus
     Failed,
 }
 
+public enum WrappedHeroKind
+{
+    None,
+    Badges,
+    Hours,
+    AccountAge,
+}
+
 public sealed class WrappedExperience
 {
     public long UniverseId { get; init; }
@@ -39,9 +47,7 @@ public sealed class WrappedExperience
 
     public bool InContinue { get; init; }
 
-    public string Subtitle { get; init; } = string.Empty;
 
-    public string PrimaryMetric { get; init; } = string.Empty;
 }
 
 public sealed class WrappedBadge
@@ -86,6 +92,8 @@ public sealed class WrappedFriend
     public bool HasRecentChat { get; init; }
 
     public int ChatMessages { get; init; }
+
+    public bool ChatMessagesCapped { get; init; }
 
     public int ChatConversations { get; init; }
 
@@ -151,7 +159,7 @@ public sealed class RobloxWrappedData
 
     public bool Badges2026Capped { get; init; }
 
-    public string PeakBadgeMonth2026 { get; init; } = string.Empty;
+    public int PeakBadgeMonth2026 { get; init; }
 
     public int PeakBadgeMonthCount { get; init; }
 
@@ -191,15 +199,12 @@ public sealed class RobloxWrappedData
 
     public bool Purchases2026Capped { get; init; }
 
-    public string HeroStatLabel { get; init; } = string.Empty;
+    public WrappedHeroKind HeroKind { get; init; }
 
     public long HeroStatValue { get; init; }
 
     public bool HeroStatPlus { get; init; }
 
-    public string HeroStatSubtitle { get; init; } = string.Empty;
-
-    public string HeroStatBadgeText { get; init; } = string.Empty;
 
     public string DisplayLabel => string.IsNullOrWhiteSpace(DisplayName) ? Username : DisplayName;
 }

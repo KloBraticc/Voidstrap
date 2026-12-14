@@ -10708,9 +10708,6 @@
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>إعادة التشغيل</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>ملفوف بحزام فارغ</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>حزام باطل ملفوف {0}</value>
   </data>
@@ -10789,14 +10786,8 @@
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>مفضل</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>مفضل</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>الخبرات</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>خبرة</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>عوالم Roblox التي بدت وكأنها موطنك في {0}.</value>
@@ -10842,18 +10833,6 @@
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>نعتز بهم. احتفل معهم. انضم إليهم دون تنبيه.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>اللعب {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>في اللعبة</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>في الاستوديو</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>متواجد الآن</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>رسالة {0:N0}{1}</value>
@@ -10903,15 +10882,6 @@
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>أفضل تجربة</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>تلاعب الصورة الرمزية</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>روبلوكس</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>جاهز للعب</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>روبلوكس الصاحب</value>
   </data>
@@ -10954,12 +10924,6 @@
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>جلسات {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>الاختيار الأخير</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>في قائمة المتابعة الخاصة بك</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>تم فتح شارات {0}</value>
   </data>
@@ -10984,18 +10948,6 @@
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>وقت اللعب {0}</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>أصدقاء + متابعين</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>أصدقاء {0:N0} وأتباع {1:N0} جزء من دائرة {2} Roblox الخاصة بك.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} سنة على roblox</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>دائرة {0}</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>أيام على roblox</value>
   </data>
@@ -11011,23 +10963,11 @@
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>جديد في روبلوكس</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>{0} الخاص بك</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>لقطة {0} Voidstrap وRoblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>ملفوفة</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>دردشة {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>محادثات {0}</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>ولا يمكننا أن ننسى أصدقائك: الذين انضممت إليهم، والذين انضموا إليك.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>الصاحب</value>
@@ -11214,5 +11154,17 @@
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>مدفوعات المشاركة الجماعية</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>انقر أو استخدم مفاتيح الأسهم للمتابعة</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>تم نسخ رابط المشاركة إلى الحافظة.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>وقت اللعب يتتبعه Voidstrap على هذا الجهاز</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>الأشخاص الذين تحدثت معهم أكثر في {0}.</value>
   </data>
 </root>

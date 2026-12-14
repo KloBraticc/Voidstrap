@@ -10403,9 +10403,6 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>ਰੀਪਲੇ</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP ਲਪੇਟਿਆ</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP ਰੈਪਡ {0}</value>
   </data>
@@ -10484,13 +10481,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>ਮਨਪਸੰਦ</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>ਮਨਪਸੰਦ</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
-    <value>ਅਨੁਭਵ</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
     <value>ਅਨੁਭਵ</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
@@ -10537,18 +10528,6 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>ਉਨ੍ਹਾਂ ਦੀ ਕਦਰ ਕਰੋ। ਉਨ੍ਹਾਂ ਨਾਲ ਪਾਰਟੀ ਕਰੋ। ਬਿਨਾਂ ਕਿਸੇ ਸਿਰੇ ਦੇ ਉਹਨਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ।</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>{0} ਚਲਾਇਆ ਜਾ ਰਿਹਾ ਹੈ</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>ਖੇਡ ਵਿੱਚ</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>ਸਟੂਡੀਓ ਵਿੱਚ</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>ਹੁਣ ਆਨਲਾਈਨ</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} ਸੁਨੇਹਾ</value>
@@ -10598,15 +10577,6 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>ਚੋਟੀ ਦਾ ਅਨੁਭਵ</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>ਅਵਤਾਰ ਰਿਗ</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>ਰੋਬਲੋਕਸ</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>ਖੇਡਣ ਲਈ ਤਿਆਰ ਹੈ</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ਰੋਬਲੌਕਸ ਸਾਈਡਿਕਿਕ</value>
   </data>
@@ -10649,12 +10619,6 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} ਸੈਸ਼ਨ</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>ਹਾਲੀਆ ਚੋਣ</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>ਤੁਹਾਡੀ ਜਾਰੀ ਸੂਚੀ 'ਤੇ</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} ਬੈਜ ਅਨਲੌਕ ਕੀਤੇ ਗਏ</value>
   </data>
@@ -10679,18 +10643,6 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} ਪਲੇਟਾਈਮ</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>ਦੋਸਤ + ਫਾਲੋਅਰਜ਼</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} ਦੋਸਤ ਅਤੇ {1:N0} ਅਨੁਯਾਈ ਤੁਹਾਡੇ {2} ਰੋਬਲੋਕਸ ਸਰਕਲ ਦਾ ਹਿੱਸਾ ਹਨ।</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>ROBLOX 'ਤੇ {0} YRS</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} ਸਰਕਲ</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ਰੋਬਲੌਕਸ 'ਤੇ ਦਿਨ</value>
   </data>
@@ -10706,23 +10658,11 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>ਰੋਬਲੌਕਸ ਲਈ ਨਵਾਂ</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>ਤੁਹਾਡਾ {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>ਤੁਹਾਡਾ {0} Voidstrap ਅਤੇ Roblox ਸਨੈਪਸ਼ਾਟ।</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>ਲਪੇਟਿਆ</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} ਚੈਟ</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} ਚੈਟਸ</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>ਅਤੇ ਅਸੀਂ ਤੁਹਾਡੇ ਦੋਸਤਾਂ ਨੂੰ ਨਹੀਂ ਭੁੱਲ ਸਕਦੇ: ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਸ਼ਾਮਲ ਕੀਤਾ ਸੀ, ਅਤੇ ਉਹ ਜੋ ਤੁਹਾਡੇ ਨਾਲ ਸ਼ਾਮਲ ਹੋਏ ਸਨ।</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>ਸਾਈਡਿਕਿਕ</value>
@@ -10909,5 +10849,17 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>ਸਮੂਹ ਸ਼ਮੂਲੀਅਤ ਭੁਗਤਾਨ</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>ਜਾਰੀ ਰੱਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ ਜਾਂ ਤੀਰ ਕੁੰਜੀਆਂ ਵਰਤੋ</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>ਸਾਂਝਾ ਕਰਨ ਵਾਲਾ ਲਿੰਕ ਤੁਹਾਡੇ ਕਲਿੱਪਬੋਰਡ 'ਤੇ ਕਾਪੀ ਹੋ ਗਿਆ।</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>ਇਸ ਡਿਵਾਈਸ 'ਤੇ Voidstrap ਵੱਲੋਂ ਟਰੈਕ ਕੀਤਾ ਖੇਡਣ ਦਾ ਸਮਾਂ</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>{0} ਵਿੱਚ ਤੁਸੀਂ ਜਿਨ੍ਹਾਂ ਨਾਲ ਸਭ ਤੋਂ ਵੱਧ ਗੱਲਬਾਤ ਕੀਤੀ।</value>
   </data>
 </root>

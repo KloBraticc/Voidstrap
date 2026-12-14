@@ -10403,9 +10403,6 @@ Tixgħel RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Erġa' ilgħab</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP MGEWŻA</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP IMGEWŻA {0}</value>
   </data>
@@ -10484,14 +10481,8 @@ Tixgħel RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>FAVORITA</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Favorit</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>ESPERJENZI</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Esperjenza</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Id-dinjiet Roblox li ħassewhom bħal dar f'{0}.</value>
@@ -10537,18 +10528,6 @@ Tixgħel RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Jgħożżhom. Parti magħhom. Ingħaqad magħhom mingħajr heads up.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Jilagħbu {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Fil-Logħba</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Fl-Istudjo</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Online Issa</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>Messaġġ {0:N0}{1}</value>
@@ -10598,15 +10577,6 @@ Tixgħel RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>ESPERJENZA TOP</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>RIG AVATAR</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Lest biex jilgħab</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>SIDEKICK ROBLOX</value>
   </data>
@@ -10649,12 +10619,6 @@ Tixgħel RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Sessjonijiet {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Pic riċenti</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Fuq il-lista Kompli tiegħek</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>BADGES {0} MIXKKAKA</value>
   </data>
@@ -10679,18 +10643,6 @@ Tixgħel RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} ĦIN TAL-LOGĦOB</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>ĦBIEB + SEGWATI</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} ħbieb u {1:N0} segwaċi parti miċ-ċirku tiegħek {2} Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS FUQ ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>ĊIRKU {0}</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>JIEM FUQ ROBLOX</value>
   </data>
@@ -10706,23 +10658,11 @@ Tixgħel RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>ĠODDA GĦAL ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>{0} TIEGĦEK</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>{0} Voidstrap tiegħek u Roblox snapshot.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>IMGEWŻA</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} chat</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} chats</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>U ma nistgħux ninsew lil sħabek: dawk li ssieħbu int, u dawk li ngħaqdu miegħek.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>SIDEKICK</value>
@@ -10909,5 +10849,17 @@ Tixgħel RiShade?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Ħlasijiet tal-ingaġġ tal-grupp</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Ikklikkja jew uża l-vleġeġ tat-tastiera biex tkompli</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Il-link għall-qsim ġie kkupjat fil-clipboard tiegħek.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Ħin tal-logħob irreġistrat minn Voidstrap fuq dan l-apparat</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>In-nies li l-aktar kellimt fl-{0}.</value>
   </data>
 </root>

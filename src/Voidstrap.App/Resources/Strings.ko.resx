@@ -10709,9 +10709,6 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>다시 재생</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>보이드스트랩 포장</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>보이드스트랩으로 포장된 {0}</value>
   </data>
@@ -10790,14 +10787,8 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>가장 좋아하는</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>가장 좋아하는</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>경험담</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>경험</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>{0}에서 집처럼 느껴지는 Roblox 세계.</value>
@@ -10843,18 +10834,6 @@ RiShade를 사용하시겠습니까?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>그들을 소중히 여기세요. 그들과 함께 파티를 즐겨보세요. 미리 알림 없이 참여하세요.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>{0} 재생 중</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>게임 내</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>스튜디오 내</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>지금 온라인</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} 메시지</value>
@@ -10904,15 +10883,6 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>최고의 경험</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>아바타 리그</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>로블록스</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>플레이 준비 완료</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>로블록스 사이드킥</value>
   </data>
@@ -10955,12 +10925,6 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} 세션</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>최근 픽</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>계속 목록에서</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} 배지 잠금 해제됨</value>
   </data>
@@ -10985,18 +10949,6 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} 플레이 시간</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>친구 + 팔로워</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} 친구와 {1:N0} 팔로워는 {2} Roblox 서클의 일부입니다.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>ROBLOX의 {0} 년</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} 서클</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ROBLOX를 사용한 날들</value>
   </data>
@@ -11012,23 +10964,11 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>ROBLOX의 새로운 기능</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>귀하의 {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>{0} Voidstrap 및 Roblox 스냅샷.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>포장됨</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} 채팅</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} 채팅</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>그리고 우리는 여러분의 친구, 즉 여러분이 가입한 사람과 가입한 사람을 잊을 수 없습니다.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>친구</value>
@@ -11215,5 +11155,17 @@ RiShade를 사용하시겠습니까?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>그룹 참여 지급</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>계속하려면 클릭하거나 화살표 키를 사용하세요</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>공유 링크를 클립보드에 복사했습니다.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>이 기기에서 Voidstrap이 기록한 플레이 시간</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>{0}년에 가장 많이 채팅한 사람들.</value>
   </data>
 </root>

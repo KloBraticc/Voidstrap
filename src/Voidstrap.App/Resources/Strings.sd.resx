@@ -10403,9 +10403,6 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>وري هلايو</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP ڍڪيل</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP ڍڪيل {0}</value>
   </data>
@@ -10484,13 +10481,7 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>پسند ڪريو</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>پسنديده</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
-    <value>تجربو</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
     <value>تجربو</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
@@ -10537,18 +10528,6 @@ RiShade فعال ڪجي؟</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>انهن کي ساراهيو. ان سان گڏ پارٽي ڪريو. ان ۾ شامل ٿيو بغير سر اپ.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>{0} کيڏڻ</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>راند ۾</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>اسٽوڊيو ۾</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>آن لائن ھاڻي</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} پيغام</value>
@@ -10598,15 +10577,6 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>اعليٰ تجربو</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>اوتار رگ</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>روبلوڪس</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>کيڏڻ لاءِ تيار</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>روبلوڪس سائڊڪڪ</value>
   </data>
@@ -10649,12 +10619,6 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} سيشن</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>تازو چونڊ</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>توهان جي جاري رکڻ جي فهرست تي</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} بيج ان لاڪ ٿيل</value>
   </data>
@@ -10679,18 +10643,6 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} راند جو وقت</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>دوست + پوئلڳ</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} دوست ۽ {1:N0} پوئلڳ توهان جي {2} Roblox دائري جو حصو.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>ROBLOX تي {0} YRS</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} سرڪل</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ROBLOX تي ڏينهن</value>
   </data>
@@ -10706,23 +10658,11 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>ROBLOX لاءِ نئون</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>توهان جي {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>توهان جو {0} Voidstrap ۽ Roblox سنيپ شاٽ.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>ويڙهيل</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} چيٽ</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} چيٽ</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>۽ اسان توهان جي دوستن کي وساري نٿا سگهون: جن کي توهان شامل ڪيو، ۽ جيڪي توهان سان شامل ٿيا.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>سائڊڪِڪ</value>
@@ -10909,5 +10849,17 @@ RiShade فعال ڪجي؟</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>گروپ مصروفيت جي ادائيگي</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>جاري رکڻ لاءِ ڪلڪ ڪريو يا تير واريون ڪنجيون استعمال ڪريو</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>شيئر لنڪ توهان جي ڪلپ بورڊ تي نقل ٿي وئي.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>هن ڊوائيس تي Voidstrap پاران رڪارڊ ٿيل راند جو وقت</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>اهي ماڻهو جن سان توهان {0} ۾ سڀ کان وڌيڪ ڳالهايو.</value>
   </data>
 </root>

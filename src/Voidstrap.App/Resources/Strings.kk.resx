@@ -10405,9 +10405,6 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Қайталау</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP ОРАЛҒАН</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP ОРАЛҒАН {0}</value>
   </data>
@@ -10486,14 +10483,8 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>СҮЙІКТІ</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Таңдаулы</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>ТӘЖІРИБЕЛЕР</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Тәжірибе</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>{0}-де үйдегідей сезінетін Roblox әлемдері.</value>
@@ -10539,18 +10530,6 @@ RiShade қосылсын ба?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Оларды бағалаңыз. Олармен кеш құрыңыз. Оларға бас тартпай қосылыңыз.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>{0} ойнатылады</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Ойында</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Студияда</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Қазір онлайн</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} хабары</value>
@@ -10600,15 +10579,6 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>ҮЗДІК ТӘЖІРИБЕ</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>АВАТАР ҚОНДЫРҒЫСЫ</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Ойнауға дайын</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX СЕРІКТЕСІ</value>
   </data>
@@ -10651,12 +10621,6 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} сеанстары</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Соңғы таңдау</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Жалғастыру тізіміңізде</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} БЕЛГІЛЕРІ АШЫЛДЫ</value>
   </data>
@@ -10681,18 +10645,6 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} ОЙЫНДАУ УАҚЫТЫ</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>ДОСТАР + ЖАЗЫЛУШЫЛАР</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} достары мен {1:N0} ізбасарлары {2} Roblox шеңберіңіздің бөлігі.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} ШЕҢБЕРІ</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ROBLOX КҮНДЕРІ</value>
   </data>
@@ -10708,23 +10660,11 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>ROBLOX ҮШІН ЖАҢА</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>СІЗДІҢ {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>{0} Voidstrap және Roblox суреті.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>ОРАЛҒАН</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} чаты</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} чаттары</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Біз сіздің достарыңызды ұмыта алмаймыз: сіз қосылғандар мен сізге қосылғандар.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>СИДЕКИК</value>
@@ -10911,5 +10851,17 @@ RiShade қосылсын ба?</value>
   </data>
   <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Жалғастыру үшін басыңыз немесе көрсеткі пернелерін қолданыңыз</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Бөлісу сілтемесі алмасу буферіне көшірілді.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Ойын уақыты осы құрылғыда Voidstrap арқылы есептелді</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>{0} жылы сіз ең көп сөйлескен адамдар.</value>
   </data>
 </root>

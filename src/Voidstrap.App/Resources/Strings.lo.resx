@@ -10403,9 +10403,6 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>ຫຼິ້ນຄືນ</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP ຫໍ່</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP ຫໍ່ {0}</value>
   </data>
@@ -10484,13 +10481,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>ທີ່ມັກ</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>ທີ່ມັກ</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
-    <value>ປະສົບການ</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
     <value>ປະສົບການ</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
@@ -10537,18 +10528,6 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>ທະນຸຖະຫນອມພວກເຂົາ. ພັກກັບເຂົາເຈົ້າ. ເຂົ້າ​ຮ່ວມ​ກັບ​ເຂົາ​ເຈົ້າ​ໂດຍ​ບໍ່​ມີ​ການ​ຫົວ​ຂຶ້ນ​.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>ກຳລັງຫຼິ້ນ {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>ໃນເກມ</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>ໃນ Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>ອອນ​ໄລ​ນ​໌​ໃນ​ປັດ​ຈຸ​ບັນ​</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>ຂໍ້ຄວາມ {0:N0}{1}</value>
@@ -10598,15 +10577,6 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>ປະສົບການສູງສຸດ</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>ຮູບແທນຕົວ</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>ພ້ອມຫຼິ້ນ</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX SIDEKICK</value>
   </data>
@@ -10649,12 +10619,6 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>ເຊດຊັນ {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>ເລືອກຫຼ້າສຸດ</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>ໃນລາຍການສືບຕໍ່ຂອງທ່ານ</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>ປົດລັອກປ້າຍ {0} ແລ້ວ</value>
   </data>
@@ -10679,18 +10643,6 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} ເວລາຫຼິ້ນ</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>ໝູ່ເພື່ອນ + ຜູ້ຕິດຕາມ</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>ໝູ່ {0:N0} ແລະຜູ້ຕິດຕາມ {1:N0} ເປັນສ່ວນຫນຶ່ງຂອງວົງ {2} Roblox ຂອງທ່ານ.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS ໃນ ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} ວົງ</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ມື້ຢູ່ ROBLOX</value>
   </data>
@@ -10706,23 +10658,11 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>ໃໝ່ສຳລັບ ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>{0} ຂອງທ່ານ</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>ພາບຖ່າຍ {0} Voidstrap ແລະ Roblox ຂອງທ່ານ.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>ຫໍ່</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} ສົນທະນາ</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} ສົນທະນາ</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>ແລະ​ພວກ​ເຮົາ​ບໍ່​ສາ​ມາດ​ລືມ​ຫມູ່​ເພື່ອນ​ຂອງ​ທ່ານ​: ຄົນ​ທີ່​ທ່ານ​ໄດ້​ເຂົ້າ​ຮ່ວມ​, ແລະ​ຜູ້​ທີ່​ໄດ້​ເຂົ້າ​ຮ່ວມ​ກັບ​ທ່ານ​.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>ຂ້າງຄຽງ</value>
@@ -10909,5 +10849,17 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>ການຈ່າຍເງິນການມີສ່ວນຮ່ວມຂອງກຸ່ມ</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>ຄລິກ ຫຼື ໃຊ້ປຸ່ມລູກສອນເພື່ອສືບຕໍ່</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>ສຳເນົາລິ້ງແບ່ງປັນໄປທີ່ຄລິບບອດແລ້ວ.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>ເວລາຫຼິ້ນທີ່ Voidstrap ບັນທຶກໄວ້ໃນອຸປະກອນນີ້</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>ຄົນທີ່ທ່ານລົມນຳຫຼາຍທີ່ສຸດໃນປີ {0}.</value>
   </data>
 </root>

@@ -10707,9 +10707,6 @@ I-enable ang RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>I-replay</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP NABULOT</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP NA BALOT {0}</value>
   </data>
@@ -10788,14 +10785,8 @@ I-enable ang RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>PABORITO</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Paborito</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>MGA KARANASAN</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>karanasan</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Ang mga mundo ng Roblox na parang tahanan sa {0}.</value>
@@ -10841,18 +10832,6 @@ I-enable ang RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Pahalagahan mo sila. Party up kasama sila. Sumali sa kanila nang walang ulo.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Nagpe-play ng {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Sa Laro</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Sa Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Online Ngayon</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} mensahe</value>
@@ -10902,15 +10881,6 @@ I-enable ang RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>NANGUNGUNANG KARANASAN</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>AVATAR RIG</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Handa nang maglaro</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX SIDEKICK</value>
   </data>
@@ -10953,12 +10923,6 @@ I-enable ang RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} session</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Kamakailang pinili</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Sa iyong listahan ng Magpatuloy</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>NAKA-unlock ang mga {0} BADGES</value>
   </data>
@@ -10983,18 +10947,6 @@ I-enable ang RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} ORAS NG PAGLALARO</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>KAIBIGAN + FOLLOWERS</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} na mga kaibigan at {1:N0} na tagasubaybay ay bahagi ng iyong {2} Roblox circle.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS SA ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} BILOG</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>MGA ARAW SA ROBLOX</value>
   </data>
@@ -11010,23 +10962,11 @@ I-enable ang RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>BAGO SA ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>IYONG {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Ang iyong {0} Voidstrap at Roblox snapshot.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>NABULOT</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} chat</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} chat</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>At hindi namin makakalimutan ang iyong mga kaibigan: ang mga sinalihan mo, at ang mga sumama sa iyo.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>SIDEKICK</value>
@@ -11213,5 +11153,17 @@ I-enable ang RiShade?</value>
   </data>
   <data name="Transactions.Type.Trade" xml:space="preserve">
     <value>Trades</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Mag-click o gamitin ang mga arrow key para magpatuloy</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Nakopya na ang share link sa iyong clipboard.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Oras ng paglalaro na sinubaybayan ng Voidstrap sa device na ito</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Ang mga taong pinakamadalas mong ka-chat noong {0}.</value>
   </data>
 </root>

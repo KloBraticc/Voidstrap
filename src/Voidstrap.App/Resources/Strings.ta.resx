@@ -10402,9 +10402,6 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>மீண்டும் விளையாடு</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>வொய்ட்ஸ்ட்ராப் மூடப்பட்டது</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP மூடப்பட்ட {0}</value>
   </data>
@@ -10483,14 +10480,8 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>பிடித்தது</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>பிடித்தது</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>அனுபவங்கள்</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>அனுபவம்</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>{0} இல் உள்ள ரோப்லாக்ஸ் உலகங்கள்.</value>
@@ -10536,18 +10527,6 @@ RiShade-ஐ இயக்கவா?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>அவர்களை போற்றுங்கள். அவர்களுடன் பார்ட்டி. தயக்கமின்றி அவர்களுடன் சேருங்கள்.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>{0} விளையாடுகிறது</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>விளையாட்டில்</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>ஸ்டுடியோவில்</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>இப்போது ஆன்லைன்</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} செய்தி</value>
@@ -10597,15 +10576,6 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>சிறந்த அனுபவம்</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>அவதார் RIG</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>ரோப்லாக்ஸ்</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>விளையாட தயார்</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ராப்லாக்ஸ் சைட்கிக்</value>
   </data>
@@ -10648,12 +10618,6 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} அமர்வுகள்</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>சமீபத்திய தேர்வு</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>உங்கள் தொடரும் பட்டியலில்</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} பேட்ஜ்கள் திறக்கப்பட்டன</value>
   </data>
@@ -10678,18 +10642,6 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} விளையாட்டு நேரம்</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>நண்பர்கள் + பின்தொடர்பவர்கள்</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} நண்பர்கள் மற்றும் {1:N0} பின்தொடர்பவர்கள் உங்கள் {2} Roblox வட்டத்தின் ஒரு பகுதி.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>ரோப்லாக்ஸில் {0} YRS</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} வட்டம்</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ராப்லாக்ஸில் நாட்கள்</value>
   </data>
@@ -10705,23 +10657,11 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>ROBLOX க்கு புதியது</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>உங்கள் {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>உங்கள் {0} Voidstrap மற்றும் Roblox ஸ்னாப்ஷாட்.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>போர்த்தப்பட்டது</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} அரட்டை</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} அரட்டைகள்</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>உங்கள் நண்பர்களை எங்களால் மறக்க முடியாது: நீங்கள் இணைந்தவர்கள் மற்றும் உங்களுடன் இணைந்தவர்கள்.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>பக்கவாட்டு</value>
@@ -10908,5 +10848,17 @@ RiShade-ஐ இயக்கவா?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>குழு நிச்சயதார்த்த பணம்</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>தொடர கிளிக் செய்யவும் அல்லது அம்புக்குறி விசைகளைப் பயன்படுத்தவும்</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>பகிர்வு இணைப்பு உங்கள் கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>இந்த சாதனத்தில் Voidstrap பதிவுசெய்த விளையாட்டு நேரம்</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>{0} இல் நீங்கள் அதிகம் அரட்டை அடித்தவர்கள்.</value>
   </data>
 </root>

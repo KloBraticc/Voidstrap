@@ -10397,9 +10397,6 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Famerenana</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP NOFORONANA</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP NOFORONANA {0}</value>
   </data>
@@ -10478,14 +10475,8 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>toerana tena</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>toerana tena</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>FIAINAKO</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Experience</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Ny tontolon'ny Roblox izay toa an-trano ao amin'ny {0}.</value>
@@ -10531,18 +10522,6 @@ Alefa ve ny RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Ankafizo izy ireo. Miaraha amin'izy ireo. Miaraha amin'izy ireo tsy misy loha.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Milalao {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Amin'ny lalao</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Ao amin'ny Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>An-tserasera izao</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>Vidin'ny {0:N0}{1}</value>
@@ -10592,15 +10571,6 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>TRAIKEFA AMBONY</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>AVATAR RIG</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Vonona hilalao</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX SIDEKICK</value>
   </data>
@@ -10643,12 +10613,6 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Ireo singa mifandraika amin'ny {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Safidy vao haingana</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Ao amin'ny lisitry ny Continue</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} BADGES NOVAKA</value>
   </data>
@@ -10673,18 +10637,6 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} FOTOANA FILALAOVANA</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>NAMANA + MPANARAKA</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} namana sy {1:N0} ao anatin'ny faribolanao {2} Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} TAONA AMIN'NY ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} FARIBOLANA</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ANDRO AMIN'NY ROBLOX</value>
   </data>
@@ -10700,23 +10652,11 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>VAOVAO HO AN'NY ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>NY {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Ny sary {0} Voidstrap sy Roblox anao.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>nofonosina</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>Vidin'ny {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>Ireo singa mifandraika amin'ny {0}</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Ary tsy azonay hadinoina ny namanao: ireo nanatevin-daharana anao, ary ireo niaraka taminao.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>SIDEKICK</value>
@@ -10903,5 +10843,17 @@ Alefa ve ny RiShade?</value>
   </data>
   <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Tsindrio na ampiasao ireo bokotra zana-tsipika raha hanohy</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Voadika tao amin'ny clipboard-nao ny rohy fizarana.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Fotoana nilalaovana noraketin'i Voidstrap amin'ity fitaovana ity</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Ireo olona tena niresahanao betsaka tamin'ny {0}.</value>
   </data>
 </root>

@@ -10708,9 +10708,6 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Повторение</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP ОПАКОВАН</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP ОБВИТ {0}</value>
   </data>
@@ -10789,14 +10786,8 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>ЛЮБИМ</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Любима</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>ПРЕЖИВЯВАНИЯ</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>опит</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Световете на Roblox, които се чувстваха като у дома си в {0}.</value>
@@ -10842,18 +10833,6 @@ Voidstrap блокира програми, други папки и Вашия �
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Ценете ги. Купонясвайте с тях. Присъединете се към тях без хедс-ъп.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Възпроизвеждане на {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>В играта</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>В студио</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Онлайн сега</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} съобщение</value>
@@ -10903,15 +10882,6 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>ТОП ИЗЖИВЯВАНЕ</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>AVATAR РИГ</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Готов за игра</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ПОМОЩНИК НА ROBLOX</value>
   </data>
@@ -10954,12 +10924,6 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} сесии</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Скорошен избор</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Във вашия списък за продължаване</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} ЗНАЧКИ ОТКЛЮЧЕНИ</value>
   </data>
@@ -10984,18 +10948,6 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} ВРЕМЕ ЗА ИГРАНЕ</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>ПРИЯТЕЛИ + ПОСЛЕДОВАТЕЛИ</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} приятели и {1:N0} последователи част от вашия {2} Roblox кръг.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} ГОДИНИ В ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} КРЪГ</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ДНИ В ROBLOX</value>
   </data>
@@ -11011,23 +10963,11 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>НОВО В ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>ВАШИЯТ {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Вашата моментна снимка на {0} Voidstrap и Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>ОПАКОВАНО</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} чат</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} чатове</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>И не можем да забравим вашите приятели: тези, към които сте се присъединили, и тези, които се присъединиха към вас.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>ПОМОЩНИК</value>
@@ -11214,5 +11154,17 @@ Voidstrap блокира програми, други папки и Вашия �
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Изплащания за групова ангажираност</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Щракнете или използвайте клавишите със стрелки, за да продължите</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Връзката за споделяне е копирана в клипборда Ви.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Времето за игра е отчетено от Voidstrap на това устройство</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Хората, с които сте си писали най-много през {0}.</value>
   </data>
 </root>

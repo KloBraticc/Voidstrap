@@ -10404,9 +10404,6 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Takrorlash</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP O'RLANGAN</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP o'ralgan {0}</value>
   </data>
@@ -10485,14 +10482,8 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>SEVIMLI</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Sevimli</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>Tajribalar</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Tajriba</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>{0}-da o'zingizni uydek his qilgan Roblox dunyolari.</value>
@@ -10538,18 +10529,6 @@ RiShade yoqilsinmi?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Ularni qadrlang. Ular bilan bayram qiling. Ularga bosh ko'tarmasdan qo'shiling.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>{0} ijro etilmoqda</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>O'yinda</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Studiyada</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Hozir onlayn</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} xabari</value>
@@ -10599,15 +10578,6 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>ENG TAJRIBASI</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>AVATAR QURILMASI</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Oʻynashga tayyor</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX YORDAMCHISI</value>
   </data>
@@ -10650,12 +10620,6 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} seanslari</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Oxirgi tanlov</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Davom etish roʻyxatida</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} NIZONLARI OCHIQ</value>
   </data>
@@ -10680,18 +10644,6 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} O'YNASH VAQTI</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>DO'STLAR + MUSHARABLAR</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} do'stlari va {1:N0} izdoshlari {2} Roblox davrangizning bir qismi.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>ROBLOXDA {0} YRS</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} DOIRASI</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ROBLOXDA KUNLAR</value>
   </data>
@@ -10707,23 +10659,11 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>ROBLOX UCHUN YANGI</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>SIZNING {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Sizning {0} Voidstrap va Roblox suratingiz.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>O'RANGAN</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} chat</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} chatlari</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Va biz sizning do'stlaringizni unuta olmaymiz: siz qo'shilganlar va sizga qo'shilganlar.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>YORDAMCHI</value>
@@ -10910,5 +10850,17 @@ RiShade yoqilsinmi?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Guruh ishtirokidagi to'lovlar</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Davom etish uchun bosing yoki strelka tugmalaridan foydalaning</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Ulashish havolasi almashish buferiga nusxalandi.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Ushbu qurilmada Voidstrap qayd etgan o'yin vaqti</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>{0}-yilda eng ko'p suhbatlashgan odamlaringiz.</value>
   </data>
 </root>

@@ -10707,9 +10707,6 @@ Aktivera RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Spela om</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP INSLAGAD</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP INSLAGAD {0}</value>
   </data>
@@ -10788,14 +10785,8 @@ Aktivera RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>FAVORIT</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Favorit</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>UPPLEVELSER</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Uppleva</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Roblox-världarna som kändes som hemma i {0}.</value>
@@ -10841,18 +10832,6 @@ Aktivera RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Vårda dem. Festa med dem. Gå med dem utan att vara uppmärksam.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Spelar {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>I spel</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>I Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Online nu</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} meddelande</value>
@@ -10902,15 +10881,6 @@ Aktivera RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>TOPPUPPLEVELSE</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>AVATAR RIGG</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Klar att spela</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX SIDEKICK</value>
   </data>
@@ -10953,12 +10923,6 @@ Aktivera RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0}-sessioner</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Senaste valet</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>På din Fortsätt-lista</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0}-MÄRKEN UPPLOCKAD</value>
   </data>
@@ -10983,18 +10947,6 @@ Aktivera RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} SPELTID</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>VÄNNER + FÖLJARE</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0}-vänner och {1:N0}-följare ingår i din {2} Roblox-cirkel.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS PÅ ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} CIRKEL</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>DAGAR PÅ ROBLOX</value>
   </data>
@@ -11010,23 +10962,11 @@ Aktivera RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>NYHET PÅ ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>DIN {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Din {0} Voidstrap och Roblox ögonblicksbild.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>INSLAGAD</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} chatt</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} chattar</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Och vi kan inte glömma dina vänner: de du gick med och de som gick med dig.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>SIDEKICK</value>
@@ -11213,5 +11153,17 @@ Aktivera RiShade?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Gruppengagemangsutbetalningar</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Klicka eller använd piltangenterna för att fortsätta</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Delningslänken har kopierats till urklipp.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Speltid registrerad av Voidstrap på den här enheten</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Personerna du chattade mest med under {0}.</value>
   </data>
 </root>

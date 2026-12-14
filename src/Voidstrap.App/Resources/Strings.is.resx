@@ -10403,9 +10403,6 @@ Virkja RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Endurspilun</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP VAFAÐ</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP VAKNAÐ {0}</value>
   </data>
@@ -10484,14 +10481,8 @@ Virkja RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>UPPÁHALDS</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Uppáhalds</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>REYNSLA</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Reynsla</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Roblox-heimarnir sem leið eins og heima í {0}.</value>
@@ -10537,18 +10528,6 @@ Virkja RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Þykja vænt um þá. Djamma með þeim. Gakktu til liðs við þá án höfuðs.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Spila {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Í leik</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Í Stúdíó</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Á netinu núna</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} skilaboð</value>
@@ -10598,15 +10577,6 @@ Virkja RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>TOP REYNSLA</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>AVATAR ÚTBÚNAÐUR</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Tilbúinn til leiks</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX HLIÐHOLLUR</value>
   </data>
@@ -10649,12 +10619,6 @@ Virkja RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} lotur</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Nýlegt val</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Á Halda áfram listanum þínum</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} MERKI ÓLÆST</value>
   </data>
@@ -10679,18 +10643,6 @@ Virkja RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} SPILTÍMI</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>VINIR + FYLGJANDI</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} vinir og {1:N0} fylgjendur hluti af {2} Roblox hringnum þínum.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS Á ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} HRING</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>DAGAR Á ROBLOX</value>
   </data>
@@ -10706,23 +10658,11 @@ Virkja RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>NÝTT Í ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>ÞINN {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>{0} Voidstrap og Roblox skyndimyndin þín.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>VAKNAÐUR</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} spjall</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} spjall</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Og við megum ekki gleyma vinum þínum: þeim sem þú gekkst til liðs við og þá sem gengu til liðs við þig.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>HÁLIÐARKJÁR</value>
@@ -10909,5 +10849,17 @@ Virkja RiShade?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Greiðslur fyrir hóp þátttöku</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Smelltu eða notaðu örvatakkana til að halda áfram</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Deilitengill afritaður á klippiborðið þitt.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Spilatími skráður af Voidstrap á þessu tæki</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Fólkið sem þú spjallaðir mest við árið {0}.</value>
   </data>
 </root>

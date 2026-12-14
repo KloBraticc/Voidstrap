@@ -10709,9 +10709,6 @@ Pavyzdys:
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Pakartoti</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>TUŠČIAUS DIRŽELIO APvyniotas</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP APvyniotas {0}</value>
   </data>
@@ -10790,14 +10787,8 @@ Pavyzdys:
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>MĖGSTAMAUS</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Mėgstamiausias</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>PATIRTYS</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Patirtis</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Roblox pasauliai, kurie {0} jautėsi kaip namai.</value>
@@ -10843,18 +10834,6 @@ Pavyzdys:
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Brangink juos. Vakarėlis su jais. Prisijunkite prie jų be įspėjimo.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Žaidžia {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Žaidime</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Studijoje</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Dabar prisijungę</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} pranešimas</value>
@@ -10904,15 +10883,6 @@ Pavyzdys:
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>TOP PATIRTIS</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>AVATARAS</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Paruošta žaisti</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX PADĖJĖJAS</value>
   </data>
@@ -10955,12 +10925,6 @@ Pavyzdys:
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} sesijos</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Naujausias pasirinkimas</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Sąraše Tęsti</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} ženkleliai ATRAKINTI</value>
   </data>
@@ -10985,18 +10949,6 @@ Pavyzdys:
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} ŽAIDIMO LAIKAS</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>DRAUGAI + SEKĖJAI</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} draugai ir {1:N0} sekėjai yra jūsų {2} Roblox rato dalis.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS „ROBLOX“.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} ratas</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>DIENOS ROBLOX</value>
   </data>
@@ -11012,23 +10964,11 @@ Pavyzdys:
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>ROBLOX NAUJIENA</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>JŪSŲ {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Jūsų {0} Voidstrap ir Roblox momentinė nuotrauka.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>SUVINKTA</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} pokalbis</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} pokalbiai</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Ir mes negalime pamiršti jūsų draugų: tų, prie kurių prisijungėte, ir tų, kurie prisijungė prie jūsų.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>PADĖJĖJAS</value>
@@ -11215,5 +11155,17 @@ Pavyzdys:
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Grupės įsipareigojimo išmokos</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Spustelėkite arba naudokite rodyklių klavišus, kad tęstumėte</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Bendrinimo nuoroda nukopijuota į iškarpinę.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Žaidimo laikas, užfiksuotas Voidstrap šiame įrenginyje</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Žmonės, su kuriais daugiausia susirašinėjote {0} m.</value>
   </data>
 </root>

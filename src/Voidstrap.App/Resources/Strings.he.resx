@@ -10397,9 +10397,6 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>הפעלה חוזרת</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP עטוף</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP עטוף {0}</value>
   </data>
@@ -10478,14 +10475,8 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>מוּעֲדָף</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>מוּעֲדָף</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>חוויות</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>הִתנַסוּת</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>עולמות הרובלוקס שהרגישו כמו בית ב-{0}.</value>
@@ -10531,18 +10522,6 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>הוקיר אותם. לחגוג איתם. הצטרף אליהם בלי ראש.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>משחק {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>במשחק</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>בסטודיו</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>מקוון עכשיו</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>הודעת {0:N0}{1}</value>
@@ -10592,15 +10571,6 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>ניסיון מוביל</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>אווטאר RIG</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>רובלוקס</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>מוכן לשחק</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>סיידקיק של רובלוקס</value>
   </data>
@@ -10643,12 +10613,6 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>הפעלות {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>בחירה אחרונה</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>ברשימת ההמשך שלך</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>תגי {0} לא נעולים</value>
   </data>
@@ -10673,18 +10637,6 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>זמן משחק של {0}</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>חברים + עוקבים</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>חברים {0:N0} ועוקבים {1:N0} חלק ממעגל {2} Roblox שלך.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS ב-ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>מעגל {0}</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ימים ב-ROBLOX</value>
   </data>
@@ -10700,23 +10652,11 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>חדש ב-ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>ה-{0} שלך</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>תמונת המצב שלך {0} Voidstrap ו-Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>עָטוּף</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>צ'אט {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>צ'אטים של {0}</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>ואנחנו לא יכולים לשכוח את החברים שלך: את אלה שהצטרפת, ואת אלה שהצטרפו אליך.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>צד קיק</value>
@@ -10903,5 +10843,17 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>תשלומי מעורבות קבוצתית</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>לחצו או השתמשו במקשי החצים כדי להמשיך</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>קישור השיתוף הועתק ללוח.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>זמן משחק שנמדד על ידי Voidstrap במכשיר הזה</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>האנשים שהכי הרבה התכתבת איתם ב-{0}.</value>
   </data>
 </root>

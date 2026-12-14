@@ -10709,9 +10709,6 @@ Activezi RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Reluare</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>CUREA VIDALĂ ÎMPĂVĂLTĂ</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP împachetată {0}</value>
   </data>
@@ -10790,14 +10787,8 @@ Activezi RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>FAVORIT</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Favorit</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>EXPERIENȚE</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Experienţă</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Lumile Roblox care s-au simțit ca acasă în {0}.</value>
@@ -10843,18 +10834,6 @@ Activezi RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Prețuiește-le. Petreceți cu ei. Alăturați-vă lor fără un avertisment.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Se redă {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>În Joc</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>În Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Online acum</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>Mesaj {0:N0}{1}</value>
@@ -10904,15 +10883,6 @@ Activezi RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>EXPERIENTA DE TOP</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>RIG AVATAR</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Gata de joc</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ACOMPANIAMENTUL ROBLOX</value>
   </data>
@@ -10955,12 +10925,6 @@ Activezi RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Sesiuni {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Alegere recentă</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Pe lista ta Continuare</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>BADGES {0} DEBLOCATE</value>
   </data>
@@ -10985,18 +10949,6 @@ Activezi RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} TIMP DE JOACĂ</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>PRIETENI + URBEȘTI</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>Prietenii {0:N0} și adepții {1:N0} fac parte din cercul tău Roblox {2}.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS PE ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} CERCLE</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ZILE PE ROBLOX</value>
   </data>
@@ -11012,23 +10964,11 @@ Activezi RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>NOU ÎN ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>{0}-ul DVS</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>{0} Voidstrap și instantaneul Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>ÎMBLACHET</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>Chat {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>Chat-uri {0}</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Și nu-ți putem uita prietenii: cei la care te-ai alăturat și cei care ți s-au alăturat.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>TOVARASUL</value>
@@ -11215,5 +11155,17 @@ Activezi RiShade?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Plăți de implicare în grup</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Fă clic sau folosește tastele săgeți pentru a continua</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Linkul de partajare a fost copiat în clipboard.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Timp de joc înregistrat de Voidstrap pe acest dispozitiv</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Persoanele cu care ai vorbit cel mai mult în {0}.</value>
   </data>
 </root>

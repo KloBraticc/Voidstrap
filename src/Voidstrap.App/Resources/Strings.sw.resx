@@ -10398,9 +10398,6 @@ Washa RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Cheza tena</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP IMEFUNGWA</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP ILIYOFUNGWA {0}</value>
   </data>
@@ -10479,14 +10476,8 @@ Washa RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>PENDWA</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Kipendwa</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>UZOEFU</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Uzoefu</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Ulimwengu wa Roblox ambao ulihisi kama nyumbani katika {0}.</value>
@@ -10532,18 +10523,6 @@ Washa RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Wathamini sana. Shirikiana nao. Jiunge nao bila taarifa.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Inacheza {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Katika Mchezo</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Katika Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Mtandaoni Sasa</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>Ujumbe wa {0:N0}{1}</value>
@@ -10593,15 +10572,6 @@ Washa RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>UZOEFU WA JUU</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>Kitengo cha Avatar</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Tayari kucheza</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>MCHEZAJI WA PEMBENI WA ROBLOX</value>
   </data>
@@ -10644,12 +10614,6 @@ Washa RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Vipindi vya {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Chaguo la hivi majuzi</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Kwenye orodha yako ya Endelea</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>BEJI ZA {0} ZIMEFUNGULIWA</value>
   </data>
@@ -10674,18 +10638,6 @@ Washa RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} WAKATI WA KUCHEZA</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>MARAFIKI + WAFUASI</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>Marafiki wa {0:N0} na wafuasi wa {1:N0} sehemu ya mduara wako wa {2} Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS KWENYE ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} MDUARA</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>SIKU ZA ROBLOX</value>
   </data>
@@ -10701,23 +10653,11 @@ Washa RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>MPYA KWA ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>{0} YAKO</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Picha yako ya {0} Voidstrap na Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>IMEFUNGWA</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>Gumzo la {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>Soga za {0}</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Na hatuwezi kusahau marafiki zako: wale uliojiunga nao, na wale waliojiunga nawe.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>MCHEZAJI WA PEMBENI</value>
@@ -10904,5 +10844,17 @@ Washa RiShade?</value>
   </data>
   <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Bofya au tumia vitufe vya mishale ili kuendelea</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Kiungo cha kushiriki kimenakiliwa kwenye ubao wako wa kunakili.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Muda wa kucheza uliofuatiliwa na Voidstrap kwenye kifaa hiki</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Watu uliopiga nao gumzo zaidi mwaka {0}.</value>
   </data>
 </root>

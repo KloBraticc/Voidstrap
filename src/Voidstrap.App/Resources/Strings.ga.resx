@@ -10403,9 +10403,6 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Athimirt</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>FOCLÓIR Fillte</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>Folamh Fillte {0}</value>
   </data>
@@ -10484,14 +10481,8 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>FAISNÉIS</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>is fearr leat</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>TAITHÍ</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Taithí</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Na saolta Roblox a bhraith mar bhaile i {0}.</value>
@@ -10537,18 +10528,6 @@ Cumasaigh RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Maith iad. Cóisir suas leo. Bí leo gan cinnirí in airde.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Ag imirt {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>I Cluiche</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Sa Stiúideo</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Ar Líne Anois</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} teachtaireacht</value>
@@ -10598,15 +10577,6 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>TAITHÍ BARR</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>Avatar RIG</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Réidh le himirt</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>SIDEKICK ROBLOX</value>
   </data>
@@ -10649,12 +10619,6 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} seisiúin</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Pioc le déanaí</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Ar do liosta Leanúint ar aghaidh</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>Suaitheantais {0} díghlasáilte</value>
   </data>
@@ -10679,18 +10643,6 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} AM SÚGARTHA</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>FRIENDS + Leantóirí</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>Tá cairde {0:N0} agus leanúna {1:N0} mar chuid de do chiorcal {2} Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS AR ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} CIORCAL</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>LAETHANTA AR ROBLOX</value>
   </data>
@@ -10706,23 +10658,11 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>NUA DO ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>DO {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Do seat {0} Voidstrap agus Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>Fillte</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} comhrá</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} comhráite</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Agus ní féidir linn dearmad a dhéanamh ar do chairde: na cinn a tháinig isteach chugat, agus na cinn a tháinig isteach chugat.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>SIDEKICK</value>
@@ -10909,5 +10849,17 @@ Cumasaigh RiShade?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Íocaíochtaí rannpháirtíochta grúpa</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Cliceáil nó úsáid na heochracha saighde chun leanúint ar aghaidh</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Cóipeáladh an nasc comhroinnte chuig do ghearrthaisce.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Am imeartha arna rianú ag Voidstrap ar an ngléas seo</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Na daoine ar labhair tú leo is mó in {0}.</value>
   </data>
 </root>

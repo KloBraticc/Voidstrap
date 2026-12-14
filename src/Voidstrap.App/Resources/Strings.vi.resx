@@ -10708,9 +10708,6 @@ Bật RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Phát lại</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP ĐƯỢC BỌC</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP BAO BÌ {0}</value>
   </data>
@@ -10789,14 +10786,8 @@ Bật RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>YÊU THÍCH</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Yêu thích</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>KINH NGHIỆM</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Kinh nghiệm</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Thế giới Roblox giống như ở nhà trong {0}.</value>
@@ -10842,18 +10833,6 @@ Bật RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Hãy trân trọng họ. Tiệc tùng với họ. Tham gia cùng họ mà không cần quan tâm.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Đang chơi {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Trong trò chơi</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Trong Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Trực tuyến ngay bây giờ</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>Tin nhắn {0:N0}{1}</value>
@@ -10903,15 +10882,6 @@ Bật RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>KINH NGHIỆM HÀNG ĐẦU</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>GIÀY AVATAR</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Sẵn sàng để chơi</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX PHỤ KIỆN</value>
   </data>
@@ -10954,12 +10924,6 @@ Bật RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Phiên {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Lựa chọn gần đây</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Trên danh sách Tiếp tục của bạn</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>MỞ KHÓA HUY HIỆU {0}</value>
   </data>
@@ -10984,18 +10948,6 @@ Bật RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} THỜI GIAN CHƠI</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>BẠN BÈ + NGƯỜI THEO DÕI</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>Những người bạn {0:N0} và những người theo dõi {1:N0} là một phần trong vòng kết nối Roblox {2} của bạn.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS TRÊN ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>VÒNG TRÒN {0}</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>NGÀY TRÊN ROBLOX</value>
   </data>
@@ -11011,23 +10963,11 @@ Bật RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>MỚI VỀ ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>{0} CỦA BẠN</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Ảnh chụp nhanh {0} Voidstrap và Roblox của bạn.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>ĐÓNG</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>Trò chuyện {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>Trò chuyện {0}</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Và chúng tôi không thể quên bạn bè của bạn: những người bạn đã tham gia và những người đã tham gia cùng bạn.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>CỘNG SỰ</value>
@@ -11214,5 +11154,17 @@ Bật RiShade?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Các khoản thanh toán tham gia nhóm</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Nhấp hoặc dùng các phím mũi tên để tiếp tục</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Đã sao chép liên kết chia sẻ vào bảng nhớ tạm của bạn.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Thời gian chơi do Voidstrap ghi lại trên thiết bị này</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Những người bạn trò chuyện nhiều nhất trong năm {0}.</value>
   </data>
 </root>

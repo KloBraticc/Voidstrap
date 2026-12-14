@@ -2159,9 +2159,12 @@ namespace Voidstrap.Resources {
         public static string Ui_Home_LearnMore_Description => ResourceManager.GetString("Ui.Home.LearnMore.Description", resourceCulture);
         public static string Ui_Home_Wrapped2026 => ResourceManager.GetString("Ui.Home.Wrapped2026", resourceCulture);
         public static string Ui_Wrapped_Title => ResourceManager.GetString("Ui.Wrapped.Title", resourceCulture);
+        public static string Ui_Wrapped_NavHint => ResourceManager.GetString("Ui.Wrapped.NavHint", resourceCulture);
+        public static string Ui_Wrapped_ShareCopied => ResourceManager.GetString("Ui.Wrapped.ShareCopied", resourceCulture);
+        public static string Ui_Wrapped_TrackedLocally => ResourceManager.GetString("Ui.Wrapped.TrackedLocally", resourceCulture);
+        public static string Ui_Wrapped_FriendsIntroChats => ResourceManager.GetString("Ui.Wrapped.FriendsIntroChats", resourceCulture);
         public static string Ui_Wrapped_NoAccountMessage => ResourceManager.GetString("Ui.Wrapped.NoAccountMessage", resourceCulture);
 
-        public static string Ui_Wrapped_FriendsIntro => ResourceManager.GetString("Ui.Wrapped.FriendsIntro", resourceCulture);
 
         public static string Ui_Wrapped_Sidekick => ResourceManager.GetString("Ui.Wrapped.Sidekick", resourceCulture);
 
@@ -2181,7 +2184,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Wrapped_PrevTooltip => ResourceManager.GetString("Ui.Wrapped.PrevTooltip", resourceCulture);
         public static string Ui_Wrapped_NextTooltip => ResourceManager.GetString("Ui.Wrapped.NextTooltip", resourceCulture);
         public static string Ui_Wrapped_Replay => ResourceManager.GetString("Ui.Wrapped.Replay", resourceCulture);
-        public static string Ui_Wrapped_Brand => ResourceManager.GetString("Ui.Wrapped.Brand", resourceCulture);
         public static string Ui_Wrapped_BrandWithYear => ResourceManager.GetString("Ui.Wrapped.BrandWithYear", resourceCulture);
         public static string Ui_Wrapped_ConnectTitle => ResourceManager.GetString("Ui.Wrapped.ConnectTitle", resourceCulture);
         public static string Ui_Wrapped_LookupTitle => ResourceManager.GetString("Ui.Wrapped.LookupTitle", resourceCulture);
@@ -2208,9 +2210,7 @@ namespace Voidstrap.Resources {
         public static string Ui_Wrapped_Premium => ResourceManager.GetString("Ui.Wrapped.Premium", resourceCulture);
         public static string Ui_Wrapped_PoweredBy => ResourceManager.GetString("Ui.Wrapped.PoweredBy", resourceCulture);
         public static string Ui_Wrapped_FavoriteTag => ResourceManager.GetString("Ui.Wrapped.FavoriteTag", resourceCulture);
-        public static string Ui_Wrapped_Favorite => ResourceManager.GetString("Ui.Wrapped.Favorite", resourceCulture);
         public static string Ui_Wrapped_Experiences => ResourceManager.GetString("Ui.Wrapped.Experiences", resourceCulture);
-        public static string Ui_Wrapped_Experience => ResourceManager.GetString("Ui.Wrapped.Experience", resourceCulture);
         public static string Ui_Wrapped_ExperiencesSubtitle => ResourceManager.GetString("Ui.Wrapped.ExperiencesSubtitle", resourceCulture);
         public static string Ui_Wrapped_TopGenre => ResourceManager.GetString("Ui.Wrapped.TopGenre", resourceCulture);
         public static string Ui_Wrapped_RobloxJourney => ResourceManager.GetString("Ui.Wrapped.RobloxJourney", resourceCulture);
@@ -2226,10 +2226,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Wrapped_YourRoblox => ResourceManager.GetString("Ui.Wrapped.YourRoblox", resourceCulture);
         public static string Ui_Wrapped_Squad => ResourceManager.GetString("Ui.Wrapped.Squad", resourceCulture);
         public static string Ui_Wrapped_SquadSubtitle => ResourceManager.GetString("Ui.Wrapped.SquadSubtitle", resourceCulture);
-        public static string Ui_Wrapped_Playing => ResourceManager.GetString("Ui.Wrapped.Playing", resourceCulture);
-        public static string Ui_Wrapped_InGame => ResourceManager.GetString("Ui.Wrapped.InGame", resourceCulture);
-        public static string Ui_Wrapped_InStudio => ResourceManager.GetString("Ui.Wrapped.InStudio", resourceCulture);
-        public static string Ui_Wrapped_OnlineNow => ResourceManager.GetString("Ui.Wrapped.OnlineNow", resourceCulture);
         public static string Ui_Wrapped_MessageCount => ResourceManager.GetString("Ui.Wrapped.MessageCount", resourceCulture);
         public static string Ui_Wrapped_MessagesCount => ResourceManager.GetString("Ui.Wrapped.MessagesCount", resourceCulture);
         public static string Ui_Wrapped_AvatarStyle => ResourceManager.GetString("Ui.Wrapped.AvatarStyle", resourceCulture);
@@ -2246,9 +2242,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Wrapped_GroupMembers => ResourceManager.GetString("Ui.Wrapped.GroupMembers", resourceCulture);
         public static string Ui_Wrapped_GroupMembersOnly => ResourceManager.GetString("Ui.Wrapped.GroupMembersOnly", resourceCulture);
         public static string Ui_Wrapped_TopExperience => ResourceManager.GetString("Ui.Wrapped.TopExperience", resourceCulture);
-        public static string Ui_Wrapped_AvatarRig => ResourceManager.GetString("Ui.Wrapped.AvatarRig", resourceCulture);
-        public static string Ui_Wrapped_Roblox => ResourceManager.GetString("Ui.Wrapped.Roblox", resourceCulture);
-        public static string Ui_Wrapped_ReadyToPlay => ResourceManager.GetString("Ui.Wrapped.ReadyToPlay", resourceCulture);
         public static string Ui_Wrapped_RobloxSidekick => ResourceManager.GetString("Ui.Wrapped.RobloxSidekick", resourceCulture);
         public static string Ui_Wrapped_FriendsFollowers => ResourceManager.GetString("Ui.Wrapped.FriendsFollowers", resourceCulture);
         public static string Ui_Wrapped_Followers => ResourceManager.GetString("Ui.Wrapped.Followers", resourceCulture);
@@ -2263,8 +2256,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Wrapped_Played => ResourceManager.GetString("Ui.Wrapped.Played", resourceCulture);
         public static string Ui_Wrapped_SessionOne => ResourceManager.GetString("Ui.Wrapped.SessionOne", resourceCulture);
         public static string Ui_Wrapped_Sessions => ResourceManager.GetString("Ui.Wrapped.Sessions", resourceCulture);
-        public static string Ui_Wrapped_RecentPick => ResourceManager.GetString("Ui.Wrapped.RecentPick", resourceCulture);
-        public static string Ui_Wrapped_OnContinue => ResourceManager.GetString("Ui.Wrapped.OnContinue", resourceCulture);
         public static string Ui_Wrapped_HeroBadgesLabel => ResourceManager.GetString("Ui.Wrapped.HeroBadgesLabel", resourceCulture);
         public static string Ui_Wrapped_HeroBadgesPeak => ResourceManager.GetString("Ui.Wrapped.HeroBadgesPeak", resourceCulture);
         public static string Ui_Wrapped_HeroBadgesSub => ResourceManager.GetString("Ui.Wrapped.HeroBadgesSub", resourceCulture);
@@ -2273,18 +2264,11 @@ namespace Voidstrap.Resources {
         public static string Ui_Wrapped_HeroHoursSub => ResourceManager.GetString("Ui.Wrapped.HeroHoursSub", resourceCulture);
         public static string Ui_Wrapped_HeroStreakTag => ResourceManager.GetString("Ui.Wrapped.HeroStreakTag", resourceCulture);
         public static string Ui_Wrapped_HeroPlaytimeTag => ResourceManager.GetString("Ui.Wrapped.HeroPlaytimeTag", resourceCulture);
-        public static string Ui_Wrapped_HeroSocialLabel => ResourceManager.GetString("Ui.Wrapped.HeroSocialLabel", resourceCulture);
-        public static string Ui_Wrapped_HeroSocialSub => ResourceManager.GetString("Ui.Wrapped.HeroSocialSub", resourceCulture);
-        public static string Ui_Wrapped_HeroYearsTag => ResourceManager.GetString("Ui.Wrapped.HeroYearsTag", resourceCulture);
-        public static string Ui_Wrapped_HeroCircleTag => ResourceManager.GetString("Ui.Wrapped.HeroCircleTag", resourceCulture);
         public static string Ui_Wrapped_HeroAccountLabel => ResourceManager.GetString("Ui.Wrapped.HeroAccountLabel", resourceCulture);
         public static string Ui_Wrapped_HeroAccountSub => ResourceManager.GetString("Ui.Wrapped.HeroAccountSub", resourceCulture);
         public static string Ui_Wrapped_HeroYearTag => ResourceManager.GetString("Ui.Wrapped.HeroYearTag", resourceCulture);
         public static string Ui_Wrapped_HeroYearsTagLong => ResourceManager.GetString("Ui.Wrapped.HeroYearsTagLong", resourceCulture);
         public static string Ui_Wrapped_HeroNewTag => ResourceManager.GetString("Ui.Wrapped.HeroNewTag", resourceCulture);
-        public static string Ui_Wrapped_HeroFallbackLabel => ResourceManager.GetString("Ui.Wrapped.HeroFallbackLabel", resourceCulture);
-        public static string Ui_Wrapped_HeroFallbackSub => ResourceManager.GetString("Ui.Wrapped.HeroFallbackSub", resourceCulture);
-        public static string Ui_Wrapped_HeroWrappedTag => ResourceManager.GetString("Ui.Wrapped.HeroWrappedTag", resourceCulture);
         public static string Ui_Friends_Title => ResourceManager.GetString("Ui.Friends.Title", resourceCulture);
 
         public static string Ui_Friends_Tooltip => ResourceManager.GetString("Ui.Friends.Tooltip", resourceCulture);

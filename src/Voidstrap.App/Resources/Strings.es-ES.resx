@@ -10708,9 +10708,6 @@ Ejemplo:
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Repetición</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>CORREA DEL VACÍO ENVUELTA</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>CORREA DEL VACÍO ENVUELTA {0}</value>
   </data>
@@ -10789,14 +10786,8 @@ Ejemplo:
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>FAVORITO</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Favorito</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>EXPERIENCIAS</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Experiencia</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Los mundos de Roblox que te hacían sentir como en casa en {0}.</value>
@@ -10842,18 +10833,6 @@ Ejemplo:
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Apreciarlos. Haz fiesta con ellos. Únase a ellos sin previo aviso.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Jugando {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>en el juego</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>En estudio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>En línea ahora</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>Mensaje {0:N0}{1}</value>
@@ -10903,15 +10882,6 @@ Ejemplo:
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>EXPERIENCIA SUPERIOR</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>PLATAFORMA DE AVATAR</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Listo para jugar</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>COMPAÑERO DE ROBLOX</value>
   </data>
@@ -10954,12 +10924,6 @@ Ejemplo:
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Sesiones {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>elección reciente</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>En tu lista Continuar</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>INSIGNIAS {0} DESBLOQUEADAS</value>
   </data>
@@ -10984,18 +10948,6 @@ Ejemplo:
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} TIEMPO DE JUEGO</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>AMIGOS + SEGUIDORES</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>Los amigos de {0:N0} y los seguidores de {1:N0} forman parte de tu círculo de {2} Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} AÑOS EN ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>CÍRCULO {0}</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>DÍAS EN ROBLOX</value>
   </data>
@@ -11011,23 +10963,11 @@ Ejemplo:
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>NUEVO EN ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>TU {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Tu instantánea de {0} Voidstrap y Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>ENVUELTO</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>charla {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>charlas {0}</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Y no podemos olvidar a tus amigos: los que te uniste y los que se unieron a ti.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>COMPAÑERO</value>
@@ -11214,5 +11154,17 @@ Ejemplo:
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Pagos por participación grupal</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Haz clic o usa las teclas de flecha para continuar</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Enlace para compartir copiado en tu portapapeles.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Tiempo de juego registrado por Voidstrap en este dispositivo</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Las personas con las que más chateaste en {0}.</value>
   </data>
 </root>

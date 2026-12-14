@@ -10404,9 +10404,6 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Такрор</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP печонда шудааст</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP печонда {0}</value>
   </data>
@@ -10485,14 +10482,8 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>ДУСТДОР</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Дӯстдошта</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>ТАЧРИБА</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Таҷриба</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Ҷаҳонҳои Roblox, ки худро дар {0} хона ҳис мекарданд.</value>
@@ -10538,18 +10529,6 @@ RiShade фаъол карда шавад?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Онҳоро қадр кунед. Бо онҳо зиёфат кунед. Ба онҳо бе сарлавҳа ҳамроҳ шавед.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Бозии {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Дар Бозӣ</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Дар Студия</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Ҳоло онлайн</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>Паёми {0:N0}{1}</value>
@@ -10599,15 +10578,6 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>ТАЧРИБАИ БАЛАНД</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>СОХТОРИ АВАТАР</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Ба бозӣ омода</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ЁВАРИ ROBLOX</value>
   </data>
@@ -10650,12 +10620,6 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Сеансхои {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Интихоби охирин</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Дар рӯйхати идомаи шумо</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} НИШОНА КУШОДА</value>
   </data>
@@ -10680,18 +10644,6 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} ВАҚТИ бозӣ</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>ДУСТОН + ПАЙРАВОНОН</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>Дӯстони {0:N0} ва пайравони {1:N0} қисми доираи {2} Roblox-и шумо.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS ДАР БОРАИ ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>ДОИРАИ {0}</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>РУЗХО ДАР ROBLOX</value>
   </data>
@@ -10707,23 +10659,11 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>БАРОИ ROBLOX НАВ</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>{0} ШУМО</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Сурати {0} Voidstrap ва Roblox-и шумо.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>ПАРТАНДА</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>сӯҳбати {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>Чатхои {0}</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Ва мо дӯстони шуморо фаромӯш карда наметавонем: онҳое, ки шумо ҳамроҳ шудаед ва онҳоеро, ки ба шумо ҳамроҳ шуданд.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>СИДЕКИК</value>
@@ -10910,5 +10850,17 @@ RiShade фаъол карда шавад?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Пардохтҳои ҷалби гурӯҳҳо</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Барои идома пахш кунед ё тугмаҳои тирчаро истифода баред</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Пайванди мубодила ба буфер нусхабардорӣ шуд.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Вақти бозӣ, ки Voidstrap дар ин дастгоҳ сабт кардааст</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Одамоне, ки шумо дар соли {0} бештар бо онҳо сӯҳбат кардед.</value>
   </data>
 </root>

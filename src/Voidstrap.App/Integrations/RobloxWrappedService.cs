@@ -4,9 +4,9 @@ namespace Voidstrap.Integrations;
 
 internal static class RobloxWrappedService
 {
-    private const int MaxBadgePages = 5;
+    private const int MaxBadgePages = 10;
     private const int MaxSquadConversationPages = 10;
-    private const int MaxFriendPages = 5;
+    private const int MaxPurchasePages = 5;
     private const int MaxSidekickMessagePages = 10;
     private const int MaxResponseBytes = 4 * 1024 * 1024;
 
@@ -36,7 +36,7 @@ internal static class RobloxWrappedService
         public int Count2026 { get; init; }
         public bool Capped { get; init; }
         public bool Unavailable { get; init; }
-        public string PeakMonth { get; init; } = string.Empty;
+        public int PeakMonth { get; init; }
         public int PeakMonthCount { get; init; }
         public int DistinctGames { get; init; }
         public WrappedBadge? Rarest { get; init; }
@@ -111,7 +111,7 @@ internal static class RobloxWrappedService
             Task<JsonDocument?> friendsCountTask = GetJsonAsync($"https://friends.roblox.com/v1/users/{userId}/friends/count", cookie, token);
             Task<JsonDocument?> followersCountTask = GetJsonAsync($"https://friends.roblox.com/v1/users/{userId}/followers/count", null, token);
             Task<JsonDocument?> followingCountTask = GetJsonAsync($"https://friends.roblox.com/v1/users/{userId}/followings/count", null, token);
-            Task<JsonDocument?> premiumTask = isSignedIn
+            Task<JsonDocument?> premiumTask = isSignedIn && !string.IsNullOrEmpty(cookie)
                 ? GetJsonAsync($"https://premiumfeatures.roblox.com/v1/users/{userId}/validate-membership", cookie, token)
                 : Task.FromResult<JsonDocument?>(null);
             Task<JsonDocument?> avatarFullTask = GetJsonAsync(
@@ -126,7 +126,7 @@ internal static class RobloxWrappedService
             );
 
             Task<BadgeFetchSummary> badgesTask = LoadBadges2026Async(userId, cookie, token);
-            Task<ContinueAndFavoriteSummary> discoveryTask = LoadContinueAndFavoritesAsync(userId, cookie, token);
+            Task<ContinueAndFavoriteSummary> discoveryTask = LoadContinueAndFavoritesAsync(userId, isSignedIn ? cookie : null, cookie, token);
             Task<FriendsSummary> friendsTask = LoadFriendsAndSquadAsync(userId, isSignedIn, cookie, token);
             Task<GroupsSummary> groupsTask = LoadGroupsAsync(userId, cookie, token);
             Task<AvatarSummary> avatarTask = LoadAvatarDetailsAsync(userId, cookie, token);
@@ -192,7 +192,7 @@ internal static class RobloxWrappedService
             )
                 ? parsedCreated
                 : null;
-            int yearsOnRoblox = created.HasValue ? Math.Max(0, App.WrappedYear - created.Value.Year) : 0;
+            int yearsOnRoblox = created.HasValue ? FullYearsSince(created.Value) : 0;
             bool verified =
                 userRoot is { ValueKind: JsonValueKind.Object } ur
                 && ur.TryGetProperty("hasVerifiedBadge", out JsonElement vb)
@@ -229,20 +229,10 @@ internal static class RobloxWrappedService
             }
 
             long friendsCount = ReadLong(friendsCountDoc?.RootElement, "count");
-            if (friendsCount == 0 && friends.Squad.Count > 0)
-                friendsCount = friends.Squad.Count;
             long followersCount = ReadLong(followersCountDoc?.RootElement, "count");
             long followingCount = ReadLong(followingCountDoc?.RootElement, "count");
 
-            (string heroLabel, long heroValue, bool heroPlus, string heroSub, string heroBadge) = BuildHeroStat(
-                badges,
-                localStats,
-                friendsCount,
-                followersCount,
-                yearsOnRoblox,
-                created,
-                topExperiences.Count
-            );
+            (WrappedHeroKind heroKind, long heroValue, bool heroPlus) = BuildHeroStat(badges, localStats, created);
 
             RobloxWrappedData result = new RobloxWrappedData
             {
@@ -284,11 +274,9 @@ internal static class RobloxWrappedService
                 SavedOutfitsCount = avatar.OutfitsCount,
                 Purchases2026Count = purchaseCount,
                 Purchases2026Capped = purchasesCapped,
-                HeroStatLabel = heroLabel,
+                HeroKind = heroKind,
                 HeroStatValue = heroValue,
                 HeroStatPlus = heroPlus,
-                HeroStatSubtitle = heroSub,
-                HeroStatBadgeText = heroBadge,
             };
 
             token.ThrowIfCancellationRequested();
@@ -348,14 +336,14 @@ internal static class RobloxWrappedService
                 if (check == null || ReadLong(check.RootElement, "id") <= 0)
                     return (0, false, true, null, Strings.Ui_Wrapped_UserNotFound);
                 bool matchesSelf = signedInId > 0 && parsedId == signedInId;
-                return (parsedId, matchesSelf, !matchesSelf, matchesSelf ? liveCookie : null, null);
+                return (parsedId, matchesSelf, !matchesSelf, liveCookie, null);
             }
 
             long lookedUp = await RobloxFriends.FindUserIdAsync(trimmed, token).ConfigureAwait(false);
             if (lookedUp <= 0)
                 return (0, false, true, null, Strings.Ui_Wrapped_UserNotFound);
             bool sameAsSelf = signedInId > 0 && lookedUp == signedInId;
-            return (lookedUp, sameAsSelf, !sameAsSelf, sameAsSelf ? liveCookie : null, null);
+            return (lookedUp, sameAsSelf, !sameAsSelf, liveCookie, null);
         }
 
         if (signedInId > 0)
@@ -577,14 +565,18 @@ internal static class RobloxWrappedService
                 ).ConfigureAwait(false);
 
                 bool pageHadUnknownDate = false;
+                bool pageAllOlder = true;
                 foreach (var badge in batch)
                 {
                     if (!dates.TryGetValue(badge.Id, out DateTimeOffset awarded))
                     {
                         pageHadUnknownDate = true;
+                        pageAllOlder = false;
                         continue;
                     }
                     int localYear = awarded.ToLocalTime().Year;
+                    if (localYear >= App.WrappedYear)
+                        pageAllOlder = false;
                     if (localYear == App.WrappedYear)
                     {
                         earned2026.Add((badge.Id, badge.Name, badge.Description, badge.WinRate, badge.WinRateKnown, badge.AwardedCount, badge.PlaceId, badge.PlaceName, awarded));
@@ -600,6 +592,8 @@ internal static class RobloxWrappedService
 
                 if (pageHadUnknownDate)
                     datesMissing = true;
+                if (pageAllOlder)
+                    break;
 
                 string nextCursor = ReadString(doc.RootElement, "nextPageCursor");
                 if (string.IsNullOrEmpty(nextCursor))
@@ -641,7 +635,6 @@ internal static class RobloxWrappedService
             .GroupBy(b => b.AwardedUtc.ToLocalTime().Month)
             .OrderByDescending(g => g.Count())
             .First();
-        string peakMonthName = CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(peakMonthGroup.Key);
 
         var rarestCandidate = earned2026
             .Where(b => b.WinRateKnown)
@@ -688,7 +681,7 @@ internal static class RobloxWrappedService
             Count2026 = earned2026.Count,
             Capped = capped || datesMissing,
             Unavailable = false,
-            PeakMonth = peakMonthName,
+            PeakMonth = peakMonthGroup.Key,
             PeakMonthCount = peakMonthGroup.Count(),
             DistinctGames = placeCounts.Count,
             Rarest = rarest,
@@ -733,14 +726,14 @@ internal static class RobloxWrappedService
         return result;
     }
 
-    private static async Task<ContinueAndFavoriteSummary> LoadContinueAndFavoritesAsync(long userId, string? cookie, CancellationToken token)
+    private static async Task<ContinueAndFavoriteSummary> LoadContinueAndFavoritesAsync(long userId, string? selfCookie, string? cookie, CancellationToken token)
     {
         List<(long UniverseId, long PlaceId, string Name, int Rank)> continueGames = new();
         List<(long UniverseId, long PlaceId, string Name, string Creator, long Visits)> favoriteGames = new();
 
         Task omniTask = Task.Run(async () =>
         {
-            if (string.IsNullOrEmpty(cookie))
+            if (string.IsNullOrEmpty(selfCookie))
                 return;
             try
             {
@@ -748,7 +741,7 @@ internal static class RobloxWrappedService
                 RobloxApiResponse res = await RobloxCookie.SendPostWithCookieAsync(
                     "https://apis.roblox.com/discovery-api/omni-recommendation",
                     body,
-                    cookie,
+                    selfCookie,
                     token
                 ).ConfigureAwait(false);
                 if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
@@ -1025,10 +1018,7 @@ internal static class RobloxWrappedService
             .Select(g => g.First())
             .FirstOrDefault() ?? string.Empty;
 
-        List<WrappedExperience> top = ranked.Take(3).Select(c =>
-        {
-            (string primary, string subtitle) = FormatExperienceSummary(c);
-            return new WrappedExperience
+        List<WrappedExperience> top = ranked.Take(3).Select(c => new WrappedExperience
             {
                 UniverseId = c.UniverseId > 0 ? c.UniverseId : 0,
                 PlaceId = c.PlaceId,
@@ -1044,10 +1034,7 @@ internal static class RobloxWrappedService
                 TotalVisits = c.TotalVisits,
                 IsFavorite = c.IsFavorite,
                 InContinue = c.InContinue,
-                PrimaryMetric = primary,
-                Subtitle = subtitle,
-            };
-        }).ToList();
+            }).ToList();
 
         return (top, topGenre);
     }
@@ -1060,44 +1047,6 @@ internal static class RobloxWrappedService
         if (g.IsFavorite)
             score += 10.0;
         return score;
-    }
-
-    private static (string Primary, string Subtitle) FormatExperienceSummary(GameAccumulator c)
-    {
-        string byCreator = c.CreatorName.Length > 0 ? string.Format(Strings.Ui_Wrapped_ByCreator, c.CreatorName) : string.Empty;
-        List<string> parts = new();
-        if (byCreator.Length > 0)
-            parts.Add(byCreator);
-
-        string primary;
-        if (c.Badges2026 > 0)
-        {
-            primary = c.Badges2026 == 1
-                ? string.Format(Strings.Ui_Wrapped_BadgeOne, c.Badges2026)
-                : string.Format(Strings.Ui_Wrapped_Badges, c.Badges2026);
-            if (c.LikePercent >= 0)
-                parts.Add(string.Format(Strings.Ui_Wrapped_LikedPercent, c.LikePercent));
-        }
-        else if (c.Sessions2026 > 0)
-        {
-            primary = c.LikePercent >= 0 ? string.Format(Strings.Ui_Wrapped_LikedPercent, c.LikePercent) : Strings.Ui_Wrapped_Played;
-            parts.Add(c.Sessions2026 == 1
-                ? string.Format(Strings.Ui_Wrapped_SessionOne, c.Sessions2026)
-                : string.Format(Strings.Ui_Wrapped_Sessions, c.Sessions2026));
-        }
-        else if (c.InContinue)
-        {
-            primary = c.LikePercent >= 0 ? string.Format(Strings.Ui_Wrapped_LikedPercent, c.LikePercent) : Strings.Ui_Wrapped_RecentPick;
-            parts.Add(Strings.Ui_Wrapped_OnContinue);
-        }
-        else
-        {
-            primary = c.IsFavorite ? Strings.Ui_Wrapped_Favorite : Strings.Ui_Wrapped_Experience;
-            if (c.LikePercent >= 0)
-                parts.Add(string.Format(Strings.Ui_Wrapped_LikedPercent, c.LikePercent));
-        }
-
-        return (primary, string.Join(" · ", parts));
     }
 
     private static async Task<Dictionary<long, long>> ResolvePlacesToUniversesAsync(
@@ -1266,175 +1215,46 @@ internal static class RobloxWrappedService
     private static async Task<FriendsSummary> LoadFriendsAndSquadAsync(long userId, bool isSignedIn, string? cookie, CancellationToken token)
     {
         const string LOG_IDENT = "RobloxWrappedService::LoadFriendsAndSquadAsync";
-        List<(long Id, string Name, string DisplayName, bool Verified)> rawFriends = new();
-        try
-        {
-            string? friendsCursor = null;
-            HashSet<long> seenFriends = new();
-            for (int friendPage = 0; friendPage < MaxFriendPages; friendPage++)
-            {
-                string url = $"https://friends.roblox.com/v1/users/{userId}/friends";
-                if (!string.IsNullOrEmpty(friendsCursor))
-                    url += "?cursor=" + Uri.EscapeDataString(friendsCursor);
-                RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
-                if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
-                    break;
-                using JsonDocument doc = ParseJsonSafe(res.Body);
-                if (doc.RootElement.ValueKind != JsonValueKind.Object)
-                    break;
-                if (doc.RootElement.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array)
-                {
-                    foreach (JsonElement item in data.EnumerateArray())
-                    {
-                        long id = ReadLong(item, "id");
-                        if (id <= 0 || id == userId || !seenFriends.Add(id))
-                            continue;
-                        string name = ReadString(item, "name");
-                        string display = ReadString(item, "displayName");
-                        bool verified = item.TryGetProperty("hasVerifiedBadge", out JsonElement v) && v.ValueKind == JsonValueKind.True;
-                        rawFriends.Add((id, name, display, verified));
-                    }
-                }
-                string nextCursor = ReadString(doc.RootElement, "nextPageCursor");
-                if (string.IsNullOrEmpty(nextCursor) || string.Equals(nextCursor, friendsCursor, StringComparison.Ordinal))
-                    break;
-                friendsCursor = nextCursor;
-            }
-        }
-        catch (OperationCanceledException)
-        {
-            throw;
-        }
-        catch
-        {
-        }
-
-        if (rawFriends.Count == 0)
+        if (!isSignedIn || string.IsNullOrEmpty(cookie))
             return new FriendsSummary();
 
         Dictionary<long, int> chatScores = new();
         Dictionary<long, int> chatConvos = new();
         Dictionary<long, string> directConvoIds = new();
-        Dictionary<long, string> nicknames = new();
-        Dictionary<long, FriendPresenceInfo> presences = new();
-
-        if (isSignedIn)
-        {
-            Task chatsTask = Task.Run(async () =>
-            {
-                try
-                {
-                    string? cursor = null;
-                    for (int page = 0; page < MaxSquadConversationPages; page++)
-                    {
-                        token.ThrowIfCancellationRequested();
-                        RobloxChatResult<List<RobloxConversation>> convos = await RobloxChat.GetConversationsAsync(cursor, token, cookie).ConfigureAwait(false);
-                        if (convos.Status != RobloxChatStatus.Ready || convos.Value == null || convos.Value.Count == 0)
-                            break;
-                        foreach (RobloxConversation c in convos.Value)
-                        {
-                            if (c.UpdatedUtc.ToLocalTime().Year != App.WrappedYear)
-                                continue;
-
-                            bool isDirect = c.ParticipantIds.Count <= 2;
-                            int weight = isDirect ? 180 : 75;
-                            foreach (long pid in c.ParticipantIds)
-                            {
-                                if (pid <= 0 || pid == userId)
-                                    continue;
-                                chatScores[pid] = chatScores.TryGetValue(pid, out int s) ? s + weight : weight;
-                                chatConvos[pid] = chatConvos.TryGetValue(pid, out int cnt) ? cnt + 1 : 1;
-                                if (isDirect && !string.IsNullOrEmpty(c.Id) && !directConvoIds.ContainsKey(pid))
-                                    directConvoIds[pid] = c.Id;
-                            }
-                        }
-                        if (string.IsNullOrEmpty(convos.Cursor) || string.Equals(convos.Cursor, cursor, StringComparison.Ordinal))
-                            break;
-                        cursor = convos.Cursor;
-                    }
-                }
-                catch
-                {
-                }
-            }, token);
-
-            await chatsTask.ConfigureAwait(false);
-        }
-
-        List<(long Id, string Name, string DisplayName, int Score, string Nick, bool HasChat, int Convos)> scored = rawFriends
-            .Select(f =>
-            {
-                chatScores.TryGetValue(f.Id, out int cScore);
-                chatConvos.TryGetValue(f.Id, out int cCount);
-                return (f.Id, f.Name, f.DisplayName, cScore, string.Empty, cScore > 0, cCount);
-            })
-            .OrderByDescending(x => x.cScore)
-            .ThenBy(x => x.Id)
-            .ToList();
-
-        List<long> candidateIds = scored.Take(12).Select(x => x.Id).ToList();
-        if (isSignedIn && candidateIds.Count > 0)
-        {
-            Task<Dictionary<long, string>> nickTask = RobloxFriends.GetNicknamesAsync(candidateIds, token, cookie);
-            Task<Dictionary<long, FriendPresenceInfo>> presenceTask = RobloxFriends.GetPresenceAsync(candidateIds, token, cookie);
-            try
-            {
-                await Task.WhenAll(nickTask, presenceTask).ConfigureAwait(false);
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                App.Logger?.WriteLine(LOG_IDENT, "Some friend details could not be loaded: " + ex.GetBaseException().Message);
-            }
-            nicknames = ResultOrFallback(nickTask, new Dictionary<long, string>()) ?? new Dictionary<long, string>();
-            presences = ResultOrFallback(presenceTask, new Dictionary<long, FriendPresenceInfo>()) ?? new Dictionary<long, FriendPresenceInfo>();
-        }
-
-        scored = scored
-            .Select(x =>
-            {
-                int score = x.Score;
-                string nick = string.Empty;
-                if (nicknames.TryGetValue(x.Id, out string? foundNick) && foundNick.Length > 0)
-                {
-                    score += 90;
-                    nick = foundNick;
-                }
-                return (x.Id, x.Name, x.DisplayName, score, nick, x.HasChat, x.Convos);
-            })
-            .OrderByDescending(x => x.score)
-            .ThenBy(x => x.Id)
-            .ToList();
-
-        List<long> needNames = scored
-            .Take(3)
-            .Where(x => x.Name.Length == 0 && x.DisplayName.Length == 0)
-            .Select(x => x.Id)
-            .ToList();
-        if (needNames.Count > 0)
-        {
-            try
-            {
-                await RobloxChat.ResolveUsersAsync(needNames, token).ConfigureAwait(false);
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                App.Logger?.WriteLine(LOG_IDENT, "Friend names could not be resolved: " + ex.GetBaseException().Message);
-            }
-        }
-
-        List<long> topIds = scored.Take(3).Select(x => x.Id).ToList();
-        Dictionary<long, string> heads;
         try
         {
-            heads = await FetchCircularHeadshotsAsync(topIds, token).ConfigureAwait(false);
+            string? cursor = null;
+            for (int page = 0; page < MaxSquadConversationPages; page++)
+            {
+                token.ThrowIfCancellationRequested();
+                RobloxChatResult<List<RobloxConversation>> convos = await RobloxChat.GetConversationsAsync(cursor, token, cookie).ConfigureAwait(false);
+                if (convos.Status != RobloxChatStatus.Ready || convos.Value == null || convos.Value.Count == 0)
+                    break;
+                bool sawOlder = false;
+                foreach (RobloxConversation c in convos.Value)
+                {
+                    int year = c.UpdatedUtc.ToLocalTime().Year;
+                    if (year < App.WrappedYear)
+                        sawOlder = true;
+                    if (year != App.WrappedYear)
+                        continue;
+
+                    bool isDirect = c.ParticipantIds.Count <= 2;
+                    int weight = isDirect ? 3 : 1;
+                    foreach (long pid in c.ParticipantIds)
+                    {
+                        if (pid <= 0 || pid == userId)
+                            continue;
+                        chatScores[pid] = chatScores.TryGetValue(pid, out int score) ? score + weight : weight;
+                        chatConvos[pid] = chatConvos.TryGetValue(pid, out int count) ? count + 1 : 1;
+                        if (isDirect && !string.IsNullOrEmpty(c.Id) && !directConvoIds.ContainsKey(pid))
+                            directConvoIds[pid] = c.Id;
+                    }
+                }
+                if (sawOlder || string.IsNullOrEmpty(convos.Cursor) || string.Equals(convos.Cursor, cursor, StringComparison.Ordinal))
+                    break;
+                cursor = convos.Cursor;
+            }
         }
         catch (OperationCanceledException)
         {
@@ -1442,58 +1262,74 @@ internal static class RobloxWrappedService
         }
         catch (Exception ex)
         {
-            App.Logger?.WriteLine(LOG_IDENT, "Friend headshots could not be loaded: " + ex.GetBaseException().Message);
-            heads = new Dictionary<long, string>();
+            App.Logger?.WriteLine(LOG_IDENT, "Chats could not be read: " + ex.GetBaseException().Message);
         }
 
-        int sidekickMessageCount = 0;
-        if (topIds.Count > 0 && directConvoIds.TryGetValue(topIds[0], out string? sidekickConvoId))
+        if (chatScores.Count == 0)
+            return new FriendsSummary();
+
+        Dictionary<long, int> messageCounts = new();
+        HashSet<long> cappedCounts = new();
+        List<long> directCandidates = chatScores
+            .Where(kv => directConvoIds.ContainsKey(kv.Key))
+            .OrderByDescending(kv => kv.Value)
+            .Take(5)
+            .Select(kv => kv.Key)
+            .ToList();
+        foreach (long friendId in directCandidates)
         {
-            try
-            {
-                string? messageCursor = null;
-                for (int messagePage = 0; messagePage < MaxSidekickMessagePages; messagePage++)
-                {
-                    RobloxChatResult<List<RobloxChatMessage>> msgs = await RobloxChat.GetMessagesAsync(sidekickConvoId, messageCursor, token).ConfigureAwait(false);
-                    if (msgs.Status != RobloxChatStatus.Ready || msgs.Value == null || msgs.Value.Count == 0)
-                        break;
-                    sidekickMessageCount += msgs.Value.Count(m => m.CreatedUtc.ToLocalTime().Year == App.WrappedYear);
-                    if (msgs.Value.Any(m => m.CreatedUtc.ToLocalTime().Year < App.WrappedYear))
-                        break;
-                    if (string.IsNullOrEmpty(msgs.Cursor) || string.Equals(msgs.Cursor, messageCursor, StringComparison.Ordinal))
-                        break;
-                    messageCursor = msgs.Cursor;
-                }
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch
-            {
-            }
+            (int count, bool capped) = await CountYearMessagesAsync(directConvoIds[friendId], token).ConfigureAwait(false);
+            messageCounts[friendId] = count;
+            if (capped)
+                cappedCounts.Add(friendId);
         }
 
-        List<WrappedFriend> squad = scored.Take(3).Select((x, idx) =>
+        List<long> ranked = chatScores.Keys
+            .OrderByDescending(id => messageCounts.TryGetValue(id, out int m) ? m : 0)
+            .ThenByDescending(id => chatScores[id])
+            .ThenBy(id => id)
+            .Take(3)
+            .ToList();
+
+        Task<Dictionary<long, string>> nickTask = RobloxFriends.GetNicknamesAsync(ranked, token, cookie);
+        Task<Dictionary<long, string>> headsTask = FetchCircularHeadshotsAsync(ranked, token);
+        Task resolveTask = RobloxChat.ResolveUsersAsync(ranked, token);
+        try
         {
-            RobloxChatUser? cached = RobloxChat.GetCachedUser(x.Id);
-            string uname = x.Name.Length > 0 ? x.Name : cached?.Name ?? x.Id.ToString(CultureInfo.InvariantCulture);
-            string dname = x.DisplayName.Length > 0 ? x.DisplayName : cached?.DisplayName ?? uname;
-            heads.TryGetValue(x.Id, out string? head);
-            presences.TryGetValue(x.Id, out FriendPresenceInfo? presence);
+            await Task.WhenAll(nickTask, headsTask, resolveTask).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine(LOG_IDENT, "Some friend details could not be loaded: " + ex.GetBaseException().Message);
+        }
+        Dictionary<long, string> nicknames = ResultOrFallback(nickTask, new Dictionary<long, string>()) ?? new Dictionary<long, string>();
+        Dictionary<long, string> heads = ResultOrFallback(headsTask, new Dictionary<long, string>()) ?? new Dictionary<long, string>();
+
+        List<WrappedFriend> squad = ranked.Select(id =>
+        {
+            RobloxChatUser? cached = RobloxChat.GetCachedUser(id);
+            string uname = cached?.Name ?? id.ToString(CultureInfo.InvariantCulture);
+            string dname = string.IsNullOrWhiteSpace(cached?.DisplayName) ? uname : cached!.DisplayName;
+            heads.TryGetValue(id, out string? head);
+            nicknames.TryGetValue(id, out string? nick);
+            messageCounts.TryGetValue(id, out int messages);
+            chatConvos.TryGetValue(id, out int convoCount);
             return new WrappedFriend
             {
-                UserId = x.Id,
+                UserId = id,
                 Username = uname,
                 DisplayName = dname,
                 HeadshotUrl = head ?? string.Empty,
-                Nickname = x.Nick,
-                PresenceKind = presence?.Kind ?? FriendPresenceKind.Offline,
-                LastLocation = presence?.LastLocation ?? string.Empty,
-                HasRecentChat = x.HasChat,
-                ChatConversations = x.Convos,
-                ChatMessages = idx == 0 ? sidekickMessageCount : 0,
-                AffinityScore = x.Score,
+                Nickname = nick ?? string.Empty,
+                HasRecentChat = true,
+                ChatConversations = convoCount,
+                ChatMessages = messages,
+                ChatMessagesCapped = cappedCounts.Contains(id),
+                AffinityScore = chatScores[id],
             };
         }).ToList();
 
@@ -1502,6 +1338,37 @@ internal static class RobloxWrappedService
             Squad = squad,
             Sidekick = squad.FirstOrDefault(),
         };
+    }
+
+    private static async Task<(int Count, bool Capped)> CountYearMessagesAsync(string conversationId, CancellationToken token)
+    {
+        int count = 0;
+        string? cursor = null;
+        try
+        {
+            for (int page = 0; page < MaxSidekickMessagePages; page++)
+            {
+                RobloxChatResult<List<RobloxChatMessage>> msgs = await RobloxChat.GetMessagesAsync(conversationId, cursor, token).ConfigureAwait(false);
+                if (msgs.Status != RobloxChatStatus.Ready || msgs.Value == null || msgs.Value.Count == 0)
+                    return (count, false);
+                count += msgs.Value.Count(m => m.CreatedUtc.ToLocalTime().Year == App.WrappedYear);
+                if (msgs.Value.Any(m => m.CreatedUtc.ToLocalTime().Year < App.WrappedYear))
+                    return (count, false);
+                if (string.IsNullOrEmpty(msgs.Cursor) || string.Equals(msgs.Cursor, cursor, StringComparison.Ordinal))
+                    return (count, false);
+                cursor = msgs.Cursor;
+            }
+            return (count, true);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteLine("RobloxWrappedService::CountYearMessagesAsync", "Messages could not be counted: " + ex.GetBaseException().Message);
+            return (count, count > 0);
+        }
     }
 
     private static async Task<Dictionary<long, string>> FetchCircularHeadshotsAsync(IReadOnlyList<long> userIds, CancellationToken token)
@@ -1654,95 +1521,84 @@ internal static class RobloxWrappedService
 
     private static async Task<(int Count, bool Capped)> Load2026PurchaseCountAsync(long userId, string? cookie, CancellationToken token)
     {
+        const string LOG_IDENT = "RobloxWrappedService::Load2026PurchaseCountAsync";
         if (string.IsNullOrEmpty(cookie))
             return (0, false);
-        int count = 0;
-        string? cursor = null;
-        bool sawOlder = false;
-        bool capped = false;
 
-        try
+        string[] endpoints =
         {
-            for (int page = 0; page < 2; page++)
+            $"https://apis.roblox.com/transaction-records/v1/users/{userId}/transactions?transactionType=Purchase&limit=100",
+            $"https://economy.roblox.com/v2/users/{userId}/transactions?transactionType=Purchase&limit=100",
+        };
+
+        foreach (string baseUrl in endpoints)
+        {
+            int count = 0;
+            string? cursor = null;
+            bool answered = false;
+            try
             {
-                string url = $"https://economy.roblox.com/v2/users/{userId}/transactions?transactionType=Purchase&limit=100";
-                if (!string.IsNullOrEmpty(cursor))
-                    url += "&cursor=" + Uri.EscapeDataString(cursor);
-                RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
-                if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
-                    break;
-                using JsonDocument doc = ParseJsonSafe(res.Body);
-                if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
-                    break;
-                foreach (JsonElement item in data.EnumerateArray())
+                for (int page = 0; page < MaxPurchasePages; page++)
                 {
-                    string rawCreated = ReadString(item, "created");
-                    if (!DateTimeOffset.TryParse(rawCreated, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out DateTimeOffset created))
-                        continue;
-                    int year = created.ToLocalTime().Year;
-                    if (year == App.WrappedYear)
-                        count++;
-                    else if (year < App.WrappedYear)
-                        sawOlder = true;
+                    string url = string.IsNullOrEmpty(cursor) ? baseUrl : baseUrl + "&cursor=" + Uri.EscapeDataString(cursor);
+                    RobloxApiResponse res = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
+                    if (res.StatusCode != 200 || string.IsNullOrEmpty(res.Body))
+                        break;
+                    using JsonDocument doc = ParseJsonSafe(res.Body);
+                    if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                        break;
+                    answered = true;
+                    bool sawOlder = false;
+                    foreach (JsonElement item in data.EnumerateArray())
+                    {
+                        if (!DateTimeOffset.TryParse(ReadString(item, "created"), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out DateTimeOffset created))
+                            continue;
+                        int year = created.ToLocalTime().Year;
+                        if (year == App.WrappedYear)
+                            count++;
+                        else if (year < App.WrappedYear)
+                            sawOlder = true;
+                    }
+                    cursor = ReadString(doc.RootElement, "nextPageCursor");
+                    if (sawOlder || string.IsNullOrEmpty(cursor))
+                        return (count, false);
                 }
-                cursor = ReadString(doc.RootElement, "nextPageCursor");
-                if (string.IsNullOrEmpty(cursor) || sawOlder)
-                    break;
-                if (page == 1 && !sawOlder)
-                    capped = true;
+                if (answered)
+                    return (count, true);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                App.Logger?.WriteLine(LOG_IDENT, "Purchase history could not be read: " + ex.GetBaseException().Message);
+                if (answered)
+                    return (count, true);
             }
         }
-        catch
-        {
-        }
-        return (count, capped);
+        return (0, false);
     }
 
-    private static (string Label, long Value, bool Plus, string Subtitle, string BadgeText) BuildHeroStat(
-        BadgeFetchSummary badges,
-        Local2026Stats localStats,
-        long friendsCount,
-        long followersCount,
-        int yearsOnRoblox,
-        DateTimeOffset? created,
-        int topExperiencesCount
-    )
+    private static int FullYearsSince(DateTimeOffset created)
+    {
+        DateTime start = created.ToLocalTime().Date;
+        DateTime today = DateTime.Today;
+        int years = today.Year - start.Year;
+        if (start.AddYears(years) > today)
+            years--;
+        return Math.Max(0, years);
+    }
+
+    private static (WrappedHeroKind Kind, long Value, bool Plus) BuildHeroStat(BadgeFetchSummary badges, Local2026Stats localStats, DateTimeOffset? created)
     {
         if (badges.Count2026 > 0)
-        {
-            string sub = badges.PeakMonth.Length > 0
-                ? string.Format(Strings.Ui_Wrapped_HeroBadgesPeak, badges.PeakMonth, badges.PeakMonthCount, Math.Max(1, badges.DistinctGames))
-                : string.Format(Strings.Ui_Wrapped_HeroBadgesSub, Math.Max(1, badges.DistinctGames), App.WrappedYear);
-            string tag = badges.PeakMonth.Length > 0 ? badges.PeakMonth.ToUpperInvariant() : string.Format(Strings.Ui_Wrapped_HeroBadgesTag, App.WrappedYear);
-            return (string.Format(Strings.Ui_Wrapped_HeroBadgesLabel, App.WrappedYear), badges.Count2026, badges.Capped, sub, tag);
-        }
-
+            return (WrappedHeroKind.Badges, badges.Count2026, badges.Capped);
         if (localStats.TotalHours >= 1.0)
-        {
-            long hrs = (long)Math.Round(localStats.TotalHours);
-            string sub = string.Format(Strings.Ui_Wrapped_HeroHoursSub, localStats.TotalSessions, localStats.DaysPlayed, App.WrappedYear);
-            string tag = localStats.BestStreakDays > 1 ? string.Format(Strings.Ui_Wrapped_HeroStreakTag, localStats.BestStreakDays) : string.Format(Strings.Ui_Wrapped_HeroPlaytimeTag, App.WrappedYear);
-            return (string.Format(Strings.Ui_Wrapped_HeroHoursLabel, App.WrappedYear), hrs, false, sub, tag);
-        }
-
-        if (friendsCount > 0 || followersCount > 0)
-        {
-            string sub = string.Format(Strings.Ui_Wrapped_HeroSocialSub, friendsCount, followersCount, App.WrappedYear);
-            string tag = yearsOnRoblox > 0 ? string.Format(Strings.Ui_Wrapped_HeroYearsTag, yearsOnRoblox) : string.Format(Strings.Ui_Wrapped_HeroCircleTag, App.WrappedYear);
-            return (Strings.Ui_Wrapped_HeroSocialLabel, friendsCount + followersCount, false, sub, tag);
-        }
-
+            return (WrappedHeroKind.Hours, (long)Math.Floor(localStats.TotalHours), false);
         if (created.HasValue)
-        {
-            long accountDays = Math.Max(1, (long)(DateTimeOffset.UtcNow - created.Value).TotalDays);
-            string createdSub = string.Format(Strings.Ui_Wrapped_HeroAccountSub, created.Value.UtcDateTime.ToString("MMMM d, yyyy", CultureInfo.CurrentCulture), App.WrappedYear);
-            string createdTag = yearsOnRoblox >= 1
-                ? (yearsOnRoblox == 1 ? string.Format(Strings.Ui_Wrapped_HeroYearTag, yearsOnRoblox) : string.Format(Strings.Ui_Wrapped_HeroYearsTagLong, yearsOnRoblox))
-                : Strings.Ui_Wrapped_HeroNewTag;
-            return (Strings.Ui_Wrapped_HeroAccountLabel, accountDays, false, createdSub, createdTag);
-        }
-
-        return (string.Format(Strings.Ui_Wrapped_HeroFallbackLabel, App.WrappedYear), App.WrappedYear, false, string.Format(Strings.Ui_Wrapped_HeroFallbackSub, App.WrappedYear), Strings.Ui_Wrapped_HeroWrappedTag);
+            return (WrappedHeroKind.AccountAge, Math.Max(1, (long)(DateTimeOffset.UtcNow - created.Value).TotalDays), false);
+        return (WrappedHeroKind.None, 0, false);
     }
 
     private static async Task<JsonDocument?> GetJsonAsync(string url, string? cookie, CancellationToken token)
@@ -1794,7 +1650,7 @@ internal static class RobloxWrappedService
             string root = Paths.Cache;
             if (string.IsNullOrWhiteSpace(root) || userId <= 0)
                 return null;
-            return Path.Combine(root, "Wrapped", $"wrapped-{App.WrappedYear.ToString(CultureInfo.InvariantCulture)}-{userId.ToString(CultureInfo.InvariantCulture)}-v5.json");
+            return Path.Combine(root, "Wrapped", $"wrapped-{App.WrappedYear.ToString(CultureInfo.InvariantCulture)}-{userId.ToString(CultureInfo.InvariantCulture)}-v6.json");
         }
         catch (Exception ex)
         {

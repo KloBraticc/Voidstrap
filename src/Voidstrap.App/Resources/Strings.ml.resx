@@ -10403,9 +10403,6 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>വീണ്ടും പ്ലേ ചെയ്യുക</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>വോയ്‌ഡ്‌സ്‌ട്രാപ്പ് പൊതിഞ്ഞു</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>വോയ്‌ഡ്‌സ്‌ട്രാപ്പ് പൊതിഞ്ഞ {0}</value>
   </data>
@@ -10484,14 +10481,8 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>പ്രിയപ്പെട്ടത്</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>പ്രിയപ്പെട്ടത്</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>അനുഭവങ്ങൾ</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>അനുഭവം</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>{0}-ലെ വീട് പോലെ തോന്നിയ Roblox ലോകങ്ങൾ.</value>
@@ -10537,18 +10528,6 @@ RiShade ഓണാക്കണോ?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>അവരെ വിലമതിക്കുക. അവരോടൊപ്പം പാർട്ടി അപ്പ് ചെയ്യുക. ഒരു മടിയും കൂടാതെ അവരോടൊപ്പം ചേരുക.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>{0} പ്ലേ ചെയ്യുന്നു</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>ഗെയിമിൽ</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>സ്റ്റുഡിയോയിൽ</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>ഇപ്പോൾ ഓൺലൈനിൽ</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} സന്ദേശം</value>
@@ -10598,15 +10577,6 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>മികച്ച അനുഭവം</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>അവതാർ RIG</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>റോബ്ലോക്സ്</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>കളിക്കാൻ തയ്യാറാണ്</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>റോബ്ലോക്സ് സൈഡ്കിക്ക്</value>
   </data>
@@ -10649,12 +10619,6 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} സെഷനുകൾ</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>സമീപകാല തിരഞ്ഞെടുപ്പ്</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>നിങ്ങളുടെ Continue ലിസ്റ്റിൽ</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} ബാഡ്ജുകൾ അൺലോക്ക് ചെയ്തു</value>
   </data>
@@ -10679,18 +10643,6 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} കളിസമയം</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>സുഹൃത്തുക്കൾ + അനുയായികൾ</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} സുഹൃത്തുക്കളും {1:N0} അനുയായികളും നിങ്ങളുടെ {2} Roblox സർക്കിളിൻ്റെ ഭാഗമാണ്.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>റോബ്ലോക്സിൽ {0} YRS</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} സർക്കിൾ</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>റോബ്ലോക്സിലെ ദിവസങ്ങൾ</value>
   </data>
@@ -10706,23 +10658,11 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>റോബ്ലോക്സിലേക്ക് പുതിയത്</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>നിങ്ങളുടെ {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>നിങ്ങളുടെ {0} Voidstrap, Roblox സ്നാപ്പ്ഷോട്ട്.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>പൊതിഞ്ഞു</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} ചാറ്റ്</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} ചാറ്റുകൾ</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>നിങ്ങളുടെ സുഹൃത്തുക്കളെ ഞങ്ങൾക്ക് മറക്കാൻ കഴിയില്ല: നിങ്ങൾ ചേർന്നവരും നിങ്ങളോടൊപ്പം ചേർന്നവരും.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>സൈഡ്കിക്ക്</value>
@@ -10909,5 +10849,17 @@ RiShade ഓണാക്കണോ?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>ഗ്രൂപ്പ് ഇടപഴകൽ പേഔട്ടുകൾ</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>തുടരാൻ ക്ലിക്ക് ചെയ്യുക അല്ലെങ്കിൽ ആരോ കീകൾ ഉപയോഗിക്കുക</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>ഷെയർ ലിങ്ക് നിങ്ങളുടെ ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>ഈ ഉപകരണത്തിൽ Voidstrap രേഖപ്പെടുത്തിയ കളി സമയം</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>{0}-ൽ നിങ്ങൾ ഏറ്റവും കൂടുതൽ ചാറ്റ് ചെയ്ത ആളുകൾ.</value>
   </data>
 </root>

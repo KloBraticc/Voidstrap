@@ -10709,9 +10709,6 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Visszajátszás</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>ÜRESSZÍV BECSAKOLVA</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP BURKOLÁS {0}</value>
   </data>
@@ -10790,14 +10787,8 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>KEDVENC</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Kedvenc</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>TAPASZTALATOK</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Tapasztalat</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>A Roblox világok, amelyek otthon érezték magukat a {0}-ben.</value>
@@ -10843,18 +10834,6 @@ Bekapcsolod a RiShade-et?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Becsüld őket. Bulizz velük. Csatlakozzon hozzájuk figyelmeztetés nélkül.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>{0} lejátszása</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Játékban</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>A Stúdióban</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Online most</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} üzenet</value>
@@ -10904,15 +10883,6 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>TOP TAPASZTALAT</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>AVATAR RIG</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Készen áll a játékra</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX OLDALTÁRS</value>
   </data>
@@ -10955,12 +10925,6 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} munkamenetek</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Legutóbbi választás</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>A Folytatás listán</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>A {0} JEGYZÉKEK FELOLDVA</value>
   </data>
@@ -10985,18 +10949,6 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} JÁTÉKIDŐ</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>BARÁTOK + KÖVETKEZŐK</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} barátok és {1:N0} követők a {2} Roblox köröd részei.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS A ROBLOXON</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} KÖR</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>NAPOK A ROBLOXON</value>
   </data>
@@ -11012,23 +10964,11 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>ÚJ A ROBLOXBAN</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>AZ ÖN {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Az Ön {0} Voidstrap és Roblox pillanatképe.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>CSOMAGOLT</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} csevegés</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} csevegés</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>És nem feledkezhetünk meg a barátaidról sem: azokról, akikhez csatlakoztál, és azokat, akik csatlakoztak hozzád.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>HAVER</value>
@@ -11215,5 +11155,17 @@ Bekapcsolod a RiShade-et?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Csoportos elköteleződési kifizetések</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Kattints, vagy használd a nyílbillentyűket a folytatáshoz</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>A megosztási link a vágólapra másolva.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>A játékidőt a Voidstrap rögzítette ezen az eszközön</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Akikkel a legtöbbet chateltél {0}-ban.</value>
   </data>
 </root>

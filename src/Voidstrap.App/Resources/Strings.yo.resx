@@ -10398,9 +10398,6 @@ Apeere:
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Tun ṣe</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP ti a we</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP ti a we {0}</value>
   </data>
@@ -10479,14 +10476,8 @@ Apeere:
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>Ayanfẹ</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Ayanfẹ</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>IRIRI</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Iriri</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Awọn aye Roblox ti o rilara bi ile ni {0}.</value>
@@ -10532,18 +10523,6 @@ Apeere:
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Ṣe akiyesi wọn. Party soke pẹlu wọn. Da wọn lai a ori soke.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Ti ndun {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Ninu Ere</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Ni Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Online Bayi</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} ifiranṣẹ</value>
@@ -10593,15 +10572,6 @@ Apeere:
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>TOP iriri</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>ẸRỌ AVATAR</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Setan lati mu</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX SIDEKICK</value>
   </data>
@@ -10644,12 +10614,6 @@ Apeere:
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Awọn akoko {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>to šẹšẹ gbe</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Lori atokọ Tẹsiwaju rẹ</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>Awọn BAaji {0} ṣiṣi silẹ</value>
   </data>
@@ -10674,18 +10638,6 @@ Apeere:
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} AKOKO ERE</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>ORE + OLOLUFE</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>Awọn ọrẹ {0:N0} ati awọn ọmọlẹhin {1:N0} jẹ apakan ti Circle {2} Roblox rẹ.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} ỌDÁ LORI ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>AGBAYE {0}</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ỌJỌ LORI ROBLOX</value>
   </data>
@@ -10701,23 +10653,11 @@ Apeere:
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>TITUN TO ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>{0} rẹ</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>{0} rẹ Voidstrap ati aworan Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>Ti a we</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>iwiregbe {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} iwiregbe</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Ati pe a ko le gbagbe awọn ọrẹ rẹ: awọn ti o darapo, ati awọn ti o darapọ mọ ọ.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>ẸGBẸGBẸ</value>
@@ -10904,5 +10844,17 @@ Apeere:
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Awọn payouts adehun igbeyawo</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Tẹ tàbí lo àwọn bọ́tìnnì ọfà láti tẹ̀síwájú</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>A ti da ọ̀nà àsopọ̀ pínpín kọ sí pátákó àdàkọ rẹ.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Àkókò eré tí Voidstrap kọ sílẹ̀ lórí ẹ̀rọ yìí</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Àwọn ènìyàn tí o bá sọ̀rọ̀ jù lọ ní {0}.</value>
   </data>
 </root>

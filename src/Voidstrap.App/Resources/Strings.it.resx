@@ -10709,9 +10709,6 @@ Attivare RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Rigiocare</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP AVVOLTO</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP AVVOLTO {0}</value>
   </data>
@@ -10790,14 +10787,8 @@ Attivare RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>PREFERITO</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Preferito</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>ESPERIENZE</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Esperienza</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>I mondi Roblox che sembravano essere a casa in {0}.</value>
@@ -10843,18 +10834,6 @@ Attivare RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Apprezzateli. Fai festa con loro. Unisciti a loro senza avvisare.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Sto giocando a {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Nel gioco</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Nello studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>In linea adesso</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>Messaggio {0:N0}{1}</value>
@@ -10904,15 +10883,6 @@ Attivare RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>ESPERIENZA SUPERIORE</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>ATTREZZATURA AVATAR</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Pronto per giocare</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>IDEALE DI ROBLOX</value>
   </data>
@@ -10955,12 +10925,6 @@ Attivare RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Sessioni {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Scelta recente</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Nell'elenco Continua</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>BADGE {0} SBLOCCATI</value>
   </data>
@@ -10985,18 +10949,6 @@ Attivare RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} TEMPO DI GIOCO</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>AMICI + SEGUACI</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>Gli amici {0:N0} e i follower {1:N0} fanno parte della tua cerchia Roblox {2}.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} ANNI SU ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>CERCHIO {0}</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>GIORNATE SU ROBLOX</value>
   </data>
@@ -11012,23 +10964,11 @@ Attivare RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>NOVITÀ SU ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>IL TUO {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>La tua istantanea {0} Voidstrap e Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>AVVOLTO</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} chiacchierata</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} chat</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>E non possiamo dimenticare i tuoi amici: quelli a cui ti sei iscritto e quelli che si sono uniti a te.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>AIUTANTE</value>
@@ -11215,5 +11155,17 @@ Attivare RiShade?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Pagamenti per l'impegno di gruppo</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Fai clic o usa i tasti freccia per continuare</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Link di condivisione copiato negli appunti.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Tempo di gioco registrato da Voidstrap su questo dispositivo</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Le persone con cui hai chattato di più nel {0}.</value>
   </data>
 </root>

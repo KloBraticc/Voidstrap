@@ -10403,9 +10403,6 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>रिप्ले करा</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP गुंडाळलेला</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP गुंडाळलेले {0}</value>
   </data>
@@ -10484,13 +10481,7 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>आवडते</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>आवडते</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
-    <value>अनुभव</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
     <value>अनुभव</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
@@ -10537,18 +10528,6 @@ RiShade सुरू करायचे?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>त्यांची काळजी घ्या. त्यांच्यासोबत पार्टी करा. हेड अप न करता त्यांच्यात सामील व्हा.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>{0} प्ले करत आहे</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>गेममध्ये</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>स्टुडिओ मध्ये</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>आता ऑनलाइन</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>{0:N0}{1} संदेश</value>
@@ -10598,15 +10577,6 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>उत्कृष्ट अनुभव</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>अवतार रिग</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>रोब्लॉक्स</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>खेळायला तयार</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>रॉब्लॉक्स साइडकिक</value>
   </data>
@@ -10649,12 +10619,6 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} सत्रे</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>अलीकडील निवड</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>तुमच्या सुरू ठेवा सूचीवर</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} बॅज अनलॉक केले</value>
   </data>
@@ -10679,18 +10643,6 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} प्लेटाइम</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>मित्र + अनुयायी</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} मित्र आणि {1:N0} अनुयायी तुमच्या {2} Roblox मंडळाचा भाग आहेत.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>ROBLOX वर {0} YRS</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} मंडळ</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>रॉब्लॉक्सवर दिवस</value>
   </data>
@@ -10706,23 +10658,11 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>रॉब्लॉक्ससाठी नवीन</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>तुमचे {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>तुमचा {0} Voidstrap आणि Roblox स्नॅपशॉट.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>गुंडाळले</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>{0} चॅट</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} गप्पा</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>आणि आम्ही तुमच्या मित्रांना विसरू शकत नाही: ज्यांना तुम्ही सामील झालात आणि जे तुमच्यात सामील झाले आहेत.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>साइडकिक</value>
@@ -10909,5 +10849,17 @@ RiShade सुरू करायचे?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>गट प्रतिबद्धता पेआउट</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>पुढे जाण्यासाठी क्लिक करा किंवा बाण की वापरा</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>शेअर लिंक तुमच्या क्लिपबोर्डवर कॉपी झाली.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>या डिव्हाइसवर Voidstrap ने नोंदवलेला खेळण्याचा वेळ</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>{0} मध्ये तुम्ही ज्यांच्याशी सर्वाधिक चॅट केले ते लोक.</value>
   </data>
 </root>

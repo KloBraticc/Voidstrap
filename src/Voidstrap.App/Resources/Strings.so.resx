@@ -10399,9 +10399,6 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Ku celi</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>QOOMAAN KU DUURAN</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP KU duudduubay {0}</value>
   </data>
@@ -10480,13 +10477,7 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>FIICAN</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>La jecelyahay</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
-    <value>Khibrad</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
     <value>Khibrad</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
@@ -10533,18 +10524,6 @@ Ma la shidaa RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Iyaga ixtiraam. iyaga la xisbi. Ku biir iyaga oo aan madax kor u qaadin.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Ciyaarta {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Ciyaarta</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Gudaha Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Online Hadda</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>fariinta {0:N0}{1}</value>
@@ -10594,15 +10573,6 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>Khibrad sare</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>QAABKA MUUQAALKA</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Diyaar u ah inuu ciyaaro</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>KAALIYAH ROBLOX</value>
   </data>
@@ -10645,12 +10615,6 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Kulamada {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Doorashadii dhawaa</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Liiskaaga sii wad</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} BADGEES waa la furay</value>
   </data>
@@ -10675,18 +10639,6 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} wakhtiga ciyaarta</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>SAAXIIBADA + RAACAYAAL</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>{0:N0} saaxiibada iyo taageerayaasha {1:N0} qayb ka mid ah goobadaada {2} Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} SANO KU SAABSAN ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} GOOBTA</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>MAALMAHA ROBLOX</value>
   </data>
@@ -10702,23 +10654,11 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>KU CUSUB ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>kaaga {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>{0} Voidstrap kaaga iyo sawirka Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>KU duuban</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>Sheekada {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>{0} wada hadal</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Oo ma hilmaami karno saaxiibbadaa: kuwii aad ku biirtay, iyo kuwii ku soo biiray.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>KAALIYE</value>
@@ -10905,5 +10845,17 @@ Ma la shidaa RiShade?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Lacagaha hawlgelinta kooxda</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Guji ama isticmaal furayaasha fallaarta si aad u sii wado</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Xiriirka wadaagga waxaa lagu koobiyeeyay sabuuraddaada.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Waqtiga ciyaarta ee Voidstrap ku diiwaan geliyay qalabkan</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Dadka aad sida ugu badan ula sheekaysatay sanadka {0}.</value>
   </data>
 </root>

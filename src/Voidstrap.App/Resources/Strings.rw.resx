@@ -10403,9 +10403,6 @@ Gufungura RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Subiza</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP YANDITSWE</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP YANDITSWE {0}</value>
   </data>
@@ -10484,14 +10481,8 @@ Gufungura RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>UKUNDA</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Ukunzwe</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>UBURYO</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Uburambe</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Isi ya Roblox yumvaga ari murugo muri {0}.</value>
@@ -10537,18 +10528,6 @@ Gufungura RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Nubaha agaciro. Ishyire hamwe nabo. Ihuze nabo nta mutwe.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Gukina {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Mu mukino</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Muri Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Kurubu</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>Ubutumwa bwa {0:N0}{1}</value>
@@ -10598,15 +10577,6 @@ Gufungura RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>UBURYO BUKURIKIRA</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>AVATAR RIG</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Witegure gukina</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX KURUHANDE</value>
   </data>
@@ -10649,12 +10619,6 @@ Gufungura RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>{0} amasomo</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Guhitamo vuba</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Komeza Urutonde</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} BADGES ZIDASANZWE</value>
   </data>
@@ -10679,18 +10643,6 @@ Gufungura RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} UMUKINO</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>INCUTI + ABAKURIKIRA</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>Inshuti {0:N0} nabayoboke ba {1:N0} igice cyuruziga rwa {2} Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} YRS KURI ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} URUZIGA</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>IMINSI KURI ROBLOX</value>
   </data>
@@ -10706,23 +10658,11 @@ Gufungura RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>GISHYA KURI ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>{0} YANYU</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>{0} Voidstrap na Roblox ifotora.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>YANDITSWE</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>Ikiganiro cya {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>Ibiganiro bya {0}</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Ntidushobora kwibagirwa inshuti zawe: abo winjiye, hamwe nuwifatanije nawe.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>KURUHANDE</value>
@@ -10909,5 +10849,17 @@ Gufungura RiShade?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Kwishyura mu matsinda</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Kanda cyangwa ukoreshe utubuto tw'imyambi kugira ngo ukomeze</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Ihuza ryo gusangiza ryandukuwe kuri clipboard yawe.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Igihe cyo gukina cyabaruwe na Voidstrap kuri iki gikoresho</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Abantu waganiriye na bo cyane muri {0}.</value>
   </data>
 </root>

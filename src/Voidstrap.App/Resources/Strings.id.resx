@@ -10709,9 +10709,6 @@ Aktifkan RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Memutar ulang</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>VOIDSTRAP DIBUNGKUS</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>VOIDSTRAP TERBUNGKUS {0}</value>
   </data>
@@ -10790,14 +10787,8 @@ Aktifkan RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>FAVORIT</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Favorit</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>PENGALAMAN</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Pengalaman</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Dunia Roblox yang terasa seperti rumah di {0}.</value>
@@ -10843,18 +10834,6 @@ Aktifkan RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Hargai mereka. Berpestalah dengan mereka. Bergabunglah dengan mereka tanpa perlu khawatir.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Memainkan {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>Dalam Permainan</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Di Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Daring Sekarang</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>Pesan {0:N0}{1}</value>
@@ -10904,15 +10883,6 @@ Aktifkan RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>PENGALAMAN TERBAIK</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>PERANGKAT AVATAR</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Siap untuk bermain</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>SIDEKICK ROBLOX</value>
   </data>
@@ -10955,12 +10925,6 @@ Aktifkan RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Sesi {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Pilihan terbaru</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Di daftar Lanjutkan Anda</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>LENCANA {0} TIDAK TERKUNCI</value>
   </data>
@@ -10985,18 +10949,6 @@ Aktifkan RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>WAKTU BERMAIN {0}</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>TEMAN + PENGIKUT</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>Teman {0:N0} dan pengikut {1:N0} bagian dari lingkaran {2} Roblox Anda.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} TAHUN DI ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>LINGKARAN {0}</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>HARI DI ROBLOX</value>
   </data>
@@ -11012,23 +10964,11 @@ Aktifkan RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>BARU DI ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>{0} ANDA</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Cuplikan {0} Voidstrap dan Roblox Anda.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>DIBUNGKUS</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>Obrolan {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>Obrolan {0}</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Dan kami tidak bisa melupakan teman-teman Anda: mereka yang bergabung dengan Anda, dan mereka yang bergabung dengan Anda.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>SAHABAT KARIB</value>
@@ -11215,5 +11155,17 @@ Aktifkan RiShade?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Pembayaran keterlibatan grup</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Klik atau gunakan tombol panah untuk melanjutkan</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>Tautan berbagi disalin ke papan klip Anda.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Waktu bermain dicatat oleh Voidstrap di perangkat ini</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Orang-orang yang paling sering Anda ajak mengobrol pada {0}.</value>
   </data>
 </root>

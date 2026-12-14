@@ -10397,9 +10397,6 @@ A kunna RiShade?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Sake kunnawa</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>RUWAN BANZA</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>{0}</value>
   </data>
@@ -10478,14 +10475,8 @@ A kunna RiShade?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>MAFI SO</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>Fi so</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
     <value>LABARI</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
-    <value>Kwarewa</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
     <value>Duniyar Roblox da suka ji kamar gida a cikin {0}.</value>
@@ -10531,18 +10522,6 @@ A kunna RiShade?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Kula da su. Biki tare da su. Haɗa su ba tare da kai sama ba.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Yin wasa {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>A Wasa</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>A cikin Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Kan layi Yanzu</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>Saƙon {0:N0}{1}</value>
@@ -10592,15 +10571,6 @@ A kunna RiShade?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>BABBAN KWAREWA</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>Farashin AVATAR</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Shirye don yin wasa</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>MATAIMAKIN ROBLOX</value>
   </data>
@@ -10643,12 +10613,6 @@ A kunna RiShade?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Zaman {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Zabi na baya-bayan nan</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>A kan Ci gaba da lissafin ku</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>{0} BADGEES A BUDE</value>
   </data>
@@ -10673,18 +10637,6 @@ A kunna RiShade?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>{0} LOKACIN WASA</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>ABOKAI + MABIYA</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>Abokan {0:N0} da mabiyan {1:N0} wani ɓangare na da'irar {2} Roblox ɗin ku.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} SHEKARU AKAN ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>{0} da'irar</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>KWANAKI AKAN ROBLOX</value>
   </data>
@@ -10700,23 +10652,11 @@ A kunna RiShade?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>SABON ZUWA ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>NAKU {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>{0} Voidstrap ɗinku da hoton Roblox.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>RUSHE</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>Taɗi {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>Tattaunawa {0}</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Kuma ba za mu iya mantawa da abokanka: waɗanda kuka shiga, da waɗanda suka haɗa ku ba.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>MATAIMAKI</value>
@@ -10903,5 +10843,17 @@ A kunna RiShade?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Biyan kuɗin haɗin gwiwa</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Danna ko yi amfani da maɓallan kibiya don ci gaba</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>An kwafi hanyar haɗin rabawa zuwa allon kwafinka.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Lokacin wasa da Voidstrap ya bibiya a wannan na'ura</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Mutanen da ka fi yin hira da su a {0}.</value>
   </data>
 </root>

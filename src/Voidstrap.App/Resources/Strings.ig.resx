@@ -10397,9 +10397,6 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Wrapped.Replay" xml:space="preserve">
     <value>Tinyegharịa</value>
   </data>
-  <data name="Ui.Wrapped.Brand" xml:space="preserve">
-    <value>AKWỤKWỌ VOIDSTRAP</value>
-  </data>
   <data name="Ui.Wrapped.BrandWithYear" xml:space="preserve">
     <value>{0} kpuchiri VOIDSTRAP</value>
   </data>
@@ -10478,13 +10475,7 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Wrapped.FavoriteTag" xml:space="preserve">
     <value>ọkacha mmasị</value>
   </data>
-  <data name="Ui.Wrapped.Favorite" xml:space="preserve">
-    <value>ọkacha mmasị</value>
-  </data>
   <data name="Ui.Wrapped.Experiences" xml:space="preserve">
-    <value>Ahụmahụ</value>
-  </data>
-  <data name="Ui.Wrapped.Experience" xml:space="preserve">
     <value>Ahụmahụ</value>
   </data>
   <data name="Ui.Wrapped.ExperiencesSubtitle" xml:space="preserve">
@@ -10531,18 +10522,6 @@ Mee ka RiShade rụọ ọrụ?</value>
   </data>
   <data name="Ui.Wrapped.SquadSubtitle" xml:space="preserve">
     <value>Na-akwanyere ha ùgwù. soro ha mee oriri. Jikọọ ha na-enweghị isi elu.</value>
-  </data>
-  <data name="Ui.Wrapped.Playing" xml:space="preserve">
-    <value>Na-egwu {0}</value>
-  </data>
-  <data name="Ui.Wrapped.InGame" xml:space="preserve">
-    <value>N'ime egwuregwu</value>
-  </data>
-  <data name="Ui.Wrapped.InStudio" xml:space="preserve">
-    <value>Na Studio</value>
-  </data>
-  <data name="Ui.Wrapped.OnlineNow" xml:space="preserve">
-    <value>Online Ugbu a</value>
   </data>
   <data name="Ui.Wrapped.MessageCount" xml:space="preserve">
     <value>Ozi {0:N0}{1}</value>
@@ -10592,15 +10571,6 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Wrapped.TopExperience" xml:space="preserve">
     <value>Ahụmahụ kachasị</value>
   </data>
-  <data name="Ui.Wrapped.AvatarRig" xml:space="preserve">
-    <value>Ọnụ ego nke AVATAR</value>
-  </data>
-  <data name="Ui.Wrapped.Roblox" xml:space="preserve">
-    <value>Roblox</value>
-  </data>
-  <data name="Ui.Wrapped.ReadyToPlay" xml:space="preserve">
-    <value>Njikere igwu egwu</value>
-  </data>
   <data name="Ui.Wrapped.RobloxSidekick" xml:space="preserve">
     <value>ROBLOX ONYE ENYEMAKA</value>
   </data>
@@ -10643,12 +10613,6 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Wrapped.Sessions" xml:space="preserve">
     <value>Oge {0}</value>
   </data>
-  <data name="Ui.Wrapped.RecentPick" xml:space="preserve">
-    <value>Nhọrọ na nso nso a</value>
-  </data>
-  <data name="Ui.Wrapped.OnContinue" xml:space="preserve">
-    <value>Na ndepụta Gaa n'ihu gị</value>
-  </data>
   <data name="Ui.Wrapped.HeroBadgesLabel" xml:space="preserve">
     <value>Akpọchiela baajị {0}</value>
   </data>
@@ -10673,18 +10637,6 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Wrapped.HeroPlaytimeTag" xml:space="preserve">
     <value>Oge egwu {0}</value>
   </data>
-  <data name="Ui.Wrapped.HeroSocialLabel" xml:space="preserve">
-    <value>EZIGBO + ndị na-eso ụzọ</value>
-  </data>
-  <data name="Ui.Wrapped.HeroSocialSub" xml:space="preserve">
-    <value>Ndị enyi {0:N0} na ndị na-eso {1:N0} bụ akụkụ nke gburugburu {2} Roblox gị.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroYearsTag" xml:space="preserve">
-    <value>{0} afọ na ROBLOX</value>
-  </data>
-  <data name="Ui.Wrapped.HeroCircleTag" xml:space="preserve">
-    <value>Gburugburu {0}</value>
-  </data>
   <data name="Ui.Wrapped.HeroAccountLabel" xml:space="preserve">
     <value>ỤBỌCHỊ NA ROBLOX</value>
   </data>
@@ -10700,23 +10652,11 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Wrapped.HeroNewTag" xml:space="preserve">
     <value>Ọhụrụ maka ROBLOX</value>
   </data>
-  <data name="Ui.Wrapped.HeroFallbackLabel" xml:space="preserve">
-    <value>nke gị {0}</value>
-  </data>
-  <data name="Ui.Wrapped.HeroFallbackSub" xml:space="preserve">
-    <value>Ihe onyonyo {0} Voidstrap na Roblox gị.</value>
-  </data>
-  <data name="Ui.Wrapped.HeroWrappedTag" xml:space="preserve">
-    <value>KWURU</value>
-  </data>
   <data name="Ui.Wrapped.ChatCount" xml:space="preserve">
     <value>nkata {0}</value>
   </data>
   <data name="Ui.Wrapped.ChatsCount" xml:space="preserve">
     <value>Mkparịta ụka {0}</value>
-  </data>
-  <data name="Ui.Wrapped.FriendsIntro" xml:space="preserve">
-    <value>Anyị enweghịkwa ike ichefu ndị enyi gị: ndị ị sonyere na ndị sonyere gị.</value>
   </data>
   <data name="Ui.Wrapped.Sidekick" xml:space="preserve">
     <value>ONYE ENYEMAKA</value>
@@ -10903,5 +10843,17 @@ Mee ka RiShade rụọ ọrụ?</value>
   </data>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Ọnụ ego ntinye aka otu</value>
+  </data>
+  <data name="Ui.Wrapped.NavHint" xml:space="preserve">
+    <value>Pịa ma ọ bụ jiri igodo akụ gaa n'ihu</value>
+  </data>
+  <data name="Ui.Wrapped.ShareCopied" xml:space="preserve">
+    <value>E depụtaghachila njikọ nkesa na klipbọọdụ gị.</value>
+  </data>
+  <data name="Ui.Wrapped.TrackedLocally" xml:space="preserve">
+    <value>Oge egwuregwu Voidstrap dekọrọ na ngwaọrụ a</value>
+  </data>
+  <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
+    <value>Ndị gị na ha kachasị kparịta ụka na {0}.</value>
   </data>
 </root>
