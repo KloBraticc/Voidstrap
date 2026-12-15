@@ -112,7 +112,7 @@ internal sealed class VoidRenderScene : IDisposable
             if (_scene == 0)
                 return false;
             int result = VoidRenderNative.LoadAvatarObj(_scene, objPath, pngPath);
-            if (result < 0)
+            if (result == 0)
             {
                 App.Logger.WriteLine(LOG_IDENT, "The avatar could not be loaded: " + VoidRenderNative.LastError());
                 return false;
@@ -145,7 +145,7 @@ internal sealed class VoidRenderScene : IDisposable
                     result = VoidRenderNative.Render(_scene, _buffer, width, height, width * 4);
                 }
                 LastRenderMilliseconds = Stopwatch.GetElapsedTime(now).TotalMilliseconds;
-                if (result < 0)
+                if (result == 0)
                 {
                     if (!_failureLogged)
                     {

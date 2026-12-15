@@ -19,3 +19,6 @@
 [submodule "external/VoidEdit"]
 	path = external/VoidEdit
 	url = https://github.com/KloBraticc/VoidEdit
+[submodule "external/VoidRender"]
+	path = external/VoidRender
+	url = https://github.com/KloBraticc/VoidRender
