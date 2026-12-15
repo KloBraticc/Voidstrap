@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Reflection;
 using System.Resources;
 using System.Text.Json.Nodes;
@@ -262,7 +262,12 @@ internal static class GameClientBridge
             App.Logger.WriteLine(LOG_IDENT, "The play history could not be read: " + ex.Message);
             return games;
         }
-        List<ActivityData> entries = history.Where(entry => entry.PlaceId > 0).Take(MaxRecentGames).ToList();
+        List<ActivityData> entries = history
+            .Where(entry => entry.PlaceId > 0)
+            .OrderByDescending(entry => entry.TimeJoined)
+            .DistinctBy(entry => entry.PlaceId)
+            .Take(MaxRecentGames)
+            .ToList();
         string ids = string.Join(',', entries.Select(entry => entry.UniverseId).Where(id => id > 0).Distinct());
         if (ids.Length > 0)
         {
@@ -281,12 +286,9 @@ internal static class GameClientBridge
                 App.Logger.WriteLine(LOG_IDENT, "The game details could not be loaded: " + ex.Message);
             }
         }
-        HashSet<string> seen = new(StringComparer.Ordinal);
         foreach (ActivityData entry in entries)
         {
             string jobId = Guid.TryParse(entry.JobId, out _) ? entry.JobId : "";
-            if (!seen.Add(entry.PlaceId.ToString(CultureInfo.InvariantCulture) + "|" + jobId))
-                continue;
             UniverseDetails? details = entry.UniverseDetails ?? UniverseDetails.LoadFromCache(entry.UniverseId);
             JsonObject game = new()
             {
