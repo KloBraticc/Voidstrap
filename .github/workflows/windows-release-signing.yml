@@ -190,6 +190,10 @@ jobs:
           $payload = Join-Path $env:RUNNER_TEMP 'voidstrap-app/Voidstrap.exe'
           if (-not (Test-Path -LiteralPath $payload -PathType Leaf)) { throw 'The signed application was not downloaded.' }
           rustup target add x86_64-pc-windows-msvc
+          $clientTarget = Join-Path $env:RUNNER_TEMP 'gameclient-target'
+          cargo build --release --locked --target x86_64-pc-windows-msvc --manifest-path src/GameClient/Cargo.toml --target-dir $clientTarget
+          if ($LASTEXITCODE -ne 0) { throw 'The Game Client build failed.' }
+          $env:VOIDSTRAP_LAUNCHER_CLIENT = Join-Path $clientTarget 'x86_64-pc-windows-msvc/release/VoidstrapClient.exe'
           $env:VOIDSTRAP_LAUNCHER_PAYLOAD = $payload
           $env:VOIDSTRAP_VERSION = $env:RELEASE_VERSION
           $targetDir = Join-Path $env:RUNNER_TEMP 'voidlauncher-target'
