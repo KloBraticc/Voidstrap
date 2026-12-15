@@ -492,5 +492,7 @@ public partial class GameClientWindow : WpfUiWindow
         _pages.Clear();
         PageFrame.Content = null;
         App.Logger.WriteLine(LOG_IDENT, "The Game Client window closed");
+        if (!LauncherUi.ReopenPending && !LaunchHandler.PortableSessionActive)
+            App.SoftTerminate();
     }
 }

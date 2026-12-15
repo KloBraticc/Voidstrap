@@ -26,6 +26,8 @@ internal static class LauncherUi
     public static bool IsMenuWindow(Window window) =>
         window is Voidstrap.UI.Elements.Settings.MainWindow or GameClientWindow;
 
+    public static bool ReopenPending => _reopenRequested;
+
     public static bool ConsumeReopenRequest()
     {
         bool reopen = _reopenRequested;

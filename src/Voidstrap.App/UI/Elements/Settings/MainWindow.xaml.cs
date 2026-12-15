@@ -8298,7 +8298,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             StartTestModeLaunch(closingViewModel);
         }
-        else if (!LaunchHandler.PortableSessionActive)
+        else if (!LaunchHandler.PortableSessionActive && !Voidstrap.UI.LauncherUi.ReopenPending)
         {
             App.SoftTerminate();
         }
