@@ -211,10 +211,12 @@ impl Component for AccountMenu {
             .position(Position::new_absolute().top(0.).left(0.))
             .width(Size::fill())
             .height(Size::fill())
+            .layer(Layer::Overlay)
             .on_press(move |_| menu.set(false))
             .child(
                 super::widgets::card()
-                    .position(Position::new_absolute().top(theme::NAVBAR_HEIGHT as f32).right(96.))
+                    .background(theme::elevated())
+                    .position(Position::new_absolute().top(theme::NAVBAR_HEIGHT - 4.).right(24.))
                     .width(Size::px(300.))
                     .on_press(|event: Event<PressEventData>| event.stop_propagation())
                     .child(header)

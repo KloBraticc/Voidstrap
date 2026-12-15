@@ -50,15 +50,15 @@ impl Component for Tour {
             .corner_radius(theme::RADIUS_LG)
             .background(theme::elevated())
             .border(Border::new().fill(theme::accent()).width(1.5).alignment(BorderAlignment::Inner))
-            .shadow(Shadow::new().y(10.).blur(32.).color(Color::from_argb(0x80, 0, 0, 0)))
+            .shadow(Shadow::new().y(14.).blur(40.).color(theme::shadow(0x80)))
             .on_pointer_down(|event: Event<PointerEventData>| event.stop_propagation())
             .child(
                 rect()
                     .padding((3., 10.))
                     .corner_radius(10.)
-                    .background(Color::from_argb(0x33, 0x2B, 0x4B, 0xFF))
+                    .background(theme::accent_soft(0x2E))
                     .border(border())
-                    .child(label().text(tf("GameClient.Tour.Step", &[&(index + 1).to_string(), &KEYS.len().to_string()])).font_size(11.5).font_weight(FontWeight::SEMI_BOLD).color(theme::accent_hover())),
+                    .child(label().text(tf("GameClient.Tour.Step", &[&(index + 1).to_string(), &KEYS.len().to_string()])).font_size(11.5).font_weight(FontWeight::SEMI_BOLD).color(theme::accent_text())),
             )
             .child(paragraph().span(Span::new(t(KEYS[index])).font_size(14.).color(theme::text())).width(Size::fill()))
             .child(

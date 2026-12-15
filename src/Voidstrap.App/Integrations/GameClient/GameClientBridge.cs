@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Reflection;
 using System.Resources;
 using System.Text.Json.Nodes;
@@ -168,6 +168,14 @@ internal static class GameClientBridge
                 if (!string.IsNullOrWhiteSpace(description))
                     entry["description"] = description;
                 entry["localized"] = true;
+                string[] segments = titleKey.Split('.');
+                if (segments.Length >= 3)
+                {
+                    string group = segments[1];
+                    entry["group"] = group;
+                    entry["groupTitle"] = Strings.ResourceManager.GetString($"Menu.{group}.Title", culture) ?? "";
+                    entry["groupDescription"] = Strings.ResourceManager.GetString($"Menu.{group}.Description", culture) ?? "";
+                }
             }
             else
             {

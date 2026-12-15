@@ -189,7 +189,7 @@ impl App for ClientApp {
                     .position(Position::new_absolute().top(0.).left(0.))
                     .width(Size::fill())
                     .height(Size::fill())
-                    .child(scene::Glows)
+                    .child(scene::Shades)
                     .maybe(tab == Tab::Play, |element| element.child(cards::PlayLayer))
                     .maybe(tab != Tab::Play, |element| element.child(pages::PagePanel))
                     .maybe(hint && tab == Tab::Play && !onboarding && tour.is_none(), |element| element.child(cards::NativeHint))

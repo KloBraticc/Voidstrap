@@ -80,8 +80,10 @@ impl Component for FpsCard {
         let frame_ms = format!("{:.1}", micros as f32 / 1000.);
         card()
             .width(Size::px(168.))
+            .height(Size::px(112.))
             .padding(16.)
-            .spacing(6.)
+            .main_align(Alignment::Center)
+            .spacing(4.)
             .child(
                 rect()
                     .horizontal()
@@ -114,8 +116,10 @@ impl Component for ProfileCard {
         };
         let mut hovered = use_state(|| false);
         card()
-            .width(Size::px(260.))
+            .width(Size::px(280.))
+            .height(Size::px(112.))
             .padding(16.)
+            .background(if hovered() { theme::elevated() } else { theme::card() })
             .horizontal()
             .content(Content::Flex)
             .spacing(12.)
@@ -345,7 +349,7 @@ impl Component for AllLink {
             .on_pointer_enter(move |_| hovered.set(true))
             .on_pointer_leave(move |_| hovered.set(false))
             .on_press(move |_| on_press.call(()))
-            .child(text(self.label.clone(), 12., if hovered() { theme::text() } else { theme::accent_hover() }).font_weight(FontWeight::MEDIUM))
+            .child(text(self.label.clone(), 12., if hovered() { theme::text() } else { theme::accent_text() }).font_weight(FontWeight::MEDIUM))
     }
 }
 

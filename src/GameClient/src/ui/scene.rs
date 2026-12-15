@@ -94,44 +94,28 @@ impl Component for SceneLayer {
 }
 
 #[derive(PartialEq)]
-pub struct Glows;
+pub struct Shades;
 
-impl Component for Glows {
+impl Component for Shades {
     fn render(&self) -> impl IntoElement {
-        let light = theme::is_light();
-        let strength = if light { 0x30 } else { 0x55 };
-        let glow = |position: Position| {
-            rect()
-                .position(position)
-                .width(Size::px(1100.))
-                .height(Size::px(1100.))
-                .background(
-                    RadialGradient::new()
-                        .stop((theme::glow(strength), 0.))
-                        .stop((theme::glow(strength / 3), 38.))
-                        .stop((theme::glow(0), 100.)),
-                )
-        };
         rect()
             .position(Position::new_absolute().top(0.).left(0.))
             .width(Size::fill())
             .height(Size::fill())
             .overflow(Overflow::Clip)
-            .child(glow(Position::new_absolute().top(-640.).left(-640.)))
-            .child(glow(Position::new_absolute().bottom(-640.).right(-640.)))
             .child(
                 rect()
                     .position(Position::new_absolute().top(0.).left(0.))
                     .width(Size::fill())
                     .height(Size::percent(16.))
-                    .background(LinearGradient::new().angle(0.).stop((Color::from_argb(if light { 0x50 } else { 0xB3 }, 0x0B, 0x10, 0x14), 0.)).stop((Color::TRANSPARENT, 100.))),
+                    .background(LinearGradient::new().angle(0.).stop((theme::shade(0xB3), 0.)).stop((Color::TRANSPARENT, 100.))),
             )
             .child(
                 rect()
                     .position(Position::new_absolute().bottom(0.).left(0.))
                     .width(Size::fill())
                     .height(Size::percent(30.))
-                    .background(LinearGradient::new().angle(180.).stop((Color::from_argb(if light { 0x30 } else { 0xB3 }, 0x0B, 0x10, 0x14), 0.)).stop((Color::TRANSPARENT, 100.))),
+                    .background(LinearGradient::new().angle(180.).stop((theme::shade(0xC0), 0.)).stop((Color::TRANSPARENT, 100.))),
             )
     }
 }

@@ -46,7 +46,7 @@ fn main() {
         .with_min_size(960., 600.)
         .with_decorations(false)
         .with_transparency(false)
-        .with_background(Color::from_rgb(0x11, 0x17, 0x1C))
+        .with_background(theme::BACKGROUND)
         .with_window_attributes(move |attributes, _| attributes.with_fullscreen(if fullscreen { Some(Fullscreen::Borderless(None)) } else { None }));
     let config = LaunchConfig::new()
         .with_window(window)

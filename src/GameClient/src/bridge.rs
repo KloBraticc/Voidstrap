@@ -80,6 +80,9 @@ pub struct SettingEntry {
     pub title: String,
     pub description: String,
     pub localized: bool,
+    pub group: String,
+    pub group_title: String,
+    pub group_description: String,
 }
 
 #[derive(Deserialize, Default, Clone, PartialEq)]

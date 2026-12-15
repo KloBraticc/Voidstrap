@@ -23,9 +23,9 @@ pub fn card() -> Rect {
         .background(theme::card())
         .corner_radius(theme::RADIUS_LG)
         .border(border())
-        .shadow(Shadow::new().y(8.).blur(28.).color(Color::from_argb(0x55, 0, 0, 0)))
+        .shadow(Shadow::new().y(12.).blur(36.).color(theme::shadow(0x70)))
         .on_pointer_down(|event: Event<PointerEventData>| event.stop_propagation());
-    if crate::theme::is_light() { base } else { base.backdrop_blur(18.) }
+    if crate::theme::is_light() { base } else { base.backdrop_blur(24.) }
 }
 
 #[derive(PartialEq)]
@@ -85,7 +85,7 @@ pub fn tooltip_bubble(value: String) -> Rect {
         .corner_radius(theme::RADIUS_SM)
         .background(theme::elevated())
         .border(border())
-        .shadow(Shadow::new().y(4.).blur(14.).color(Color::from_argb(0x66, 0, 0, 0)))
+        .shadow(Shadow::new().y(6.).blur(18.).color(theme::shadow(0x80)))
         .child(label().text(value).font_size(12.).color(theme::text()).max_lines(1))
 }
 
@@ -169,7 +169,11 @@ impl Component for Button {
             .spacing(8.)
             .corner_radius(theme::RADIUS)
             .background(background)
-            .maybe(self.style == ButtonStyle::Outline, |element| element.border(border()))
+            .maybe(self.style == ButtonStyle::Outline, |element| element.border(Border::new().fill(if hovered() { theme::border_strong() } else { theme::border() }).width(1.).alignment(BorderAlignment::Inner)))
+            .maybe(self.style == ButtonStyle::Accent && enabled, |element| {
+                element
+                    .border(Border::new().fill(Color::from_argb(0x30, 0xFF, 0xFF, 0xFF)).width(1.).alignment(BorderAlignment::Inner))
+            })
             .cursor(if enabled { CursorIcon::Pointer } else { CursorIcon::Default })
             .a11y_role(AccessibilityRole::Button)
             .a11y_alt(self.label.clone())
@@ -200,41 +204,55 @@ pub struct Toggle {
     pub value: bool,
     pub on_change: EventHandler<bool>,
     pub reduced_motion: bool,
+    pub label: String,
 }
 
 impl Component for Toggle {
     fn render(&self) -> impl IntoElement {
-        let value = self.value;
+        let mut local = use_state(|| self.value);
+        let mut synced = use_state(|| self.value);
+        if *synced.peek() != self.value {
+            synced.set(self.value);
+            local.set(self.value);
+        }
+        let value = local();
         let on_change = self.on_change.clone();
         let mut hovered = use_state(|| false);
         let animation = use_animation_with_dependencies(&(value, self.reduced_motion), |conf, (value, reduced)| {
             conf.on_creation(OnCreation::Finish);
             conf.on_change(OnChange::Rerun);
-            let from = if *value { 0. } else { 1. };
-            let to = if *value { 1. } else { 0. };
-            AnimNum::new(from, to).time(if *reduced { 0 } else { 160 }).ease(Ease::Out).function(Function::Cubic)
+            let (from, to) = if *value { (0., 1.) } else { (1., 0.) };
+            AnimNum::new(from, to).time(if *reduced { 0 } else { theme::TOGGLE_MS }).ease(Ease::InOut).function(Function::Cubic)
         });
         let progress = animation.get().value();
+        let off = if hovered() { theme::border_strong() } else { theme::pressed() };
+        let on = if hovered() { theme::accent_hover() } else { theme::accent() };
+        let knob_off = if theme::is_light() { Color::WHITE } else { theme::text() };
         rect()
-            .width(Size::px(40.))
-            .height(Size::px(22.))
-            .corner_radius(11.)
-            .padding(3.)
-            .background(if value { theme::accent() } else if hovered() { theme::pressed() } else { theme::hover() })
-            .border(border())
+            .width(Size::px(44.))
+            .height(Size::px(24.))
+            .corner_radius(12.)
+            .background(theme::mix(off, on, progress))
+            .border(Border::new().fill(theme::mix(theme::border_strong(), theme::accent_soft(0x00), progress)).width(1.).alignment(BorderAlignment::Inner))
             .cursor(CursorIcon::Pointer)
             .a11y_role(AccessibilityRole::Switch)
+            .a11y_alt(self.label.clone())
             .on_pointer_enter(move |_| hovered.set(true))
             .on_pointer_leave(move |_| hovered.set(false))
             .on_pointer_down(|event: Event<PointerEventData>| event.stop_propagation())
-            .on_press(move |_| on_change.call(!value))
+            .on_press(move |_| {
+                let next = !*local.peek();
+                local.set(next);
+                on_change.call(next);
+            })
             .child(
                 rect()
-                    .offset_x(progress * 18.)
-                    .width(Size::px(16.))
-                    .height(Size::px(16.))
-                    .corner_radius(8.)
-                    .background(if value { theme::on_accent() } else { theme::secondary() }),
+                    .position(Position::new_absolute().top(3.).left(3. + progress * 20.))
+                    .width(Size::px(18.))
+                    .height(Size::px(18.))
+                    .corner_radius(9.)
+                    .background(theme::mix(knob_off, theme::on_accent(), progress))
+                    .shadow(Shadow::new().y(1.).blur(4.).color(theme::shadow(0x66))),
             )
     }
 }
@@ -255,7 +273,7 @@ impl Component for Segmented {
             .height(Size::px(36.))
             .padding(3.)
             .corner_radius(theme::RADIUS)
-            .background(theme::hover())
+            .background(theme::surface())
             .border(border());
         for (index, item) in self.items.iter().enumerate() {
             row = row.child(SegmentItem { label: item.clone(), active: index == self.selected, index, on_select: self.on_select.clone() });
@@ -285,6 +303,7 @@ impl Component for SegmentItem {
             .background(if self.active { theme::accent() } else if hovered() { theme::hover() } else { Color::TRANSPARENT })
             .cursor(CursorIcon::Pointer)
             .a11y_role(AccessibilityRole::Tab)
+            .a11y_alt(self.label.clone())
             .on_pointer_enter(move |_| hovered.set(true))
             .on_pointer_leave(move |_| hovered.set(false))
             .on_press(move |_| on_select.call(index))
@@ -344,8 +363,8 @@ impl Component for Slider {
                     .width(Size::fill())
                     .height(Size::px(6.))
                     .corner_radius(3.)
-                    .background(theme::hover())
-                    .child(rect().width(Size::percent(ratio * 100.)).height(Size::fill()).corner_radius(3.).background(theme::accent())),
+                    .background(theme::pressed())
+                    .child(rect().width(Size::percent(ratio * 100.)).height(Size::fill()).corner_radius(3.).background(LinearGradient::new().angle(90.).stop((theme::accent_pressed(), 0.)).stop((theme::accent_hover(), 100.)))),
             )
             .child(
                 rect()
@@ -354,7 +373,8 @@ impl Component for Slider {
                     .height(Size::px(18.))
                     .corner_radius(9.)
                     .background(Color::WHITE)
-                    .shadow(Shadow::new().y(1.).blur(4.).color(Color::from_argb(0x66, 0, 0, 0))),
+                    .border(Border::new().fill(theme::accent()).width(3.).alignment(BorderAlignment::Inner))
+                    .shadow(Shadow::new().y(1.).blur(6.).color(theme::shadow(0x80))),
             )
     }
 }

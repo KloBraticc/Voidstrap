@@ -12,47 +12,72 @@ fn matches(entry: &SettingEntry, query: &str) -> bool {
     query.is_empty() || entry.title.to_lowercase().contains(query) || entry.name.to_lowercase().contains(query) || entry.description.to_lowercase().contains(query)
 }
 
+#[derive(Clone, PartialEq)]
+struct Group {
+    key: String,
+    title: String,
+    description: String,
+    entries: Vec<SettingEntry>,
+}
+
+const ADVANCED_KEY: &str = "\u{1}advanced";
+
+fn groups(entries: &[SettingEntry], query: &str) -> Vec<Group> {
+    let mut out: Vec<Group> = Vec::new();
+    for entry in entries.iter().filter(|entry| entry.localized && matches(entry, query)) {
+        let key = if entry.group.is_empty() { String::from("General") } else { entry.group.clone() };
+        if let Some(group) = out.iter_mut().find(|group| group.key == key) {
+            group.entries.push(entry.clone());
+            continue;
+        }
+        let title = if entry.group_title.is_empty() { String::from("Voidstrap") } else { entry.group_title.clone() };
+        out.push(Group { key, title, description: entry.group_description.clone(), entries: vec![entry.clone()] });
+    }
+    let advanced: Vec<SettingEntry> = entries.iter().filter(|entry| !entry.localized && matches(entry, query)).take(MAX_ADVANCED).cloned().collect();
+    if !advanced.is_empty() {
+        out.push(Group { key: ADVANCED_KEY.into(), title: t("GameClient.Settings.Advanced"), description: String::new(), entries: advanced });
+    }
+    out
+}
+
 #[derive(PartialEq)]
 pub struct SettingsTab;
 
 impl Component for SettingsTab {
     fn render(&self) -> impl IntoElement {
         let search = use_state(String::new);
-        let mut advanced_open = use_state(|| false);
+        let mut selected = use_state(String::new);
         let query = search.read().trim().to_lowercase();
-        let entries = &bridge::get().settings;
-        let primary: Vec<&SettingEntry> = entries.iter().filter(|entry| entry.localized && matches(entry, &query)).collect();
-        let advanced: Vec<&SettingEntry> = entries.iter().filter(|entry| !entry.localized && matches(entry, &query)).collect();
-        let show_advanced = advanced_open() || !query.is_empty();
-        let mut list = rect().width(Size::fill()).spacing(6.);
-        for entry in &primary {
-            list = list.child(SettingRow { entry: (*entry).clone() });
+        let all = groups(&bridge::get().settings, "");
+        let shown = groups(&bridge::get().settings, &query);
+        let current = if all.iter().any(|group| group.key == *selected.read()) { selected.read().clone() } else { all.first().map(|group| group.key.clone()).unwrap_or_default() };
+        let mut nav = rect().width(Size::fill()).spacing(2.);
+        for group in &all {
+            let key = group.key.clone();
+            let count = shown.iter().find(|item| item.key == group.key).map(|item| item.entries.len()).unwrap_or(0);
+            nav = nav.child(NavItem {
+                label: group.title.clone(),
+                count,
+                active: query.is_empty() && key == current,
+                dimmed: !query.is_empty() && count == 0,
+                on_press: EventHandler::new(move |_| selected.set(key.clone())),
+            });
         }
-        if !advanced.is_empty() {
-            list = list.child(
+        let mut body = rect().width(Size::fill()).spacing(theme::SPACE_XL);
+        let visible: Vec<&Group> = if query.is_empty() { shown.iter().filter(|group| group.key == current).collect() } else { shown.iter().collect() };
+        for group in &visible {
+            body = body.child(section(group));
+        }
+        if visible.is_empty() {
+            body = body.child(
                 rect()
                     .width(Size::fill())
-                    .padding((18., 4., 6., 4.))
-                    .horizontal()
-                    .cross_align(Alignment::Center)
-                    .spacing(8.)
-                    .cursor(CursorIcon::Pointer)
-                    .on_press(move |_| {
-                        let next = !*advanced_open.peek();
-                        advanced_open.set(next);
-                    })
-                    .child(text(t("GameClient.Settings.Advanced"), 13., theme::secondary()).font_weight(FontWeight::SEMI_BOLD))
-                    .child(text(advanced.len().to_string(), 12., theme::secondary()))
-                    .child(rect().rotate(if show_advanced { 0. } else { -90. }).child(icon(Icon::ChevronDown, 14., theme::secondary()))),
+                    .padding(48.)
+                    .center()
+                    .spacing(12.)
+                    .child(icon(Icon::Search, 28., theme::muted()))
+                    .child(text(t("GameClient.NoResults"), 14., theme::secondary())),
             );
-            if show_advanced {
-                for entry in advanced.iter().take(MAX_ADVANCED) {
-                    list = list.child(SettingRow { entry: (*entry).clone() });
-                }
-            }
-        }
-        if primary.is_empty() && advanced.is_empty() {
-            list = list.child(rect().width(Size::fill()).padding(40.).center().child(text(t("GameClient.NoResults"), 14., theme::secondary())));
         }
         rect()
             .width(Size::fill())
@@ -61,42 +86,146 @@ impl Component for SettingsTab {
             .child(
                 rect()
                     .width(Size::fill())
-                    .padding((24., 28., 12., 28.))
+                    .padding((theme::SPACE_LG, theme::SPACE_XL - 4., theme::SPACE_MD + 4., theme::SPACE_XL - 4.))
                     .horizontal()
                     .content(Content::Flex)
                     .cross_align(Alignment::Center)
                     .spacing(12.)
-                    .child(label().text(t("GameClient.Tab.Settings")).font_size(24.).font_weight(FontWeight::BOLD).color(theme::text()).width(Size::flex(1.)))
+                    .child(label().text(t("GameClient.Tab.Settings")).font_size(26.).font_weight(FontWeight::BOLD).color(theme::text()).width(Size::flex(1.)).max_lines(1))
                     .child(
-                        rect()
-                            .width(Size::px(280.))
-                            .child(
-                                Input::new(search)
-                                    .placeholder(t("GameClient.Search"))
-                                    .width(Size::fill())
-                                    .leading(icon(Icon::Search, 15., theme::secondary()))
-                                    .theme_colors(input_colors())
-                                    .theme_layout(InputLayoutThemePartial::default().corner_radius(CornerRadius::new_all(theme::RADIUS))),
-                            ),
+                        rect().width(Size::px(260.)).font_size(13.5).child(
+                            Input::new(search)
+                                .placeholder(t("GameClient.Search"))
+                                .width(Size::fill())
+                                .leading(icon(Icon::Search, 15., theme::secondary()))
+                                .theme_colors(input_colors())
+                                .theme_layout(InputLayoutThemePartial::default().corner_radius(CornerRadius::new_all(theme::RADIUS))),
+                        ),
                     )
                     .child(Button::new(t("GameClient.NativeHint.UseNative"), ButtonStyle::Outline, EventHandler::new(|_| {
                         if actions::switch_to_native() {
                             super::quit();
                         }
-                    }))),
+                    }))
+                    .leading(Icon::Window)),
             )
-            .child(ScrollView::new().width(Size::fill()).height(Size::flex(1.)).child(rect().width(Size::fill()).padding((4., 28., 28., 28.)).child(list)))
+            .child(rect().width(Size::fill()).height(Size::px(1.)).background(theme::border()))
+            .child(
+                rect()
+                    .width(Size::fill())
+                    .height(Size::flex(1.))
+                    .horizontal()
+                    .content(Content::Flex)
+                    .child(
+                        rect()
+                            .width(Size::px(220.))
+                            .height(Size::fill())
+                            .padding((theme::SPACE_MD, 12.))
+                            .child(ScrollView::new().width(Size::fill()).height(Size::fill()).child(nav)),
+                    )
+                    .child(rect().width(Size::px(1.)).height(Size::fill()).background(theme::border()))
+                    .child(
+                        ScrollView::new()
+                            .width(Size::flex(1.))
+                            .height(Size::fill())
+                            .child(rect().width(Size::fill()).padding((theme::SPACE_LG, theme::SPACE_XL - 4., theme::SPACE_XL, theme::SPACE_XL - 4.)).child(body)),
+                    ),
+            )
+    }
+}
+
+fn section(group: &Group) -> Rect {
+    let mut rows = rect()
+        .width(Size::fill())
+        .corner_radius(theme::RADIUS)
+        .background(theme::surface())
+        .border(border())
+        .overflow(Overflow::Clip);
+    for (index, entry) in group.entries.iter().enumerate() {
+        if index > 0 {
+            rows = rows.child(rect().width(Size::fill()).padding((0., theme::SPACE_MD)).child(rect().width(Size::fill()).height(Size::px(1.)).background(theme::border())));
+        }
+        rows = rows.child(SettingRow { entry: entry.clone() });
+    }
+    rect()
+        .width(Size::fill())
+        .spacing(12.)
+        .child(
+            rect()
+                .width(Size::fill())
+                .spacing(4.)
+                .padding((0., 2.))
+                .child(
+                    rect()
+                        .horizontal()
+                        .cross_align(Alignment::Center)
+                        .spacing(10.)
+                        .child(rect().width(Size::px(4.)).height(Size::px(16.)).corner_radius(2.).background(theme::accent()))
+                        .child(text(group.title.clone(), 17., theme::text()).font_weight(FontWeight::SEMI_BOLD))
+                        .child(
+                            rect()
+                                .padding((1., 8.))
+                                .corner_radius(9.)
+                                .background(theme::accent_soft(0x26))
+                                .child(text(group.entries.len().to_string(), 11., theme::accent_text()).font_weight(FontWeight::SEMI_BOLD).font_tabular()),
+                        ),
+                )
+                .maybe(!group.description.is_empty(), |element| {
+                    element.child(paragraph().span(Span::new(group.description.clone()).font_size(12.5).color(theme::secondary())).width(Size::fill()).max_lines(2).padding((0., 0., 0., 14.)))
+                }),
+        )
+        .child(rows)
+}
+
+#[derive(PartialEq)]
+struct NavItem {
+    label: String,
+    count: usize,
+    active: bool,
+    dimmed: bool,
+    on_press: EventHandler<()>,
+}
+
+impl Component for NavItem {
+    fn render(&self) -> impl IntoElement {
+        let mut hovered = use_state(|| false);
+        let on_press = self.on_press.clone();
+        let active = self.active;
+        let color = if active { theme::text() } else if self.dimmed { theme::muted() } else if hovered() { theme::text() } else { theme::secondary() };
+        rect()
+            .width(Size::fill())
+            .height(Size::px(38.))
+            .padding((0., 12.))
+            .horizontal()
+            .content(Content::Flex)
+            .cross_align(Alignment::Center)
+            .spacing(8.)
+            .corner_radius(theme::RADIUS_SM)
+            .background(if active { theme::accent_soft(0x2E) } else if hovered() { theme::hover() } else { Color::TRANSPARENT })
+            .cursor(CursorIcon::Pointer)
+            .a11y_role(AccessibilityRole::Tab)
+            .a11y_alt(self.label.clone())
+            .on_pointer_enter(move |_| hovered.set(true))
+            .on_pointer_leave(move |_| hovered.set(false))
+            .on_press(move |_| on_press.call(()))
+            .child(rect().width(Size::px(3.)).height(Size::px(16.)).corner_radius(2.).background(if active { theme::accent() } else { Color::TRANSPARENT }))
+            .child(text(self.label.clone(), 13.5, color).font_weight(if active { FontWeight::SEMI_BOLD } else { FontWeight::MEDIUM }).width(Size::flex(1.)))
+            .child(text(self.count.to_string(), 11.5, if active { theme::accent_text() } else { theme::muted() }).font_tabular())
     }
 }
 
 pub fn input_colors() -> InputColorsThemePartial {
     InputColorsThemePartial::default()
-        .background(theme::hover())
-        .focus_background(theme::pressed())
+        .background(theme::surface())
+        .focus_background(theme::hover())
         .border_fill(theme::border())
         .focus_border_fill(theme::accent())
         .color(theme::text())
         .placeholder_color(theme::secondary())
+}
+
+fn title_for(entry: &SettingEntry) -> String {
+    if entry.title.is_empty() { entry.name.clone() } else { entry.title.clone() }
 }
 
 #[derive(PartialEq)]
@@ -116,6 +245,7 @@ impl Component for SettingRow {
                 Toggle {
                     value: current.as_bool().unwrap_or(false),
                     reduced_motion: *ctx.reduced_motion.read(),
+                    label: title_for(&self.entry),
                     on_change: EventHandler::new(move |value: bool| {
                         context.set_setting(&key, Value::Bool(value));
                         if key == "GameClientReducedMotion" {
@@ -130,13 +260,15 @@ impl Component for SettingRow {
             "int" | "double" | "string" => ValueInput { name: name.clone(), kind: self.entry.kind.clone(), current: current.clone() }.into_element(),
             _ => text(current.to_string(), 13., theme::secondary()).into_element(),
         };
-        let title = if self.entry.title.is_empty() { self.entry.name.clone() } else { self.entry.title.clone() };
+        let title = title_for(&self.entry);
+        let mut hovered = use_state(|| false);
         rect()
             .width(Size::fill())
-            .padding((12., 16.))
-            .corner_radius(theme::RADIUS)
-            .background(theme::hover())
-            .border(border())
+            .min_height(Size::px(60.))
+            .padding((14., theme::SPACE_MD + 2.))
+            .background(if hovered() { theme::hover() } else { Color::TRANSPARENT })
+            .on_pointer_enter(move |_| hovered.set(true))
+            .on_pointer_leave(move |_| hovered.set(false))
             .horizontal()
             .content(Content::Flex)
             .cross_align(Alignment::Center)
@@ -145,9 +277,10 @@ impl Component for SettingRow {
                 rect()
                     .width(Size::flex(1.))
                     .spacing(2.)
+                    .spacing(3.)
                     .child(text(title, 14., theme::text()).font_weight(FontWeight::MEDIUM))
                     .maybe(!self.entry.description.is_empty(), |element| {
-                        element.child(paragraph().span(Span::new(self.entry.description.clone()).font_size(12.).color(theme::secondary())).width(Size::fill()).max_lines(2))
+                        element.child(paragraph().span(Span::new(self.entry.description.clone()).font_size(12.5).color(theme::secondary())).width(Size::fill()).max_lines(2).text_overflow(TextOverflow::Ellipsis))
                     }),
             )
             .child(control)
@@ -182,7 +315,7 @@ impl Component for ValueInput {
             }
         };
         let numeric = self.kind != "string";
-        rect().width(Size::px(if numeric { 120. } else { 220. })).child(
+        rect().width(Size::px(if numeric { 120. } else { 220. })).font_size(13.).child(
             Input::new(value)
                 .width(Size::fill())
                 .text_align(if numeric { TextAlign::End } else { TextAlign::Start })
@@ -221,7 +354,7 @@ impl Component for Dropdown {
             .corner_radius(theme::RADIUS)
             .background(theme::elevated())
             .border(border())
-            .shadow(Shadow::new().y(8.).blur(24.).color(Color::from_argb(0x80, 0, 0, 0)));
+            .shadow(Shadow::new().y(12.).blur(32.).color(theme::shadow(0x99)));
         let mut items = rect().width(Size::fill()).spacing(2.);
         for option in &self.entry.options {
             items = items.child(DropdownItem {
@@ -285,7 +418,7 @@ impl Component for DropdownItem {
             .content(Content::Flex)
             .cross_align(Alignment::Center)
             .corner_radius(theme::RADIUS_SM - 2.)
-            .background(if hovered() { theme::hover() } else { Color::TRANSPARENT })
+            .background(if self.active { theme::accent_soft(0x26) } else if hovered() { theme::hover() } else { Color::TRANSPARENT })
             .cursor(CursorIcon::Pointer)
             .on_pointer_enter(move |_| hovered.set(true))
             .on_pointer_leave(move |_| hovered.set(false))
@@ -300,6 +433,6 @@ impl Component for DropdownItem {
                 on_done.call(());
             })
             .child(text(self.label.clone(), 13., theme::text()).width(Size::flex(1.)))
-            .maybe(self.active, |element| element.child(icon(Icon::Check, 14., theme::accent_hover())))
+            .maybe(self.active, |element| element.child(icon(Icon::Check, 14., theme::accent_text())))
     }
 }

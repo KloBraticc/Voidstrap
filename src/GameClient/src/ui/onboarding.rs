@@ -52,7 +52,7 @@ impl Component for Onboarding {
                     .width(Size::px(if active { 22. } else { 8. }))
                     .height(Size::px(8.))
                     .corner_radius(4.)
-                    .background(if active { theme::accent() } else { theme::border() }),
+                    .background(if active { theme::accent() } else { theme::border_strong() }),
             );
         }
         let last = current == STEPS - 1;
@@ -66,12 +66,12 @@ impl Component for Onboarding {
             .on_pointer_down(|event: Event<PointerEventData>| event.stop_propagation())
             .child(
                 rect()
-                    .width(Size::px(600.))
-                    .height(Size::px(480.))
+                    .width(Size::px(620.))
+                    .height(Size::px(500.))
                     .corner_radius(theme::RADIUS_LG)
                     .background(theme::elevated())
                     .border(border())
-                    .shadow(Shadow::new().y(16.).blur(48.).color(Color::from_argb(0x80, 0, 0, 0)))
+                    .shadow(Shadow::new().y(24.).blur(64.).color(theme::shadow(0xA0)))
                     .content(Content::Flex)
                     .overflow(Overflow::Clip)
                     .child(
@@ -170,6 +170,7 @@ fn step_content(step: usize, ctx: &Ctx) -> Element {
                         .child(Toggle {
                             value: *reduced.read(),
                             reduced_motion: *reduced.read(),
+                            label: t("GameClient.Onboarding.MotionTitle"),
                             on_change: EventHandler::new(move |value: bool| {
                                 reduced.set(value);
                                 context.set_setting("GameClientReducedMotion", Value::Bool(value));
@@ -283,14 +284,14 @@ impl Component for StyleCard {
     fn render(&self) -> impl IntoElement {
         let mut hovered = use_state(|| false);
         let on_press = self.on_press.clone();
-        let preview = if self.glass { Color::from_argb(0x8C, 0x1A, 0x22, 0x29) } else { Color::from_rgb(0x1A, 0x22, 0x29) };
+        let preview = if self.glass { Color::from_argb(0x8C, 0x19, 0x16, 0x24) } else { Color::from_rgb(0x19, 0x16, 0x24) };
         rect()
             .width(Size::flex(1.))
             .height(Size::px(96.))
             .corner_radius(theme::RADIUS)
             .overflow(Overflow::Clip)
             .border(Border::new().fill(if self.active { theme::accent() } else if hovered() { theme::secondary() } else { theme::border() }).width(2.).alignment(BorderAlignment::Inner))
-            .background(LinearGradient::new().angle(135.).stop((Color::from_rgb(0x18, 0x78, 0xF1), 0.)).stop((Color::from_rgb(0x11, 0x17, 0x1C), 100.)))
+            .background(LinearGradient::new().angle(135.).stop((theme::accent_pressed(), 0.)).stop((theme::BACKGROUND, 100.)))
             .cursor(CursorIcon::Pointer)
             .on_pointer_enter(move |_| hovered.set(true))
             .on_pointer_leave(move |_| hovered.set(false))
@@ -304,7 +305,7 @@ impl Component for StyleCard {
                     .corner_radius(theme::RADIUS_SM)
                     .background(preview)
                     .border(Border::new().fill(Color::from_argb(0x1A, 0xFF, 0xFF, 0xFF)).width(1.).alignment(BorderAlignment::Inner))
-                    .child(label().text(self.title.clone()).font_size(13.).font_weight(FontWeight::SEMI_BOLD).color(Color::from_rgb(0xD5, 0xDB, 0xFF))),
+                    .child(label().text(self.title.clone()).font_size(13.).font_weight(FontWeight::SEMI_BOLD).color(Color::from_rgb(0xEE, 0xEA, 0xF8))),
             )
     }
 }
@@ -350,7 +351,7 @@ impl Component for LanguageRow {
             .content(Content::Flex)
             .cross_align(Alignment::Center)
             .corner_radius(theme::RADIUS_SM)
-            .background(if active { Color::from_argb(0x33, 0x2B, 0x4B, 0xFF) } else if hovered() { theme::hover() } else { Color::TRANSPARENT })
+            .background(if active { theme::accent_soft(0x2E) } else if hovered() { theme::hover() } else { Color::TRANSPARENT })
             .cursor(CursorIcon::Pointer)
             .on_pointer_enter(move |_| hovered.set(true))
             .on_pointer_leave(move |_| hovered.set(false))
@@ -363,6 +364,6 @@ impl Component for LanguageRow {
                 }
             })
             .child(text(self.name.clone(), 13.5, theme::text()).width(Size::flex(1.)))
-            .maybe(active, |element| element.child(super::widgets::icon(Icon::Check, 16., theme::accent_hover())))
+            .maybe(active, |element| element.child(super::widgets::icon(Icon::Check, 16., theme::accent_text())))
     }
 }

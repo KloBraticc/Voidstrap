@@ -31,7 +31,7 @@ impl Component for PagePanel {
             .position(Position::new_absolute().top(0.).left(0.))
             .width(Size::fill())
             .height(Size::fill())
-            .background(Color::from_argb(if theme::is_light() { 0x80 } else { 0x99 }, 0x0B, 0x10, 0x14))
+            .background(theme::shade(0xA6))
             .padding((theme::NAVBAR_HEIGHT + 8., 24., 24., 24.))
             .cross_align(Alignment::Center)
             .child(
@@ -84,7 +84,7 @@ impl Component for LibraryPage {
                 rect()
                     .width(Size::fill())
                     .padding((24., 28., 8., 28.))
-                    .child(label().text(t("GameClient.Tab.Library")).font_size(24.).font_weight(FontWeight::BOLD).color(theme::text())),
+                    .child(label().text(t("GameClient.Tab.Library")).font_size(26.).font_weight(FontWeight::BOLD).color(theme::text())),
             )
             .child(ScrollView::new().width(Size::fill()).height(Size::flex(1.)).child(rect().width(Size::fill()).padding((12., 28., 28., 28.)).child(grid)))
     }
