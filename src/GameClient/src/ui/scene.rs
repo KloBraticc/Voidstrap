@@ -123,15 +123,15 @@ impl Component for Glows {
                 rect()
                     .position(Position::new_absolute().top(0.).left(0.))
                     .width(Size::fill())
-                    .height(Size::px(160.))
+                    .height(Size::percent(16.))
                     .background(LinearGradient::new().angle(0.).stop((Color::from_argb(if light { 0x50 } else { 0xB3 }, 0x0B, 0x10, 0x14), 0.)).stop((Color::TRANSPARENT, 100.))),
             )
             .child(
                 rect()
                     .position(Position::new_absolute().bottom(0.).left(0.))
                     .width(Size::fill())
-                    .height(Size::px(320.))
-                    .background(LinearGradient::new().angle(0.).stop((Color::from_argb(if light { 0x30 } else { 0xB3 }, 0x0B, 0x10, 0x14), 0.)).stop((Color::TRANSPARENT, 100.))),
+                    .height(Size::percent(30.))
+                    .background(LinearGradient::new().angle(180.).stop((Color::from_argb(if light { 0x30 } else { 0xB3 }, 0x0B, 0x10, 0x14), 0.)).stop((Color::TRANSPARENT, 100.))),
             )
     }
 }
