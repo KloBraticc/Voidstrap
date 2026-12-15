@@ -10857,4 +10857,91 @@ Apeere:
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Àwọn ènìyàn tí o bá sọ̀rọ̀ jù lọ ní {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Yan ohun ìbẹ̀rẹ̀ rẹ</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Yan ohun tí yóò ṣí nígbà tí o bá bẹ̀rẹ̀ Voidstrap. O lè yí i padà nígbàkúùgbà nínú ètò.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap àtilẹ̀wá</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Fèrèsé Voidstrap àtijọ́ pẹ̀lú ọ̀pá ẹ̀gbẹ́ àti gbogbo ojú ìwé.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Oníbàárà Eré</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Ohun ìbẹ̀rẹ̀ bí eré pẹ̀lú ìran 3D tó ń lọ lọ́wọ́, avatar rẹ àti bọ́tìnì Ṣeré ńlá.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Ara ohun ìbẹ̀rẹ̀</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Yan ohun ìbẹ̀rẹ̀ tí yóò ṣí nígbà tí o bá bẹ̀rẹ̀ Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} ń ṣeré</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Gbogbo ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Àkókò fírémù {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Ṣe eré kan láti rí i níbí</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Jẹ́ ká ṣètò Oníbàárà Eré. Ìṣẹ́jú díẹ̀ ni yóò gbà.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Yan èdè tí Voidstrap ń lò.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Pa àwọn ìṣeré yíyọ̀ àti píparẹ́ díẹ̀díẹ̀.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Ìrísí</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Yan àkòrí, ara àti ìwọ̀n tó bá ọ mu.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Gbogbo rẹ̀ ti ṣetán</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Tẹ Ṣeré nígbà tí o bá ti ṣetán.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Gíláàsì</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Líle</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Ìrìn àjò {0} nínú {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Yan eré kan níbí kí o sì tẹ Ṣeré láti bẹ̀rẹ̀ rẹ̀.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Gbogbo ojú ìwé Voidstrap wà nínú àwọn táàbù wọ̀nyí.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Àkáǹtì Roblox rẹ hàn níbí.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Ṣí ètò láti yí ohun ìbẹ̀rẹ̀ padà nígbàkúùgbà.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Ṣé o fẹ́ràn Voidstrap àtilẹ̀wá jù?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Pa Oníbàárà Eré mọ́</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Lo àtilẹ̀wá</value>
+  </data>
 </root>

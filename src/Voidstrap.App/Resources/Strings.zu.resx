@@ -10855,4 +10855,91 @@ Vula i-RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Abantu oxoxe nabo kakhulu ngo-{0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Khetha isiqalisi sakho</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Khetha okuvulekayo uma uqala iVoidstrap. Ungashintsha noma nini kuzilungiselelo.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>IVoidstrap yomdabu</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Iwindi leVoidstrap elijwayelekile elinebha eseceleni nawo wonke amakhasi.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Ikhasimende Lomdlalo</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Isiqalisi esifana nomdlalo esinesigcawu se3D esibukhoma, i-avatar yakho nenkinobho enkulu ethi Dlala.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Isitayela sesiqalisi</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Khetha ukuthi yisiphi isiqalisi esivulekayo uma uqala iVoidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} bayadlala</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Konke ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Isikhathi sefreyimu {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Dlala umdlalo ukuze uwubone lapha</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Ake simise Ikhasimende Lomdlalo. Kuzothatha umzuzwana nje.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Khetha ulimi olusetshenziswa yiVoidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Vala opopayi bokushelela nokufiphala.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Ukubukeka</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Khetha itimu, isitayela nosayizi okufanele wena.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Konke sekulungile</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Cindezela Dlala noma nini uma usulungile.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Ingilazi</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Okuqinile</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Uhambo {0} kokungu {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Khetha umdlalo lapha bese ucindezela Dlala ukuze uwuqale.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Wonke amakhasi eVoidstrap akulawa mathebhu.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>I-akhawunti yakho yeRoblox ivela lapha.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Vula izilungiselelo ukuze ushintshe isiqalisi noma nini.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Uncamela iVoidstrap yomdabu?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Gcina Ikhasimende Lomdlalo</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Sebenzisa eyomdabu</value>
+  </data>
 </root>

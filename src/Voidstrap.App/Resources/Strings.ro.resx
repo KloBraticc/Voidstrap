@@ -11168,4 +11168,91 @@ Activezi RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Persoanele cu care ai vorbit cel mai mult în {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Alege lansatorul</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Alege ce se deschide când pornești Voidstrap. Poți schimba oricând din setări.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap nativ</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Fereastra clasică Voidstrap cu bara laterală și toate paginile.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Client de joc</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Un lansator în stil de joc cu o scenă 3D live, avatarul tău și un buton mare Joacă.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Stilul lansatorului</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Alege ce lansator se deschide când pornești Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} jucători</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Toate ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Timp de cadru {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Joacă un joc ca să îl vezi aici</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Hai să configurăm clientul de joc. Durează doar o clipă.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Alege limba folosită de Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Dezactivează animațiile de glisare și estompare.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Aspect</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Alege o temă, un stil și o mărime care ți se potrivesc.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Totul e gata</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Apasă Joacă oricând ești pregătit.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Sticlă</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Solid</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Tur {0} din {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Alege un joc aici și apasă Joacă pentru a-l porni.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Fiecare pagină Voidstrap se află în aceste file.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Contul tău Roblox apare aici.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Deschide setările ca să schimbi lansatorul oricând.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Preferi Voidstrap nativ?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Păstrează clientul de joc</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Folosește nativul</value>
+  </data>
 </root>

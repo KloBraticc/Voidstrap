@@ -10862,4 +10862,91 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>اهي ماڻهو جن سان توهان {0} ۾ سڀ کان وڌيڪ ڳالهايو.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>پنهنجو لانچر چونڊيو</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>چونڊيو ته Voidstrap شروع ڪرڻ تي ڇا کلي. توهان سيٽنگن ۾ ڪنهن به وقت بدلائي سگهو ٿا.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>اصل Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>سائيڊبار ۽ سڀني صفحن سان ڪلاسڪ Voidstrap ونڊو.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>گيم ڪلائنٽ</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>لائيو 3D منظر، توهان جي اوتار ۽ وڏي کيڏيو بٽڻ سان گيم انداز جو لانچر.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>لانچر جو انداز</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>چونڊيو ته Voidstrap شروع ڪرڻ تي ڪهڙو لانچر کلي.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} کيڏي رهيا آهن</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>سڀ ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>فريم جو وقت {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>هتي ڏسڻ لاءِ ڪا گيم کيڏيو</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>اچو ته گيم ڪلائنٽ سيٽ ڪريون. اهو صرف هڪ لمحو وٺندو.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>اها ٻولي چونڊيو جيڪا Voidstrap استعمال ڪري ٿو.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>سلائيڊ ۽ فيڊ اينيميشن بند ڪريو.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>شڪل</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>پنهنجي لاءِ مناسب ٿيم، انداز ۽ ماپ چونڊيو.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>سڀ ڪجهه تيار آهي</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>جڏهن تيار هجو ته کيڏيو دٻايو.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>شيشو</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>ٺوس</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>ٽور {1} مان {0}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>هتي ڪا گيم چونڊيو ۽ شروع ڪرڻ لاءِ کيڏيو دٻايو.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap جو هر صفحو انهن ٽيبن ۾ آهي.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>توهان جو Roblox کاتو هتي ڏيکاريل آهي.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>ڪنهن به وقت لانچر بدلائڻ لاءِ سيٽنگون کوليو.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>اصل Voidstrap پسند آهي؟</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>گيم ڪلائنٽ رکو</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>اصل استعمال ڪريو</value>
+  </data>
 </root>

@@ -10862,4 +10862,91 @@ Zapnúť RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Ľudia, s ktorými ste si v roku {0} najviac písali.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Vyberte si spúšťač</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Vyberte, čo sa otvorí pri spustení Voidstrap. Kedykoľvek to môžete zmeniť v nastaveniach.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Natívny Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Klasické okno Voidstrap s bočným panelom a všetkými stránkami.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Herný klient</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Spúšťač v hernom štýle so živou 3D scénou, vaším avatarom a veľkým tlačidlom Hrať.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Štýl spúšťača</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Vyberte, ktorý spúšťač sa otvorí pri spustení Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>Hrá: {0}</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Všetko ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Čas snímky {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Zahrajte si hru a uvidíte ju tu</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Poďme nastaviť herný klient. Zaberie to len chvíľu.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Vyberte jazyk, ktorý Voidstrap používa.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Vypnite animácie posúvania a prelínania.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Vzhľad</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Vyberte tému, štýl a veľkosť, ktoré vám vyhovujú.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Všetko je pripravené</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Keď budete pripravení, stlačte Hrať.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Sklo</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Plný</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Prehliadka {0} z {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Tu vyberte hru a stlačením Hrať ju spustite.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Všetky stránky Voidstrap nájdete v týchto kartách.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Tu sa zobrazuje váš účet Roblox.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Otvorte nastavenia a kedykoľvek zmeňte spúšťač.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Uprednostňujete natívny Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Ponechať herný klient</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Použiť natívny</value>
+  </data>
 </root>

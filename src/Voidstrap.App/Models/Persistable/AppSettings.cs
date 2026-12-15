@@ -602,6 +602,10 @@ namespace Voidstrap.Models.Persistable
         public List<string> HomeHiddenSections { get; set; } = [];
         public List<string> ColorPickerSaved { get; set; } = [];
         public int UiZoomPercent { get; set; } = 100;
+        public LauncherUiMode LauncherUiMode { get; set; } = LauncherUiMode.Native;
+        public bool GameClientReducedMotion { get; set; }
+        public GameClientCardStyle GameClientCardStyle { get; set; } = GameClientCardStyle.Glass;
+        public double GameClientScale { get; set; } = 1.0;
         public bool VoidstrapMatchmakerAutoCandidates { get; set; } = true;
         public List<string> VoidstrapMatchmakerDisabledDatacenters { get; set; } = [];
         public bool VoidstrapMatchmakerEnabled { get; set; } = false;

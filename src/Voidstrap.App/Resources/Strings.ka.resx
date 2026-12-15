@@ -10862,4 +10862,91 @@ Uptime: {1}
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>ადამიანები, ვისთანაც {0} წელს ყველაზე მეტად მიმოწერეთ.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>აირჩიეთ გამშვები</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>აირჩიეთ, რა გაიხსნება Voidstrap-ის გაშვებისას. შეგიძლიათ ნებისმიერ დროს შეცვალოთ პარამეტრებში.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>ორიგინალი Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>კლასიკური Voidstrap ფანჯარა გვერდითი ზოლით და ყველა გვერდით.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>სათამაშო კლიენტი</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>სათამაშო სტილის გამშვები ცოცხალი 3D სცენით, თქვენი ავატარით და დიდი თამაშის ღილაკით.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>გამშვების სტილი</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>აირჩიეთ, რომელი გამშვები გაიხსნება Voidstrap-ის გაშვებისას.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} თამაშობს</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>ყველა ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>კადრის დრო {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>ითამაშეთ თამაში, რომ აქ ნახოთ</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>მოდით, დავაყენოთ სათამაშო კლიენტი. ეს მხოლოდ წამს წაიღებს.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>აირჩიეთ ენა, რომელსაც Voidstrap იყენებს.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>გამორთეთ სრიალის და ქრობის ანიმაციები.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>იერსახე</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>აირჩიეთ თქვენთვის შესაფერისი თემა, სტილი და ზომა.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>ყველაფერი მზადაა</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>დააჭირეთ თამაშს, როცა მზად იქნებით.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>მინა</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>მყარი</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>ტური {0} / {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>აქ აირჩიეთ თამაში და დააჭირეთ თამაშს მის გასაშვებად.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap-ის ყველა გვერდი ამ ჩანართებშია.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>თქვენი Roblox ანგარიში აქ ჩანს.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>გახსენით პარამეტრები, რომ ნებისმიერ დროს შეცვალოთ გამშვები.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>გირჩევნიათ ორიგინალი Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>სათამაშო კლიენტის შენარჩუნება</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>ორიგინალის გამოყენება</value>
+  </data>
 </root>

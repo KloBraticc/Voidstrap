@@ -11168,4 +11168,91 @@ Włączyć RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Osoby, z którymi najwięcej czatowałeś w {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Wybierz swój launcher</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Wybierz, co otwiera się po uruchomieniu Voidstrap. Możesz to zmienić w każdej chwili w ustawieniach.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Natywny Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Klasyczne okno Voidstrap z paskiem bocznym i wszystkimi stronami.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Klient gry</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Launcher w stylu gry z żywą sceną 3D, twoim awatarem i dużym przyciskiem Graj.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Styl launchera</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Wybierz, który launcher otwiera się po uruchomieniu Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>Gra: {0}</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Wszystkie ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Czas klatki {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Zagraj w grę, aby zobaczyć ją tutaj</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Skonfigurujmy klienta gry. To zajmie tylko chwilę.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Wybierz język, którego używa Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Wyłącz animacje przesuwania i zanikania.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Wygląd</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Wybierz motyw, styl i rozmiar, które ci odpowiadają.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Wszystko gotowe</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Naciśnij Graj, kiedy tylko będziesz gotowy.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Szkło</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Pełny</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Przewodnik {0} z {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Wybierz tutaj grę i naciśnij Graj, aby ją uruchomić.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Każda strona Voidstrap znajduje się w tych kartach.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Tutaj wyświetla się twoje konto Roblox.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Otwórz ustawienia, aby w każdej chwili zmienić launcher.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Wolisz natywny Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Zostaw klienta gry</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Użyj natywnego</value>
+  </data>
 </root>

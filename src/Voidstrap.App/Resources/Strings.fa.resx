@@ -11167,4 +11167,91 @@ RiShade فعال شود؟</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>افرادی که در {0} بیشترین گفتگو را با آن‌ها داشتید.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>لانچر خود را انتخاب کنید</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>انتخاب کنید هنگام اجرای Voidstrap چه چیزی باز شود. هر زمان می‌توانید در تنظیمات آن را تغییر دهید.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap اصلی</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>پنجره کلاسیک Voidstrap با نوار کناری و همه صفحه‌ها.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>کلاینت بازی</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>لانچری به سبک بازی با صحنه سه‌بعدی زنده، آواتار شما و یک دکمه بزرگ بازی.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>سبک لانچر</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>انتخاب کنید هنگام اجرای Voidstrap کدام لانچر باز شود.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} نفر در حال بازی</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>همه ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>زمان فریم {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>یک بازی انجام دهید تا اینجا ببینید</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>بیایید کلاینت بازی را راه‌اندازی کنیم. فقط یک لحظه طول می‌کشد.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>زبانی را که Voidstrap استفاده می‌کند انتخاب کنید.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>انیمیشن‌های لغزش و محو شدن را خاموش کنید.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>ظاهر</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>پوسته، سبک و اندازه‌ای را که مناسب شماست انتخاب کنید.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>همه چیز آماده است</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>هر وقت آماده بودید بازی را بزنید.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>شیشه</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>توپر</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>راهنما {0} از {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>یک بازی را اینجا انتخاب کنید و برای اجرا بازی را بزنید.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>همه صفحه‌های Voidstrap در این زبانه‌ها هستند.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>حساب Roblox شما اینجا نمایش داده می‌شود.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>برای تغییر لانچر در هر زمان، تنظیمات را باز کنید.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Voidstrap اصلی را ترجیح می‌دهید؟</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>کلاینت بازی را نگه دار</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>استفاده از اصلی</value>
+  </data>
 </root>

@@ -9095,5 +9095,34 @@ namespace Voidstrap.Resources {
         public static string Ui_Integrations_X11Compositor_Off => ResourceManager.GetString("Ui.Integrations.X11Compositor.Off", resourceCulture);
         public static string Ui_Integrations_X11Compositor_PerWindowBypass => ResourceManager.GetString("Ui.Integrations.X11Compositor.PerWindowBypass", resourceCulture);
         public static string Ui_Integrations_X11Compositor_DisableWhilePlaying => ResourceManager.GetString("Ui.Integrations.X11Compositor.DisableWhilePlaying", resourceCulture);
+        public static string LauncherChoice_Title => ResourceManager.GetString("LauncherChoice.Title", resourceCulture);
+        public static string LauncherChoice_Description => ResourceManager.GetString("LauncherChoice.Description", resourceCulture);
+        public static string LauncherChoice_Native_Title => ResourceManager.GetString("LauncherChoice.Native.Title", resourceCulture);
+        public static string LauncherChoice_Native_Description => ResourceManager.GetString("LauncherChoice.Native.Description", resourceCulture);
+        public static string LauncherChoice_GameClient_Title => ResourceManager.GetString("LauncherChoice.GameClient.Title", resourceCulture);
+        public static string LauncherChoice_GameClient_Description => ResourceManager.GetString("LauncherChoice.GameClient.Description", resourceCulture);
+        public static string LauncherChoice_Setting_Title => ResourceManager.GetString("LauncherChoice.Setting.Title", resourceCulture);
+        public static string LauncherChoice_Setting_Description => ResourceManager.GetString("LauncherChoice.Setting.Description", resourceCulture);
+        public static string GameClient_PlayerCount => ResourceManager.GetString("GameClient.PlayerCount", resourceCulture);
+        public static string GameClient_AllGames => ResourceManager.GetString("GameClient.AllGames", resourceCulture);
+        public static string GameClient_FrameTime => ResourceManager.GetString("GameClient.FrameTime", resourceCulture);
+        public static string GameClient_NoGame => ResourceManager.GetString("GameClient.NoGame", resourceCulture);
+        public static string GameClient_Onboarding_Welcome => ResourceManager.GetString("GameClient.Onboarding.Welcome", resourceCulture);
+        public static string GameClient_Onboarding_Language => ResourceManager.GetString("GameClient.Onboarding.Language", resourceCulture);
+        public static string GameClient_Onboarding_Motion => ResourceManager.GetString("GameClient.Onboarding.Motion", resourceCulture);
+        public static string GameClient_Onboarding_LookTitle => ResourceManager.GetString("GameClient.Onboarding.LookTitle", resourceCulture);
+        public static string GameClient_Onboarding_Look => ResourceManager.GetString("GameClient.Onboarding.Look", resourceCulture);
+        public static string GameClient_Onboarding_DoneTitle => ResourceManager.GetString("GameClient.Onboarding.DoneTitle", resourceCulture);
+        public static string GameClient_Onboarding_Done => ResourceManager.GetString("GameClient.Onboarding.Done", resourceCulture);
+        public static string GameClient_Style_Glass => ResourceManager.GetString("GameClient.Style.Glass", resourceCulture);
+        public static string GameClient_Style_Solid => ResourceManager.GetString("GameClient.Style.Solid", resourceCulture);
+        public static string GameClient_Tour_Step => ResourceManager.GetString("GameClient.Tour.Step", resourceCulture);
+        public static string GameClient_Tour_Play => ResourceManager.GetString("GameClient.Tour.Play", resourceCulture);
+        public static string GameClient_Tour_Tabs => ResourceManager.GetString("GameClient.Tour.Tabs", resourceCulture);
+        public static string GameClient_Tour_Profile => ResourceManager.GetString("GameClient.Tour.Profile", resourceCulture);
+        public static string GameClient_Tour_Settings => ResourceManager.GetString("GameClient.Tour.Settings", resourceCulture);
+        public static string GameClient_NativeHint_Title => ResourceManager.GetString("GameClient.NativeHint.Title", resourceCulture);
+        public static string GameClient_NativeHint_Keep => ResourceManager.GetString("GameClient.NativeHint.Keep", resourceCulture);
+        public static string GameClient_NativeHint_UseNative => ResourceManager.GetString("GameClient.NativeHint.UseNative", resourceCulture);
     }
 }

@@ -11168,4 +11168,91 @@ Pavyzdys:
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Žmonės, su kuriais daugiausia susirašinėjote {0} m.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Pasirinkite paleidiklį</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Pasirinkite, kas atsidaro paleidus Voidstrap. Bet kada galite pakeisti nustatymuose.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Įprastas Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Klasikinis Voidstrap langas su šonine juosta ir visais puslapiais.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Žaidimų klientas</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Žaidimo stiliaus paleidiklis su gyva 3D scena, jūsų avataru ir dideliu mygtuku Žaisti.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Paleidiklio stilius</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Pasirinkite, kuris paleidiklis atsidaro paleidus Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>Žaidžia: {0}</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Visi ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Kadro laikas {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Pažaiskite žaidimą, kad jį matytumėte čia</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Nustatykime žaidimų klientą. Tai užtruks tik akimirką.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Pasirinkite kalbą, kurią naudoja Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Išjunkite slinkimo ir blukimo animacijas.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Išvaizda</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Pasirinkite jums tinkančią temą, stilių ir dydį.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Viskas paruošta</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Paspauskite Žaisti, kai būsite pasiruošę.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Stiklas</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Vientisas</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Apžvalga {0} iš {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Čia pasirinkite žaidimą ir paspauskite Žaisti, kad jį paleistumėte.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Visi Voidstrap puslapiai yra šiuose skirtukuose.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Čia rodoma jūsų Roblox paskyra.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Atidarykite nustatymus, kad bet kada pakeistumėte paleidiklį.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Mieliau renkatės įprastą Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Palikti žaidimų klientą</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Naudoti įprastą</value>
+  </data>
 </root>

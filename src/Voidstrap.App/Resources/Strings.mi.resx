@@ -10861,4 +10861,91 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Ngā tāngata i nui rawa tō kōrero ki a rātou i {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Kōwhiria tō kaiwhakarewa</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Kōwhiria te mea ka tuwhera ina tīmata koe i a Voidstrap. Ka taea te huri i ngā wā katoa i ngā tautuhinga.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap taketake</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Te matapihi Voidstrap tawhito me te pae taha me ngā whārangi katoa.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Kiritaki Kēmu</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>He kaiwhakarewa ā kēmu me tētahi whakaaturanga 3D ora, tō avatar me tētahi pātene Tākaro nui.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Āhua kaiwhakarewa</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Kōwhiria te kaiwhakarewa ka tuwhera ina tīmata koe i a Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} e tākaro ana</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Katoa ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Wā anga {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Tākarohia he kēmu kia kitea ki konei</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Me whakarite te Kiritaki Kēmu. He wā poto noa iho.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Kōwhiria te reo ka whakamahia e Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Whakawetongia ngā hākoritanga paheke me te memeha.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Te āhua</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Kōwhiria he kaupapa, he āhua me te rahi e hāngai ana ki a koe.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Kua rite katoa</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Pēhia Tākaro ina rite koe.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Karaehe</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Totoka</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Haerenga {0} o {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Kōwhiria he kēmu ki konei ka pēhi i Tākaro hei whakarewa.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Kei ēnei ripa ngā whārangi katoa o Voidstrap.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Ka puta tō pūkete Roblox ki konei.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Huakina ngā tautuhinga hei huri kaiwhakarewa i ngā wā katoa.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>He pai ake ki a koe te Voidstrap taketake?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Puritia te Kiritaki Kēmu</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Whakamahia te taketake</value>
+  </data>
 </root>

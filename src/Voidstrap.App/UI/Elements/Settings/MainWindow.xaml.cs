@@ -65,28 +65,71 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     }
 
     public static IReadOnlyList<SidebarItemDefinition> SidebarCustomizationItems { get; } =
-        new SidebarItemDefinition[]
+        SettingsPageCatalog
+            .SidebarPages.Select(page => new SidebarItemDefinition(
+                page.Key,
+                page.DefaultName,
+                page.Section.ToString(),
+                page.Icon,
+                page.CanHide,
+                NameKey: page.NameKey
+            ))
+            .Append(new SidebarItemDefinition("AboutNavItem", "About", "Footer", SymbolRegular.QuestionCircle32, NameKey: "Menu_About_Title"))
+            .ToArray();
+
+    private NavigationItem ExtensionsNavItem = null!;
+
+    private NavigationItem ShortcutsNavItem = null!;
+
+    private NavigationItem ManagerNavItem = null!;
+
+    private void BuildCatalogSidebarItems()
+    {
+        int coreIndex = RootNavigation.Items.IndexOf(CoreSidebarHeader) + 1;
+        int configurationIndex = RootNavigation.Items.IndexOf(ConfigurationSidebarHeader) + 1;
+        int footerIndex = 0;
+        foreach (SettingsPageEntry page in SettingsPageCatalog.SidebarPages)
         {
-            new("HomeNavItem", "Home", "Core", SymbolRegular.Home24, false, NameKey: "Ui_Nav_Home"),
-            new("IntegrationsNavItem", "Integrations", "Core", SymbolRegular.Add12, NameKey: "Menu_Integrations_Title"),
-            new("DeploymentNavItem", "Deployment", "Core", SymbolRegular.PlaySettings20, NameKey: "Common_Deployment"),
-            new("AppearanceNavItem", "Appearance", "Core", SymbolRegular.Color24, false, NameKey: "Menu_Appearance_Title"),
-            new(
-                "FastFlagSettingsNavItem",
-                "FastFlag Settings",
-                "Configuration",
-                SymbolRegular.Settings28,
-                NameKey: "Ui_Nav_FastFlagSettings"
-            ),
-            new("FastFlagEditorNavItem", "FastFlag Editor", "Configuration", SymbolRegular.Flag28, NameKey: "Ui_Nav_FastFlagEditor"),
-            new("ModsNavItem", "Mods", "Configuration", SymbolRegular.WrenchScrewdriver20, NameKey: "Menu_Mods_Title"),
-            new("GlobalNavItem", "Global", "Footer", SymbolRegular.GlobeLocation20, NameKey: "Ui_Nav_Global"),
-            new("ExtensionsNavItem", "Extensions", "Footer", SymbolRegular.CubeAdd20, NameKey: "Ui_Nav_Extensions"),
-            new("ManagerNavItem", "Manager", "Footer", SymbolRegular.ArrowDownload24, NameKey: "Ui_Nav_Manager"),
-            new("ShortcutsNavItem", "Shortcuts", "Footer", SymbolRegular.Apps32, NameKey: "Common_Shortcuts"),
-            new("SettingsNavItem", "Settings", "Footer", SymbolRegular.Settings28, NameKey: "Ui_Nav_Settings"),
-            new("AboutNavItem", "About", "Footer", SymbolRegular.QuestionCircle32, NameKey: "Menu_About_Title"),
-        };
+            NavigationItem item = new()
+            {
+                Name = page.Key,
+                Cache = true,
+                Icon = page.Icon,
+                PageType = page.PageType,
+                Tag = page.Tag,
+                Visibility = page.IsAvailable ? Visibility.Visible : Visibility.Collapsed,
+            };
+            item.SetBinding(
+                ContentControl.ContentProperty,
+                new Binding($"[{page.NameKey}]") { Source = Voidstrap.Resources.LocalizedStrings.Instance, Mode = BindingMode.OneWay }
+            );
+            switch (page.Section)
+            {
+                case SettingsPageSection.Core:
+                    RootNavigation.Items.Insert(coreIndex++, item);
+                    configurationIndex++;
+                    break;
+                case SettingsPageSection.Configuration:
+                    RootNavigation.Items.Insert(configurationIndex++, item);
+                    break;
+                default:
+                    RootNavigation.Footer.Insert(footerIndex++, item);
+                    break;
+            }
+            switch (page.Key)
+            {
+                case "ExtensionsNavItem":
+                    ExtensionsNavItem = item;
+                    break;
+                case "ShortcutsNavItem":
+                    ShortcutsNavItem = item;
+                    break;
+                case "ManagerNavItem":
+                    ManagerNavItem = item;
+                    break;
+            }
+        }
+    }
 
     public static bool IsSidebarItemAvailable(string key)
     {
@@ -799,6 +842,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         PrepareLinuxRestartNotificationInput();
         UpdateLinuxRuntimeTitleButton();
         Voidstrap.Utility.LinuxRuntimeChoice.Changed += OnLinuxRuntimeChanged;
+        BuildCatalogSidebarItems();
         ExtensionsNavItem.Visibility = Visibility.Collapsed;
         ShortcutsNavItem.Visibility = Visibility.Visible;
         ManagerNavItem.Visibility = Visibility.Collapsed;
@@ -1176,7 +1220,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         RefreshHomeTargetButton();
         AnimatePageHeader(18.0);
         if (_tutorialOfferPending && e.Content is Page)
-            Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(OfferBasicTutorial));
+            Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(OfferStartupGuides));
     }
 
     private void PageBreadcrumb_RootItemChanged(object? sender, EventArgs e) => UpdateBreadcrumbIcon();
@@ -2110,7 +2154,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (_isClosed || _startupWorkStarted)
             return;
         _startupWorkStarted = true;
-        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(OfferBasicTutorial));
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(OfferStartupGuides));
         Voidstrap.Integrations.Mcp.McpBridgeServer.EnsureStarted();
         if (!Voidstrap.Utility.Platform.UsesPortableUi)
         {
@@ -8798,7 +8842,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     }
 
     private Border[] ModalPanels =>
-        [LaunchTargetPanel, CommandPalettePanel, NotificationsPanel, ReleaseNotesPanel, RiShadeReleasePanel, GameDetailPanel, BootstrapperImportPanel, LearnMorePanel, NewsPostPanel, TutorialPanel];
+        [LaunchTargetPanel, CommandPalettePanel, NotificationsPanel, ReleaseNotesPanel, RiShadeReleasePanel, GameDetailPanel, BootstrapperImportPanel, LearnMorePanel, NewsPostPanel, TutorialPanel, LauncherChoicePanel];
 
     private bool ModalIsSidebar => ReferenceEquals(_modalPanel, LaunchTargetPanel);
 
@@ -9181,8 +9225,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         if (ReferenceEquals(_modalPanel, TutorialPanel))
             CompleteTutorial();
+        bool launcherChoice = ReferenceEquals(_modalPanel, LauncherChoicePanel);
         _simpleModalOpen = false;
         CloseModalOverlay();
+        if (launcherChoice)
+            CompleteLauncherChoice();
     }
 
     private void CloseActiveModal()

@@ -10862,4 +10862,91 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Njerëzit me të cilët bisedove më shumë në {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Zgjidh nisësin tënd</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Zgjidh çfarë hapet kur nis Voidstrap. Mund ta ndryshosh në çdo kohë te cilësimet.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap origjinal</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Dritarja klasike e Voidstrap me shiritin anësor dhe të gjitha faqet.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Klienti i lojës</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Një nisës në stil loje me skenë 3D të drejtpërdrejtë, avatarin tënd dhe një buton të madh Luaj.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Stili i nisësit</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Zgjidh cili nisës hapet kur nis Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} po luajnë</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Të gjitha ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Koha e kuadrit {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Luaj një lojë për ta parë këtu</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Le ta konfigurojmë klientin e lojës. Do të zgjasë vetëm një çast.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Zgjidh gjuhën që përdor Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Çaktivizo animacionet e rrëshqitjes dhe zbehjes.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Pamja</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Zgjidh një temë, një stil dhe një madhësi që të përshtaten.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Gjithçka gati</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Shtyp Luaj kur të jesh gati.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Xham</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>I plotë</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Turi {0} nga {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Zgjidh një lojë këtu dhe shtyp Luaj për ta nisur.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Çdo faqe e Voidstrap ndodhet në këto skeda.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Llogaria jote Roblox shfaqet këtu.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Hap cilësimet për të ndryshuar nisësin në çdo kohë.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Preferon Voidstrap origjinal?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Mbaj klientin e lojës</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Përdor origjinalin</value>
+  </data>
 </root>

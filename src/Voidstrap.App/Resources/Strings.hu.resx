@@ -11168,4 +11168,91 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Akikkel a legtöbbet chateltél {0}-ban.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Válaszd ki az indítót</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Válaszd ki, mi nyíljon meg a Voidstrap indításakor. Bármikor átválthatsz a beállításokban.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Natív Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>A klasszikus Voidstrap ablak az oldalsávval és az összes oldallal.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Játékkliens</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Játékstílusú indító élő 3D jelenettel, az avatároddal és egy nagy Játék gombbal.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Indító stílusa</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Válaszd ki, melyik indító nyíljon meg a Voidstrap indításakor.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} játszik</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Összes ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Képkocka idő {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Játssz egy játékkal, hogy itt lásd</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Állítsuk be a játékklienst. Csak egy pillanat.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Válaszd ki a Voidstrap nyelvét.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Kapcsold ki a csúszó és elhalványuló animációkat.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Megjelenés</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Válassz témát, stílust és méretet, ami illik hozzád.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Minden kész</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Nyomd meg a Játék gombot, amikor készen állsz.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Üveg</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Tömör</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Bemutató {0}/{1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Itt válassz egy játékot, és nyomd meg a Játék gombot az indításhoz.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Minden Voidstrap oldal ezekben a lapokban található.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Itt jelenik meg a Roblox fiókod.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Nyisd meg a beállításokat, hogy bármikor indítót válts.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Inkább a natív Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Játékkliens megtartása</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Natív használata</value>
+  </data>
 </root>

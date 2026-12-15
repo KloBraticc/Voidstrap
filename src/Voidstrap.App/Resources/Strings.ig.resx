@@ -10856,4 +10856,91 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Ndị gị na ha kachasị kparịta ụka na {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Họrọ ihe mmalite gị</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Họrọ ihe na-emepe mgbe ị malitere Voidstrap. Ị nwere ike ịgbanwe oge ọ bụla na ntọala.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap nke mbụ</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Windo Voidstrap ochie nwere ogwe akụkụ na peeji niile.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Onye ahịa Egwuregwu</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Ihe mmalite dị ka egwuregwu nwere ihe ngosi 3D dị ndụ, avatar gị na bọtịnụ Kpọọ buru ibu.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Ụdị ihe mmalite</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Họrọ ihe mmalite na-emepe mgbe ị malitere Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} na-egwu</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Ha niile ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Oge foto {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Kpọọ egwuregwu ka ịhụ ya ebe a</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Ka anyị hazie Onye ahịa Egwuregwu. Ọ ga-ewe naanị obere oge.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Họrọ asụsụ Voidstrap na-eji.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Gbanyụọ ihe nkiri ịmị na ịda mbà.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Ọdịdị</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Họrọ isiokwu, ụdị na nha dabara gị.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Ihe niile adịla njikere</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Pịa Kpọọ mgbe ọ bụla ị dị njikere.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Iko</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Siri ike</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Njem {0} n'ime {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Họrọ egwuregwu ebe a ma pịa Kpọọ ka ịmalite ya.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Peeji Voidstrap niile dị na taabụ ndị a.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Akaụntụ Roblox gị na-egosi ebe a.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Mepee ntọala ka ịgbanwee ihe mmalite oge ọ bụla.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Ị họọrọ Voidstrap nke mbụ?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Debe Onye ahịa Egwuregwu</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Jiri nke mbụ</value>
+  </data>
 </root>

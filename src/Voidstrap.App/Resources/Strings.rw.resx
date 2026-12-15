@@ -10862,4 +10862,91 @@ Gufungura RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Abantu waganiriye na bo cyane muri {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Hitamo porogaramu itangiza</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Hitamo icyafunguka iyo utangije Voidstrap. Ushobora guhindura igihe icyo ari cyo cyose mu igenamiterere.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap y'umwimerere</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Idirishya rya Voidstrap risanzwe rifite umurongo wo ku ruhande n'impapuro zose.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Umukiriya w'Umukino</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Porogaramu itangiza imeze nk'umukino ifite ishusho ya 3D iriho, avatar yawe n'akabuto kanini ka Kina.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Imiterere ya porogaramu itangiza</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Hitamo porogaramu itangiza ifunguka iyo utangije Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} barakina</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Byose ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Igihe cy'ishusho {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Kina umukino kugira ngo uwubone hano</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Reka dutunganye Umukiriya w'Umukino. Bifata akanya gato gusa.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Hitamo ururimi Voidstrap ikoresha.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Zimya animasiyo zo kunyerera no kuzimangana.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Isura</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Hitamo insanganyamatsiko, imiterere n'ingano bikubereye.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Byose biteguye</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Kanda Kina igihe witeguye.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Ikirahure</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Gikomeye</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Urugendo {0} kuri {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Hitamo umukino hano maze ukande Kina kugira ngo uwutangize.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Buri paji ya Voidstrap iri muri utu dusanduku.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Konti yawe ya Roblox igaragara hano.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Fungura igenamiterere kugira ngo uhindure porogaramu itangiza igihe cyose.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Ukunda Voidstrap y'umwimerere?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Gumana Umukiriya w'Umukino</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Koresha iy'umwimerere</value>
+  </data>
 </root>

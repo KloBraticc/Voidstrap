@@ -849,22 +849,10 @@
           </ui:NavigationFluent.Template>
           <ui:NavigationBase.Items>
             <ui:NavigationItem x:Name="CoreSidebarHeader" Content="{resources:Loc Ui_Nav_Core}" IsEnabled="False" Opacity="0.6" />
-            <ui:NavigationItem Cache="True" Name="HomeNavItem" Content="{resources:Loc Ui_Nav_Home}" Icon="Home24" PageType="{x:Type pages:HomePage}" />
-            <ui:NavigationItem Cache="True" Name="IntegrationsNavItem" Content="{resources:Loc Menu_Integrations_Title}" Icon="Add12" PageType="{x:Type pages:IntegrationsPage}" />
-            <ui:NavigationItem Cache="True" Name="DeploymentNavItem" Content="{resources:Loc Common_Deployment}" Icon="PlaySettings20" PageType="{x:Type pages:BehaviourPage}" />
-            <ui:NavigationItem Cache="True" Name="AppearanceNavItem" Content="{resources:Loc Menu_Appearance_Title}" Icon="Color24" PageType="{x:Type pages:AppearancePage}" />
             <ui:NavigationSeparator x:Name="ConfigurationSidebarSeparator" />
             <ui:NavigationItem x:Name="ConfigurationSidebarHeader" Content="{resources:Loc Ui_Nav_Configuration}" IsEnabled="False" Opacity="0.6" />
-            <ui:NavigationItem Cache="True" Name="FastFlagSettingsNavItem" Content="{resources:Loc Ui_Nav_FastFlagSettings}" Icon="Settings28" Tag="FlagBadge" PageType="{x:Type pages:FastFlagsPage}" />
-            <ui:NavigationItem Cache="True" Name="FastFlagEditorNavItem" Content="{resources:Loc Ui_Nav_FastFlagEditor}" Icon="Flag28" PageType="{x:Type pages:FastFlagEditorPage}" />
-            <ui:NavigationItem Cache="True" Name="ModsNavItem" Content="{resources:Loc Menu_Mods_Title}" Icon="WrenchScrewdriver20" PageType="{x:Type pages:ModsPage}" />
           </ui:NavigationBase.Items>
           <ui:NavigationBase.Footer>
-            <ui:NavigationItem Cache="True" Name="ExtensionsNavItem" Content="{resources:Loc Ui_Nav_Extensions}" Icon="CubeAdd20" Visibility="{x:Static appUi:PlatformFeatureVisibility.WindowsAndLinuxIntegration}" PageType="{x:Type pages:ExtensionPage}" />
-            <ui:NavigationItem Cache="True" Name="ManagerNavItem" Content="{resources:Loc Ui_Nav_Manager}" Icon="ArrowDownload24" Visibility="{x:Static appUi:PlatformFeatureVisibility.WindowsIntegration}" PageType="{x:Type pages:DownloadsPage}" />
-            <ui:NavigationItem Cache="True" Name="GlobalNavItem" Content="{resources:Loc Ui_Nav_Global}" Icon="GlobeLocation20" PageType="{x:Type pages:GBSEditorPage}" />
-            <ui:NavigationItem Cache="True" Name="ShortcutsNavItem" Content="{resources:Loc Common_Shortcuts}" Icon="Apps32" PageType="{x:Type pages:ShortcutsPage}" />
-            <ui:NavigationItem Cache="True" Name="SettingsNavItem" Content="{resources:Loc Ui_Nav_Settings}" Icon="Settings28" PageType="{x:Type pages:ChannelPage}" />
             <ui:NavigationItem Name="AboutNavItem" Content="{resources:Loc Menu_About_Title}" Icon="QuestionCircle32" Command="{Binding OpenAboutCommand, Mode=OneTime}" />
           </ui:NavigationBase.Footer>
         </ui:NavigationFluent>
@@ -1352,6 +1340,27 @@
             </Grid>
           </Border>
         </Grid>
+      </Border>
+      <Border x:Name="LauncherChoicePanel" Style="{StaticResource RinDialogPanelStyle}" Width="520" KeyboardNavigation.TabNavigation="Cycle">
+        <Border.RenderTransform>
+          <ScaleTransform x:Name="LauncherChoicePanelScale" ScaleX="1" ScaleY="1" />
+        </Border.RenderTransform>
+        <StackPanel Margin="24,22,24,24">
+          <TextBlock Style="{StaticResource RinDialogTitleStyle}" Text="{resources:Loc LauncherChoice_Title}" />
+          <TextBlock Margin="0,8,0,16" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc LauncherChoice_Description}" />
+          <ui:CardAction x:Name="LauncherChoiceNative" Margin="0,0,0,8" Icon="Window24" Click="LauncherChoiceNative_Click">
+            <StackPanel>
+              <TextBlock FontSize="14" FontWeight="SemiBold" Text="{resources:Loc LauncherChoice_Native_Title}" />
+              <TextBlock Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc LauncherChoice_Native_Description}" />
+            </StackPanel>
+          </ui:CardAction>
+          <ui:CardAction x:Name="LauncherChoiceGameClient" Icon="Games24" Click="LauncherChoiceGameClient_Click">
+            <StackPanel>
+              <TextBlock FontSize="14" FontWeight="SemiBold" Text="{resources:Loc LauncherChoice_GameClient_Title}" />
+              <TextBlock Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc LauncherChoice_GameClient_Description}" />
+            </StackPanel>
+          </ui:CardAction>
+        </StackPanel>
       </Border>
       <Border x:Name="LearnMorePanel" Style="{StaticResource RinDialogPanelStyle}" Width="560">
         <Border.RenderTransform>

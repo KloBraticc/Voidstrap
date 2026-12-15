@@ -11168,4 +11168,91 @@ Dayakan RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Orang yang paling kerap anda bersembang pada {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Pilih pelancar anda</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Pilih apa yang dibuka apabila anda memulakan Voidstrap. Anda boleh bertukar pada bila-bila masa dalam tetapan.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap asal</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Tetingkap Voidstrap klasik dengan bar sisi dan semua halaman.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Klien Permainan</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Pelancar gaya permainan dengan adegan 3D langsung, avatar anda dan butang Main yang besar.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Gaya pelancar</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Pilih pelancar yang dibuka apabila anda memulakan Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} sedang bermain</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Semua ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Masa bingkai {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Main permainan untuk melihatnya di sini</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Mari sediakan Klien Permainan. Ia hanya mengambil masa seketika.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Pilih bahasa yang digunakan oleh Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Matikan animasi gelongsor dan pudar.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Rupa dan gaya</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Pilih tema, gaya dan saiz yang sesuai dengan anda.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Semuanya sedia</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Tekan Main bila-bila masa anda bersedia.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Kaca</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Pejal</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Lawatan {0} daripada {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Pilih permainan di sini dan tekan Main untuk melancarkannya.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Setiap halaman Voidstrap terdapat dalam tab ini.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Akaun Roblox anda dipaparkan di sini.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Buka tetapan untuk menukar pelancar pada bila-bila masa.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Lebih suka Voidstrap asal?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Kekalkan Klien Permainan</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Guna asal</value>
+  </data>
 </root>

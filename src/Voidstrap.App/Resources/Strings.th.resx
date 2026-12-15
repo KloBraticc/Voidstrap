@@ -11167,4 +11167,91 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>คนที่คุณแชตด้วยมากที่สุดในปี {0}</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>เลือกตัวเปิดเกมของคุณ</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>เลือกสิ่งที่จะเปิดเมื่อคุณเริ่ม Voidstrap คุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap แบบดั้งเดิม</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>หน้าต่าง Voidstrap แบบคลาสสิกพร้อมแถบด้านข้างและทุกหน้า</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>ไคลเอนต์เกม</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>ตัวเปิดเกมสไตล์เกมพร้อมฉาก 3D แบบสด อวาตาร์ของคุณ และปุ่มเล่นขนาดใหญ่</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>สไตล์ตัวเปิดเกม</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>เลือกตัวเปิดเกมที่จะเปิดเมื่อคุณเริ่ม Voidstrap</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} คนกำลังเล่น</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>ทั้งหมด ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>เวลาเฟรม {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>เล่นเกมเพื่อให้แสดงที่นี่</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>มาตั้งค่าไคลเอนต์เกมกัน ใช้เวลาเพียงครู่เดียว</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>เลือกภาษาที่ Voidstrap ใช้</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>ปิดภาพเคลื่อนไหวแบบเลื่อนและจางหาย</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>รูปลักษณ์</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>เลือกธีม สไตล์ และขนาดที่เหมาะกับคุณ</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>พร้อมแล้ว</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>กดเล่นเมื่อคุณพร้อม</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>กระจก</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>ทึบ</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>ทัวร์ {0} จาก {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>เลือกเกมที่นี่แล้วกดเล่นเพื่อเปิดเกม</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>ทุกหน้าของ Voidstrap อยู่ในแท็บเหล่านี้</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>บัญชี Roblox ของคุณแสดงที่นี่</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>เปิดการตั้งค่าเพื่อเปลี่ยนตัวเปิดเกมได้ทุกเมื่อ</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>ชอบ Voidstrap แบบดั้งเดิมมากกว่าหรือไม่</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>ใช้ไคลเอนต์เกมต่อ</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>ใช้แบบดั้งเดิม</value>
+  </data>
 </root>

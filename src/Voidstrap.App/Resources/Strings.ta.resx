@@ -10861,4 +10861,91 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>{0} இல் நீங்கள் அதிகம் அரட்டை அடித்தவர்கள்.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>உங்கள் லாஞ்சரைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Voidstrap தொடங்கும்போது எது திறக்க வேண்டும் என்று தேர்ந்தெடுக்கவும். அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம்.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>அசல் Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>பக்கப்பட்டி மற்றும் அனைத்து பக்கங்களும் கொண்ட வழக்கமான Voidstrap சாளரம்.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>கேம் கிளையன்ட்</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>நேரடி 3D காட்சி, உங்கள் அவதார் மற்றும் பெரிய விளையாடு பொத்தான் கொண்ட கேம் பாணி லாஞ்சர்.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>லாஞ்சர் பாணி</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Voidstrap தொடங்கும்போது எந்த லாஞ்சர் திறக்க வேண்டும் என்று தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} பேர் விளையாடுகிறார்கள்</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>அனைத்தும் ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>பிரேம் நேரம் {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>இங்கே பார்க்க ஒரு கேமை விளையாடுங்கள்</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>கேம் கிளையன்டை அமைப்போம். ஒரு கணம் மட்டுமே ஆகும்.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Voidstrap பயன்படுத்தும் மொழியைத் தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>நகர்வு மற்றும் மங்கல் அனிமேஷன்களை அணைக்கவும்.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>தோற்றம்</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>உங்களுக்கு ஏற்ற தீம், பாணி மற்றும் அளவைத் தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>எல்லாம் தயார்</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>தயாரானதும் விளையாடு என்பதை அழுத்தவும்.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>கண்ணாடி</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>திடம்</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>சுற்றுலா {1} இல் {0}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>இங்கே ஒரு கேமைத் தேர்ந்தெடுத்து தொடங்க விளையாடு என்பதை அழுத்தவும்.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap இன் ஒவ்வொரு பக்கமும் இந்தத் தாவல்களில் உள்ளது.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>உங்கள் Roblox கணக்கு இங்கே தெரியும்.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>எப்போது வேண்டுமானாலும் லாஞ்சரை மாற்ற அமைப்புகளைத் திறக்கவும்.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>அசல் Voidstrap பிடிக்குமா?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>கேம் கிளையன்டை வைத்திரு</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>அசலைப் பயன்படுத்து</value>
+  </data>
 </root>

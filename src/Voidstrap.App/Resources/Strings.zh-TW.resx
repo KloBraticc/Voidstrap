@@ -11169,4 +11169,91 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>{0} 年和你聊天最多的人。</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>選擇啟動器</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>選擇啟動 Voidstrap 時要開啟的畫面。你可以隨時在設定中切換。</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>原生 Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>具備側邊欄和所有頁面的經典 Voidstrap 視窗。</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>遊戲用戶端</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>遊戲風格的啟動器，擁有即時 3D 場景、你的虛擬人偶和大大的開始遊戲按鈕。</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>啟動器樣式</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>選擇啟動 Voidstrap 時要開啟哪個啟動器。</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} 人正在玩</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>全部 ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>影格時間 {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>玩過的遊戲會顯示在這裡</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>我們來設定遊戲用戶端吧，只要一下子。</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>選擇 Voidstrap 使用的語言。</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>關閉滑動和淡入淡出動畫。</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>選擇適合你的主題、樣式和大小。</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>一切就緒</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>準備好後就按下開始遊戲。</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>玻璃</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>實色</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>導覽 {0}/{1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>在這裡選擇遊戲，然後按下開始遊戲來啟動。</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap 的所有頁面都在這些分頁裡。</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>你的 Roblox 帳號會顯示在這裡。</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>開啟設定即可隨時切換啟動器。</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>比較喜歡原生 Voidstrap 嗎？</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>保留遊戲用戶端</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>使用原生</value>
+  </data>
 </root>

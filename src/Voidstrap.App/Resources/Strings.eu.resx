@@ -10861,4 +10861,91 @@ RiShade gaitu?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>{0}. urtean gehien txateatu zenuen jendea.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Aukeratu zure abiarazlea</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Aukeratu zer irekiko den Voidstrap abiaraztean. Ezarpenetan alda dezakezu edonoiz.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Jatorrizko Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Voidstrap leiho klasikoa, alboko barrarekin eta orri guztiekin.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Joko bezeroa</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Joko estiloko abiarazlea, zuzeneko 3D eszena, zure abatarra eta Jolastu botoi handi batekin.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Abiarazlearen estiloa</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Aukeratu zein abiarazle irekiko den Voidstrap abiaraztean.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} jolasten</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Guztiak ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Fotograma denbora {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Jokatu joko bat hemen ikusteko</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Konfigura dezagun joko bezeroa. Une bat besterik ez da.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Aukeratu Voidstrap erabiltzen duen hizkuntza.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Desaktibatu irristatze eta itzaltze animazioak.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Itxura</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Aukeratu zuretzako egokiak diren gaia, estiloa eta tamaina.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Dena prest</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Sakatu Jolastu prest zaudenean.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Beira</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Solidoa</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Bisita {0}/{1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Aukeratu hemen joko bat eta sakatu Jolastu abiarazteko.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap orri guztiak fitxa hauetan daude.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Zure Roblox kontua hemen agertzen da.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Ireki ezarpenak abiarazlea edonoiz aldatzeko.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Jatorrizko Voidstrap nahiago duzu?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Mantendu joko bezeroa</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Erabili jatorrizkoa</value>
+  </data>
 </root>

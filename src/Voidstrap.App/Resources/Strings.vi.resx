@@ -11167,4 +11167,91 @@ Bật RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Những người bạn trò chuyện nhiều nhất trong năm {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Chọn trình khởi chạy</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Chọn những gì mở ra khi bạn khởi động Voidstrap. Bạn có thể đổi bất cứ lúc nào trong cài đặt.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap gốc</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Cửa sổ Voidstrap cổ điển với thanh bên và mọi trang.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Trình khách trò chơi</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Trình khởi chạy kiểu trò chơi với cảnh 3D trực tiếp, hình đại diện của bạn và nút Chơi lớn.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Kiểu trình khởi chạy</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Chọn trình khởi chạy sẽ mở khi bạn khởi động Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} người đang chơi</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Tất cả ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Thời gian khung hình {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Hãy chơi một trò chơi để thấy nó ở đây</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Hãy thiết lập trình khách trò chơi. Chỉ mất một lát.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Chọn ngôn ngữ mà Voidstrap sử dụng.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Tắt hiệu ứng trượt và mờ dần.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Giao diện</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Chọn chủ đề, kiểu và kích thước phù hợp với bạn.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Mọi thứ đã sẵn sàng</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Nhấn Chơi bất cứ khi nào bạn sẵn sàng.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Kính</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Đặc</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Hướng dẫn {0}/{1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Chọn một trò chơi ở đây và nhấn Chơi để khởi chạy.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Mọi trang của Voidstrap đều nằm trong các thẻ này.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Tài khoản Roblox của bạn hiển thị ở đây.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Mở cài đặt để đổi trình khởi chạy bất cứ lúc nào.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Bạn thích Voidstrap gốc hơn?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Giữ trình khách trò chơi</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Dùng bản gốc</value>
+  </data>
 </root>

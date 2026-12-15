@@ -10861,4 +10861,91 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Τα άτομα με τα οποία συνομιλήσατε περισσότερο το {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Επιλέξτε εκκινητή</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Επιλέξτε τι ανοίγει όταν ξεκινάτε το Voidstrap. Μπορείτε να αλλάξετε οποιαδήποτε στιγμή στις ρυθμίσεις.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Εγγενές Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Το κλασικό παράθυρο του Voidstrap με την πλαϊνή μπάρα και όλες τις σελίδες.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Πρόγραμμα παιχνιδιού</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Ένας εκκινητής σε στυλ παιχνιδιού με ζωντανή 3D σκηνή, το avatar σας και ένα μεγάλο κουμπί Παίξε.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Στυλ εκκινητή</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Επιλέξτε ποιος εκκινητής ανοίγει όταν ξεκινάτε το Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} παίζουν</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Όλα ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Χρόνος καρέ {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Παίξτε ένα παιχνίδι για να το δείτε εδώ</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Ας ρυθμίσουμε το πρόγραμμα παιχνιδιού. Θα πάρει μόνο μια στιγμή.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Επιλέξτε τη γλώσσα που χρησιμοποιεί το Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Απενεργοποιήστε τα εφέ ολίσθησης και σβησίματος.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Εμφάνιση</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Επιλέξτε θέμα, στυλ και μέγεθος που σας ταιριάζουν.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Όλα έτοιμα</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Πατήστε Παίξε όποτε είστε έτοιμοι.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Γυαλί</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Συμπαγές</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Περιήγηση {0} από {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Επιλέξτε ένα παιχνίδι εδώ και πατήστε Παίξε για να το ξεκινήσετε.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Κάθε σελίδα του Voidstrap βρίσκεται σε αυτές τις καρτέλες.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Ο λογαριασμός σας στο Roblox εμφανίζεται εδώ.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Ανοίξτε τις ρυθμίσεις για να αλλάξετε εκκινητή οποιαδήποτε στιγμή.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Προτιμάτε το εγγενές Voidstrap;</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Διατήρηση προγράμματος παιχνιδιού</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Χρήση εγγενούς</value>
+  </data>
 </root>

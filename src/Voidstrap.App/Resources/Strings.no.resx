@@ -10862,4 +10862,91 @@ Aktivere RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Personene du chattet mest med i {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Velg starteren din</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Velg hva som åpnes når du starter Voidstrap. Du kan bytte når som helst i innstillingene.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Innebygd Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Det klassiske Voidstrap vinduet med sidefeltet og alle sidene.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Spillklient</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>En starter i spillstil med en levende 3D scene, avataren din og en stor Spill knapp.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Starterstil</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Velg hvilken starter som åpnes når du starter Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} spiller</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Alle ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Bildetid {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Spill et spill for å se det her</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>La oss sette opp spillklienten. Det tar bare et øyeblikk.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Velg språket Voidstrap bruker.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Slå av glide og toningsanimasjoner.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Utseende</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Velg et tema, en stil og en størrelse som passer deg.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Alt er klart</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Trykk på Spill når du er klar.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Glass</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Heldekkende</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Omvisning {0} av {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Velg et spill her og trykk på Spill for å starte det.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Alle Voidstrap sidene ligger i disse fanene.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Roblox kontoen din vises her.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Åpne innstillingene for å bytte starter når som helst.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Foretrekker du innebygd Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Behold spillklienten</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Bruk innebygd</value>
+  </data>
 </root>

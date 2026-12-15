@@ -10857,4 +10857,91 @@ Washa RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Watu uliopiga nao gumzo zaidi mwaka {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Chagua kizindua chako</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Chagua kinachofunguka unapoanzisha Voidstrap. Unaweza kubadilisha wakati wowote kwenye mipangilio.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap asili</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Dirisha la kawaida la Voidstrap lenye upau wa pembeni na kurasa zote.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Mteja wa Mchezo</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Kizindua cha mtindo wa mchezo chenye onyesho hai la 3D, avatar yako na kitufe kikubwa cha Cheza.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Mtindo wa kizindua</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Chagua kizindua kinachofunguka unapoanzisha Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} wanacheza</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Zote ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Muda wa fremu {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Cheza mchezo ili uuone hapa</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Tuweke Mteja wa Mchezo. Itachukua muda mfupi tu.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Chagua lugha ambayo Voidstrap inatumia.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Zima uhuishaji wa kuteleza na kufifia.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Mwonekano</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Chagua mandhari, mtindo na ukubwa unaokufaa.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Kila kitu kiko tayari</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Bonyeza Cheza ukiwa tayari.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Kioo</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Imara</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Ziara {0} kati ya {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Chagua mchezo hapa na ubonyeze Cheza ili kuuzindua.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Kila ukurasa wa Voidstrap uko kwenye vichupo hivi.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Akaunti yako ya Roblox inaonekana hapa.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Fungua mipangilio ili kubadilisha kizindua wakati wowote.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Unapendelea Voidstrap asili?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Baki na Mteja wa Mchezo</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Tumia asili</value>
+  </data>
 </root>

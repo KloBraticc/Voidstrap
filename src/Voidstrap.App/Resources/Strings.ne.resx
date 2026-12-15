@@ -10862,4 +10862,91 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>{0} मा तपाईंले सबैभन्दा धेरै च्याट गरेका मानिसहरू।</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>आफ्नो लन्चर छान्नुहोस्</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Voidstrap सुरु गर्दा के खुल्ने भनेर छान्नुहोस्। तपाईं सेटिङमा जुनसुकै बेला बदल्न सक्नुहुन्छ।</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>मूल Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>साइडबार र सबै पेजसहितको क्लासिक Voidstrap विन्डो।</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>गेम क्लाइन्ट</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>प्रत्यक्ष 3D दृश्य, तपाईंको अवतार र ठूलो खेल्नुहोस् बटनसहितको गेम शैलीको लन्चर।</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>लन्चर शैली</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Voidstrap सुरु गर्दा कुन लन्चर खुल्ने भनेर छान्नुहोस्।</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} खेल्दैछन्</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>सबै ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>फ्रेम समय {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>यहाँ हेर्न कुनै गेम खेल्नुहोस्</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>गेम क्लाइन्ट सेट गरौं। यसमा केवल एक क्षण लाग्छ।</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Voidstrap ले प्रयोग गर्ने भाषा छान्नुहोस्।</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>स्लाइड र फेड एनिमेसन बन्द गर्नुहोस्।</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>रूप</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>तपाईंलाई सुहाउने थिम, शैली र आकार छान्नुहोस्।</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>सबै तयार छ</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>तयार हुँदा खेल्नुहोस् थिच्नुहोस्।</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>सिसा</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>ठोस</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>भ्रमण {1} मध्ये {0}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>यहाँ गेम छानेर सुरु गर्न खेल्नुहोस् थिच्नुहोस्।</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap का सबै पेज यी ट्याबहरूमा छन्।</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>तपाईंको Roblox खाता यहाँ देखिन्छ।</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>जुनसुकै बेला लन्चर बदल्न सेटिङ खोल्नुहोस्।</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>मूल Voidstrap मन पर्छ?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>गेम क्लाइन्ट राख्नुहोस्</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>मूल प्रयोग गर्नुहोस्</value>
+  </data>
 </root>

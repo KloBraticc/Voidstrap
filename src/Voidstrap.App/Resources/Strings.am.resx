@@ -10861,4 +10861,91 @@ RiShade ይንቃ?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>በ{0} በብዛት ያወሯቸው ሰዎች።</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>አስጀማሪዎን ይምረጡ</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Voidstrap ሲጀምሩ ምን እንደሚከፈት ይምረጡ። በቅንብሮች ውስጥ በማንኛውም ጊዜ መቀየር ይችላሉ።</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>መደበኛ Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>የጎን አሞሌ እና ሁሉም ገጾች ያሉት ክላሲክ የVoidstrap መስኮት።</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>የጨዋታ ደንበኛ</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>የቀጥታ 3D ትዕይንት፣ የእርስዎ አቫታር እና ትልቅ የተጫወት አዝራር ያለው የጨዋታ ዘይቤ አስጀማሪ።</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>የአስጀማሪ ዘይቤ</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Voidstrap ሲጀምሩ የትኛው አስጀማሪ እንደሚከፈት ይምረጡ።</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} እየተጫወቱ ነው</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>ሁሉም ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>የፍሬም ጊዜ {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>እዚህ ለማየት ጨዋታ ይጫወቱ</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>የጨዋታ ደንበኛውን እናዘጋጅ። ጥቂት ጊዜ ብቻ ይወስዳል።</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Voidstrap የሚጠቀመውን ቋንቋ ይምረጡ።</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>የማንሸራተት እና የመደብዘዝ እነማዎችን ያጥፉ።</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>ገጽታ</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>የሚስማማዎትን ገጽታ፣ ዘይቤ እና መጠን ይምረጡ።</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>ሁሉም ዝግጁ ነው</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>ዝግጁ ሲሆኑ ተጫወት የሚለውን ይጫኑ።</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>መስታወት</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>ጠንካራ</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>ጉብኝት {0} ከ {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>እዚህ ጨዋታ ይምረጡ እና ለማስጀመር ተጫወት የሚለውን ይጫኑ።</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>እያንዳንዱ የVoidstrap ገጽ በእነዚህ ትሮች ውስጥ ነው።</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>የእርስዎ Roblox መለያ እዚህ ይታያል።</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>በማንኛውም ጊዜ አስጀማሪ ለመቀየር ቅንብሮችን ይክፈቱ።</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>መደበኛውን Voidstrap ይመርጣሉ?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>የጨዋታ ደንበኛውን አቆይ</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>መደበኛውን ተጠቀም</value>
+  </data>
 </root>

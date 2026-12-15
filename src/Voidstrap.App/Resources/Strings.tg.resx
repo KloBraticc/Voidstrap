@@ -10863,4 +10863,91 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Одамоне, ки шумо дар соли {0} бештар бо онҳо сӯҳбат кардед.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Оғозкунандаи худро интихоб кунед</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Интихоб кунед, ки ҳангоми оғози Voidstrap чӣ кушода шавад. Шумо метавонед дар танзимот ҳар вақт иваз кунед.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap-и аслӣ</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Равзанаи классикии Voidstrap бо панели паҳлӯ ва ҳамаи саҳифаҳо.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Мизоҷи бозӣ</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Оғозкунанда дар услуби бозӣ бо саҳнаи зиндаи 3D, аватари шумо ва тугмаи калони Бозӣ.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Услуби оғозкунанда</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Интихоб кунед, ки ҳангоми оғози Voidstrap кадом оғозкунанда кушода шавад.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} бозӣ мекунанд</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Ҳама ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Вақти кадр {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Барои дидан дар ин ҷо бозӣ кунед</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Биёед мизоҷи бозиро танзим кунем. Ин танҳо як лаҳза мегирад.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Забонеро, ки Voidstrap истифода мебарад, интихоб кунед.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Аниматсияҳои лағжиш ва хиралашавиро хомӯш кунед.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Намуди зоҳирӣ</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Мавзӯъ, услуб ва андозаи ба шумо мувофиқро интихоб кунед.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Ҳама чиз омода аст</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Вақте ки омода шудед, Бозӣ-ро пахш кунед.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Шиша</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Яклухт</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Сайр {0} аз {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Дар ин ҷо бозиро интихоб карда, барои оғоз Бозӣ-ро пахш кунед.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Ҳамаи саҳифаҳои Voidstrap дар ин ҷадвалчаҳо ҳастанд.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Ҳисоби Roblox-и шумо дар ин ҷо нишон дода мешавад.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Барои ҳар вақт иваз кардани оғозкунанда танзимотро кушоед.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Voidstrap-и аслиро бартарӣ медиҳед?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Мизоҷи бозиро нигоҳ доред</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Аслиро истифода баред</value>
+  </data>
 </root>

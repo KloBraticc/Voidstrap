@@ -10862,4 +10862,91 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Na daoine ar labhair tú leo is mó in {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Roghnaigh do lainseálaí</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Roghnaigh cad a osclaíonn nuair a thosaíonn tú Voidstrap. Is féidir leat athrú am ar bith sna socruithe.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap dúchasach</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>An fhuinneog chlasaiceach Voidstrap leis an mbarra taoibh agus gach leathanach.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Cliant Cluiche</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Lainseálaí i stíl cluiche le radharc 3D beo, d'abhatár agus cnaipe mór Imir.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Stíl an lainseálaí</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Roghnaigh cén lainseálaí a osclaíonn nuair a thosaíonn tú Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} ag imirt</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Gach ceann ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Am fráma {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Imir cluiche chun é a fheiceáil anseo</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Socraímis an Cliant Cluiche. Ní thógfaidh sé ach nóiméad.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Roghnaigh an teanga a úsáideann Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Múch beochana sleamhnaithe agus céimnithe.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Cuma</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Roghnaigh téama, stíl agus méid a oireann duit.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Tá gach rud réidh</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Brúigh Imir nuair a bheidh tú réidh.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Gloine</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Soladach</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Turas {0} as {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Roghnaigh cluiche anseo agus brúigh Imir chun é a thosú.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Tá gach leathanach Voidstrap sna cluaisíní seo.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Taispeántar do chuntas Roblox anseo.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Oscail na socruithe chun an lainseálaí a athrú am ar bith.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Arbh fhearr leat an Voidstrap dúchasach?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Coinnigh an Cliant Cluiche</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Úsáid an dúchasach</value>
+  </data>
 </root>

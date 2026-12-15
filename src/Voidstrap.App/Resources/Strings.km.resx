@@ -10862,4 +10862,91 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>មនុស្សដែលអ្នកជជែកជាមួយច្រើនបំផុតក្នុងឆ្នាំ {0}។</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>ជ្រើសរើសកម្មវិធីបើកដំណើរការរបស់អ្នក</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>ជ្រើសរើសអ្វីដែលបើកនៅពេលអ្នកចាប់ផ្ដើម Voidstrap។ អ្នកអាចប្ដូរបានគ្រប់ពេលក្នុងការកំណត់។</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap ដើម</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>បង្អួច Voidstrap បែបបុរាណដែលមានរបារចំហៀង និងទំព័រទាំងអស់។</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>កម្មវិធីលេងហ្គេម</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>កម្មវិធីបើកដំណើរការបែបហ្គេមដែលមានឈុត 3D ផ្ទាល់ អវតាររបស់អ្នក និងប៊ូតុងលេងធំមួយ។</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>រចនាប័ទ្មកម្មវិធីបើកដំណើរការ</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>ជ្រើសរើសកម្មវិធីបើកដំណើរការដែលបើកនៅពេលអ្នកចាប់ផ្ដើម Voidstrap។</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} នាក់កំពុងលេង</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>ទាំងអស់ ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>ពេលវេលាស៊ុម {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>លេងហ្គេមមួយដើម្បីមើលវានៅទីនេះ</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>តោះរៀបចំកម្មវិធីលេងហ្គេម។ វាចំណាយពេលតែបន្តិចប៉ុណ្ណោះ។</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>ជ្រើសរើសភាសាដែល Voidstrap ប្រើ។</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>បិទចលនារំកិល និងរសាត់។</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>រូបរាង</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>ជ្រើសរើសស្បែក រចនាប័ទ្ម និងទំហំដែលសមនឹងអ្នក។</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>អ្វីៗរួចរាល់ហើយ</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>ចុចលេងនៅពេលអ្នករួចរាល់។</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>កញ្ចក់</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>រឹង</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>ដំណើរណែនាំ {0} នៃ {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>ជ្រើសរើសហ្គេមនៅទីនេះ ហើយចុចលេងដើម្បីបើកវា។</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>ទំព័រ Voidstrap ទាំងអស់ស្ថិតនៅក្នុងផ្ទាំងទាំងនេះ។</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>គណនី Roblox របស់អ្នកបង្ហាញនៅទីនេះ។</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>បើកការកំណត់ដើម្បីប្ដូរកម្មវិធីបើកដំណើរការគ្រប់ពេល។</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>ចូលចិត្ត Voidstrap ដើមជាងមែនទេ?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>រក្សាកម្មវិធីលេងហ្គេម</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>ប្រើដើម</value>
+  </data>
 </root>

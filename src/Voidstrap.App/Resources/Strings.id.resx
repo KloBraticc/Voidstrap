@@ -11168,4 +11168,91 @@ Aktifkan RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Orang-orang yang paling sering Anda ajak mengobrol pada {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Pilih peluncur Anda</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Pilih apa yang terbuka saat Anda memulai Voidstrap. Anda bisa beralih kapan saja di pengaturan.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap bawaan</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Jendela Voidstrap klasik dengan bilah samping dan semua halaman.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Klien Game</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Peluncur bergaya game dengan adegan 3D langsung, avatar Anda, dan tombol Main yang besar.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Gaya peluncur</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Pilih peluncur yang terbuka saat Anda memulai Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} bermain</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Semua ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Waktu bingkai {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Mainkan game untuk melihatnya di sini</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Mari siapkan Klien Game. Hanya butuh sebentar.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Pilih bahasa yang digunakan Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Matikan animasi geser dan memudar.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Tampilan</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Pilih tema, gaya, dan ukuran yang cocok untuk Anda.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Semua siap</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Tekan Main kapan pun Anda siap.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Kaca</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Solid</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Tur {0} dari {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Pilih game di sini lalu tekan Main untuk meluncurkannya.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Setiap halaman Voidstrap ada di tab ini.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Akun Roblox Anda muncul di sini.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Buka pengaturan untuk beralih peluncur kapan saja.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Lebih suka Voidstrap bawaan?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Tetap pakai Klien Game</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Pakai bawaan</value>
+  </data>
 </root>

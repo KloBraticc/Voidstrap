@@ -10864,4 +10864,91 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>{0} онд таны хамгийн их чатласан хүмүүс.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Эхлүүлэгчээ сонгоно уу</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Voidstrap-ыг эхлүүлэхэд юу нээгдэхийг сонгоно уу. Тохиргооноос хүссэн үедээ сольж болно.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Үндсэн Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Хажуугийн самбар болон бүх хуудастай сонгодог Voidstrap цонх.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Тоглоомын клиент</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Шууд 3D дүр зураг, таны аватар болон том Тоглох товчтой тоглоомын хэв маягийн эхлүүлэгч.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Эхлүүлэгчийн загвар</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Voidstrap-ыг эхлүүлэхэд аль эхлүүлэгч нээгдэхийг сонгоно уу.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} тоглож байна</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Бүгд ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Кадрын хугацаа {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Энд харахын тулд тоглоом тоглоно уу</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Тоглоомын клиентийг тохируулъя. Хэсэгхэн хугацаа л шаардана.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Voidstrap-ын ашиглах хэлийг сонгоно уу.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Гулсах болон бүдгэрэх хөдөлгөөнийг унтраана уу.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Гадаад төрх</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Танд тохирох загвар, хэв маяг, хэмжээг сонгоно уу.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Бүх зүйл бэлэн</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Бэлэн болмогц Тоглох товчийг дарна уу.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Шил</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Цул</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Танилцуулга {0}/{1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Энд тоглоом сонгоод эхлүүлэхийн тулд Тоглох товчийг дарна уу.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap-ын бүх хуудас эдгээр табуудад байна.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Таны Roblox бүртгэл энд харагдана.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Эхлүүлэгчийг хүссэн үедээ солихын тулд тохиргоог нээнэ үү.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Үндсэн Voidstrap-ыг илүүд үзэх үү?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Тоглоомын клиентийг үлдээх</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Үндсэнийг ашиглах</value>
+  </data>
 </root>

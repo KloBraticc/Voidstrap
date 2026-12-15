@@ -10864,4 +10864,91 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>{0} жылы сіз ең көп сөйлескен адамдар.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Іске қосқышты таңдаңыз</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Voidstrap іске қосылғанда не ашылатынын таңдаңыз. Оны баптауларда кез келген уақытта ауыстыра аласыз.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Негізгі Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Бүйірлік тақтасы мен барлық беттері бар классикалық Voidstrap терезесі.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Ойын клиенті</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Тірі 3D көрінісі, сіздің аватарыңыз және үлкен Ойнау түймесі бар ойын стиліндегі іске қосқыш.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Іске қосқыш стилі</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Voidstrap іске қосылғанда қай іске қосқыш ашылатынын таңдаңыз.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} ойнап жатыр</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Барлығы ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Кадр уақыты {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Мұнда көру үшін ойын ойнаңыз</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Ойын клиентін баптайық. Бұл бір сәтті ғана алады.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Voidstrap қолданатын тілді таңдаңыз.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Сырғу және солу анимацияларын өшіріңіз.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Сыртқы түрі</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Өзіңізге сай тақырыпты, стильді және өлшемді таңдаңыз.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Бәрі дайын</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Дайын болғанда Ойнау түймесін басыңыз.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Шыны</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Тұтас</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Шолу {0}/{1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Осы жерден ойын таңдап, оны іске қосу үшін Ойнау түймесін басыңыз.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap барлық беттері осы қойындыларда.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Roblox тіркелгіңіз осы жерде көрсетіледі.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Іске қосқышты кез келген уақытта ауыстыру үшін баптауларды ашыңыз.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Негізгі Voidstrap ұнай ма?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Ойын клиентін қалдыру</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Негізгісін қолдану</value>
+  </data>
 </root>

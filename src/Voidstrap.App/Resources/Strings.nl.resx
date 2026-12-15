@@ -11168,4 +11168,91 @@ RiShade inschakelen?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>De mensen met wie je in {0} het meest hebt gechat.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Kies je launcher</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Kies wat er opent als je Voidstrap start. Je kunt altijd wisselen in de instellingen.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Native Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Het klassieke Voidstrap venster met de zijbalk en alle pagina's.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Gameclient</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Een launcher in gamestijl met een live 3D scène, je avatar en een grote Spelen knop.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Launcherstijl</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Kies welke launcher opent als je Voidstrap start.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} spelend</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Alle {0}</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Frametijd {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Speel een game om hem hier te zien</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Laten we de gameclient instellen. Het duurt maar even.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Kies de taal die Voidstrap gebruikt.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Zet schuif en vervaganimaties uit.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Uiterlijk</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Kies een thema, een stijl en een grootte die bij je passen.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Helemaal klaar</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Druk op Spelen zodra je klaar bent.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Glas</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Massief</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Rondleiding {0} van {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Kies hier een game en druk op Spelen om hem te starten.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Elke Voidstrap pagina staat in deze tabbladen.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Je Roblox account wordt hier getoond.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Open de instellingen om op elk moment van launcher te wisselen.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Liever de native Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Gameclient houden</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Native gebruiken</value>
+  </data>
 </root>

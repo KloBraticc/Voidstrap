@@ -10862,4 +10862,91 @@ RiShade فعال شي؟</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>هغه خلک چې تاسو په {0} کې ورسره تر ټولو ډیر چیټ کړی.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>خپل لانچر وټاکئ</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>وټاکئ چې د Voidstrap د پیل پر مهال څه پرانیستل شي. تاسو کولی شئ هر وخت په تنظیماتو کې بدل یې کړئ.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>اصلي Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>د Voidstrap کلاسیک کړکۍ د څنګ پټې او ټولو پاڼو سره.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>د لوبې پیرودونکی</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>د لوبې په بڼه لانچر چې ژوندۍ 3D صحنه، ستاسو اواتار او یو لوی د لوبې تڼۍ لري.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>د لانچر بڼه</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>وټاکئ چې د Voidstrap د پیل پر مهال کوم لانچر پرانیستل شي.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} لوبې کوي</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>ټول ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>د چوکاټ وخت {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>دلته د لیدو لپاره یوه لوبه وکړئ</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>راځئ د لوبې پیرودونکی برابر کړو. یوازې یوه شیبه نیسي.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>هغه ژبه وټاکئ چې Voidstrap یې کاروي.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>د ښوییدو او ورکیدو انیمیشنونه بند کړئ.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>بڼه</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>هغه تیم، بڼه او اندازه وټاکئ چې تاسو ته مناسب وي.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>هر څه چمتو دي</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>کله چې چمتو شوئ لوبه کېکاږئ.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>ښیښه</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>ټینګ</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>سفر {0} له {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>دلته یوه لوبه وټاکئ او د پیلولو لپاره لوبه کېکاږئ.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>د Voidstrap ټولې پاڼې په دې ټبونو کې دي.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>ستاسو Roblox حساب دلته ښکاري.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>د لانچر د هر وخت بدلولو لپاره تنظیمات پرانیزئ.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>اصلي Voidstrap غوره بولئ؟</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>د لوبې پیرودونکی وساتئ</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>اصلي وکاروئ</value>
+  </data>
 </root>

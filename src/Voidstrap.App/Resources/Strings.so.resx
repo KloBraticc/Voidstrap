@@ -10858,4 +10858,91 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Dadka aad sida ugu badan ula sheekaysatay sanadka {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Dooro bilaabahaaga</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Dooro waxa furma marka aad bilowdo Voidstrap. Waad beddeli kartaa wakhti kasta goobaha.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap asalka ah</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Daaqadda caadiga ah ee Voidstrap oo leh bar dhinac iyo dhammaan bogagga.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Macmiilka Ciyaarta</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Bilaabe qaab ciyaar leh oo leh muuqaal 3D toos ah, avatar-kaaga iyo badhan weyn oo Ciyaar ah.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Qaabka bilaabaha</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Dooro bilaabaha furma marka aad bilowdo Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} ayaa ciyaaraya</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Dhammaan ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Wakhtiga fareemka {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Ciyaar ciyaar si aad halkan ugu aragto</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Aan dejinno Macmiilka Ciyaarta. Waxay qaadan doontaa daqiiqad kaliya.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Dooro luqadda uu Voidstrap isticmaalo.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Dami dhaqdhaqaaqyada simbiriirixashada iyo libdhitaanka.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Muuqaalka</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Dooro mawduuc, qaab iyo cabbir kugu habboon.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Wax walba waa diyaar</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Riix Ciyaar marka aad diyaar tahay.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Muraayad</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Adag</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Socdaal {0} ee {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Halkan ka dooro ciyaar oo riix Ciyaar si aad u bilowdo.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Bog kasta oo Voidstrap ah wuxuu ku jiraa tabsyadan.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Akoonkaaga Roblox halkan ayuu ka muuqdaa.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Fur goobaha si aad u beddesho bilaabaha wakhti kasta.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Ma doorbidaysaa Voidstrap asalka ah?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Hay Macmiilka Ciyaarta</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Isticmaal asalka</value>
+  </data>
 </root>

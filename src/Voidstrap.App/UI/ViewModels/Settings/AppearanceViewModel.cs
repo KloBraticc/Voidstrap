@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -784,6 +784,20 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
                     .ToArray()
             )
                 ThemeTransition.Animate(window, window.ApplyTheme);
+        }
+    }
+
+    public IReadOnlyList<LauncherUiMode> LauncherUiModes { get; } = Enum.GetValues<LauncherUiMode>();
+
+    public LauncherUiMode LauncherUiMode
+    {
+        get => App.Settings.Prop.LauncherUiMode;
+        set
+        {
+            if (App.Settings.Prop.LauncherUiMode == value)
+                return;
+            Voidstrap.UI.LauncherUi.SwitchTo(value);
+            OnPropertyChanged(nameof(LauncherUiMode));
         }
     }
 

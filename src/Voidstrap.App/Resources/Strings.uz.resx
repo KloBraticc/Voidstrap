@@ -10863,4 +10863,91 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>{0}-yilda eng ko'p suhbatlashgan odamlaringiz.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Ishga tushirgichni tanlang</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Voidstrap ishga tushganda nima ochilishini tanlang. Sozlamalarda istalgan vaqtda almashtirishingiz mumkin.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Asl Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Yon panel va barcha sahifalar bilan klassik Voidstrap oynasi.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>O'yin mijozi</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Jonli 3D sahna, avataringiz va katta O'ynash tugmasi bilan o'yin uslubidagi ishga tushirgich.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Ishga tushirgich uslubi</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Voidstrap ishga tushganda qaysi ishga tushirgich ochilishini tanlang.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} o'ynamoqda</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Hammasi ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Kadr vaqti {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Bu yerda ko'rish uchun o'yin o'ynang</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>O'yin mijozini sozlaymiz. Bu bir lahza oladi, xolos.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Voidstrap foydalanadigan tilni tanlang.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Sirpanish va xiralashish animatsiyalarini o'chiring.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Ko'rinish</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Sizga mos mavzu, uslub va o'lchamni tanlang.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Hammasi tayyor</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Tayyor bo'lganingizda O'ynashni bosing.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Shisha</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Qattiq</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Sayohat {0}/{1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Bu yerda o'yin tanlang va ishga tushirish uchun O'ynashni bosing.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap ning har bir sahifasi shu varaqlarda.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Roblox hisobingiz shu yerda ko'rinadi.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Ishga tushirgichni istalgan vaqtda almashtirish uchun sozlamalarni oching.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Asl Voidstrap ni afzal ko'rasizmi?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>O'yin mijozini qoldirish</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Aslini ishlatish</value>
+  </data>
 </root>

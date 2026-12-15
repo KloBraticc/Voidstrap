@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -19,6 +19,57 @@ public partial class MainWindow
     private bool _tutorialTextRefreshQueued;
     private readonly TranslateTransform _tutorialHighlightOffset = new();
     private TransformGroup? _tutorialBreadcrumbTransform;
+
+    private void OfferStartupGuides()
+    {
+        const string LOG_IDENT = "MainWindow::OfferStartupGuides";
+        if (_isClosed)
+            return;
+        if (App.State.Prop.LauncherUiChoiceShown)
+        {
+            OfferBasicTutorial();
+            return;
+        }
+        if (ModalOpen)
+            return;
+        if (RootFrame.Content is not Page)
+        {
+            _tutorialOfferPending = true;
+            return;
+        }
+        _tutorialOfferPending = false;
+        App.Logger.WriteLine(LOG_IDENT, "Showing the one time launcher style choice");
+        App.State.Prop.LauncherUiChoiceShown = true;
+        App.State.SaveDeferred();
+        OpenSimpleModal(LauncherChoicePanel, LauncherChoicePanelScale);
+        LauncherChoiceNative.Focus();
+    }
+
+    private void LauncherChoiceNative_Click(object sender, RoutedEventArgs e) => CloseSimpleModal();
+
+    private void LauncherChoiceGameClient_Click(object sender, RoutedEventArgs e)
+    {
+        _launcherChoiceGameClient = true;
+        CloseSimpleModal();
+    }
+
+    private bool _launcherChoiceGameClient;
+
+    private void CompleteLauncherChoice()
+    {
+        if (_launcherChoiceGameClient)
+        {
+            _launcherChoiceGameClient = false;
+            Voidstrap.UI.LauncherUi.SwitchTo(Voidstrap.Enums.LauncherUiMode.GameClient);
+            return;
+        }
+        if (App.Settings.Prop.LauncherUiMode != Voidstrap.Enums.LauncherUiMode.Native)
+        {
+            App.Settings.Prop.LauncherUiMode = Voidstrap.Enums.LauncherUiMode.Native;
+            App.Settings.SaveDeferred();
+        }
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(OfferBasicTutorial));
+    }
 
     private void OfferBasicTutorial()
     {

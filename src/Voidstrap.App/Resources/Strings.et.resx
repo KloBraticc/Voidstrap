@@ -10861,4 +10861,91 @@ Kas lubada RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Inimesed, kellega sa {0}. aastal kõige rohkem vestlesid.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Vali käivitaja</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Vali, mis avaneb Voidstrapi käivitamisel. Saad seda igal ajal seadetes muuta.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Algne Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Klassikaline Voidstrapi aken külgriba ja kõigi lehtedega.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Mänguklient</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Mängustiilis käivitaja elava 3D stseeni, sinu avatari ja suure Mängi nupuga.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Käivitaja stiil</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Vali, milline käivitaja avaneb Voidstrapi käivitamisel.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} mängib</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Kõik ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Kaadri aeg {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Mängi mängu, et seda siin näha</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Seadistame mänguklienti. See võtab vaid hetke.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Vali keel, mida Voidstrap kasutab.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Lülita libisemise ja hajumise animatsioonid välja.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Välimus</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Vali endale sobiv teema, stiil ja suurus.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Kõik on valmis</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Vajuta Mängi, kui oled valmis.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Klaas</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Tahke</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Tutvustus {0}/{1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Vali siit mäng ja vajuta selle käivitamiseks Mängi.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Kõik Voidstrapi lehed asuvad nendel vahekaartidel.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Siin kuvatakse sinu Roblox konto.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Ava seaded, et käivitajat igal ajal vahetada.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Eelistad algset Voidstrapi?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Jäta mänguklient</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Kasuta algset</value>
+  </data>
 </root>

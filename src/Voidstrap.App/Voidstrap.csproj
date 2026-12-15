@@ -138,6 +138,7 @@
 		<Resource Include="Resources\AppImages\*.png" />
 		<EmbeddedResource Include="Resources\mappings.json" />
 		<EmbeddedResource Include="Resources\FastFlagPreview.rbxl.gz" LogicalName="Voidstrap.Resources.FastFlagPreview.rbxl.gz" />
+		<EmbeddedResource Include="Resources\GameClientMap.rbxl.gz" LogicalName="Voidstrap.Resources.GameClientMap.rbxl.gz" />
 		<EmbeddedResource Include="Resources\ModTranspiler.js" />
 		<EmbeddedResource Include="Resources\ModTypes.d.ts" />
 		<EmbeddedResource Include="Resources\ModManifest.schema.json" />
@@ -503,5 +504,13 @@
 	</Target>
 
 	<Import Project="CompressedStrings.targets" />
+
+	<ItemGroup Condition="Exists('$(MSBuildProjectDirectory)\..\..\external\VoidRender\prebuilt\win-x64\voidrender.dll')">
+		<None Include="$(MSBuildProjectDirectory)\..\..\external\VoidRender\prebuilt\win-x64\voidrender.dll" Visible="false">
+			<Link>voidrender.dll</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</None>
+	</ItemGroup>
 
 </Project>

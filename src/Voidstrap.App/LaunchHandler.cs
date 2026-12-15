@@ -399,25 +399,27 @@ public static class LaunchHandler
         if (interProcessLock.IsAcquired)
         {
             App.Logger.WriteLine("LaunchHandler::LaunchSettings", "Creating the settings window");
-            Voidstrap.UI.Elements.Settings.MainWindow window = new(SavedAccounts.IsRobloxRunning());
-            window.RequestStartupView(App.LaunchSettings.MenuFlag.Data);
-            Application? application = Application.Current;
-            Window? previousMainWindow = null;
-            bool ownsLinuxMainWindow = Voidstrap.Utility.Platform.UsesLinuxHost && application != null;
-            if (ownsLinuxMainWindow)
+            do
             {
-                previousMainWindow = application!.MainWindow;
-                application.MainWindow = window;
-            }
-            try
-            {
-                window.ShowTopLevelDialog();
-            }
-            finally
-            {
-                if (ownsLinuxMainWindow && ReferenceEquals(application!.MainWindow, window))
-                    application.MainWindow = previousMainWindow!;
-            }
+                Window window = Voidstrap.UI.LauncherUi.CreateMenuWindow();
+                Application? application = Application.Current;
+                Window? previousMainWindow = null;
+                bool ownsLinuxMainWindow = Voidstrap.Utility.Platform.UsesLinuxHost && application != null;
+                if (ownsLinuxMainWindow)
+                {
+                    previousMainWindow = application!.MainWindow;
+                    application.MainWindow = window;
+                }
+                try
+                {
+                    window.ShowTopLevelDialog();
+                }
+                finally
+                {
+                    if (ownsLinuxMainWindow && ReferenceEquals(application!.MainWindow, window))
+                        application.MainWindow = previousMainWindow!;
+                }
+            } while (Voidstrap.UI.LauncherUi.ConsumeReopenRequest());
             return;
         }
         App.Logger.WriteLine("LaunchHandler::LaunchSettings", "Found an already existing menu window");
@@ -792,7 +794,7 @@ public static class LaunchHandler
         if (!KeepSettingsOpenAfterPlayerLaunch || Application.Current is not { } application || application.Dispatcher.HasShutdownStarted)
             return false;
 
-        return application.Dispatcher.Invoke(() => application.Windows.OfType<UI.Elements.Settings.MainWindow>().Any(window => window.IsVisible));
+        return application.Dispatcher.Invoke(() => application.Windows.OfType<Window>().Any(window => Voidstrap.UI.LauncherUi.IsMenuWindow(window) && window.IsVisible));
     }
 
     private static void StartPlayerBesideSettings()
@@ -922,14 +924,14 @@ public static class LaunchHandler
         {
             foreach (Window open in application.Windows.OfType<Window>().ToArray())
             {
-                if (open is Voidstrap.UI.Elements.Settings.MainWindow settings)
+                if (Voidstrap.UI.LauncherUi.IsMenuWindow(open))
                 {
                     App.Logger.WriteLine(
                         "LaunchHandler::CloseSettingsWindows",
                         "Closing the Voidstrap window so the session runs from the tray"
                     );
-                    settings.Close();
-                    Voidstrap.UI.LinuxWindowMemory.ReleaseAfterClose(settings, compact: true);
+                    open.Close();
+                    Voidstrap.UI.LinuxWindowMemory.ReleaseAfterClose(open, compact: true);
                 }
             }
         }

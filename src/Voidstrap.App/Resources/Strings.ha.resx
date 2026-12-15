@@ -10856,4 +10856,91 @@ A kunna RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Mutanen da ka fi yin hira da su a {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Zaɓi mai ƙaddamarwarka</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Zaɓi abin da zai buɗe idan ka fara Voidstrap. Za ka iya sauyawa a kowane lokaci a cikin saituna.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap na asali</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Tagar Voidstrap ta gargajiya mai sandar gefe da duk shafuka.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Abokin Wasa</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Mai ƙaddamarwa irin na wasa mai fage na 3D kai tsaye, avatar ɗinka da babban maɓallin Kunna.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Salon mai ƙaddamarwa</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Zaɓi wane mai ƙaddamarwa zai buɗe idan ka fara Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} suna wasa</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Duka ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Lokacin firam {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Yi wasa don ganin shi a nan</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Bari mu saita Abokin Wasa. Zai ɗauki ɗan lokaci kaɗan kawai.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Zaɓi harshen da Voidstrap ke amfani da shi.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Kashe motsin zamewa da dusashewa.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Kamanni</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Zaɓi jigo, salo da girman da suka dace da kai.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Komai ya shirya</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Danna Kunna duk lokacin da ka shirya.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Gilashi</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Ƙaƙƙarfa</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Rangadi {0} cikin {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Zaɓi wasa a nan ka danna Kunna don fara shi.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Kowane shafin Voidstrap yana cikin waɗannan shafuka.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Asusunka na Roblox yana bayyana a nan.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Buɗe saituna don sauya mai ƙaddamarwa a kowane lokaci.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Ka fi son Voidstrap na asali?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Ci gaba da Abokin Wasa</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Yi amfani da na asali</value>
+  </data>
 </root>

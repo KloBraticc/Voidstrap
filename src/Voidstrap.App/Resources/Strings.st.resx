@@ -10857,4 +10857,91 @@ Bulela RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Batho bao o qoqileng le bona haholo ka {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Kgetha sethakgisi sa hao</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Kgetha hore ho bulehe eng ha o qala Voidstrap. O ka fetola neng kapa neng ho di setting.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap ya mantlha</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Fensetere ya kgale ya Voidstrap e nang le bara ya lehlakore le maqephe ohle.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Moreki wa Papadi</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Sethakgisi sa mokgwa wa papadi se nang le ponahalo e phelang ya 3D, avatar ya hao le konopo e kgolo ya Bapala.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Mokgwa wa sethakgisi</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Kgetha hore ho bulehe sethakgisi sefe ha o qala Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} ba a bapala</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Kaofela ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Nako ya foreime {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Bapala papadi ho e bona mona</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Ha re lokiseng Moreki wa Papadi. Ho tla nka motsotsoana feela.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Kgetha puo eo Voidstrap e e sebedisang.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Tima diaanimeishene tsa ho thella le ho fifala.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Ponahalo</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Kgetha sehlooho, mokgwa le boholo bo o lokelang.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Tsohle di loketse</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Tobetsa Bapala ha o se o loketse.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Kgalase</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>E tiileng</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Leeto {0} ho {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Kgetha papadi mona mme o tobetse Bapala ho e qala.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Leqephe le leng le le leng la Voidstrap le ho di tab tsena.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Akhaonte ya hao ya Roblox e hlaha mona.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Bula di setting ho fetola sethakgisi neng kapa neng.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>O rata Voidstrap ya mantlha haholwanyane?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Boloka Moreki wa Papadi</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Sebedisa ya mantlha</value>
+  </data>
 </root>

@@ -10862,4 +10862,91 @@ Omogočim RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Ljudje, s katerimi ste leta {0} največ klepetali.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Izberite zaganjalnik</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Izberite, kaj se odpre ob zagonu Voidstrap. Kadar koli lahko zamenjate v nastavitvah.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Izvorni Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Klasično okno Voidstrap s stransko vrstico in vsemi stranmi.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Igralni odjemalec</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Zaganjalnik v slogu igre z živo 3D sceno, vašim avatarjem in velikim gumbom Igraj.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Slog zaganjalnika</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Izberite, kateri zaganjalnik se odpre ob zagonu Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>Igra: {0}</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Vse ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Čas sličice {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Igrajte igro, da jo vidite tukaj</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Nastavimo igralni odjemalec. Vzelo bo le trenutek.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Izberite jezik, ki ga uporablja Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Izklopite animacije drsenja in pojemanja.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Videz</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Izberite temo, slog in velikost, ki vam ustrezajo.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Vse je pripravljeno</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Ko boste pripravljeni, pritisnite Igraj.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Steklo</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Polno</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Ogled {0} od {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Tukaj izberite igro in pritisnite Igraj, da jo zaženete.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Vse strani Voidstrap so v teh zavihkih.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Tukaj je prikazan vaš račun Roblox.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Odprite nastavitve, da kadar koli zamenjate zaganjalnik.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Vam je ljubši izvorni Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Obdrži igralni odjemalec</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Uporabi izvornega</value>
+  </data>
 </root>

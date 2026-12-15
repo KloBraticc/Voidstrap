@@ -10856,4 +10856,91 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Ireo olona tena niresahanao betsaka tamin'ny {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Safidio ny mpandefa anao</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Safidio izay misokatra rehefa manomboka Voidstrap ianao. Azonao ovaina amin'ny fotoana rehetra ao amin'ny fikirana.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap fototra</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Ny varavarankelin'ny Voidstrap mahazatra misy ny tsipika anilany sy ny pejy rehetra.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Mpanjifa Lalao</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Mpandefa toy ny lalao misy sehatra 3D mivantana, ny avatar anao ary bokotra Milalao lehibe.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Endriky ny mpandefa</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Safidio izay mpandefa misokatra rehefa manomboka Voidstrap ianao.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} milalao</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Rehetra ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Fotoanan'ny sary {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Milalaova lalao iray mba hahitana azy eto</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Andao hamboarina ny Mpanjifa Lalao. Fotoana fohy monja izany.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Safidio ny fiteny ampiasain'ny Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Vonoy ny sary mihetsika mitsoaka sy manjavona.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Endrika</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Safidio lohahevitra, endrika ary habe mifanaraka aminao.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Vonona ny zava-drehetra</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Tsindrio Milalao rehefa vonona ianao.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Fitaratra</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Mafy</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Fitsidihana {0} amin'ny {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Safidio eto ny lalao ary tsindrio Milalao hanombohana azy.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Ao amin'ireo tabilao ireo ny pejy rehetra an'ny Voidstrap.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Eto no miseho ny kaontinao Roblox.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Sokafy ny fikirana mba hanovana mpandefa amin'ny fotoana rehetra.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Aleonao ve ny Voidstrap fototra?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Tazomy ny Mpanjifa Lalao</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Ampiasao ny fototra</value>
+  </data>
 </root>

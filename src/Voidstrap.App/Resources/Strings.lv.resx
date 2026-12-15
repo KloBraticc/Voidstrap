@@ -10862,4 +10862,91 @@ Iespējot RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Cilvēki, ar kuriem {0}. gadā tērzējāt visvairāk.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Izvēlies palaidēju</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Izvēlies, kas atveras, startējot Voidstrap. Vari pārslēgt jebkurā laikā iestatījumos.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Vietējais Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Klasiskais Voidstrap logs ar sānjoslu un visām lapām.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Spēļu klients</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Spēles stila palaidējs ar dzīvu 3D ainu, tavu avataru un lielu pogu Spēlēt.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Palaidēja stils</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Izvēlies, kurš palaidējs atveras, startējot Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>Spēlē: {0}</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Visi ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Kadra laiks {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Uzspēlē spēli, lai to redzētu šeit</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Iestatīsim spēļu klientu. Tas aizņems tikai brīdi.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Izvēlies valodu, ko izmanto Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Izslēdz slīdēšanas un izbalēšanas animācijas.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Izskats</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Izvēlies tēmu, stilu un izmēru, kas tev der.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Viss gatavs</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Nospied Spēlēt, kad esi gatavs.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Stikls</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Ciets</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Apskats {0} no {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Izvēlies spēli šeit un nospied Spēlēt, lai to palaistu.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Visas Voidstrap lapas atrodas šajās cilnēs.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Šeit tiek rādīts tavs Roblox konts.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Atver iestatījumus, lai jebkurā laikā mainītu palaidēju.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Labāk patīk vietējais Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Paturēt spēļu klientu</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Lietot vietējo</value>
+  </data>
 </root>

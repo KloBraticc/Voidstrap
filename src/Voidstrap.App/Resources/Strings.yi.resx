@@ -10861,4 +10861,91 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>די מענטשן מיט וועמען איר האָט די מערסטע געשמועסט אין {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>קלייַבט אייער לאַנטשער</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>קלייַבט וואָס עפנט זיך ווען איר הייבט אָן Voidstrap. איר קענט טוישן ווען עס איז אין די סעטינגס.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>אָריגינעלער Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>דער קלאַסישער Voidstrap פענצטער מיט דער זייַט ראַנד און אַלע זייטן.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>שפּיל קליענט</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>אַ לאַנטשער אין שפּיל סטיל מיט אַ לעבעדיקער 3D סצענע, אייער אַוואַטאַר און אַ גרויסן שפּילן קנעפּל.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>לאַנטשער סטיל</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>קלייַבט וועלכער לאַנטשער עפנט זיך ווען איר הייבט אָן Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} שפּילן</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>אַלע ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>ראַם צייט {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>שפּילט אַ שפּיל כדי עס צו זען דאָ</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>לאָמיר אײַנשטעלן דעם שפּיל קליענט. עס נעמט נאָר אַ רגע.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>קלייַבט די שפּראַך וואָס Voidstrap ניצט.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>לעשט אויס גליטש און פאַרבלאַסן אַנימאַציעס.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>אויסזען</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>קלייַבט אַ טעמע, אַ סטיל און אַ גרייס וואָס פּאַסן אייך.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>אַלץ איז גרייט</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>דריקט שפּילן ווען איר זענט גרייט.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>גלאָז</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>פעסט</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>טור {0} פון {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>קלייַבט דאָ אַ שפּיל און דריקט שפּילן כדי עס אָנצוהייבן.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>יעדע Voidstrap זייַט געפינט זיך אין די טאַבס.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>אייער Roblox קאָנטע ווערט געוויזן דאָ.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>עפנט די סעטינגס כדי צו טוישן דעם לאַנטשער ווען עס איז.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>בעסער דער אָריגינעלער Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>האַלטן דעם שפּיל קליענט</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>ניצן דעם אָריגינעלן</value>
+  </data>
 </root>

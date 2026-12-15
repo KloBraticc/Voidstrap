@@ -10862,4 +10862,91 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>{0} දී ඔබ වැඩිපුරම කතාබස් කළ අය.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>ඔබේ දියත්කරණය තෝරන්න</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Voidstrap ආරම්භ කළ විට විවෘත විය යුත්තේ කුමක්දැයි තෝරන්න. සැකසීම් තුළ ඕනෑම විටෙක මාරු කළ හැක.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>මුල් Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>පැති තීරුව සහ සියලු පිටු සහිත සම්භාව්‍ය Voidstrap කවුළුව.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>ක්‍රීඩා සේවාලාභියා</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>සජීවී 3D දර්ශනයක්, ඔබේ අවතාරය සහ විශාල ක්‍රීඩා කරන්න බොත්තමක් සහිත ක්‍රීඩා විලාසයේ දියත්කරණයක්.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>දියත්කරණ විලාසය</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Voidstrap ආරම්භ කළ විට විවෘත වන දියත්කරණය තෝරන්න.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} ක්‍රීඩා කරයි</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>සියල්ල ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>රාමු කාලය {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>මෙහි දැකීමට ක්‍රීඩාවක් කරන්න</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>ක්‍රීඩා සේවාලාභියා සකසමු. එයට ගත වන්නේ මොහොතක් පමණි.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Voidstrap භාවිත කරන භාෂාව තෝරන්න.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>ලිස්සීමේ සහ මැකීමේ සජීවිකරණ අක්‍රිය කරන්න.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>පෙනුම</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>ඔබට ගැළපෙන තේමාවක්, විලාසයක් සහ ප්‍රමාණයක් තෝරන්න.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>සියල්ල සූදානම්</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>සූදානම් වූ විට ක්‍රීඩා කරන්න ඔබන්න.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>වීදුරු</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>ඝන</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>සංචාරය {1} න් {0}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>මෙහි ක්‍රීඩාවක් තෝරා ආරම්භ කිරීමට ක්‍රීඩා කරන්න ඔබන්න.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap හි සෑම පිටුවක්ම මෙම ටැබ් තුළ ඇත.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>ඔබේ Roblox ගිණුම මෙහි පෙන්වයි.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>ඕනෑම විටෙක දියත්කරණය මාරු කිරීමට සැකසීම් විවෘත කරන්න.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>මුල් Voidstrap වලට කැමතිද?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>ක්‍රීඩා සේවාලාභියා තබා ගන්න</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>මුල් එක භාවිත කරන්න</value>
+  </data>
 </root>

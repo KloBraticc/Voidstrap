@@ -10861,4 +10861,91 @@ Vols activar RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Les persones amb qui més has xatejat el {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Tria el teu llançador</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Tria què s'obre quan inicies Voidstrap. Pots canviar-ho quan vulguis a la configuració.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap natiu</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>La finestra clàssica de Voidstrap amb la barra lateral i totes les pàgines.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Client de joc</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Un llançador d'estil joc amb una escena 3D en directe, el teu avatar i un gran botó Juga.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Estil del llançador</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Tria quin llançador s'obre quan inicies Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} jugant</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Tots ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Temps de fotograma {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Juga a un joc per veure'l aquí</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Configurem el client de joc. Només trigarà un moment.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Tria l'idioma que fa servir Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Desactiva les animacions de lliscament i esvaïment.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Aspecte</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Tria un tema, un estil i una mida que et vagin bé.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Tot a punt</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Prem Juga quan estiguis a punt.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Vidre</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Sòlid</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Recorregut {0} de {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Tria aquí un joc i prem Juga per iniciar-lo.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Totes les pàgines de Voidstrap són en aquestes pestanyes.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>El teu compte de Roblox apareix aquí.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Obre la configuració per canviar de llançador quan vulguis.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Prefereixes el Voidstrap natiu?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Mantén el client de joc</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Fes servir el natiu</value>
+  </data>
 </root>

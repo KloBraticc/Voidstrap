@@ -11167,4 +11167,91 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Люди, з якими Ви найбільше спілкувалися у {0} році.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Оберіть лаунчер</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Оберіть, що відкривається під час запуску Voidstrap. Ви можете перемкнутися будь коли в налаштуваннях.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Звичайний Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Класичне вікно Voidstrap з бічною панеллю та всіма сторінками.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Ігровий клієнт</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Лаунчер в ігровому стилі з живою 3D сценою, Вашим аватаром і великою кнопкою Грати.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Стиль лаунчера</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Оберіть, який лаунчер відкривається під час запуску Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>Грають: {0}</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Усі ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Час кадру {0} мс</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Зіграйте в гру, щоб побачити її тут</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Налаштуймо ігровий клієнт. Це займе лише хвилину.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Оберіть мову, яку використовує Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Вимкніть анімації ковзання та згасання.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Зовнішній вигляд</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Оберіть тему, стиль і розмір, які Вам підходять.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Усе готово</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Натисніть Грати, коли будете готові.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Скло</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Суцільний</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Огляд {0} з {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Оберіть тут гру й натисніть Грати, щоб її запустити.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Усі сторінки Voidstrap розміщені в цих вкладках.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Тут показано Ваш обліковий запис Roblox.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Відкрийте налаштування, щоб змінити лаунчер будь коли.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Віддаєте перевагу звичайному Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Залишити ігровий клієнт</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Використати звичайний</value>
+  </data>
 </root>

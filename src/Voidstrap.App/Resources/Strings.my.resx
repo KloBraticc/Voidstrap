@@ -10861,4 +10861,91 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>{0} တွင် သင်အများဆုံး စကားပြောခဲ့သူများ။</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>သင့် launcher ကို ရွေးပါ</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Voidstrap စတင်သောအခါ ဘာဖွင့်မည်ကို ရွေးပါ။ ဆက်တင်များတွင် အချိန်မရွေး ပြောင်းနိုင်သည်။</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>မူလ Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>ဘေးဘားနှင့် စာမျက်နှာအားလုံးပါသော ဂန္ထဝင် Voidstrap ဝင်းဒိုး။</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>ဂိမ်း client</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>တိုက်ရိုက် 3D မြင်ကွင်း၊ သင့် avatar နှင့် ကြီးမားသော ကစားရန် ခလုတ်ပါသော ဂိမ်းပုံစံ launcher။</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Launcher ပုံစံ</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Voidstrap စတင်သောအခါ မည်သည့် launcher ဖွင့်မည်ကို ရွေးပါ။</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} ယောက် ကစားနေသည်</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>အားလုံး ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>ဖရိမ်အချိန် {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>ဤနေရာတွင် မြင်ရန် ဂိမ်းတစ်ခု ကစားပါ</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>ဂိမ်း client ကို သတ်မှတ်ကြရအောင်။ ခဏသာ ကြာပါမည်။</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Voidstrap အသုံးပြုသည့် ဘာသာစကားကို ရွေးပါ။</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>လျှောခြင်းနှင့် မှိန်ခြင်း animation များကို ပိတ်ပါ။</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>အသွင်အပြင်</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>သင်နှင့် ကိုက်ညီသော theme၊ ပုံစံနှင့် အရွယ်အစားကို ရွေးပါ။</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>အားလုံး အဆင်သင့်ဖြစ်ပြီ</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>အဆင်သင့်ဖြစ်သောအခါ ကစားရန် ကို နှိပ်ပါ။</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>မှန်</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>အစိုင်အခဲ</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>လမ်းညွှန် {1} ခုအနက် {0}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>ဤနေရာတွင် ဂိမ်းရွေးပြီး စတင်ရန် ကစားရန် ကို နှိပ်ပါ။</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap စာမျက်နှာတိုင်းသည် ဤ tab များတွင် ရှိသည်။</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>သင့် Roblox အကောင့်ကို ဤနေရာတွင် ပြသည်။</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Launcher ကို အချိန်မရွေး ပြောင်းရန် ဆက်တင်များကို ဖွင့်ပါ။</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>မူလ Voidstrap ကို ပိုကြိုက်ပါသလား။</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>ဂိမ်း client ကို ဆက်ထားပါ</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>မူလကို သုံးပါ</value>
+  </data>
 </root>

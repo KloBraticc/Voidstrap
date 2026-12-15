@@ -11167,4 +11167,91 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>{0} yılında en çok sohbet ettiğiniz kişiler.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Başlatıcınızı seçin</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Voidstrap başladığında neyin açılacağını seçin. Ayarlardan istediğiniz zaman değiştirebilirsiniz.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Yerel Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Kenar çubuğu ve tüm sayfalarıyla klasik Voidstrap penceresi.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Oyun İstemcisi</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Canlı bir 3D sahne, avatarınız ve büyük bir Oyna düğmesi olan oyun tarzı bir başlatıcı.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Başlatıcı stili</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Voidstrap başladığında hangi başlatıcının açılacağını seçin.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} oynuyor</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Tümü ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Kare süresi {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Burada görmek için bir oyun oynayın</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Oyun istemcisini ayarlayalım. Yalnızca bir dakika sürer.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Voidstrap'in kullandığı dili seçin.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Kaydırma ve solma animasyonlarını kapatın.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Size uygun bir tema, stil ve boyut seçin.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Her şey hazır</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Hazır olduğunuzda Oyna'ya basın.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Cam</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Düz</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Tur {0}/{1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Burada bir oyun seçin ve başlatmak için Oyna'ya basın.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Tüm Voidstrap sayfaları bu sekmelerde bulunur.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Roblox hesabınız burada görünür.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Başlatıcıyı istediğiniz zaman değiştirmek için ayarları açın.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Yerel Voidstrap'i mi tercih edersiniz?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Oyun İstemcisini koru</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Yereli kullan</value>
+  </data>
 </root>

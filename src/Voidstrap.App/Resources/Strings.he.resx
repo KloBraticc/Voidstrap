@@ -10856,4 +10856,91 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>האנשים שהכי הרבה התכתבת איתם ב-{0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>בחר משגר</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>בחר מה ייפתח כשתפעיל את Voidstrap. אפשר להחליף בכל עת בהגדרות.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap המקורי</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>חלון Voidstrap הקלאסי עם סרגל הצד וכל הדפים.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>לקוח משחק</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>משגר בסגנון משחק עם סצנת תלת ממד חיה, הדמות שלך וכפתור שחק גדול.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>סגנון המשגר</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>בחר איזה משגר ייפתח כשתפעיל את Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} משחקים</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>הכול ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>זמן פריים {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>שחק במשחק כדי לראות אותו כאן</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>בוא נגדיר את לקוח המשחק. זה ייקח רק רגע.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>בחר את השפה שבה משתמש Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>כבה אנימציות החלקה ודהייה.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>מראה ותחושה</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>בחר ערכת נושא, סגנון וגודל שמתאימים לך.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>הכול מוכן</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>לחץ על שחק כשתהיה מוכן.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>זכוכית</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>אטום</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>סיור {0} מתוך {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>בחר כאן משחק ולחץ על שחק כדי להפעיל אותו.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>כל הדפים של Voidstrap נמצאים בכרטיסיות האלה.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>חשבון Roblox שלך מוצג כאן.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>פתח את ההגדרות כדי להחליף משגר בכל עת.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>מעדיף את Voidstrap המקורי?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>השאר את לקוח המשחק</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>השתמש במקורי</value>
+  </data>
 </root>

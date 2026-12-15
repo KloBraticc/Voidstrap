@@ -10862,4 +10862,91 @@ Virkja RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Fólkið sem þú spjallaðir mest við árið {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Veldu ræsiforrit</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Veldu hvað opnast þegar þú ræsir Voidstrap. Þú getur skipt hvenær sem er í stillingum.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Innbyggt Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Klassíski Voidstrap glugginn með hliðarstikunni og öllum síðunum.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Leikjabiðlari</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Ræsiforrit í leikjastíl með lifandi 3D senu, avatarnum þínum og stórum Spila hnappi.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Stíll ræsiforrits</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Veldu hvaða ræsiforrit opnast þegar þú ræsir Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} að spila</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Allt ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Rammatími {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Spilaðu leik til að sjá hann hér</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Setjum upp leikjabiðlarann. Það tekur bara augnablik.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Veldu tungumálið sem Voidstrap notar.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Slökktu á renni og dofnunarhreyfingum.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Útlit</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Veldu þema, stíl og stærð sem henta þér.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Allt tilbúið</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Ýttu á Spila þegar þú ert tilbúinn.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Gler</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Heilt</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Kynning {0} af {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Veldu leik hér og ýttu á Spila til að ræsa hann.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Allar síður Voidstrap eru í þessum flipum.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Roblox aðgangurinn þinn birtist hér.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Opnaðu stillingar til að skipta um ræsiforrit hvenær sem er.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Viltu frekar innbyggt Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Halda leikjabiðlara</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Nota innbyggt</value>
+  </data>
 </root>

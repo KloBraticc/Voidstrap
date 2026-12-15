@@ -10862,4 +10862,91 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Մարդիկ, ում հետ ամենաշատն եք զրուցել {0} թվականին։</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Ընտրեք ձեր գործարկիչը</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Ընտրեք, թե ինչ է բացվում Voidstrap գործարկելիս։ Կարող եք ցանկացած պահի փոխել կարգավորումներում։</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Բնօրինակ Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Դասական Voidstrap պատուհանը կողային վահանակով և բոլոր էջերով։</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Խաղային հաճախորդ</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Խաղային ոճի գործարկիչ՝ կենդանի 3D տեսարանով, ձեր ավատարով և մեծ Խաղալ կոճակով։</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Գործարկիչի ոճը</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Ընտրեք, թե որ գործարկիչն է բացվում Voidstrap գործարկելիս։</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} խաղում են</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Բոլորը ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Կադրի ժամանակ {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Խաղացեք որևէ խաղ՝ այն այստեղ տեսնելու համար</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Եկեք կարգավորենք խաղային հաճախորդը։ Դա կտևի ընդամենը մի պահ։</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Ընտրեք այն լեզուն, որն օգտագործում է Voidstrap։</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Անջատեք սահելու և մարելու անիմացիաները։</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Արտաքին տեսք</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Ընտրեք ձեզ հարմար թեմա, ոճ և չափ։</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Ամեն ինչ պատրաստ է</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Սեղմեք Խաղալ, երբ պատրաստ լինեք։</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Ապակի</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Ամուր</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Շրջայց {0}՝ {1}֊ից</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Ընտրեք խաղն այստեղ և սեղմեք Խաղալ՝ այն գործարկելու համար։</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap֊ի բոլոր էջերը այս ներդիրներում են։</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Ձեր Roblox հաշիվը ցուցադրվում է այստեղ։</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Բացեք կարգավորումները՝ գործարկիչը ցանկացած պահի փոխելու համար։</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Նախընտրո՞ւմ եք բնօրինակ Voidstrap֊ը։</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Պահել խաղային հաճախորդը</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Օգտագործել բնօրինակը</value>
+  </data>
 </root>

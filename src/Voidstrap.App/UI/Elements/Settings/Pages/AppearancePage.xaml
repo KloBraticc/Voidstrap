@@ -140,6 +140,15 @@
               </ComboBox>
             </StackPanel>
           </controls:OptionControl>
+          <controls:OptionControl Header="{resources:Loc LauncherChoice_Setting_Title}" Description="{resources:Loc LauncherChoice_Setting_Description}">
+            <ComboBox Width="200" Padding="10,5" ItemsSource="{Binding LauncherUiModes, Mode=OneTime}" SelectedItem="{Binding LauncherUiMode, Mode=TwoWay}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock Text="{Binding Converter={StaticResource EnumNameConverter}}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ComboBox>
+          </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Appearance_WindowBackdrop}" Description="{resources:Loc Ui_Appearance_WindowBackdropDescription}" Visibility="{x:Static platform:PlatformFeatureVisibility.DesktopBackdrop}">
             <ComboBox Width="200" Padding="10,5" ItemsSource="{Binding BackdropOptions}" SelectedItem="{Binding SelectedBackdrop, Mode=OneWay}" SelectionChanged="BackdropComboBox_SelectionChanged">
               <ItemsControl.ItemTemplate>

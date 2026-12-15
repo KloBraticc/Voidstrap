@@ -11168,4 +11168,91 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>{0}年にいちばん多くチャットした人たち。</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>ランチャーを選択</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Voidstrap の起動時に開く画面を選んでください。設定からいつでも切り替えられます。</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>ネイティブ Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>サイドバーとすべてのページを備えた従来の Voidstrap ウィンドウです。</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>ゲームクライアント</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>ライブ 3D シーン、あなたのアバター、大きなプレイボタンを備えたゲーム風のランチャーです。</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>ランチャーのスタイル</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Voidstrap の起動時に開くランチャーを選んでください。</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} 人がプレイ中</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>すべて ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>フレーム時間 {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>ゲームをプレイするとここに表示されます</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>ゲームクライアントを設定しましょう。すぐに終わります。</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Voidstrap で使用する言語を選んでください。</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>スライドとフェードのアニメーションをオフにします。</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>お好みのテーマ、スタイル、サイズを選んでください。</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>準備が整いました</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>準備ができたらプレイを押してください。</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>ガラス</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>ソリッド</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>ツアー {0} / {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>ここでゲームを選び、プレイを押して起動します。</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap のすべてのページはこれらのタブにあります。</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>あなたの Roblox アカウントがここに表示されます。</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>設定を開くと、いつでもランチャーを切り替えられます。</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>ネイティブの Voidstrap をご希望ですか？</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>ゲームクライアントを使い続ける</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>ネイティブを使う</value>
+  </data>
 </root>

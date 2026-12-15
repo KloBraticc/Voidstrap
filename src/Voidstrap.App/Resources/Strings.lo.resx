@@ -10862,4 +10862,91 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>ຄົນທີ່ທ່ານລົມນຳຫຼາຍທີ່ສຸດໃນປີ {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>ເລືອກຕົວເປີດຂອງທ່ານ</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>ເລືອກສິ່ງທີ່ຈະເປີດເມື່ອທ່ານເລີ່ມ Voidstrap. ທ່ານສາມາດປ່ຽນໄດ້ທຸກເວລາໃນການຕັ້ງຄ່າ.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap ແບບດັ້ງເດີມ</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>ໜ້າຕ່າງ Voidstrap ແບບຄລາສສິກທີ່ມີແຖບຂ້າງ ແລະ ທຸກໜ້າ.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>ໄຄລເອັນເກມ</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>ຕົວເປີດແບບເກມທີ່ມີສາກ 3D ສົດ, ອະວາຕາຂອງທ່ານ ແລະ ປຸ່ມຫຼິ້ນຂະໜາດໃຫຍ່.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>ຮູບແບບຕົວເປີດ</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>ເລືອກຕົວເປີດທີ່ຈະເປີດເມື່ອທ່ານເລີ່ມ Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} ຄົນກຳລັງຫຼິ້ນ</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>ທັງໝົດ ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>ເວລາເຟຣມ {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>ຫຼິ້ນເກມເພື່ອເບິ່ງມັນຢູ່ທີ່ນີ້</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>ມາຕັ້ງຄ່າໄຄລເອັນເກມກັນ. ໃຊ້ເວລາພຽງຄາວດຽວ.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>ເລືອກພາສາທີ່ Voidstrap ໃຊ້.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>ປິດອະນິເມຊັນການເລື່ອນ ແລະ ການຈາງ.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>ຮູບລັກສະນະ</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>ເລືອກທີມ, ຮູບແບບ ແລະ ຂະໜາດທີ່ເໝາະກັບທ່ານ.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>ພ້ອມແລ້ວ</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>ກົດຫຼິ້ນເມື່ອທ່ານພ້ອມ.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>ແກ້ວ</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>ທຶບ</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>ການນຳທ່ຽວ {0} ຈາກ {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>ເລືອກເກມຢູ່ທີ່ນີ້ ແລ້ວກົດຫຼິ້ນເພື່ອເປີດມັນ.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>ທຸກໜ້າຂອງ Voidstrap ຢູ່ໃນແຖບເຫຼົ່ານີ້.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>ບັນຊີ Roblox ຂອງທ່ານສະແດງຢູ່ທີ່ນີ້.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>ເປີດການຕັ້ງຄ່າເພື່ອປ່ຽນຕົວເປີດໄດ້ທຸກເວລາ.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>ມັກ Voidstrap ແບບດັ້ງເດີມຫຼາຍກວ່າບໍ?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>ເກັບໄຄລເອັນເກມໄວ້</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>ໃຊ້ແບບດັ້ງເດີມ</value>
+  </data>
 </root>

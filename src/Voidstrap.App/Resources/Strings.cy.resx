@@ -10861,4 +10861,91 @@ Galluogi RiShade?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Y bobl y buoch chi'n sgwrsio fwyaf â nhw yn {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Dewis eich lansiwr</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Dewiswch beth sy'n agor pan fyddwch yn cychwyn Voidstrap. Gallwch newid unrhyw bryd yn y gosodiadau.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Voidstrap brodorol</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Ffenestr glasurol Voidstrap gyda'r bar ochr a phob tudalen.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Cleient Gêm</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Lansiwr ar ffurf gêm gyda golygfa 3D fyw, eich afatar a botwm Chwarae mawr.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Arddull y lansiwr</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Dewiswch pa lansiwr sy'n agor pan fyddwch yn cychwyn Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} yn chwarae</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Y cyfan ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Amser ffrâm {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Chwaraewch gêm i'w gweld yma</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Gadewch i ni osod y Cleient Gêm. Dim ond eiliad y bydd yn ei gymryd.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Dewiswch yr iaith y mae Voidstrap yn ei defnyddio.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Diffoddwch animeiddiadau llithro a pylu.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Golwg a naws</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Dewiswch thema, arddull a maint sy'n addas i chi.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Mae popeth yn barod</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Pwyswch Chwarae pan fyddwch yn barod.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Gwydr</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Solet</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Taith {0} o {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Dewiswch gêm yma a phwyso Chwarae i'w lansio.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Mae pob tudalen Voidstrap yn y tabiau hyn.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Mae eich cyfrif Roblox yn ymddangos yma.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Agorwch y gosodiadau i newid lansiwr unrhyw bryd.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Mae'n well gennych y Voidstrap brodorol?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Cadw'r Cleient Gêm</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Defnyddio'r brodorol</value>
+  </data>
 </root>

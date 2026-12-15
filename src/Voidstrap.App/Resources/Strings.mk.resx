@@ -10862,4 +10862,91 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>Луѓето со кои најмногу разговаравте во {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Изберете стартувач</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Изберете што се отвора кога ќе го стартувате Voidstrap. Можете да промените во секое време во поставките.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Изворен Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>Класичниот прозорец на Voidstrap со страничната лента и сите страници.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Клиент за игри</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Стартувач во стил на игра со жива 3D сцена, вашиот аватар и големо копче Играј.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Стил на стартувачот</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Изберете кој стартувач се отвора кога ќе го стартувате Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>Играат: {0}</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Сите ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Време на кадар {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Играјте игра за да ја видите тука</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Ајде да го поставиме клиентот за игри. Ќе трае само миг.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Изберете го јазикот што го користи Voidstrap.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Исклучете ги анимациите на лизгање и бледнеење.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Изглед</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Изберете тема, стил и големина што ви одговараат.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Сè е подготвено</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Притиснете Играј кога ќе бидете подготвени.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Стакло</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Полно</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Обиколка {0} од {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Изберете игра тука и притиснете Играј за да ја стартувате.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Секоја страница на Voidstrap е во овие картички.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Тука се прикажува вашата сметка на Roblox.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Отворете ги поставките за да го смените стартувачот во секое време.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Повеќе ви се допаѓа изворниот Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Задржи го клиентот за игри</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Користи изворен</value>
+  </data>
 </root>

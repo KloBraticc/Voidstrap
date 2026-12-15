@@ -10862,4 +10862,91 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>{0} ਵਿੱਚ ਤੁਸੀਂ ਜਿਨ੍ਹਾਂ ਨਾਲ ਸਭ ਤੋਂ ਵੱਧ ਗੱਲਬਾਤ ਕੀਤੀ।</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>ਆਪਣਾ ਲਾਂਚਰ ਚੁਣੋ</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>ਚੁਣੋ ਕਿ Voidstrap ਸ਼ੁਰੂ ਕਰਨ ਤੇ ਕੀ ਖੁੱਲ੍ਹੇ। ਤੁਸੀਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਕਦੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹੋ।</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>ਮੂਲ Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>ਸਾਈਡਬਾਰ ਅਤੇ ਸਾਰੇ ਪੰਨਿਆਂ ਵਾਲੀ ਕਲਾਸਿਕ Voidstrap ਵਿੰਡੋ।</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>ਗੇਮ ਕਲਾਇੰਟ</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>ਲਾਈਵ 3D ਦ੍ਰਿਸ਼, ਤੁਹਾਡੇ ਅਵਤਾਰ ਅਤੇ ਵੱਡੇ ਖੇਡੋ ਬਟਨ ਵਾਲਾ ਗੇਮ ਸ਼ੈਲੀ ਦਾ ਲਾਂਚਰ।</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>ਲਾਂਚਰ ਸ਼ੈਲੀ</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>ਚੁਣੋ ਕਿ Voidstrap ਸ਼ੁਰੂ ਕਰਨ ਤੇ ਕਿਹੜਾ ਲਾਂਚਰ ਖੁੱਲ੍ਹੇ।</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} ਖੇਡ ਰਹੇ ਹਨ</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>ਸਾਰੇ ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>ਫ੍ਰੇਮ ਸਮਾਂ {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>ਇੱਥੇ ਵੇਖਣ ਲਈ ਕੋਈ ਗੇਮ ਖੇਡੋ</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>ਆਓ ਗੇਮ ਕਲਾਇੰਟ ਸੈੱਟ ਕਰੀਏ। ਇਸ ਵਿੱਚ ਬੱਸ ਇੱਕ ਪਲ ਲੱਗੇਗਾ।</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Voidstrap ਦੁਆਰਾ ਵਰਤੀ ਜਾਂਦੀ ਭਾਸ਼ਾ ਚੁਣੋ।</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>ਸਲਾਈਡ ਅਤੇ ਫੇਡ ਐਨੀਮੇਸ਼ਨ ਬੰਦ ਕਰੋ।</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>ਦਿੱਖ</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>ਆਪਣੇ ਲਈ ਢੁਕਵਾਂ ਥੀਮ, ਸ਼ੈਲੀ ਅਤੇ ਆਕਾਰ ਚੁਣੋ।</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>ਸਭ ਤਿਆਰ ਹੈ</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>ਤਿਆਰ ਹੋਣ ਤੇ ਖੇਡੋ ਦਬਾਓ।</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>ਸ਼ੀਸ਼ਾ</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>ਠੋਸ</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>ਟੂਰ {1} ਵਿੱਚੋਂ {0}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>ਇੱਥੇ ਗੇਮ ਚੁਣੋ ਅਤੇ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਖੇਡੋ ਦਬਾਓ।</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Voidstrap ਦਾ ਹਰ ਪੰਨਾ ਇਨ੍ਹਾਂ ਟੈਬਾਂ ਵਿੱਚ ਹੈ।</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>ਤੁਹਾਡਾ Roblox ਖਾਤਾ ਇੱਥੇ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ।</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>ਕਦੇ ਵੀ ਲਾਂਚਰ ਬਦਲਣ ਲਈ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ।</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>ਮੂਲ Voidstrap ਪਸੰਦ ਹੈ?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>ਗੇਮ ਕਲਾਇੰਟ ਰੱਖੋ</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>ਮੂਲ ਵਰਤੋ</value>
+  </data>
 </root>

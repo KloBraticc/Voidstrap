@@ -10861,4 +10861,91 @@ Ekzemplo:
   <data name="Ui.Wrapped.FriendsIntroChats" xml:space="preserve">
     <value>La homoj, kun kiuj vi plej babilis en {0}.</value>
   </data>
+  <data name="LauncherChoice.Title" xml:space="preserve">
+    <value>Elektu vian lanĉilon</value>
+  </data>
+  <data name="LauncherChoice.Description" xml:space="preserve">
+    <value>Elektu, kio malfermiĝas kiam vi lanĉas Voidstrap. Vi povas ŝanĝi iam ajn en la agordoj.</value>
+  </data>
+  <data name="LauncherChoice.Native.Title" xml:space="preserve">
+    <value>Denaska Voidstrap</value>
+  </data>
+  <data name="LauncherChoice.Native.Description" xml:space="preserve">
+    <value>La klasika fenestro de Voidstrap kun la flanka breto kaj ĉiuj paĝoj.</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Title" xml:space="preserve">
+    <value>Ludkliento</value>
+  </data>
+  <data name="LauncherChoice.GameClient.Description" xml:space="preserve">
+    <value>Ludstila lanĉilo kun viva 3D sceno, via avataro kaj granda butono Ludi.</value>
+  </data>
+  <data name="LauncherChoice.Setting.Title" xml:space="preserve">
+    <value>Stilo de lanĉilo</value>
+  </data>
+  <data name="LauncherChoice.Setting.Description" xml:space="preserve">
+    <value>Elektu, kiu lanĉilo malfermiĝas kiam vi lanĉas Voidstrap.</value>
+  </data>
+  <data name="GameClient.PlayerCount" xml:space="preserve">
+    <value>{0} ludas</value>
+  </data>
+  <data name="GameClient.AllGames" xml:space="preserve">
+    <value>Ĉiuj ({0})</value>
+  </data>
+  <data name="GameClient.FrameTime" xml:space="preserve">
+    <value>Kadra tempo {0} ms</value>
+  </data>
+  <data name="GameClient.NoGame" xml:space="preserve">
+    <value>Ludu ludon por vidi ĝin ĉi tie</value>
+  </data>
+  <data name="GameClient.Onboarding.Welcome" xml:space="preserve">
+    <value>Ni agordu la ludklienton. Ĝi daŭros nur momenton.</value>
+  </data>
+  <data name="GameClient.Onboarding.Language" xml:space="preserve">
+    <value>Elektu la lingvon, kiun Voidstrap uzas.</value>
+  </data>
+  <data name="GameClient.Onboarding.Motion" xml:space="preserve">
+    <value>Malŝaltu glitajn kaj paliĝajn animaciojn.</value>
+  </data>
+  <data name="GameClient.Onboarding.LookTitle" xml:space="preserve">
+    <value>Aspekto</value>
+  </data>
+  <data name="GameClient.Onboarding.Look" xml:space="preserve">
+    <value>Elektu etoson, stilon kaj grandon, kiuj taŭgas por vi.</value>
+  </data>
+  <data name="GameClient.Onboarding.DoneTitle" xml:space="preserve">
+    <value>Ĉio pretas</value>
+  </data>
+  <data name="GameClient.Onboarding.Done" xml:space="preserve">
+    <value>Premu Ludi kiam ajn vi pretas.</value>
+  </data>
+  <data name="GameClient.Style.Glass" xml:space="preserve">
+    <value>Vitro</value>
+  </data>
+  <data name="GameClient.Style.Solid" xml:space="preserve">
+    <value>Solida</value>
+  </data>
+  <data name="GameClient.Tour.Step" xml:space="preserve">
+    <value>Gvidado {0} el {1}</value>
+  </data>
+  <data name="GameClient.Tour.Play" xml:space="preserve">
+    <value>Elektu ludon ĉi tie kaj premu Ludi por lanĉi ĝin.</value>
+  </data>
+  <data name="GameClient.Tour.Tabs" xml:space="preserve">
+    <value>Ĉiu paĝo de Voidstrap troviĝas en ĉi tiuj langetoj.</value>
+  </data>
+  <data name="GameClient.Tour.Profile" xml:space="preserve">
+    <value>Via Roblox konto aperas ĉi tie.</value>
+  </data>
+  <data name="GameClient.Tour.Settings" xml:space="preserve">
+    <value>Malfermu la agordojn por ŝanĝi lanĉilon iam ajn.</value>
+  </data>
+  <data name="GameClient.NativeHint.Title" xml:space="preserve">
+    <value>Ĉu vi preferas la denaskan Voidstrap?</value>
+  </data>
+  <data name="GameClient.NativeHint.Keep" xml:space="preserve">
+    <value>Konservi la ludklienton</value>
+  </data>
+  <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
+    <value>Uzi denaskan</value>
+  </data>
 </root>
