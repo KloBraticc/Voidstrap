@@ -11045,4 +11045,16 @@ Të aktivizohet RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Po niset {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Ndërro</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Aktuale</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Menaxhimi i llogarisë</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
 </root>

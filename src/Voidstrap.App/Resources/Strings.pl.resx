@@ -11351,4 +11351,16 @@ Włączyć RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Uruchamianie {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Przełącz</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Bieżące</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Menedżer kont</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premia</value>
+  </data>
 </root>

@@ -104,6 +104,19 @@ pub fn switch_to_native() -> bool {
     open_menu()
 }
 
+pub fn switch_account(user_id: i64) -> bool {
+    let Some(mut command) = voidstrap() else {
+        return false;
+    };
+    match command.arg("-switchaccount").arg(user_id.to_string()).arg("-menu").spawn() {
+        Ok(_) => true,
+        Err(error) => {
+            log(&format!("Switching the account failed: {error}"));
+            false
+        }
+    }
+}
+
 pub fn open_view(view: &str) -> bool {
     let Some(mut command) = voidstrap() else {
         return false;

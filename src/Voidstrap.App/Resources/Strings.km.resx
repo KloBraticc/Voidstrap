@@ -11045,4 +11045,16 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="GameClient.Launching" xml:space="preserve">
     <value>កំពុងចាប់ផ្ដើម {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>ប្តូរ</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>បច្ចុប្បន្ន</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>ការគ្រប់គ្រងគណនី</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>បុព្វលាភ</value>
+  </data>
 </root>

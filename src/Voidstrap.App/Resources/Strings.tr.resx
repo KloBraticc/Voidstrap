@@ -11350,4 +11350,16 @@ RiShade etkinleştirilsin mi?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} başlatılıyor</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Geçerli</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Hesap yöneticisi</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>prim</value>
+  </data>
 </root>

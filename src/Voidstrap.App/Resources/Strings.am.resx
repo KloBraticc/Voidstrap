@@ -11044,4 +11044,16 @@ RiShade ይንቃ?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} በመጀመር ላይ</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>ቀይር</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>የአሁኑ</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>የመለያ አስተዳደር</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>ፕሪሚየም</value>
+  </data>
 </root>

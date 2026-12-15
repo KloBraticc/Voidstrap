@@ -11045,4 +11045,16 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="GameClient.Launching" xml:space="preserve">
     <value>ກຳລັງເລີ່ມ {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>ສະຫຼັບ</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>ປະຈຸບັນ</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>ການຄຸ້ມຄອງບັນຊີ</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>ພຣີມຽມ</value>
+  </data>
 </root>

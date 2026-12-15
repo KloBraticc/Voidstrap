@@ -9156,5 +9156,9 @@ namespace Voidstrap.Resources {
         public static string GameClient_OpenNative => ResourceManager.GetString("GameClient.OpenNative", resourceCulture);
         public static string GameClient_OpenInNative => ResourceManager.GetString("GameClient.OpenInNative", resourceCulture);
         public static string GameClient_Launching => ResourceManager.GetString("GameClient.Launching", resourceCulture);
+        public static string GameClient_Account_Switch => ResourceManager.GetString("GameClient.Account.Switch", resourceCulture);
+        public static string GameClient_Account_Current => ResourceManager.GetString("GameClient.Account.Current", resourceCulture);
+        public static string GameClient_Account_Manage => ResourceManager.GetString("GameClient.Account.Manage", resourceCulture);
+        public static string GameClient_Premium => ResourceManager.GetString("GameClient.Premium", resourceCulture);
     }
 }

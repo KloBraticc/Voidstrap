@@ -11040,4 +11040,16 @@ Bulela RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>E qala {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Fetoha</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Hona joale</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Tsamaiso ea akhaonto</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
 </root>

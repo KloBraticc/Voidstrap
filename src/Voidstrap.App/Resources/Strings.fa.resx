@@ -11350,4 +11350,16 @@ RiShade فعال شود؟</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>در حال اجرای {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>تعویض</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>فعلی</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>مدیریت حساب‌ها</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>حق بیمه</value>
+  </data>
 </root>

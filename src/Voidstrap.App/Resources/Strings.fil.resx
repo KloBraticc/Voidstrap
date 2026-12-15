@@ -11349,4 +11349,16 @@ I-enable ang RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Sinisimulan ang {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Magpalit</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Kasalukuyan</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Tagapamahala ng account</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
 </root>

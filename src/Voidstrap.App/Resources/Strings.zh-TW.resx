@@ -11352,4 +11352,16 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="GameClient.Launching" xml:space="preserve">
     <value>正在啟動 {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>切換</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>目前</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>帳號管理</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>優質的</value>
+  </data>
 </root>

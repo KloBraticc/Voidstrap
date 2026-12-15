@@ -11039,4 +11039,16 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Na-amalite {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Gbanwee</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Ugbu a</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Njikwa akaụntụ</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>adịchaghị</value>
+  </data>
 </root>

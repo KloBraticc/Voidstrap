@@ -11044,4 +11044,16 @@ RiShade চালু করবেন?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} চালু হচ্ছে</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>সুইচ</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>কারেন্ট</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>অ্যাকাউন্ট ব্যবস্থাপনা</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>প্রিমিয়াম</value>
+  </data>
 </root>

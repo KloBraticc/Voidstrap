@@ -11044,4 +11044,16 @@ Whakahohe i a RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>E tīmata ana i {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Whakawhiti</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>o nāianei</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Te whakahaere kaute</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Moni</value>
+  </data>
 </root>

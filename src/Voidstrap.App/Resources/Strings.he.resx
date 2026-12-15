@@ -11039,4 +11039,16 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="GameClient.Launching" xml:space="preserve">
     <value>מפעיל את {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>החלף</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>נוֹכְחִי</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>ניהול חשבון</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>פּרֶמיָה</value>
+  </data>
 </root>

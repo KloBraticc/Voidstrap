@@ -11040,4 +11040,16 @@ Apeere:
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Ń bẹ̀rẹ̀ {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Yipada</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Lọwọlọwọ</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Isakoso iroyin</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Ere</value>
+  </data>
 </root>

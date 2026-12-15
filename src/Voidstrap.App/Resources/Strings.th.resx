@@ -11350,4 +11350,16 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="GameClient.Launching" xml:space="preserve">
     <value>กำลังเริ่ม {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>สลับ</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>ปัจจุบัน</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>ตัวจัดการบัญชี</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>พรีเมี่ยม</value>
+  </data>
 </root>

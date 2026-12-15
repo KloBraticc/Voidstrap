@@ -55,11 +55,13 @@ internal static class GameClientBridge
                     ["name"] = account.Username,
                     ["displayName"] = account.DisplayName,
                     ["headshotUrl"] = account.AvatarUrl ?? "",
+                    ["premium"] = await FetchPremiumAsync(account.UserId, token).ConfigureAwait(false),
                 };
                 VoidRenderAvatarFiles? avatar = await FetchAvatarAsync(account.UserId, token).ConfigureAwait(false);
                 if (avatar != null)
                     root["avatar"] = new JsonObject { ["objPath"] = avatar.ObjPath, ["mtlPath"] = avatar.MtlPath };
             }
+            root["accounts"] = await BuildAccountsAsync(account?.UserId ?? 0, token).ConfigureAwait(false);
             root["recentGames"] = await BuildRecentGamesAsync(token).ConfigureAwait(false);
             Directory.CreateDirectory(Paths.Cache);
             string path = FilePath;
@@ -230,6 +232,69 @@ internal static class GameClientBridge
             App.Logger.WriteLine(LOG_IDENT, "The signed in account could not be refreshed: " + ex.Message);
         }
         return SavedAccounts.Current;
+    }
+
+    private static async Task<bool> FetchPremiumAsync(long userId, CancellationToken token)
+    {
+        using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+        timeout.CancelAfter(AccountTimeout);
+        try
+        {
+            string url = "https://premiumfeatures.roblox.com/v1/users/" + userId.ToString(CultureInfo.InvariantCulture) + "/validate-membership";
+            string? body = await RobloxCookie.GetAuthenticatedStringAsync(url, timeout.Token).ConfigureAwait(false);
+            return bool.TryParse(body?.Trim(), out bool premium) && premium;
+        }
+        catch (OperationCanceledException) when (!token.IsCancellationRequested)
+        {
+            return false;
+        }
+    }
+
+    private static async Task<JsonArray> BuildAccountsAsync(long currentUserId, CancellationToken token)
+    {
+        const string LOG_IDENT = "GameClientBridge::BuildAccountsAsync";
+        JsonArray accounts = new();
+        List<SavedAccount> saved;
+        try
+        {
+            saved = await SavedAccounts.LoadAsync(token).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The saved accounts could not be read: " + ex.Message);
+            return accounts;
+        }
+        List<SavedAccount> usable = saved
+            .Where(account => account.UserId > 0 && !account.Expired)
+            .DistinctBy(account => account.UserId)
+            .OrderByDescending(account => account.UserId == currentUserId)
+            .ThenBy(account => account.Order)
+            .ToList();
+        Dictionary<long, string> headshots = new();
+        using (CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token))
+        {
+            timeout.CancelAfter(AccountTimeout);
+            try
+            {
+                headshots = await SavedAccounts.GetAvatarsAsync(usable.Select(account => account.UserId), timeout.Token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException) when (!token.IsCancellationRequested)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The account pictures took too long to load");
+            }
+        }
+        foreach (SavedAccount account in usable)
+        {
+            accounts.Add(new JsonObject
+            {
+                ["id"] = account.UserId,
+                ["name"] = account.Username,
+                ["displayName"] = string.IsNullOrWhiteSpace(account.DisplayName) ? account.Username : account.DisplayName,
+                ["headshotUrl"] = headshots.TryGetValue(account.UserId, out string? headshot) ? headshot : "",
+                ["current"] = account.UserId == currentUserId,
+            });
+        }
+        return accounts;
     }
 
     private static async Task<VoidRenderAvatarFiles?> FetchAvatarAsync(long userId, CancellationToken token)

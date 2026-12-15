@@ -11351,4 +11351,16 @@ RiShade を有効にしますか?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} を起動しています</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>切り替え</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>現在</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>アカウント管理</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>プレミアム</value>
+  </data>
 </root>

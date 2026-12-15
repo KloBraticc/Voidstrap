@@ -11045,4 +11045,16 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} ଆରମ୍ଭ ହେଉଛି</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>ସୁଇଚ୍</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>ସାମ୍ପ୍ରତିକ</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>ଖାତା ପରିଚାଳନା</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>ପ୍ରିମିୟମ୍</value>
+  </data>
 </root>

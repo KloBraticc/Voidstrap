@@ -11350,4 +11350,16 @@ Bật RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Đang khởi động {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Chuyển</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Hiện tại</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Quản lý tài khoản</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Phần thưởng</value>
+  </data>
 </root>

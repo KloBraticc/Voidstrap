@@ -136,7 +136,7 @@ struct ProfileChip;
 impl Component for ProfileChip {
     fn render(&self) -> impl IntoElement {
         let ctx = use_consume::<Ctx>();
-        let mut tab = ctx.tab;
+        let mut menu = ctx.account_menu;
         let mut hovered = use_state(|| false);
         let user = bridge::get().user.clone();
         let name = user.as_ref().map(|user| if user.display_name.is_empty() { user.name.clone() } else { user.display_name.clone() }).unwrap_or_else(|| t("GameClient.NotSignedIn"));
@@ -150,12 +150,170 @@ impl Component for ProfileChip {
             .corner_radius(19.)
             .background(if hovered() { theme::hover() } else { Color::TRANSPARENT })
             .cursor(CursorIcon::Pointer)
+            .a11y_role(AccessibilityRole::Button)
+            .a11y_alt(t("GameClient.Account"))
             .on_pointer_enter(move |_| hovered.set(true))
             .on_pointer_leave(move |_| hovered.set(false))
-            .on_press(move |_| tab.set(Tab::Settings))
+            .on_press(move |_| {
+                let open = !*menu.peek();
+                menu.set(open);
+            })
             .child(avatar(&headshot, 30.))
             .child(text(name, 13., theme::text()).font_weight(FontWeight::MEDIUM).max_width(Size::px(140.)))
     }
+}
+
+pub fn premium_pill() -> Rect {
+    rect()
+        .padding((2., 8.))
+        .corner_radius(8.)
+        .background(theme::accent().with_a(0x33))
+        .child(text(t("GameClient.Premium"), 10.5, theme::text()).font_weight(FontWeight::SEMI_BOLD))
+}
+
+fn display_name(display: &str, name: &str) -> String {
+    if display.is_empty() { name.to_string() } else { display.to_string() }
+}
+
+#[derive(PartialEq)]
+pub struct AccountMenu;
+
+impl Component for AccountMenu {
+    fn render(&self) -> impl IntoElement {
+        let ctx = use_consume::<Ctx>();
+        let mut menu = ctx.account_menu;
+        let data = bridge::get();
+        let user = data.user.clone();
+        let others: Vec<_> = data.accounts.iter().filter(|account| !account.current && Some(account.id) != user.as_ref().map(|user| user.id)).cloned().collect();
+        let header = match &user {
+            Some(user) => rect()
+                .horizontal()
+                .content(Content::Flex)
+                .spacing(12.)
+                .padding(14.)
+                .cross_align(Alignment::Center)
+                .child(avatar(&user.headshot_url, 44.))
+                .child(
+                    rect()
+                        .width(Size::flex(1.))
+                        .spacing(2.)
+                        .child(text(display_name(&user.display_name, &user.name), 15., theme::text()).font_weight(FontWeight::SEMI_BOLD))
+                        .child(text(format!("@{}", user.name), 12., theme::secondary())),
+                )
+                .maybe(user.premium, |element| element.child(premium_pill())),
+            None => rect().padding(14.).child(text(t("GameClient.NotSignedIn"), 14., theme::text())),
+        };
+        let mut list = rect().width(Size::fill()).padding((0., 6., 6., 6.)).spacing(2.);
+        for account in others {
+            list = list.child(AccountRow { id: account.id, name: display_name(&account.display_name, &account.name), handle: account.name.clone(), headshot: account.headshot_url.clone() });
+        }
+        rect()
+            .position(Position::new_absolute().top(0.).left(0.))
+            .width(Size::fill())
+            .height(Size::fill())
+            .on_press(move |_| menu.set(false))
+            .child(
+                super::widgets::card()
+                    .position(Position::new_absolute().top(theme::NAVBAR_HEIGHT as f32).right(96.))
+                    .width(Size::px(300.))
+                    .on_press(|event: Event<PressEventData>| event.stop_propagation())
+                    .child(header)
+                    .child(rect().width(Size::fill()).height(Size::px(1.)).background(theme::border()))
+                    .maybe(data.accounts.len() > 1, |element| {
+                        element
+                            .child(rect().padding((10., 14., 4., 14.)).child(text(t("GameClient.Account.Switch"), 11.5, theme::secondary())))
+                            .child(list)
+                            .child(rect().width(Size::fill()).height(Size::px(1.)).background(theme::border()))
+                    })
+                    .child(MenuLink { label: t("GameClient.Account.Manage") }),
+            )
+    }
+}
+
+#[derive(PartialEq)]
+struct AccountRow {
+    id: i64,
+    name: String,
+    handle: String,
+    headshot: String,
+}
+
+impl Component for AccountRow {
+    fn render(&self) -> impl IntoElement {
+        let mut hovered = use_state(|| false);
+        let mut busy = use_state(|| false);
+        let id = self.id;
+        rect()
+            .width(Size::fill())
+            .horizontal()
+            .content(Content::Flex)
+            .spacing(10.)
+            .padding((8., 8.))
+            .corner_radius(theme::RADIUS_SM)
+            .cross_align(Alignment::Center)
+            .background(if hovered() { theme::hover() } else { Color::TRANSPARENT })
+            .cursor(CursorIcon::Pointer)
+            .a11y_role(AccessibilityRole::Button)
+            .a11y_alt(self.name.clone())
+            .on_pointer_enter(move |_| hovered.set(true))
+            .on_pointer_leave(move |_| hovered.set(false))
+            .on_press(move |_| {
+                if *busy.peek() {
+                    return;
+                }
+                busy.set(true);
+                if actions::switch_account(id) {
+                    super::quit();
+                } else {
+                    busy.set(false);
+                }
+            })
+            .child(avatar(&self.headshot, 32.))
+            .child(
+                rect()
+                    .width(Size::flex(1.))
+                    .child(text(self.name.clone(), 13.5, theme::text()).font_weight(FontWeight::MEDIUM))
+                    .child(text(format!("@{}", self.handle), 11.5, theme::secondary())),
+            )
+    }
+}
+
+#[derive(PartialEq)]
+struct MenuLink {
+    label: String,
+}
+
+impl Component for MenuLink {
+    fn render(&self) -> impl IntoElement {
+        let mut hovered = use_state(|| false);
+        rect()
+            .width(Size::fill())
+            .padding(6.)
+            .child(
+                rect()
+                    .width(Size::fill())
+                    .horizontal()
+                    .content(Content::Flex)
+                    .padding((10., 8.))
+                    .corner_radius(theme::RADIUS_SM)
+                    .cross_align(Alignment::Center)
+                    .background(if hovered() { theme::hover() } else { Color::TRANSPARENT })
+                    .cursor(CursorIcon::Pointer)
+                    .a11y_role(AccessibilityRole::Button)
+                    .a11y_alt(self.label.clone())
+                    .on_pointer_enter(move |_| hovered.set(true))
+                    .on_pointer_leave(move |_| hovered.set(false))
+                    .on_press(|_| {
+                        actions::open_view("home");
+                    })
+                    .child(text(self.label.clone(), 13., theme::text()).width(Size::flex(1.)))
+                    .child(icon_external()),
+            )
+    }
+}
+
+fn icon_external() -> impl IntoElement {
+    super::widgets::icon(Icon::External, 14., theme::secondary())
 }
 
 pub fn avatar(url: &str, size: f32) -> Rect {

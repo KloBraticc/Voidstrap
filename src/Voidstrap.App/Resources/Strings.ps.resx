@@ -11045,4 +11045,16 @@ RiShade فعال شي؟</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} پیلیږي</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>سویچ</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>اوسنۍ</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>د حساب مدیریت</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>پریمیم</value>
+  </data>
 </root>

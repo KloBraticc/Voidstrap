@@ -11351,4 +11351,16 @@ Activezi RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Se pornește {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Schimbă</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Curent</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Manager de conturi</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
 </root>

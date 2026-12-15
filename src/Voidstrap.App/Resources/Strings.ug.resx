@@ -11044,4 +11044,16 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} قوزغىتىلىۋاتىدۇ</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>ئالماشتۇرۇش</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>نۆۋەتتىكى</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>ھېسابات باشقۇرۇش</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
 </root>

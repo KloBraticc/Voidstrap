@@ -11350,4 +11350,16 @@
   <data name="GameClient.Launching" xml:space="preserve">
     <value>جارٍ تشغيل {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>تبديل</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>الحالي</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>مدير الحسابات</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>غالي</value>
+  </data>
 </root>

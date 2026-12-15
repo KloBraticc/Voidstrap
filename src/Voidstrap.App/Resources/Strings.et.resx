@@ -11044,4 +11044,16 @@ Kas lubada RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} käivitamine</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Lüliti</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Praegune</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Konto haldamine</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
 </root>

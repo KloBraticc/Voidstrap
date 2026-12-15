@@ -11350,4 +11350,16 @@ Zapnout RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Spouštění {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Přepnout</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Aktuální</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Správce účtů</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Pojistné</value>
+  </data>
 </root>

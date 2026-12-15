@@ -11047,4 +11047,16 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} иштетилүүдө</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Которуу</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Учурдагы</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Каттоо эсебин башкаруу</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
 </root>

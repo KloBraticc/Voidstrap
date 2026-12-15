@@ -11044,4 +11044,16 @@ RiShade gaitu?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} abiarazten</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Aldatu</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Oraingoa</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Kontuen kudeaketa</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
 </root>

@@ -11045,4 +11045,16 @@ RiShade ഓണാക്കണോ?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} ആരംഭിക്കുന്നു</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>മാറുക</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>നിലവിലുള്ളത്</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>അക്കൗണ്ട് മാനേജ്മെൻ്റ്</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>പ്രീമിയം</value>
+  </data>
 </root>

@@ -11045,4 +11045,16 @@ Cumasaigh RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Ag tosú {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Athraigh</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Reatha</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Bainistíocht cuntais</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Préimh</value>
+  </data>
 </root>

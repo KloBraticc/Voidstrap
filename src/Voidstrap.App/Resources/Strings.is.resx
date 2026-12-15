@@ -11045,4 +11045,16 @@ Virkja RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Ræsi {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Skipta</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Núverandi</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Reikningsstjórnun</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
 </root>

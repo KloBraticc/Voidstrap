@@ -11044,4 +11044,16 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} הייבט זיך אָן</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>איבערבייטן</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>קראַנט</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>אַקאַונט פאַרוואַלטונג</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>פּרעמיום</value>
+  </data>
 </root>

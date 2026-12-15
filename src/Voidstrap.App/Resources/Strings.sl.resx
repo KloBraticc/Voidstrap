@@ -11045,4 +11045,16 @@ Omogočim RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Zaganjanje {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Stikalo</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Trenutno</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Vodenje računa</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
 </root>

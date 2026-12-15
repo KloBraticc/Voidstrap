@@ -1,3 +1,5 @@
+using System.Windows;
+
 namespace Voidstrap.Integrations.GameClient;
 
 internal static class GameClientLauncher
@@ -7,6 +9,36 @@ internal static class GameClientLauncher
             Path.GetDirectoryName(Environment.ProcessPath) ?? AppContext.BaseDirectory,
             OperatingSystem.IsWindows() ? App.GameClientAppName + ".exe" : App.GameClientAppName
         );
+
+    public static void ApplyRequestedAccountSwitch()
+    {
+        const string LOG_IDENT = "GameClientLauncher::ApplyRequestedAccountSwitch";
+        LaunchFlag flag = App.LaunchSettings.SwitchAccountFlag;
+        if (!flag.Active || !long.TryParse(flag.Data, NumberStyles.None, CultureInfo.InvariantCulture, out long userId) || userId <= 0)
+            return;
+        try
+        {
+            List<SavedAccount> accounts = Task.Run(() => SavedAccounts.LoadAsync()).GetAwaiter().GetResult();
+            SavedAccount? target = accounts.Find(account => account.UserId == userId && !account.Expired);
+            if (target == null)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The requested account is not saved");
+                return;
+            }
+            Task.Run(() => SavedAccounts.SwitchAsync(target)).GetAwaiter().GetResult();
+            App.Logger.WriteLine(LOG_IDENT, "Switched the Roblox account for the Game Client");
+        }
+        catch (InvalidOperationException ex)
+        {
+            App.Logger.WriteException(LOG_IDENT, ex);
+            Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Warning);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            App.Logger.WriteException(LOG_IDENT, ex);
+            Frontend.ShowMessageBox(Strings.Accounts_Status_Failed, MessageBoxImage.Warning);
+        }
+    }
 
     public static bool TryLaunch()
     {

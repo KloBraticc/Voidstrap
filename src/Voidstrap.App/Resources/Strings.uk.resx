@@ -11350,4 +11350,16 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Запуск {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Перемкнути</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Поточний</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Менеджер облікових записів</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Преміум</value>
+  </data>
 </root>

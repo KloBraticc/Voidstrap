@@ -11046,4 +11046,16 @@ RiShade фаъол карда шавад?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Оғози {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Гузариш</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>ҷорӣ</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Идоракунии ҳисоб</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Премиум</value>
+  </data>
 </root>

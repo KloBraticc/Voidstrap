@@ -11044,4 +11044,16 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} ప్రారంభమవుతోంది</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>మారండి</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>ప్రస్తుత</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>ఖాతా నిర్వహణ</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>ప్రీమియం</value>
+  </data>
 </root>

@@ -11045,4 +11045,16 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Се стартува {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Префрли</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Актуелно</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Управување со сметки</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Премиум</value>
+  </data>
 </root>

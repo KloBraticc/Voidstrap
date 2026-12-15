@@ -15,6 +15,8 @@ public class LaunchSettings
 
     public LaunchFlag WatcherFlag { get; } = new LaunchFlag("watcher");
 
+    public LaunchFlag SwitchAccountFlag { get; } = new LaunchFlag("switchaccount");
+
     public LaunchFlag BackgroundUpdaterFlag { get; } = new LaunchFlag("backgroundupdater");
 
     public LaunchFlag QuietFlag { get; } = new LaunchFlag("quiet");

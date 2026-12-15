@@ -16,6 +16,7 @@ pub struct Bridge {
     pub avatar: Option<AvatarFiles>,
     pub user: Option<UserInfo>,
     pub recent_games: Vec<RecentGame>,
+    pub accounts: Vec<AccountEntry>,
     pub settings: Vec<SettingEntry>,
     pub languages: Vec<LanguageOption>,
     pub settings_path: String,
@@ -37,6 +38,17 @@ pub struct UserInfo {
     pub name: String,
     pub display_name: String,
     pub headshot_url: String,
+    pub premium: bool,
+}
+
+#[derive(Deserialize, Default, Clone, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AccountEntry {
+    pub id: i64,
+    pub name: String,
+    pub display_name: String,
+    pub headshot_url: String,
+    pub current: bool,
 }
 
 #[derive(Deserialize, Default, Clone, PartialEq)]

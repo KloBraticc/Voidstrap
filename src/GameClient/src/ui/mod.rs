@@ -62,6 +62,7 @@ pub struct Ctx {
     pub selected: State<i64>,
     pub settings: State<HashMap<String, Value>>,
     pub cursor: State<SceneCursor>,
+    pub account_menu: State<bool>,
     pub renderer: Option<Rc<Renderer>>,
 }
 
@@ -120,6 +121,7 @@ impl App for ClientApp {
                 selected: State::create(saved.selected_place_id),
                 settings: State::create(settings),
                 cursor: State::create(SceneCursor::Default),
+                account_menu: State::create(false),
                 renderer,
             }
         });
@@ -192,6 +194,7 @@ impl App for ClientApp {
                     .maybe(tab != Tab::Play, |element| element.child(pages::PagePanel))
                     .maybe(hint && tab == Tab::Play && !onboarding && tour.is_none(), |element| element.child(cards::NativeHint))
                     .child(navbar::Navbar)
+                    .maybe(*ctx.account_menu.read() && !onboarding, |element| element.child(navbar::AccountMenu))
                     .maybe(tour.is_some() && !onboarding, |element| element.child(tour::Tour))
                     .maybe(onboarding, |element| element.child(onboarding::Onboarding)),
             )

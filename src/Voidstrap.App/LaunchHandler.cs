@@ -398,6 +398,7 @@ public static class LaunchHandler
         using InterProcessLock interProcessLock = AcquireSettingsLock();
         if (interProcessLock.IsAcquired)
         {
+            Voidstrap.Integrations.GameClient.GameClientLauncher.ApplyRequestedAccountSwitch();
             App.Logger.WriteLine("LaunchHandler::LaunchSettings", "Creating the settings window");
             do
             {

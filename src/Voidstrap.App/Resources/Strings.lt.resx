@@ -11351,4 +11351,16 @@ Pavyzdys:
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Paleidžiama {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Perjungti</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Dabartinė</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Paskyrų tvarkyklė</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
 </root>

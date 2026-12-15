@@ -11044,4 +11044,16 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Запуск {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Пераключальнік</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Ток</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Кіраванне акаўнтам</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Прэміум</value>
+  </data>
 </root>

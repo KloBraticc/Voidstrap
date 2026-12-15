@@ -11350,4 +11350,16 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="GameClient.Launching" xml:space="preserve">
     <value>正在启动 {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>切换</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>当前</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>账号管理</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>优质的</value>
+  </data>
 </root>

@@ -11351,4 +11351,16 @@ Bekapcsolod a RiShade-et?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} indítása</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Váltás</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Jelenlegi</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Fiókkezelő</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Prémium</value>
+  </data>
 </root>

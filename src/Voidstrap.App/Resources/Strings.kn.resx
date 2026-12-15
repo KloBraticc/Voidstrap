@@ -11045,4 +11045,16 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} ಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿದೆ</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>ಬದಲಿಸಿ</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>ಪ್ರಸ್ತುತ</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>ಖಾತೆ ನಿರ್ವಹಣೆ</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>ಪ್ರೀಮಿಯಂ</value>
+  </data>
 </root>

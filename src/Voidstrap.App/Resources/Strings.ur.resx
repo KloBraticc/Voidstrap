@@ -11044,4 +11044,16 @@ RiShade فعال کریں؟</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} شروع ہو رہا ہے</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>سوئچ کریں۔</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>کرنٹ</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>اکاؤنٹ مینجمنٹ</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>پریمیم</value>
+  </data>
 </root>

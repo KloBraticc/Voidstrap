@@ -11046,4 +11046,16 @@ RiShade aktiv edilsin?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>{0} başladılır</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Keçid</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Cari</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Hesabın idarə edilməsi</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
 </root>

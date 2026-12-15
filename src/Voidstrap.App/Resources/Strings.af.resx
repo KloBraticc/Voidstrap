@@ -11044,4 +11044,16 @@ Aktiveer RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Begin {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Skakel oor</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Huidige</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Rekeningbestuur</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Premie</value>
+  </data>
 </root>

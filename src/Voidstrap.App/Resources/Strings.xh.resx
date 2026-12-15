@@ -11040,4 +11040,16 @@ Vula i-RiShade?</value>
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Iqalisa {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Tshintsha</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Okwangoku</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Ulawulo lweakhawunti</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Intlawulo yanyanga le</value>
+  </data>
 </root>

@@ -11047,4 +11047,16 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="GameClient.Launching" xml:space="preserve">
     <value>Покретање {0}</value>
   </data>
+  <data name="GameClient.Account.Switch" xml:space="preserve">
+    <value>Свитцх</value>
+  </data>
+  <data name="GameClient.Account.Current" xml:space="preserve">
+    <value>Цуррент</value>
+  </data>
+  <data name="GameClient.Account.Manage" xml:space="preserve">
+    <value>Управљање налогом</value>
+  </data>
+  <data name="GameClient.Premium" xml:space="preserve">
+    <value>Премиум</value>
+  </data>
 </root>

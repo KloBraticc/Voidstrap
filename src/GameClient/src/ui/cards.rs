@@ -101,8 +101,9 @@ struct ProfileCard;
 impl Component for ProfileCard {
     fn render(&self) -> impl IntoElement {
         let ctx = use_consume::<Ctx>();
-        let mut tab = ctx.tab;
+        let mut menu = ctx.account_menu;
         let user = bridge::get().user.clone();
+        let premium = user.as_ref().is_some_and(|user| user.premium);
         let (name, handle, headshot) = match &user {
             Some(user) => (
                 if user.display_name.is_empty() { user.name.clone() } else { user.display_name.clone() },
@@ -122,7 +123,10 @@ impl Component for ProfileCard {
             .cursor(CursorIcon::Pointer)
             .on_pointer_enter(move |_| hovered.set(true))
             .on_pointer_leave(move |_| hovered.set(false))
-            .on_press(move |_| tab.set(Tab::Settings))
+            .on_press(move |_| {
+                let open = !*menu.peek();
+                menu.set(open);
+            })
             .child(avatar(&headshot, 48.))
             .child(
                 rect()
@@ -132,6 +136,7 @@ impl Component for ProfileCard {
                     .child(text(name, 15., theme::text()).font_weight(FontWeight::SEMI_BOLD))
                     .maybe(!handle.is_empty(), |element| element.child(text(handle.clone(), 12., theme::secondary()))),
             )
+            .maybe(premium, |element| element.child(super::navbar::premium_pill()))
             .child(icon(Icon::External, 14., if hovered() { theme::text() } else { theme::secondary() }))
     }
 }
