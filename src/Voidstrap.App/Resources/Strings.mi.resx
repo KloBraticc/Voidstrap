@@ -10948,4 +10948,100 @@ Whakahohe i a RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Whakamahia te taketake</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Te purei</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Whare Pukapuka</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>E hoa ma</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Tautuhinga</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Rongorongo</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Whakamōhiotanga</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Katia</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Mata Katoa</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Ngā kēmu</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Tūmau</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Tākaro</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>No tata nei</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Tīpoka</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Whakamuri</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Whai muri</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Kua oti</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>pouri</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Maama</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Āwhata</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Reo</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Motini Whakaheke</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Nau mai haere mai</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Rapu</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Karekau he hua</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Kaore i hainatia</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Pūkete</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Arā atu</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Puta i te mata katoa</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Whakatuwhera i a Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Ka tuwhera tēnei whārangi ki te matapihi Voidstrap katoa.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>E tīmata ana i {0}</value>
+  </data>
 </root>

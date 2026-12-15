@@ -11255,4 +11255,100 @@ RiShade を有効にしますか?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>ネイティブを使う</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>プレイ</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>ライブラリ</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>友達</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>ニュース</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>全画面</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>ゲーム</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>サーバー</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>プレイ</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>最近</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>スケール</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>視差効果を減らす</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>ようこそ</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>結果なし</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>サインインしていません</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>詳細設定</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>全画面表示を終了</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrap を開く</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>このページは Voidstrap のメインウィンドウで開きます。</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} を起動しています</value>
+  </data>
 </root>

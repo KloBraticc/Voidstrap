@@ -1,0 +1,199 @@
+pub mod cards;
+pub mod navbar;
+pub mod onboarding;
+pub mod pages;
+pub mod scene;
+pub mod settings_tab;
+pub mod tour;
+pub mod widgets;
+
+use crate::bridge::{self, t};
+use crate::client_state;
+use crate::render::{PointerKind, Renderer};
+use crate::theme;
+use freya::prelude::*;
+use freya::winit::window::Fullscreen;
+use serde_json::Value;
+use std::collections::HashMap;
+use std::rc::Rc;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Tab {
+    Play,
+    Library,
+    Friends,
+    Settings,
+    News,
+}
+
+impl Tab {
+    pub const ALL: [Tab; 5] = [Tab::Play, Tab::Library, Tab::Friends, Tab::Settings, Tab::News];
+
+    pub fn label(self) -> String {
+        t(match self {
+            Tab::Play => "GameClient.Tab.Play",
+            Tab::Library => "GameClient.Tab.Library",
+            Tab::Friends => "GameClient.Tab.Friends",
+            Tab::Settings => "GameClient.Tab.Settings",
+            Tab::News => "GameClient.Tab.News",
+        })
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum SceneCursor {
+    Default,
+    Grab,
+    Grabbing,
+}
+
+#[derive(Clone)]
+pub struct Ctx {
+    pub tab: State<Tab>,
+    pub fullscreen: State<bool>,
+    pub reduced_motion: State<bool>,
+    pub light: State<bool>,
+    pub solid: State<bool>,
+    pub scale: State<f32>,
+    pub onboarding: State<bool>,
+    pub tour: State<Option<usize>>,
+    pub hint: State<bool>,
+    pub servers_mode: State<bool>,
+    pub selected: State<i64>,
+    pub settings: State<HashMap<String, Value>>,
+    pub cursor: State<SceneCursor>,
+    pub renderer: Option<Rc<Renderer>>,
+}
+
+impl Ctx {
+    pub fn set_setting(&self, name: &str, value: Value) {
+        if crate::actions::set_setting(name, value.clone()) {
+            let mut settings = self.settings;
+            settings.write().insert(name.to_string(), value);
+        }
+    }
+}
+
+pub fn option_value(name: &str, index: usize) -> Option<Value> {
+    bridge::get().settings.iter().find(|entry| entry.name == name).and_then(|entry| entry.options.get(index)).map(|option| option.value.clone())
+}
+
+pub fn set_fullscreen(fullscreen: bool) {
+    Platform::get().with_window(Platform::window_id(), move |window| {
+        window.set_fullscreen(if fullscreen { Some(Fullscreen::Borderless(None)) } else { None });
+    });
+    client_state::update(|state| state.fullscreen = fullscreen);
+}
+
+pub fn quit() {
+    Platform::get().exit();
+}
+
+pub struct ClientApp;
+
+impl App for ClientApp {
+    fn render(&self) -> impl IntoElement {
+        let saved = client_state::get();
+        let ctx = use_provide_context(|| {
+            let bridge = bridge::get();
+            let settings: HashMap<String, Value> = bridge.settings.iter().map(|entry| (entry.name.clone(), entry.value.clone())).collect();
+            let reduced = settings.get("GameClientReducedMotion").and_then(Value::as_bool).unwrap_or(false);
+            let solid = settings.get("GameClientCardStyle").is_some_and(|value| Some(value) == option_value("GameClientCardStyle", 1).as_ref());
+            let scale = settings.get("GameClientScale").and_then(Value::as_f64).unwrap_or(1.0) as f32;
+            let renderer = if bridge.place_path.is_empty() {
+                None
+            } else {
+                let avatar = bridge.avatar.as_ref().filter(|avatar| !avatar.obj_path.is_empty()).map(|avatar| (avatar.obj_path.clone(), avatar.texture_path.clone()));
+                Some(Rc::new(Renderer::start(bridge.place_path.clone(), avatar)))
+            };
+            Ctx {
+                tab: State::create(Tab::Play),
+                fullscreen: State::create(saved.fullscreen),
+                reduced_motion: State::create(reduced),
+                light: State::create(saved.light_theme),
+                solid: State::create(solid),
+                scale: State::create(scale.clamp(0.8, 1.25)),
+                onboarding: State::create(!saved.onboarding_completed),
+                tour: State::create(if saved.onboarding_completed && !saved.tour_completed { Some(0) } else { None }),
+                hint: State::create(saved.onboarding_completed && saved.tour_completed && !saved.native_hint_dismissed),
+                servers_mode: State::create(saved.servers_mode),
+                selected: State::create(saved.selected_place_id),
+                settings: State::create(settings),
+                cursor: State::create(SceneCursor::Default),
+                renderer,
+            }
+        });
+        let light = *ctx.light.read();
+        let solid = *ctx.solid.read();
+        theme::set_light(light);
+        theme::set_solid(solid);
+        let scale = *ctx.scale.read();
+        use_side_effect_with_deps(&scale.to_bits(), move |bits| {
+            Platform::get().current_window().set_custom_scale_factor(f32::from_bits(*bits) as f64);
+        });
+        let tab = *ctx.tab.read();
+        let onboarding = *ctx.onboarding.read();
+        let tour = *ctx.tour.read();
+        let hint = *ctx.hint.read();
+        let cursor = *ctx.cursor.read();
+        let scene_input = tab == Tab::Play && !onboarding;
+        let renderer_down = ctx.renderer.clone();
+        let renderer_move = ctx.renderer.clone();
+        let renderer_up = ctx.renderer.clone();
+        let scale_factor = *Platform::get().current_window().scale_factor.read() as f32;
+        rect()
+            .width(Size::fill())
+            .height(Size::fill())
+            .background(theme::page())
+            .font_family(theme::FONT)
+            .color(theme::text())
+            .cursor(match cursor {
+                SceneCursor::Default => CursorIcon::Default,
+                SceneCursor::Grab => CursorIcon::Grab,
+                SceneCursor::Grabbing => CursorIcon::Grabbing,
+            })
+            .on_pointer_down(move |event: Event<PointerEventData>| {
+                if !scene_input || event.button() != Some(MouseButton::Left) {
+                    return;
+                }
+                if let Some(renderer) = &renderer_down {
+                    let point = event.global_location();
+                    renderer.pointer(PointerKind::Down, point.x as f32 * scale_factor, point.y as f32 * scale_factor);
+                }
+            })
+            .on_global_pointer_move(move |event: Event<PointerEventData>| {
+                if !scene_input {
+                    return;
+                }
+                if let Some(renderer) = &renderer_move {
+                    let point = event.global_location();
+                    if point.x >= 0. && point.y >= 0. {
+                        renderer.pointer(PointerKind::Move, point.x as f32 * scale_factor, point.y as f32 * scale_factor);
+                    }
+                }
+            })
+            .on_global_pointer_up(move |event: Event<PointerEventData>| {
+                if let Some(renderer) = &renderer_up {
+                    if renderer.shared.dragging.load(std::sync::atomic::Ordering::Relaxed) {
+                        let point = event.global_location();
+                        renderer.pointer(PointerKind::Up, point.x as f32 * scale_factor, point.y as f32 * scale_factor);
+                    }
+                }
+            })
+            .child(scene::SceneLayer)
+            .child(
+                rect()
+                    .key((light, solid))
+                    .position(Position::new_absolute().top(0.).left(0.))
+                    .width(Size::fill())
+                    .height(Size::fill())
+                    .child(scene::Glows)
+                    .maybe(tab == Tab::Play, |element| element.child(cards::PlayLayer))
+                    .maybe(tab != Tab::Play, |element| element.child(pages::PagePanel))
+                    .maybe(hint && tab == Tab::Play && !onboarding && tour.is_none(), |element| element.child(cards::NativeHint))
+                    .child(navbar::Navbar)
+                    .maybe(tour.is_some() && !onboarding, |element| element.child(tour::Tour))
+                    .maybe(onboarding, |element| element.child(onboarding::Onboarding)),
+            )
+    }
+}

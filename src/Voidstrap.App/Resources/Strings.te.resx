@@ -10948,4 +10948,100 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>అసలుది ఉపయోగించు</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>ఆడండి</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>లైబ్రరీ</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>స్నేహితులు</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>సెట్టింగ్లు</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>వార్తలు</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>నోటిఫికేషన్లు</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>మూసివేయి</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>పూర్తి స్క్రీన్</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>గేమ్‌లు</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>సర్వర్లు</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>ఆడండి</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>ఇటీవలి</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>దాటవేయి</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>వెనుకకు</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>తదుపరి</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>పూర్తయింది</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>చీకటి</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>కాంతి</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>స్కేల్</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>భాష</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>తగ్గిన చలనం</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>స్వాగతం</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>శోధించండి</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>ఫలితాలు లేవు</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>సైన్ ఇన్ చేయలేదు</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>ఖాతా</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>అధునాతనమైనది</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>పూర్తి స్క్రీన్ నుండి నిష్క్రమించండి</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrap తెరవండి</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>ఈ పేజీ పూర్తి Voidstrap విండోలో తెరుచుకుంటుంది.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} ప్రారంభమవుతోంది</value>
+  </data>
 </root>

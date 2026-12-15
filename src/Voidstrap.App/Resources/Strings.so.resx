@@ -10945,4 +10945,100 @@ Ma la shidaa RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Isticmaal asalka</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Ciyaar</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Maktabadda</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Asxaabta</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Dejinta</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Wararka</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Ogeysiisyada</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Xir</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Shaashad buuxda</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Ciyaaraha</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Adeegayaasha</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Ciyaar</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Dhawaan</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Ka bood</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Dib u noqo</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Xiga</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>La sameeyay</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Madow</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Iftiin</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Cabbir</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Luuqad</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Mooshinka la dhimay</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Soo dhawoow</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Raadi</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Wax natiijooyin ah ma jiraan</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Lama soo galin</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Xisaab</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Sareeye</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Ka bax shaashadda buuxda</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Fur Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Boggan wuxuu ka furmaa daaqadda buuxda ee Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Bilaabaya {0}</value>
+  </data>
 </root>

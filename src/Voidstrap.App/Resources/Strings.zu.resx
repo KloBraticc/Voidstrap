@@ -10942,4 +10942,100 @@ Vula i-RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Sebenzisa eyomdabu</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Dlala</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Umtapowolwazi</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Abangane</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Izilungiselelo</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Izindaba</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Izaziso</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Vala</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Iskrini esigcwele</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>I-FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Imidlalo</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Amaseva</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Dlala</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Kwakamuva</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Yeqa</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Emuva</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Olandelayo</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Kwenziwe</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Kumnyama</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Ukukhanya</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Isikali</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Ulimi</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Ukunyakaza Okuncishisiwe</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Siyakwamukela</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Sesha</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Ayikho imiphumela</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Awungenile ngemvume</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>I-akhawunti</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Okuthuthukile</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Phuma esikrinini esigcwele</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Vula i-Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Leli khasi livuleka efasiteleni eligcwele le-Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Iqala {0}</value>
+  </data>
 </root>

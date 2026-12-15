@@ -10948,4 +10948,100 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>မူလကို သုံးပါ</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>ကစားပါ။</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>စာကြည့်တိုက်</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>သူငယ်ချင်း</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>ဆက်တင်များ</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>သတင်း</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>အသိပေးချက်များ</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>ပိတ်လိုက်</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>မျက်နှာပြင်အပြည့်</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>ဂိမ်းများ</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>ဆာဗာများ</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>ကစားရန်</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>မကြာမှီ</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>ကျော်သွားပါ။</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>ကျော</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>နောက်တစ်ခု</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>ပြီးပြီ။</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>အမှောင်</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>အလင်း</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>အရွယ်အစား</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>ဘာသာစကား</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>လှုပ်ရှားမှုကို လျှော့ချသည်။</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>ကြိုဆိုပါတယ်။</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>ရှာရန်</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>ရလဒ်မရှိပါ။</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>ဝင်ရောက်မထားပါ။</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>အကောင့်</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>အဆင့်မြင့်သည်။</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>မျက်နှာပြင်အပြည့်မှ ထွက်ရန်</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrap ကို ဖွင့်ရန်</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>ဤစာမျက်နှာသည် Voidstrap ဝင်းဒိုးအပြည့်တွင် ပွင့်ပါသည်။</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} ကို စတင်နေသည်</value>
+  </data>
 </root>

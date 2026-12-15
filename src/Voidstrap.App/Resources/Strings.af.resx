@@ -10948,4 +10948,100 @@ Aktiveer RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Gebruik inheems</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Speel</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Biblioteek</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Vriende</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Instellings</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Nuus</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Kennisgewings</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Maak toe</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Volskerm</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Speletjies</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Bedieners</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Speel</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Onlangs</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Slaan oor</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Terug</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Volgende</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Donker</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Lig</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Skaal</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Verminderde beweging</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Welkom</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Soek</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Geen resultate nie</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Nie aangemeld nie</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Rekening</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Gevorderd</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Verlaat volskerm</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Maak Voidstrap oop</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Hierdie bladsy maak in die volledige Voidstrap-venster oop.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Begin {0}</value>
+  </data>
 </root>

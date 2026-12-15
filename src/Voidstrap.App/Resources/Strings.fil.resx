@@ -11253,4 +11253,100 @@ I-enable ang RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Gamitin ang native</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Maglaro</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Aklatan</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Mga kaibigan</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Mga setting</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Balita</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Mga notification</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Isara</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Fullscreen</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Mga laro</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Mga server</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Maglaro</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Kamakailan</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Laktawan</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Bumalik</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Sunod</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Tapos na</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Madilim</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Maliwanag</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Sukat</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Wika</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Bawas na galaw</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Maligayang pagdating</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Hanapin</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Walang resulta</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Hindi naka-sign in</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Lumabas sa fullscreen</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Buksan ang Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Bubukas ang pahinang ito sa buong window ng Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Sinisimulan ang {0}</value>
+  </data>
 </root>

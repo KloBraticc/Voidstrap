@@ -10949,4 +10949,100 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>ប្រើដើម</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>លេង</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>បណ្ណាល័យ</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>មិត្តភក្តិ</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>ការកំណត់</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>ព័ត៌មាន</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>ការជូនដំណឹង</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>បិទ</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>ពេញអេក្រង់</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>ហ្គេម</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>ម៉ាស៊ីនមេ</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>លេង</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>ថ្មីៗ</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>រំលង</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>ត្រឡប់មកវិញ</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>បន្ទាប់</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>រួចរាល់</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>ងងឹត</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>ពន្លឺ</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>មាត្រដ្ឋាន</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>ភាសា</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>ចលនាកាត់បន្ថយ</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>សូមស្វាគមន៍</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>ស្វែងរក</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>គ្មានលទ្ធផល</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>មិនបានចូល</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>គណនី</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>កម្រិតខ្ពស់</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>ចាកចេញពីអេក្រង់ពេញ</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>បើក Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>ទំព័រនេះបើកនៅក្នុងផ្ទាំង Voidstrap ពេញលេញ។</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>កំពុងចាប់ផ្ដើម {0}</value>
+  </data>
 </root>

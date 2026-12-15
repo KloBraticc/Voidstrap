@@ -10948,4 +10948,100 @@ Galluogi RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Defnyddio'r brodorol</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Chwarae</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Llyfrgell</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Ffrindiau</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Gosodiadau</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Newyddion</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Hysbysiadau</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Cau</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Sgrin lawn</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Gemau</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Gweinyddion</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Chwarae</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>diweddar</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Sgipio</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Yn ol</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Nesaf</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Wedi'i wneud</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Tywyll</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Ysgafn</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Graddfa</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Iaith</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Cynnig Llai</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Croeso</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Chwiliwch</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Dim canlyniadau</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Heb lofnodi i mewn</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Cyfrif</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Uwch</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Gadael sgrin lawn</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Agor Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Mae'r dudalen hon yn agor yn ffenestr lawn Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Yn cychwyn {0}</value>
+  </data>
 </root>

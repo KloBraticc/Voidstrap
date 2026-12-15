@@ -10943,4 +10943,100 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Jiri nke mbụ</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Gwuo</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Ụlọ akwụkwọ</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Enyi</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Ntọala</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Akụkọ</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Amamọkwa</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Mechie</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Ihuenyo zuru oke</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Egwuregwu</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Sava</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Kpọọ</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Na nso nso a</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Mafee</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Azu</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Osote</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Emechaala</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Ọchịchịrị</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Ìhè</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Nha</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Asụsụ</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Mbelata Mgbanwe</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Nnọọ</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Chọọ</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Enweghị nsonaazụ ọ bụla</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Ebanyeghị</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Akaụntụ</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Nke dị elu</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Pụọ na ihuenyo zuru oke</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Mepee Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Ibe a na-emepe na windo Voidstrap zuru oke.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Na-amalite {0}</value>
+  </data>
 </root>

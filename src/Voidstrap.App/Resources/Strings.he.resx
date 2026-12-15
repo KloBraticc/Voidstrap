@@ -10943,4 +10943,100 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>השתמש במקורי</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>לְשַׂחֵק</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>סִפְרִיָה</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>חברים</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>הגדרות</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>חֲדָשׁוֹת</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>התראות</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>לִסְגוֹר</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>מסך מלא</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>משחקים</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>שרתים</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>שחק</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>לאחרונה</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>לְדַלֵג</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>בְּחֲזָרָה</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>הַבָּא</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>נַעֲשָׂה</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>כֵּהֶה</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>אוֹר</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>קנה מידה</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>שָׂפָה</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>תנועה מופחתת</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>קַבָּלַת פָּנִים</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>לְחַפֵּשׂ</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>אין תוצאות</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>לא מחובר</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>חֶשְׁבּוֹן</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>מִתקַדֵם</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>יציאה ממסך מלא</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>פתיחת Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>דף זה נפתח בחלון Voidstrap המלא.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>מפעיל את {0}</value>
+  </data>
 </root>

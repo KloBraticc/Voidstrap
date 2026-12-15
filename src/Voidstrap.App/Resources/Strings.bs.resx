@@ -10948,4 +10948,100 @@ Omogućiti RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Koristi izvorni</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Igraj</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Biblioteka</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Prijatelji</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Postavke</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Vijesti</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Obavještenja</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Cijeli ekran</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Igre</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Serveri</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Igraj</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Nedavno</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Nazad</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Sledeći</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Gotovo</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Veličina</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Smanjeno kretanje</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Dobrodošli</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Traži</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Nema rezultata</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Niste prijavljeni</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Račun</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Napredno</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Izađi iz cijelog ekrana</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Otvori Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Ova stranica se otvara u punom Voidstrap prozoru.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Pokretanje {0}</value>
+  </data>
 </root>

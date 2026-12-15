@@ -10949,4 +10949,100 @@ RiShade ഓണാക്കണോ?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>നേറ്റീവ് ഉപയോഗിക്കുക</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>കളിക്കുക</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>ലൈബ്രറി</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>സുഹൃത്തുക്കൾ</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>ക്രമീകരണങ്ങൾ</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>വാർത്ത</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>അറിയിപ്പുകൾ</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>അടയ്ക്കുക</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>പൂർണ്ണ സ്ക്രീൻ</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>ഗെയിമുകൾ</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>സെർവറുകൾ</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>കളിക്കുക</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>അടുത്തിടെ</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>ഒഴിവാക്കുക</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>തിരികെ</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>അടുത്തത്</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>ചെയ്തു</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>ഇരുട്ട്</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>വെളിച്ചം</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>സ്കെയിൽ</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>ഭാഷ</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>കുറഞ്ഞ ചലനം</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>സ്വാഗതം</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>തിരയുക</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>ഫലങ്ങളൊന്നുമില്ല</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>സൈൻ ഇൻ ചെയ്തിട്ടില്ല</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>അക്കൗണ്ട്</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>വിപുലമായ</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>പൂർണ്ണ സ്ക്രീനിൽ നിന്ന് പുറത്തുകടക്കുക</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrap തുറക്കുക</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>ഈ പേജ് പൂർണ്ണ Voidstrap വിൻഡോയിൽ തുറക്കുന്നു.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} ആരംഭിക്കുന്നു</value>
+  </data>
 </root>

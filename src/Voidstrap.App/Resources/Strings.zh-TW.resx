@@ -11256,4 +11256,100 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>使用原生</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>開始遊玩</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>收藏庫</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>朋友們</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>新聞</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>全螢幕</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>遊戲</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>伺服器</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>開始遊戲</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>最近</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>略過</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>下一個</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>深暗</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>明亮</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>縮放</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>減少動態效果</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>歡迎</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>搜尋</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>沒有結果</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>尚未登入</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>帳號</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>進階</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>結束全螢幕</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>開啟 Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>此頁面會在完整的 Voidstrap 視窗中開啟。</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>正在啟動 {0}</value>
+  </data>
 </root>

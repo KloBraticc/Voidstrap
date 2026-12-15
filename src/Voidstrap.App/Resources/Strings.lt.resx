@@ -11255,4 +11255,100 @@ Pavyzdys:
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Naudoti įprastą</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Žaisti</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Biblioteka</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Draugai</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Nustatymai</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Naujienos</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Pranešimai</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Uždaryti</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Visas ekranas</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Žaidimai</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Serveriai</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Žaisti</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Naujausi</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Praleisti</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Grįžti</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Toliau</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Atlikta</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Tamsi</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Šviesi</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Mastelis</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Kalba</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Sumažintas judėjimas</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Sveiki atvykę</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Ieškoti</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Rezultatų nėra</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Neprisijungta</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Paskyra</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Išplėstiniai</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Išeiti iš viso ekrano</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Atidaryti Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Šis puslapis atsidaro pilname Voidstrap lange.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Paleidžiama {0}</value>
+  </data>
 </root>

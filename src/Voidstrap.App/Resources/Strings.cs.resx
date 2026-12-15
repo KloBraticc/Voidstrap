@@ -11254,4 +11254,100 @@ Zapnout RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Použít nativní</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Hrát</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Knihovna</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Přátelé</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Novinky</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Oznámení</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Celá obrazovka</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Hry</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Servery</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Hrát</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Nedávné</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Vynechat</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Zpět</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Další</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Hotovo</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Tmavé</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Světlý</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Měřítko</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Omezený pohyb</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Vítejte</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Hledat</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Žádné výsledky</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Nepřihlášeno</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Účet</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Pokročilé</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Ukončit režim celé obrazovky</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Otevřít Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Tato stránka se otevře v plném okně Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Spouštění {0}</value>
+  </data>
 </root>

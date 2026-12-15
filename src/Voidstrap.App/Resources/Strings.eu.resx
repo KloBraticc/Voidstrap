@@ -10948,4 +10948,100 @@ RiShade gaitu?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Erabili jatorrizkoa</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Jolastu</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Liburutegia</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Lagunak</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Ezarpenak</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Berriak</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Jakinarazpenak</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Itxi</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Pantaila osoa</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Jokoak</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Zerbitzariak</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Jokatu</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Duela gutxi</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Saltatu</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Itzuli</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Hurrengoa</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Eginda</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Iluna</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Argia</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Eskala</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Hizkuntza</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Mugimendu murriztua</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Ongi etorri</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Bilatu</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Ez dago emaitzarik</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Ez da saioa hasi</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Kontua</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Aurreratua</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Irten pantaila osotik</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Ireki Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Orri hau Voidstrap leiho osoan irekitzen da.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} abiarazten</value>
+  </data>
 </root>

@@ -10948,4 +10948,100 @@ RiShade ይንቃ?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>መደበኛውን ተጠቀም</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>ይጫወቱ</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>ቤተ መፃህፍት</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>ጓደኞች</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>ቅንብሮች</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>ዜና</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>ማሳወቂያዎች</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>ገጠመ</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>ሙሉ ስክሪን</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>ጨዋታዎች</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>አገልጋዮች</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>ተጫወት</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>የቅርብ ጊዜ</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>ዝለል</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>ተመለስ</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>ቀጥሎ</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>ተከናውኗል</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>ጨለማ</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>ብርሃን</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>መጠን</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>ቋንቋ</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>የተቀነሰ እንቅስቃሴ</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>እንኳን ደህና መጣህ</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>ፈልግ</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>ምንም ውጤት የለም።</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>አልገባም።</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>መለያ</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>የላቀ</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>ከሙሉ ማያ ገጽ ውጣ</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrapን ክፈት</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>ይህ ገጽ በሙሉ የVoidstrap መስኮት ውስጥ ይከፈታል።</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} በመጀመር ላይ</value>
+  </data>
 </root>

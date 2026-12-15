@@ -11254,4 +11254,100 @@ RiShade فعال شود؟</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>استفاده از اصلی</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>بازی کن</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>کتابخانه</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>دوستان</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>تنظیمات</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>اخبار</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>اعلان‌ها</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>بستن</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>تمام‌صفحه</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>بازی‌ها</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>سرورها</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>بازی کنید</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>اخیر</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>رد کردن</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>بازگشت</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>بعدی</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>انجام شد</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>سیاه</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>مقیاس</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>زبان</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>کاهش حرکت</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>خوش آمدید</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>جستجو</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>نتیجه‌ای پیدا نشد</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>وارد نشده‌اید</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>حساب</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>پیشرفته</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>خروج از تمام‌صفحه</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>باز کردن Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>این صفحه در پنجره کامل Voidstrap باز می‌شود.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>در حال اجرای {0}</value>
+  </data>
 </root>

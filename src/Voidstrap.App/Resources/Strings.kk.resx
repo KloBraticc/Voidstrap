@@ -10951,4 +10951,100 @@ RiShade қосылсын ба?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Негізгісін қолдану</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Ойнау</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Кітапхана</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Достар</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Параметрлер</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Жаңалықтар</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Хабарландырулар</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Жабу</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Толық экран</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Ойындар</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Серверлер</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Ойнау</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Соңғы</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Өткізіп жіберу</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Артқа</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Келесі</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Дайын</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Қараңғы</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Жарық</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Масштаб</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Тіл</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Қысқартылған қозғалыс</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Қош келдіңіз</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Іздеу</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Нәтиже жоқ</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Жүйеге кірмеген</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Есептік жазба</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Жетілдірілген</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Толық экраннан шығу</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrap ашу</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Бұл бет Voidstrap толық терезесінде ашылады.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} іске қосылуда</value>
+  </data>
 </root>

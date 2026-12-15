@@ -10948,4 +10948,100 @@ Kas lubada RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Kasuta algset</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Mängi</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Raamatukogu</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Sõbrad</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Seaded</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Uudised</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Märguanded</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Sule</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Täisekraan</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Mängud</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Serverid</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Mängi</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Viimased</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Jäta vahele</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Tagasi</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Edasi</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Tume</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Valgus</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Mastaap</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Keel</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Vähendatud liikumine</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Tere tulemast</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Otsi</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Tulemusi pole</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Pole sisse logitud</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>konto</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Täiustatud</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Välju täisekraanist</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Ava Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>See leht avaneb täielikus Voidstrapi aknas.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} käivitamine</value>
+  </data>
 </root>

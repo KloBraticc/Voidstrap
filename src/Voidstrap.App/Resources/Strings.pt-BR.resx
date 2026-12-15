@@ -11255,4 +11255,100 @@ Ativar o RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Usar o nativo</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Jogar</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Biblioteca</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Amigos</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Notícias</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Notificações</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Tela cheia</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Jogos</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Servidores</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Jogar</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Recente</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Ignorar</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Próximo</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Concluído</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Escuro</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Escala</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Movimento reduzido</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Bem-vindo</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Pesquisar</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Nenhum resultado</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Não conectado</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Conta</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Avançado</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Sair da tela cheia</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Abrir o Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Esta página abre na janela completa do Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Iniciando {0}</value>
+  </data>
 </root>

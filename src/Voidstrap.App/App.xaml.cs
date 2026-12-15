@@ -35,6 +35,8 @@ public partial class App : Application
 {
     public const string ProjectName = "Voidstrap";
 
+    internal const string GameClientAppName = "VoidstrapClient";
+
     public static readonly int WrappedYear = Math.Max(2026, DateTime.Now.Month >= 11 ? DateTime.Now.Year : DateTime.Now.Year - 1);
 
     public const string SteamVrLaunchClientCode = "steamvr";

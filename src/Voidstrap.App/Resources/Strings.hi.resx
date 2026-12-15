@@ -10949,4 +10949,100 @@ RiShade चालू करें?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>मूल का उपयोग करें</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>खेल</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>पुस्तकालय</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>दोस्त</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>सेटिंग्स</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>समाचार</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>सूचनाएं</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>बंद करना</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>पूर्ण स्क्रीन</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>एफपीएस</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>गेम</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>सर्वर</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>खेलें</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>हाल ही का</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>छोडना</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>पीछे</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>अगला</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>हो गया</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>अँधेरा</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>रोशनी</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>स्केल</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>भाषा</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>कम गति</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>स्वागत</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>खोज</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>कोई परिणाम नहीं</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>प्रवेश नहीं किया</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>खाता</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>विकसित</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>फ़ुलस्क्रीन से बाहर निकलें</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrap खोलें</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>यह पेज पूरी Voidstrap विंडो में खुलता है।</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} शुरू हो रहा है</value>
+  </data>
 </root>

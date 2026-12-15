@@ -11255,4 +11255,100 @@ Dayakan RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Guna asal</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Pustaka</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Kawan-kawan</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Tetapan</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Berita</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Pemberitahuan</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Skrin penuh</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Permainan</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Pelayan</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Terkini</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Langkau</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Seterusnya</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Gelap</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Cerah</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Skala</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Pergerakan dikurangkan</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Selamat Datang</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Cari</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Tiada hasil</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Belum log masuk</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Akaun</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Lanjutan</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Keluar dari skrin penuh</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Buka Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Halaman ini dibuka dalam tetingkap Voidstrap penuh.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Memulakan {0}</value>
+  </data>
 </root>

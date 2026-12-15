@@ -10949,4 +10949,100 @@ Tixgħel RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Uża n-nattiv</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Librerija</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Ħbieb</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Aħbarijiet</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Notifiki</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Agħlaq</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Skrin sħiħ</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Logħob</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Servers</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Ilgħab</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Riċenti</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Aqbeż</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Lura</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Li jmiss</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Magħmul</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Dlam</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Dawl</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Skala</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Lingwa</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Mozzjoni Mnaqqsa</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Merħba</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Fittex</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Ebda riżultati</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Mhux iffirmat</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Kont</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Avvanzat</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Oħroġ mill-iskrin sħiħ</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Iftaħ Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Din il-paġna tinfetaħ fit-tieqa sħiħa ta' Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Qed jibda {0}</value>
+  </data>
 </root>

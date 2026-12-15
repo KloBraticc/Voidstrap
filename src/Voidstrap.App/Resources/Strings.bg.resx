@@ -11254,4 +11254,100 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Използвай стандартния</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Играй</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Библиотека</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>приятели</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Новини</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Известия</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Цял екран</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Игри</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Сървъри</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Играй</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Скорошни</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Пропусни</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Напред</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Тъмна</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Светла</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Мащаб</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Език</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Намалено движение</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Добре дошли</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Потърси</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Няма резултати</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Не сте влезли</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Акаунт</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Разширени</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Изход от цял екран</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Отворете Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Тази страница се отваря в пълния прозорец на Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Стартиране на {0}</value>
+  </data>
 </root>

@@ -10948,4 +10948,100 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>ئەسلىسىنى ئىشلىتىش</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>ئويناش</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>كۈتۈپخانا</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>دوستلار</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>تەڭشەك</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>خەۋەرلەر</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>ئۇقتۇرۇش</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>تاقاش</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>تولۇق ئېكران</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>ئويۇنلار</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>مۇلازىمېتىرلار</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>ئويناش</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>يېقىنقى</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>ئاتلاش</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>قايتىش</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>كېيىنكى</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>تامام</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>قاراڭغۇ</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>نۇر</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>چوڭ-كىچىكلىك</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>تىل</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>ھەرىكەتنى ئازايتتى</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>خۇش كەپسىز</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>ئىزدەش</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>ھېچقانداق نەتىجە يوق</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>تىزىمغا كىرمىدى</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>ھېسابات</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>ئىلغار</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>پۈتۈن ئېكراندىن چېكىنىش</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrap نى ئېچىش</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>بۇ بەت تولۇق Voidstrap كۆزنىكىدە ئېچىلىدۇ.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} قوزغىتىلىۋاتىدۇ</value>
+  </data>
 </root>

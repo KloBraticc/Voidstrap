@@ -10950,4 +10950,100 @@ RiShade aktiv edilsin?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Yerlini istifadə et</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Oyna</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Kitabxana</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Dostlar</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Parametrlər</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Xəbərlər</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Bildirişlər</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Bağlayın</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Tam ekran</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Oyunlar</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Serverlər</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Oyna</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Son</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Keç</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Sonrakı</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Bitdi</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Qaranlıq</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>İşıq</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Miqyas</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Azaldılmış Hərəkət</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Xoş gəldiniz</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Axtar</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Nəticə yoxdur</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Daxil deyil</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Hesab</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Qabaqcıl</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Tam ekrandan çıx</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrap-ı aç</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Bu səhifə tam Voidstrap pəncərəsində açılır.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} başladılır</value>
+  </data>
 </root>

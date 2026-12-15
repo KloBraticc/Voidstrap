@@ -10943,4 +10943,100 @@ A kunna RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Yi amfani da na asali</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Wasa</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Laburare</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Abokai</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Saituna</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Labarai</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Sanarwa</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Kusa</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Cikakken kariya</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Wasanni</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Sabar</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Yi wasa</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Kwanan nan</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Tsallake</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Baya</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Na gaba</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Anyi</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Duhu</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Haske</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Girma</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Harshe</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Rage Motsi</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Barka da zuwa</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Bincika</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Babu sakamako</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Ba a shiga ba</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Asusu</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Na ci gaba</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Fita daga cikakken allo</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Buɗe Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Wannan shafi yana buɗewa a cikakken taga na Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Ana fara {0}</value>
+  </data>
 </root>

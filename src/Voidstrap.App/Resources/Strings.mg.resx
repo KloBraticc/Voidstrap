@@ -10943,4 +10943,100 @@ Alefa ve ny RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Ampiasao ny fototra</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>-BOKIN'NY Vavolombelon'i Jehovah</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>NAMANA</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Fikirana</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>NEWS</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>fampahatsiahivana</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Hidio</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Mameno efijery</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Lalao</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>LOHAMILINA</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Milalao</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>vao haingana</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Mifohaza</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>indray</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Manaraka</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>hatao</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Maizina</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>fahazavana</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Refy</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Fiteny</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Fihetsehana nahena</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>TONGA SOA</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>karohy</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Tsy misy valiny</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Tsy tafiditra</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>TANTARA</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Hiala amin'ny efijery feno</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Sokafy ny Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Misokatra ao amin'ny varavarankelin'ny Voidstrap feno ity pejy ity.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Manomboka {0}</value>
+  </data>
 </root>

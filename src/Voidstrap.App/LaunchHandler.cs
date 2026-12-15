@@ -401,7 +401,14 @@ public static class LaunchHandler
             App.Logger.WriteLine("LaunchHandler::LaunchSettings", "Creating the settings window");
             do
             {
-                Window window = Voidstrap.UI.LauncherUi.CreateMenuWindow();
+                Window? window = Voidstrap.UI.LauncherUi.CreateMenuWindow();
+                if (window == null)
+                {
+                    Voidstrap.UI.LauncherUi.ConsumeReopenRequest();
+                    App.Logger.WriteLine("LaunchHandler::LaunchSettings", "The Game Client is open, closing Voidstrap");
+                    App.Terminate();
+                    return;
+                }
                 Application? application = Application.Current;
                 Window? previousMainWindow = null;
                 bool ownsLinuxMainWindow = Voidstrap.Utility.Platform.UsesLinuxHost && application != null;

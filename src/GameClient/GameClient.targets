@@ -1,0 +1,36 @@
+<Project>
+	<PropertyGroup>
+		<GameClientDir>$(MSBuildThisFileDirectory)</GameClientDir>
+		<GameClientExeName Condition="'$(OS)' == 'Windows_NT'">VoidstrapClient.exe</GameClientExeName>
+		<GameClientExeName Condition="'$(OS)' != 'Windows_NT'">VoidstrapClient</GameClientExeName>
+		<GameClientHostRid Condition="'$(OS)' == 'Windows_NT'">win</GameClientHostRid>
+		<GameClientHostRid Condition="'$(OS)' != 'Windows_NT' And $([MSBuild]::IsOSPlatform('Linux'))">linux</GameClientHostRid>
+		<GameClientHostRid Condition="'$(OS)' != 'Windows_NT' And $([MSBuild]::IsOSPlatform('OSX'))">osx</GameClientHostRid>
+		<GameClientRid>$(RuntimeIdentifier)</GameClientRid>
+		<GameClientRid Condition="'$(GameClientRid)' == ''">$(GameClientHostRid)</GameClientRid>
+	</PropertyGroup>
+
+	<Target Name="BuildGameClient" AfterTargets="Build" Condition="'$(BuildingInsideVisualStudio)' != 'true' Or '$(BuildGameClient)' == 'true'">
+		<Exec Command="cargo --version" ContinueOnError="true" IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low">
+			<Output TaskParameter="ExitCode" PropertyName="GameClientCargoExit" />
+		</Exec>
+		<Message Importance="low" Text="Skipping the Game Client build because cargo was not found" Condition="'$(GameClientCargoExit)' != '0'" />
+		<Message Importance="low" Text="Skipping the Game Client build because $(GameClientRid) is not the build host" Condition="'$(GameClientCargoExit)' == '0' And !$(GameClientRid.StartsWith('$(GameClientHostRid)'))" />
+
+		<PropertyGroup Condition="'$(GameClientCargoExit)' == '0' And $(GameClientRid.StartsWith('$(GameClientHostRid)'))">
+			<GameClientTriple Condition="'$(OS)' == 'Windows_NT'">x86_64-pc-windows-msvc</GameClientTriple>
+			<GameClientTriple Condition="'$(GameClientHostRid)' == 'linux'">x86_64-unknown-linux-gnu</GameClientTriple>
+			<GameClientTriple Condition="'$(GameClientHostRid)' == 'linux' And $(GameClientRid.EndsWith('arm64'))">aarch64-unknown-linux-gnu</GameClientTriple>
+			<GameClientTriple Condition="'$(GameClientHostRid)' == 'osx' And $(GameClientRid.EndsWith('arm64'))">aarch64-apple-darwin</GameClientTriple>
+			<GameClientTriple Condition="'$(GameClientHostRid)' == 'osx' And !$(GameClientRid.EndsWith('arm64'))">x86_64-apple-darwin</GameClientTriple>
+			<GameClientToolchain Condition="'$(OS)' == 'Windows_NT'">+stable-x86_64-pc-windows-msvc </GameClientToolchain>
+			<GameClientBuild>true</GameClientBuild>
+		</PropertyGroup>
+
+		<Exec Condition="'$(GameClientBuild)' == 'true'" Command="cargo $(GameClientToolchain)build --release --target $(GameClientTriple)" WorkingDirectory="$(GameClientDir)" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" ContinueOnError="true">
+			<Output TaskParameter="ExitCode" PropertyName="GameClientBuildExit" />
+		</Exec>
+		<Message Importance="high" Text="The Game Client build failed, the native window will be used" Condition="'$(GameClientBuild)' == 'true' And '$(GameClientBuildExit)' != '0'" />
+		<Copy Condition="'$(GameClientBuild)' == 'true' And '$(GameClientBuildExit)' == '0'" SourceFiles="$(GameClientDir)target\$(GameClientTriple)\release\$(GameClientExeName)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+	</Target>
+</Project>

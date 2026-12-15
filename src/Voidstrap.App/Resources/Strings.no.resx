@@ -10949,4 +10949,100 @@ Aktivere RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Bruk innebygd</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Spille</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Bibliotek</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Venner</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Innstillinger</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Nyheter</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Varsler</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Lukke</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Fullskjerm</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Spill</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Servere</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Spill</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Nylig</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Hopp over</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Tilbake</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Neste</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Ferdig</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Mørk</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Lys</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Skala</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Redusert bevegelse</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Velkomst</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Søk</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Ingen resultater</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Ikke pålogget</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Konto</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Avansert</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Avslutt fullskjerm</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Åpne Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Denne siden åpnes i hele Voidstrap-vinduet.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Starter {0}</value>
+  </data>
 </root>

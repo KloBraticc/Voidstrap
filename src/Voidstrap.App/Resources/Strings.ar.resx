@@ -11254,4 +11254,100 @@
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>استخدام الأصلي</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>العب</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>المكتبة</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>أصدقاء</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>الأخبار</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>الإشعارات</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>ملء الشاشة</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>إطارا في الثانية</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>الألعاب</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>الخوادم</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>العب</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>الأخيرة</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>تخطي</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>داكن</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>فاتح</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>الحجم</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>تقليل الحركة</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>مرحبًا</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>ابحث</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>لا توجد نتائج</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>لم تسجّل الدخول</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>الحساب</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>متقدم</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>الخروج من ملء الشاشة</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>فتح Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>تُفتح هذه الصفحة في نافذة Voidstrap الكاملة.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>جارٍ تشغيل {0}</value>
+  </data>
 </root>

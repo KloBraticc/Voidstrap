@@ -10949,4 +10949,100 @@ Iespējot RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Lietot vietējo</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Spēlēt</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Bibliotēka</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Draugi</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Iestatījumi</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Jaunumi</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Paziņojumi</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Aizvērt</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Pilnekrāna režīms</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Spēles</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Serveri</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Spēlēt</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Nesen</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Izlaist</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Atpakaļ</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Tālāk</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Gatavs</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Tumšs</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Gaisma</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Mērogs</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Valoda</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Samazināta kustība</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Laipni lūdzam</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Meklēt</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Nav rezultātu</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Nav pierakstījies</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Konts</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Papildu</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Iziet no pilnekrāna</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Atvērt Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Šī lapa tiek atvērta pilnajā Voidstrap logā.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Startē {0}</value>
+  </data>
 </root>

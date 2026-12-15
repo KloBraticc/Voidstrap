@@ -10950,4 +10950,100 @@ RiShade фаъол карда шавад?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Аслиро истифода баред</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Бозӣ</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Китобхона</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>дустон</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Танзимотҳо</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Ахбор</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Огоҳиномаҳо</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Пӯшед</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Тамомсафҳа</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Бозиҳо</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Серверҳо</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Бозӣ</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Ба наздикӣ</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Гузаштан</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Бозгашт</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Баъдӣ</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Иҷро шуд</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Торик</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Нур</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Миқёс</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Забон</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Ҳаракати камшуда</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Хуш омадед</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Ҷустуҷӯ</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Ҳеҷ натиҷае нест</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>ворид нашудааст</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Ҳисоб</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Мукаммал</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Баромадан аз экрани пурра</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Кушодани Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Ин саҳифа дар равзанаи пурраи Voidstrap кушода мешавад.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Оғози {0}</value>
+  </data>
 </root>

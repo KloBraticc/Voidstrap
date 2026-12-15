@@ -11254,4 +11254,100 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>使用原生</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>开始游戏</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>库</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>朋友们</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>新闻</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>全屏</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>开始游戏</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>最近</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>缩放</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>减少动态效果</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>欢迎</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>无结果</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>未登录</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>账户</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>退出全屏</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>打开 Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>此页面将在完整的 Voidstrap 窗口中打开。</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>正在启动 {0}</value>
+  </data>
 </root>

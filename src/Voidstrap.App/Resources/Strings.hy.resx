@@ -10949,4 +10949,100 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Օգտագործել բնօրինակը</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Խաղալ</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Գրադարան</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Ընկերներ</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Կարգավորումներ</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Նորություններ</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Ծանուցումներ</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Փակել</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Ամբողջ էկրանով</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Խաղեր</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Սերվերներ</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Խաղալ</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Վերջերս</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Բաց թողնել</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Ետ</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Հաջորդը</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Կատարված է</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Մութ</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Լույս</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Մասշտաբ</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Լեզու</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Կրճատված շարժում</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Բարի գալուստ</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Որոնում</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Ոչ մի արդյունք</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Մուտք չեք գործել</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Հաշիվ</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Ընդլայնված</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Դուրս գալ լիաէկրանից</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Բացել Voidstrap-ը</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Այս էջը բացվում է Voidstrap-ի ամբողջական պատուհանում։</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0}-ի գործարկում</value>
+  </data>
 </root>

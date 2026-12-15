@@ -11254,4 +11254,100 @@ Ejemplo:
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Usar el nativo</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Jugar</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Biblioteca</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Amigos</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Noticias</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Notificaciones</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Pantalla completa</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Juegos</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Servidores</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Jugar</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Reciente</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Omitir</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Volver</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Escala</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Movimiento reducido</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Bienvenido</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Sin resultados</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Sin iniciar sesión</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Cuenta</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Avanzado</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Salir de pantalla completa</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Abrir Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Esta página se abre en la ventana completa de Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Iniciando {0}</value>
+  </data>
 </root>

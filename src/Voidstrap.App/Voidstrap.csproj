@@ -505,12 +505,6 @@
 
 	<Import Project="CompressedStrings.targets" />
 
-	<ItemGroup Condition="Exists('$(MSBuildProjectDirectory)\..\..\external\VoidRender\prebuilt\win-x64\voidrender.dll')">
-		<None Include="$(MSBuildProjectDirectory)\..\..\external\VoidRender\prebuilt\win-x64\voidrender.dll" Visible="false">
-			<Link>voidrender.dll</Link>
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-		</None>
-	</ItemGroup>
 
+	<Import Project="$(MSBuildThisFileDirectory)..\GameClient\GameClient.targets" />
 </Project>

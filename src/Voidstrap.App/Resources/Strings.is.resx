@@ -10949,4 +10949,100 @@ Virkja RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Nota innbyggt</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Spila</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Bókasafn</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Vinir</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Stillingar</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Fréttir</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Tilkynningar</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Loka</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Fullskjár</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Leikir</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Servers</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Spila</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Nýleg</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Sleppa</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Til baka</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Næst</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Búið</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Myrkur</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Ljós</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Kvarði</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Tungumál</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Minni hreyfing</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Velkomin</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Leita</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Engar niðurstöður</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Ekki innskráður</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Reikningur</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Ítarlegri</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Hætta í öllum skjánum</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Opna Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Þessi síða opnast í fullum Voidstrap glugga.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Ræsi {0}</value>
+  </data>
 </root>

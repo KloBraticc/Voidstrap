@@ -609,28 +609,8 @@
 
 	<Import Project="..\Voidstrap.App\CompressedStrings.targets" />
 
-	<ItemGroup Condition="'$(VoidstrapElfRid)' == 'true' And Exists('$(MSBuildProjectDirectory)\..\..\external\VoidRender\prebuilt\$(RuntimeIdentifier)\libvoidrender.so')">
-		<None Include="$(MSBuildProjectDirectory)\..\..\external\VoidRender\prebuilt\$(RuntimeIdentifier)\libvoidrender.so" Visible="false">
-			<Link>libvoidrender.so</Link>
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-		</None>
-	</ItemGroup>
 
-	<ItemGroup Condition="$(RuntimeIdentifier.StartsWith('osx')) And Exists('$(MSBuildProjectDirectory)\..\..\external\VoidRender\prebuilt\$(RuntimeIdentifier)\libvoidrender.dylib')">
-		<None Include="$(MSBuildProjectDirectory)\..\..\external\VoidRender\prebuilt\$(RuntimeIdentifier)\libvoidrender.dylib" Visible="false">
-			<Link>libvoidrender.dylib</Link>
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-		</None>
-	</ItemGroup>
 
-	<ItemGroup Condition="$(RuntimeIdentifier.StartsWith('win')) And Exists('$(MSBuildProjectDirectory)\..\..\external\VoidRender\prebuilt\$(RuntimeIdentifier)\voidrender.dll')">
-		<None Include="$(MSBuildProjectDirectory)\..\..\external\VoidRender\prebuilt\$(RuntimeIdentifier)\voidrender.dll" Visible="false">
-			<Link>voidrender.dll</Link>
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-		</None>
-	</ItemGroup>
 
+	<Import Project="$(MSBuildThisFileDirectory)..\GameClient\GameClient.targets" />
 </Project>

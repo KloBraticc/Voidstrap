@@ -10949,4 +10949,100 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>ਮੂਲ ਵਰਤੋ</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>ਖੇਡੋ</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>ਲਾਇਬ੍ਰੇਰੀ</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>ਦੋਸਤੋ</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>ਸੈਟਿੰਗਾਂ</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>ਖ਼ਬਰਾਂ</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>ਸੂਚਨਾਵਾਂ</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>ਬੰਦ ਕਰੋ</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>ਪੂਰਾ ਸਕਰੀਨ</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>ਗੇਮਾਂ</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>ਸਰਵਰ</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>ਖੇਡੋ</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>ਹਾਲੀਆ</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>ਛੱਡੋ</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>ਪਿੱਛੇ</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>ਅਗਲਾ</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>ਹੋ ਗਿਆ</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>ਹਨੇਰਾ</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>ਚਾਨਣ</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>ਸਕੇਲ</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>ਭਾਸ਼ਾ</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>ਘਟੀ ਹੋਈ ਗਤੀ</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>ਸੁਆਗਤ ਹੈ</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>ਖੋਜ</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>ਸਾਈਨ ਇਨ ਨਹੀਂ ਕੀਤਾ</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>ਖਾਤਾ</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>ਉੱਨਤ</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>ਪੂਰੀ ਸਕ੍ਰੀਨ ਤੋਂ ਬਾਹਰ ਨਿਕਲੋ</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrap ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>ਇਹ ਪੰਨਾ ਪੂਰੀ Voidstrap ਵਿੰਡੋ ਵਿੱਚ ਖੁੱਲ੍ਹਦਾ ਹੈ।</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ</value>
+  </data>
 </root>

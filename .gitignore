@@ -355,3 +355,5 @@ MigrationBackup/
 # Nix build output links
 /result
 /result-*
+
+src/GameClient/target/

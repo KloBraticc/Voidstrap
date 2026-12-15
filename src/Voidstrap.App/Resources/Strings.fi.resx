@@ -11254,4 +11254,100 @@ Otetaanko RiShade käyttöön?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Käytä natiivia</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Pelaa</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Kirjasto</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Ystävät</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Asetukset</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Uutiset</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Ilmoitukset</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Koko näyttö</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Pelit</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Palvelimet</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Pelaa</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Viimeisimmät</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Ohita</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Takaisin</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Seuraava</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Tumma</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Vaalea</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Skaalaus</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Vähennetty liike</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Tervetuloa</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Hae</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Ei tuloksia</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Ei kirjautunut</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Tili</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Lisäasetukset</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Poistu koko näytöstä</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Avaa Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Tämä sivu avautuu koko Voidstrap-ikkunassa.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Käynnistetään {0}</value>
+  </data>
 </root>

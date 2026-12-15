@@ -10951,4 +10951,100 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Үндсэнийг ашиглах</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Тоглох</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Номын сан</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Найзууд</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Тохиргоо</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Мэдээ</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Мэдэгдэл</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Хаах</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Бүтэн дэлгэц</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Тоглоомууд</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Серверүүд</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Тоглох</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Саяхан</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Алгасах</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Буцах</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Дараа нь</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Дууслаа</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Харанхуй</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Гэрэл</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Хэмжээс</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Хэл</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Хөдөлгөөнийг багасгасан</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Тавтай морил</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Хайх</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Үр дүн алга</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Нэвтрээгүй байна</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Данс</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Дэвшилтэт</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Бүтэн дэлгэцээс гарах</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrap нээх</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Энэ хуудас Voidstrap-ийн бүтэн цонхонд нээгдэнэ.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} эхлүүлж байна</value>
+  </data>
 </root>

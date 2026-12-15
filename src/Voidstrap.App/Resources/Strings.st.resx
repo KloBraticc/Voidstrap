@@ -10944,4 +10944,100 @@ Bulela RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Sebedisa ya mantlha</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Bapala</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Laebrari</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Metsoalle</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Litlhophiso</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Litaba</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Litsebiso</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Koala</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Skrine se felletseng</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Dipapadi</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Liseva</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Bapala</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Haufinyane</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Tlola</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Morao</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>E 'ngoe</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>E felile</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Lefifi</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Leseli</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Boholo</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Puo</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Motsamao o Fokotsoeng</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Rea u amohela</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Batla</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Ha ho liphetho</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Ha ea kena</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Akhaonto</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>E tsoetseng pele</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Tswa skrineng e felletseng</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Bula Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Leqephe lena le buleha fensetereng e felletseng ya Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>E qala {0}</value>
+  </data>
 </root>

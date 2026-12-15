@@ -11255,4 +11255,100 @@ RiShade를 사용하시겠습니까?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>기본 사용</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>플레이</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>라이브러리</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>친구</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>뉴스</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>전체 화면</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>게임</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>서버</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>플레이</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>최근</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>건너뛰기</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>뒤로</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>다음</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>어두운 테마</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>밝은 테마</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>크기</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>동작 줄이기</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>환영합니다</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>검색</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>결과 없음</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>로그인하지 않음</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>계정</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>고급</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>전체 화면 종료</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrap 열기</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>이 페이지는 전체 Voidstrap 창에서 열립니다.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} 시작 중</value>
+  </data>
 </root>

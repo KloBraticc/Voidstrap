@@ -10949,4 +10949,100 @@ Të aktivizohet RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Përdor origjinalin</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Luaj</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Biblioteka</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Miqtë</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Cilësimet</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Lajme</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Njoftimet</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Mbylle</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Ekrani i plotë</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Lojëra</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Serverat</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Luaj</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>E fundit</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Kapërce</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Mbrapa</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Tjetra</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>U krye</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>E errët</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Drita</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Shkalla</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Gjuha</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Lëvizje e reduktuar</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Mirë se vini</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Kërko</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Nuk ka rezultate</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>I pa identifikuar</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Llogaria</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>E avancuar</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Dil nga ekrani i plotë</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Hap Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Kjo faqe hapet në dritaren e plotë të Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Po niset {0}</value>
+  </data>
 </root>

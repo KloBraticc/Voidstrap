@@ -1,0 +1,305 @@
+using System.Collections;
+using System.Reflection;
+using System.Resources;
+using System.Text.Json.Nodes;
+using Voidstrap.Integrations.VoidRender;
+using Voidstrap.UI.Converters;
+using Voidstrap.UI.ViewModels.Pages;
+
+namespace Voidstrap.Integrations.GameClient;
+
+internal static class GameClientBridge
+{
+    public const string FileName = "GameClientBridge.json";
+
+    private const string StringPrefix = "GameClient.";
+
+    private const int MaxRecentGames = 60;
+
+    private static readonly TimeSpan AccountTimeout = TimeSpan.FromSeconds(5);
+
+    private static readonly TimeSpan AvatarTimeout = TimeSpan.FromSeconds(10);
+
+    private static readonly TimeSpan HistoryTimeout = TimeSpan.FromSeconds(8);
+
+    private static readonly string[] SecretMarkers = ["Token", "Cookie", "Password", "Secret", "ApiKey"];
+
+    public static string FilePath => Path.Combine(Paths.Cache, FileName);
+
+    public static async Task<string?> WriteAsync(CancellationToken token)
+    {
+        const string LOG_IDENT = "GameClientBridge::WriteAsync";
+        try
+        {
+            CultureInfo culture = Locale.CurrentCulture;
+            JsonObject root = new()
+            {
+                ["version"] = 1,
+                ["language"] = App.Settings.Prop.Locale,
+                ["groupSeparator"] = culture.NumberFormat.NumberGroupSeparator,
+                ["rightToLeft"] = Locale.RightToLeft,
+                ["strings"] = BuildStrings(culture),
+                ["languages"] = BuildLanguages(),
+                ["settingsPath"] = App.Settings.FileLocation,
+                ["voidstrapPath"] = Paths.Process,
+                ["settings"] = BuildSettings(culture),
+            };
+            string? place = await GameClientMaps.ExtractAsync(GameClientMaps.Default, token).ConfigureAwait(false);
+            root["placePath"] = place ?? "";
+            CurrentAccountInfo? account = await ResolveAccountAsync(token).ConfigureAwait(false);
+            if (account != null)
+            {
+                root["user"] = new JsonObject
+                {
+                    ["id"] = account.UserId,
+                    ["name"] = account.Username,
+                    ["displayName"] = account.DisplayName,
+                    ["headshotUrl"] = account.AvatarUrl ?? "",
+                };
+                VoidRenderAvatarFiles? avatar = await FetchAvatarAsync(account.UserId, token).ConfigureAwait(false);
+                if (avatar != null)
+                    root["avatar"] = new JsonObject { ["objPath"] = avatar.ObjPath, ["texturePath"] = avatar.TexturePath };
+            }
+            root["recentGames"] = await BuildRecentGamesAsync(token).ConfigureAwait(false);
+            Directory.CreateDirectory(Paths.Cache);
+            string path = FilePath;
+            string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            await File.WriteAllTextAsync(temp, root.ToJsonString(), new UTF8Encoding(false), token).ConfigureAwait(false);
+            File.Move(temp, path, true);
+            App.Logger.WriteLine(LOG_IDENT, "Wrote the Game Client bridge file");
+            return path;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException(LOG_IDENT, ex);
+            return null;
+        }
+    }
+
+    private static JsonObject BuildStrings(CultureInfo culture)
+    {
+        JsonObject strings = new();
+        foreach (string key in ResourceKeys().Where(key => key.StartsWith(StringPrefix, StringComparison.Ordinal)).Order(StringComparer.Ordinal))
+            strings[key] = Strings.ResourceManager.GetStringSafe(key, culture);
+        return strings;
+    }
+
+    private static List<string> ResourceKeys()
+    {
+        List<string> keys = new();
+        ResourceSet? set = Strings.ResourceManager.GetResourceSet(CultureInfo.InvariantCulture, true, true);
+        if (set == null)
+            return keys;
+        foreach (DictionaryEntry entry in set)
+        {
+            if (entry.Key is string key)
+                keys.Add(key);
+        }
+        return keys;
+    }
+
+    private static JsonArray BuildLanguages()
+    {
+        JsonArray languages = new();
+        foreach (KeyValuePair<string, string> locale in Locale.SupportedLocales)
+        {
+            languages.Add(new JsonObject
+            {
+                ["code"] = locale.Key,
+                ["name"] = locale.Key == Locale.DefaultLocale ? Strings.Common_SystemDefault : locale.Value,
+            });
+        }
+        return languages;
+    }
+
+    private static JsonArray BuildSettings(CultureInfo culture)
+    {
+        Dictionary<string, string> titles = SettingTitleKeys();
+        JsonArray settings = new();
+        AppSettings instance = App.Settings.Prop;
+        EnumNameConverter enumNames = new();
+        foreach (PropertyInfo property in typeof(AppSettings).GetProperties(BindingFlags.Public | BindingFlags.Instance).OrderBy(property => property.Name, StringComparer.Ordinal))
+        {
+            if (!property.CanRead || !property.CanWrite || property.GetIndexParameters().Length > 0 || IsHidden(property.Name))
+                continue;
+            Type type = Nullable.GetUnderlyingType(property.PropertyType) ?? property.PropertyType;
+            string? kind = DescribeType(type);
+            if (kind == null)
+                continue;
+            object? value;
+            try
+            {
+                value = property.GetValue(instance);
+            }
+            catch (TargetInvocationException)
+            {
+                continue;
+            }
+            JsonObject entry = new()
+            {
+                ["name"] = property.Name,
+                ["type"] = kind,
+                ["value"] = JsonSerializer.SerializeToNode(value, property.PropertyType, JsonOptions.Compact),
+            };
+            if (type.IsEnum)
+            {
+                JsonArray options = new();
+                foreach (object option in Enum.GetValues(type))
+                {
+                    options.Add(new JsonObject
+                    {
+                        ["value"] = JsonSerializer.SerializeToNode(option, type, JsonOptions.Compact),
+                        ["label"] = enumNames.Convert(option, typeof(string), null!, culture) as string ?? option.ToString(),
+                    });
+                }
+                entry["options"] = options;
+            }
+            if (titles.TryGetValue(property.Name, out string? titleKey))
+            {
+                entry["title"] = Strings.ResourceManager.GetStringSafe(titleKey, culture);
+                string descriptionKey = titleKey[..^".Title".Length] + ".Description";
+                string? description = Strings.ResourceManager.GetString(descriptionKey, culture);
+                if (!string.IsNullOrWhiteSpace(description))
+                    entry["description"] = description;
+                entry["localized"] = true;
+            }
+            else
+            {
+                entry["title"] = property.Name;
+                entry["localized"] = false;
+            }
+            settings.Add(entry);
+        }
+        return settings;
+    }
+
+    private static Dictionary<string, string> SettingTitleKeys()
+    {
+        Dictionary<string, string> titles = new(StringComparer.OrdinalIgnoreCase);
+        foreach (string key in ResourceKeys().Where(key => key.EndsWith(".Title", StringComparison.Ordinal)).Order(StringComparer.Ordinal))
+        {
+            string[] parts = key.Split('.');
+            if (parts.Length < 3)
+                continue;
+            for (int skip = 1; skip <= Math.Min(2, parts.Length - 2); skip++)
+                titles.TryAdd(string.Concat(parts[skip..^1]), key);
+            titles.TryAdd(parts[^2], key);
+        }
+        return titles;
+    }
+
+    private static string? DescribeType(Type type)
+    {
+        if (type == typeof(bool))
+            return "bool";
+        if (type.IsEnum)
+            return "enum";
+        if (type == typeof(int) || type == typeof(long) || type == typeof(short) || type == typeof(byte) || type == typeof(uint))
+            return "int";
+        if (type == typeof(double) || type == typeof(float) || type == typeof(decimal))
+            return "double";
+        if (type == typeof(string))
+            return "string";
+        return null;
+    }
+
+    private static bool IsHidden(string name) =>
+        name.Contains("MultiInstance", StringComparison.OrdinalIgnoreCase)
+        || name.Contains("MultiAccount", StringComparison.OrdinalIgnoreCase)
+        || SecretMarkers.Any(marker => name.Contains(marker, StringComparison.OrdinalIgnoreCase));
+
+    private static async Task<CurrentAccountInfo?> ResolveAccountAsync(CancellationToken token)
+    {
+        const string LOG_IDENT = "GameClientBridge::ResolveAccountAsync";
+        using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+        timeout.CancelAfter(AccountTimeout);
+        try
+        {
+            await SavedAccounts.RefreshCurrentAsync(timeout.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (!token.IsCancellationRequested)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The signed in account took too long to refresh");
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The signed in account could not be refreshed: " + ex.Message);
+        }
+        return SavedAccounts.Current;
+    }
+
+    private static async Task<VoidRenderAvatarFiles?> FetchAvatarAsync(long userId, CancellationToken token)
+    {
+        const string LOG_IDENT = "GameClientBridge::FetchAvatarAsync";
+        using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+        timeout.CancelAfter(AvatarTimeout);
+        try
+        {
+            return await VoidRenderAvatar.FetchAsync(userId, timeout.Token).ConfigureAwait(false) ?? VoidRenderAvatar.FindCached(userId);
+        }
+        catch (OperationCanceledException) when (!token.IsCancellationRequested)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The 3D avatar took too long to download");
+            return VoidRenderAvatar.FindCached(userId);
+        }
+    }
+
+    private static async Task<JsonArray> BuildRecentGamesAsync(CancellationToken token)
+    {
+        const string LOG_IDENT = "GameClientBridge::BuildRecentGamesAsync";
+        JsonArray games = new();
+        List<ActivityData> history;
+        try
+        {
+            history = await Task.Run(HomePageViewModel.ReadFromFile, token).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The play history could not be read: " + ex.Message);
+            return games;
+        }
+        List<ActivityData> entries = history.Where(entry => entry.PlaceId > 0).Take(MaxRecentGames).ToList();
+        string ids = string.Join(',', entries.Select(entry => entry.UniverseId).Where(id => id > 0).Distinct());
+        if (ids.Length > 0)
+        {
+            using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+            timeout.CancelAfter(HistoryTimeout);
+            try
+            {
+                await UniverseDetails.FetchBulk(ids, timeout.Token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException) when (!token.IsCancellationRequested)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The game details took too long to load");
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The game details could not be loaded: " + ex.Message);
+            }
+        }
+        HashSet<string> seen = new(StringComparer.Ordinal);
+        foreach (ActivityData entry in entries)
+        {
+            string jobId = Guid.TryParse(entry.JobId, out _) ? entry.JobId : "";
+            if (!seen.Add(entry.PlaceId.ToString(CultureInfo.InvariantCulture) + "|" + jobId))
+                continue;
+            UniverseDetails? details = entry.UniverseDetails ?? UniverseDetails.LoadFromCache(entry.UniverseId);
+            JsonObject game = new()
+            {
+                ["placeId"] = entry.PlaceId,
+                ["universeId"] = entry.UniverseId,
+                ["jobId"] = jobId,
+                ["name"] = details?.Data?.Name is { Length: > 0 } name ? name : entry.PlaceId.ToString(CultureInfo.InvariantCulture),
+                ["iconUrl"] = details?.Thumbnail?.ImageUrl ?? "",
+            };
+            if (details?.Data != null)
+                game["playing"] = details.Data.Playing;
+            games.Add(game);
+        }
+        return games;
+    }
+}

@@ -25,14 +25,6 @@ public class State
 
     public bool LauncherUiChoiceShown { get; set; }
 
-    public bool GameClientOnboardingCompleted { get; set; }
-
-    public bool GameClientTourCompleted { get; set; }
-
-    public bool GameClientNativeHintDismissed { get; set; }
-
-    public long GameClientSelectedPlaceId { get; set; }
-
     public int SidebarLayoutVersion { get; set; }
 
     public int HardwareAccelerationResetVersion { get; set; }

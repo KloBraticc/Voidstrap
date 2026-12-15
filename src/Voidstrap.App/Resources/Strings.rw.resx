@@ -10949,4 +10949,100 @@ Gufungura RiShade?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Koresha iy'umwimerere</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Kina</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Isomero</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Nshuti</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Igenamiterere</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Amakuru</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Kumenyesha</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Funga</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Amashusho yuzuye</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Imikino</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Seriveri</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Kina</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Vuba</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Simbuka</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Inyuma</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Ibikurikira</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Byakozwe</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Umwijima</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Umucyo</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Ingano</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Ururimi</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Kugabanuka</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Murakaza neza</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Shakisha</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Nta bisubizo</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Ntabwo winjiye</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Konti</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Yateye imbere</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Va muri ecran yuzuye</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Fungura Voidstrap</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Iyi paji ifungukira mu idirishya ryuzuye rya Voidstrap.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>Gutangiza {0}</value>
+  </data>
 </root>

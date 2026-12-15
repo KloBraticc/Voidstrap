@@ -74,6 +74,16 @@ internal static class VoidRenderAvatar
         }
     }
 
+    public static VoidRenderAvatarFiles? FindCached(long userId)
+    {
+        string directory = Path.Combine(Paths.Cache, "GameClient", "Avatar", userId.ToString(CultureInfo.InvariantCulture));
+        if (!Directory.Exists(directory))
+            return null;
+        string? obj = Directory.EnumerateFiles(directory, "*.obj").FirstOrDefault();
+        string? texture = Directory.EnumerateFiles(directory, "*.png").FirstOrDefault();
+        return obj != null && texture != null ? new VoidRenderAvatarFiles(obj, texture) : null;
+    }
+
     private static async Task<string?> ResolveManifestUrlAsync(long userId, CancellationToken token)
     {
         string url = "https://thumbnails.roblox.com/v1/users/avatar-3d?userId=" + userId.ToString(CultureInfo.InvariantCulture);

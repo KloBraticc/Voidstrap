@@ -11255,4 +11255,100 @@ Bekapcsolod a RiShade-et?</value>
   <data name="GameClient.NativeHint.UseNative" xml:space="preserve">
     <value>Natív használata</value>
   </data>
+  <data name="GameClient.Tab.Play" xml:space="preserve">
+    <value>Játék</value>
+  </data>
+  <data name="GameClient.Tab.Library" xml:space="preserve">
+    <value>Könyvtár</value>
+  </data>
+  <data name="GameClient.Tab.Friends" xml:space="preserve">
+    <value>Barátok</value>
+  </data>
+  <data name="GameClient.Tab.Settings" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="GameClient.Tab.News" xml:space="preserve">
+    <value>Hírek</value>
+  </data>
+  <data name="GameClient.Notifications" xml:space="preserve">
+    <value>Értesítések</value>
+  </data>
+  <data name="GameClient.Close" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="GameClient.Fullscreen" xml:space="preserve">
+    <value>Teljes képernyő</value>
+  </data>
+  <data name="GameClient.Fps" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="GameClient.Experiences" xml:space="preserve">
+    <value>Játékok</value>
+  </data>
+  <data name="GameClient.Servers" xml:space="preserve">
+    <value>Szerverek</value>
+  </data>
+  <data name="GameClient.Play" xml:space="preserve">
+    <value>Játék</value>
+  </data>
+  <data name="GameClient.Recent" xml:space="preserve">
+    <value>Legutóbbi</value>
+  </data>
+  <data name="GameClient.Skip" xml:space="preserve">
+    <value>Kihagyás</value>
+  </data>
+  <data name="GameClient.Back" xml:space="preserve">
+    <value>Vissza</value>
+  </data>
+  <data name="GameClient.Next" xml:space="preserve">
+    <value>Következő</value>
+  </data>
+  <data name="GameClient.Done" xml:space="preserve">
+    <value>Kész</value>
+  </data>
+  <data name="GameClient.Theme.Dark" xml:space="preserve">
+    <value>Sötét</value>
+  </data>
+  <data name="GameClient.Theme.Light" xml:space="preserve">
+    <value>Világos</value>
+  </data>
+  <data name="GameClient.Scale" xml:space="preserve">
+    <value>Méretezés</value>
+  </data>
+  <data name="GameClient.Onboarding.LanguageTitle" xml:space="preserve">
+    <value>Nyelv</value>
+  </data>
+  <data name="GameClient.Onboarding.MotionTitle" xml:space="preserve">
+    <value>Csökkentett mozgás</value>
+  </data>
+  <data name="GameClient.Onboarding.WelcomeTitle" xml:space="preserve">
+    <value>Üdvözöljük</value>
+  </data>
+  <data name="GameClient.Search" xml:space="preserve">
+    <value>Keresés</value>
+  </data>
+  <data name="GameClient.NoResults" xml:space="preserve">
+    <value>Nincs találat</value>
+  </data>
+  <data name="GameClient.NotSignedIn" xml:space="preserve">
+    <value>Nincs bejelentkezve</value>
+  </data>
+  <data name="GameClient.Account" xml:space="preserve">
+    <value>Fiók</value>
+  </data>
+  <data name="GameClient.Settings.Advanced" xml:space="preserve">
+    <value>Speciális</value>
+  </data>
+  <data name="GameClient.ExitFullscreen" xml:space="preserve">
+    <value>Kilépés a teljes képernyőből</value>
+  </data>
+  <data name="GameClient.OpenNative" xml:space="preserve">
+    <value>Voidstrap megnyitása</value>
+  </data>
+  <data name="GameClient.OpenInNative" xml:space="preserve">
+    <value>Ez az oldal a teljes Voidstrap ablakban nyílik meg.</value>
+  </data>
+  <data name="GameClient.Launching" xml:space="preserve">
+    <value>{0} indítása</value>
+  </data>
 </root>
