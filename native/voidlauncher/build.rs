@@ -7,6 +7,7 @@ use std::process::Command;
 fn main() {
     println!("cargo:rerun-if-env-changed=VOIDSTRAP_LAUNCHER_PAYLOAD");
     println!("cargo:rerun-if-env-changed=VOIDSTRAP_LAUNCHER_CLIENT");
+    println!("cargo:rerun-if-env-changed=VOIDSTRAP_LAUNCHER_CLIENT_DATA");
     println!("cargo:rerun-if-env-changed=VOIDSTRAP_VERSION");
     println!("cargo:rerun-if-env-changed=VOIDSTRAP_DOTNET_MAJOR");
     println!("cargo:rerun-if-env-changed=VOIDSTRAP_RC");
@@ -28,6 +29,15 @@ fn main() {
     } else {
         println!("cargo:rustc-env=VOIDSTRAP_PAYLOAD_DIR_CLIENT=");
         println!("cargo:rustc-env=VOIDSTRAP_PAYLOAD_LEN_CLIENT=0");
+    }
+    let client_data = env::var_os("VOIDSTRAP_LAUNCHER_CLIENT_DATA")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| client.with_file_name("icudtl.dat"));
+    if client.is_file() && client_data.is_file() {
+        resources.push_str(&compress(&client_data, &out_dir, &version, 103, "_CLIENT_DATA"));
+    } else {
+        println!("cargo:rustc-env=VOIDSTRAP_PAYLOAD_DIR_CLIENT_DATA=");
+        println!("cargo:rustc-env=VOIDSTRAP_PAYLOAD_LEN_CLIENT_DATA=0");
     }
 
     let icon = manifest_dir.join("..").join("..").join("src").join("Voidstrap.App").join("favicon (1).ico");

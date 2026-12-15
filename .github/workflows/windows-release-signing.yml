@@ -194,6 +194,7 @@ jobs:
           cargo build --release --locked --target x86_64-pc-windows-msvc --manifest-path src/GameClient/Cargo.toml --target-dir $clientTarget
           if ($LASTEXITCODE -ne 0) { throw 'The Game Client build failed.' }
           $env:VOIDSTRAP_LAUNCHER_CLIENT = Join-Path $clientTarget 'x86_64-pc-windows-msvc/release/VoidstrapClient.exe'
+          $env:VOIDSTRAP_LAUNCHER_CLIENT_DATA = Join-Path $clientTarget 'x86_64-pc-windows-msvc/release/icudtl.dat'
           $env:VOIDSTRAP_LAUNCHER_PAYLOAD = $payload
           $env:VOIDSTRAP_VERSION = $env:RELEASE_VERSION
           $targetDir = Join-Path $env:RUNNER_TEMP 'voidlauncher-target'

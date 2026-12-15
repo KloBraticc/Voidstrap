@@ -24,6 +24,13 @@ fn bridge_path() -> Option<PathBuf> {
     None
 }
 
+fn text_data_present() -> bool {
+    if !cfg!(target_os = "windows") {
+        return true;
+    }
+    std::env::current_exe().ok().and_then(|exe| exe.parent().map(|dir| dir.join("icudtl.dat").is_file())).unwrap_or(false)
+}
+
 fn main() {
     let Some(path) = bridge_path() else {
         eprintln!("VoidstrapClient --bridge <GameClientBridge.json>");
@@ -31,6 +38,11 @@ fn main() {
     };
     if let Err(error) = bridge::load(&path) {
         eprintln!("{error}");
+        std::process::exit(1);
+    }
+    if !text_data_present() {
+        actions::log("The text shaping data icudtl.dat is missing next to the Game Client, opening the native window");
+        actions::open_menu();
         std::process::exit(1);
     }
     let state = client_state::load();

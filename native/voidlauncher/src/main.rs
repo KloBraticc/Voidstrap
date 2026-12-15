@@ -26,6 +26,8 @@ const DOTNET_MAJOR: &str = env!("VOIDSTRAP_DOTNET_MAJOR");
 const PAYLOAD_LEN: &str = env!("VOIDSTRAP_PAYLOAD_LEN");
 const CLIENT_ID: u16 = 102;
 const CLIENT_LEN: &str = env!("VOIDSTRAP_PAYLOAD_LEN_CLIENT");
+const CLIENT_DATA_ID: u16 = 103;
+const CLIENT_DATA_LEN: &str = env!("VOIDSTRAP_PAYLOAD_LEN_CLIENT_DATA");
 const STD_INPUT_HANDLE: u32 = -10i32 as u32;
 const STD_OUTPUT_HANDLE: u32 = -11i32 as u32;
 const STD_ERROR_HANDLE: u32 = -12i32 as u32;
@@ -63,6 +65,9 @@ fn main() -> ExitCode {
     };
     if CLIENT_LEN != "0" {
         if let Some(directory) = app.parent() {
+            if CLIENT_DATA_LEN != "0" {
+                let _ = extract(CLIENT_DATA_ID, &directory.join("icudtl.dat"), CLIENT_DATA_LEN);
+            }
             let _ = extract(CLIENT_ID, &directory.join("VoidstrapClient.exe"), CLIENT_LEN);
         }
     }

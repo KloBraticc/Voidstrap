@@ -49,6 +49,11 @@ internal static class GameClientLauncher
             App.Logger.WriteLine(LOG_IDENT, "The Game Client executable is missing at " + executable + ", opening the native window");
             return false;
         }
+        if (OperatingSystem.IsWindows() && !File.Exists(Path.Combine(Path.GetDirectoryName(executable) ?? AppContext.BaseDirectory, App.GameClientTextDataName)))
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The Game Client text data is missing next to " + executable + ", opening the native window");
+            return false;
+        }
         string? bridge;
         try
         {

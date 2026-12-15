@@ -16,6 +16,10 @@ reqwest = { version = "0.12", default-features = false, features = ["blocking", 
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 
+[patch.crates-io]
+freya-engine = { path = "vendor/freya-engine-0.5.4" }
+freya-skia-bindings = { path = "vendor/freya-skia-bindings-0.104.0" }
+
 [build-dependencies]
 cc = "1"
 

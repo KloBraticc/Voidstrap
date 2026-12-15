@@ -25,12 +25,13 @@
 			<GameClientTriple Condition="'$(GameClientHostRid)' == 'osx' And !$(GameClientRid.EndsWith('arm64'))">x86_64-apple-darwin</GameClientTriple>
 			<GameClientToolchain Condition="'$(OS)' == 'Windows_NT'">+stable-x86_64-pc-windows-msvc </GameClientToolchain>
 			<GameClientBuild>true</GameClientBuild>
+			<GameClientTextData Condition="'$(OS)' == 'Windows_NT'">$(GameClientDir)target\$(GameClientTriple)\release\icudtl.dat</GameClientTextData>
 		</PropertyGroup>
 
 		<Exec Condition="'$(GameClientBuild)' == 'true'" Command="cargo $(GameClientToolchain)build --release --target $(GameClientTriple)" WorkingDirectory="$(GameClientDir)" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" ContinueOnError="true">
 			<Output TaskParameter="ExitCode" PropertyName="GameClientBuildExit" />
 		</Exec>
 		<Message Importance="high" Text="The Game Client build failed, the native window will be used" Condition="'$(GameClientBuild)' == 'true' And '$(GameClientBuildExit)' != '0'" />
-		<Copy Condition="'$(GameClientBuild)' == 'true' And '$(GameClientBuildExit)' == '0'" SourceFiles="$(GameClientDir)target\$(GameClientTriple)\release\$(GameClientExeName)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+		<Copy Condition="'$(GameClientBuild)' == 'true' And '$(GameClientBuildExit)' == '0'" SourceFiles="$(GameClientDir)target\$(GameClientTriple)\release\$(GameClientExeName);$(GameClientTextData)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
 	</Target>
 </Project>
