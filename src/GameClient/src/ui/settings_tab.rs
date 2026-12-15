@@ -9,7 +9,7 @@ use serde_json::Value;
 const MAX_ADVANCED: usize = 400;
 
 fn matches(entry: &SettingEntry, query: &str) -> bool {
-    query.is_empty() || entry.title.to_lowercase().contains(query) || entry.name.to_lowercase().contains(query) || entry.description.to_lowercase().contains(query)
+    query.is_empty() || entry.localized_title().to_lowercase().contains(query) || entry.name.to_lowercase().contains(query) || entry.localized_description().to_lowercase().contains(query)
 }
 
 #[derive(Clone, PartialEq)]
@@ -21,6 +21,7 @@ struct Group {
 }
 
 const ADVANCED_KEY: &str = "\u{1}advanced";
+const LANGUAGE_KEY: &str = "\u{1}language";
 
 fn groups(entries: &[SettingEntry], query: &str) -> Vec<Group> {
     let mut out: Vec<Group> = Vec::new();
@@ -30,8 +31,9 @@ fn groups(entries: &[SettingEntry], query: &str) -> Vec<Group> {
             group.entries.push(entry.clone());
             continue;
         }
-        let title = if entry.group_title.is_empty() { String::from("Voidstrap") } else { entry.group_title.clone() };
-        out.push(Group { key, title, description: entry.group_description.clone(), entries: vec![entry.clone()] });
+        let (group_title, description) = entry.localized_group();
+        let title = if group_title.is_empty() { String::from("Voidstrap") } else { group_title };
+        out.push(Group { key, title, description, entries: vec![entry.clone()] });
     }
     let advanced: Vec<SettingEntry> = entries.iter().filter(|entry| !entry.localized && matches(entry, query)).take(MAX_ADVANCED).cloned().collect();
     if !advanced.is_empty() {
@@ -50,8 +52,16 @@ impl Component for SettingsTab {
         let query = search.read().trim().to_lowercase();
         let all = groups(&bridge::get().settings, "");
         let shown = groups(&bridge::get().settings, &query);
-        let current = if all.iter().any(|group| group.key == *selected.read()) { selected.read().clone() } else { all.first().map(|group| group.key.clone()).unwrap_or_default() };
+        let current = if *selected.read() == LANGUAGE_KEY || all.iter().any(|group| group.key == *selected.read()) { selected.read().clone() } else { all.first().map(|group| group.key.clone()).unwrap_or_default() };
         let mut nav = rect().width(Size::fill()).spacing(2.);
+        let language_title = t("GameClient.Onboarding.LanguageTitle");
+        nav = nav.child(NavItem {
+            label: language_title.clone(),
+            count: bridge::get().languages.len(),
+            active: query.is_empty() && current == LANGUAGE_KEY,
+            dimmed: !query.is_empty(),
+            on_press: EventHandler::new(move |_| selected.set(LANGUAGE_KEY.to_string())),
+        });
         for group in &all {
             let key = group.key.clone();
             let count = shown.iter().find(|item| item.key == group.key).map(|item| item.entries.len()).unwrap_or(0);
@@ -68,7 +78,17 @@ impl Component for SettingsTab {
         for group in &visible {
             body = body.child(section(group));
         }
-        if visible.is_empty() {
+        let language_page = query.is_empty() && current == LANGUAGE_KEY;
+        if language_page {
+            body = body.child(
+                rect()
+                    .width(Size::fill())
+                    .spacing(12.)
+                    .child(section_header(language_title, t("GameClient.Onboarding.Language"), 0))
+                    .child(rect().width(Size::fill()).height(Size::px((bridge::get().languages.len() as f32 * 42. + 14.).clamp(120., 560.))).child(super::onboarding::LanguageList)),
+            );
+        }
+        if visible.is_empty() && !language_page {
             body = body.child(
                 rect()
                     .width(Size::fill())
@@ -150,31 +170,35 @@ fn section(group: &Group) -> Rect {
     rect()
         .width(Size::fill())
         .spacing(12.)
+        .child(section_header(group.title.clone(), group.description.clone(), group.entries.len()))
+        .child(rows)
+}
+
+fn section_header(title: String, description: String, count: usize) -> Rect {
+    rect()
+        .width(Size::fill())
+        .spacing(4.)
+        .padding((0., 2.))
         .child(
             rect()
-                .width(Size::fill())
-                .spacing(4.)
-                .padding((0., 2.))
-                .child(
-                    rect()
-                        .horizontal()
-                        .cross_align(Alignment::Center)
-                        .spacing(10.)
-                        .child(rect().width(Size::px(4.)).height(Size::px(16.)).corner_radius(2.).background(theme::accent()))
-                        .child(text(group.title.clone(), 17., theme::text()).font_weight(FontWeight::SEMI_BOLD))
-                        .child(
-                            rect()
-                                .padding((1., 8.))
-                                .corner_radius(9.)
-                                .background(theme::accent_soft(0x26))
-                                .child(text(group.entries.len().to_string(), 11., theme::accent_text()).font_weight(FontWeight::SEMI_BOLD).font_tabular()),
-                        ),
-                )
-                .maybe(!group.description.is_empty(), |element| {
-                    element.child(paragraph().span(Span::new(group.description.clone()).font_size(12.5).color(theme::secondary())).width(Size::fill()).max_lines(2).padding((0., 0., 0., 14.)))
+                .horizontal()
+                .cross_align(Alignment::Center)
+                .spacing(10.)
+                .child(rect().width(Size::px(4.)).height(Size::px(16.)).corner_radius(2.).background(theme::accent()))
+                .child(text(title, 17., theme::text()).font_weight(FontWeight::SEMI_BOLD))
+                .maybe(count > 0, |element| {
+                    element.child(
+                        rect()
+                            .padding((1., 8.))
+                            .corner_radius(9.)
+                            .background(theme::accent_soft(0x26))
+                            .child(text(count.to_string(), 11., theme::accent_text()).font_weight(FontWeight::SEMI_BOLD).font_tabular()),
+                    )
                 }),
         )
-        .child(rows)
+        .maybe(!description.is_empty(), |element| {
+            element.child(paragraph().span(Span::new(description.clone()).font_size(12.5).color(theme::secondary())).width(Size::fill()).max_lines(2).padding((0., 0., 0., 14.)))
+        })
 }
 
 #[derive(PartialEq)]
@@ -225,7 +249,7 @@ pub fn input_colors() -> InputColorsThemePartial {
 }
 
 fn title_for(entry: &SettingEntry) -> String {
-    if entry.title.is_empty() { entry.name.clone() } else { entry.title.clone() }
+    entry.localized_title()
 }
 
 #[derive(PartialEq)]
@@ -261,6 +285,7 @@ impl Component for SettingRow {
             _ => text(current.to_string(), 13., theme::secondary()).into_element(),
         };
         let title = title_for(&self.entry);
+        let description = self.entry.localized_description();
         let mut hovered = use_state(|| false);
         rect()
             .width(Size::fill())
@@ -279,8 +304,8 @@ impl Component for SettingRow {
                     .spacing(2.)
                     .spacing(3.)
                     .child(text(title, 14., theme::text()).font_weight(FontWeight::MEDIUM))
-                    .maybe(!self.entry.description.is_empty(), |element| {
-                        element.child(paragraph().span(Span::new(self.entry.description.clone()).font_size(12.5).color(theme::secondary())).width(Size::fill()).max_lines(2).text_overflow(TextOverflow::Ellipsis))
+                    .maybe(!description.is_empty(), |element| {
+                        element.child(paragraph().span(Span::new(description.clone()).font_size(12.5).color(theme::secondary())).width(Size::fill()).max_lines(2).text_overflow(TextOverflow::Ellipsis))
                     }),
             )
             .child(control)
@@ -344,7 +369,7 @@ impl Component for Dropdown {
         let ctx = use_consume::<Ctx>();
         let mut open = use_state(|| false);
         let mut hovered = use_state(|| false);
-        let selected = self.entry.options.iter().find(|option| option.value == self.current).map(|option| option.label.clone()).unwrap_or_else(|| self.current.to_string());
+        let selected = self.entry.options.iter().position(|option| option.value == self.current).map(|index| bridge::option_label(&self.entry, index)).unwrap_or_else(|| self.current.to_string());
         let mut menu = rect()
             .position(Position::new_absolute().top(40.).right(0.))
             .layer(Layer::Overlay)
@@ -356,9 +381,9 @@ impl Component for Dropdown {
             .border(border())
             .shadow(Shadow::new().y(12.).blur(32.).color(theme::shadow(0x99)));
         let mut items = rect().width(Size::fill()).spacing(2.);
-        for option in &self.entry.options {
+        for (index, option) in self.entry.options.iter().enumerate() {
             items = items.child(DropdownItem {
-                label: option.label.clone(),
+                label: bridge::option_label(&self.entry, index),
                 active: option.value == self.current,
                 value: option.value.clone(),
                 name: self.name.clone(),

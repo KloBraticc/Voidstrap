@@ -40,6 +40,7 @@ internal static class GameClientBridge
                 ["rightToLeft"] = Locale.RightToLeft,
                 ["strings"] = BuildStrings(culture),
                 ["languages"] = BuildLanguages(),
+                ["locales"] = BuildLocales(),
                 ["settingsPath"] = App.Settings.FileLocation,
                 ["voidstrapPath"] = Paths.Process,
                 ["settings"] = BuildSettings(culture),
@@ -85,9 +86,82 @@ internal static class GameClientBridge
     private static JsonObject BuildStrings(CultureInfo culture)
     {
         JsonObject strings = new();
-        foreach (string key in ResourceKeys().Where(key => key.StartsWith(StringPrefix, StringComparison.Ordinal)).Order(StringComparer.Ordinal))
+        foreach (string key in ResourceKeys().Where(key => key.StartsWith(StringPrefix, StringComparison.Ordinal) || ExtraStringKeys.Contains(key)).Order(StringComparer.Ordinal))
             strings[key] = Strings.ResourceManager.GetStringSafe(key, culture);
         return strings;
+    }
+
+    private static readonly string[] ExtraStringKeys = ["Ui.TitleBar.Minimize", "Ui.TitleBar.Maximize", "Ui.TitleBar.Restore"];
+
+    private static CultureInfo CultureFor(string identifier)
+    {
+        if (identifier == Locale.DefaultLocale)
+            return CultureInfo.InstalledUICulture;
+        try
+        {
+            return new CultureInfo(identifier);
+        }
+        catch (CultureNotFoundException)
+        {
+            return CultureInfo.InvariantCulture;
+        }
+    }
+
+    private static JsonObject BuildLocales()
+    {
+        JsonObject locales = new();
+        Dictionary<string, string> titles = SettingTitleKeys();
+        EnumNameConverter enumNames = new();
+        foreach (string identifier in Locale.SupportedLocales.Keys)
+        {
+            CultureInfo culture = CultureFor(identifier);
+            JsonObject settings = new();
+            foreach (PropertyInfo property in SettingProperties())
+            {
+                Type type = Nullable.GetUnderlyingType(property.PropertyType) ?? property.PropertyType;
+                JsonObject text = new();
+                if (titles.TryGetValue(property.Name, out string? titleKey))
+                    AddSettingText(text, titleKey, culture);
+                if (type.IsEnum)
+                {
+                    JsonArray labels = new();
+                    foreach (object option in Enum.GetValues(type))
+                        labels.Add(enumNames.Convert(option, typeof(string), null!, culture) as string ?? option.ToString());
+                    text["options"] = labels;
+                }
+                if (text.Count > 0)
+                    settings[property.Name] = text;
+            }
+            locales[identifier] = new JsonObject
+            {
+                ["groupSeparator"] = culture.NumberFormat.NumberGroupSeparator,
+                ["rightToLeft"] = Locale.IsRightToLeftLanguage(culture.Name),
+                ["strings"] = BuildStrings(culture),
+                ["settings"] = settings,
+            };
+        }
+        return locales;
+    }
+
+    private static IEnumerable<PropertyInfo> SettingProperties() =>
+        typeof(AppSettings).GetProperties(BindingFlags.Public | BindingFlags.Instance)
+            .Where(property => property.CanRead && property.CanWrite && property.GetIndexParameters().Length == 0 && !IsHidden(property.Name) && DescribeType(Nullable.GetUnderlyingType(property.PropertyType) ?? property.PropertyType) != null)
+            .OrderBy(property => property.Name, StringComparer.Ordinal);
+
+    private static void AddSettingText(JsonObject entry, string titleKey, CultureInfo culture)
+    {
+        entry["title"] = Strings.ResourceManager.GetStringSafe(titleKey, culture);
+        string? description = Strings.ResourceManager.GetString(titleKey[..^".Title".Length] + ".Description", culture);
+        if (!string.IsNullOrWhiteSpace(description))
+            entry["description"] = description;
+        string[] segments = titleKey.Split('.');
+        if (segments.Length >= 3)
+        {
+            string group = segments[1];
+            entry["group"] = group;
+            entry["groupTitle"] = Strings.ResourceManager.GetString($"Menu.{group}.Title", culture) ?? "";
+            entry["groupDescription"] = Strings.ResourceManager.GetString($"Menu.{group}.Description", culture) ?? "";
+        }
     }
 
     private static List<string> ResourceKeys()
@@ -162,20 +236,8 @@ internal static class GameClientBridge
             }
             if (titles.TryGetValue(property.Name, out string? titleKey))
             {
-                entry["title"] = Strings.ResourceManager.GetStringSafe(titleKey, culture);
-                string descriptionKey = titleKey[..^".Title".Length] + ".Description";
-                string? description = Strings.ResourceManager.GetString(descriptionKey, culture);
-                if (!string.IsNullOrWhiteSpace(description))
-                    entry["description"] = description;
+                AddSettingText(entry, titleKey, culture);
                 entry["localized"] = true;
-                string[] segments = titleKey.Split('.');
-                if (segments.Length >= 3)
-                {
-                    string group = segments[1];
-                    entry["group"] = group;
-                    entry["groupTitle"] = Strings.ResourceManager.GetString($"Menu.{group}.Title", culture) ?? "";
-                    entry["groupDescription"] = Strings.ResourceManager.GetString($"Menu.{group}.Description", culture) ?? "";
-                }
             }
             else
             {

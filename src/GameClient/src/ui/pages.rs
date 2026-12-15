@@ -1,9 +1,8 @@
 use super::cards::{game_icon, visible_games};
-use super::widgets::{Button, ButtonStyle, card, text};
+use super::widgets::{card, text};
 use super::{Ctx, Tab};
 use crate::bridge::{RecentGame, t};
-use crate::icons::Icon;
-use crate::{actions, client_state, theme};
+use crate::{client_state, theme};
 use freya::animation::*;
 use freya::prelude::*;
 
@@ -23,9 +22,7 @@ impl Component for PagePanel {
         let progress = fade.get().value();
         let body: Element = match tab {
             Tab::Settings => super::settings_tab::SettingsTab.into_element(),
-            Tab::Library => LibraryPage.into_element(),
-            Tab::Friends => NativePage { view: "home" }.into_element(),
-            _ => NativePage { view: "home" }.into_element(),
+            _ => LibraryPage.into_element(),
         };
         rect()
             .position(Position::new_absolute().top(0.).left(0.))
@@ -44,25 +41,6 @@ impl Component for PagePanel {
                     .overflow(Overflow::Clip)
                     .child(body),
             )
-    }
-}
-
-#[derive(PartialEq)]
-struct NativePage {
-    view: &'static str,
-}
-
-impl Component for NativePage {
-    fn render(&self) -> impl IntoElement {
-        let view = self.view;
-        rect()
-            .width(Size::fill())
-            .height(Size::fill())
-            .center()
-            .spacing(18.)
-            .child(super::widgets::icon(Icon::Window, 44., theme::secondary()))
-            .child(paragraph().span(Span::new(t("GameClient.OpenInNative")).font_size(15.).color(theme::text())).text_align(TextAlign::Center).max_width(Size::px(420.)))
-            .child(Button::new(t("GameClient.OpenNative"), ButtonStyle::Accent, EventHandler::new(move |_| { actions::open_view(view); })).leading(Icon::External))
     }
 }
 

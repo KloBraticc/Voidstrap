@@ -14,7 +14,9 @@ impl Component for Navbar {
         let ctx = use_consume::<Ctx>();
         let fullscreen = *ctx.fullscreen.read();
         let mut fullscreen_state = ctx.fullscreen;
-        let mut tabs = rect().horizontal().height(Size::fill()).cross_align(Alignment::Center).spacing(6.);
+        let maximized = *ctx.maximized.read();
+        let mut maximized_state = ctx.maximized;
+        let mut tabs = rect().horizontal().height(Size::fill()).cross_align(Alignment::Center).spacing(4.);
         for tab in Tab::ALL {
             tabs = tabs.child(TabButton { tab });
         }
@@ -38,7 +40,7 @@ impl Component for Navbar {
                     .horizontal()
                     .content(Content::Flex)
                     .cross_align(Alignment::Center)
-                    .padding((0., 24.))
+                    .padding((0., 28.))
                     .child(
                         rect()
                             .width(Size::flex(1.))
@@ -60,6 +62,26 @@ impl Component for Navbar {
                             .child(IconButton { icon: Icon::Window, tooltip: t("GameClient.OpenNative"), on_press: EventHandler::new(|_| { actions::open_view("home"); }), dot: false })
                             .child(ProfileChip)
                             .child(rect().width(Size::px(1.)).height(Size::px(22.)).margin((0., 6.)).background(theme::border()))
+                            .child(IconButton {
+                                icon: Icon::WinMinimize,
+                                tooltip: t("Ui.TitleBar.Minimize"),
+                                on_press: EventHandler::new(|_| {
+                                    Platform::get().with_window(Platform::window_id(), |window| window.set_minimized(true));
+                                }),
+                                dot: false,
+                            })
+                            .maybe(!fullscreen, |element| {
+                                element.child(IconButton {
+                                    icon: if maximized { Icon::WinRestore } else { Icon::WinMaximize },
+                                    tooltip: if maximized { t("Ui.TitleBar.Restore") } else { t("Ui.TitleBar.Maximize") },
+                                    on_press: EventHandler::new(move |_| {
+                                        let next = !*maximized_state.peek();
+                                        maximized_state.set(next);
+                                        Platform::get().with_window(Platform::window_id(), move |window| window.set_maximized(next));
+                                    }),
+                                    dot: false,
+                                })
+                            })
                             .child(IconButton {
                                 icon: if fullscreen { Icon::Minimize } else { Icon::Maximize },
                                 tooltip: if fullscreen { t("GameClient.ExitFullscreen") } else { t("GameClient.Fullscreen") },
@@ -97,12 +119,16 @@ impl Component for TabButton {
         });
         let progress = underline.get().value();
         rect()
-            .height(Size::fill())
-            .padding((0., 14.))
+            .height(Size::px(36.))
+            .padding((0., 16.))
             .main_align(Alignment::Center)
             .cross_align(Alignment::Center)
+            .corner_radius(10.)
+            .background(theme::mix(if hovered() { theme::hover() } else { Color::TRANSPARENT }, theme::hover(), progress))
+            .border(Border::new().fill(theme::mix(Color::TRANSPARENT, theme::border(), progress)).width(1.).alignment(BorderAlignment::Inner))
             .cursor(CursorIcon::Pointer)
             .a11y_role(AccessibilityRole::Tab)
+            .a11y_alt(self.tab.label())
             .on_pointer_enter(move |_| hovered.set(true))
             .on_pointer_leave(move |_| hovered.set(false))
             .on_press(move |_| {
@@ -113,19 +139,10 @@ impl Component for TabButton {
             .child(
                 label()
                     .text(self.tab.label())
-                    .font_size(14.)
-                    .font_weight(if active { FontWeight::SEMI_BOLD } else { FontWeight::MEDIUM })
+                    .font_size(15.)
+                    .font_weight(if active { FontWeight::MEDIUM } else { FontWeight::NORMAL })
                     .color(if active || hovered() { theme::text() } else { theme::secondary() })
                     .max_lines(1),
-            )
-            .child(
-                rect()
-                    .position(Position::new_absolute().bottom(12.).left(0.).right(0.))
-                    .width(Size::fill())
-                    .height(Size::px(2.))
-                    .main_align(Alignment::Center)
-                    .horizontal()
-                    .child(rect().width(Size::percent(progress * 70.)).height(Size::fill()).corner_radius(1.).background(theme::accent())),
             )
     }
 }

@@ -311,12 +311,13 @@ impl Component for StyleCard {
 }
 
 #[derive(PartialEq)]
-struct LanguageList;
+pub struct LanguageList;
 
 impl Component for LanguageList {
     fn render(&self) -> impl IntoElement {
+        let ctx = use_consume::<Ctx>();
         let bridge = bridge::get();
-        let current = bridge.language.clone();
+        let current = ctx.language.read().clone();
         let mut list = rect().width(Size::fill()).spacing(4.);
         for language in &bridge.languages {
             list = list.child(LanguageRow { code: language.code.clone(), name: language.name.clone(), active: language.code.eq_ignore_ascii_case(&current) });
@@ -340,6 +341,8 @@ struct LanguageRow {
 
 impl Component for LanguageRow {
     fn render(&self) -> impl IntoElement {
+        let ctx = use_consume::<Ctx>();
+        let mut language = ctx.language;
         let mut hovered = use_state(|| false);
         let code = self.code.clone();
         let active = self.active;
@@ -353,15 +356,17 @@ impl Component for LanguageRow {
             .corner_radius(theme::RADIUS_SM)
             .background(if active { theme::accent_soft(0x2E) } else if hovered() { theme::hover() } else { Color::TRANSPARENT })
             .cursor(CursorIcon::Pointer)
+            .a11y_role(AccessibilityRole::Button)
+            .a11y_alt(self.name.clone())
             .on_pointer_enter(move |_| hovered.set(true))
             .on_pointer_leave(move |_| hovered.set(false))
             .on_press(move |_| {
                 if active {
                     return;
                 }
-                if actions::set_setting("Locale", Value::String(code.clone())) && actions::open_menu() {
-                    super::quit();
-                }
+                actions::set_setting("Locale", Value::String(code.clone()));
+                bridge::set_language(&code);
+                language.set(code.clone());
             })
             .child(text(self.name.clone(), 13.5, theme::text()).width(Size::flex(1.)))
             .maybe(active, |element| element.child(super::widgets::icon(Icon::Check, 16., theme::accent_text())))

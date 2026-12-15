@@ -12,7 +12,7 @@ use crate::client_state;
 use crate::render::{PointerKind, Renderer};
 use crate::theme;
 use freya::prelude::*;
-use freya::winit::window::Fullscreen;
+use freya::winit::window::{Fullscreen, ResizeDirection};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -21,21 +21,17 @@ use std::rc::Rc;
 pub enum Tab {
     Play,
     Library,
-    Friends,
     Settings,
-    News,
 }
 
 impl Tab {
-    pub const ALL: [Tab; 5] = [Tab::Play, Tab::Library, Tab::Friends, Tab::Settings, Tab::News];
+    pub const ALL: [Tab; 3] = [Tab::Play, Tab::Library, Tab::Settings];
 
     pub fn label(self) -> String {
         t(match self {
             Tab::Play => "GameClient.Tab.Play",
             Tab::Library => "GameClient.Tab.Library",
-            Tab::Friends => "GameClient.Tab.Friends",
             Tab::Settings => "GameClient.Tab.Settings",
-            Tab::News => "GameClient.Tab.News",
         })
     }
 }
@@ -63,6 +59,8 @@ pub struct Ctx {
     pub settings: State<HashMap<String, Value>>,
     pub cursor: State<SceneCursor>,
     pub account_menu: State<bool>,
+    pub language: State<String>,
+    pub maximized: State<bool>,
     pub renderer: Option<Rc<Renderer>>,
 }
 
@@ -88,6 +86,44 @@ pub fn set_fullscreen(fullscreen: bool) {
 
 pub fn quit() {
     Platform::get().exit();
+}
+
+fn edge(position: Position, width: Size, height: Size, cursor: CursorIcon, direction: ResizeDirection) -> Rect {
+    rect()
+        .position(position)
+        .width(width)
+        .height(height)
+        .layer(Layer::Overlay)
+        .cursor(cursor)
+        .on_pointer_down(move |event: Event<PointerEventData>| {
+            event.stop_propagation();
+            Platform::get().with_window(Platform::window_id(), move |window| {
+                let _ = window.drag_resize_window(direction);
+            });
+        })
+}
+
+#[derive(PartialEq)]
+struct ResizeEdges;
+
+impl Component for ResizeEdges {
+    fn render(&self) -> impl IntoElement {
+        const EDGE: f32 = 5.;
+        const CORNER: f32 = 12.;
+        rect()
+            .position(Position::new_absolute().top(0.).left(0.))
+            .width(Size::fill())
+            .height(Size::fill())
+            .layer(Layer::Overlay)
+            .child(edge(Position::new_absolute().top(0.).left(CORNER).right(CORNER), Size::fill(), Size::px(EDGE), CursorIcon::NResize, ResizeDirection::North))
+            .child(edge(Position::new_absolute().bottom(0.).left(CORNER).right(CORNER), Size::fill(), Size::px(EDGE), CursorIcon::SResize, ResizeDirection::South))
+            .child(edge(Position::new_absolute().top(CORNER).left(0.).bottom(CORNER), Size::px(EDGE), Size::fill(), CursorIcon::WResize, ResizeDirection::West))
+            .child(edge(Position::new_absolute().top(CORNER).right(0.).bottom(CORNER), Size::px(EDGE), Size::fill(), CursorIcon::EResize, ResizeDirection::East))
+            .child(edge(Position::new_absolute().top(0.).left(0.), Size::px(CORNER), Size::px(CORNER), CursorIcon::NwResize, ResizeDirection::NorthWest))
+            .child(edge(Position::new_absolute().top(0.).right(0.), Size::px(CORNER), Size::px(CORNER), CursorIcon::NeResize, ResizeDirection::NorthEast))
+            .child(edge(Position::new_absolute().bottom(0.).left(0.), Size::px(CORNER), Size::px(CORNER), CursorIcon::SwResize, ResizeDirection::SouthWest))
+            .child(edge(Position::new_absolute().bottom(0.).right(0.), Size::px(CORNER), Size::px(CORNER), CursorIcon::SeResize, ResizeDirection::SouthEast))
+    }
 }
 
 pub struct ClientApp;
@@ -122,9 +158,12 @@ impl App for ClientApp {
                 settings: State::create(settings),
                 cursor: State::create(SceneCursor::Default),
                 account_menu: State::create(false),
+                language: State::create(bridge::language()),
+                maximized: State::create(false),
                 renderer,
             }
         });
+        let language = ctx.language.read().clone();
         let light = *ctx.light.read();
         let solid = *ctx.solid.read();
         theme::set_light(light);
@@ -143,6 +182,18 @@ impl App for ClientApp {
         let renderer_move = ctx.renderer.clone();
         let renderer_up = ctx.renderer.clone();
         let scale_factor = *Platform::get().current_window().scale_factor.read() as f32;
+        let root_size = *Platform::get().current_window().root_size.read();
+        let mut maximized = ctx.maximized;
+        use_side_effect_with_deps(&(root_size.width.to_bits(), root_size.height.to_bits()), move |_| {
+            Platform::get().with_window(Platform::window_id(), move |window| {
+                let value = window.is_maximized();
+                if *maximized.peek() != value {
+                    maximized.set(value);
+                }
+            });
+        });
+        let fullscreen = *ctx.fullscreen.read();
+        let resizable = !fullscreen && !*ctx.maximized.read();
         rect()
             .width(Size::fill())
             .height(Size::fill())
@@ -185,7 +236,7 @@ impl App for ClientApp {
             .child(scene::SceneLayer)
             .child(
                 rect()
-                    .key((light, solid))
+                    .key((light, solid, language))
                     .position(Position::new_absolute().top(0.).left(0.))
                     .width(Size::fill())
                     .height(Size::fill())
@@ -196,7 +247,8 @@ impl App for ClientApp {
                     .child(navbar::Navbar)
                     .maybe(*ctx.account_menu.read() && !onboarding, |element| element.child(navbar::AccountMenu))
                     .maybe(tour.is_some() && !onboarding, |element| element.child(tour::Tour))
-                    .maybe(onboarding, |element| element.child(onboarding::Onboarding)),
+                    .maybe(onboarding, |element| element.child(onboarding::Onboarding))
+                    .maybe(resizable, |element| element.child(ResizeEdges)),
             )
     }
 }

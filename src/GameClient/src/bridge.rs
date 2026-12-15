@@ -2,7 +2,7 @@ use serde::Deserialize;
 use serde_json::Value;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::OnceLock;
+use std::sync::{Mutex, OnceLock};
 
 #[derive(Deserialize, Default, Clone)]
 #[serde(rename_all = "camelCase", default)]
@@ -19,6 +19,7 @@ pub struct Bridge {
     pub accounts: Vec<AccountEntry>,
     pub settings: Vec<SettingEntry>,
     pub languages: Vec<LanguageOption>,
+    pub locales: HashMap<String, LocaleData>,
     pub settings_path: String,
     pub voidstrap_path: String,
 }
@@ -92,7 +93,75 @@ pub struct LanguageOption {
     pub name: String,
 }
 
+#[derive(Deserialize, Default, Clone, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct LocaleData {
+    pub group_separator: String,
+    pub right_to_left: bool,
+    pub strings: HashMap<String, String>,
+    pub settings: HashMap<String, SettingText>,
+}
+
+#[derive(Deserialize, Default, Clone, PartialEq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct SettingText {
+    pub title: String,
+    pub description: String,
+    pub group: String,
+    pub group_title: String,
+    pub group_description: String,
+    pub options: Vec<String>,
+}
+
 static BRIDGE: OnceLock<Bridge> = OnceLock::new();
+static LANGUAGE: Mutex<String> = Mutex::new(String::new());
+
+pub fn language() -> String {
+    let current = LANGUAGE.lock().unwrap().clone();
+    if current.is_empty() { get().language.clone() } else { current }
+}
+
+pub fn set_language(code: &str) {
+    *LANGUAGE.lock().unwrap() = code.to_string();
+}
+
+fn locale() -> Option<&'static LocaleData> {
+    let bridge = get();
+    let code = language();
+    bridge.locales.get(&code).or_else(|| bridge.locales.iter().find(|(key, _)| key.eq_ignore_ascii_case(&code)).map(|(_, value)| value))
+}
+
+pub fn setting_text(name: &str) -> Option<&'static SettingText> {
+    locale().and_then(|locale| locale.settings.get(name))
+}
+
+pub fn option_label(entry: &SettingEntry, index: usize) -> String {
+    setting_text(&entry.name)
+        .and_then(|text| text.options.get(index))
+        .filter(|label| !label.is_empty())
+        .cloned()
+        .or_else(|| entry.options.get(index).map(|option| option.label.clone()))
+        .unwrap_or_default()
+}
+
+impl SettingEntry {
+    pub fn localized_title(&self) -> String {
+        let text = setting_text(&self.name).map(|text| text.title.clone()).filter(|title| !title.is_empty());
+        let title = text.unwrap_or_else(|| self.title.clone());
+        if title.is_empty() { self.name.clone() } else { title }
+    }
+
+    pub fn localized_description(&self) -> String {
+        setting_text(&self.name).map(|text| text.description.clone()).filter(|value| !value.is_empty()).unwrap_or_else(|| self.description.clone())
+    }
+
+    pub fn localized_group(&self) -> (String, String) {
+        match setting_text(&self.name).filter(|text| !text.group.is_empty()) {
+            Some(text) => (text.group_title.clone(), text.group_description.clone()),
+            None => (self.group_title.clone(), self.group_description.clone()),
+        }
+    }
+}
 static BRIDGE_PATH: OnceLock<PathBuf> = OnceLock::new();
 
 pub fn load(path: &Path) -> Result<(), String> {
@@ -116,10 +185,10 @@ pub fn directory() -> PathBuf {
 }
 
 pub fn t(key: &str) -> String {
-    get()
-        .strings
-        .get(key)
+    locale()
+        .and_then(|locale| locale.strings.get(key))
         .filter(|value| !value.is_empty())
+        .or_else(|| get().strings.get(key).filter(|value| !value.is_empty()))
         .cloned()
         .unwrap_or_default()
 }
@@ -133,7 +202,7 @@ pub fn tf(key: &str, args: &[&str]) -> String {
 }
 
 pub fn format_count(value: i64) -> String {
-    let separator = get().group_separator.clone();
+    let separator = locale().map(|locale| locale.group_separator.clone()).unwrap_or_else(|| get().group_separator.clone());
     let digits = value.unsigned_abs().to_string();
     let mut out = String::new();
     for (index, character) in digits.chars().enumerate() {

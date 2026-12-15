@@ -18,6 +18,9 @@ pub enum Icon {
     User,
     Gauge,
     External,
+    WinMinimize,
+    WinMaximize,
+    WinRestore,
 }
 
 impl Icon {
@@ -34,6 +37,9 @@ impl Icon {
             Icon::Check => "<path d=\"M20 6 9 17l-5-5\"/>",
             Icon::User => "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>",
             Icon::Gauge => "<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>",
+            Icon::WinMinimize => "<path d=\"M5 12h14\"/>",
+            Icon::WinMaximize => "<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\"/>",
+            Icon::WinRestore => "<rect x=\"4\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2\"/>",
             Icon::External => "<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>",
         })
     }

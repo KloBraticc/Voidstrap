@@ -47,7 +47,15 @@ fn main() {
         .with_decorations(false)
         .with_transparency(false)
         .with_background(theme::BACKGROUND)
-        .with_window_attributes(move |attributes, _| attributes.with_fullscreen(if fullscreen { Some(Fullscreen::Borderless(None)) } else { None }));
+        .with_window_attributes(move |attributes, _| {
+            let attributes = attributes.with_resizable(true).with_fullscreen(if fullscreen { Some(Fullscreen::Borderless(None)) } else { None });
+            #[cfg(target_os = "windows")]
+            let attributes = {
+                use freya::winit::platform::windows::{CornerPreference, WindowAttributesExtWindows};
+                attributes.with_undecorated_shadow(true).with_corner_preference(CornerPreference::Round).with_skip_taskbar(false)
+            };
+            attributes
+        });
     let config = LaunchConfig::new()
         .with_window(window)
         .with_font("Poppins", &include_bytes!("../assets/fonts/Poppins-Regular.ttf")[..])
