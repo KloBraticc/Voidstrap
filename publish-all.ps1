@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [string[]]$Only = @('all'),
 
@@ -1215,11 +1215,6 @@ function Invoke-WindowsLauncherBuild {
     $payload = Join-Path $payloadDir 'Voidstrap.exe'
     Move-Item -LiteralPath $Job.Expected -Destination $payload -Force
 
-    $clientTarget = Join-Path $launcherRoot 'client-target'
-    & $cargo +stable-x86_64-pc-windows-msvc build --release --quiet --target x86_64-pc-windows-msvc --manifest-path (Join-Path $Root 'src/GameClient/Cargo.toml') --target-dir $clientTarget
-    if ($LASTEXITCODE -ne 0) { throw "the Game Client build exited with code $LASTEXITCODE" }
-    $env:VOIDSTRAP_LAUNCHER_CLIENT = Join-Path $clientTarget 'x86_64-pc-windows-msvc/release/VoidstrapClient.exe'
-    $env:VOIDSTRAP_LAUNCHER_CLIENT_DATA = Join-Path $clientTarget 'x86_64-pc-windows-msvc/release/icudtl.dat'
     $env:VOIDSTRAP_LAUNCHER_PAYLOAD = $payload
     $env:VOIDSTRAP_VERSION = Get-VoidstrapVersion
     try {
@@ -1227,8 +1222,6 @@ function Invoke-WindowsLauncherBuild {
         if ($LASTEXITCODE -ne 0) { throw "cargo exited with code $LASTEXITCODE" }
     } finally {
         Remove-Item Env:VOIDSTRAP_LAUNCHER_PAYLOAD -ErrorAction SilentlyContinue
-        Remove-Item Env:VOIDSTRAP_LAUNCHER_CLIENT -ErrorAction SilentlyContinue
-        Remove-Item Env:VOIDSTRAP_LAUNCHER_CLIENT_DATA -ErrorAction SilentlyContinue
         Remove-Item Env:VOIDSTRAP_VERSION -ErrorAction SilentlyContinue
     }
 

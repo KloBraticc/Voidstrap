@@ -1,14 +1,82 @@
+using System.IO.Compression;
 using System.Windows;
 
 namespace Voidstrap.Integrations.GameClient;
 
 internal static class GameClientLauncher
 {
-    public static string ExecutablePath =>
-        Path.Combine(
-            Path.GetDirectoryName(Environment.ProcessPath) ?? AppContext.BaseDirectory,
-            OperatingSystem.IsWindows() ? App.GameClientAppName + ".exe" : App.GameClientAppName
-        );
+    private static string ExecutableName => OperatingSystem.IsWindows() ? App.GameClientAppName + ".exe" : App.GameClientAppName;
+
+    private static string InstallDirectory => Path.Combine(Paths.LocalAppData, "Voidstrap", "GameClient", App.GameClientRelease);
+
+    private static string AssetName => (OperatingSystem.IsWindows() ? "VoidstrapClient-win-x64" : "VoidstrapClient-linux-x64") + ".zip";
+
+    public static string ExecutablePath
+    {
+        get
+        {
+            string local = Path.Combine(Path.GetDirectoryName(Environment.ProcessPath) ?? AppContext.BaseDirectory, ExecutableName);
+            return IsComplete(local) ? local : Path.Combine(InstallDirectory, ExecutableName);
+        }
+    }
+
+    private static bool IsComplete(string executable) =>
+        File.Exists(executable)
+        && (!OperatingSystem.IsWindows() || File.Exists(Path.Combine(Path.GetDirectoryName(executable) ?? "", App.GameClientTextDataName)));
+
+    private static async Task<bool> InstallAsync(CancellationToken token)
+    {
+        const string LOG_IDENT = "GameClientLauncher::InstallAsync";
+        string staging = InstallDirectory + ".download";
+        string archive = staging + ".zip";
+        try
+        {
+            if (Directory.Exists(staging))
+                Directory.Delete(staging, true);
+            string url = App.GameClientDownloadBase + App.GameClientRelease + "/" + AssetName;
+            App.Logger.WriteLine(LOG_IDENT, "Downloading the Game Client from " + url);
+            using (HttpResponseMessage response = await App.HttpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token))
+            {
+                response.EnsureSuccessStatusCode();
+                Directory.CreateDirectory(Path.GetDirectoryName(archive)!);
+                await using FileStream file = File.Create(archive);
+                await response.Content.CopyToAsync(file, token);
+            }
+            ZipFile.ExtractToDirectory(archive, staging);
+            if (!IsComplete(Path.Combine(staging, ExecutableName)))
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The downloaded Game Client archive is incomplete");
+                return false;
+            }
+            if (!OperatingSystem.IsWindows())
+                Voidstrap.Utility.InstallRecord.MakeExecutable(Path.Combine(staging, ExecutableName));
+            if (Directory.Exists(InstallDirectory))
+                Directory.Delete(InstallDirectory, true);
+            Directory.Move(staging, InstallDirectory);
+            string parent = Path.GetDirectoryName(InstallDirectory)!;
+            foreach (string old in Directory.GetDirectories(parent))
+                if (!string.Equals(old, InstallDirectory, StringComparison.OrdinalIgnoreCase))
+                    Directory.Delete(old, true);
+            App.Logger.WriteLine(LOG_IDENT, "Installed the Game Client");
+            return true;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException or InvalidDataException or TaskCanceledException)
+        {
+            App.Logger.WriteException(LOG_IDENT, ex);
+            return false;
+        }
+        finally
+        {
+            try
+            {
+                if (File.Exists(archive))
+                    File.Delete(archive);
+                if (Directory.Exists(staging))
+                    Directory.Delete(staging, true);
+            }
+            catch (IOException) { }
+        }
+    }
 
     public static void ApplyRequestedAccountSwitch()
     {
@@ -44,15 +112,15 @@ internal static class GameClientLauncher
     {
         const string LOG_IDENT = "GameClientLauncher::TryLaunch";
         string executable = ExecutablePath;
-        if (!File.Exists(executable))
+        if (!IsComplete(executable))
         {
-            App.Logger.WriteLine(LOG_IDENT, "The Game Client executable is missing at " + executable + ", opening the native window");
-            return false;
-        }
-        if (OperatingSystem.IsWindows() && !File.Exists(Path.Combine(Path.GetDirectoryName(executable) ?? AppContext.BaseDirectory, App.GameClientTextDataName)))
-        {
-            App.Logger.WriteLine(LOG_IDENT, "The Game Client text data is missing next to " + executable + ", opening the native window");
-            return false;
+            using CancellationTokenSource timeout = new(TimeSpan.FromMinutes(2));
+            if (!Task.Run(() => InstallAsync(timeout.Token)).GetAwaiter().GetResult())
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The Game Client could not be installed, opening the native window");
+                return false;
+            }
+            executable = ExecutablePath;
         }
         string? bridge;
         try

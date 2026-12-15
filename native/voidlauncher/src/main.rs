@@ -24,10 +24,6 @@ const RT_RCDATA: u16 = 10;
 const PAYLOAD_DIR: &str = env!("VOIDSTRAP_PAYLOAD_DIR");
 const DOTNET_MAJOR: &str = env!("VOIDSTRAP_DOTNET_MAJOR");
 const PAYLOAD_LEN: &str = env!("VOIDSTRAP_PAYLOAD_LEN");
-const CLIENT_ID: u16 = 102;
-const CLIENT_LEN: &str = env!("VOIDSTRAP_PAYLOAD_LEN_CLIENT");
-const CLIENT_DATA_ID: u16 = 103;
-const CLIENT_DATA_LEN: &str = env!("VOIDSTRAP_PAYLOAD_LEN_CLIENT_DATA");
 const STD_INPUT_HANDLE: u32 = -10i32 as u32;
 const STD_OUTPUT_HANDLE: u32 = -11i32 as u32;
 const STD_ERROR_HANDLE: u32 = -12i32 as u32;
@@ -63,14 +59,6 @@ fn main() -> ExitCode {
         Some(path) => path,
         None => return fail(strings::unpack_failed()),
     };
-    if CLIENT_LEN != "0" {
-        if let Some(directory) = app.parent() {
-            if CLIENT_DATA_LEN != "0" {
-                let _ = extract(CLIENT_DATA_ID, &directory.join("icudtl.dat"), CLIENT_DATA_LEN);
-            }
-            let _ = extract(CLIENT_ID, &directory.join("VoidstrapClient.exe"), CLIENT_LEN);
-        }
-    }
     let console_mode = is_console_command();
     if console_mode
         && !is_handle_redirected(STD_INPUT_HANDLE)
@@ -293,35 +281,29 @@ fn prefers_net11() -> bool {
 }
 
 fn unpack(id: u16, name: &str, length: &str) -> Option<PathBuf> {
-    let base = Path::new(&env::var_os("LOCALAPPDATA")?).join("Voidstrap").join("Bin");
-    let app = base.join(name).join("Voidstrap.exe");
-    extract(id, &app, length)?;
-    remove_old_versions(&base);
-    Some(app)
-}
-
-fn extract(id: u16, target: &Path, length: &str) -> Option<()> {
     let bytes = payload(id)?;
-    let directory = target.parent()?;
+    let base = Path::new(&env::var_os("LOCALAPPDATA")?).join("Voidstrap").join("Bin");
+    let directory = base.join(name);
+    let app = directory.join("Voidstrap.exe");
     let expected_len: u64 = length.parse().unwrap_or(0);
     let check_len = if expected_len > 0 { expected_len } else { bytes.len() as u64 };
-    if fs::metadata(target).map(|meta| meta.len() == check_len).unwrap_or(false) {
-        return Some(());
-    }
-    fs::create_dir_all(directory).ok()?;
-    let temporary = directory.join(format!("payload.{}.{}.tmp", id, std::process::id()));
-    let mut write_bytes = Vec::with_capacity(check_len as usize);
-    lzma_rust2::XzReader::new(bytes, false).read_to_end(&mut write_bytes).ok()?;
-    if write_bytes.len() as u64 != check_len {
-        return None;
-    }
-    if fs::write(&temporary, &write_bytes).is_err() || fs::rename(&temporary, target).is_err() {
-        let _ = fs::remove_file(&temporary);
-        if !fs::metadata(target).map(|meta| meta.len() == check_len).unwrap_or(false) {
+    if !fs::metadata(&app).map(|meta| meta.len() == check_len).unwrap_or(false) {
+        fs::create_dir_all(&directory).ok()?;
+        let temporary = directory.join(format!("Voidstrap.{}.tmp", std::process::id()));
+        let mut write_bytes = Vec::with_capacity(check_len as usize);
+        lzma_rust2::XzReader::new(bytes, false).read_to_end(&mut write_bytes).ok()?;
+        if write_bytes.len() as u64 != check_len {
             return None;
         }
+        if fs::write(&temporary, &write_bytes).is_err() || fs::rename(&temporary, &app).is_err() {
+            let _ = fs::remove_file(&temporary);
+            if !fs::metadata(&app).map(|meta| meta.len() == check_len).unwrap_or(false) {
+                return None;
+            }
+        }
     }
-    Some(())
+    remove_old_versions(&base);
+    Some(app)
 }
 
 fn remove_old_versions(base: &Path) {
