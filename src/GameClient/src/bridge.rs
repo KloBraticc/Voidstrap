@@ -26,6 +26,7 @@ pub struct Bridge {
 #[serde(rename_all = "camelCase", default)]
 pub struct AvatarFiles {
     pub obj_path: String,
+    pub mtl_path: String,
     pub texture_path: String,
 }
 

@@ -10,6 +10,7 @@ unsafe extern "C" {
     fn vr_step(scene: *mut c_void, dt_seconds: f64);
     fn vr_render(scene: *mut c_void, bgra: *mut c_uint, width: c_int, height: c_int, stride_bytes: c_int) -> c_int;
     fn vr_load_avatar_obj(scene: *mut c_void, obj_path_utf8: *const c_char, texture_png_path_utf8: *const c_char) -> c_int;
+    fn vr_load_avatar_mtl(scene: *mut c_void, obj_path_utf8: *const c_char, mtl_path_utf8: *const c_char) -> c_int;
     fn vr_pointer(scene: *mut c_void, kind: c_int, x: f32, y: f32, width: c_int, height: c_int) -> c_int;
     fn vr_last_error() -> *const c_char;
 }
@@ -47,10 +48,18 @@ impl Scene {
         Ok(Self { handle })
     }
 
-    pub fn load_avatar(&mut self, obj: &str, png: &str) -> Result<(), String> {
+    pub fn load_avatar(&mut self, obj: &str, material: &str) -> Result<(), String> {
+        let is_mtl = material.to_ascii_lowercase().ends_with(".mtl");
         let obj = CString::new(obj).map_err(|error| error.to_string())?;
-        let png = CString::new(png).map_err(|error| error.to_string())?;
-        if unsafe { vr_load_avatar_obj(self.handle, obj.as_ptr(), png.as_ptr()) } == 0 {
+        let material = CString::new(material).map_err(|error| error.to_string())?;
+        let loaded = unsafe {
+            if is_mtl {
+                vr_load_avatar_mtl(self.handle, obj.as_ptr(), material.as_ptr())
+            } else {
+                vr_load_avatar_obj(self.handle, obj.as_ptr(), material.as_ptr())
+            }
+        };
+        if loaded == 0 {
             return Err(last_error());
         }
         Ok(())

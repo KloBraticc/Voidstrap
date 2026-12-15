@@ -58,7 +58,7 @@ internal static class GameClientBridge
                 };
                 VoidRenderAvatarFiles? avatar = await FetchAvatarAsync(account.UserId, token).ConfigureAwait(false);
                 if (avatar != null)
-                    root["avatar"] = new JsonObject { ["objPath"] = avatar.ObjPath, ["texturePath"] = avatar.TexturePath };
+                    root["avatar"] = new JsonObject { ["objPath"] = avatar.ObjPath, ["mtlPath"] = avatar.MtlPath };
             }
             root["recentGames"] = await BuildRecentGamesAsync(token).ConfigureAwait(false);
             Directory.CreateDirectory(Paths.Cache);

@@ -103,7 +103,7 @@ impl App for ClientApp {
             let renderer = if bridge.place_path.is_empty() {
                 None
             } else {
-                let avatar = bridge.avatar.as_ref().filter(|avatar| !avatar.obj_path.is_empty()).map(|avatar| (avatar.obj_path.clone(), avatar.texture_path.clone()));
+                let avatar = bridge.avatar.as_ref().filter(|avatar| !avatar.obj_path.is_empty()).map(|avatar| (avatar.obj_path.clone(), if avatar.mtl_path.is_empty() { avatar.texture_path.clone() } else { avatar.mtl_path.clone() }));
                 Some(Rc::new(Renderer::start(bridge.place_path.clone(), avatar)))
             };
             Ctx {

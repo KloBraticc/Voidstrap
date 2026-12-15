@@ -1,12 +1,20 @@
+using System.Security.Cryptography;
+
 namespace Voidstrap.Integrations.VoidRender;
 
-internal sealed record VoidRenderAvatarFiles(string ObjPath, string TexturePath);
+internal sealed record VoidRenderAvatarFiles(string ObjPath, string MtlPath);
 
 internal static class VoidRenderAvatar
 {
     private const long MaxAssetBytes = 32L * 1024 * 1024;
 
     private const int MaxPollAttempts = 12;
+
+    private const int MaxTextures = 64;
+
+    private const string ObjFileName = "avatar.obj";
+
+    private const string MtlFileName = "avatar.mtl";
 
     private static readonly TimeSpan PollDelay = TimeSpan.FromSeconds(2);
 
@@ -31,37 +39,57 @@ internal static class VoidRenderAvatar
                 App.Logger.WriteLine(LOG_IDENT, "The 3D avatar was not ready in time");
                 return null;
             }
+            string version = VersionKey(manifestUrl);
+            string root = UserDirectory(userId);
+            string directory = Path.Combine(root, version);
+            VoidRenderAvatarFiles? cached = Complete(directory);
+            if (cached != null)
+                return cached;
             string manifestJson = await Http.GetString(manifestUrl, token).ConfigureAwait(false);
             using JsonDocument manifest = JsonDocument.Parse(manifestJson);
-            JsonElement root = manifest.RootElement;
-            string? objHash = root.TryGetProperty("obj", out JsonElement obj) ? obj.GetString() : null;
-            string? textureHash = null;
-            if (root.TryGetProperty("textures", out JsonElement textures) && textures.ValueKind == JsonValueKind.Array)
+            JsonElement element = manifest.RootElement;
+            string? objHash = element.TryGetProperty("obj", out JsonElement obj) ? obj.GetString() : null;
+            string? mtlHash = element.TryGetProperty("mtl", out JsonElement mtl) ? mtl.GetString() : null;
+            if (!IsHash(objHash) || !IsHash(mtlHash))
             {
-                foreach (JsonElement texture in textures.EnumerateArray())
-                {
-                    textureHash = texture.GetString();
-                    if (!string.IsNullOrWhiteSpace(textureHash))
-                        break;
-                }
-            }
-            if (!IsHash(objHash) || !IsHash(textureHash))
-            {
-                App.Logger.WriteLine(LOG_IDENT, "The avatar manifest had no usable mesh or texture");
+                App.Logger.WriteLine(LOG_IDENT, "The avatar manifest had no usable mesh or material file");
                 return null;
             }
-            string directory = Path.Combine(Paths.Cache, "GameClient", "Avatar", userId.ToString(CultureInfo.InvariantCulture));
-            Directory.CreateDirectory(directory);
-            string objPath = Path.Combine(directory, objHash + ".obj");
-            string texturePath = Path.Combine(directory, textureHash + ".png");
-            await DownloadAsync(CdnUrl(objHash!), objPath, token).ConfigureAwait(false);
-            await DownloadAsync(CdnUrl(textureHash!), texturePath, token).ConfigureAwait(false);
-            foreach (string stale in Directory.EnumerateFiles(directory))
+            List<string> textures = new();
+            if (element.TryGetProperty("textures", out JsonElement list) && list.ValueKind == JsonValueKind.Array)
             {
-                if (!string.Equals(stale, objPath, StringComparison.OrdinalIgnoreCase) && !string.Equals(stale, texturePath, StringComparison.OrdinalIgnoreCase))
-                    TryDelete(stale);
+                foreach (JsonElement texture in list.EnumerateArray())
+                {
+                    if (texture.GetString() is { } hash && IsHash(hash) && !textures.Contains(hash) && textures.Count < MaxTextures)
+                        textures.Add(hash);
+                }
             }
-            return new VoidRenderAvatarFiles(objPath, texturePath);
+            string staging = directory + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            Directory.CreateDirectory(staging);
+            try
+            {
+                await DownloadAsync(CdnUrl(objHash!), Path.Combine(staging, ObjFileName), token).ConfigureAwait(false);
+                foreach (string texture in textures)
+                    await DownloadAsync(CdnUrl(texture), Path.Combine(staging, texture), token).ConfigureAwait(false);
+                await DownloadAsync(CdnUrl(mtlHash!), Path.Combine(staging, MtlFileName), token).ConfigureAwait(false);
+                if (Directory.Exists(directory))
+                    Directory.Delete(directory, true);
+                Directory.Move(staging, directory);
+            }
+            finally
+            {
+                TryDeleteDirectory(staging);
+            }
+            foreach (string stale in Directory.EnumerateFileSystemEntries(root))
+            {
+                if (!string.Equals(stale, directory, StringComparison.OrdinalIgnoreCase))
+                {
+                    TryDeleteDirectory(stale);
+                    TryDelete(stale);
+                }
+            }
+            App.Logger.WriteLine(LOG_IDENT, "Downloaded the 3D avatar with " + textures.Count.ToString(CultureInfo.InvariantCulture) + " textures");
+            return Complete(directory);
         }
         catch (OperationCanceledException)
         {
@@ -76,20 +104,47 @@ internal static class VoidRenderAvatar
 
     public static VoidRenderAvatarFiles? FindCached(long userId)
     {
-        string directory = Path.Combine(Paths.Cache, "GameClient", "Avatar", userId.ToString(CultureInfo.InvariantCulture));
-        if (!Directory.Exists(directory))
+        string root = UserDirectory(userId);
+        if (!Directory.Exists(root))
             return null;
-        string? obj = Directory.EnumerateFiles(directory, "*.obj").FirstOrDefault();
-        string? texture = Directory.EnumerateFiles(directory, "*.png").FirstOrDefault();
-        return obj != null && texture != null ? new VoidRenderAvatarFiles(obj, texture) : null;
+        return Directory.EnumerateDirectories(root)
+            .Where(directory => !directory.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase))
+            .OrderByDescending(Directory.GetLastWriteTimeUtc)
+            .Select(Complete)
+            .FirstOrDefault(files => files != null);
+    }
+
+    private static string UserDirectory(long userId) =>
+        Path.Combine(Paths.Cache, "GameClient", "Avatar", userId.ToString(CultureInfo.InvariantCulture));
+
+    private static VoidRenderAvatarFiles? Complete(string directory)
+    {
+        string obj = Path.Combine(directory, ObjFileName);
+        string mtl = Path.Combine(directory, MtlFileName);
+        return File.Exists(obj) && File.Exists(mtl) ? new VoidRenderAvatarFiles(obj, mtl) : null;
+    }
+
+    private static string VersionKey(string manifestUrl)
+    {
+        string segment = new Uri(manifestUrl).AbsolutePath.Trim('/');
+        string key = new string(segment.Where(character => char.IsAsciiLetterOrDigit(character) || character == '-').ToArray());
+        if (key.Length is 0 or > 120)
+            key = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(manifestUrl)))[..32];
+        return key;
     }
 
     private static async Task<string?> ResolveManifestUrlAsync(long userId, CancellationToken token)
     {
+        const string LOG_IDENT = "VoidRenderAvatar::ResolveManifestUrlAsync";
         string url = "https://thumbnails.roblox.com/v1/users/avatar-3d?userId=" + userId.ToString(CultureInfo.InvariantCulture);
         for (int attempt = 0; attempt < MaxPollAttempts; attempt++)
         {
-            string json = await Http.GetString(url, token).ConfigureAwait(false);
+            string? json = await RobloxCookie.GetAuthenticatedStringAsync(url, token).ConfigureAwait(false);
+            if (json == null)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The 3D avatar request needs a signed in Roblox account");
+                return null;
+            }
             using JsonDocument document = JsonDocument.Parse(json);
             JsonElement root = document.RootElement;
             string state = root.TryGetProperty("state", out JsonElement stateElement) ? stateElement.GetString() ?? "" : "";
@@ -108,8 +163,6 @@ internal static class VoidRenderAvatar
 
     private static async Task DownloadAsync(string url, string path, CancellationToken token)
     {
-        if (File.Exists(path) && new FileInfo(path).Length > 0)
-            return;
         string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
@@ -133,6 +186,17 @@ internal static class VoidRenderAvatar
         {
             if (File.Exists(path))
                 File.Delete(path);
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+    }
+
+    private static void TryDeleteDirectory(string path)
+    {
+        try
+        {
+            if (Directory.Exists(path))
+                Directory.Delete(path, true);
         }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
