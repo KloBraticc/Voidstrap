@@ -85,7 +85,15 @@ pub fn set_fullscreen(fullscreen: bool) {
             window.set_undecorated_shadow(!fullscreen);
             window.set_corner_preference(if fullscreen { CornerPreference::DoNotRound } else { CornerPreference::Round });
         }
-        window.set_fullscreen(if fullscreen { Some(Fullscreen::Borderless(window.current_monitor())) } else { None });
+        window.set_resizable(!fullscreen);
+        let monitor = window.current_monitor().or_else(|| window.primary_monitor());
+        window.set_fullscreen(if fullscreen { Some(Fullscreen::Borderless(monitor.clone())) } else { None });
+        if fullscreen {
+            if let Some(monitor) = monitor {
+                window.set_outer_position(monitor.position());
+                let _ = window.request_inner_size(monitor.size());
+            }
+        }
         window.focus_window();
     });
     client_state::update(|state| state.fullscreen = fullscreen);

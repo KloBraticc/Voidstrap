@@ -26,13 +26,15 @@ impl Component for Navbar {
             .height(Size::px(theme::NAVBAR_HEIGHT))
             .layer(Layer::Relative(5))
             .on_pointer_down(|event: Event<PointerEventData>| event.stop_propagation())
-            .child(
-                rect()
-                    .position(Position::new_absolute().top(0.).left(0.))
-                    .width(Size::fill())
-                    .height(Size::fill())
-                    .window_drag(),
-            )
+            .maybe(!fullscreen, |element| {
+                element.child(
+                    rect()
+                        .position(Position::new_absolute().top(0.).left(0.))
+                        .width(Size::fill())
+                        .height(Size::fill())
+                        .window_drag(),
+                )
+            })
             .child(
                 rect()
                     .width(Size::fill())
