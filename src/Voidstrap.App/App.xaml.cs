@@ -37,7 +37,7 @@ public partial class App : Application
 
     internal const string GameClientAppName = "VoidstrapClient";
     internal const string GameClientTextDataName = "icudtl.dat";
-    internal const string GameClientRelease = "gameclient-3";
+    internal const string GameClientRelease = "gameclient-4";
     internal const string GameClientDownloadBase = "https://github.com/KloBraticc/VoidRender/releases/download/";
 
     public static readonly int WrappedYear = Math.Max(2026, DateTime.Now.Month >= 11 ? DateTime.Now.Year : DateTime.Now.Year - 1);

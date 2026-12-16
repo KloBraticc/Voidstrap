@@ -13,9 +13,22 @@ unsafe extern "C" {
     fn vr_load_avatar_mtl(scene: *mut c_void, obj_path_utf8: *const c_char, mtl_path_utf8: *const c_char) -> c_int;
     fn vr_pointer(scene: *mut c_void, kind: c_int, x: f32, y: f32, width: c_int, height: c_int) -> c_int;
     fn vr_last_error() -> *const c_char;
+    fn vr_set_time_mode(scene: *mut c_void, mode: c_int, speed: f32) -> c_int;
+    fn vr_set_time_of_day(scene: *mut c_void, hour: f32) -> c_int;
 }
 
 const MAX_DIMENSION: u32 = 4096;
+const CYCLE_TIME_MODE: c_int = 2;
+const CYCLE_SPEED: f32 = 48.0;
+
+fn random_hour() -> f32 {
+    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|time| time.as_nanos() as u64).unwrap_or(0);
+    let mut value = nanos ^ ((std::process::id() as u64) << 32);
+    value ^= value >> 33;
+    value = value.wrapping_mul(0xff51afd7ed558ccd);
+    value ^= value >> 33;
+    (value % 24_000) as f32 / 1000.0
+}
 const FRAME_BUDGET: Duration = Duration::from_micros(16_600);
 const SLOW_FRAME_MS: f32 = 24.0;
 const FAST_FRAME_MS: f32 = 12.0;
@@ -44,6 +57,10 @@ impl Scene {
         let handle = unsafe { vr_open(path.as_ptr()) };
         if handle.is_null() {
             return Err(last_error());
+        }
+        unsafe {
+            vr_set_time_mode(handle, CYCLE_TIME_MODE, CYCLE_SPEED);
+            vr_set_time_of_day(handle, random_hour());
         }
         Ok(Self { handle })
     }
