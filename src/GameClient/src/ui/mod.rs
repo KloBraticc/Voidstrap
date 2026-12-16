@@ -77,14 +77,10 @@ pub fn option_value(name: &str, index: usize) -> Option<Value> {
     bridge::get().settings.iter().find(|entry| entry.name == name).and_then(|entry| entry.options.get(index)).map(|option| option.value.clone())
 }
 
+static FULLSCREEN_APPLIED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 pub fn set_fullscreen(fullscreen: bool) {
     Platform::get().with_window(Platform::window_id(), move |window| {
-        #[cfg(target_os = "windows")]
-        {
-            use freya::winit::platform::windows::{CornerPreference, WindowExtWindows};
-            window.set_undecorated_shadow(!fullscreen);
-            window.set_corner_preference(if fullscreen { CornerPreference::DoNotRound } else { CornerPreference::Round });
-        }
         window.set_resizable(!fullscreen);
         let monitor = window.current_monitor().or_else(|| window.primary_monitor());
         window.set_fullscreen(if fullscreen { Some(Fullscreen::Borderless(monitor.clone())) } else { None });
@@ -94,6 +90,21 @@ pub fn set_fullscreen(fullscreen: bool) {
                 let _ = window.request_inner_size(monitor.size());
             }
         }
+        #[cfg(target_os = "windows")]
+        {
+            use freya::winit::platform::windows::{CornerPreference, WindowExtWindows};
+            window.set_undecorated_shadow(!fullscreen);
+            window.set_corner_preference(if fullscreen { CornerPreference::DoNotRound } else { CornerPreference::Round });
+            use freya::winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+            if let Ok(handle) = window.window_handle() {
+                if let RawWindowHandle::Win32(handle) = handle.as_raw() {
+                    crate::win_fullscreen::apply(handle.hwnd.get(), fullscreen);
+                    FULLSCREEN_APPLIED.store(true, std::sync::atomic::Ordering::Relaxed);
+                }
+            }
+        }
+        #[cfg(not(target_os = "windows"))]
+        FULLSCREEN_APPLIED.store(true, std::sync::atomic::Ordering::Relaxed);
         window.focus_window();
     });
     client_state::update(|state| state.fullscreen = fullscreen);
@@ -199,18 +210,17 @@ impl App for ClientApp {
         let scale_factor = *Platform::get().current_window().scale_factor.read() as f32;
         let root_size = *Platform::get().current_window().root_size.read();
         let mut maximized = ctx.maximized;
+        let fullscreen_sync = ctx.fullscreen;
         use_side_effect_with_deps(&(root_size.width.to_bits(), root_size.height.to_bits()), move |_| {
+            if *fullscreen_sync.peek() && !FULLSCREEN_APPLIED.load(std::sync::atomic::Ordering::Relaxed) {
+                set_fullscreen(true);
+            }
             Platform::get().with_window(Platform::window_id(), move |window| {
                 let value = window.is_maximized();
                 if *maximized.peek() != value {
                     maximized.set(value);
                 }
             });
-        });
-        use_hook(|| {
-            if *ctx.fullscreen.peek() {
-                set_fullscreen(true);
-            }
         });
         let fullscreen = *ctx.fullscreen.read();
         let resizable = !fullscreen && !*ctx.maximized.read();
@@ -272,3 +282,4 @@ impl App for ClientApp {
             )
     }
 }
+

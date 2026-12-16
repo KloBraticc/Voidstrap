@@ -9,6 +9,8 @@ mod render;
 mod settings_io;
 mod theme;
 mod ui;
+#[cfg(target_os = "windows")]
+mod win_fullscreen;
 
 use freya::prelude::*;
 use freya::winit::window::Fullscreen;

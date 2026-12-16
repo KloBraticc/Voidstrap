@@ -17,9 +17,9 @@ unsafe extern "C" {
 
 const MAX_DIMENSION: u32 = 4096;
 const FRAME_BUDGET: Duration = Duration::from_micros(16_600);
-const SLOW_FRAME_MS: f32 = 22.0;
-const FAST_FRAME_MS: f32 = 9.0;
-const MIN_SCALE: f32 = 0.35;
+const SLOW_FRAME_MS: f32 = 24.0;
+const FAST_FRAME_MS: f32 = 12.0;
+const MIN_SCALE: f32 = 0.6;
 
 fn last_error() -> String {
     unsafe {
@@ -211,7 +211,8 @@ fn run(shared: Arc<Shared>, place: String, avatar: Option<(String, String)>) {
         }
     }
     let mut scale = 1.0f32;
-    let mut fast_frames = 0u32;
+    let mut settle_frames = 0u32;
+    let mut average_ms = 0.0f32;
     let mut last_step = Instant::now();
     let mut fps_window = Instant::now();
     let mut fps_frames = 0u32;
@@ -271,17 +272,18 @@ fn run(shared: Arc<Shared>, place: String, avatar: Option<(String, String)>) {
             fps_frames = 0;
             fps_window = Instant::now();
         }
-        if millis > SLOW_FRAME_MS && scale > MIN_SCALE {
-            scale = (scale * 0.85).max(MIN_SCALE);
-            fast_frames = 0;
-        } else if millis < FAST_FRAME_MS && scale < 1.0 {
-            fast_frames += 1;
-            if fast_frames > 45 {
-                scale = (scale * 1.1).min(1.0);
-                fast_frames = 0;
+        average_ms = if average_ms <= 0.0 { millis } else { average_ms * 0.92 + millis.min(40.0) * 0.08 };
+        settle_frames += 1;
+        if settle_frames > 90 {
+            if average_ms > SLOW_FRAME_MS && scale > MIN_SCALE {
+                scale = (scale * 0.9).max(MIN_SCALE);
+                settle_frames = 0;
+                average_ms = 0.0;
+            } else if average_ms < FAST_FRAME_MS && scale < 1.0 {
+                scale = (scale * 1.15).min(1.0);
+                settle_frames = 0;
+                average_ms = 0.0;
             }
-        } else {
-            fast_frames = 0;
         }
         shared.scale_permille.store((scale * 1000.0) as u32, Ordering::Relaxed);
         if let Some(rest) = FRAME_BUDGET.checked_sub(started.elapsed()) {
