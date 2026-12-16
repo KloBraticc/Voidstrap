@@ -64,7 +64,7 @@ fn main() {
             #[cfg(target_os = "windows")]
             let attributes = {
                 use freya::winit::platform::windows::{CornerPreference, WindowAttributesExtWindows};
-                attributes.with_undecorated_shadow(true).with_corner_preference(CornerPreference::Round).with_skip_taskbar(false)
+                attributes.with_undecorated_shadow(!fullscreen).with_corner_preference(if fullscreen { CornerPreference::DoNotRound } else { CornerPreference::Round }).with_skip_taskbar(false)
             };
             attributes
         });

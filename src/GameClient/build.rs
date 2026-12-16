@@ -43,5 +43,14 @@ fn main() {
         println!("cargo:rustc-link-lib=m");
         println!("cargo:rustc-link-lib=pthread");
     }
+    if target_os == "windows" {
+        let icon = manifest.join("..").join("Voidstrap.App").join("favicon (1).ico");
+        println!("cargo:rerun-if-changed={}", icon.display());
+        let icon = std::fs::canonicalize(&icon).unwrap_or(icon);
+        let icon = icon.display().to_string().trim_start_matches(r"\\?\").replace('\\', "\\\\");
+        let script = PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("client.rc");
+        std::fs::write(&script, format!("1 ICON \"{icon}\"\n")).unwrap();
+        embed_resource::compile(&script, embed_resource::NONE).manifest_optional().unwrap();
+    }
     println!("cargo:rerun-if-changed=build.rs");
 }

@@ -79,7 +79,14 @@ pub fn option_value(name: &str, index: usize) -> Option<Value> {
 
 pub fn set_fullscreen(fullscreen: bool) {
     Platform::get().with_window(Platform::window_id(), move |window| {
-        window.set_fullscreen(if fullscreen { Some(Fullscreen::Borderless(None)) } else { None });
+        #[cfg(target_os = "windows")]
+        {
+            use freya::winit::platform::windows::{CornerPreference, WindowExtWindows};
+            window.set_undecorated_shadow(!fullscreen);
+            window.set_corner_preference(if fullscreen { CornerPreference::DoNotRound } else { CornerPreference::Round });
+        }
+        window.set_fullscreen(if fullscreen { Some(Fullscreen::Borderless(window.current_monitor())) } else { None });
+        window.focus_window();
     });
     client_state::update(|state| state.fullscreen = fullscreen);
 }
@@ -191,6 +198,11 @@ impl App for ClientApp {
                     maximized.set(value);
                 }
             });
+        });
+        use_hook(|| {
+            if *ctx.fullscreen.peek() {
+                set_fullscreen(true);
+            }
         });
         let fullscreen = *ctx.fullscreen.read();
         let resizable = !fullscreen && !*ctx.maximized.read();
