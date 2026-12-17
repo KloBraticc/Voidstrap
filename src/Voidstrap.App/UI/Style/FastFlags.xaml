@@ -2,8 +2,22 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:appUi="clr-namespace:Voidstrap.UI">
 
+  <Style x:Key="FastFlagsHeaderGripper" TargetType="{x:Type Thumb}">
+    <Setter Property="Width" Value="8" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Cursor" Value="SizeWE" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Thumb}">
+          <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <Style x:Key="FastFlagsColumnHeaderStyle" TargetType="{x:Type DataGridColumnHeader}">
-    <Setter Property="Background" Value="{DynamicResource ControlFillColorTertiaryBrush}" />
+    <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
     <Setter Property="Height" Value="32" />
     <Setter Property="Padding" Value="10,0,10,0" />
     <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
@@ -11,17 +25,48 @@
     <Setter Property="HorizontalContentAlignment" Value="Left" />
     <Setter Property="FontWeight" Value="Medium" />
     <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Cursor" Value="Hand" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
-          <Border Background="{TemplateBinding Background}"
-                  BorderBrush="{TemplateBinding BorderBrush}"
-                  BorderThickness="{TemplateBinding BorderThickness}"
-                  CornerRadius="6,6,0,0">
-            <ContentPresenter Margin="{TemplateBinding Padding}"
-                              VerticalAlignment="Center"
-                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
-          </Border>
+          <Grid>
+            <Border x:Name="HeaderBorder" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}">
+              <Grid Margin="{TemplateBinding Padding}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ContentPresenter VerticalAlignment="Center"
+                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                <Path x:Name="SortArrow" Grid.Column="1" Margin="6,0,0,0" Width="8" Height="5" Stretch="Fill"
+                      VerticalAlignment="Center" Data="M0,0 L4,4 L8,0" StrokeThickness="1.5"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                      Stroke="{DynamicResource TextFillColorTertiaryBrush}" Opacity="0.55" />
+              </Grid>
+            </Border>
+            <Thumb x:Name="PART_LeftHeaderGripper" HorizontalAlignment="Left" Style="{StaticResource FastFlagsHeaderGripper}" />
+            <Thumb x:Name="PART_RightHeaderGripper" HorizontalAlignment="Right" Style="{StaticResource FastFlagsHeaderGripper}" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="CanUserSort" Value="False">
+              <Setter TargetName="SortArrow" Property="Visibility" Value="Collapsed" />
+              <Setter Property="Cursor" Value="Arrow" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="HeaderBorder" Property="Background" Value="{DynamicResource SolidBackgroundFillColorBaseAltBrush}" />
+            </Trigger>
+            <Trigger Property="SortDirection" Value="Ascending">
+              <Setter TargetName="SortArrow" Property="Stroke" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+              <Setter TargetName="SortArrow" Property="Opacity" Value="1" />
+              <Setter TargetName="SortArrow" Property="Data" Value="M0,4 L4,0 L8,4" />
+            </Trigger>
+            <Trigger Property="SortDirection" Value="Descending">
+              <Setter TargetName="SortArrow" Property="Stroke" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+              <Setter TargetName="SortArrow" Property="Opacity" Value="1" />
+            </Trigger>
+          </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -36,7 +81,7 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type DataGridCell}">
-          <Border Background="{TemplateBinding Background}" CornerRadius="4" Margin="1,0">
+          <Border Background="{TemplateBinding Background}" CornerRadius="2" Margin="1,0">
             <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
           </Border>
         </ControlTemplate>
@@ -51,13 +96,15 @@
   </Style>
 
   <Style x:Key="FastFlagsGridSurface" TargetType="{x:Type Border}">
-    <Setter Property="CornerRadius" Value="8" />
-    <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorTertiaryBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="SnapsToDevicePixels" Value="True" />
     <Setter Property="ClipToBounds" Value="True" />
   </Style>
+
+  <Style TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource FastFlagsColumnHeaderStyle}" />
 
   <Style x:Key="FastFlagsTagPill" TargetType="{x:Type Border}">
     <Setter Property="appUi:LinuxTextGuard.PreserveCompactLayout" Value="True" />

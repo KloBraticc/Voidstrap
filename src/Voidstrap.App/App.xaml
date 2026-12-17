@@ -79,6 +79,8 @@
       </Style>
       <Style x:Key="{x:Type DataGrid}" BasedOn="{StaticResource DefaultDataGridStyle}" TargetType="{x:Type DataGrid}">
         <Setter Property="DataGrid.CellStyle" Value="{StaticResource VoidstrapDataGridCellStyle}" />
+        <Setter Property="DataGrid.ColumnHeaderStyle" Value="{StaticResource FastFlagsColumnHeaderStyle}" />
+        <Setter Property="DataGrid.CanUserResizeColumns" Value="True" />
       </Style>
       <converters:StringFormatConverter x:Key="StringFormatConverter" />
       <converters:WindowsOnlyImageSourceConverter x:Key="WindowsOnlyImageSourceConverter" />
