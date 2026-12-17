@@ -504,4 +504,7 @@
 
 	<Import Project="CompressedStrings.targets" />
 
+	<ItemGroup>
+		<None Include="..\..\external\VoidRender\prebuilt\win-x64\voidrender.dll" Link="voidrender.dll" Visible="false" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
 </Project>

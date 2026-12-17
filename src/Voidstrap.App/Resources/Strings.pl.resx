@@ -10643,9 +10643,6 @@ Włączyć RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Nie można wyrenderować realistycznego podglądu.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Renderuje realistyczny podgląd FastFlags.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Zanim</value>
   </data>

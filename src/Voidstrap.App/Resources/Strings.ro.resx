@@ -10643,9 +10643,6 @@ Activezi RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Previzualizarea realistă nu a putut fi redată.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Redă previzualizarea realistă FastFlags.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Înainte</value>
   </data>

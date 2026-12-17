@@ -10643,9 +10643,6 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>A valósághű előnézet nem jeleníthető meg.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Megjeleníti a valósághű FastFlags előnézetet.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Előtt</value>
   </data>

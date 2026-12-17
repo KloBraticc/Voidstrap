@@ -10643,9 +10643,6 @@ Dayakan RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Pratonton realistik tidak dapat diberikan.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Menjadikan pratonton FastFlags yang realistik.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Sebelum ini</value>
   </data>

@@ -10331,9 +10331,6 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>לא ניתן היה להציג את התצוגה המקדימה המציאותית.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>מציג את התצוגה המקדימה המציאותית FastFlags.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>לִפנֵי</value>
   </data>

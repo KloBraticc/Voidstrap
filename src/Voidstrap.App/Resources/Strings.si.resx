@@ -10337,9 +10337,6 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>යථාර්ථවාදී පෙරදසුන විදැහුම් කළ නොහැකි විය.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>යථාර්ථවාදී FastFlags පෙරදසුන ඉදිරිපත් කරයි.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>කලින්</value>
   </data>

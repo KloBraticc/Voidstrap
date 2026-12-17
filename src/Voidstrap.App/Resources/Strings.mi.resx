@@ -10336,9 +10336,6 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Ko te arokite pono kaore i taea te whakaatu.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Ka whakaputa i te arokite FastFlags kiko.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>I mua</value>
   </data>

@@ -10336,9 +10336,6 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>رېئال كۆز قاراشنى ئوتتۇرىغا قويغىلى بولمايدۇ.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>رېئال FastFlags ئالدىن كۆرۈشنى كۆرسىتىدۇ.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>ئىلگىرى</value>
   </data>

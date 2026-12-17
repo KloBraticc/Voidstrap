@@ -10338,9 +10338,6 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Real baxışı göstərmək mümkün olmadı.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Real FastFlags önizləməsini göstərir.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Əvvəl</value>
   </data>

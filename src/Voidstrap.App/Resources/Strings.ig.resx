@@ -10331,9 +10331,6 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Enweghị ike ịmegharị ihe nhụchalụ nke ezi uche dị na ya.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Na-egosipụta nhụchalụ FastFlags dị adị.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Tupu</value>
   </data>

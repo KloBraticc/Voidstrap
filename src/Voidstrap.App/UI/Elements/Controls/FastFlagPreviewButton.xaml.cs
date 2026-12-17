@@ -33,7 +33,7 @@ namespace Voidstrap.UI.Elements.Controls
         public FastFlagPreviewButton()
         {
             InitializeComponent();
-            if (!RustudioRenderer.IsSupported)
+            if (!VoidRenderPreview.IsSupported)
                 Visibility = Visibility.Collapsed;
         }
 
@@ -47,8 +47,8 @@ namespace Voidstrap.UI.Elements.Controls
                 _card.MouseLeave += OnCardHover;
             }
             UpdateEyeVisibility();
-            RustudioRenderer.Warm();
-            RustudioRenderer.Prewarm(new[] { FastFlagPreviewFrame.Default, FastFlagPreviewFrame.Current(Aspect) }, true);
+            VoidRenderPreview.Warm();
+            VoidRenderPreview.Prewarm(new[] { FastFlagPreviewFrame.Default, FastFlagPreviewFrame.Current(Aspect) }, true);
         }
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
@@ -139,8 +139,8 @@ namespace Voidstrap.UI.Elements.Controls
             {
                 try
                 {
-                    Task<BitmapSource> beforeTask = Task.Run(() => RustudioRenderer.RenderAsync(before, null, CancellationToken.None));
-                    Task<BitmapSource> afterTask = Task.Run(() => RustudioRenderer.RenderAsync(after, null, CancellationToken.None));
+                    Task<BitmapSource> beforeTask = Task.Run(() => VoidRenderPreview.RenderAsync(before, null, CancellationToken.None));
+                    Task<BitmapSource> afterTask = Task.Run(() => VoidRenderPreview.RenderAsync(after, null, CancellationToken.None));
                     beforeImage.Source = await beforeTask;
                     beforeRing.Visibility = Visibility.Collapsed;
                     afterImage.Source = await afterTask;
@@ -159,7 +159,7 @@ namespace Voidstrap.UI.Elements.Controls
         }
 
         private static ImageSource? SourceFor(FastFlagPreviewFrame frame, Image fallback) =>
-            RustudioRenderer.TryGetCached(frame) ?? RustudioRenderer.TryGetNearest(frame) ?? fallback.Source;
+            VoidRenderPreview.TryGetCached(frame) ?? VoidRenderPreview.TryGetNearest(frame) ?? fallback.Source;
 
         private static Grid Labeled(Image image, Wpf.Ui.Controls.ProgressRing ring, string label)
         {
@@ -197,10 +197,10 @@ namespace Voidstrap.UI.Elements.Controls
             int version = ++_version;
             FastFlagPreviewFrame before = FastFlagPreviewFrame.Default;
             FastFlagPreviewFrame after = FastFlagPreviewFrame.Current(Aspect);
-            BitmapSource? beforeCached = RustudioRenderer.TryGetCached(before);
-            BitmapSource? afterCached = RustudioRenderer.TryGetCached(after);
-            BitmapSource? beforeFallback = beforeCached ?? RustudioRenderer.TryGetNearest(before);
-            BitmapSource? afterFallback = afterCached ?? RustudioRenderer.TryGetNearest(after);
+            BitmapSource? beforeCached = VoidRenderPreview.TryGetCached(before);
+            BitmapSource? afterCached = VoidRenderPreview.TryGetCached(after);
+            BitmapSource? beforeFallback = beforeCached ?? VoidRenderPreview.TryGetNearest(before);
+            BitmapSource? afterFallback = afterCached ?? VoidRenderPreview.TryGetNearest(after);
             BeforeImage.Source = beforeFallback;
             AfterImage.Source = afterFallback;
             StatusPanel.Visibility = afterFallback == null ? Visibility.Visible : Visibility.Collapsed;
@@ -214,7 +214,7 @@ namespace Voidstrap.UI.Elements.Controls
                 BitmapSource? beforeImage = beforeCached;
                 if (beforeImage == null)
                 {
-                    beforeImage = await Task.Run(() => RustudioRenderer.RenderAsync(before, progress, CancellationToken.None));
+                    beforeImage = await Task.Run(() => VoidRenderPreview.RenderAsync(before, progress, CancellationToken.None));
                     if (version != _version)
                         return;
                 }
@@ -222,7 +222,7 @@ namespace Voidstrap.UI.Elements.Controls
                 BitmapSource? afterImage = afterCached;
                 if (afterImage == null)
                 {
-                    afterImage = await Task.Run(() => RustudioRenderer.RenderAsync(after, progress, CancellationToken.None));
+                    afterImage = await Task.Run(() => VoidRenderPreview.RenderAsync(after, progress, CancellationToken.None));
                     if (version != _version)
                         return;
                 }

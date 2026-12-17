@@ -10642,9 +10642,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Не вдалося відобразити реалістичний попередній перегляд.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Відтворює реалістичний попередній перегляд FastFlags.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Раніше</value>
   </data>

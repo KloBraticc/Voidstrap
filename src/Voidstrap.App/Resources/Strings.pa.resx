@@ -10337,9 +10337,6 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>ਯਥਾਰਥਵਾਦੀ ਝਲਕ ਪੇਸ਼ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>ਯਥਾਰਥਵਾਦੀ FastFlags ਝਲਕ ਪੇਸ਼ ਕਰਦਾ ਹੈ।</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>ਅੱਗੇ</value>
   </data>

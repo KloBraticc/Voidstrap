@@ -10337,9 +10337,6 @@ Iespējot RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Reālistisku priekšskatījumu nevarēja atveidot.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Atveido reālistisku FastFlags priekšskatījumu.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Pirms tam</value>
   </data>

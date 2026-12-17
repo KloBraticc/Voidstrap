@@ -10339,9 +10339,6 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Бодит байдлаар урьдчилан үзэх боломжгүй.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Бодит FastFlags дүрсийг үзүүлнэ.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Өмнө нь</value>
   </data>

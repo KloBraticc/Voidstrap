@@ -10336,9 +10336,6 @@ Galluogi RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Nid oedd modd gwneud y rhagolwg realistig.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Yn gwneud y rhagolwg FastFlags realistig.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Cyn</value>
   </data>

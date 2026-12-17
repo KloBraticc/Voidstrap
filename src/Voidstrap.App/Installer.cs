@@ -819,7 +819,7 @@ internal sealed partial class Installer
         [
             delegate
             {
-                ForceDeleteDirectory(Voidstrap.Integrations.FastFlagPreview.RustudioRenderer.RootDir);
+                ForceDeleteDirectory(Voidstrap.Integrations.FastFlagPreview.VoidRenderPreview.LegacyRootDir);
             },
             delegate
             {

@@ -10643,9 +10643,6 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>사실적인 미리보기를 렌더링할 수 없습니다.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>사실적인 FastFlags 미리보기를 렌더링합니다.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>변경 전</value>
   </data>

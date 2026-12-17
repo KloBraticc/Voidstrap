@@ -10336,9 +10336,6 @@ RiShade চালু করবেন?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>বাস্তবসম্মত পূর্বরূপ রেন্ডার করা যায়নি।</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>বাস্তবসম্মত FastFlags পূর্বরূপ রেন্ডার করে।</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>আগে</value>
   </data>

@@ -10641,9 +10641,6 @@ Aktivera RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Den realistiska förhandsgranskningen kunde inte renderas.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Återger den realistiska FastFlags förhandsvisningen.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Före</value>
   </data>

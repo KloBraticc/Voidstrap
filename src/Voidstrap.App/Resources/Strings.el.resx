@@ -10336,9 +10336,6 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Δεν ήταν δυνατή η απόδοση της ρεαλιστικής προεπισκόπησης.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Αποδίδει τη ρεαλιστική FastFlags προεπισκόπηση.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Προτού</value>
   </data>

@@ -10642,9 +10642,6 @@
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>لا يمكن عرض المعاينة الواقعية.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>يعرض المعاينة الواقعية FastFlags.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>قبل</value>
   </data>

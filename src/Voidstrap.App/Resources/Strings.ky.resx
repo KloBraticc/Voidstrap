@@ -10339,9 +10339,6 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Реалдуу алдын ала көрүү мүмкүн эмес.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Реалдуу FastFlags алдын ала көрүүнү көрсөтөт.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Мурда</value>
   </data>

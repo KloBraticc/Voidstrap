@@ -10336,9 +10336,6 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>யதார்த்தமான முன்னோட்டத்தை வழங்க முடியவில்லை.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>யதார்த்தமான FastFlags மாதிரிக்காட்சியை வழங்குகிறது.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>முன்பு</value>
   </data>

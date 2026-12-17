@@ -10643,9 +10643,6 @@ RiShade を有効にしますか?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>現実的なプレビューをレンダリングできませんでした。</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>リアルな FastFlags プレビューをレンダリングします。</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>変更前</value>
   </data>

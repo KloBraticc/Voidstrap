@@ -10337,9 +10337,6 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>ವಾಸ್ತವಿಕ ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಪ್ರದರ್ಶಿಸಲಾಗಲಿಲ್ಲ.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>ವಾಸ್ತವಿಕ FastFlags ಪೂರ್ವವೀಕ್ಷಣೆಯನ್ನು ಸಲ್ಲಿಸುತ್ತದೆ.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>ಮೊದಲು</value>
   </data>

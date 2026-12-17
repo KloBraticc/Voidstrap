@@ -10336,9 +10336,6 @@ RiShade gaitu?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Ezin izan da aurrebista errealista errendatu.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>FastFlags aurrebista errealista ematen du.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Aurretik</value>
   </data>

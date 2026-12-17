@@ -10337,9 +10337,6 @@ Zapnúť RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Realistický náhľad sa nepodarilo vykresliť.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Vykreslí realistický náhľad FastFlags.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Predtým</value>
   </data>

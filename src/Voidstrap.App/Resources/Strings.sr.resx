@@ -10339,9 +10339,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Реалистичан преглед није могао да се прикаже.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Рендерује реалистичан FastFlags преглед.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Пре</value>
   </data>

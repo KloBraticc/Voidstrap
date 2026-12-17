@@ -10336,9 +10336,6 @@ RiShade فعال کریں؟</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>حقیقت پسندانہ پیش نظارہ پیش نہیں کیا جا سکا۔</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>حقیقت پسندانہ FastFlags پیش نظارہ پیش کرتا ہے۔</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>اس سے پہلے</value>
   </data>

@@ -10337,9 +10337,6 @@ RiShade चालू करें?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>यथार्थवादी पूर्वावलोकन प्रस्तुत नहीं किया जा सका.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>यथार्थवादी FastFlags पूर्वावलोकन प्रस्तुत करता है।</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>पहले</value>
   </data>

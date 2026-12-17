@@ -2714,7 +2714,6 @@ namespace Voidstrap.Resources {
         public static string Ui_FastFlags_Preview_Preparing => ResourceManager.GetString("Ui.FastFlags.Preview.Preparing", resourceCulture);
         public static string Ui_FastFlags_Preview_Rendering => ResourceManager.GetString("Ui.FastFlags.Preview.Rendering", resourceCulture);
         public static string Ui_FastFlags_Preview_Button => ResourceManager.GetString("Ui.FastFlags.Preview.Button", resourceCulture);
-        public static string Ui_About_Credits_Rustudio => ResourceManager.GetString("Ui.About.Credits.Rustudio", resourceCulture);
         public static string Ui_About_Credits_Title => ResourceManager.GetString("Ui.About.Credits.Title", resourceCulture);
         public static string Ui_About_Credits_Intro => ResourceManager.GetString("Ui.About.Credits.Intro", resourceCulture);
         public static string Ui_About_Credits_Inspiration => ResourceManager.GetString("Ui.About.Credits.Inspiration", resourceCulture);

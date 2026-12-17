@@ -10336,9 +10336,6 @@ Ekzemplo:
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>La realisma antaŭrigardo ne povis esti prezentita.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Redigas la realisman FastFlags antaŭrigardon.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Antaŭe</value>
   </data>

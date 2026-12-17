@@ -10336,9 +10336,6 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>די רעאַליסטיש פאָרויסיקע ווייַזונג קען נישט זיין רענדערד.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>רענדערז די רעאַליסטיש FastFlags פאָרויסיקע ווייַזונג.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>פריער</value>
   </data>

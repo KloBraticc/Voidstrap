@@ -10331,9 +10331,6 @@ A kunna RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Ba a iya yin samfoti na gaskiya ba.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Yana ba da samfoti na zahiri FastFlags.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Kafin</value>
   </data>

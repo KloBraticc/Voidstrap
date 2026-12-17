@@ -10332,9 +10332,6 @@ Apeere:
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Awotẹlẹ ojulowo ko le ṣe.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Ṣe afihan ojulowo FastFlags awotẹlẹ.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Ṣaaju ki o to</value>
   </data>

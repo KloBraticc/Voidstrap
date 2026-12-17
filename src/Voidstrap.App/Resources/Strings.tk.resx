@@ -10336,9 +10336,6 @@ RiShade açylsynmy?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Hakyky deslapky syn berilmedi.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Hakyky FastFlags deslapky synyny görkezýär.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Öň</value>
   </data>

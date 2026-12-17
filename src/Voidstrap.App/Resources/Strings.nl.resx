@@ -10643,9 +10643,6 @@ RiShade inschakelen?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Het realistische voorbeeld kon niet worden weergegeven.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Geeft het realistische FastFlags-voorbeeld weer.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Voor</value>
   </data>

@@ -10337,9 +10337,6 @@ Uptime: {1}
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>რეალისტური გადახედვის გაკეთება ვერ მოხერხდა.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>იძლევა რეალისტურ FastFlags გადახედვას.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>მანამდე</value>
   </data>

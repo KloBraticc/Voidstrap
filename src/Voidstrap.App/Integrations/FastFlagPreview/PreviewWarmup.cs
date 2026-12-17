@@ -14,7 +14,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
         public static void Schedule()
         {
             const string LOG_IDENT = "PreviewWarmup::Schedule";
-            if (!RustudioRenderer.IsSupported || !RustudioRenderer.Ready)
+            if (!VoidRenderPreview.IsSupported || !VoidRenderPreview.Ready)
                 return;
             try
             {
@@ -48,7 +48,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
             }
             try
             {
-                RustudioRenderer.Warm();
+                VoidRenderPreview.Warm();
             }
             catch (Exception ex) when (ex is not OutOfMemoryException)
             {
@@ -59,11 +59,11 @@ namespace Voidstrap.Integrations.FastFlagPreview
         public static void WarmFramesForPage()
         {
             const string LOG_IDENT = "PreviewWarmup::WarmFramesForPage";
-            if (!RustudioRenderer.IsSupported)
+            if (!VoidRenderPreview.IsSupported)
                 return;
             try
             {
-                RustudioRenderer.Warm();
+                VoidRenderPreview.Warm();
                 FastFlagPreviewFrame[] frames =
                 {
                     FastFlagPreviewFrame.Default,
@@ -73,7 +73,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
                     FastFlagPreviewFrame.Current(FastFlagPreviewAspect.Msaa),
                     FastFlagPreviewFrame.Current(FastFlagPreviewAspect.GraySky),
                 };
-                RustudioRenderer.Prewarm(frames, true);
+                VoidRenderPreview.Prewarm(frames, true);
             }
             catch (Exception ex) when (ex is not OutOfMemoryException)
             {

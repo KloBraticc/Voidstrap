@@ -10642,9 +10642,6 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>无法渲染真实预览。</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>渲染真实的 FastFlags 预览。</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>更改前</value>
   </data>

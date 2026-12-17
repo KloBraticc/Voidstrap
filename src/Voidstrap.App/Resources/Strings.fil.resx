@@ -10641,9 +10641,6 @@ I-enable ang RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Hindi mai-render ang makatotohanang preview.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Nagre-render ng makatotohanang FastFlags preview.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>dati</value>
   </data>

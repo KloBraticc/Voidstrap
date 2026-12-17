@@ -10338,9 +10338,6 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Haqiqiy oldindan ko‘rishni amalga oshirib bo‘lmadi.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Haqiqiy FastFlags ko'rinishini ko'rsatadi.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Oldin</value>
   </data>

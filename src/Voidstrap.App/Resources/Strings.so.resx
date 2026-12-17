@@ -10333,9 +10333,6 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Aragtida dhabta ah lama samayn karo</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Waxay soo saartaa muuqaalka FastFlags ee dhabta ah.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Ka hor</value>
   </data>

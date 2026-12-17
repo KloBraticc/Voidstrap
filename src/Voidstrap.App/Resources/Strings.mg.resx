@@ -10331,9 +10331,6 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Tsy azo naverina ny fijery tena misy.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Mandefa ny fijery FastFlags tena misy.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Talohan'ny</value>
   </data>

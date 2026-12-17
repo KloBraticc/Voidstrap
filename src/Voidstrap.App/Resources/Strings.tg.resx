@@ -10338,9 +10338,6 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Пешнамоиши воқеӣ имконнопазир аст.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Пешнамоиши воқеии FastFlags -ро пешкаш мекунад.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Пеш</value>
   </data>

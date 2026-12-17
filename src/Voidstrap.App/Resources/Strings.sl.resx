@@ -10337,9 +10337,6 @@ Omogočim RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Realističnega predogleda ni bilo mogoče upodobiti.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Upodablja realističen FastFlags predogled.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>prej</value>
   </data>

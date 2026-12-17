@@ -10336,9 +10336,6 @@ Aktiveer RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Die realistiese voorskou kon nie weergegee word nie.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Gee die realistiese FastFlags voorskou.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Voorheen</value>
   </data>

@@ -10336,9 +10336,6 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>လက်တွေ့ကျသော အစမ်းကြည့်ရှုမှုကို ပြန်ဆို၍မရပါ။</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>လက်တွေ့ဆန်သော FastFlags အစမ်းကြည့်ရှုမှုကို တင်ဆက်သည်။</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>မီ</value>
   </data>

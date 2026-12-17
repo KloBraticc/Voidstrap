@@ -10337,9 +10337,6 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>ບໍ່ສາມາດສະແດງຕົວຢ່າງຕົວຈິງໄດ້.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>ສະແດງຕົວຢ່າງ FastFlags ຕົວຈິງ.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>ກ່ອນ</value>
   </data>

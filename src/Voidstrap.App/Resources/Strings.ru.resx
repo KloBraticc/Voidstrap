@@ -10643,9 +10643,6 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Реалистичный предварительный просмотр не удалось отобразить.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Отображает реалистичный предварительный просмотр FastFlags.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>До</value>
   </data>

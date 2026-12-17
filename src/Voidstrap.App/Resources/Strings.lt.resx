@@ -10643,9 +10643,6 @@ Pavyzdys:
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Nepavyko pateikti tikroviškos peržiūros.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Pateikiama tikroviška FastFlags peržiūra.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Prieš</value>
   </data>

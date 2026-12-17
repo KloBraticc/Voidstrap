@@ -10641,9 +10641,6 @@ RiShade aktivieren?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Die realistische Vorschau konnte nicht gerendert werden.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Rendert die realistische FastFlags-Vorschau.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Vor</value>
   </data>

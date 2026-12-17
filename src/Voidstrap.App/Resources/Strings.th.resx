@@ -10642,9 +10642,6 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>ไม่สามารถแสดงตัวอย่างที่สมจริงได้</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>แสดงตัวอย่าง FastFlags ที่สมจริง</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>ก่อน</value>
   </data>

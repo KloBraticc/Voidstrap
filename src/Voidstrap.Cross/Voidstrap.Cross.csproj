@@ -609,4 +609,10 @@
 
 	<Import Project="..\Voidstrap.App\CompressedStrings.targets" />
 
+	<ItemGroup Condition="'$(RuntimeIdentifier)' == 'linux-x64' Or '$(RuntimeIdentifier)' == ''">
+		<None Include="$(MSBuildProjectDirectory)\..\..\external\VoidRender\prebuilt\linux-x64\libvoidrender.so" Link="libvoidrender.so" Visible="false" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64' Or '$(RuntimeIdentifier)' == ''">
+		<None Include="$(MSBuildProjectDirectory)\..\..\external\VoidRender\prebuilt\win-x64\voidrender.dll" Link="voidrender.dll" Visible="false" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
 </Project>

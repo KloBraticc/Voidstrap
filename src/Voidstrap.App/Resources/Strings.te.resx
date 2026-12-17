@@ -10336,9 +10336,6 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>వాస్తవిక ప్రివ్యూ రెండర్ చేయడం సాధ్యపడలేదు.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>వాస్తవిక FastFlags ప్రివ్యూను అందిస్తుంది.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>ముందు</value>
   </data>

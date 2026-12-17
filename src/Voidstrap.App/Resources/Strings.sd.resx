@@ -10337,9 +10337,6 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>حقيقي منظر پيش نه ٿي سگهيو.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>حقيقي FastFlags ڏيک ڏئي ٿو.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>اڳي</value>
   </data>

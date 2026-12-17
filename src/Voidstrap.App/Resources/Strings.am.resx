@@ -10336,9 +10336,6 @@ RiShade ይንቃ?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>እውነተኛው ቅድመ-እይታ ሊደረግ አልቻለም።</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>እውነተኛውን FastFlags ቅድመ እይታን ያሳያል።</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>ከዚህ በፊት</value>
   </data>

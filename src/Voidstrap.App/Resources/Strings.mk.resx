@@ -10337,9 +10337,6 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Реалниот преглед не можеше да се направи.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Го прикажува реалниот FastFlags преглед.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Пред</value>
   </data>

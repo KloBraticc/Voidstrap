@@ -10337,9 +10337,6 @@ RiShade فعال شي؟</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>ریښتیني لید وړاندې نشي کیدی.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>ریښتیني FastFlags مخکتنه وړاندې کوي.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>مخکې</value>
   </data>

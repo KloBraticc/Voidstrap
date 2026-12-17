@@ -10337,9 +10337,6 @@ Tixgħel RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Il-preview realistiku ma setgħetx tingħata.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Jirrendi l-FastFlags preview realistiku.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Qabel</value>
   </data>

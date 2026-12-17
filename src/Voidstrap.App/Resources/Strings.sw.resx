@@ -10332,9 +10332,6 @@ Washa RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Onyesho la kuchungulia la kweli halikuweza kutolewa.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Hutoa onyesho la kweli FastFlags.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Kabla</value>
   </data>

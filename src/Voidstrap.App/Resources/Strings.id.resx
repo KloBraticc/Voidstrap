@@ -10643,9 +10643,6 @@ Aktifkan RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Pratinjau realistis tidak dapat dirender.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Menampilkan pratinjau FastFlags yang realistis.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Sebelum</value>
   </data>

@@ -10332,9 +10332,6 @@ Vula i-RiShade?</value>
   <data name="Ui.FastFlags.Preview.Failed" xml:space="preserve">
     <value>Umboniso wenyani awukwazanga kunikezelwa.</value>
   </data>
-  <data name="Ui.About.Credits.Rustudio" xml:space="preserve">
-    <value>Inika imboniselo yokwenene FastFlags.</value>
-  </data>
   <data name="Ui.FastFlags.Preview.Before" xml:space="preserve">
     <value>Ngaphambili</value>
   </data>
