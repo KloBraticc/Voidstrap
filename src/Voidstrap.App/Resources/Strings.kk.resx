@@ -10546,4 +10546,7 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Баптауларды Жабу немесе X түймесімен жапқанда, шығудың орнына Voidstrap іске қосу мәзіріне ораласыз.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Қолжетімді DualSense немесе Xbox контроллері жоқ. Біреуін қосыңыз және бос емес болса, басқа контроллер құралдарын жабыңыз.</value>
+  </data>
 </root>

@@ -10543,4 +10543,7 @@ Ekzemplo:
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Fermi la agordojn per Fermi aŭ la butono X revenigas vin al la lanĉila menuo de Voidstrap anstataŭ eliri.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Neniu disponebla DualSense aŭ Xbox regilo. Konektu unu kaj fermu aliajn regilajn ilojn se ĝi estas okupata.</value>
+  </data>
 </root>

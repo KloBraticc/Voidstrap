@@ -10543,4 +10543,7 @@ Omogućiti RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Zatvaranje postavki dugmetom Zatvori ili X vraća te na Voidstrap meni pokretača umjesto izlaska.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Nema dostupnog DualSense ili Xbox kontrolera. Povežite jedan i zatvorite druge alate kontrolera ako je zauzet.</value>
+  </data>
 </root>

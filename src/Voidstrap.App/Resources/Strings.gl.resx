@@ -10544,4 +10544,7 @@ Activar RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Pechar a configuración con Pechar ou o botón X lévate de volta ao menú do lanzador de Voidstrap en vez de saír.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Non hai ningún mando DualSense ou Xbox dispoñible. Conecta un e pecha outras ferramentas do mando se está ocupado.</value>
+  </data>
 </root>

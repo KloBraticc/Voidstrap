@@ -10544,4 +10544,7 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Mbyllja e cilësimeve me Mbyll ose butonin X të kthen te menyja e nisësit të Voidstrap në vend që të dalësh.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Nuk ka kontrollues DualSense ose Xbox të disponueshëm. Lidhni një dhe mbyllni mjetet e tjera të kontrolluesit nëse është i zënë.</value>
+  </data>
 </root>

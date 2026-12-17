@@ -10539,4 +10539,7 @@ Washa RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Kufunga mipangilio kwa Funga au kitufe cha X kunakurudisha kwenye menyu ya kizindua cha Voidstrap badala ya kutoka.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Hakuna kidhibiti cha DualSense au Xbox kinachopatikana. Unganisha kimoja na ufunge zana zingine za kidhibiti ikiwa kina shughuli.</value>
+  </data>
 </root>

@@ -10543,4 +10543,7 @@ RiShade açylsynmy?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Sazlamalary Ýap ýa X düwmesi bilen ýapanyňyzda çykmagyň ýerine Voidstrap başladyjy menýusyna dolanýarsyňyz.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Elýeterli DualSense ýa-da Xbox kontrolleri ýok. Birini birikdiriň we işli bolsa, beýleki kontroller gurallaryny ýapyň.</value>
+  </data>
 </root>

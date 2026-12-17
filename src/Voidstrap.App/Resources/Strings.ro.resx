@@ -10850,4 +10850,7 @@ Activezi RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Închiderea setărilor cu Închide sau butonul X te readuce la meniul lansatorului Voidstrap în loc să iasă.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Nu este disponibil niciun controler DualSense sau Xbox. Conectează unul și închide alte instrumente pentru controler dacă este ocupat.</value>
+  </data>
 </root>

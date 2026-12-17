@@ -10543,4 +10543,7 @@ RiShade فعال کریں؟</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>بند کریں یا X بٹن سے ترتیبات بند کرنے پر باہر نکلنے کے بجائے Voidstrap لانچر مینو پر واپس چلے جاتے ہیں۔</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>کوئی DualSense یا Xbox کنٹرولر دستیاب نہیں۔ ایک جوڑیں اور مصروف ہونے پر دوسرے کنٹرولر ٹولز بند کریں۔</value>
+  </data>
 </root>

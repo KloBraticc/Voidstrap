@@ -10538,4 +10538,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>סגירת ההגדרות בלחצן סגור או X מחזירה לתפריט המפעיל של Voidstrap במקום לצאת.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>אין בקר DualSense או Xbox זמין. חבר אחד וסגור כלי בקר אחרים אם הוא תפוס.</value>
+  </data>
 </root>

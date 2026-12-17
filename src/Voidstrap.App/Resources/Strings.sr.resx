@@ -10546,4 +10546,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Затварање подешавања дугметом Затвори или X враћа те у мени покретача Voidstrap уместо изласка.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Нема доступног DualSense или Xbox контролера. Повежите један и затворите друге алате контролера ако је заузет.</value>
+  </data>
 </root>

@@ -10849,4 +10849,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>使用关闭按钮或 X 按钮关闭设置时，将返回 Voidstrap 启动器菜单，而不是退出。</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>没有可用的 DualSense 或 Xbox 控制器。请连接一个，如果它正被占用，请关闭其他控制器工具。</value>
+  </data>
 </root>

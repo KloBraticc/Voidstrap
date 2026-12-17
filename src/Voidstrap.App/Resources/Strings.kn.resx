@@ -10544,4 +10544,7 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>ಮುಚ್ಚು ಅಥವಾ X ಬಟನ್‌ನಿಂದ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮುಚ್ಚಿದರೆ ನಿರ್ಗಮಿಸುವ ಬದಲು Voidstrap ಲಾಂಚರ್ ಮೆನುಗೆ ಹಿಂತಿರುಗುತ್ತದೆ.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>ಯಾವುದೇ DualSense ಅಥವಾ Xbox ನಿಯಂತ್ರಕ ಲಭ್ಯವಿಲ್ಲ. ಒಂದನ್ನು ಸಂಪರ್ಕಿಸಿ ಮತ್ತು ಅದು ಕಾರ್ಯನಿರತವಾಗಿದ್ದರೆ ಇತರ ನಿಯಂತ್ರಕ ಪರಿಕರಗಳನ್ನು ಮುಚ್ಚಿ.</value>
+  </data>
 </root>

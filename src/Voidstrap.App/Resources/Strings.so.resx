@@ -10540,4 +10540,7 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Xiritaanka dejinta adoo isticmaalaya Xir ama badhanka X waxay kugu celinaysaa liiska bilaabaha Voidstrap halkii aad ka bixi lahayd.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Ma jiro xakameeye DualSense ama Xbox ah oo la heli karo. Ku xidh mid oo xidh qalabka kale ee xakameeyaha haddii uu mashquul yahay.</value>
+  </data>
 </root>

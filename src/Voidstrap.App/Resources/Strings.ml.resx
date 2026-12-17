@@ -10544,4 +10544,7 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>അടയ്ക്കുക അല്ലെങ്കിൽ X ബട്ടൺ ഉപയോഗിച്ച് ക്രമീകരണങ്ങൾ അടച്ചാൽ പുറത്തുകടക്കുന്നതിന് പകരം Voidstrap ലോഞ്ചർ മെനുവിലേക്ക് മടങ്ങും.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>DualSense അല്ലെങ്കിൽ Xbox കൺട്രോളർ ലഭ്യമല്ല. ഒന്ന് ബന്ധിപ്പിച്ച് തിരക്കിലാണെങ്കിൽ മറ്റ് കൺട്രോളർ ടൂളുകൾ അടയ്ക്കുക.</value>
+  </data>
 </root>

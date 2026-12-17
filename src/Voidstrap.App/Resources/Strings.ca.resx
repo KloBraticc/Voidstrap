@@ -10543,4 +10543,7 @@ Vols activar RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Tancar la configuració amb Tanca o el botó X et torna al menú del llançador de Voidstrap en lloc de sortir.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>No hi ha cap controlador DualSense o Xbox disponible. Connecteu-ne un i tanqueu altres eines del controlador si està ocupat.</value>
+  </data>
 </root>

@@ -10849,4 +10849,7 @@ Ejemplo:
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Cerrar la configuración con Cerrar o el botón X te devuelve al menú del lanzador de Voidstrap en lugar de salir.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>No hay ningún mando DualSense o Xbox disponible. Conecta uno y cierra otras herramientas del mando si está ocupado.</value>
+  </data>
 </root>

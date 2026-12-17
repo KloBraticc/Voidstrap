@@ -10544,4 +10544,7 @@ Uptime: {1}
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>პარამეტრების დახურვა ღილაკით დახურვა ან X აბრუნებს Voidstrap-ის გამშვების მენიუში გასვლის ნაცვლად.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>ხელმისაწვდომი DualSense ან Xbox კონტროლერი არ არის. შეაერთეთ ერთი და დახურეთ სხვა კონტროლერის ხელსაწყოები, თუ ის დაკავებულია.</value>
+  </data>
 </root>

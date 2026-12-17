@@ -10850,4 +10850,7 @@ Dayakan RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Menutup tetapan dengan Tutup atau butang X akan membawa anda kembali ke menu pelancar Voidstrap dan bukannya keluar.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Tiada pengawal DualSense atau Xbox tersedia. Sambungkan satu dan tutup alat pengawal lain jika ia sibuk.</value>
+  </data>
 </root>

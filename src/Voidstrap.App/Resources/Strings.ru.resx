@@ -10850,4 +10850,7 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Закрытие настроек кнопкой Закрыть или X возвращает Вас в меню запуска Voidstrap вместо выхода.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Нет доступного контроллера DualSense или Xbox. Подключите его и закройте другие инструменты контроллера, если он занят.</value>
+  </data>
 </root>

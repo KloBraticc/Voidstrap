@@ -10848,4 +10848,7 @@ I-enable ang RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Kapag isinara mo ang settings gamit ang Isara o ang X button, babalik ka sa launcher menu ng Voidstrap sa halip na lumabas.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Walang available na DualSense o Xbox controller. Magkonekta ng isa at isara ang ibang controller tool kung abala ito.</value>
+  </data>
 </root>

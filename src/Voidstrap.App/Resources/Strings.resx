@@ -10545,4 +10545,7 @@ Enable RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Closing settings with Close or the X button goes back to the Voidstrap launcher menu instead of exiting.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>No available DualSense or Xbox controller. Connect one and close other controller tools if it is busy.</value>
+  </data>
 </root>

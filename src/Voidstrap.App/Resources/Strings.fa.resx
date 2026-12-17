@@ -10849,4 +10849,7 @@ RiShade فعال شود؟</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>بستن تنظیمات با دکمه بستن یا X شما را به‌جای خروج به منوی اجراکننده Voidstrap برمی‌گرداند.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>هیچ کنترلر DualSense یا Xbox در دسترس نیست. یکی را وصل کنید و اگر مشغول است ابزارهای دیگر کنترلر را ببندید.</value>
+  </data>
 </root>

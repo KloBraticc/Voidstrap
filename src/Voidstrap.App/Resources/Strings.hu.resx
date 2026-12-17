@@ -10850,4 +10850,7 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Ha a Bezárás vagy az X gombbal zárod be a beállításokat, kilépés helyett visszatérsz a Voidstrap indítómenüjébe.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Nincs elérhető DualSense vagy Xbox kontroller. Csatlakoztass egyet, és zárd be a többi kontrollereszközt, ha foglalt.</value>
+  </data>
 </root>

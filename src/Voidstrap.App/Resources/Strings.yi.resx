@@ -10543,4 +10543,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>פֿאַרמאַכן די באַשטימונגען מיט פֿאַרמאַכן אָדער דעם X קנעפּל ברענגט אײַך צוריק צום Voidstrap לאַנטשער מעניו אַנשטאָט אַרויסגיין.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>קיין DualSense אָדער Xbox קאָנטראָללער איז נישט בנימצא. פֿאַרבינדט איינעם און פֿאַרמאַכט אַנדערע קאָנטראָללער מכשירים אויב ער איז פֿאַרנומען.</value>
+  </data>
 </root>

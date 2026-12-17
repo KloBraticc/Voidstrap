@@ -10544,4 +10544,7 @@ Aktivere RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Når du lukker innstillingene med Lukk eller X knappen, går du tilbake til startmenyen i Voidstrap i stedet for å avslutte.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Ingen tilgjengelig DualSense eller Xbox kontroller. Koble til en og lukk andre kontrollerverktøy hvis den er opptatt.</value>
+  </data>
 </root>

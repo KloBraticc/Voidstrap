@@ -10539,4 +10539,7 @@ Bulela RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Ho kwala disetting ka Kwala kapa konopo ya X ho o kgutlisetsa ho menu ya sethakgisi sa Voidstrap ho e na le ho tswa.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Ha ho na taolo ea DualSense kapa Xbox e fumanehang. Kopanya e le &#x27;ngoe &#x27;me u koale lisebelisoa tse ling tsa taolo haeba e phathahane.</value>
+  </data>
 </root>

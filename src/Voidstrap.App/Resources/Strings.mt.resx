@@ -10544,4 +10544,7 @@ Tixgħel RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Meta tagħlaq is-settings b'Agħlaq jew bil-buttuna X, terġa' lura għall-menu tal-lanċjar ta' Voidstrap minflok toħroġ.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>L-ebda kontrollur DualSense jew Xbox disponibbli. Qabbad wieħed u agħlaq għodod oħra tal-kontrollur jekk ikun okkupat.</value>
+  </data>
 </root>

@@ -10543,4 +10543,7 @@ Galluogi RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Mae cau'r gosodiadau gyda Cau neu'r botwm X yn mynd yn ôl i ddewislen lansiwr Voidstrap yn lle gadael.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Dim rheolydd DualSense nac Xbox ar gael. Cysylltwch un a chau offer rheolydd eraill os yw&#x27;n brysur.</value>
+  </data>
 </root>

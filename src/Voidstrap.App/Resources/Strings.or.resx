@@ -10544,4 +10544,7 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>ବନ୍ଦ କରନ୍ତୁ କିମ୍ବା X ବଟନ ଦ୍ୱାରା ସେଟିଂସ ବନ୍ଦ କଲେ ବାହାରିବା ପରିବର୍ତ୍ତେ Voidstrap ଲଞ୍ଚର ମେନୁକୁ ଫେରିଯାଏ।</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>କୌଣସି DualSense କିମ୍ବା Xbox ନିୟନ୍ତ୍ରକ ଉପଲବ୍ଧ ନାହିଁ। ଗୋଟିଏ ସଂଯୋଗ କରନ୍ତୁ ଏବଂ ବ୍ୟସ୍ତ ଥିଲେ ଅନ୍ୟ ନିୟନ୍ତ୍ରକ ଉପକରଣ ବନ୍ଦ କରନ୍ତୁ।</value>
+  </data>
 </root>

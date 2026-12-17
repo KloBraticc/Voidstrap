@@ -10543,4 +10543,7 @@ RiShade চালু করবেন?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>বন্ধ বা X বোতাম দিয়ে সেটিংস বন্ধ করলে প্রস্থান করার বদলে Voidstrap লঞ্চার মেনুতে ফিরে যায়।</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>কোনো DualSense বা Xbox কন্ট্রোলার উপলব্ধ নেই। একটি সংযুক্ত করুন এবং ব্যস্ত থাকলে অন্যান্য কন্ট্রোলার টুল বন্ধ করুন।</value>
+  </data>
 </root>

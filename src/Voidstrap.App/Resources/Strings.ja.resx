@@ -10850,4 +10850,7 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>閉じるボタンまたは X ボタンで設定を閉じると、終了せずに Voidstrap のランチャーメニューに戻ります。</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>利用可能な DualSense または Xbox コントローラーがありません。接続し、使用中の場合は他のコントローラー ツールを閉じてください。</value>
+  </data>
 </root>

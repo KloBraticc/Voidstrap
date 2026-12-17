@@ -10543,4 +10543,7 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>تەڭشەكلەرنى تاقاش ياكى X كۇنۇپكىسى بىلەن تاقىسىڭىز، چېكىنىشنىڭ ئورنىغا Voidstrap قوزغاتقۇچ تىزىملىكىگە قايتىسىز.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>ئىشلەتكىلى بولىدىغان DualSense ياكى Xbox كونتروللىغۇچ يوق. بىرنى ئۇلاڭ ۋە ئالدىراش بولسا باشقا كونتروللىغۇچ قوراللىرىنى تاقاڭ.</value>
+  </data>
 </root>

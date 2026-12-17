@@ -1819,6 +1819,7 @@ namespace Voidstrap.Resources {
         public static string Ui_Controller_Previewed => ResourceManager.GetString("Ui.Controller.Previewed", resourceCulture);
         public static string Ui_Controller_SelectPreset => ResourceManager.GetString("Ui.Controller.SelectPreset", resourceCulture);
         public static string Ui_Controller_NoController => ResourceManager.GetString("Ui.Controller.NoController", resourceCulture);
+        public static string Ui_Controller_NoControllerAny => ResourceManager.GetString("Ui.Controller.NoControllerAny", resourceCulture);
         public static string Ui_Controller_Device => ResourceManager.GetString("Ui.Controller.Device", resourceCulture);
         public static string Ui_Controller_Automatic => ResourceManager.GetString("Ui.Controller.Automatic", resourceCulture);
         public static string Ui_Controller_Disconnected => ResourceManager.GetString("Ui.Controller.Disconnected", resourceCulture);

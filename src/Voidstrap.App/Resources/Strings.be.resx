@@ -10543,4 +10543,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Закрыццё налад кнопкай Закрыць або X вяртае ў меню запуску Voidstrap замест выхаду.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Няма даступнага кантролера DualSense або Xbox. Падключыце адзін і зачыніце іншыя інструменты кантролера, калі ён заняты.</value>
+  </data>
 </root>

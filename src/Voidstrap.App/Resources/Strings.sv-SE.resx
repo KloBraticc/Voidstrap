@@ -10848,4 +10848,7 @@ Aktivera RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>När du stänger inställningarna med Stäng eller X knappen kommer du tillbaka till Voidstraps startmeny i stället för att avsluta.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Ingen tillgänglig DualSense eller Xbox handkontroll. Anslut en och stäng andra kontrollverktyg om den är upptagen.</value>
+  </data>
 </root>

@@ -10544,4 +10544,7 @@ RiShade चालू करें?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>बंद करें या X बटन से सेटिंग्स बंद करने पर बाहर निकलने के बजाय Voidstrap लॉन्चर मेनू पर लौट आते हैं।</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>कोई DualSense या Xbox कंट्रोलर उपलब्ध नहीं है। एक कनेक्ट करें और व्यस्त होने पर अन्य कंट्रोलर टूल बंद करें।</value>
+  </data>
 </root>

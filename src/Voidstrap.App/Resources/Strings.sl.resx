@@ -10544,4 +10544,7 @@ Omogočim RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Zapiranje nastavitev z gumbom Zapri ali X te vrne v meni zaganjalnika Voidstrap namesto izhoda.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Ni na voljo nobenega krmilnika DualSense ali Xbox. Povežite enega in zaprite druga orodja krmilnika, če je zaseden.</value>
+  </data>
 </root>

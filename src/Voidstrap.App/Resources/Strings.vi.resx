@@ -10849,4 +10849,7 @@ Bật RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Đóng cài đặt bằng nút Đóng hoặc nút X sẽ đưa bạn về menu trình khởi chạy Voidstrap thay vì thoát.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Không có tay cầm DualSense hoặc Xbox nào khả dụng. Hãy kết nối một tay cầm và đóng các công cụ tay cầm khác nếu nó đang bận.</value>
+  </data>
 </root>

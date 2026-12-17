@@ -10848,4 +10848,7 @@ RiShade aktivieren?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Wenn du die Einstellungen mit Schließen oder dem X schließt, kehrst du zum Voidstrap Startmenü zurück, statt das Programm zu beenden.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Kein DualSense oder Xbox Controller verfügbar. Schließen Sie einen an und beenden Sie andere Controller-Tools, wenn er belegt ist.</value>
+  </data>
 </root>

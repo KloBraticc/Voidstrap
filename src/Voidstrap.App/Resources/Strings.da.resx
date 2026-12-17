@@ -10543,4 +10543,7 @@ Aktivér RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Når du lukker indstillingerne med Luk eller X-knappen, kommer du tilbage til Voidstraps startmenu i stedet for at afslutte.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Ingen tilgængelig DualSense eller Xbox controller. Tilslut en, og luk andre controllerværktøjer, hvis den er optaget.</value>
+  </data>
 </root>

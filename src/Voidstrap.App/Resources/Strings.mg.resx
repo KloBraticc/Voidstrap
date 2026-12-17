@@ -10538,4 +10538,7 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Ny fanakatonana ny fandrindrana amin'ny Hidio na ny bokotra X dia mamerina anao any amin'ny menu fandefasana Voidstrap fa tsy mivoaka.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Tsy misy fanaraha-maso DualSense na Xbox. Ampifandraiso iray ary akatony ny fitaovana fanaraha-maso hafa raha sahirana izy.</value>
+  </data>
 </root>

@@ -10543,4 +10543,7 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>మూసివేయి లేదా X బటన్‌తో సెట్టింగ్‌లను మూసితే నిష్క్రమించడానికి బదులు Voidstrap లాంచర్ మెనూకి తిరిగి వెళ్తుంది.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>DualSense లేదా Xbox కంట్రోలర్ అందుబాటులో లేదు. ఒకదాన్ని కనెక్ట్ చేసి, అది బిజీగా ఉంటే ఇతర కంట్రోలర్ సాధనాలను మూసివేయండి.</value>
+  </data>
 </root>

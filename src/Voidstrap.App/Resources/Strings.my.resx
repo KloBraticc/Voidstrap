@@ -10543,4 +10543,7 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>ပိတ်ရန် သို့မဟုတ် X ခလုတ်ဖြင့် ဆက်တင်များကို ပိတ်ပါက ထွက်မည့်အစား Voidstrap launcher မီနူးသို့ ပြန်သွားပါမည်။</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>DualSense သို့မဟုတ် Xbox ထိန်းချုပ်ကိရိယာ မရနိုင်ပါ။ တစ်ခုကို ချိတ်ဆက်ပြီး အလုပ်များနေပါက အခြားထိန်းချုပ်ကိရိယာ ကိရိယာများကို ပိတ်ပါ။</value>
+  </data>
 </root>

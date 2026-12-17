@@ -10849,4 +10849,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>การปิดการตั้งค่าด้วยปุ่มปิดหรือปุ่ม X จะกลับไปที่เมนูตัวเปิดของ Voidstrap แทนการออก</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>ไม่มีคอนโทรลเลอร์ DualSense หรือ Xbox ที่ใช้งานได้ เชื่อมต่อหนึ่งตัวและปิดเครื่องมือคอนโทรลเลอร์อื่นหากไม่ว่าง</value>
+  </data>
 </root>

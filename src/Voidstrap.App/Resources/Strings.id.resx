@@ -10850,4 +10850,7 @@ Aktifkan RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Menutup pengaturan dengan Tutup atau tombol X akan mengembalikan Anda ke menu peluncur Voidstrap alih alih keluar.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Tidak ada pengontrol DualSense atau Xbox yang tersedia. Hubungkan satu dan tutup alat pengontrol lain jika sedang sibuk.</value>
+  </data>
 </root>

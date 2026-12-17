@@ -10544,4 +10544,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>ਬੰਦ ਕਰੋ ਜਾਂ X ਬਟਨ ਨਾਲ ਸੈਟਿੰਗਾਂ ਬੰਦ ਕਰਨ ਤੇ ਬਾਹਰ ਨਿਕਲਣ ਦੀ ਬਜਾਏ Voidstrap ਲਾਂਚਰ ਮੀਨੂ ਤੇ ਵਾਪਸ ਜਾਂਦੇ ਹੋ।</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>ਕੋਈ DualSense ਜਾਂ Xbox ਕੰਟਰੋਲਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਇੱਕ ਕਨੈਕਟ ਕਰੋ ਅਤੇ ਵਿਅਸਤ ਹੋਣ ਤੇ ਹੋਰ ਕੰਟਰੋਲਰ ਟੂਲ ਬੰਦ ਕਰੋ।</value>
+  </data>
 </root>

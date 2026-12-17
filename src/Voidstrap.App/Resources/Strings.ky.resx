@@ -10546,4 +10546,7 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Жөндөөлөрдү Жабуу же X баскычы менен жапканда, чыгуунун ордуна Voidstrap ишке киргизүү менюсуна кайтасыз.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Жеткиликтүү DualSense же Xbox контроллери жок. Бирөөнү туташтырыңыз жана ал бош эмес болсо, башка контроллер куралдарын жабыңыз.</value>
+  </data>
 </root>

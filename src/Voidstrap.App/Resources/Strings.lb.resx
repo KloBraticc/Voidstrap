@@ -10544,4 +10544,7 @@ RiShade aktivéieren?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Wann s du d'Astellunge mat Zoumaachen oder dem X zoumaachs, gees du zréck an de Voidstrap Startmenü amplaz d'Programm ze beennen.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Keen DualSense oder Xbox Controller verfügbar. Verbannt een a maacht aner Controller Tools zou, wann en beschäftegt ass.</value>
+  </data>
 </root>

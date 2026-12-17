@@ -10850,4 +10850,7 @@ RiShade inschakelen?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Als je de instellingen sluit met Sluiten of de X knop, ga je terug naar het Voidstrap startmenu in plaats van af te sluiten.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Geen DualSense of Xbox controller beschikbaar. Sluit er een aan en sluit andere controllertools als hij bezet is.</value>
+  </data>
 </root>

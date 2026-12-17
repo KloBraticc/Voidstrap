@@ -10544,4 +10544,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>ການປິດການຕັ້ງຄ່າດ້ວຍປຸ່ມປິດ ຫຼື X ຈະກັບຄືນສູ່ເມນູຕົວເປີດ Voidstrap ແທນການອອກ.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>ບໍ່ມີຕົວຄວບຄຸມ DualSense ຫຼື Xbox. ເຊື່ອມຕໍ່ໜຶ່ງອັນ ແລະປິດເຄື່ອງມືຄວບຄຸມອື່ນໆຖ້າມັນບໍ່ຫວ່າງ.</value>
+  </data>
 </root>

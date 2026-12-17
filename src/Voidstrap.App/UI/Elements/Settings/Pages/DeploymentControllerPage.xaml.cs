@@ -45,7 +45,7 @@ public partial class DeploymentControllerPage : UiPage
             {
                 DualSenseFeedback.PreviewResult.Stopped => nameof(Strings.Ui_Controller_Previewed),
                 DualSenseFeedback.PreviewResult.NoPreset => nameof(Strings.Ui_Controller_SelectPreset),
-                DualSenseFeedback.PreviewResult.NoController => nameof(Strings.Ui_Controller_NoController),
+                DualSenseFeedback.PreviewResult.NoController => nameof(Strings.Ui_Controller_NoControllerAny),
                 _ => nameof(Strings.Ui_Controller_PreviewFailed)
             });
         }

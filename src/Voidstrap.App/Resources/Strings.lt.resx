@@ -10850,4 +10850,7 @@ Pavyzdys:
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Uždarius nustatymus mygtuku Uždaryti arba X, užuot išėję, grįšite į Voidstrap paleidimo meniu.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Nėra pasiekiamo DualSense ar Xbox valdiklio. Prijunkite vieną ir uždarykite kitus valdiklio įrankius, jei jis užimtas.</value>
+  </data>
 </root>

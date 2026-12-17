@@ -10544,4 +10544,7 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>بند ڪريو يا X بٽڻ سان سيٽنگون بند ڪرڻ تي ٻاهر نڪرڻ بدران Voidstrap لانچر مينيو ڏانهن واپس وڃبو آهي.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>ڪو به DualSense يا Xbox ڪنٽرولر دستياب ناهي. هڪ ڳنڍيو ۽ جيڪڏهن مصروف هجي ته ٻيا ڪنٽرولر اوزار بند ڪريو.</value>
+  </data>
 </root>

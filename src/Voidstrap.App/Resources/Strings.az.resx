@@ -10545,4 +10545,7 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Parametrləri Bağla və ya X düyməsi ilə bağladıqda çıxmaq əvəzinə Voidstrap başlatma menyusuna qayıdırsınız.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Əlçatan DualSense və ya Xbox nəzarətçisi yoxdur. Birini qoşun və məşğuldursa, digər nəzarətçi alətlərini bağlayın.</value>
+  </data>
 </root>

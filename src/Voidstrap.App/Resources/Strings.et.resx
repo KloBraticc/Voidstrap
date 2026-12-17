@@ -10543,4 +10543,7 @@ Kas lubada RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Seadete sulgemine nupuga Sulge või X viib sind Voidstrapi käivitusmenüüsse tagasi, selle asemel et programmist väljuda.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>DualSense või Xbox kontrollerit pole saadaval. Ühendage üks ja sulgege muud kontrolleri tööriistad, kui see on hõivatud.</value>
+  </data>
 </root>

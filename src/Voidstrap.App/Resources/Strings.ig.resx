@@ -10538,4 +10538,7 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Imechi ntọala site na Mechie ma ọ bụ bọtịnụ X na-eweghachi gị na menu onye mmalite Voidstrap kama ịpụ.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Enweghị njikwa DualSense ma ọ bụ Xbox dị. Jikọọ otu ma mechie ngwa njikwa ndị ọzọ ma ọ bụrụ na ọ nọ n&#x27;ọrụ.</value>
+  </data>
 </root>

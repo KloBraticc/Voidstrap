@@ -10544,4 +10544,7 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>වසන්න හෝ X බොත්තම මඟින් සැකසුම් වසන විට පිටවීම වෙනුවට Voidstrap දියත්කරු මෙනුවට ආපසු යයි.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>DualSense හෝ Xbox පාලකයක් නොමැත. එකක් සම්බන්ධ කර එය කාර්යබහුල නම් වෙනත් පාලක මෙවලම් වසා දමන්න.</value>
+  </data>
 </root>

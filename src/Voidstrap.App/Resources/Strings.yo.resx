@@ -10539,4 +10539,7 @@ Apeere:
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Títi àwọn ètò pẹ̀lú Tì tàbí bọ́tìnnì X máa ń dá ọ padà sí àkójọ aṣefilọ́lẹ̀ Voidstrap dípò jíjáde.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Ko si oludari DualSense tabi Xbox to wa. So ọkan pọ ki o si pa awọn irinṣẹ oludari miiran ti o ba n ṣiṣẹ lọwọ.</value>
+  </data>
 </root>

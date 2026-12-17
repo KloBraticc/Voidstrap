@@ -10544,4 +10544,7 @@ Iespējot RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Aizverot iestatījumus ar Aizvērt vai X pogu, tu atgriezies Voidstrap palaidēja izvēlnē, nevis izej no programmas.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Nav pieejama DualSense vai Xbox kontrollera. Pievienojiet vienu un aizveriet citus kontrollera rīkus, ja tas ir aizņemts.</value>
+  </data>
 </root>

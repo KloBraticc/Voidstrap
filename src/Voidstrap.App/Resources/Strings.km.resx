@@ -10544,4 +10544,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>ការបិទការកំណត់ដោយប៊ូតុងបិទ ឬ X នឹងត្រឡប់ទៅម៉ឺនុយកម្មវិធីបើកដំណើរការ Voidstrap ជំនួសឱ្យការចាកចេញ។</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>មិនមានឧបករណ៍បញ្ជា DualSense ឬ Xbox ទេ។ ភ្ជាប់មួយ ហើយបិទឧបករណ៍បញ្ជាផ្សេងទៀតប្រសិនបើវារវល់។</value>
+  </data>
 </root>

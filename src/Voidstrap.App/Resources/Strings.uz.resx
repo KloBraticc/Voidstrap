@@ -10545,4 +10545,7 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Sozlamalarni Yopish yoki X tugmasi bilan yopsangiz, chiqish o‘rniga Voidstrap ishga tushirish menyusiga qaytasiz.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Mavjud DualSense yoki Xbox kontrolleri yo&#x27;q. Birini ulang va band bo&#x27;lsa, boshqa kontroller vositalarini yoping.</value>
+  </data>
 </root>

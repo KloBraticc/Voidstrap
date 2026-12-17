@@ -10543,4 +10543,7 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Mā te kati i ngā tautuhinga ki te Kati, ki te pātene X rānei, ka hoki koe ki te tahua whakarewa o Voidstrap, kaua e puta.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Kāore he kaiwhakahaere DualSense, Xbox rānei e wātea ana. Honoa tētahi ka kati i ētahi atu taputapu kaiwhakahaere mēnā kei te pukumahi.</value>
+  </data>
 </root>

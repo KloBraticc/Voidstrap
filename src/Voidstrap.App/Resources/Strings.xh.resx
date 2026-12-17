@@ -10539,4 +10539,7 @@ Vula i-RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Ukuvala iisetingi ngo Vala okanye iqhosha X kukubuyisela kwimenyu yesiqalisi se Voidstrap endaweni yokuphuma.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Akukho silawuli se DualSense okanye Xbox esikhoyo. Qhagamshela esinye uze uvale ezinye izixhobo zesilawuli ukuba sixakekile.</value>
+  </data>
 </root>

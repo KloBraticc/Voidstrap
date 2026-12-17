@@ -10850,4 +10850,7 @@ Włączyć RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Zamknięcie ustawień przyciskiem Zamknij lub X przenosi cię z powrotem do menu uruchamiania Voidstrap zamiast zamykać program.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Brak dostępnego kontrolera DualSense lub Xbox. Podłącz jeden i zamknij inne narzędzia kontrolera, jeśli jest zajęty.</value>
+  </data>
 </root>

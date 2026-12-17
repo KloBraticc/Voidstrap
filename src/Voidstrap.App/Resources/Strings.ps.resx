@@ -10544,4 +10544,7 @@ RiShade فعال شي؟</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>د بندول یا X تڼۍ سره د امستنو بندول د وتلو پر ځای د Voidstrap لانچر مینو ته بیرته ستنوي.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>هیڅ DualSense یا Xbox کنټرولر شتون نلري. یو وصل کړئ او که بوخت وي نور کنټرولر وسیلې وتړئ.</value>
+  </data>
 </root>

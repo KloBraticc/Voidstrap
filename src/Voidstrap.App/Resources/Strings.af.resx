@@ -10543,4 +10543,7 @@ Aktiveer RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>As jy instellings met Sluit of die X-knoppie toemaak, gaan jy terug na die Voidstrap-lanseerkieslys in plaas daarvan om af te sluit.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Geen beskikbare DualSense of Xbox kontroleerder nie. Koppel een en maak ander kontroleerder gereedskap toe as dit besig is.</value>
+  </data>
 </root>

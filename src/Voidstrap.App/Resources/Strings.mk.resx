@@ -10544,4 +10544,7 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Затворањето на поставките со Затвори или копчето X те враќа во менито за стартување на Voidstrap наместо да излезеш.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Нема достапен DualSense или Xbox контролер. Поврзете еден и затворете ги другите алатки за контролер ако е зафатен.</value>
+  </data>
 </root>

@@ -10543,4 +10543,7 @@ RiShade ይንቃ?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>ቅንብሮችን በዝጋ ወይም በX አዝራር ሲዘጉ ከመውጣት ይልቅ ወደ Voidstrap ማስጀመሪያ ምናሌ ይመለሳል።</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>ምንም DualSense ወይም Xbox መቆጣጠሪያ የለም። አንዱን ያገናኙ እና ስራ የበዛበት ከሆነ ሌሎች የመቆጣጠሪያ መሳሪያዎችን ይዝጉ።</value>
+  </data>
 </root>

@@ -10848,4 +10848,7 @@ Activer RiShade ?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Fermer les paramètres avec Fermer ou le bouton X vous ramène au menu du lanceur Voidstrap au lieu de quitter.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Aucune manette DualSense ou Xbox disponible. Connectez-en une et fermez les autres outils de manette si elle est occupée.</value>
+  </data>
 </root>

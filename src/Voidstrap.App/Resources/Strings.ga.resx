@@ -10544,4 +10544,7 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Nuair a dhúnann tú na socruithe le Dún nó leis an gcnaipe X, filleann tú ar roghchlár lainseálaí Voidstrap in ionad scoir.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Níl aon rialtóir DualSense ná Xbox ar fáil. Ceangail ceann agus dún uirlisí rialtóra eile má tá sé gnóthach.</value>
+  </data>
 </root>

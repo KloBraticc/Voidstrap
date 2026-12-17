@@ -10543,4 +10543,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Το κλείσιμο των ρυθμίσεων με το Κλείσιμο ή το κουμπί X σε επιστρέφει στο μενού εκκίνησης του Voidstrap αντί για έξοδο.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Δεν υπάρχει διαθέσιμο χειριστήριο DualSense ή Xbox. Συνδέστε ένα και κλείστε άλλα εργαλεία χειριστηρίου εάν είναι απασχολημένο.</value>
+  </data>
 </root>

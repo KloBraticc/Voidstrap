@@ -10850,4 +10850,7 @@ Ativar o RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Fechar as configurações com Fechar ou o botão X leva você de volta ao menu do inicializador do Voidstrap em vez de sair.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Nenhum controle DualSense ou Xbox disponível. Conecte um e feche outras ferramentas de controle se ele estiver ocupado.</value>
+  </data>
 </root>

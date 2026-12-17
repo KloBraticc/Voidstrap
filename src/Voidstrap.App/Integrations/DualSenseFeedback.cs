@@ -72,6 +72,8 @@ internal static partial class DualSenseFeedback
             string model = path.Contains("pid_0df2", StringComparison.OrdinalIgnoreCase) ? "DualSense Edge" : "DualSense";
             controllers.Add(new(path, $"{model} {controllers.Count + 1}"));
         }
+        if (XboxConnected())
+            controllers.Add(new(XboxDeviceId, XboxName));
         return controllers;
     }
 
@@ -83,9 +85,11 @@ internal static partial class DualSenseFeedback
         if (!OperatingSystem.IsWindows())
             return PreviewResult.NoController;
 
-        using Device? device = Device.Open(presets.DeviceId);
+        using Device? device = IsXbox(presets.DeviceId) ? null : Device.Open(presets.DeviceId);
         if (device == null)
-            return PreviewResult.NoController;
+            return presets.DeviceId.Length == 0 || IsXbox(presets.DeviceId)
+                ? await PreviewXboxAsync(readPresets, presets.DeviceId, token).ConfigureAwait(false)
+                : PreviewResult.NoController;
 
         try
         {
@@ -125,8 +129,19 @@ internal static partial class DualSenseFeedback
                     continue;
                 }
 
-                using Device? device = Device.Open(presets.DeviceId);
-                if (device != null)
+                using Device? device = IsXbox(presets.DeviceId) ? null : Device.Open(presets.DeviceId);
+                bool connected = device != null;
+                if (device == null && (presets.DeviceId.Length == 0 || IsXbox(presets.DeviceId)))
+                {
+                    string deviceId = presets.DeviceId;
+                    connected = await RunXboxAsync(
+                        () => IsActive(processId, out Presets current)
+                            && string.Equals(current.DeviceId, deviceId, StringComparison.OrdinalIgnoreCase)
+                            ? current
+                            : null,
+                        token).ConfigureAwait(false);
+                }
+                else if (device != null)
                 {
                     try
                     {
@@ -144,7 +159,7 @@ internal static partial class DualSenseFeedback
                         await device.ResetAsync().ConfigureAwait(false);
                     }
                 }
-                await Task.Delay(device == null ? 750 : 100, token).ConfigureAwait(false);
+                await Task.Delay(connected ? 100 : 750, token).ConfigureAwait(false);
             }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }

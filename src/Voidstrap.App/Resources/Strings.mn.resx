@@ -10546,4 +10546,7 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Тохиргоог Хаах эсвэл X товчоор хаахад гарахын оронд Voidstrap эхлүүлэгчийн цэс рүү буцна.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>DualSense эсвэл Xbox хянагч байхгүй байна. Нэгийг холбож, завгүй бол бусад хянагчийн хэрэгслийг хаана уу.</value>
+  </data>
 </root>

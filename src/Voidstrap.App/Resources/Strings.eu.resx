@@ -10543,4 +10543,7 @@ RiShade gaitu?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Ezarpenak Itxi edo X botoiarekin ixteak Voidstrap abiarazlearen menura itzultzen zaitu irten beharrean.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Ez dago DualSense edo Xbox kontrolagailurik erabilgarri. Konektatu bat eta itxi beste kontrolagailu tresnak okupatuta badago.</value>
+  </data>
 </root>

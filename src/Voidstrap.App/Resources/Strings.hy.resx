@@ -10544,4 +10544,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Կարգավորումները Փակել կամ X կոճակով փակելիս դուրս գալու փոխարեն վերադառնում եք Voidstrap գործարկիչի ընտրացանկ։</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Հասանելի DualSense կամ Xbox կարգավորիչ չկա: Միացրեք մեկը և փակեք կարգավորիչի այլ գործիքները, եթե այն զբաղված է:</value>
+  </data>
 </root>

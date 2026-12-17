@@ -10849,4 +10849,7 @@
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>عند إغلاق الإعدادات بزر إغلاق أو زر X تعود إلى قائمة مشغّل Voidstrap بدلًا من الخروج.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>لا تتوفر وحدة تحكم DualSense أو Xbox. قم بتوصيل واحدة وأغلق أدوات التحكم الأخرى إذا كانت مشغولة.</value>
+  </data>
 </root>

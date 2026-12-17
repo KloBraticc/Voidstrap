@@ -10849,4 +10849,7 @@ Zapnout RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Zavření nastavení tlačítkem Zavřít nebo X Vás vrátí do nabídky spouštěče Voidstrap místo ukončení.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Není k dispozici žádný ovladač DualSense ani Xbox. Připojte jeden a zavřete ostatní nástroje ovladače, pokud je zaneprázdněn.</value>
+  </data>
 </root>

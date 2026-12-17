@@ -10850,4 +10850,7 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>닫기 또는 X 버튼으로 설정을 닫으면 종료하지 않고 Voidstrap 런처 메뉴로 돌아갑니다.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>사용 가능한 DualSense 또는 Xbox 컨트롤러가 없습니다. 컨트롤러를 연결하고 사용 중이면 다른 컨트롤러 도구를 닫으십시오.</value>
+  </data>
 </root>

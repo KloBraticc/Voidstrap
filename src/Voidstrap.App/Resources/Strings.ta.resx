@@ -10543,4 +10543,7 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>மூடு அல்லது X பொத்தானால் அமைப்புகளை மூடினால் வெளியேறுவதற்குப் பதிலாக Voidstrap துவக்கி மெனுவுக்குத் திரும்பும்.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>DualSense அல்லது Xbox கட்டுப்படுத்தி எதுவும் இல்லை. ஒன்றை இணைத்து, பிஸியாக இருந்தால் பிற கட்டுப்படுத்தி கருவிகளை மூடவும்.</value>
+  </data>
 </root>

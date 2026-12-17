@@ -10538,4 +10538,7 @@ A kunna RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Rufe saituna da Rufe ko maɓallin X yana mayar da kai menu na mai ƙaddamar da Voidstrap maimakon fita.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Babu DualSense ko Xbox mai sarrafawa da ke akwai. Haɗa ɗaya kuma rufe sauran kayan aikin sarrafawa idan yana aiki.</value>
+  </data>
 </root>

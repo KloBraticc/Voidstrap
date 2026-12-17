@@ -10850,4 +10850,7 @@ Attivare RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Chiudere le impostazioni con Chiudi o con il pulsante X ti riporta al menu del launcher di Voidstrap invece di uscire.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Nessun controller DualSense o Xbox disponibile. Collegane uno e chiudi gli altri strumenti del controller se è occupato.</value>
+  </data>
 </root>

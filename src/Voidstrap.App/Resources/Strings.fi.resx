@@ -10849,4 +10849,7 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Kun suljet asetukset Sulje- tai X-painikkeella, palaat Voidstrapin käynnistysvalikkoon sen sijaan, että ohjelma sulkeutuisi.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>DualSense tai Xbox ohjainta ei ole saatavilla. Liitä yksi ja sulje muut ohjaintyökalut, jos se on varattu.</value>
+  </data>
 </root>

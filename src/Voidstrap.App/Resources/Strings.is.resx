@@ -10544,4 +10544,7 @@ Virkja RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Ef þú lokar stillingum með Loka eða X hnappnum ferðu aftur í ræsivalmynd Voidstrap í stað þess að hætta.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Enginn DualSense eða Xbox stýripinni í boði. Tengdu einn og lokaðu öðrum stýripinnaverkfærum ef hann er upptekinn.</value>
+  </data>
 </root>

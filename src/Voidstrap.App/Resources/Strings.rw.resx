@@ -10544,4 +10544,7 @@ Gufungura RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Gufunga igenamiterere ukoresheje Funga cyangwa buto X bigusubiza kuri menu yo gutangiza Voidstrap aho gusohoka.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Nta DualSense cyangwa Xbox igenzura iboneka. Huza imwe kandi ufunge ibindi bikoresho bigenzura niba ihuze.</value>
+  </data>
 </root>

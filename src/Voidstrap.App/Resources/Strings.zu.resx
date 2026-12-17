@@ -10537,4 +10537,7 @@ Vula i-RiShade?</value>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
     <value>Ukuvala izilungiselelo nge Vala noma inkinobho X kukubuyisela kumenyu yesiqalisi se Voidstrap esikhundleni sokuphuma.</value>
   </data>
+  <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
+    <value>Asikho isilawuli se DualSense noma se Xbox esitholakalayo. Xhuma esisodwa bese uvala amanye amathuluzi esilawuli uma simatasa.</value>
+  </data>
 </root>
