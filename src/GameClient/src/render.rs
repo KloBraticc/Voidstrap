@@ -15,6 +15,7 @@ unsafe extern "C" {
     fn vr_last_error() -> *const c_char;
     fn vr_set_time_mode(scene: *mut c_void, mode: c_int, speed: f32) -> c_int;
     fn vr_set_time_of_day(scene: *mut c_void, hour: f32) -> c_int;
+    fn vr_load_avatar_animation(scene: *mut c_void, path_utf8: *const c_char) -> c_int;
 }
 
 const MAX_DIMENSION: u32 = 4096;
@@ -77,6 +78,14 @@ impl Scene {
             }
         };
         if loaded == 0 {
+            return Err(last_error());
+        }
+        Ok(())
+    }
+
+    pub fn load_animation(&mut self, path: &str) -> Result<(), String> {
+        let path = CString::new(path).map_err(|error| error.to_string())?;
+        if unsafe { vr_load_avatar_animation(self.handle, path.as_ptr()) } == 0 {
             return Err(last_error());
         }
         Ok(())
@@ -213,6 +222,20 @@ impl Drop for Renderer {
     }
 }
 
+fn find_idle_animation(obj: &str) -> Option<String> {
+    let directory = std::path::Path::new(obj).parent()?;
+    std::fs::read_dir(directory)
+        .ok()?
+        .filter_map(|entry| entry.ok())
+        .map(|entry| entry.path())
+        .find(|path| {
+            path.file_name()
+                .and_then(|name| name.to_str())
+                .is_some_and(|name| name.starts_with("idle-") && name.ends_with(".rbxm"))
+        })
+        .and_then(|path| path.to_str().map(str::to_owned))
+}
+
 fn run(shared: Arc<Shared>, place: String, avatar: Option<(String, String)>) {
     let mut scene = match Scene::open(&place) {
         Ok(scene) => scene,
@@ -225,6 +248,10 @@ fn run(shared: Arc<Shared>, place: String, avatar: Option<(String, String)>) {
     if let Some((obj, png)) = avatar {
         if let Err(error) = scene.load_avatar(&obj, &png) {
             crate::actions::log(&format!("The avatar could not be loaded: {error}"));
+        } else if let Some(idle) = find_idle_animation(&obj) {
+            if let Err(error) = scene.load_animation(&idle) {
+                crate::actions::log(&format!("The idle animation could not be loaded: {error}"));
+            }
         }
     }
     let mut scale = 1.0f32;

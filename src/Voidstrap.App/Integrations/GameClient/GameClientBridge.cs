@@ -60,7 +60,10 @@ internal static class GameClientBridge
                 };
                 VoidRenderAvatarFiles? avatar = await FetchAvatarAsync(account.UserId, token).ConfigureAwait(false);
                 if (avatar != null)
-                    root["avatar"] = new JsonObject { ["objPath"] = avatar.ObjPath, ["mtlPath"] = avatar.MtlPath };
+                {
+                    string? idle = await FetchIdleAnimationAsync(account.UserId, avatar, token).ConfigureAwait(false);
+                    root["avatar"] = new JsonObject { ["objPath"] = avatar.ObjPath, ["mtlPath"] = avatar.MtlPath, ["idleAnimationPath"] = idle ?? "" };
+                }
             }
             root["accounts"] = await BuildAccountsAsync(account?.UserId ?? 0, token).ConfigureAwait(false);
             root["recentGames"] = await BuildRecentGamesAsync(token).ConfigureAwait(false);
@@ -365,6 +368,22 @@ internal static class GameClientBridge
             });
         }
         return accounts;
+    }
+
+    private static async Task<string?> FetchIdleAnimationAsync(long userId, VoidRenderAvatarFiles avatar, CancellationToken token)
+    {
+        const string LOG_IDENT = "GameClientBridge::FetchIdleAnimationAsync";
+        using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+        timeout.CancelAfter(AvatarTimeout);
+        try
+        {
+            return await VoidRenderIdleAnimation.FetchAsync(userId, Path.GetDirectoryName(avatar.ObjPath) ?? "", timeout.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (!token.IsCancellationRequested)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The idle animation took too long to download");
+            return null;
+        }
     }
 
     private static async Task<VoidRenderAvatarFiles?> FetchAvatarAsync(long userId, CancellationToken token)
