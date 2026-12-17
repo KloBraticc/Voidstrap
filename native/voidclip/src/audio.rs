@@ -13,7 +13,11 @@ const TICK_MS: u64 = 10;
 const TICK_FRAMES: usize = (SAMPLE_RATE as usize * TICK_MS as usize) / 1000;
 const TICK_SAMPLES: usize = TICK_FRAMES * CHANNELS;
 #[cfg(windows)]
-const MAX_QUEUE_SAMPLES: usize = (SAMPLE_RATE as usize * CHANNELS) / 10;
+const MAX_QUEUE_SAMPLES: usize = (SAMPLE_RATE as usize * CHANNELS) * 3 / 10;
+#[cfg(windows)]
+const TARGET_FRAMES: usize = SAMPLE_RATE as usize * 60 / 1000;
+#[cfg(windows)]
+const SLACK_FRAMES: usize = SAMPLE_RATE as usize * 20 / 1000;
 
 pub struct AudioPump {
     stop: Arc<AtomicBool>,
@@ -73,6 +77,8 @@ fn run_pump(mut stdin: ChildStdin, game_audio: bool, microphone: bool, stop: Arc
     let mut bytes = vec![0u8; TICK_SAMPLES * 4];
     let start = Instant::now();
     let mut frames_written: u64 = 0;
+    let mut game_primed = false;
+    let mut mic_primed = false;
 
     while !stop.load(Ordering::Relaxed) {
         let elapsed_ns = start.elapsed().as_nanos();
@@ -88,24 +94,12 @@ fn run_pump(mut stdin: ChildStdin, game_audio: bool, microphone: bool, stop: Arc
             mix.fill(0.0);
             if game_audio {
                 if let Ok(mut q) = game_buf.lock() {
-                    for s in mix.iter_mut() {
-                        if let Some(v) = q.pop_front() {
-                            *s += v;
-                        } else {
-                            break;
-                        }
-                    }
+                    take_elastic(&mut q, &mut game_primed, &mut mix, 1.0);
                 }
             }
             if microphone {
                 if let Ok(mut q) = mic_buf.lock() {
-                    for s in mix.iter_mut() {
-                        if let Some(v) = q.pop_front() {
-                            *s = (*s + v * 0.9).clamp(-1.0, 1.0);
-                        } else {
-                            break;
-                        }
-                    }
+                    take_elastic(&mut q, &mut mic_primed, &mut mix, 0.9);
                 }
             }
             for (i, sample) in mix.iter().enumerate() {
@@ -123,6 +117,42 @@ fn run_pump(mut stdin: ChildStdin, game_audio: bool, microphone: bool, stop: Arc
 }
 
 #[cfg(windows)]
+fn take_elastic(q: &mut std::collections::VecDeque<f32>, primed: &mut bool, mix: &mut [f32], gain: f32) {
+    let frames = q.len() / CHANNELS;
+    if !*primed {
+        if frames < TARGET_FRAMES {
+            return;
+        }
+        *primed = true;
+    }
+    if frames < TICK_FRAMES {
+        for (s, v) in mix.iter_mut().zip(q.drain(..)) {
+            *s += v * gain;
+        }
+        *primed = false;
+        return;
+    }
+    if frames > TARGET_FRAMES * 3 {
+        let excess = frames - TARGET_FRAMES;
+        q.drain(..excess * CHANNELS);
+    }
+    let frames = q.len() / CHANNELS;
+    let want = if frames > TARGET_FRAMES + SLACK_FRAMES {
+        TICK_FRAMES + 1
+    } else if frames + SLACK_FRAMES < TARGET_FRAMES {
+        TICK_FRAMES - 1
+    } else {
+        TICK_FRAMES
+    };
+    for o in 0..TICK_FRAMES {
+        let i = (o * want) / TICK_FRAMES;
+        mix[o * CHANNELS] += q[i * CHANNELS] * gain;
+        mix[o * CHANNELS + 1] += q[i * CHANNELS + 1] * gain;
+    }
+    q.drain(..want * CHANNELS);
+}
+
+#[cfg(windows)]
 fn build_input_stream(
     device: &cpal::Device,
     queue: Arc<Mutex<std::collections::VecDeque<f32>>>,
@@ -137,7 +167,8 @@ fn build_input_stream(
     let in_channels = supported.channels() as usize;
     let config: cpal::StreamConfig = supported.clone().into();
 
-    let push_samples = move |data: &[f32]| {
+    let mut phase = 0.0f64;
+    let mut push_samples = move |data: &[f32]| {
         if in_channels == 0 {
             return;
         }
@@ -159,10 +190,9 @@ fn build_input_stream(
                     q.push_back(r);
                 }
             } else {
-                let out_frames = ((frames as u64 * SAMPLE_RATE as u64) / in_rate.max(1) as u64) as usize;
-                for of in 0..out_frames {
-                    let src = (of * frames) / out_frames.max(1);
-                    let base = src.min(frames - 1) * in_channels;
+                let step = in_rate as f64 / SAMPLE_RATE as f64;
+                while phase < frames as f64 {
+                    let base = (phase as usize).min(frames - 1) * in_channels;
                     let l = data[base];
                     let r = if in_channels > 1 { data[base + 1] } else { l };
                     while q.len() + 2 > MAX_QUEUE_SAMPLES {
@@ -171,7 +201,9 @@ fn build_input_stream(
                     }
                     q.push_back(l);
                     q.push_back(r);
+                    phase += step;
                 }
+                phase -= frames as f64;
             }
         }
     };
@@ -187,7 +219,7 @@ fn build_input_stream(
             )
             .ok()?,
         cpal::SampleFormat::I16 => {
-            let push = push_samples;
+            let mut push = push_samples;
             device
                 .build_input_stream(
                     &config,
@@ -201,7 +233,7 @@ fn build_input_stream(
                 .ok()?
         }
         cpal::SampleFormat::U16 => {
-            let push = push_samples;
+            let mut push = push_samples;
             device
                 .build_input_stream(
                     &config,
@@ -216,7 +248,7 @@ fn build_input_stream(
                 .ok()?
         }
         cpal::SampleFormat::I32 => {
-            let push = push_samples;
+            let mut push = push_samples;
             device
                 .build_input_stream(
                     &config,
