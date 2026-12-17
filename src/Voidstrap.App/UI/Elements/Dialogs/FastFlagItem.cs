@@ -8,5 +8,4 @@ public class FastFlagItem
 
     public string Value { get; set; } = null!;
 
-    public List<string> VisibleTags { get; set; } = new List<string>();
 }

@@ -18,10 +18,6 @@ public class FastFlag : INotifyPropertyChanged
 
     private bool _index = true;
 
-    private IReadOnlyList<string>? _visibleTags;
-
-    private const int MaxVisibleTags = 2;
-
     public bool Enabled
     {
         get
@@ -65,10 +61,7 @@ public class FastFlag : INotifyPropertyChanged
             if (_name != value)
             {
                 _name = value;
-                _visibleTags = null;
                 OnPropertyChanged(nameof(Name));
-                OnPropertyChanged(nameof(VisibleTags));
-                OnPropertyChanged(nameof(AllTagsText));
             }
         }
     }
@@ -103,22 +96,6 @@ public class FastFlag : INotifyPropertyChanged
                 OnPropertyChanged(nameof(Index));
             }
         }
-    }
-
-    public IReadOnlyList<string> VisibleTags => _visibleTags ??= BuildVisibleTags();
-
-    public string AllTagsText => string.Join(", ", FastFlagEditorPage.FastFlagTagHelper.GetTags(Name));
-
-    private List<string> BuildVisibleTags()
-    {
-        List<string> tags = FastFlagEditorPage.FastFlagTagHelper.GetTags(Name);
-        if (tags.Count <= MaxVisibleTags)
-        {
-            return tags;
-        }
-        List<string> visible = tags.GetRange(0, MaxVisibleTags);
-        visible.Add($"+{tags.Count - MaxVisibleTags}");
-        return visible;
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;

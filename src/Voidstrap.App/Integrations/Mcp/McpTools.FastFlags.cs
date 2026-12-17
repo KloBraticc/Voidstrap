@@ -446,9 +446,6 @@ public static partial class McpTools
                     if (isAllowed)
                         allowlistedConfigCount++;
 
-                    var tagsArr = new JsonArray();
-                    foreach (string tag in FastFlagEditorPage.FastFlagTagHelper.GetTags(kv.Key))
-                        tagsArr.Add(tag);
 
                     validationObj[kv.Key] = new JsonObject
                     {
@@ -458,7 +455,6 @@ public static partial class McpTools
                         ["defaultValue"] = tEntry?.DefaultValue,
                         ["isAllowlisted"] = isAllowed,
                         ["allowlistCategory"] = allowCat,
-                        ["tags"] = tagsArr,
                     };
                 }
 

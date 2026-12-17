@@ -5,7 +5,6 @@
            xmlns:local="clr-namespace:Voidstrap.UI.Elements.Settings.Pages"
            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
            xmlns:resources="clr-namespace:Voidstrap.Resources"
-           xmlns:conv="clr-namespace:Voidstrap.UI.Converters"
            xmlns:platform="clr-namespace:Voidstrap.UI"
            xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
            Title="FastFlagEditorPage"
@@ -13,7 +12,6 @@
 
   <FrameworkElement.Resources>
     <ResourceDictionary>
-      <conv:TagColorConverter x:Key="TagColorConverter" />
       <Style x:Key="FastFlagsEditingTextBoxStyle" TargetType="{x:Type TextBox}" BasedOn="{x:Static DataGridTextColumn.DefaultEditingElementStyle}">
         <Setter Property="SelectionBrush" Value="{DynamicResource SystemAccentColorPrimaryBrush}" />
       </Style>
@@ -117,27 +115,6 @@
           </ContextMenu>
         </DataGrid.ContextMenu>
         <DataGrid.Columns>
-          <DataGridTemplateColumn Header="{resources:Loc Ui_Pages_Tags}" Width="230" IsReadOnly="True" CanUserSort="False">
-            <DataGridTemplateColumn.CellTemplate>
-              <DataTemplate>
-                <ItemsControl ItemsSource="{Binding VisibleTags}" ToolTip="{Binding AllTagsText}" Background="Transparent">
-                  <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" />
-                    </ItemsPanelTemplate>
-                  </ItemsControl.ItemsPanel>
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                      <Border Style="{StaticResource FastFlagsTagPill}" Background="{Binding ., Converter={StaticResource TagColorConverter}}">
-                        <TextBlock Style="{StaticResource FastFlagsTagText}" Text="{Binding}" />
-                      </Border>
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
-              </DataTemplate>
-            </DataGridTemplateColumn.CellTemplate>
-          </DataGridTemplateColumn>
-
           <DataGridTemplateColumn x:Name="PresetColumn" Header="{resources:Loc Ui_Pages_Preset}" Width="60" IsReadOnly="True" CanUserSort="False">
             <DataGridTemplateColumn.CellTemplate>
               <DataTemplate>
