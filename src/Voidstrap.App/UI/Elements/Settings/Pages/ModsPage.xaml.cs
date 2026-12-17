@@ -166,7 +166,9 @@ public partial class ModsPage : UiPage
     internal void RevealOverlaysCard()
     {
         CustomizeTab.IsSelected = true;
-        OverlaysCard.BringIntoView();
+        for (DependencyObject? node = OverlaysCard; node != null; node = VisualTreeHelper.GetParent(node))
+            if (node is ScrollViewer scroller)
+                scroller.ScrollToTop();
     }
 
     private void OpenModGenerator_Click(object sender, RoutedEventArgs e)
