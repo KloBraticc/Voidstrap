@@ -17,6 +17,9 @@ namespace Voidstrap.Integrations.FastFlagPreview
         [LibraryImport(Library, EntryPoint = "vr_render")]
         public static unsafe partial int Render(IntPtr scene, uint* bgra, int width, int height, int stride);
 
+        [LibraryImport(Library, EntryPoint = "vr_set_camera")]
+        public static partial int SetCamera(IntPtr scene, float eyeX, float eyeY, float eyeZ, float targetX, float targetY, float targetZ, float fieldOfView);
+
         [LibraryImport(Library, EntryPoint = "vr_set_time_mode")]
         public static partial int SetTimeMode(IntPtr scene, int mode, float speed);
 

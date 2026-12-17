@@ -10,6 +10,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
     internal static class VoidRenderPreview
     {
         private const string PlaceResource = "Voidstrap.Resources.FastFlagPreview.rbxl.gz";
+        private const string GrassPlaceResource = "Voidstrap.Resources.FastFlagPreviewGrass.rbxl.gz";
         private const int MaxFailures = 3;
         private static readonly int ProcessorCount = Environment.ProcessorCount;
         public static readonly bool LowEnd = ProcessorCount <= 2 || GC.GetGCMemoryInfo().TotalAvailableMemoryBytes < 4L * 1024 * 1024 * 1024;
@@ -17,6 +18,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
         private static readonly Dictionary<string, BitmapSource> Frames = new();
         private static readonly Dictionary<string, FastFlagPreviewFrame> FrameParams = new();
         private static IntPtr _scene;
+        private static IntPtr _grassScene;
         private static int _failures;
         private static int _legacyCleaned;
 
@@ -72,6 +74,9 @@ namespace Voidstrap.Integrations.FastFlagPreview
             score += Math.Abs(candidate.AliasScale - target.AliasScale) / 5;
             if (candidate.GraySky != target.GraySky)
                 score += 5;
+            if (candidate.GrassMap != target.GrassMap)
+                score += 10000;
+            score += (Math.Abs(candidate.GrassMin - target.GrassMin) + Math.Abs(candidate.GrassMax - target.GrassMax)) / 10;
             return score;
         }
 
@@ -158,7 +163,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
 
         private static BitmapSource RenderFrame(FastFlagPreviewFrame frame)
         {
-            IntPtr scene = EnsureScene();
+            IntPtr scene = frame.GrassMap ? EnsureGrassScene() : EnsureScene();
             ApplyOptions(scene, frame);
             int width = Width(frame);
             int height = Height(frame);
@@ -204,6 +209,8 @@ namespace Voidstrap.Integrations.FastFlagPreview
             Set(scene, "texture_detail", DetailLevel(frame.Detail) * 0.5);
             Set(scene, "grass", GrassLevel(frame.Grass) * 0.5);
             Set(scene, "gray_sky", frame.GraySky ? 1 : 0);
+            Set(scene, "grass_min_distance", frame.GrassMin);
+            Set(scene, "grass_max_distance", frame.GrassMax);
             Set(scene, "character", 0);
             Set(scene, "fog", 1);
         }
@@ -219,27 +226,42 @@ namespace Voidstrap.Integrations.FastFlagPreview
             const string LOG_IDENT = "VoidRenderPreview::EnsureScene";
             if (_scene != IntPtr.Zero)
                 return _scene;
-            string path = ExtractPlace();
+            string path = ExtractPlace(PlaceResource, "FastFlagPreview-");
             IntPtr scene = VoidRenderNative.Open(path);
             if (scene == IntPtr.Zero)
                 throw new InvalidOperationException("The preview place could not be opened: " + VoidRenderNative.LastError());
             VoidRenderNative.SetTimeMode(scene, VoidRenderNative.TimePlace, 0);
+            VoidRenderNative.SetCamera(scene, 110f, 340f, 520f, -360f, 235f, 60f, 46f);
             App.Logger.WriteLine(LOG_IDENT, "The preview place is loaded");
             return _scene = scene;
         }
 
-        private static string ExtractPlace()
+        private static IntPtr EnsureGrassScene()
+        {
+            const string LOG_IDENT = "VoidRenderPreview::EnsureGrassScene";
+            if (_grassScene != IntPtr.Zero)
+                return _grassScene;
+            string path = ExtractPlace(GrassPlaceResource, "FastFlagPreviewGrass-");
+            IntPtr scene = VoidRenderNative.Open(path);
+            if (scene == IntPtr.Zero)
+                throw new InvalidOperationException("The grass preview place could not be opened: " + VoidRenderNative.LastError());
+            VoidRenderNative.SetTimeMode(scene, VoidRenderNative.TimePlace, 0);
+            App.Logger.WriteLine(LOG_IDENT, "The grass preview place is loaded");
+            return _grassScene = scene;
+        }
+
+        private static string ExtractPlace(string resource, string prefix)
         {
             Assembly assembly = Assembly.GetExecutingAssembly();
             string hash;
-            using (Stream source = assembly.GetManifestResourceStream(PlaceResource) ?? throw new InvalidOperationException("The preview place is missing"))
+            using (Stream source = assembly.GetManifestResourceStream(resource) ?? throw new InvalidOperationException("The preview place is missing"))
                 hash = Convert.ToHexString(SHA256.HashData(source))[..12];
             Directory.CreateDirectory(Paths.Temp);
-            string path = Path.Combine(Paths.Temp, "FastFlagPreview-" + hash + ".rbxl");
+            string path = Path.Combine(Paths.Temp, prefix + hash + ".rbxl");
             if (File.Exists(path))
                 return path;
             string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-            using (Stream source = assembly.GetManifestResourceStream(PlaceResource) ?? throw new InvalidOperationException("The preview place is missing"))
+            using (Stream source = assembly.GetManifestResourceStream(resource) ?? throw new InvalidOperationException("The preview place is missing"))
             using (GZipStream place = new(source, CompressionMode.Decompress))
             using (FileStream target = File.Create(temp))
                 place.CopyTo(target);

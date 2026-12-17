@@ -67,6 +67,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 FastFlagPreviewFrame[] frames =
                 {
                     FastFlagPreviewFrame.Default,
+                    FastFlagPreviewFrame.GrassDefault,
                     FastFlagPreviewFrame.Current(FastFlagPreviewAspect.Quality),
                     FastFlagPreviewFrame.Current(FastFlagPreviewAspect.TextureQuality),
                     FastFlagPreviewFrame.Current(FastFlagPreviewAspect.Grass),

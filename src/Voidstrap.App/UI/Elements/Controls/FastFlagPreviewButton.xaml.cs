@@ -48,7 +48,7 @@ namespace Voidstrap.UI.Elements.Controls
             }
             UpdateEyeVisibility();
             VoidRenderPreview.Warm();
-            VoidRenderPreview.Prewarm(new[] { FastFlagPreviewFrame.Default, FastFlagPreviewFrame.Current(Aspect) }, true);
+            VoidRenderPreview.Prewarm(new[] { FastFlagPreviewFrame.Before(Aspect), FastFlagPreviewFrame.Current(Aspect) }, true);
         }
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
@@ -112,7 +112,7 @@ namespace Voidstrap.UI.Elements.Controls
             const string LOG_IDENT = "FastFlagPreviewButton::OnFullscreenClick";
             _closeTimer.Stop();
             PreviewPopup.IsOpen = false;
-            FastFlagPreviewFrame before = FastFlagPreviewFrame.Default with { Large = true };
+            FastFlagPreviewFrame before = FastFlagPreviewFrame.Before(Aspect) with { Large = true };
             FastFlagPreviewFrame after = FastFlagPreviewFrame.Current(Aspect) with { Large = true };
             ImageSource? beforeSource = SourceFor(before, BeforeImage);
             ImageSource? afterSource = SourceFor(after, AfterImage);
@@ -195,7 +195,7 @@ namespace Voidstrap.UI.Elements.Controls
         {
             const string LOG_IDENT = "FastFlagPreviewButton::LoadFrames";
             int version = ++_version;
-            FastFlagPreviewFrame before = FastFlagPreviewFrame.Default;
+            FastFlagPreviewFrame before = FastFlagPreviewFrame.Before(Aspect);
             FastFlagPreviewFrame after = FastFlagPreviewFrame.Current(Aspect);
             BitmapSource? beforeCached = VoidRenderPreview.TryGetCached(before);
             BitmapSource? afterCached = VoidRenderPreview.TryGetCached(after);
