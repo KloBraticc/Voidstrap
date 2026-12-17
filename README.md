@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://github.com/KloBraticc/Voidstrap/releases/latest">Latest release</a> |
   <a href="https://voidstrapp.pages.dev/">Website</a> |
+  <a href="https://wiki.voidstrapp.pages.dev/">Wiki</a> |
   <a href="https://discord.gg/5tJBqBH8ck">Discord</a>
 </p>
 
