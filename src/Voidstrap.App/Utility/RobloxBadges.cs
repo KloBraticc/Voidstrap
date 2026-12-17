@@ -28,15 +28,51 @@ public static class RobloxBadges
             : base("Roblox is rate limiting badge requests") { }
     }
 
-    private const int MaxThrottleLevel = 5;
+    private sealed class RateBucket
+    {
+        public readonly object Lock = new();
+
+        public long CooldownUntilTicks;
+
+        public long LastRateLimitTicks;
+
+        public int ThrottleLevel;
+    }
+
+    private sealed class SharedBadgeFetch
+    {
+        public readonly CancellationTokenSource Cancellation = new();
+
+        private int _waiters;
+
+        public Task<IReadOnlyList<Badge>> Task { get; set; } = null!;
+
+        public void AddWaiter() => Interlocked.Increment(ref _waiters);
+
+        public void ReleaseWaiter()
+        {
+            if (Interlocked.Decrement(ref _waiters) == 0 && !Task.IsCompleted)
+            {
+                try
+                {
+                    Cancellation.Cancel();
+                }
+                catch (ObjectDisposedException) { }
+            }
+        }
+    }
+
+    private const int MaxThrottleLevel = 4;
 
     private const int MaxForegroundRateLimitedAttempts = 2;
 
     private const long MaxForegroundCooldownWaitMs = 5_000;
 
-    private static readonly TimeSpan MaxCooldown = TimeSpan.FromSeconds(60);
+    private static readonly TimeSpan MaxCooldown = TimeSpan.FromSeconds(30);
 
-    private static readonly object CooldownLock = new();
+    private static readonly RateBucket BadgeListBucket = new();
+
+    private static readonly RateBucket AwardedBucket = new();
 
     private static readonly SemaphoreSlim RequestSlots = new(3, 3);
 
@@ -46,7 +82,7 @@ public static class RobloxBadges
 
     private static readonly ConcurrentDictionary<long, (DateTime At, IReadOnlyList<Badge> Badges)> BadgeLists = new();
 
-    private static readonly ConcurrentDictionary<long, Task<IReadOnlyList<Badge>>> InFlightBadgeLists = new();
+    private static readonly ConcurrentDictionary<long, SharedBadgeFetch> InFlightBadgeLists = new();
 
     private static readonly ConcurrentDictionary<
         (long User, long Universe),
@@ -64,12 +100,6 @@ public static class RobloxBadges
     private static Dictionary<string, StoredSummary>? _store;
 
     private static long _storeSavedTicks;
-
-    private static long _cooldownUntilTicks;
-
-    private static long _lastRateLimitTicks;
-
-    private static int _throttleLevel;
 
     private static int _foreground;
 
@@ -350,7 +380,7 @@ public static class RobloxBadges
                     "https://thumbnails.roblox.com/v1/badges/icons?badgeIds="
                     + string.Join(',', chunk)
                     + "&size=150x150&format=Png&isCircular=false";
-                string payload = await GetWithRetryAsync(url, token, foreground: true, shareBadgeCooldown: false).ConfigureAwait(false);
+                string payload = await GetWithRetryAsync(url, token, foreground: true, bucket: null).ConfigureAwait(false);
                 using JsonDocument document = JsonDocument.Parse(payload);
                 if (!document.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
                     return;
@@ -402,26 +432,50 @@ public static class RobloxBadges
     {
         if (BadgeLists.TryGetValue(universeId, out var cached) && DateTime.UtcNow - cached.At <= BadgeListLifetime)
             return cached.Badges;
-        Task<IReadOnlyList<Badge>> shared = InFlightBadgeLists.GetOrAdd(
+        bool createdByCaller = false;
+        SharedBadgeFetch shared = InFlightBadgeLists.GetOrAdd(
             universeId,
-            id => FetchAndCacheBadgesAsync(id, foreground)
+            id =>
+            {
+                createdByCaller = true;
+                SharedBadgeFetch created = new();
+                created.AddWaiter();
+                created.Task = FetchAndCacheBadgesAsync(id, created, foreground);
+                return created;
+            }
         );
-        return await shared.WaitAsync(token).ConfigureAwait(false);
+        if (!createdByCaller)
+            shared.AddWaiter();
+        try
+        {
+            return await shared.Task.WaitAsync(token).ConfigureAwait(false);
+        }
+        finally
+        {
+            shared.ReleaseWaiter();
+        }
     }
 
-    private static async Task<IReadOnlyList<Badge>> FetchAndCacheBadgesAsync(long universeId, bool foreground)
+    private static async Task<IReadOnlyList<Badge>> FetchAndCacheBadgesAsync(long universeId, SharedBadgeFetch shared, bool foreground)
     {
         try
         {
+            CancellationToken token = shared.Cancellation.Token;
             List<Badge> badges = new();
             HashSet<long> seen = new();
             string? cursor = null;
             for (int page = 0; page < MaximumPages; page++)
             {
+                token.ThrowIfCancellationRequested();
                 string url = $"https://badges.roblox.com/v1/universes/{universeId}/badges?limit=100&sortOrder=Asc";
                 if (!string.IsNullOrEmpty(cursor))
                     url += "&cursor=" + Uri.EscapeDataString(cursor);
-                string payload = await GetWithRetryAsync(url, CancellationToken.None, foreground: foreground || Volatile.Read(ref _foreground) > 0)
+                string payload = await GetWithRetryAsync(
+                        url,
+                        token,
+                        foreground: foreground || Volatile.Read(ref _foreground) > 0,
+                        bucket: BadgeListBucket
+                    )
                     .ConfigureAwait(false);
                 using JsonDocument document = JsonDocument.Parse(payload);
                 JsonElement root = document.RootElement;
@@ -472,7 +526,8 @@ public static class RobloxBadges
         }
         finally
         {
-            InFlightBadgeLists.TryRemove(universeId, out _);
+            InFlightBadgeLists.TryRemove(new KeyValuePair<long, SharedBadgeFetch>(universeId, shared));
+            shared.Cancellation.Dispose();
         }
     }
 
@@ -491,7 +546,7 @@ public static class RobloxBadges
         {
             if (!firstChunk)
             {
-                int delayMs = foreground && Volatile.Read(ref _throttleLevel) == 0 ? 150 : 350;
+                int delayMs = foreground && Volatile.Read(ref AwardedBucket.ThrottleLevel) == 0 ? 150 : 350;
                 await Task.Delay(delayMs, token).ConfigureAwait(false);
             }
             firstChunk = false;
@@ -501,7 +556,7 @@ public static class RobloxBadges
             string payload;
             try
             {
-                payload = await GetWithRetryAsync(url, token, signedIn: true, foreground: foreground).ConfigureAwait(false);
+                payload = await GetWithRetryAsync(url, token, signedIn: true, foreground: foreground, bucket: AwardedBucket).ConfigureAwait(false);
             }
             catch (RateLimitedException) when (awarded.Count > 0)
             {
@@ -533,13 +588,13 @@ public static class RobloxBadges
         CancellationToken token,
         bool signedIn = false,
         bool foreground = false,
-        bool shareBadgeCooldown = true
+        RateBucket? bucket = null
     )
     {
         int rateLimited = 0;
         for (int attempt = 0; ; attempt++)
         {
-            await WaitForRequestSlotAsync(token, foreground, shareBadgeCooldown).ConfigureAwait(false);
+            await WaitForRequestSlotAsync(token, foreground, bucket).ConfigureAwait(false);
             TimeSpan retryDelay;
             bool receivedResponse = false;
             try
@@ -556,9 +611,9 @@ public static class RobloxBadges
                     throw new AwardedRefusedException();
                 if (status == 429)
                 {
-                    if (shareBadgeCooldown)
+                    if (bucket != null)
                     {
-                        long cooldownMs = RecordCooldown(response);
+                        long cooldownMs = RecordCooldown(bucket, response, foreground);
                         if (!foreground || ++rateLimited >= MaxForegroundRateLimitedAttempts || cooldownMs > MaxForegroundCooldownWaitMs)
                             throw new RateLimitedException();
                         continue;
@@ -570,8 +625,8 @@ public static class RobloxBadges
                 else if (status < 500 || attempt >= 3)
                 {
                     response.EnsureSuccessStatusCode();
-                    if (shareBadgeCooldown)
-                        EaseThrottle();
+                    if (bucket != null)
+                        EaseThrottle(bucket);
                     return await Http.ReadStringBoundedAsync(response.Content, 4 * 1024 * 1024, token).ConfigureAwait(false);
                 }
                 else
@@ -591,17 +646,17 @@ public static class RobloxBadges
         }
     }
 
-    private static async Task WaitForRequestSlotAsync(CancellationToken token, bool foreground, bool shareBadgeCooldown)
+    private static async Task WaitForRequestSlotAsync(CancellationToken token, bool foreground, RateBucket? bucket)
     {
         while (true)
         {
-            if (shareBadgeCooldown && !foreground && Volatile.Read(ref _foreground) > 0)
+            if (bucket != null && !foreground && Volatile.Read(ref _foreground) > 0)
             {
                 await Task.Delay(200, token).ConfigureAwait(false);
                 continue;
             }
             await RequestSlots.WaitAsync(token).ConfigureAwait(false);
-            if (!shareBadgeCooldown)
+            if (bucket == null)
                 return;
             if (!foreground && Volatile.Read(ref _foreground) > 0)
             {
@@ -609,7 +664,7 @@ public static class RobloxBadges
                 await Task.Delay(200, token).ConfigureAwait(false);
                 continue;
             }
-            long waitTicks = Interlocked.Read(ref _cooldownUntilTicks) - Environment.TickCount64;
+            long waitTicks = Interlocked.Read(ref bucket.CooldownUntilTicks) - Environment.TickCount64;
             if (waitTicks <= 0)
                 return;
 
@@ -620,37 +675,39 @@ public static class RobloxBadges
         }
     }
 
-    private static long RecordCooldown(HttpResponseMessage response)
+    private static long RecordCooldown(RateBucket bucket, HttpResponseMessage response, bool escalate)
     {
         const string LOG_IDENT = "RobloxBadges::RecordCooldown";
-        lock (CooldownLock)
+        lock (bucket.Lock)
         {
             long now = Environment.TickCount64;
-            long remaining = Interlocked.Read(ref _cooldownUntilTicks) - now;
+            long remaining = Interlocked.Read(ref bucket.CooldownUntilTicks) - now;
             if (remaining > 0)
                 return remaining;
 
-            int level = Math.Min(Interlocked.Increment(ref _throttleLevel), MaxThrottleLevel);
+            int level = escalate
+                ? Math.Min(Interlocked.Increment(ref bucket.ThrottleLevel), MaxThrottleLevel)
+                : Math.Max(1, Volatile.Read(ref bucket.ThrottleLevel));
             TimeSpan wait = TimeSpan.FromSeconds(4 << (level - 1));
             if (response.Headers.RetryAfter?.Delta is { } asked && asked > wait)
                 wait = asked;
             if (wait > MaxCooldown)
                 wait = MaxCooldown;
             long waitMs = (long)wait.TotalMilliseconds;
-            Interlocked.Exchange(ref _cooldownUntilTicks, now + waitMs);
-            Volatile.Write(ref _lastRateLimitTicks, now);
+            Interlocked.Exchange(ref bucket.CooldownUntilTicks, now + waitMs);
+            Volatile.Write(ref bucket.LastRateLimitTicks, now);
             App.Logger.WriteLine(LOG_IDENT, "Roblox asked to slow down, waiting " + (int)wait.TotalSeconds + " seconds before asking again");
             return waitMs;
         }
     }
 
-    private static void EaseThrottle()
+    private static void EaseThrottle(RateBucket bucket)
     {
-        long last = Volatile.Read(ref _lastRateLimitTicks);
-        if (last > 0 && Environment.TickCount64 - last < 60_000)
+        long last = Volatile.Read(ref bucket.LastRateLimitTicks);
+        if (last > 0 && Environment.TickCount64 - last < 45_000)
             return;
         int level;
-        while ((level = Volatile.Read(ref _throttleLevel)) > 0 && Interlocked.CompareExchange(ref _throttleLevel, level - 1, level) != level) { }
+        while ((level = Volatile.Read(ref bucket.ThrottleLevel)) > 0 && Interlocked.CompareExchange(ref bucket.ThrottleLevel, level - 1, level) != level) { }
     }
 
     private static HttpClient CreateClient()

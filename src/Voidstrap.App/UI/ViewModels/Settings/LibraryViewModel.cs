@@ -3080,9 +3080,7 @@ public class LibraryViewModel : INotifyPropertyChanged
     {
         const string LOG_IDENT = "LibraryViewModel::LoadBadgesAsync";
         CancellationToken token = cancellation.Token;
-        bool foregroundHeld = !hasCompleteCache;
-        if (foregroundHeld)
-            RobloxBadges.BeginForeground();
+        bool foregroundHeld = false;
         try
         {
             IReadOnlyList<RobloxBadges.Badge> badges;
@@ -3092,6 +3090,15 @@ public class LibraryViewModel : INotifyPropertyChanged
             }
             else
             {
+                if (!refreshAwarded && !RobloxBadges.TryGetCachedBadges(universeId, out _))
+                {
+                    await Task.Delay(180, token);
+                    token.ThrowIfCancellationRequested();
+                    if (!IsCurrentBadgeLoad(universeId, version))
+                        return;
+                }
+                RobloxBadges.BeginForeground();
+                foregroundHeld = true;
                 Task<long> userIdTask = RobloxBadges.GetSignedInUserIdAsync(token);
                 Task<IReadOnlyList<RobloxBadges.Badge>> badgesTask = RobloxBadges.GetBadgeListAsync(universeId, token, foreground: true);
                 badges = await badgesTask;

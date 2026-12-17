@@ -4,9 +4,13 @@ namespace Voidstrap.Integrations;
 
 public static class RobloxGameFriends
 {
-    private const int MaxFriendsChecked = 60;
+    private const int MaxFriendsChecked = 24;
 
-    private const int Concurrency = 3;
+    private const int Concurrency = 1;
+
+    private const int InitialBadgeScanDelayMs = 600;
+
+    private const int FriendCheckDelayMs = 450;
 
     private const int ProbeBadges = 50;
 
@@ -30,6 +34,12 @@ public static class RobloxGameFriends
 
     private static readonly ConcurrentDictionary<long, Lazy<Task>> Pending = new();
 
+    private static readonly object ActiveScanLock = new();
+
+    private static CancellationTokenSource? _activeScanCts;
+
+    private static long _activeScanUniverse;
+
     private static readonly SemaphoreSlim PresenceGate = new(1, 1);
 
     private static (long UserId, long FetchedAt, List<FriendPresence> Friends)? _presence;
@@ -50,9 +60,36 @@ public static class RobloxGameFriends
     {
         if (universeId <= 0)
             return;
-        if (Reports.TryGetValue(universeId, out var entry) && DateTime.UtcNow - entry.At <= ReportLifetime)
+        CancellationTokenSource? previous = null;
+        CancellationTokenSource? current = null;
+        lock (ActiveScanLock)
+        {
+            if (_activeScanUniverse == universeId && _activeScanCts != null && !_activeScanCts.IsCancellationRequested)
+                return;
+            previous = _activeScanCts;
+            _activeScanCts = null;
+            _activeScanUniverse = universeId;
+            if (!Reports.TryGetValue(universeId, out var entry) || DateTime.UtcNow - entry.At > ReportLifetime)
+            {
+                current = new CancellationTokenSource(BuildTimeout);
+                _activeScanCts = current;
+            }
+        }
+        previous?.Cancel();
+        if (current == null)
             return;
-        _ = Pending.GetOrAdd(universeId, id => new Lazy<Task>(() => Task.Run(() => BuildAndStoreAsync(id)))).Value;
+        if (!Pending.TryAdd(universeId, new Lazy<Task>(() => Task.Run(() => BuildAndStoreAsync(universeId, current)))))
+        {
+            lock (ActiveScanLock)
+            {
+                if (ReferenceEquals(_activeScanCts, current))
+                    _activeScanCts = null;
+            }
+            current.Dispose();
+            return;
+        }
+        if (Pending.TryGetValue(universeId, out Lazy<Task>? task))
+            _ = task.Value;
     }
 
     internal static async Task<(GameFriendsStatus Status, IReadOnlyList<GameFriend> Friends)> GetPlayingAsync(long universeId, CancellationToken token)
@@ -109,20 +146,26 @@ public static class RobloxGameFriends
         ReportUpdated?.Invoke(universeId, report);
     }
 
-    private static async Task BuildAndStoreAsync(long universeId)
+    private static async Task BuildAndStoreAsync(long universeId, CancellationTokenSource timeout)
     {
         const string LOG_IDENT = "RobloxGameFriends::BuildAndStoreAsync";
 
-        using CancellationTokenSource timeout = new(BuildTimeout);
-        GameFriendsReport report;
+        GameFriendsReport? report = null;
         try
         {
+            await Task.Delay(InitialBadgeScanDelayMs, timeout.Token).ConfigureAwait(false);
             report = await BuildAsync(universeId, timeout.Token).ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (timeout.IsCancellationRequested)
         {
-            App.Logger.WriteLine(LOG_IDENT, "Friends who play took too long to load for universe " + universeId);
-            report = new GameFriendsReport { Status = GameFriendsStatus.Unavailable, Complete = true };
+            bool stillActive;
+            lock (ActiveScanLock)
+                stillActive = ReferenceEquals(_activeScanCts, timeout);
+            if (stillActive)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Friends who play took too long to load for universe " + universeId);
+                report = new GameFriendsReport { Status = GameFriendsStatus.Unavailable, Complete = true };
+            }
         }
         catch (Exception ex)
         {
@@ -131,11 +174,18 @@ public static class RobloxGameFriends
         }
         try
         {
-            Publish(universeId, report);
+            if (report != null)
+                Publish(universeId, report);
         }
         finally
         {
             Pending.TryRemove(universeId, out _);
+            lock (ActiveScanLock)
+            {
+                if (ReferenceEquals(_activeScanCts, timeout))
+                    _activeScanCts = null;
+            }
+            timeout.Dispose();
         }
     }
 
@@ -238,14 +288,16 @@ public static class RobloxGameFriends
                         IReadOnlyDictionary<long, DateTime>? awarded = await RobloxBadges
                             .GetAwardedForUserAsync(friendId, universeId, badges, complete, token)
                             .ConfigureAwait(false);
-                        if (awarded is not { Count: > 0 })
-                            return;
-                        found.AddOrUpdate(
-                            friendId,
-                            awarded,
-                            (_, existing) => existing.Concat(awarded).GroupBy(pair => pair.Key).ToDictionary(group => group.Key, group => group.First().Value)
-                        );
-                        Interlocked.Exchange(ref changed, 1);
+                        if (awarded is { Count: > 0 })
+                        {
+                            found.AddOrUpdate(
+                                friendId,
+                                awarded,
+                                (_, existing) => existing.Concat(awarded).GroupBy(pair => pair.Key).ToDictionary(group => group.Key, group => group.First().Value)
+                            );
+                            Interlocked.Exchange(ref changed, 1);
+                        }
+                        await Task.Delay(FriendCheckDelayMs, token).ConfigureAwait(false);
                     }
                     catch (RobloxBadges.RateLimitedException)
                     {
