@@ -30,13 +30,13 @@
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
 
-    <TextBlock Grid.Row="0" Margin="0,0,0,14" Style="{StaticResource FastFlagsCaption}" TextWrapping="Wrap"
+    <TextBlock Grid.Row="0" Margin="0,0,0,10" Style="{StaticResource FastFlagsCaption}" TextWrapping="Wrap"
                Text="{resources:Loc Ui_Pages_ManageYourFastFlagsACheckmarkIn}" />
 
     <WrapPanel Grid.Row="1" Orientation="Horizontal">
-      <ui:Button Width="40" Height="34" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,10,12" Padding="0" ToolTip="{resources:Loc Ui_EditorSettings_Title}" Click="EditorSettings_Click"><ui:SymbolIcon Symbol="Settings24" FontSize="16" /></ui:Button>
-      <ui:Button Height="34" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,10,12" Content="{resources:Loc Menu_FastFlagEditor_AddNew}" Icon="AddCircle24" Click="AddButton_Click" />
-      <ui:Button Height="34" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,10,12" Appearance="Danger" Background="#ff3334" Content="{resources:Loc Menu_FastFlagEditor_DeleteSelected}" Icon="SlideEraser24" Click="DeleteButton_Click">
+      <ui:Button Width="40" Height="30" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,6,6" Padding="0" ToolTip="{resources:Loc Ui_EditorSettings_Title}" Click="EditorSettings_Click"><ui:SymbolIcon Symbol="Settings24" FontSize="16" /></ui:Button>
+      <ui:Button Height="30" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,6,6" Content="{resources:Loc Menu_FastFlagEditor_AddNew}" Icon="AddCircle24" Click="AddButton_Click" />
+      <ui:Button Height="30" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,6,6" Appearance="Danger" Background="#ff3334" Content="{resources:Loc Menu_FastFlagEditor_DeleteSelected}" Icon="SlideEraser24" Click="DeleteButton_Click">
         <ui:Button.PressedBackground>
           <SolidColorBrush Opacity="0.7" Color="#ff5c5d" />
         </ui:Button.PressedBackground>
@@ -53,12 +53,12 @@
           </Style>
         </FrameworkElement.Style>
       </ui:Button>
-      <ui:Button Height="34" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,10,12" Content="{resources:Loc Ui_Pages_DeleteAll}" Icon="Delete48" Click="DeleteAllButton_Click" />
-      <ui:Button Height="34" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,10,12" Content="{resources:Loc Common_Profiles}" Icon="Edit28" Click="FlagProfiles_Click" />
-      <ToggleButton Name="TogglePresetsButton" Height="34" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,10,12" Content="{resources:Loc Menu_FastFlagEditor_ShowPresetFlags}" Click="ToggleButton_Click" />
-      <ui:Button Height="34" VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{resources:Loc Menu_FastFlagEditor_ExportJson}" Icon="ArrowExit20" Margin="0,0,10,12" Click="ExportJSONButton_Click" />
-      <ui:Button Height="34" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,10,12" Content="{resources:Loc Ui_Pages_Find}" Icon="Book24" Click="FlagFind_Click" />
-      <ui:Button Height="34" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,10,12" Content="{resources:Loc Ui_Pages_CopyFlags}" Icon="Clipboard16" Click="CopyFlagsButton_Click" />
+      <ui:Button Height="30" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,6,6" Content="{resources:Loc Ui_Pages_DeleteAll}" Icon="Delete48" Click="DeleteAllButton_Click" />
+      <ui:Button Height="30" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,6,6" Content="{resources:Loc Common_Profiles}" Icon="Edit28" Click="FlagProfiles_Click" />
+      <ToggleButton Name="TogglePresetsButton" Height="30" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,6,6" Content="{resources:Loc Menu_FastFlagEditor_ShowPresetFlags}" Click="ToggleButton_Click" />
+      <ui:Button Height="30" VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{resources:Loc Menu_FastFlagEditor_ExportJson}" Icon="ArrowExit20" Margin="0,0,6,6" Click="ExportJSONButton_Click" />
+      <ui:Button Height="30" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,6,6" Content="{resources:Loc Ui_Pages_Find}" Icon="Book24" Click="FlagFind_Click" />
+      <ui:Button Height="30" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,6,6" Content="{resources:Loc Ui_Pages_CopyFlags}" Icon="Clipboard16" Click="CopyFlagsButton_Click" />
     </WrapPanel>
 
     <Grid Grid.Row="2" Margin="0,0,0,8">
