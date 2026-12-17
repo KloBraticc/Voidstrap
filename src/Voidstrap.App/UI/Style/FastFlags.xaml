@@ -46,6 +46,7 @@
                       Stroke="{DynamicResource TextFillColorTertiaryBrush}" Opacity="0.55" />
               </Grid>
             </Border>
+            <Border x:Name="HoverFill" Background="{DynamicResource ControlFillColorSecondaryBrush}" Opacity="0" IsHitTestVisible="False" />
             <Thumb x:Name="PART_LeftHeaderGripper" HorizontalAlignment="Left" Style="{StaticResource FastFlagsHeaderGripper}" />
             <Thumb x:Name="PART_RightHeaderGripper" HorizontalAlignment="Right" Style="{StaticResource FastFlagsHeaderGripper}" />
           </Grid>
@@ -55,7 +56,20 @@
               <Setter Property="Cursor" Value="Arrow" />
             </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="HeaderBorder" Property="Background" Value="{DynamicResource SolidBackgroundFillColorBaseAltBrush}" />
+              <Trigger.EnterActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverFill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.EnterActions>
+              <Trigger.ExitActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverFill" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.25" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.ExitActions>
             </Trigger>
             <Trigger Property="SortDirection" Value="Ascending">
               <Setter TargetName="SortArrow" Property="Stroke" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
