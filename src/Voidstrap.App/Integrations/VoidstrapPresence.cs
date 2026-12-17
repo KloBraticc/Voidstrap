@@ -17,7 +17,6 @@ namespace Voidstrap.Integrations;
 internal sealed record VoidstrapPresenceContext(
     string Owner,
     string Details,
-    string State,
     string ImageUrl = "",
     string ImageText = "",
     string ButtonLabel = "",
@@ -67,12 +66,10 @@ internal static class VoidstrapPresence
             Clear(owner);
             return;
         }
-        string byline = string.IsNullOrWhiteSpace(creator) ? "" : Voidstrap.Utility.RpcText.Mark("By") + " " + creator.Trim();
         Set(
             new VoidstrapPresenceContext(
                 owner,
                 Voidstrap.Utility.RpcText.Mark("Viewing") + " " + name.Trim(),
-                byline.Length > 0 ? byline : Voidstrap.Utility.RpcText.Mark("Looking at a Roblox game"),
                 iconUrl ?? "",
                 name.Trim() + (string.IsNullOrWhiteSpace(creator) ? "" : " " + Voidstrap.Utility.RpcText.Mark("by") + " " + creator.Trim()),
                 placeId > 0 ? Voidstrap.Utility.RpcText.Mark("View game") : "",

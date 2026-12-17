@@ -198,9 +198,6 @@ public partial class ExtensionPage : UiPage
             new Voidstrap.Integrations.VoidstrapPresenceContext(
                 nameof(ExtensionPage),
                 Voidstrap.Utility.RpcText.Mark("Viewing") + " " + asset.Name,
-                !string.IsNullOrWhiteSpace(asset.Summary) ? Voidstrap.Utility.RpcText.Mark(asset.Summary)
-                    : string.IsNullOrWhiteSpace(asset.Author) ? Voidstrap.Utility.RpcText.Mark("A Voidstrap extension")
-                    : Voidstrap.Utility.RpcText.Mark("Made by") + " " + asset.Author,
                 Voidstrap.Integrations.VoidstrapPresence.WebIcon(
                     asset.Icon,
                     asset.Id == "swifttunnel" ? "https://github.com/Swift-tunnel.png" : Voidstrap.Utility.Branding.RpcLogoUrl

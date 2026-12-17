@@ -373,16 +373,15 @@ public partial class LibraryPage : UiPage
 
     private void PublishPresence()
     {
-        (string tab, string activity) = CommunityTab?.IsSelected == true
-            ? ("Community", "Reading community game reviews")
+        string tab = CommunityTab?.IsSelected == true
+            ? "Community"
             : GamesTab?.IsSelected == true
-                ? ("Games", "Discovering new games")
-                : (string.Empty, "Browsing the game library");
+                ? "Games"
+                : string.Empty;
         VoidstrapPresence.Set(
             new VoidstrapPresenceContext(
                 nameof(LibraryPage),
-                tab.Length > 0 ? RpcText.Mark("Library") + ": " + RpcText.Mark(tab) : RpcText.Mark("Library"),
-                RpcText.Mark(activity)
+                tab.Length > 0 ? RpcText.Mark("Library") + ": " + RpcText.Mark(tab) : RpcText.Mark("Library")
             )
         );
     }

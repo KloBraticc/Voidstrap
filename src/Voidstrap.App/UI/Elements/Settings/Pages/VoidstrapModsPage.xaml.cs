@@ -1288,7 +1288,6 @@ public partial class VoidstrapModsPage : UiPage
             new Voidstrap.Integrations.VoidstrapPresenceContext(
                 nameof(VoidstrapModsPage),
                 RpcText.Mark("Viewing") + " " + mod.Name,
-                RpcText.Mark("Voidstrap mod") + " " + RpcText.Mark("by") + " @" + mod.Login,
                 image.Length > 0 ? image : Branding.RpcLogoUrl,
                 mod.Name + " " + RpcText.Mark("by") + " @" + mod.Login,
                 RpcText.Mark("View mod"),

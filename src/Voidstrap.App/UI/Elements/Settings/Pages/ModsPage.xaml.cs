@@ -222,21 +222,12 @@ public partial class ModsPage : UiPage
         string tab = ModsTabs.SelectedItem is TabItem { Header: StackPanel header }
             ? header.Children.OfType<TextBlock>().FirstOrDefault()?.Text ?? ""
             : "";
-        string activity = tab switch
-        {
-            "Customize" => "Customizing cursors, sounds and the interface",
-            "Mod Packs" => "Browsing community mod packs",
-            "My Mods" => "Managing installed mods",
-            "Overlays" => "Setting up game overlays",
-            _ => "Customizing cursors, sounds, overlays and skyboxes",
-        };
         Voidstrap.Integrations.VoidstrapPresence.Set(
             new Voidstrap.Integrations.VoidstrapPresenceContext(
                 nameof(ModsPage),
                 tab.Length > 0
                     ? Voidstrap.Utility.RpcText.Mark("Mods") + ": " + Voidstrap.Utility.RpcText.Mark(tab)
-                    : Voidstrap.Utility.RpcText.Mark("Mods"),
-                Voidstrap.Utility.RpcText.Mark(activity)
+                    : Voidstrap.Utility.RpcText.Mark("Mods")
             )
         );
     }

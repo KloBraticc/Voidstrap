@@ -354,8 +354,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private string? _lastVoidRpcDetails;
 
-    private string? _lastVoidRpcState;
-
     private string? _lastVoidRpcExtra;
 
     private DateTime _lastRobloxCheck = DateTime.MinValue;
@@ -364,43 +362,40 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private int _robloxCheckRunning;
 
-    private static readonly Dictionary<string, (string Details, string State)> _voidRpcPageDescriptions = new Dictionary<
-        string,
-        (string, string)
-    >
+    private static readonly Dictionary<string, string> _voidRpcPageTitles = new Dictionary<string, string>
     {
-        ["HomePage"] = ("Home", "On the home screen"),
-        ["NvidaEditor"] = ("NVIDIA Editor", "Tweaking NVIDIA GPU settings"),
-        ["HistoryPage"] = ("Continue Playing", "Browsing recent games"),
-        ["IntegrationsPage"] = ("Integrations", "Setting up integrations"),
-        ["BehaviourPage"] = ("Deployment", "Configuring channels, the cleaner and the matchmaker"),
-        ["FastFlagsPage"] = ("FastFlag Settings", "Tweaking FastFlag presets"),
-        ["FastFlagEditorPage"] = ("FastFlag Editor", "Editing FastFlags"),
-        ["FastFlagEditorWarningPage"] = ("FastFlag Editor", "Reading the FastFlag warning"),
-        ["GBSEditorPage"] = ("Global Settings", "Editing the global Roblox settings"),
-        ["ModsPage"] = ("Mods", "Customizing cursors, sounds, overlays and skyboxes"),
-        ["DownloadsPage"] = ("Downloads", "Managing Roblox installs"),
-        ["ExtensionPage"] = ("Extensions", "Browsing plugins and integrations"),
-        ["ShortcutsPage"] = ("Shortcuts", "Setting up game shortcuts"),
-        ["ChannelPage"] = ("Settings", "Adjusting app settings and updates"),
-        ["ReleasesPage"] = ("Releases", "Reading the release history"),
-        ["DonoPage"] = ("Support Voidstrap", "Considering a donation"),
-        ["HelpPage"] = ("Help", "Reading the help guides"),
-        ["AppearancePage"] = ("Appearance", "Customizing themes and backgrounds"),
-        ["BootstrapperPage"] = ("Bootstrapper", "Customizing the launch window"),
-        ["LibraryPage"] = ("Library", "Browsing the game library"),
-        ["PrivateServersPage"] = ("Private Servers", "Managing private servers"),
-        ["NewsPage"] = ("News", "Reading what's new"),
-        ["VoidstrapModsPage"] = ("Voidstrap Mods", "Browsing and managing Voidstrap mods"),
-        ["FriendsPage"] = ("Friends", "Chatting with friends"),
-        ["AccountsPage"] = ("Account Manager", "Managing Roblox accounts"),
-        ["AvatarPage"] = ("Avatar Customization", "Customizing an avatar"),
-        ["Releases"] = ("Releases", "Reading the release history"),
-        ["ServerBrowserPage"] = ("Server Browser", "Searching for a server"),
-        ["NvidiaFastFlagsPage"] = ("NVIDIA FastFlags", "Tweaking NVIDIA GPU settings"),
-        ["ModGeneratorPage"] = ("Mod Generator", "Recoloring the Roblox icons"),
-        ["EmoteManagerPage"] = ("Emote Manager", "Styling the Roblox emote wheel"),
-        ["AdvancedMatchmakerPage"] = ("Advanced Matchmaker", "Tuning the Voidstrap Matchmaker"),
+        ["HomePage"] = "Home",
+        ["NvidaEditor"] = "NVIDIA Editor",
+        ["HistoryPage"] = "Continue Playing",
+        ["IntegrationsPage"] = "Integrations",
+        ["BehaviourPage"] = "Deployment",
+        ["FastFlagsPage"] = "FastFlag Settings",
+        ["FastFlagEditorPage"] = "FastFlag Editor",
+        ["FastFlagEditorWarningPage"] = "FastFlag Editor",
+        ["GBSEditorPage"] = "Global Settings",
+        ["ModsPage"] = "Mods",
+        ["DownloadsPage"] = "Downloads",
+        ["ExtensionPage"] = "Extensions",
+        ["ShortcutsPage"] = "Shortcuts",
+        ["ChannelPage"] = "Settings",
+        ["ReleasesPage"] = "Releases",
+        ["DonoPage"] = "Support Voidstrap",
+        ["HelpPage"] = "Help",
+        ["AppearancePage"] = "Appearance",
+        ["BootstrapperPage"] = "Bootstrapper",
+        ["LibraryPage"] = "Library",
+        ["PrivateServersPage"] = "Private Servers",
+        ["NewsPage"] = "News",
+        ["VoidstrapModsPage"] = "Voidstrap Mods",
+        ["FriendsPage"] = "Friends",
+        ["AccountsPage"] = "Account Manager",
+        ["AvatarPage"] = "Avatar Customization",
+        ["Releases"] = "Releases",
+        ["ServerBrowserPage"] = "Server Browser",
+        ["NvidiaFastFlagsPage"] = "NVIDIA FastFlags",
+        ["ModGeneratorPage"] = "Mod Generator",
+        ["EmoteManagerPage"] = "Emote Manager",
+        ["AdvancedMatchmakerPage"] = "Advanced Matchmaker",
     };
 
     private AppearanceViewModel.BackgroundSettings _backgroundSettings;
@@ -5480,7 +5475,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 _discordFailureLogged = false;
                 _discordClearedLogged = false;
                 _lastVoidRpcDetails = null;
-                _lastVoidRpcState = null;
                 _lastVoidRpcExtra = null;
                 _lastVoidRpcUpdate = DateTime.MinValue;
                 _voidRpcSuppressed = false;
@@ -5607,7 +5601,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void RefreshRpcAvatar()
     {
         _lastVoidRpcDetails = null;
-        _lastVoidRpcState = null;
         _lastVoidRpcExtra = null;
         _lastVoidRpcUpdate = DateTime.MinValue;
         UpdateDiscordPresence();
@@ -5934,7 +5927,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             {
                 _discordClient.ClearPresence();
                 _lastVoidRpcDetails = null;
-                _lastVoidRpcState = null;
                 _lastVoidRpcExtra = null;
                 App.Logger.WriteLine("DiscordRPC", "DiscordRPC disabled.");
             }
@@ -6047,7 +6039,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 _voidRpcSuppressed = true;
                 App.Logger.WriteLine("DiscordRPC", "Roblox is running, hid the Voidstrap status so the game status shows");
                 _lastVoidRpcDetails = null;
-                _lastVoidRpcState = null;
                 _lastVoidRpcExtra = null;
             }
             return;
@@ -6060,7 +6051,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _lastVoidRpcUpdate = DateTime.UtcNow;
         var (text, text2) = GetCurrentPageInfo();
         string details;
-        string state;
         VoidstrapPresenceContext? context = VoidstrapPresence.Current;
         if (context != null && !string.Equals(context.Owner, text, StringComparison.Ordinal))
         {
@@ -6069,17 +6059,14 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (context != null)
         {
             details = context.Details;
-            state = context.State;
         }
-        else if (RootFrame?.Content is Pages.ModCustomPage modPage && !string.IsNullOrWhiteSpace(text2))
+        else if (RootFrame?.Content is Pages.ModCustomPage && !string.IsNullOrWhiteSpace(text2))
         {
             details = text2;
-            state = Voidstrap.Utility.RpcText.Mark("Using a Voidstrap mod") + " · " + modPage.PluginName;
         }
-        else if (!string.IsNullOrEmpty(text) && _voidRpcPageDescriptions.TryGetValue(text, out (string, string) value))
+        else if (!string.IsNullOrEmpty(text) && _voidRpcPageTitles.TryGetValue(text, out string? pageTitle))
         {
-            details = Voidstrap.Utility.RpcText.Mark(value.Item1);
-            state = Voidstrap.Utility.RpcText.Mark(value.Item2);
+            details = Voidstrap.Utility.RpcText.Mark(pageTitle);
             string tabPath = GetSelectedTabPath();
             if (tabPath.Length > 0)
             {
@@ -6093,22 +6080,15 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 tabPath.Length > 0
                     ? Voidstrap.Utility.RpcText.Mark(text2) + " · " + Voidstrap.Utility.RpcText.Mark(tabPath)
                     : Voidstrap.Utility.RpcText.Mark(text2);
-            state = Voidstrap.Utility.RpcText.Mark("Exploring the app");
         }
         else
         {
             details = Voidstrap.Utility.RpcText.Mark("Idle");
-            state = Voidstrap.Utility.RpcText.Mark("Browsing the app");
         }
         details = DiscordPresenceGuard.Text(details);
-        state = DiscordPresenceGuard.Text(state);
         if (details.Length < 2)
         {
             details = Voidstrap.Utility.Branding.Name;
-        }
-        if (state.Length < 2)
-        {
-            state = Voidstrap.Utility.RpcText.Mark("Exploring the app");
         }
         string imageUrl = context != null && VoidstrapPresence.IsWebUrl(context.ImageUrl) ? DiscordPresenceGuard.Key(context.ImageUrl) : "";
         string buttonUrl = context != null && VoidstrapPresence.IsWebUrl(context.ButtonUrl) ? context.ButtonUrl : "";
@@ -6119,10 +6099,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             + "|"
             + Voidstrap.Utility.Branding.Name
             + "|"
-            + Voidstrap.Utility.RpcText.Render(details)
-            + "|"
-            + Voidstrap.Utility.RpcText.Render(state);
-        if (details == _lastVoidRpcDetails && state == _lastVoidRpcState && extra == _lastVoidRpcExtra)
+            + Voidstrap.Utility.RpcText.Render(details);
+        if (details == _lastVoidRpcDetails && extra == _lastVoidRpcExtra)
         {
             return;
         }
@@ -6187,7 +6165,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                     new DiscordRPC.RichPresence
                     {
                         Details = details,
-                        State = state,
+                        State = null,
                         StatusDisplay = StatusDisplayType.Name,
                         Timestamps = new Timestamps(_voidRpcSessionStart),
                         Assets = assets,
@@ -6199,7 +6177,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 return;
             }
             _lastVoidRpcDetails = details;
-            _lastVoidRpcState = state;
             _lastVoidRpcExtra = extra;
         }
         catch (Exception ex)

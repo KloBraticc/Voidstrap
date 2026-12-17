@@ -181,16 +181,10 @@ public partial class ModPacksPage : UiPage
             string byline = string.IsNullOrWhiteSpace(mod.Author)
                 ? (string.IsNullOrWhiteSpace(mod.SourceName) ? "" : Voidstrap.Utility.RpcText.Mark("from") + " " + mod.SourceName)
                 : Voidstrap.Utility.RpcText.Mark("by") + " " + mod.Author;
-            string state =
-                !string.IsNullOrWhiteSpace(mod.Summary) ? mod.Summary
-                : byline.Length > 0
-                    ? Voidstrap.Utility.RpcText.Mark(string.IsNullOrWhiteSpace(mod.Author) ? "Mod pack" : "Made") + " " + byline
-                : Voidstrap.Utility.RpcText.Mark("A community mod pack");
             Voidstrap.Integrations.VoidstrapPresence.Set(
                 new Voidstrap.Integrations.VoidstrapPresenceContext(
                     nameof(ModPacksPage),
                     Voidstrap.Utility.RpcText.Mark("Viewing") + " " + mod.Name,
-                    state,
                     Voidstrap.Integrations.VoidstrapPresence.WebIcon(mod.IconUrl, Voidstrap.Utility.Branding.RpcLogoUrl),
                     mod.Name + (byline.Length > 0 ? " " + byline : ""),
                     Voidstrap.Utility.RpcText.Mark("View mod"),
@@ -203,8 +197,7 @@ public partial class ModPacksPage : UiPage
             Voidstrap.Integrations.VoidstrapPresence.Set(
                 new Voidstrap.Integrations.VoidstrapPresenceContext(
                     nameof(ModPacksPage),
-                    Voidstrap.Utility.RpcText.Mark("Mods") + ": " + Voidstrap.Utility.RpcText.Mark("Mod Packs"),
-                    Voidstrap.Utility.RpcText.Mark("Browsing community mod packs")
+                    Voidstrap.Utility.RpcText.Mark("Mods") + ": " + Voidstrap.Utility.RpcText.Mark("Mod Packs")
                 )
             );
         }
