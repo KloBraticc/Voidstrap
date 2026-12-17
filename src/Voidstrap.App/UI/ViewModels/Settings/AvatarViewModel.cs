@@ -534,8 +534,8 @@ namespace Voidstrap.UI.ViewModels.Settings
                 OnPropertyChanged(property);
             }
             AvatarAsset? background = state.Assets.FirstOrDefault(a => a.TypeName == RobloxAvatar.BackgroundType);
-            if (background != null)
-                _backgroundId = background.Id;
+            if (!_backgroundChosen)
+                _backgroundId = background?.Id ?? 0;
             Dictionary<long, string?> known = new();
             foreach (AvatarItemRow row in Wearing)
                 known[row.Id] = row.ImageUrl;
@@ -627,12 +627,6 @@ namespace Voidstrap.UI.ViewModels.Settings
             CancellationToken token = _cts.Token;
             try
             {
-                if (_backgroundId == 0 && !_backgroundChosen)
-                {
-                    List<AvatarItemRow> owned = await RobloxAvatar.ListInventoryAsync(_account.UserId, RobloxAvatar.BackgroundTypes, cookie, token);
-                    if (_backgroundId == 0 && owned.Count > 0)
-                        _backgroundId = owned[0].Id;
-                }
                 Task<string?> background = _backgroundId > 0 ? RobloxAvatar.ThumbnailAsync("Asset", _backgroundId, token) : Task.FromResult<string?>(null);
                 Task<string?> image = RobloxAvatar.ThumbnailAsync("Avatar", _account.UserId, token);
                 string? backgroundUrl = await background;
