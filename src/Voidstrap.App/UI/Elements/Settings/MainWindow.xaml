@@ -318,10 +318,10 @@
       <Image x:Name="GameBackdropImage" Stretch="UniformToFill" VerticalAlignment="Top" RenderOptions.BitmapScalingMode="HighQuality">
         <Image.OpacityMask>
           <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Offset="0" Color="#5C000000" />
-            <GradientStop Offset="0.14" Color="#40000000" />
-            <GradientStop Offset="0.28" Color="#16000000" />
-            <GradientStop Offset="0.4" Color="#00000000" />
+            <GradientStop Offset="0" Color="#2E000000" />
+            <GradientStop Offset="0.08" Color="#1C000000" />
+            <GradientStop Offset="0.16" Color="#0A000000" />
+            <GradientStop Offset="0.24" Color="#00000000" />
           </LinearGradientBrush>
         </Image.OpacityMask>
       </Image>
