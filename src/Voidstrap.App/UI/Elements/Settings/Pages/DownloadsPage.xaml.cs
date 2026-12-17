@@ -223,6 +223,8 @@ public partial class DownloadsPage : UiPage
     {
         if (_onVersions && ListScroll.IsMouseOver)
             return;
+        if (_onVersions && DetailScroll.IsMouseOver && DetailScroll.ScrollableHeight > 0.0 && (e.Delta < 0 || DetailScroll.VerticalOffset > 0.0))
+            return;
         e.Handled = true;
         if (e.Delta < 0 && !_onVersions)
             SnapTo(true);
@@ -267,6 +269,7 @@ public partial class DownloadsPage : UiPage
     {
         if (e.PropertyName != nameof(DownloadsViewModel.SelectedItem))
             return;
+        DetailScroll.ScrollToTop();
         UpdateClientBackdrop();
         if (_onVersions)
             SlideDetailIn();

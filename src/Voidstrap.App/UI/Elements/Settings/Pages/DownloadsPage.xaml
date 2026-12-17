@@ -356,7 +356,7 @@
                         <RowDefinition Height="*" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <ui:DynamicScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                    <ui:DynamicScrollViewer x:Name="DetailScroll" Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <StackPanel>
                             <Border Height="150" CornerRadius="11,11,0,0" Background="{DynamicResource ControlFillColorSecondaryBrush}">
                                 <Grid ClipToBounds="True">
