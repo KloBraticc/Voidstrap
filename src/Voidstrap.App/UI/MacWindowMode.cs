@@ -214,15 +214,15 @@ internal static class MacWindowMode
         State state = States.GetValue(window, CreateState);
         MacOSWindow.Rect frame = MacOSWindow.GetFrame(native);
         MacOSWindow.Rect work = MacOSWindow.GetWorkArea(native);
-        bool maximize = !state.Maximized && !frame.Matches(work);
+        bool maximize = !state.Maximized && !frame.Matches(LimitToMaxSize(window, work));
         if (maximize)
         {
             state.Restore = frame;
-            MacOSWindow.SetFrame(native, work, true);
+            MacOSWindow.SetFrame(native, LimitToMaxSize(window, work), true);
         }
         else
         {
-            MacOSWindow.Rect restore = state.Restore.Width > 0 ? state.Restore : Centered(work, Math.Min(1071, work.Width * 0.85), Math.Min(690, work.Height * 0.85));
+            MacOSWindow.Rect restore = state.Restore.Width > 0 ? KeepOnScreen(state.Restore, work) : Centered(work, Math.Min(1071, work.Width * 0.85), Math.Min(690, work.Height * 0.85));
             MacOSWindow.SetFrame(native, restore, true);
         }
         SetMaximized(window, state, maximize);
@@ -237,7 +237,7 @@ internal static class MacWindowMode
             return false;
         MacOSWindow.Rect frame = MacOSWindow.GetFrame(native);
         MacOSWindow.Rect work = MacOSWindow.GetWorkArea(native);
-        MacOSWindow.Rect restore = state.Restore.Width > 0 ? state.Restore : Centered(work, Math.Min(1071, work.Width * 0.85), Math.Min(690, work.Height * 0.85));
+        MacOSWindow.Rect restore = state.Restore.Width > 0 ? KeepOnScreen(state.Restore, work) : Centered(work, Math.Min(1071, work.Width * 0.85), Math.Min(690, work.Height * 0.85));
         (double mouseX, double mouseY) = MacOSWindow.MouseLocation();
         double ratio = frame.Width > 0 ? Math.Clamp((mouseX - frame.X) / frame.Width, 0, 1) : 0.5;
         double offsetFromTop = Math.Max(8, frame.Y + frame.Height - mouseY);
@@ -254,7 +254,7 @@ internal static class MacWindowMode
         nint native = ResolveNativeWindow(window);
         if (native == 0 || MacOSWindow.IsMinimized(native))
             return;
-        if (!MacOSWindow.GetFrame(native).Matches(MacOSWindow.GetWorkArea(native)))
+        if (!MacOSWindow.GetFrame(native).Matches(LimitToMaxSize(window, MacOSWindow.GetWorkArea(native))))
             SetMaximized(window, state, false);
     }
 
@@ -269,6 +269,30 @@ internal static class MacWindowMode
     }
 
     private static State CreateState(Window window) => new();
+
+    private static MacOSWindow.Rect LimitToMaxSize(Window window, MacOSWindow.Rect work)
+    {
+        double width = double.IsNaN(window.MaxWidth) || window.MaxWidth <= 0 ? work.Width : Math.Min(work.Width, window.MaxWidth);
+        double height = double.IsNaN(window.MaxHeight) || window.MaxHeight <= 0 ? work.Height : Math.Min(work.Height, window.MaxHeight);
+        if (width >= work.Width && height >= work.Height)
+            return work;
+        return Centered(work, width, height);
+    }
+
+    private static MacOSWindow.Rect KeepOnScreen(MacOSWindow.Rect restore, MacOSWindow.Rect work)
+    {
+        double width = Math.Min(restore.Width, work.Width);
+        double height = Math.Min(restore.Height, work.Height);
+        bool visible = restore.X < work.X + work.Width - 40
+            && restore.X + restore.Width > work.X + 40
+            && restore.Y < work.Y + work.Height
+            && restore.Y + restore.Height > work.Y + 40;
+        if (!visible)
+            return Centered(work, width, height);
+        double x = Math.Clamp(restore.X, work.X, work.X + work.Width - width);
+        double y = Math.Clamp(restore.Y, work.Y, work.Y + work.Height - height);
+        return new MacOSWindow.Rect(x, y, width, height);
+    }
 
     private static MacOSWindow.Rect Centered(MacOSWindow.Rect work, double width, double height)
     {
