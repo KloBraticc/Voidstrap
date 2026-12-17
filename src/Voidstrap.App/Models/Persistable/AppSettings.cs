@@ -97,8 +97,7 @@ namespace Voidstrap.Models.Persistable
         public BackdropType WindowBackdrop { get; set; } = DefaultWindowBackdrop;
         public int WindowBackdropResetVersion { get; set; }
 
-        public static BackdropType DefaultWindowBackdrop =>
-            OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000) ? BackdropType.Aero : BackdropType.None;
+        public static BackdropType DefaultWindowBackdrop => BackdropType.None;
         public string? SelectedCustomTheme { get; set; } = null;
         public bool CheckForUpdates { get; set; } = true;
         public bool CloseSettingsToLauncherMenu { get; set; }

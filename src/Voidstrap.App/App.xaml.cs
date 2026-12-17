@@ -1714,7 +1714,7 @@ public partial class App : Application
         }
     }
 
-    private const int WindowBackdropResetVersion = 1;
+    private const int WindowBackdropResetVersion = 2;
 
     private static void ResetWindowBackdropOnce()
     {
