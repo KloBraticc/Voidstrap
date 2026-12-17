@@ -1090,7 +1090,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                     _selectedGameVotesCts = votesCts;
                     _ = RunSelectedGameLiveVotesLoopAsync(value, votesCts.Token);
                 }
-                StartBadgeLoad(value, refreshAwarded: true);
+                StartBadgeLoad(value, refreshAwarded: false);
                 _ = LoadGameMediaAsync(value);
             }
         }
@@ -2957,91 +2957,325 @@ public class LibraryViewModel : INotifyPropertyChanged
         _badgeLoadCts = null;
         previous?.Cancel();
         long version = Interlocked.Increment(ref _badgeLoadVersion);
-        Badges.Clear();
-        SetBadgeSummary(0, 0);
-        BadgeStatus = "";
-        BadgesLoading = false;
         if (game == null || game.UniverseId <= 0)
+        {
+            ReplaceBadges(Array.Empty<LibraryBadgeEntry>());
+            SetBadgeSummary(0, 0);
+            BadgeStatus = "";
+            BadgesLoading = false;
             return;
+        }
+        bool hasCachedBadges = RobloxBadges.TryGetCachedBadges(game.UniverseId, out IReadOnlyList<RobloxBadges.Badge>? cachedBadges) && cachedBadges != null;
+        bool hasCachedUser = RobloxBadges.TryGetCachedUserId(out long cachedUserId);
+        IReadOnlyDictionary<long, DateTime>? cachedAwarded = null;
+        bool hasCachedAwarded = hasCachedUser
+            && cachedUserId > 0
+            && RobloxBadges.TryGetCachedAwarded(cachedUserId, game.UniverseId, out cachedAwarded)
+            && cachedAwarded != null;
+        bool hasCompleteCache = hasCachedBadges && !refreshAwarded && hasCachedUser && (cachedUserId <= 0 || hasCachedAwarded);
+        if (hasCachedBadges)
+        {
+            IReadOnlyDictionary<long, DateTime> initialAwarded = cachedAwarded ?? EmptyAwarded;
+            List<LibraryBadgeEntry> initialEntries = BuildBadgeEntries(cachedBadges!, initialAwarded, null);
+            ReplaceBadges(initialEntries);
+            if (cachedBadges!.Count == 0)
+            {
+                BadgeStatus = Strings.Library_Badges_None;
+                SetBadgeSummary(0, 0);
+            }
+            else if (hasCachedUser && cachedUserId <= 0)
+            {
+                BadgeStatus = Strings.Library_Badges_SignedOut;
+                SetBadgeSummary(0, 0);
+            }
+            else if (hasCachedAwarded)
+            {
+                int earned = initialEntries.Count(static entry => entry.Earned);
+                BadgeStatus = "";
+                SetBadgeSummary(earned, initialEntries.Count);
+            }
+            else
+            {
+                BadgeStatus = "";
+                SetBadgeSummary(0, 0);
+            }
+        }
+        else
+        {
+            ReplaceBadges(Array.Empty<LibraryBadgeEntry>());
+            SetBadgeSummary(0, 0);
+            BadgeStatus = "";
+        }
+        bool missingIcons = hasCachedBadges && cachedBadges!.Any(static badge => !RobloxBadges.TryGetCachedIcon(badge.Id, out _));
+        if (hasCompleteCache && !missingIcons)
+        {
+            BadgesLoading = false;
+            return;
+        }
         CancellationTokenSource current = new();
         _badgeLoadCts = current;
-        BadgesLoading = true;
-        _ = LoadBadgesAsync(game.UniverseId, version, refreshAwarded, current);
+        BadgesLoading = !hasCachedBadges;
+        _ = LoadBadgesAsync(game.UniverseId, version, refreshAwarded, hasCompleteCache, current);
     }
+
+    private static readonly IReadOnlyDictionary<long, DateTime> EmptyAwarded = new Dictionary<long, DateTime>();
 
     private bool IsCurrentBadgeLoad(long universeId, long version)
     {
         return _selectedGame?.UniverseId == universeId && Interlocked.Read(ref _badgeLoadVersion) == version;
     }
 
-    private async Task LoadBadgesAsync(long universeId, long version, bool refreshAwarded, CancellationTokenSource cancellation)
+    private void ReplaceBadges(IEnumerable<LibraryBadgeEntry> entries)
     {
+        if (Badges is LibraryCollection<LibraryBadgeEntry> collection)
+        {
+            collection.ReplaceWith(entries);
+            return;
+        }
+        Badges.Clear();
+        foreach (LibraryBadgeEntry entry in entries)
+            Badges.Add(entry);
+    }
+
+    private static List<LibraryBadgeEntry> BuildBadgeEntries(
+        IReadOnlyList<RobloxBadges.Badge> badges,
+        IReadOnlyDictionary<long, DateTime> awarded,
+        IReadOnlyDictionary<long, string>? icons
+    )
+    {
+        return badges
+            .Select(badge =>
+            {
+                bool earned = awarded.TryGetValue(badge.Id, out DateTime when);
+                string? iconUrl = null;
+                if (icons != null && icons.TryGetValue(badge.Id, out string? mapped))
+                    iconUrl = mapped;
+                else if (RobloxBadges.TryGetCachedIcon(badge.Id, out string? cached))
+                    iconUrl = cached;
+                return new LibraryBadgeEntry
+                {
+                    Id = badge.Id,
+                    Name = badge.Name,
+                    Description = badge.Description,
+                    Earned = earned,
+                    AwardedUtc = earned ? when : DateTime.MinValue,
+                    WinRate = badge.WinRate,
+                    WinRateKnown = badge.WinRateKnown,
+                    IconUrl = iconUrl,
+                };
+            })
+            .OrderByDescending(static entry => entry.Earned)
+            .ThenByDescending(static entry => entry.AwardedUtc)
+            .ThenByDescending(static entry => entry.WinRate)
+            .ToList();
+    }
+
+    private async Task LoadBadgesAsync(
+        long universeId,
+        long version,
+        bool refreshAwarded,
+        bool hasCompleteCache,
+        CancellationTokenSource cancellation
+    )
+    {
+        const string LOG_IDENT = "LibraryViewModel::LoadBadgesAsync";
         CancellationToken token = cancellation.Token;
+        bool foregroundHeld = !hasCompleteCache;
+        if (foregroundHeld)
+            RobloxBadges.BeginForeground();
         try
         {
-            RobloxBadges.Progress progress = await RobloxBadges.GetProgressAsync(universeId, refreshAwarded, token, foreground: true);
-            token.ThrowIfCancellationRequested();
-            ApplyBadgeProgressToEntries(universeId, progress);
-            if (!IsCurrentBadgeLoad(universeId, version))
-                return;
-            List<LibraryBadgeEntry> entries = progress
-                .Badges.Select(badge =>
-                {
-                    bool earned = progress.Awarded.TryGetValue(badge.Id, out DateTime when);
-                    return new LibraryBadgeEntry
-                    {
-                        Id = badge.Id,
-                        Name = badge.Name,
-                        Description = badge.Description,
-                        Earned = earned,
-                        AwardedUtc = earned ? when : DateTime.MinValue,
-                        WinRate = badge.WinRate,
-                        WinRateKnown = badge.WinRateKnown,
-                    };
-                })
-                .OrderByDescending(static entry => entry.Earned)
-                .ThenByDescending(static entry => entry.AwardedUtc)
-                .ThenByDescending(static entry => entry.WinRate)
-                .ToList();
-            Badges.Clear();
-            foreach (LibraryBadgeEntry entry in entries)
-                Badges.Add(entry);
-            if (progress.Total == 0)
-                BadgeStatus = Strings.Library_Badges_None;
-            else if (!progress.SignedIn)
-                BadgeStatus = Strings.Library_Badges_SignedOut;
-            SetBadgeSummary(progress.SignedIn ? progress.Earned : 0, progress.SignedIn ? progress.Total : 0);
-            BadgesLoading = false;
-            if (entries.Count == 0)
-                return;
-            IReadOnlyDictionary<long, string> icons = await RobloxBadges.GetIconsAsync(
-                entries.Select(static entry => entry.Id).ToList(),
-                token
-            );
-            token.ThrowIfCancellationRequested();
-            if (!IsCurrentBadgeLoad(universeId, version))
-                return;
-            foreach (LibraryBadgeEntry entry in entries)
+            IReadOnlyList<RobloxBadges.Badge> badges;
+            if (hasCompleteCache && RobloxBadges.TryGetCachedBadges(universeId, out IReadOnlyList<RobloxBadges.Badge>? cached) && cached != null)
             {
-                if (icons.TryGetValue(entry.Id, out string? icon))
-                    entry.IconUrl = icon;
+                badges = cached;
             }
+            else
+            {
+                Task<long> userIdTask = RobloxBadges.GetSignedInUserIdAsync(token);
+                Task<IReadOnlyList<RobloxBadges.Badge>> badgesTask = RobloxBadges.GetBadgeListAsync(universeId, token, foreground: true);
+                badges = await badgesTask;
+                token.ThrowIfCancellationRequested();
+                if (!IsCurrentBadgeLoad(universeId, version))
+                    return;
+
+                long userId = await userIdTask;
+                token.ThrowIfCancellationRequested();
+                if (!IsCurrentBadgeLoad(universeId, version))
+                    return;
+
+                IReadOnlyDictionary<long, DateTime>? cachedAwarded = null;
+                bool hasFreshAwarded = !refreshAwarded
+                    && userId > 0
+                    && RobloxBadges.TryGetCachedAwarded(userId, universeId, out cachedAwarded)
+                    && cachedAwarded != null;
+                IReadOnlyDictionary<long, DateTime> initialAwarded = hasFreshAwarded ? cachedAwarded! : EmptyAwarded;
+                List<LibraryBadgeEntry> initialEntries = BuildBadgeEntries(badges, initialAwarded, null);
+                ReplaceBadges(initialEntries);
+                BadgesLoading = false;
+
+                if (badges.Count == 0)
+                {
+                    RobloxBadges.Progress emptyProgress = new(badges, EmptyAwarded, userId > 0);
+                    RobloxBadges.RecordProgress(userId, universeId, emptyProgress);
+                    ApplyBadgeProgressToEntries(universeId, emptyProgress);
+                    BadgeStatus = Strings.Library_Badges_None;
+                    SetBadgeSummary(0, 0);
+                    return;
+                }
+
+                if (userId <= 0)
+                {
+                    RobloxBadges.Progress signedOutProgress = new(badges, EmptyAwarded, false);
+                    RobloxBadges.RecordProgress(0, universeId, signedOutProgress);
+                    ApplyBadgeProgressToEntries(universeId, signedOutProgress);
+                    BadgeStatus = Strings.Library_Badges_SignedOut;
+                    SetBadgeSummary(0, 0);
+                }
+                else if (hasFreshAwarded)
+                {
+                    RobloxBadges.Progress cachedProgress = new(badges, initialAwarded, true);
+                    ApplyBadgeProgressToEntries(universeId, cachedProgress);
+                    BadgeStatus = "";
+                    SetBadgeSummary(cachedProgress.Earned, cachedProgress.Total);
+                }
+
+                Task<IReadOnlyDictionary<long, string>?> iconsTask = LoadBadgeIconsSafeAsync(badges, token);
+                if (userId > 0 && !hasFreshAwarded)
+                {
+                    try
+                    {
+                        IReadOnlyDictionary<long, DateTime>? awarded = await RobloxBadges.GetAwardedForUserAsync(
+                            userId,
+                            universeId,
+                            badges,
+                            complete: true,
+                            token,
+                            foreground: true,
+                            refresh: refreshAwarded
+                        );
+                        token.ThrowIfCancellationRequested();
+                        if (!IsCurrentBadgeLoad(universeId, version))
+                            return;
+                        if (awarded == null)
+                        {
+                            RobloxBadges.Progress refusedProgress = new(badges, EmptyAwarded, false);
+                            RobloxBadges.RecordProgress(userId, universeId, refusedProgress);
+                            ApplyBadgeProgressToEntries(universeId, refusedProgress);
+                            BadgeStatus = Strings.Library_Badges_SignedOut;
+                            SetBadgeSummary(0, 0);
+                        }
+                        else
+                        {
+                            RobloxBadges.Progress progress = new(badges, awarded, true);
+                            RobloxBadges.RecordProgress(userId, universeId, progress);
+                            ApplyBadgeProgressToEntries(universeId, progress);
+                            Dictionary<long, string> currentIcons = new();
+                            foreach (LibraryBadgeEntry entry in Badges)
+                            {
+                                if (!string.IsNullOrEmpty(entry.IconUrl))
+                                    currentIcons[entry.Id] = entry.IconUrl;
+                            }
+                            ReplaceBadges(BuildBadgeEntries(badges, awarded, currentIcons));
+                            BadgeStatus = "";
+                            SetBadgeSummary(progress.Earned, progress.Total);
+                        }
+                    }
+                    catch (OperationCanceledException) when (token.IsCancellationRequested)
+                    {
+                        throw;
+                    }
+                    catch (RobloxBadges.RateLimitedException ex)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, "Earned badge progress rate limited for universe " + universeId + ": " + ex.Message);
+                        if (IsCurrentBadgeLoad(universeId, version))
+                            BadgeStatus = ex.Message;
+                    }
+                    catch (Exception ex)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, "Earned badge progress could not be loaded for universe " + universeId + ": " + ex.Message);
+                    }
+                }
+
+                if (foregroundHeld)
+                {
+                    foregroundHeld = false;
+                    RobloxBadges.EndForeground();
+                }
+
+                IReadOnlyDictionary<long, string>? loadedIcons = await iconsTask;
+                token.ThrowIfCancellationRequested();
+                if (!IsCurrentBadgeLoad(universeId, version) || loadedIcons == null)
+                    return;
+                ApplyBadgeIcons(loadedIcons);
+                return;
+            }
+
+            IReadOnlyDictionary<long, string>? icons = await LoadBadgeIconsSafeAsync(badges, token);
+            token.ThrowIfCancellationRequested();
+            if (!IsCurrentBadgeLoad(universeId, version) || icons == null)
+                return;
+            ApplyBadgeIcons(icons);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+        catch (RobloxBadges.RateLimitedException ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Badges rate limited for universe " + universeId + ": " + ex.Message);
+            if (IsCurrentBadgeLoad(universeId, version) && Badges.Count == 0)
+                BadgeStatus = ex.Message;
+        }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("LibraryViewModel", "Badges could not be loaded for universe " + universeId + ": " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, "Badges could not be loaded for universe " + universeId + ": " + ex.Message);
             if (IsCurrentBadgeLoad(universeId, version) && Badges.Count == 0)
                 BadgeStatus = Strings.Library_Badges_Failed;
         }
         finally
         {
+            if (foregroundHeld)
+                RobloxBadges.EndForeground();
             if (ReferenceEquals(_badgeLoadCts, cancellation))
             {
                 _badgeLoadCts = null;
                 BadgesLoading = false;
             }
             cancellation.Dispose();
+        }
+    }
+
+    private void ApplyBadgeIcons(IReadOnlyDictionary<long, string> icons)
+    {
+        foreach (LibraryBadgeEntry entry in Badges)
+        {
+            if (icons.TryGetValue(entry.Id, out string? icon))
+                entry.IconUrl = icon;
+        }
+    }
+
+    private static async Task<IReadOnlyDictionary<long, string>?> LoadBadgeIconsSafeAsync(
+        IReadOnlyList<RobloxBadges.Badge> badges,
+        CancellationToken token
+    )
+    {
+        const string LOG_IDENT = "LibraryViewModel::LoadBadgeIconsSafeAsync";
+        try
+        {
+            List<long> missing = badges
+                .Where(static badge => !RobloxBadges.TryGetCachedIcon(badge.Id, out _))
+                .Select(static badge => badge.Id)
+                .ToList();
+            if (missing.Count == 0)
+                return null;
+            return await RobloxBadges.GetIconsAsync(missing, token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return null;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Badge icons could not be loaded: " + ex.Message);
+            return null;
         }
     }
 

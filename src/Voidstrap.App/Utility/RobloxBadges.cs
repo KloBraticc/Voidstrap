@@ -30,7 +30,9 @@ public static class RobloxBadges
 
     private const int MaxThrottleLevel = 5;
 
-    private const int MaxRateLimitedAttempts = 3;
+    private const int MaxForegroundRateLimitedAttempts = 2;
+
+    private const long MaxForegroundCooldownWaitMs = 5_000;
 
     private static readonly TimeSpan MaxCooldown = TimeSpan.FromSeconds(60);
 
@@ -43,6 +45,8 @@ public static class RobloxBadges
     private static readonly TimeSpan AwardedLifetime = TimeSpan.FromMinutes(3);
 
     private static readonly ConcurrentDictionary<long, (DateTime At, IReadOnlyList<Badge> Badges)> BadgeLists = new();
+
+    private static readonly ConcurrentDictionary<long, Task<IReadOnlyList<Badge>>> InFlightBadgeLists = new();
 
     private static readonly ConcurrentDictionary<
         (long User, long Universe),
@@ -106,6 +110,54 @@ public static class RobloxBadges
             AccountGate.Release();
         }
     }
+
+    public static bool TryGetCachedUserId(out long userId)
+    {
+        string? cookie = RobloxCookie.Get();
+        if (string.IsNullOrEmpty(cookie))
+        {
+            userId = 0;
+            return true;
+        }
+        long cached = Volatile.Read(ref _accountUserId);
+        if (cached > 0 && string.Equals(Volatile.Read(ref _accountCookie), cookie, StringComparison.Ordinal))
+        {
+            userId = cached;
+            return true;
+        }
+        userId = 0;
+        return false;
+    }
+
+    public static bool TryGetCachedBadges(long universeId, out IReadOnlyList<Badge>? badges)
+    {
+        if (BadgeLists.TryGetValue(universeId, out var list) && DateTime.UtcNow - list.At <= BadgeListLifetime)
+        {
+            badges = list.Badges;
+            return true;
+        }
+        badges = null;
+        return false;
+    }
+
+    public static bool TryGetCachedAwarded(long userId, long universeId, out IReadOnlyDictionary<long, DateTime>? awarded)
+    {
+        if (userId > 0 && AwardedCache.TryGetValue((userId, universeId), out var cached) && DateTime.UtcNow - cached.At <= AwardedLifetime)
+        {
+            awarded = cached.Awarded;
+            return true;
+        }
+        awarded = null;
+        return false;
+    }
+
+    public static bool TryGetCachedIcon(long badgeId, out string? url) => IconCache.TryGetValue(badgeId, out url);
+
+    public static void BeginForeground() => Interlocked.Increment(ref _foreground);
+
+    public static void EndForeground() => Interlocked.Decrement(ref _foreground);
+
+    public static void RecordProgress(long userId, long universeId, Progress progress) => Remember(userId, universeId, progress);
 
     public static bool TryGetCached(long universeId, long userId, out Progress? progress)
     {
@@ -235,7 +287,7 @@ public static class RobloxBadges
             long userId = await GetSignedInUserIdAsync(token).ConfigureAwait(false);
             if (!refreshAwarded && TryGetCached(universeId, userId, out Progress? cached) && cached != null)
                 return cached;
-            Progress progress = await FetchProgressAsync(universeId, userId, token).ConfigureAwait(false);
+            Progress progress = await FetchProgressAsync(universeId, userId, token, foreground).ConfigureAwait(false);
             Remember(userId, universeId, progress);
             return progress;
         }
@@ -246,17 +298,18 @@ public static class RobloxBadges
         }
     }
 
-    private static async Task<Progress> FetchProgressAsync(long universeId, long userId, CancellationToken token)
+    private static async Task<Progress> FetchProgressAsync(long universeId, long userId, CancellationToken token, bool foreground)
     {
-        await Gate.WaitAsync(token).ConfigureAwait(false);
+        if (!foreground)
+            await Gate.WaitAsync(token).ConfigureAwait(false);
         try
         {
-            IReadOnlyList<Badge> badges = await GetBadgesAsync(universeId, token).ConfigureAwait(false);
+            IReadOnlyList<Badge> badges = await GetBadgesAsync(universeId, token, foreground).ConfigureAwait(false);
             if (userId <= 0)
                 return new Progress(badges, new Dictionary<long, DateTime>(), false);
             try
             {
-                IReadOnlyDictionary<long, DateTime> awarded = await GetAwardedAsync(userId, universeId, badges, token)
+                IReadOnlyDictionary<long, DateTime> awarded = await GetAwardedAsync(userId, universeId, badges, token, foreground: foreground)
                     .ConfigureAwait(false);
                 return new Progress(badges, awarded, true);
             }
@@ -271,13 +324,14 @@ public static class RobloxBadges
         }
         finally
         {
-            Gate.Release();
+            if (!foreground)
+                Gate.Release();
         }
     }
 
     public static async Task<IReadOnlyDictionary<long, string>> GetIconsAsync(IReadOnlyList<long> badgeIds, CancellationToken token)
     {
-        Dictionary<long, string> result = new();
+        ConcurrentDictionary<long, string> result = new();
         List<long> missing = new();
         foreach (long id in badgeIds)
         {
@@ -286,49 +340,57 @@ public static class RobloxBadges
             else
                 missing.Add(id);
         }
-        foreach (long[] chunk in missing.Chunk(100))
-        {
-            string url =
-                "https://thumbnails.roblox.com/v1/badges/icons?badgeIds="
-                + string.Join(',', chunk)
-                + "&size=150x150&format=Png&isCircular=false";
-            using JsonDocument document = JsonDocument.Parse(await GetWithRetryAsync(url, token).ConfigureAwait(false));
-            if (!document.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
-                continue;
-            foreach (JsonElement item in data.EnumerateArray())
+        if (missing.Count == 0)
+            return result;
+        IEnumerable<Task> tasks = missing
+            .Chunk(100)
+            .Select(async chunk =>
             {
-                if (!item.TryGetProperty("targetId", out JsonElement idElement) || !idElement.TryGetInt64(out long id))
-                    continue;
-                if (!item.TryGetProperty("imageUrl", out JsonElement imageElement) || imageElement.ValueKind != JsonValueKind.String)
-                    continue;
-                string? image = imageElement.GetString();
-                if (string.IsNullOrEmpty(image))
-                    continue;
-                IconCache[id] = image;
-                result[id] = image;
-            }
-        }
+                string url =
+                    "https://thumbnails.roblox.com/v1/badges/icons?badgeIds="
+                    + string.Join(',', chunk)
+                    + "&size=150x150&format=Png&isCircular=false";
+                string payload = await GetWithRetryAsync(url, token, foreground: true, shareBadgeCooldown: false).ConfigureAwait(false);
+                using JsonDocument document = JsonDocument.Parse(payload);
+                if (!document.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
+                    return;
+                foreach (JsonElement item in data.EnumerateArray())
+                {
+                    if (!item.TryGetProperty("targetId", out JsonElement idElement) || !idElement.TryGetInt64(out long id))
+                        continue;
+                    if (!item.TryGetProperty("imageUrl", out JsonElement imageElement) || imageElement.ValueKind != JsonValueKind.String)
+                        continue;
+                    string? image = imageElement.GetString();
+                    if (string.IsNullOrEmpty(image))
+                        continue;
+                    IconCache[id] = image;
+                    result[id] = image;
+                }
+            });
+        await Task.WhenAll(tasks).ConfigureAwait(false);
         return result;
     }
 
-    public static Task<IReadOnlyList<Badge>> GetBadgeListAsync(long universeId, CancellationToken token) =>
-        GetBadgesAsync(universeId, token);
+    public static Task<IReadOnlyList<Badge>> GetBadgeListAsync(long universeId, CancellationToken token, bool foreground = false) =>
+        GetBadgesAsync(universeId, token, foreground);
 
     public static async Task<IReadOnlyDictionary<long, DateTime>?> GetAwardedForUserAsync(
         long userId,
         long universeId,
         IReadOnlyList<Badge> badges,
         bool complete,
-        CancellationToken token
+        CancellationToken token,
+        bool foreground = false,
+        bool refresh = false
     )
     {
         if (badges.Count == 0)
             return new Dictionary<long, DateTime>();
-        if (AwardedCache.TryGetValue((userId, universeId), out var cached) && DateTime.UtcNow - cached.At <= AwardedLifetime)
+        if (!refresh && AwardedCache.TryGetValue((userId, universeId), out var cached) && DateTime.UtcNow - cached.At <= AwardedLifetime)
             return cached.Awarded;
         try
         {
-            return await GetAwardedAsync(userId, universeId, badges, token, remember: complete).ConfigureAwait(false);
+            return await GetAwardedAsync(userId, universeId, badges, token, remember: complete, foreground: foreground).ConfigureAwait(false);
         }
         catch (AwardedRefusedException)
         {
@@ -336,64 +398,82 @@ public static class RobloxBadges
         }
     }
 
-    private static async Task<IReadOnlyList<Badge>> GetBadgesAsync(long universeId, CancellationToken token)
+    private static async Task<IReadOnlyList<Badge>> GetBadgesAsync(long universeId, CancellationToken token, bool foreground)
     {
         if (BadgeLists.TryGetValue(universeId, out var cached) && DateTime.UtcNow - cached.At <= BadgeListLifetime)
             return cached.Badges;
-        List<Badge> badges = new();
-        HashSet<long> seen = new();
-        string? cursor = null;
-        for (int page = 0; page < MaximumPages; page++)
+        Task<IReadOnlyList<Badge>> shared = InFlightBadgeLists.GetOrAdd(
+            universeId,
+            id => FetchAndCacheBadgesAsync(id, foreground)
+        );
+        return await shared.WaitAsync(token).ConfigureAwait(false);
+    }
+
+    private static async Task<IReadOnlyList<Badge>> FetchAndCacheBadgesAsync(long universeId, bool foreground)
+    {
+        try
         {
-            string url = $"https://badges.roblox.com/v1/universes/{universeId}/badges?limit=100&sortOrder=Asc";
-            if (!string.IsNullOrEmpty(cursor))
-                url += "&cursor=" + Uri.EscapeDataString(cursor);
-            using JsonDocument document = JsonDocument.Parse(await GetWithRetryAsync(url, token).ConfigureAwait(false));
-            JsonElement root = document.RootElement;
-            if (root.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array)
+            List<Badge> badges = new();
+            HashSet<long> seen = new();
+            string? cursor = null;
+            for (int page = 0; page < MaximumPages; page++)
             {
-                foreach (JsonElement item in data.EnumerateArray())
+                string url = $"https://badges.roblox.com/v1/universes/{universeId}/badges?limit=100&sortOrder=Asc";
+                if (!string.IsNullOrEmpty(cursor))
+                    url += "&cursor=" + Uri.EscapeDataString(cursor);
+                string payload = await GetWithRetryAsync(url, CancellationToken.None, foreground: foreground || Volatile.Read(ref _foreground) > 0)
+                    .ConfigureAwait(false);
+                using JsonDocument document = JsonDocument.Parse(payload);
+                JsonElement root = document.RootElement;
+                if (root.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array)
                 {
-                    if (
-                        !item.TryGetProperty("id", out JsonElement idElement)
-                        || !idElement.TryGetInt64(out long id)
-                        || id <= 0
-                        || !seen.Add(id)
-                    )
-                        continue;
-                    if (item.TryGetProperty("enabled", out JsonElement enabled) && enabled.ValueKind == JsonValueKind.False)
-                        continue;
-                    string name = ReadString(item, "displayName");
-                    if (name.Length == 0)
-                        name = ReadString(item, "name");
-                    string description = ReadString(item, "displayDescription");
-                    if (description.Length == 0)
-                        description = ReadString(item, "description");
-                    double winRate = 0;
-                    bool winRateKnown = false;
-                    long awardedCount = 0;
-                    if (item.TryGetProperty("statistics", out JsonElement statistics) && statistics.ValueKind == JsonValueKind.Object)
+                    foreach (JsonElement item in data.EnumerateArray())
                     {
-                        if (statistics.TryGetProperty("winRatePercentage", out JsonElement rate) && rate.ValueKind == JsonValueKind.Number)
+                        if (
+                            !item.TryGetProperty("id", out JsonElement idElement)
+                            || !idElement.TryGetInt64(out long id)
+                            || id <= 0
+                            || !seen.Add(id)
+                        )
+                            continue;
+                        if (item.TryGetProperty("enabled", out JsonElement enabled) && enabled.ValueKind == JsonValueKind.False)
+                            continue;
+                        string name = ReadString(item, "displayName");
+                        if (name.Length == 0)
+                            name = ReadString(item, "name");
+                        string description = ReadString(item, "displayDescription");
+                        if (description.Length == 0)
+                            description = ReadString(item, "description");
+                        double winRate = 0;
+                        bool winRateKnown = false;
+                        long awardedCount = 0;
+                        if (item.TryGetProperty("statistics", out JsonElement statistics) && statistics.ValueKind == JsonValueKind.Object)
                         {
-                            winRate = rate.GetDouble();
-                            winRateKnown = true;
+                            if (statistics.TryGetProperty("winRatePercentage", out JsonElement rate) && rate.ValueKind == JsonValueKind.Number)
+                            {
+                                winRate = rate.GetDouble();
+                                winRateKnown = true;
+                            }
+                            if (statistics.TryGetProperty("awardedCount", out JsonElement count) && count.ValueKind == JsonValueKind.Number)
+                                awardedCount = count.GetInt64();
                         }
-                        if (statistics.TryGetProperty("awardedCount", out JsonElement count) && count.ValueKind == JsonValueKind.Number)
-                            awardedCount = count.GetInt64();
+                        badges.Add(new Badge(id, name, description, winRate, awardedCount, winRateKnown));
                     }
-                    badges.Add(new Badge(id, name, description, winRate, awardedCount, winRateKnown));
                 }
+                cursor =
+                    root.TryGetProperty("nextPageCursor", out JsonElement next) && next.ValueKind == JsonValueKind.String
+                        ? next.GetString()
+                        : null;
+                if (string.IsNullOrEmpty(cursor))
+                    break;
             }
-            cursor =
-                root.TryGetProperty("nextPageCursor", out JsonElement next) && next.ValueKind == JsonValueKind.String
-                    ? next.GetString()
-                    : null;
-            if (string.IsNullOrEmpty(cursor))
-                break;
+            BadgeLists[universeId] = (DateTime.UtcNow, badges);
+            return badges;
         }
-        BadgeLists[universeId] = (DateTime.UtcNow, badges);
-        return badges;
+        finally
+        {
+            InFlightBadgeLists.TryRemove(universeId, out _);
+        }
     }
 
     private static async Task<IReadOnlyDictionary<long, DateTime>> GetAwardedAsync(
@@ -401,7 +481,8 @@ public static class RobloxBadges
         long universeId,
         IReadOnlyList<Badge> badges,
         CancellationToken token,
-        bool remember = true
+        bool remember = true,
+        bool foreground = false
     )
     {
         Dictionary<long, DateTime> awarded = new();
@@ -409,7 +490,10 @@ public static class RobloxBadges
         foreach (Badge[] chunk in badges.Chunk(100))
         {
             if (!firstChunk)
-                await Task.Delay(350, token).ConfigureAwait(false);
+            {
+                int delayMs = foreground && Volatile.Read(ref _throttleLevel) == 0 ? 150 : 350;
+                await Task.Delay(delayMs, token).ConfigureAwait(false);
+            }
             firstChunk = false;
             string url =
                 $"https://badges.roblox.com/v1/users/{userId}/badges/awarded-dates?badgeIds="
@@ -417,7 +501,7 @@ public static class RobloxBadges
             string payload;
             try
             {
-                payload = await GetWithRetryAsync(url, token, signedIn: true).ConfigureAwait(false);
+                payload = await GetWithRetryAsync(url, token, signedIn: true, foreground: foreground).ConfigureAwait(false);
             }
             catch (RateLimitedException) when (awarded.Count > 0)
             {
@@ -444,12 +528,18 @@ public static class RobloxBadges
         return awarded;
     }
 
-    private static async Task<string> GetWithRetryAsync(string url, CancellationToken token, bool signedIn = false)
+    private static async Task<string> GetWithRetryAsync(
+        string url,
+        CancellationToken token,
+        bool signedIn = false,
+        bool foreground = false,
+        bool shareBadgeCooldown = true
+    )
     {
         int rateLimited = 0;
         for (int attempt = 0; ; attempt++)
         {
-            await WaitForRequestSlotAsync(token).ConfigureAwait(false);
+            await WaitForRequestSlotAsync(token, foreground, shareBadgeCooldown).ConfigureAwait(false);
             TimeSpan retryDelay;
             bool receivedResponse = false;
             try
@@ -466,18 +556,28 @@ public static class RobloxBadges
                     throw new AwardedRefusedException();
                 if (status == 429)
                 {
-                    RecordCooldown(response);
-                    if (++rateLimited >= MaxRateLimitedAttempts)
+                    if (shareBadgeCooldown)
+                    {
+                        long cooldownMs = RecordCooldown(response);
+                        if (!foreground || ++rateLimited >= MaxForegroundRateLimitedAttempts || cooldownMs > MaxForegroundCooldownWaitMs)
+                            throw new RateLimitedException();
+                        continue;
+                    }
+                    if (++rateLimited >= MaxForegroundRateLimitedAttempts)
                         throw new RateLimitedException();
-                    continue;
+                    retryDelay = TimeSpan.FromSeconds(1.5 * rateLimited);
                 }
-                if (status < 500 || attempt >= 3)
+                else if (status < 500 || attempt >= 3)
                 {
                     response.EnsureSuccessStatusCode();
-                    EaseThrottle();
+                    if (shareBadgeCooldown)
+                        EaseThrottle();
                     return await Http.ReadStringBoundedAsync(response.Content, 4 * 1024 * 1024, token).ConfigureAwait(false);
                 }
-                retryDelay = TimeSpan.FromSeconds(3 * (attempt + 1));
+                else
+                {
+                    retryDelay = TimeSpan.FromSeconds(3 * (attempt + 1));
+                }
             }
             catch (HttpRequestException) when (!receivedResponse && attempt < 2)
             {
@@ -491,28 +591,44 @@ public static class RobloxBadges
         }
     }
 
-    private static async Task WaitForRequestSlotAsync(CancellationToken token)
+    private static async Task WaitForRequestSlotAsync(CancellationToken token, bool foreground, bool shareBadgeCooldown)
     {
         while (true)
         {
+            if (shareBadgeCooldown && !foreground && Volatile.Read(ref _foreground) > 0)
+            {
+                await Task.Delay(200, token).ConfigureAwait(false);
+                continue;
+            }
             await RequestSlots.WaitAsync(token).ConfigureAwait(false);
+            if (!shareBadgeCooldown)
+                return;
+            if (!foreground && Volatile.Read(ref _foreground) > 0)
+            {
+                RequestSlots.Release();
+                await Task.Delay(200, token).ConfigureAwait(false);
+                continue;
+            }
             long waitTicks = Interlocked.Read(ref _cooldownUntilTicks) - Environment.TickCount64;
             if (waitTicks <= 0)
                 return;
 
             RequestSlots.Release();
-            await Task.Delay(TimeSpan.FromMilliseconds(waitTicks + Random.Shared.Next(0, 1500)), token).ConfigureAwait(false);
+            if (!foreground || waitTicks > MaxForegroundCooldownWaitMs)
+                throw new RateLimitedException();
+            await Task.Delay(TimeSpan.FromMilliseconds(waitTicks + Random.Shared.Next(0, 500)), token).ConfigureAwait(false);
         }
     }
 
-    private static void RecordCooldown(HttpResponseMessage response)
+    private static long RecordCooldown(HttpResponseMessage response)
     {
         const string LOG_IDENT = "RobloxBadges::RecordCooldown";
         lock (CooldownLock)
         {
             long now = Environment.TickCount64;
-            if (Interlocked.Read(ref _cooldownUntilTicks) > now)
-                return;
+            long remaining = Interlocked.Read(ref _cooldownUntilTicks) - now;
+            if (remaining > 0)
+                return remaining;
 
             int level = Math.Min(Interlocked.Increment(ref _throttleLevel), MaxThrottleLevel);
             TimeSpan wait = TimeSpan.FromSeconds(4 << (level - 1));
@@ -520,9 +636,11 @@ public static class RobloxBadges
                 wait = asked;
             if (wait > MaxCooldown)
                 wait = MaxCooldown;
-            Interlocked.Exchange(ref _cooldownUntilTicks, now + (long)wait.TotalMilliseconds);
+            long waitMs = (long)wait.TotalMilliseconds;
+            Interlocked.Exchange(ref _cooldownUntilTicks, now + waitMs);
             Volatile.Write(ref _lastRateLimitTicks, now);
             App.Logger.WriteLine(LOG_IDENT, "Roblox asked to slow down, waiting " + (int)wait.TotalSeconds + " seconds before asking again");
+            return waitMs;
         }
     }
 
