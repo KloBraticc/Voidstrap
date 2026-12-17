@@ -40,20 +40,23 @@
     <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/fastflags/#something-broke" Header="{resources:Loc Menu_FastFlags_Reset_Title}">
       <ui:ToggleSwitch IsChecked="{Binding ResetConfiguration, Mode=TwoWay}" />
     </controls:OptionControl>
-    <ui:CardExpander Margin="0,8,0,0" IsExpanded="False">
+    <ui:CardExpander Margin="0,8,0,0" IsExpanded="False" Icon="ShieldCheckmark24">
       <HeaderedContentControl.Header>
-        <StackPanel>
-          <TextBlock Margin="0,0,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_FastFlags_ViewTheFastFlagsRobloxOfficiallyAllows}" />
-        </StackPanel>
+        <TextBlock FontSize="14" FontWeight="Medium" TextWrapping="Wrap" VerticalAlignment="Center" Text="{resources:Loc Ui_FastFlags_ViewTheFastFlagsRobloxOfficiallyAllows}" />
       </HeaderedContentControl.Header>
-      <StackPanel>
-        <TextBlock Margin="5,0,0,2" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
-          <Hyperlink NavigateUri="https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569" RequestNavigate="Hyperlink_RequestNavigate">View the official Roblox announcement</Hyperlink>
-        </TextBlock>
-                            <Border Grid.Row="4" Height="300" Style="{StaticResource FastFlagsGridSurface}">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ui:Button Grid.Row="0" Margin="0,0,0,10" Padding="10,5" HorizontalAlignment="Left" Appearance="Transparent" Icon="Open24" Cursor="Hand"
+                   Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}"
+                   CommandParameter="https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569"
+                   Content="View the official Roblox announcement" />
+        <Border Grid.Row="1" Height="320" Style="{StaticResource FastFlagsGridSurface}">
           <DataGrid Name="DataGrid" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False"
-                    IsReadOnly="True" GridLinesVisibility="None" HeadersVisibility="Column" RowHeight="32"
-                    AlternatingRowBackground="{DynamicResource ControlFillColorSecondaryBrush}"
+                    IsReadOnly="True" GridLinesVisibility="None" HeadersVisibility="Column" RowHeight="34"
+                    AlternatingRowBackground="{DynamicResource SubtleFillColorSecondaryBrush}"
                     Background="Transparent" BorderThickness="0" Margin="0"
                     ColumnHeaderStyle="{StaticResource FastFlagsColumnHeaderStyle}"
                     CellStyle="{StaticResource FastFlagsCellStyle}"
@@ -65,12 +68,26 @@
                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                     ScrollViewer.CanContentScroll="True">
             <DataGrid.Columns>
-              <DataGridTextColumn Width="2*" Header="{resources:Loc Common_Name}" Binding="{Binding Name}" />
-              <DataGridTextColumn Width="*" Header="{resources:Loc Ui_FastFlags_Category}" Binding="{Binding Value}" />
+              <DataGridTextColumn Width="2*" Header="{resources:Loc Common_Name}" Binding="{Binding Name}">
+                <DataGridTextColumn.ElementStyle>
+                  <Style TargetType="TextBlock">
+                    <Setter Property="FontFamily" Value="Consolas" />
+                    <Setter Property="FontSize" Value="12.5" />
+                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                  </Style>
+                </DataGridTextColumn.ElementStyle>
+              </DataGridTextColumn>
+              <DataGridTextColumn Width="*" Header="{resources:Loc Ui_FastFlags_Category}" Binding="{Binding Value}">
+                <DataGridTextColumn.ElementStyle>
+                  <Style TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                  </Style>
+                </DataGridTextColumn.ElementStyle>
+              </DataGridTextColumn>
             </DataGrid.Columns>
           </DataGrid>
         </Border>
-      </StackPanel>
+      </Grid>
     </ui:CardExpander>
     <TextBlock Margin="0,16,0,0" FontSize="17.65" FontWeight="Medium" Text="{resources:Loc Menu_FastFlags_Title}" />
     <controls:OptionControl HelpLink="https://wiki.voidstrapp.pages.dev/features/fastflags/#grass-and-sky" Description="{resources:Loc Ui_FastFlags_ReducesOrScalesGrassMovementIn}" Header="{resources:Loc Ui_FastFlags_GrassMovementFactor}">

@@ -328,12 +328,6 @@ public partial class FastFlagsPage : UiPage
         }
     }
 
-    private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
-    {
-        Utilities.OpenWebLink(e.Uri.AbsoluteUri);
-        e.Handled = true;
-    }
-
     private async Task LoadFFlagsAsync()
     {
         if (FFlags.Count > 0)
