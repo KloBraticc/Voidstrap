@@ -125,7 +125,7 @@
               <StackPanel Orientation="Horizontal">
                 <ui:SymbolIcon Symbol="Games28" FontSize="24" Margin="0,0,14,0" VerticalAlignment="Center" />
                 <StackPanel VerticalAlignment="Center">
-                  <TextBlock FontSize="14" Text="{resources:Loc LaunchMenu_LaunchRoblox}" />
+                  <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc LaunchMenu_LaunchRoblox}" />
                   <TextBlock Margin="0,2,0,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding SelectedTargetName, Mode=OneWay}" />
                 </StackPanel>
               </StackPanel>
@@ -146,7 +146,7 @@
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
           <ui:CardAction Grid.Column="0" VerticalAlignment="Stretch" Margin="0,0,4,0" Padding="13,13,13,12" IsChevronVisible="False" Icon="Settings28" TabIndex="2" IsEnabled="{Binding CanLeaveLaunchMenu}" Command="{Binding LaunchSettingsCommand, Mode=OneTime}">
-            <TextBlock FontSize="14" TextTrimming="None" Text="{resources:Loc Ui_Nav_Settings}" />
+            <TextBlock FontSize="14" FontWeight="Medium" TextTrimming="None" Text="{resources:Loc Ui_Nav_Settings}" />
           </ui:CardAction>
           <ui:Button x:Name="AccountSelectorButton" Grid.Column="1" Margin="4,0,0,0" Width="56" Height="56" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Center" Appearance="Secondary" TabIndex="3" Click="AccountSelectorButton_Click" IsEnabled="{Binding CanOpenAccounts}" Visibility="{Binding AccountSelectorVisibility}" AutomationProperties.Name="{resources:Loc Accounts_Title}" ToolTip="{Binding CurrentAccountTitle}">
             <Grid Width="28" Height="28">
@@ -172,7 +172,7 @@
         </Grid>
         <ui:CardAction Margin="0,12,0,0" Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/KloBraticc/Voidstrap" Icon="Code24" IconFilled="False" TabIndex="4">
           <StackPanel>
-            <TextBlock FontSize="14" Text="GitHub" />
+            <TextBlock FontSize="14" FontWeight="Medium" Text="GitHub" />
             <TextBlock Margin="0,2,0,0" Padding="0,0,16,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_ReleasesSourceAndIssues}" />
           </StackPanel>
         </ui:CardAction>
