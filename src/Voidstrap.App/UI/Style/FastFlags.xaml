@@ -3,13 +3,25 @@
                     xmlns:appUi="clr-namespace:Voidstrap.UI">
 
   <Style x:Key="FastFlagsHeaderGripper" TargetType="{x:Type Thumb}">
-    <Setter Property="Width" Value="8" />
+    <Setter Property="Width" Value="12" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Cursor" Value="SizeWE" />
+    <Setter Property="Panel.ZIndex" Value="2" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type Thumb}">
-          <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" />
+          <Border Background="Transparent">
+            <Border x:Name="Line" Width="2" HorizontalAlignment="Center" Margin="0,6" CornerRadius="1"
+                    Background="{DynamicResource AccentTextFillColorPrimaryBrush}" Opacity="0" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Line" Property="Opacity" Value="0.6" />
+            </Trigger>
+            <Trigger Property="IsDragging" Value="True">
+              <Setter TargetName="Line" Property="Opacity" Value="1" />
+            </Trigger>
+          </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -43,12 +55,16 @@
                 <Path x:Name="SortArrow" Grid.Column="1" Margin="6,0,0,0" Width="8" Height="5" Stretch="Fill"
                       VerticalAlignment="Center" Data="M0,0 L4,4 L8,0" StrokeThickness="1.5"
                       StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                      Stroke="{DynamicResource TextFillColorTertiaryBrush}" Opacity="0.55" />
+                      Stroke="{DynamicResource TextFillColorTertiaryBrush}" Opacity="0.55" RenderTransformOrigin="0.5,0.5">
+                  <Path.RenderTransform>
+                    <RotateTransform Angle="0" />
+                  </Path.RenderTransform>
+                </Path>
               </Grid>
             </Border>
             <Border x:Name="HoverFill" Background="{DynamicResource ControlFillColorSecondaryBrush}" Opacity="0" IsHitTestVisible="False" />
-            <Thumb x:Name="PART_LeftHeaderGripper" HorizontalAlignment="Left" Style="{StaticResource FastFlagsHeaderGripper}" />
-            <Thumb x:Name="PART_RightHeaderGripper" HorizontalAlignment="Right" Style="{StaticResource FastFlagsHeaderGripper}" />
+            <Thumb x:Name="PART_LeftHeaderGripper" HorizontalAlignment="Left" Margin="-6,0,0,0" Style="{StaticResource FastFlagsHeaderGripper}" />
+            <Thumb x:Name="PART_RightHeaderGripper" HorizontalAlignment="Right" Margin="0,0,-6,0" Style="{StaticResource FastFlagsHeaderGripper}" />
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="CanUserSort" Value="False">
@@ -74,7 +90,28 @@
             <Trigger Property="SortDirection" Value="Ascending">
               <Setter TargetName="SortArrow" Property="Stroke" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
               <Setter TargetName="SortArrow" Property="Opacity" Value="1" />
-              <Setter TargetName="SortArrow" Property="Data" Value="M0,4 L4,0 L8,4" />
+              <Trigger.EnterActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="SortArrow" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="180" Duration="0:0:0.22">
+                      <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.EnterActions>
+              <Trigger.ExitActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="SortArrow" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="0" Duration="0:0:0.22">
+                      <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.ExitActions>
             </Trigger>
             <Trigger Property="SortDirection" Value="Descending">
               <Setter TargetName="SortArrow" Property="Stroke" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
