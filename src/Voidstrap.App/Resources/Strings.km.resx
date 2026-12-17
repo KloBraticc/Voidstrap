@@ -10541,4 +10541,10 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>ការទូទាត់ការចូលរួមជាក្រុម</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>ត្រឡប់ទៅម៉ឺនុយកម្មវិធីបើកដំណើរការពេលបិទ</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>ការបិទការកំណត់ដោយប៊ូតុងបិទ ឬ X នឹងត្រឡប់ទៅម៉ឺនុយកម្មវិធីបើកដំណើរការ Voidstrap ជំនួសឱ្យការចាកចេញ។</value>
+  </data>
 </root>

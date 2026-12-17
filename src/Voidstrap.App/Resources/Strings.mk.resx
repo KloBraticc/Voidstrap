@@ -10541,4 +10541,10 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Исплати на групни ангажмани</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Врати се во менито за стартување при затворање</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Затворањето на поставките со Затвори или копчето X те враќа во менито за стартување на Voidstrap наместо да излезеш.</value>
+  </data>
 </root>

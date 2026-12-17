@@ -8248,7 +8248,15 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             StartTestModeLaunch(closingViewModel);
         }
-        else if (!LaunchHandler.PortableSessionActive)
+        else if (LaunchHandler.PortableSessionActive)
+        {
+        }
+        else if (App.Settings.Prop.CloseSettingsToLauncherMenu && App.Bootstrapper == null)
+        {
+            App.Logger.WriteLine("MainWindow::OnClosed", "Returning to the launcher menu");
+            Dispatcher.BeginInvoke(LaunchHandler.LaunchMenu);
+        }
+        else
         {
             App.SoftTerminate();
         }

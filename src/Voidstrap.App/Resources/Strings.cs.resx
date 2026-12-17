@@ -10846,4 +10846,10 @@ Zapnout RiShade?</value>
   <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Po zavření se vrátit do nabídky spouštěče</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Zavření nastavení tlačítkem Zavřít nebo X Vás vrátí do nabídky spouštěče Voidstrap místo ukončení.</value>
+  </data>
 </root>

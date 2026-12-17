@@ -41,6 +41,9 @@
               <ComboBoxItem Content="{resources:Loc Ui_SessionNotify_Both}" />
             </ComboBox>
           </controls:OptionControl>
+          <controls:OptionControl Header="{resources:Loc Ui_Channel_CloseSettingsToLauncherMenu}" Description="{resources:Loc Ui_Channel_CloseSettingsToLauncherMenu_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding CloseSettingsToLauncherMenu, Mode=TwoWay}" />
+          </controls:OptionControl>
           <controls:BootstrapperImportControl Imported="OnSettingsImported" />
           <controls:OptionControl x:Name="DotNetRuntimeOption" Header="{resources:Loc Menu_DotNetRuntime_Title}" Visibility="Collapsed">
             <Button Click="ChooseDotNetRuntime_Click" AutomationProperties.Name="{resources:Loc Menu_DotNetRuntime_Title}" />

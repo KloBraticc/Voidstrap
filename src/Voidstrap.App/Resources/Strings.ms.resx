@@ -10847,4 +10847,10 @@ Dayakan RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Pembayaran penglibatan kumpulan</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Kembali ke menu pelancar apabila ditutup</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Menutup tetapan dengan Tutup atau butang X akan membawa anda kembali ke menu pelancar Voidstrap dan bukannya keluar.</value>
+  </data>
 </root>

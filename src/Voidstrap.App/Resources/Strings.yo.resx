@@ -10536,4 +10536,10 @@ Apeere:
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Awọn payouts adehun igbeyawo</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Pada sí àkójọ aṣefilọ́lẹ̀ nígbà tí o bá tì í</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Títi àwọn ètò pẹ̀lú Tì tàbí bọ́tìnnì X máa ń dá ọ padà sí àkójọ aṣefilọ́lẹ̀ Voidstrap dípò jíjáde.</value>
+  </data>
 </root>

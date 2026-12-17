@@ -10540,4 +10540,10 @@ RiShade চালু করবেন?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>গ্রুপ প্রবৃত্তি প্রদান</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>বন্ধ করলে লঞ্চার মেনুতে ফিরে যান</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>বন্ধ বা X বোতাম দিয়ে সেটিংস বন্ধ করলে প্রস্থান করার বদলে Voidstrap লঞ্চার মেনুতে ফিরে যায়।</value>
+  </data>
 </root>

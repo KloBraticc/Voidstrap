@@ -10540,4 +10540,10 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>گۇرۇپپا قاتنىشىش ھەققى</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>تاقىغاندا قوزغاتقۇچ تىزىملىكىگە قايتىش</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>تەڭشەكلەرنى تاقاش ياكى X كۇنۇپكىسى بىلەن تاقىسىڭىز، چېكىنىشنىڭ ئورنىغا Voidstrap قوزغاتقۇچ تىزىملىكىگە قايتىسىز.</value>
+  </data>
 </root>

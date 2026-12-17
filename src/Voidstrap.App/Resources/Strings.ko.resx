@@ -10847,4 +10847,10 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>그룹 참여 지급</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>닫을 때 런처 메뉴로 돌아가기</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>닫기 또는 X 버튼으로 설정을 닫으면 종료하지 않고 Voidstrap 런처 메뉴로 돌아갑니다.</value>
+  </data>
 </root>

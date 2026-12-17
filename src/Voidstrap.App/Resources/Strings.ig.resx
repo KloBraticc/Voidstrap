@@ -10535,4 +10535,10 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Ọnụ ego ntinye aka otu</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Laghachi na menu onye mmalite mgbe emechiri</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Imechi ntọala site na Mechie ma ọ bụ bọtịnụ X na-eweghachi gị na menu onye mmalite Voidstrap kama ịpụ.</value>
+  </data>
 </root>

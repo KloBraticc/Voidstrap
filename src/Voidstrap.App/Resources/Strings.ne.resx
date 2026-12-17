@@ -10541,4 +10541,10 @@ RiShade सक्षम गर्ने?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>समूह संलग्नता भुक्तानी</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>बन्द गर्दा लन्चर मेनुमा फर्कनुहोस्</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>बन्द गर्नुहोस् वा X बटनले सेटिङहरू बन्द गर्दा बाहिरिनुको सट्टा Voidstrap लन्चर मेनुमा फर्किन्छ।</value>
+  </data>
 </root>

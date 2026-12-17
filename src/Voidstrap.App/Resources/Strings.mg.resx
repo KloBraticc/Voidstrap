@@ -10535,4 +10535,10 @@ Alefa ve ny RiShade?</value>
   <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Miverina any amin'ny menu fandefasana rehefa mikatona</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Ny fanakatonana ny fandrindrana amin'ny Hidio na ny bokotra X dia mamerina anao any amin'ny menu fandefasana Voidstrap fa tsy mivoaka.</value>
+  </data>
 </root>

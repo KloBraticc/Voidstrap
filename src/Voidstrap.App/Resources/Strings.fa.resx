@@ -10846,4 +10846,10 @@ RiShade فعال شود؟</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>پرداخت های مشارکت گروهی</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>بازگشت به منوی اجراکننده هنگام بستن</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>بستن تنظیمات با دکمه بستن یا X شما را به‌جای خروج به منوی اجراکننده Voidstrap برمی‌گرداند.</value>
+  </data>
 </root>

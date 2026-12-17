@@ -10541,4 +10541,10 @@ RiShade සබල කරන්නද?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>කණ්ඩායම් නියැලීමේ ගෙවීම්</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>වසන විට දියත්කරු මෙනුවට ආපසු යන්න</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>වසන්න හෝ X බොත්තම මඟින් සැකසුම් වසන විට පිටවීම වෙනුවට Voidstrap දියත්කරු මෙනුවට ආපසු යයි.</value>
+  </data>
 </root>

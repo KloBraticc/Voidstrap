@@ -10540,4 +10540,10 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>ပိတ်သည့်အခါ launcher မီနူးသို့ ပြန်သွားရန်</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>ပိတ်ရန် သို့မဟုတ် X ခလုတ်ဖြင့် ဆက်တင်များကို ပိတ်ပါက ထွက်မည့်အစား Voidstrap launcher မီနူးသို့ ပြန်သွားပါမည်။</value>
+  </data>
 </root>

@@ -10540,4 +10540,10 @@ RiShade ይንቃ?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>የቡድን ተሳትፎ ክፍያዎች</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>ሲዘጋ ወደ ማስጀመሪያ ምናሌው ተመለስ</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>ቅንብሮችን በዝጋ ወይም በX አዝራር ሲዘጉ ከመውጣት ይልቅ ወደ Voidstrap ማስጀመሪያ ምናሌ ይመለሳል።</value>
+  </data>
 </root>

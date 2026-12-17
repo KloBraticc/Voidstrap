@@ -10543,4 +10543,10 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Жабылганда ишке киргизүү менюсуна кайтуу</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Жөндөөлөрдү Жабуу же X баскычы менен жапканда, чыгуунун ордуна Voidstrap ишке киргизүү менюсуна кайтасыз.</value>
+  </data>
 </root>

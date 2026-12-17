@@ -10536,4 +10536,10 @@ Washa RiShade?</value>
   <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Rudi kwenye menyu ya kizindua unapofunga</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Kufunga mipangilio kwa Funga au kitufe cha X kunakurudisha kwenye menyu ya kizindua cha Voidstrap badala ya kutoka.</value>
+  </data>
 </root>

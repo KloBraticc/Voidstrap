@@ -10540,4 +10540,10 @@ RiShade açylsynmy?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Topar gatnaşygy tölegleri</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Ýapylanda başladyjy menýusyna dolan</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Sazlamalary Ýap ýa X düwmesi bilen ýapanyňyzda çykmagyň ýerine Voidstrap başladyjy menýusyna dolanýarsyňyz.</value>
+  </data>
 </root>

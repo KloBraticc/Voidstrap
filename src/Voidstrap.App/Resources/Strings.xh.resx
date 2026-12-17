@@ -10536,4 +10536,10 @@ Vula i-RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Iintlawulo zokubandakanyeka kweqela</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Buyela kwimenyu yesiqalisi xa uvala</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Ukuvala iisetingi ngo Vala okanye iqhosha X kukubuyisela kwimenyu yesiqalisi se Voidstrap endaweni yokuphuma.</value>
+  </data>
 </root>

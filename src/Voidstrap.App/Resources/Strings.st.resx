@@ -10536,4 +10536,10 @@ Bulela RiShade?</value>
   <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Kgutlela ho menu ya sethakgisi ha o kwala</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Ho kwala disetting ka Kwala kapa konopo ya X ho o kgutlisetsa ho menu ya sethakgisi sa Voidstrap ho e na le ho tswa.</value>
+  </data>
 </root>

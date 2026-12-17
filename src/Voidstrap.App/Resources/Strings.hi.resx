@@ -10541,4 +10541,10 @@ RiShade चालू करें?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>समूह सहभागिता भुगतान</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>बंद करने पर लॉन्चर मेनू पर लौटें</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>बंद करें या X बटन से सेटिंग्स बंद करने पर बाहर निकलने के बजाय Voidstrap लॉन्चर मेनू पर लौट आते हैं।</value>
+  </data>
 </root>

@@ -10847,4 +10847,10 @@ Attivare RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Pagamenti per l'impegno di gruppo</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Torna al menu del launcher alla chiusura</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Chiudere le impostazioni con Chiudi o con il pulsante X ti riporta al menu del launcher di Voidstrap invece di uscire.</value>
+  </data>
 </root>

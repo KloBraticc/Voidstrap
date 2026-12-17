@@ -10540,4 +10540,10 @@ Vols activar RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Pagaments de participació del grup</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Torna al menú del llançador en tancar</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Tancar la configuració amb Tanca o el botó X et torna al menú del llançador de Voidstrap en lloc de sortir.</value>
+  </data>
 </root>

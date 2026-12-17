@@ -10540,4 +10540,10 @@ Aktivér RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Udbetalinger for gruppeengagement</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Vend tilbage til startmenuen ved lukning</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Når du lukker indstillingerne med Luk eller X-knappen, kommer du tilbage til Voidstraps startmenu i stedet for at afslutte.</value>
+  </data>
 </root>

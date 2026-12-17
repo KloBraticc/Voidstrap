@@ -10540,4 +10540,10 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Πληρωμές ομαδικής δέσμευσης</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Επιστροφή στο μενού εκκίνησης κατά το κλείσιμο</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Το κλείσιμο των ρυθμίσεων με το Κλείσιμο ή το κουμπί X σε επιστρέφει στο μενού εκκίνησης του Voidstrap αντί για έξοδο.</value>
+  </data>
 </root>

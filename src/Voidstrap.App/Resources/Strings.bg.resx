@@ -10846,4 +10846,10 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Изплащания за групова ангажираност</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Връщане към менюто за стартиране при затваряне</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Затварянето на настройките с бутона Затвори или X Ви връща към менюто за стартиране на Voidstrap, вместо да излиза от програмата.</value>
+  </data>
 </root>

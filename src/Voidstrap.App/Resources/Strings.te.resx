@@ -10540,4 +10540,10 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>గ్రూప్ ఎంగేజ్‌మెంట్ చెల్లింపులు</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>మూసినప్పుడు లాంచర్ మెనూకి తిరిగి వెళ్లు</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>మూసివేయి లేదా X బటన్‌తో సెట్టింగ్‌లను మూసితే నిష్క్రమించడానికి బదులు Voidstrap లాంచర్ మెనూకి తిరిగి వెళ్తుంది.</value>
+  </data>
 </root>

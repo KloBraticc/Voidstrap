@@ -10541,4 +10541,10 @@ RiShade فعال ڪجي؟</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>گروپ مصروفيت جي ادائيگي</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>بند ڪرڻ تي لانچر مينيو ڏانهن واپس وڃو</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>بند ڪريو يا X بٽڻ سان سيٽنگون بند ڪرڻ تي ٻاهر نڪرڻ بدران Voidstrap لانچر مينيو ڏانهن واپس وڃبو آهي.</value>
+  </data>
 </root>

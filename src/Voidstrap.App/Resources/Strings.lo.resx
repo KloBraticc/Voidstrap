@@ -10541,4 +10541,10 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>ການຈ່າຍເງິນການມີສ່ວນຮ່ວມຂອງກຸ່ມ</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>ກັບຄືນສູ່ເມນູຕົວເປີດເມື່ອປິດ</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>ການປິດການຕັ້ງຄ່າດ້ວຍປຸ່ມປິດ ຫຼື X ຈະກັບຄືນສູ່ເມນູຕົວເປີດ Voidstrap ແທນການອອກ.</value>
+  </data>
 </root>

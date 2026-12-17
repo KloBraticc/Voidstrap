@@ -10540,4 +10540,10 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>גרופּע באַשטעלונג פּייאַוץ</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>צוריקקערן צום לאַנטשער מעניו ביים פֿאַרמאַכן</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>פֿאַרמאַכן די באַשטימונגען מיט פֿאַרמאַכן אָדער דעם X קנעפּל ברענגט אײַך צוריק צום Voidstrap לאַנטשער מעניו אַנשטאָט אַרויסגיין.</value>
+  </data>
 </root>

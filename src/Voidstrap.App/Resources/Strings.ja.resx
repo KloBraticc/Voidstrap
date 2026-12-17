@@ -10847,4 +10847,10 @@ RiShade を有効にしますか?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>グループエンゲージメントの支払い</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>閉じたときにランチャーメニューに戻る</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>閉じるボタンまたは X ボタンで設定を閉じると、終了せずに Voidstrap のランチャーメニューに戻ります。</value>
+  </data>
 </root>

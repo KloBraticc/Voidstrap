@@ -10541,4 +10541,10 @@ Gufungura RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Kwishyura mu matsinda</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Garuka kuri menu yo gutangiza igihe ufunze</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Gufunga igenamiterere ukoresheje Funga cyangwa buto X bigusubiza kuri menu yo gutangiza Voidstrap aho gusohoka.</value>
+  </data>
 </root>

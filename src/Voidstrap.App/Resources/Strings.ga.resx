@@ -10541,4 +10541,10 @@ Cumasaigh RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Íocaíochtaí rannpháirtíochta grúpa</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Fill ar roghchlár an lainseálaí nuair a dhúntar é</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Nuair a dhúnann tú na socruithe le Dún nó leis an gcnaipe X, filleann tú ar roghchlár lainseálaí Voidstrap in ionad scoir.</value>
+  </data>
 </root>

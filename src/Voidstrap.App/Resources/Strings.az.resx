@@ -10542,4 +10542,10 @@ RiShade aktiv edilsin?</value>
   <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Bağlananda başlatma menyusuna qayıt</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Parametrləri Bağla və ya X düyməsi ilə bağladıqda çıxmaq əvəzinə Voidstrap başlatma menyusuna qayıdırsınız.</value>
+  </data>
 </root>

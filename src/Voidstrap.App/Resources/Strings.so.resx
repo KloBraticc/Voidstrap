@@ -10537,4 +10537,10 @@ Ma la shidaa RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Lacagaha hawlgelinta kooxda</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Ku noqo liiska bilaabaha marka la xiro</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Xiritaanka dejinta adoo isticmaalaya Xir ama badhanka X waxay kugu celinaysaa liiska bilaabaha Voidstrap halkii aad ka bixi lahayd.</value>
+  </data>
 </root>

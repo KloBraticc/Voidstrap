@@ -414,6 +414,12 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
         set { App.Settings.Prop.CheckForUpdates = value; }
     }
 
+    public bool CloseSettingsToLauncherMenu
+    {
+        get { return App.Settings.Prop.CloseSettingsToLauncherMenu; }
+        set { App.Settings.Prop.CloseSettingsToLauncherMenu = value; }
+    }
+
     public ObservableCollection<MirrorChoice> MirrorChoices { get; } = BuildMirrorChoices();
 
     public MirrorChoice SelectedMirrorChoice

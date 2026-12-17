@@ -10543,4 +10543,10 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Бүлгийн оролцооны төлбөр</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Хаахад эхлүүлэгчийн цэс рүү буцах</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Тохиргоог Хаах эсвэл X товчоор хаахад гарахын оронд Voidstrap эхлүүлэгчийн цэс рүү буцна.</value>
+  </data>
 </root>

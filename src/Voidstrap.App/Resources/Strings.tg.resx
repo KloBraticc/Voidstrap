@@ -10542,4 +10542,10 @@ RiShade фаъол карда шавад?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Пардохтҳои ҷалби гурӯҳҳо</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Ҳангоми пӯшидан ба менюи оғозкунанда баргаштан</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Пӯшидани танзимот бо тугмаи Пӯшидан ё X шуморо ба ҷои баромадан ба менюи оғозкунандаи Voidstrap бармегардонад.</value>
+  </data>
 </root>

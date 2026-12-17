@@ -10541,4 +10541,10 @@ Të aktivizohet RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Pagesat e angazhimit në grup</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Kthehu te menyja e nisësit kur mbyllet</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Mbyllja e cilësimeve me Mbyll ose butonin X të kthen te menyja e nisësit të Voidstrap në vend që të dalësh.</value>
+  </data>
 </root>

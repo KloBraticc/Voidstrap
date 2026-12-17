@@ -10541,4 +10541,10 @@ Iespējot RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Grupas iesaistes izmaksas</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Aizverot atgriezties palaidēja izvēlnē</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Aizverot iestatījumus ar Aizvērt vai X pogu, tu atgriezies Voidstrap palaidēja izvēlnē, nevis izej no programmas.</value>
+  </data>
 </root>

@@ -10847,4 +10847,10 @@ RiShade inschakelen?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Uitbetalingen voor groepsbetrokkenheid</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Bij sluiten terug naar het startmenu</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Als je de instellingen sluit met Sluiten of de X knop, ga je terug naar het Voidstrap startmenu in plaats van af te sluiten.</value>
+  </data>
 </root>

@@ -10847,4 +10847,10 @@ Aktifkan RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Pembayaran keterlibatan grup</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Kembali ke menu peluncur saat ditutup</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Menutup pengaturan dengan Tutup atau tombol X akan mengembalikan Anda ke menu peluncur Voidstrap alih alih keluar.</value>
+  </data>
 </root>

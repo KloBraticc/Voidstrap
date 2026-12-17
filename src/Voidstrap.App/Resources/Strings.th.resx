@@ -10846,4 +10846,10 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>การจ่ายเงินการมีส่วนร่วมของกลุ่ม</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>กลับไปที่เมนูตัวเปิดเมื่อปิด</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>การปิดการตั้งค่าด้วยปุ่มปิดหรือปุ่ม X จะกลับไปที่เมนูตัวเปิดของ Voidstrap แทนการออก</value>
+  </data>
 </root>

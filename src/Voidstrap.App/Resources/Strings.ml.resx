@@ -10541,4 +10541,10 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>ഗ്രൂപ്പ് ഇടപഴകൽ പേഔട്ടുകൾ</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>അടയ്ക്കുമ്പോൾ ലോഞ്ചർ മെനുവിലേക്ക് മടങ്ങുക</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>അടയ്ക്കുക അല്ലെങ്കിൽ X ബട്ടൺ ഉപയോഗിച്ച് ക്രമീകരണങ്ങൾ അടച്ചാൽ പുറത്തുകടക്കുന്നതിന് പകരം Voidstrap ലോഞ്ചർ മെനുവിലേക്ക് മടങ്ങും.</value>
+  </data>
 </root>

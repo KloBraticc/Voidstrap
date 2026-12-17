@@ -10541,4 +10541,10 @@ Tixgħel RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Ħlasijiet tal-ingaġġ tal-grupp</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Erġa' lura għall-menu tal-lanċjar meta tagħlaq</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Meta tagħlaq is-settings b'Agħlaq jew bil-buttuna X, terġa' lura għall-menu tal-lanċjar ta' Voidstrap minflok toħroġ.</value>
+  </data>
 </root>

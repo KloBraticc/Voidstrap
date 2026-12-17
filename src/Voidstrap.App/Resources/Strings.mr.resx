@@ -10541,4 +10541,10 @@ RiShade सुरू करायचे?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>गट प्रतिबद्धता पेआउट</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>बंद केल्यावर लाँचर मेनूवर परत जा</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>बंद करा किंवा X बटणाने सेटिंग्ज बंद केल्यास बाहेर पडण्याऐवजी Voidstrap लाँचर मेनूवर परत जाते.</value>
+  </data>
 </root>

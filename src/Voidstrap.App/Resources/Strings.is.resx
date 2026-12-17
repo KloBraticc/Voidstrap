@@ -10541,4 +10541,10 @@ Virkja RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Greiðslur fyrir hóp þátttöku</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Fara aftur í ræsivalmyndina við lokun</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Ef þú lokar stillingum með Loka eða X hnappnum ferðu aftur í ræsivalmynd Voidstrap í stað þess að hætta.</value>
+  </data>
 </root>

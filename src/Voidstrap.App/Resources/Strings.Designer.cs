@@ -1474,6 +1474,8 @@ namespace Voidstrap.Resources {
         public static string Ui_Channel_UpdatesToTestBuildsAsSoon => ResourceManager.GetString("Ui.Channel.UpdatesToTestBuildsAsSoon", resourceCulture);
 
         public static string Ui_Channel_ReopenAfterRobloxCloses => ResourceManager.GetString("Ui.Channel.ReopenAfterRobloxCloses", resourceCulture);
+        public static string Ui_Channel_CloseSettingsToLauncherMenu => ResourceManager.GetString("Ui.Channel.CloseSettingsToLauncherMenu", resourceCulture);
+        public static string Ui_Channel_CloseSettingsToLauncherMenu_Description => ResourceManager.GetString("Ui.Channel.CloseSettingsToLauncherMenu.Description", resourceCulture);
         public static string Ui_Channel_RobloxWindowBehavior => ResourceManager.GetString("Ui.Channel.RobloxWindowBehavior", resourceCulture);
         public static string Ui_Channel_RobloxWindowBehavior_Description => ResourceManager.GetString("Ui.Channel.RobloxWindowBehavior.Description", resourceCulture);
         public static string Ui_Channel_KeepOpenAfterRobloxLaunch => ResourceManager.GetString("Ui.Channel.KeepOpenAfterRobloxLaunch", resourceCulture);

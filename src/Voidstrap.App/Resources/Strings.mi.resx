@@ -10540,4 +10540,10 @@ Whakahohe i a RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Nga utu whakauru roopu</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Hoki ki te tahua whakarewa ina katia</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Mā te kati i ngā tautuhinga ki te Kati, ki te pātene X rānei, ka hoki koe ki te tahua whakarewa o Voidstrap, kaua e puta.</value>
+  </data>
 </root>

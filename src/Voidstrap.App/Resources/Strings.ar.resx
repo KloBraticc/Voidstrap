@@ -10846,4 +10846,10 @@
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>مدفوعات المشاركة الجماعية</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>العودة إلى قائمة المشغّل عند الإغلاق</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>عند إغلاق الإعدادات بزر إغلاق أو زر X تعود إلى قائمة مشغّل Voidstrap بدلًا من الخروج.</value>
+  </data>
 </root>

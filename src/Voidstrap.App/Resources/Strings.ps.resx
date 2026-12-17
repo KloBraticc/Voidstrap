@@ -10541,4 +10541,10 @@ RiShade فعال شي؟</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>د ګروپ ښکیلتیا تادیات</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>د بندولو پر مهال د لانچر مینو ته ورګرځېدل</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>د بندول یا X تڼۍ سره د امستنو بندول د وتلو پر ځای د Voidstrap لانچر مینو ته بیرته ستنوي.</value>
+  </data>
 </root>

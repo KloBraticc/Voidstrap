@@ -10541,4 +10541,10 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>ਸਮੂਹ ਸ਼ਮੂਲੀਅਤ ਭੁਗਤਾਨ</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>ਬੰਦ ਕਰਨ ਤੇ ਲਾਂਚਰ ਮੀਨੂ ਤੇ ਵਾਪਸ ਜਾਓ</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>ਬੰਦ ਕਰੋ ਜਾਂ X ਬਟਨ ਨਾਲ ਸੈਟਿੰਗਾਂ ਬੰਦ ਕਰਨ ਤੇ ਬਾਹਰ ਨਿਕਲਣ ਦੀ ਬਜਾਏ Voidstrap ਲਾਂਚਰ ਮੀਨੂ ਤੇ ਵਾਪਸ ਜਾਂਦੇ ਹੋ।</value>
+  </data>
 </root>

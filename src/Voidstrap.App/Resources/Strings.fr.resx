@@ -10845,4 +10845,10 @@ Activer RiShade ?</value>
   <data name="Transactions.Type.Commission" xml:space="preserve">
     <value>Commissions</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Revenir au menu du lanceur à la fermeture</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Fermer les paramètres avec Fermer ou le bouton X vous ramène au menu du lanceur Voidstrap au lieu de quitter.</value>
+  </data>
 </root>

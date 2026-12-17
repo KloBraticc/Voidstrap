@@ -10535,4 +10535,10 @@ A kunna RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Biyan kuɗin haɗin gwiwa</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Koma menu na mai ƙaddamarwa idan an rufe</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Rufe saituna da Rufe ko maɓallin X yana mayar da kai menu na mai ƙaddamar da Voidstrap maimakon fita.</value>
+  </data>
 </root>

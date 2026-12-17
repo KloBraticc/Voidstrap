@@ -10846,4 +10846,10 @@ Bật RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Các khoản thanh toán tham gia nhóm</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Quay lại menu trình khởi chạy khi đóng</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Đóng cài đặt bằng nút Đóng hoặc nút X sẽ đưa bạn về menu trình khởi chạy Voidstrap thay vì thoát.</value>
+  </data>
 </root>

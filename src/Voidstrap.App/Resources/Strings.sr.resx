@@ -10543,4 +10543,10 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Исплате групног ангажовања</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Врати се у мени покретача при затварању</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Затварање подешавања дугметом Затвори или X враћа те у мени покретача Voidstrap уместо изласка.</value>
+  </data>
 </root>

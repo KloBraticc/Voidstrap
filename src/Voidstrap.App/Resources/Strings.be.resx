@@ -10540,4 +10540,10 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Выплаты за групавы ўдзел</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Вяртацца ў меню запуску пры закрыцці</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Закрыццё налад кнопкай Закрыць або X вяртае ў меню запуску Voidstrap замест выхаду.</value>
+  </data>
 </root>

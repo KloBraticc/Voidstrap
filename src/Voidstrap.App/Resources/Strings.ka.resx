@@ -10541,4 +10541,10 @@ Uptime: {1}
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>ჯგუფური ჩართულობის გადახდა</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>დახურვისას გამშვების მენიუში დაბრუნება</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>პარამეტრების დახურვა ღილაკით დახურვა ან X აბრუნებს Voidstrap-ის გამშვების მენიუში გასვლის ნაცვლად.</value>
+  </data>
 </root>

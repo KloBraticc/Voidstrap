@@ -10541,4 +10541,10 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>ଗୋଷ୍ଠୀ ଯୋଗଦାନ ଦେୟ |</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>ବନ୍ଦ କଲେ ଲଞ୍ଚର ମେନୁକୁ ଫେରନ୍ତୁ</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>ବନ୍ଦ କରନ୍ତୁ କିମ୍ବା X ବଟନ ଦ୍ୱାରା ସେଟିଂସ ବନ୍ଦ କଲେ ବାହାରିବା ପରିବର୍ତ୍ତେ Voidstrap ଲଞ୍ଚର ମେନୁକୁ ଫେରିଯାଏ।</value>
+  </data>
 </root>

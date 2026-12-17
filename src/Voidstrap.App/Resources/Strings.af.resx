@@ -10540,4 +10540,10 @@ Aktiveer RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Groepbetrokkenheidsuitbetalings</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Keer terug na die lanseerkieslys wanneer gesluit word</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>As jy instellings met Sluit of die X-knoppie toemaak, gaan jy terug na die Voidstrap-lanseerkieslys in plaas daarvan om af te sluit.</value>
+  </data>
 </root>

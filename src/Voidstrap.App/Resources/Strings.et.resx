@@ -10540,4 +10540,10 @@ Kas lubada RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Grupi kaasamise väljamaksed</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Sulgemisel naase käivitusmenüüsse</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Seadete sulgemine nupuga Sulge või X viib sind Voidstrapi käivitusmenüüsse tagasi, selle asemel et programmist väljuda.</value>
+  </data>
 </root>

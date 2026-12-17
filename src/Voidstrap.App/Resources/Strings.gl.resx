@@ -10541,4 +10541,10 @@ Activar RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Pagos de participación grupal</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Volver ao menú do lanzador ao pechar</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Pechar a configuración con Pechar ou o botón X lévate de volta ao menú do lanzador de Voidstrap en vez de saír.</value>
+  </data>
 </root>

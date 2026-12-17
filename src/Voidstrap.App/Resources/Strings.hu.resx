@@ -10847,4 +10847,10 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Csoportos elköteleződési kifizetések</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Bezáráskor visszatérés az indítómenübe</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Ha a Bezárás vagy az X gombbal zárod be a beállításokat, kilépés helyett visszatérsz a Voidstrap indítómenüjébe.</value>
+  </data>
 </root>

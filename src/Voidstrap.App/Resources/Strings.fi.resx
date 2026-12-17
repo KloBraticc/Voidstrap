@@ -10846,4 +10846,10 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Palaa käynnistysvalikkoon suljettaessa</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Kun suljet asetukset Sulje- tai X-painikkeella, palaat Voidstrapin käynnistysvalikkoon sen sijaan, että ohjelma sulkeutuisi.</value>
+  </data>
 </root>

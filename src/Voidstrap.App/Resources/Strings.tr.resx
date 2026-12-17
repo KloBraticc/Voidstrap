@@ -10846,4 +10846,10 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Grup katılımı ödemeleri</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Kapatınca başlatıcı menüsüne dön</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Ayarları Kapat veya X düğmesiyle kapattığınızda çıkmak yerine Voidstrap başlatıcı menüsüne dönersiniz.</value>
+  </data>
 </root>

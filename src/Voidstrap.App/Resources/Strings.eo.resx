@@ -10540,4 +10540,10 @@ Ekzemplo:
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Pagoj de grupaj engaĝiĝoj</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Reveni al la lanĉila menuo je fermo</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Fermi la agordojn per Fermi aŭ la butono X revenigas vin al la lanĉila menuo de Voidstrap anstataŭ eliri.</value>
+  </data>
 </root>

@@ -10847,4 +10847,10 @@ Włączyć RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Wypłaty za zaangażowanie grupowe</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Wracaj do menu uruchamiania po zamknięciu</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Zamknięcie ustawień przyciskiem Zamknij lub X przenosi cię z powrotem do menu uruchamiania Voidstrap zamiast zamykać program.</value>
+  </data>
 </root>

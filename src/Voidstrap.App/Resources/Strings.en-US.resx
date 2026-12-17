@@ -10852,4 +10852,10 @@ Enable RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Group engagement payouts</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Return to the launcher menu on close</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Closing settings with Close or the X button goes back to the Voidstrap launcher menu instead of exiting.</value>
+  </data>
 </root>

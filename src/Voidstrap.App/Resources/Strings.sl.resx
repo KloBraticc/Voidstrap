@@ -10541,4 +10541,10 @@ Omogočim RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Izplačila za sodelovanje v skupini</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Ob zaprtju se vrni v meni zaganjalnika</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Zapiranje nastavitev z gumbom Zapri ali X te vrne v meni zaganjalnika Voidstrap namesto izhoda.</value>
+  </data>
 </root>

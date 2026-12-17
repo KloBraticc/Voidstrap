@@ -10541,4 +10541,10 @@ RiShade aktivéieren?</value>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Engagement payouts</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Beim Zoumaachen zréck an de Startmenü</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Wann s du d'Astellunge mat Zoumaachen oder dem X zoumaachs, gees du zréck an de Voidstrap Startmenü amplaz d'Programm ze beennen.</value>
+  </data>
 </root>

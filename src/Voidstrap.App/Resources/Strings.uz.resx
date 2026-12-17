@@ -10542,4 +10542,10 @@ RiShade yoqilsinmi?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Guruh ishtirokidagi to'lovlar</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Yopilganda ishga tushirish menyusiga qaytish</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Sozlamalarni Yopish yoki X tugmasi bilan yopsangiz, chiqish o‘rniga Voidstrap ishga tushirish menyusiga qaytasiz.</value>
+  </data>
 </root>

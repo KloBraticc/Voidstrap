@@ -10540,4 +10540,10 @@ Galluogi RiShade?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Taliadau ymgysylltu grŵp</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Dychwelyd i ddewislen y lansiwr wrth gau</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Mae cau'r gosodiadau gyda Cau neu'r botwm X yn mynd yn ôl i ddewislen lansiwr Voidstrap yn lle gadael.</value>
+  </data>
 </root>

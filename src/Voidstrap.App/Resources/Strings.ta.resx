@@ -10540,4 +10540,10 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>குழு நிச்சயதார்த்த பணம்</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>மூடும்போது துவக்கி மெனுவுக்குத் திரும்பு</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>மூடு அல்லது X பொத்தானால் அமைப்புகளை மூடினால் வெளியேறுவதற்குப் பதிலாக Voidstrap துவக்கி மெனுவுக்குத் திரும்பும்.</value>
+  </data>
 </root>

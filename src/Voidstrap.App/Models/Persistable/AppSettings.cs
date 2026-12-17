@@ -101,6 +101,7 @@ namespace Voidstrap.Models.Persistable
             OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000) ? BackdropType.Aero : BackdropType.None;
         public string? SelectedCustomTheme { get; set; } = null;
         public bool CheckForUpdates { get; set; } = true;
+        public bool CloseSettingsToLauncherMenu { get; set; }
         public bool AssetWarpPreloadFlagsOwned { get; set; }
         public Dictionary<string, string?> AssetWarpPreloadFlagBackup { get; set; } = [];
         public bool SpotifySignedIn { get; set; }

@@ -10535,4 +10535,10 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>תשלומי מעורבות קבוצתית</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>חזרה לתפריט המפעיל בעת סגירה</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>סגירת ההגדרות בלחצן סגור או X מחזירה לתפריט המפעיל של Voidstrap במקום לצאת.</value>
+  </data>
 </root>

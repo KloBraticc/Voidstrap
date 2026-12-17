@@ -10540,4 +10540,10 @@ RiShade gaitu?</value>
   <data name="Transactions.Type.GroupEngagementPayout" xml:space="preserve">
     <value>Talde-konpromisoaren ordainketak</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Itxitzean abiarazlearen menura itzuli</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Ezarpenak Itxi edo X botoiarekin ixteak Voidstrap abiarazlearen menura itzultzen zaitu irten beharrean.</value>
+  </data>
 </root>

@@ -10540,4 +10540,10 @@ Omogućiti RiShade?</value>
   <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
+    <value>Vrati se na meni pokretača pri zatvaranju</value>
+  </data>
+  <data name="Ui.Channel.CloseSettingsToLauncherMenu.Description" xml:space="preserve">
+    <value>Zatvaranje postavki dugmetom Zatvori ili X vraća te na Voidstrap meni pokretača umjesto izlaska.</value>
+  </data>
 </root>
