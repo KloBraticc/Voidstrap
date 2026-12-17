@@ -7,6 +7,7 @@ namespace Voidstrap.Integrations.FastFlagPreview
         private const string Library = "voidrender";
 
         public const int TimePlace = 0;
+        public const int TimeCycle = 2;
 
         [LibraryImport(Library, EntryPoint = "vr_open", StringMarshalling = StringMarshalling.Utf8)]
         public static partial IntPtr Open(string path);
@@ -19,6 +20,9 @@ namespace Voidstrap.Integrations.FastFlagPreview
 
         [LibraryImport(Library, EntryPoint = "vr_set_camera")]
         public static partial int SetCamera(IntPtr scene, float eyeX, float eyeY, float eyeZ, float targetX, float targetY, float targetZ, float fieldOfView);
+
+        [LibraryImport(Library, EntryPoint = "vr_set_time_of_day")]
+        public static partial int SetTimeOfDay(IntPtr scene, float hour);
 
         [LibraryImport(Library, EntryPoint = "vr_set_time_mode")]
         public static partial int SetTimeMode(IntPtr scene, int mode, float speed);

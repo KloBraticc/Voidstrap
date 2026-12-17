@@ -230,8 +230,9 @@ namespace Voidstrap.Integrations.FastFlagPreview
             IntPtr scene = VoidRenderNative.Open(path);
             if (scene == IntPtr.Zero)
                 throw new InvalidOperationException("The preview place could not be opened: " + VoidRenderNative.LastError());
-            VoidRenderNative.SetTimeMode(scene, VoidRenderNative.TimePlace, 0);
-            VoidRenderNative.SetCamera(scene, 110f, 340f, 520f, -360f, 235f, 60f, 46f);
+            VoidRenderNative.SetTimeMode(scene, VoidRenderNative.TimeCycle, 0);
+            VoidRenderNative.SetTimeOfDay(scene, 9.5f);
+            VoidRenderNative.SetCamera(scene, -155f, 212f, -95f, -500f, 330f, 350f, 72f);
             App.Logger.WriteLine(LOG_IDENT, "The preview place is loaded");
             return _scene = scene;
         }
