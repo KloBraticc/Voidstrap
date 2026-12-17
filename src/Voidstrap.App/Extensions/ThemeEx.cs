@@ -31,6 +31,10 @@ public static class ThemeEx
         {
             return dialogTheme;
         }
+        if (OperatingSystem.IsMacOS() && Voidstrap.Platform.MacOS.MacOSAppearance.TryIsDarkMode(out bool dark))
+        {
+            return dark ? Theme.Dark : Theme.Light;
+        }
         if (!Voidstrap.Utility.Platform.SupportsRegistry)
         {
             return Theme.Dark;

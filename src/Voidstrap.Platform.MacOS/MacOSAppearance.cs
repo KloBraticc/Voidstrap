@@ -38,6 +38,33 @@ public static partial class MacOSAppearance
 		}
 	}
 
+	public static bool TryIsDarkMode(out bool dark)
+	{
+		dark = false;
+		if (!OperatingSystem.IsMacOS())
+			return false;
+		nint pool = objc_autoreleasePoolPush();
+		try
+		{
+			nint defaults = Send(objc_getClass("NSUserDefaults"), sel_registerName("standardUserDefaults"));
+			nint key = SendString(objc_getClass("NSString"), sel_registerName("stringWithUTF8String:"), "AppleInterfaceStyle");
+			if (defaults == 0 || key == 0)
+				return false;
+			nint style = SendObject(defaults, sel_registerName("stringForKey:"), key);
+			string? value = style == 0 ? null : Marshal.PtrToStringUTF8(Send(style, sel_registerName("UTF8String")));
+			dark = string.Equals(value, "Dark", StringComparison.OrdinalIgnoreCase);
+			return true;
+		}
+		catch
+		{
+			return false;
+		}
+		finally
+		{
+			objc_autoreleasePoolPop(pool);
+		}
+	}
+
 	private static byte ToByte(double value) => (byte)Math.Round(Math.Clamp(value, 0, 1) * 255);
 
 	[LibraryImport(ObjectiveC, StringMarshalling = StringMarshalling.Utf8)]
@@ -57,6 +84,9 @@ public static partial class MacOSAppearance
 
 	[LibraryImport(ObjectiveC, EntryPoint = "objc_msgSend")]
 	private static partial nint SendObject(nint receiver, nint selector, nint argument);
+
+	[LibraryImport(ObjectiveC, EntryPoint = "objc_msgSend", StringMarshalling = StringMarshalling.Utf8)]
+	private static partial nint SendString(nint receiver, nint selector, string argument);
 
 	[LibraryImport(ObjectiveC, EntryPoint = "objc_msgSend")]
 	private static partial void GetComponents(nint receiver, nint selector, out double red, out double green, out double blue, out double alpha);
