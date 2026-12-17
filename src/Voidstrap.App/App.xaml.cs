@@ -979,6 +979,7 @@ public partial class App : Application
         TryStartup("Focus style", DisableFocusVisuals);
         TryStartup("Portable popups", PortableDropdowns.Install);
         TryStartup("Tooltip placement", InstallPortableToolTipPlacement);
+        TryStartup("Card titles", Voidstrap.UI.CardTitleWeight.Install);
         TryStartup("Locale", Locale.Initialize);
         TryStartup("App control", Voidstrap.Utility.AppControl.Initialize);
         TryStartup("Icon font", Voidstrap.Utility.IconFontLoader.Install);
