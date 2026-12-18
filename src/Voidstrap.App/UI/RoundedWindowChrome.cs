@@ -407,11 +407,12 @@ public static class RoundedWindowChrome
                 top = centerArea.Top + (centerArea.Height - height) / 2.0;
             }
 
-            Rect area = onOwner
-                ? new Rect(owner!.Left, owner.Top, Math.Max(owner.ActualWidth, width), Math.Max(owner.ActualHeight, height))
-                : Voidstrap.Utility.ScreenMetrics.WorkArea;
-            left = Math.Max(area.Left, Math.Min(left, area.Right - width));
-            top = Math.Max(area.Top, Math.Min(top, area.Bottom - height));
+            if (!onOwner)
+            {
+                Rect area = Voidstrap.Utility.ScreenMetrics.WorkArea;
+                left = Math.Max(area.Left, Math.Min(left, area.Right - width));
+                top = Math.Max(area.Top, Math.Min(top, area.Bottom - height));
+            }
 
             window.Left = left;
             window.Top = top;
