@@ -595,12 +595,34 @@ internal static class LinuxWindowMode
     private static void ApplyMaximizeFallback(Window window, WindowModeState state, nint nativeWindow)
     {
         LinuxDisplayBounds workArea = LinuxDisplayMetrics.Refresh().WorkArea;
+        if (TryGetWindowCenter(nativeWindow, out int centerX, out int centerY)
+            && LinuxWindowInterop.TryGetMonitorWorkAreaAt(centerX, centerY, out int left, out int top, out int width, out int height)
+            && width > 0
+            && height > 0)
+        {
+            state.MaximizeFallback = true;
+            LinuxWindowInterop.TryRequestGeometry(nativeWindow, left, top, width, height);
+            LinuxTitleBar.RefreshMaximized(window, true);
+            RoundedWindowChrome.Refresh(window);
+            return;
+        }
         if (!workArea.IsUsable)
             return;
         state.MaximizeFallback = true;
         LinuxWindowInterop.TryRequestGeometry(nativeWindow, workArea.Left, workArea.Top, workArea.Width, workArea.Height);
         LinuxTitleBar.RefreshMaximized(window, true);
         RoundedWindowChrome.Refresh(window);
+    }
+
+    private static bool TryGetWindowCenter(nint nativeWindow, out int x, out int y)
+    {
+        x = 0;
+        y = 0;
+        if (!LinuxWindowInterop.TryGetWindowGeometry(nativeWindow, out int left, out int top, out int width, out int height) || width <= 0 || height <= 0)
+            return false;
+        x = left + width / 2;
+        y = top + height / 2;
+        return true;
     }
 
     private static void ApplyNormalGeometry(Window window, WindowModeState state, nint nativeWindow)
@@ -760,7 +782,11 @@ internal static class LinuxWindowMode
         window.WindowState = System.Windows.WindowState.Normal;
         if (state.NativeWindow != 0)
         {
-            LinuxWindowInterop.TryRequestGeometry(state.NativeWindow, bounds.Left, bounds.Top, bounds.Width, bounds.Height);
+            if (TryGetWindowCenter(state.NativeWindow, out int centerX, out int centerY)
+                && LinuxWindowInterop.TryGetMonitorBoundsAt(centerX, centerY, out int left, out int top, out int width, out int height))
+                LinuxWindowInterop.TryRequestGeometry(state.NativeWindow, left, top, width, height);
+            else
+                LinuxWindowInterop.TryRequestGeometry(state.NativeWindow, bounds.Left, bounds.Top, bounds.Width, bounds.Height);
         }
         else
         {

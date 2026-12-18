@@ -2293,14 +2293,23 @@ public static partial class LinuxWindowInterop
 		workTop = 0;
 		workWidth = 0;
 		workHeight = 0;
+		if (!TryGetMonitorBoundsAt(x, y, out int left, out int top, out int width, out int height))
+			return false;
+
+		ClipToWorkArea(left, top, width, height, out workLeft, out workTop, out workWidth, out workHeight);
+		return true;
+	}
+
+	public static bool TryGetMonitorBoundsAt(int x, int y, out int left, out int top, out int width, out int height)
+	{
+		left = 0;
+		top = 0;
+		width = 0;
+		height = 0;
 		nint display = Display;
 		if (display == 0)
 			return false;
 
-		int left = 0;
-		int top = 0;
-		int width = 0;
-		int height = 0;
 		nint monitors = 0;
 		try
 		{
@@ -2308,8 +2317,7 @@ public static partial class LinuxWindowInterop
 			if (monitors == 0 || count <= 0)
 				return false;
 
-			bool found = false;
-			for (int index = 0; index < count && !found; index++)
+			for (int index = 0; index < count; index++)
 			{
 				nint entry = monitors + index * MonitorInfoSize;
 				int monitorLeft = Marshal.ReadInt32(entry, 20);
@@ -2328,10 +2336,9 @@ public static partial class LinuxWindowInterop
 				top = monitorTop;
 				width = monitorWidth;
 				height = monitorHeight;
-				found = true;
+				return true;
 			}
-			if (!found)
-				return false;
+			return false;
 		}
 		catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
 		{
@@ -2342,9 +2349,6 @@ public static partial class LinuxWindowInterop
 			if (monitors != 0)
 				XRRFreeMonitors(monitors);
 		}
-
-		ClipToWorkArea(left, top, width, height, out workLeft, out workTop, out workWidth, out workHeight);
-		return true;
 	}
 
 	private static void ClipToWorkArea(int left, int top, int width, int height, out int workLeft, out int workTop, out int workWidth, out int workHeight)
