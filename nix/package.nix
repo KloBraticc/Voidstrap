@@ -83,7 +83,7 @@ buildDotnetModule (finalAttrs: {
   projectFile = "src/Voidstrap.Cross/Voidstrap.Cross.csproj";
   nugetDeps = ./deps.json;
 
-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
   dotnet-runtime = null;
   selfContainedBuild = true;
 

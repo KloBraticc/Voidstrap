@@ -83,7 +83,7 @@ curl -fsSL https://voidstrapp.pages.dev/install.sh | sh
 
 ## Building
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), version 10.0.403 or later.
+Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), version 11.0.100 or later.
 
 To build on Windows, run these commands.
 
