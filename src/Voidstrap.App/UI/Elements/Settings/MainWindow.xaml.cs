@@ -5535,7 +5535,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void PlaceBreadcrumb()
     {
         double afterNav = TopNavPanel.Margin.Left + TopNavPanel.ActualWidth + BreadcrumbGap;
-        double afterSidebar = RootGrid.Margin.Left + SidebarHost.ActualWidth + SidebarHost.Margin.Right + BreadcrumbGap;
+        double afterSidebar = RootGrid.Margin.Left + SidebarHost.ActualWidth + SidebarHost.Margin.Right;
         double left = Math.Max(afterNav, afterSidebar);
         BreadcrumbHost.Margin = new Thickness(left, 0, 0, 0);
         BreadcrumbHost.MaxWidth = Math.Max(0.0, ActualWidth - left - CaptionReserve);
