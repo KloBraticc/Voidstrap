@@ -445,7 +445,7 @@
         <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path x:Name="SidebarToggleIcon" Style="{StaticResource TopBarLineIcon}" Data="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2H5a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2z M9 3v18 M16 9l-3 3 3 3" /></Canvas></Viewbox>
       </Button>
       <Border Width="1" Height="18" Margin="7,0" VerticalAlignment="Center" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
-      <StackPanel x:Name="TopNavMovable" Orientation="Horizontal" Background="Transparent" MouseEnter="NavExpandZone_MouseEnter" MouseLeave="NavExpandZone_MouseLeave">
+      <StackPanel x:Name="TopNavMovable" Orientation="Horizontal" Background="Transparent">
         <Border x:Name="TopNavIcons" ClipToBounds="True" HorizontalAlignment="Left">
           <StackPanel x:Name="TopNavIconsContent" Orientation="Horizontal">
             <Button x:Name="PagesMenuButton" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Ui_Main_PalettePages}" AutomationProperties.Name="{resources:Loc Ui_Main_PalettePages}" Click="PagesMenuButton_Click">

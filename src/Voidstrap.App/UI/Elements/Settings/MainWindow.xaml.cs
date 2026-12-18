@@ -5586,7 +5586,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _breadcrumbDocked = docked;
         if (changed)
         {
-            _navExpanded = false;
+            _navExpanded = docked && App.Settings.Prop.TitleNavExpanded;
             ApplyNavIcons(animate);
         }
         Slide(_navShift, navTarget, ref _navTargetX, animate);
@@ -5666,59 +5666,17 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         target.BeginAnimation(property, new DoubleAnimation(value, TimeSpan.FromMilliseconds(300)) { EasingFunction = DockEase });
     }
 
-    private void NavExpandZone_MouseEnter(object sender, MouseEventArgs e)
+    private void PageBreadcrumb_ExpanderClicked(object? sender, EventArgs e)
     {
-        _navCollapseTimer?.Stop();
-        SetNavExpanded(true);
+        bool expanded = !_navExpanded;
+        SetNavExpanded(expanded);
+        App.Settings.Prop.TitleNavExpanded = expanded;
+        App.Settings.Save();
     }
-
-    private void NavExpandZone_MouseLeave(object sender, MouseEventArgs e) => QueueNavCollapse();
-
-    private DispatcherTimer? _navCollapseTimer;
-
-    private void QueueNavCollapse()
-    {
-        if (_navCollapseTimer == null)
-        {
-            _navCollapseTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(350) };
-            _navCollapseTimer.Tick += NavCollapseTimer_Tick;
-        }
-        _navCollapseTimer.Stop();
-        _navCollapseTimer.Start();
-    }
-
-    private void NavCollapseTimer_Tick(object? sender, EventArgs e)
-    {
-        _navCollapseTimer?.Stop();
-        CollapseNavIfLeft();
-    }
-
-    private void CollapseNavIfLeft()
-    {
-        if (!TopNavMovable.IsMouseOver && !PageBreadcrumb.IsExpanderMouseOver && !HomeTargetButton.IsMouseOver)
-            SetNavExpanded(false);
-    }
-
-    private void NavMenuPopup_Closed(object? sender, EventArgs e)
-    {
-        CollapseNavIfLeft();
-    }
-
-    private void PageBreadcrumb_ExpanderClicked(object? sender, EventArgs e) => SetNavExpanded(!_navExpanded);
-
-    private void PageBreadcrumb_ExpanderEntered(object? sender, EventArgs e)
-    {
-        _navCollapseTimer?.Stop();
-        SetNavExpanded(true);
-    }
-
-    private void PageBreadcrumb_ExpanderLeft(object? sender, EventArgs e) => QueueNavCollapse();
 
     private void SetNavExpanded(bool expanded)
     {
         if (!_breadcrumbDocked || expanded == _navExpanded)
-            return;
-        if (!expanded && (PagesMenuPopup.IsOpen || ModPagesMenuPopup.IsOpen))
             return;
         _navExpanded = expanded;
         ApplyNavIcons(true);
@@ -5835,11 +5793,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             SizeChanged += BreadcrumbAnchor_SizeChanged;
             TopRightPanel.SizeChanged += BreadcrumbAnchor_SizeChanged;
             BreadcrumbHost.SizeChanged += BreadcrumbHost_SizeChanged;
-            PagesMenuPopup.Closed += NavMenuPopup_Closed;
             PageBreadcrumb.ExpanderClicked += PageBreadcrumb_ExpanderClicked;
-            PageBreadcrumb.ExpanderEntered += PageBreadcrumb_ExpanderEntered;
-            PageBreadcrumb.ExpanderLeft += PageBreadcrumb_ExpanderLeft;
-            ModPagesMenuPopup.Closed += NavMenuPopup_Closed;
             HasSubPageDescriptor.AddValueChanged(PageBreadcrumb, PageBreadcrumb_HasSubPageChanged);
             PlaceBreadcrumb();
             Voidstrap.UI.LinuxUiPerformance.Duration("Settings window loaded work", loadedStarted);
@@ -7815,17 +7769,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             SizeChanged -= BreadcrumbAnchor_SizeChanged;
             TopRightPanel.SizeChanged -= BreadcrumbAnchor_SizeChanged;
             BreadcrumbHost.SizeChanged -= BreadcrumbHost_SizeChanged;
-            PagesMenuPopup.Closed -= NavMenuPopup_Closed;
             PageBreadcrumb.ExpanderClicked -= PageBreadcrumb_ExpanderClicked;
-            PageBreadcrumb.ExpanderEntered -= PageBreadcrumb_ExpanderEntered;
-            PageBreadcrumb.ExpanderLeft -= PageBreadcrumb_ExpanderLeft;
-            if (_navCollapseTimer != null)
-            {
-                _navCollapseTimer.Stop();
-                _navCollapseTimer.Tick -= NavCollapseTimer_Tick;
-                _navCollapseTimer = null;
-            }
-            ModPagesMenuPopup.Closed -= NavMenuPopup_Closed;
             HasSubPageDescriptor.RemoveValueChanged(PageBreadcrumb, PageBreadcrumb_HasSubPageChanged);
             EffectLayer?.Dispose();
             Voidstrap.Utility.AppNotifications.Changed -= OnAppNotificationsChanged;

@@ -55,7 +55,7 @@ public partial class MainWindow
     {
         TutorialHighlight.Visibility = Visibility.Collapsed;
         if (!ExpandsPageLinks(step) && _tutorialStep is { } previous && ExpandsPageLinks(previous))
-            SetNavExpanded(false);
+            SetNavExpanded(App.Settings.Prop.TitleNavExpanded);
         if (step is TutorialStep.Home or TutorialStep.Breadcrumb)
         {
             _tutorialBreadcrumbTransform ??= new TransformGroup { Children = { _tutorialHighlightOffset, PageHeaderShift } };
@@ -312,7 +312,7 @@ public partial class MainWindow
         if (_tutorialStep == TutorialStep.RobloxVersion)
             SetTutorialLaunchPicker(false);
         if (_tutorialStep is { } step && ExpandsPageLinks(step))
-            SetNavExpanded(false);
+            SetNavExpanded(App.Settings.Prop.TitleNavExpanded);
         _tutorialOfferPending = false;
         _tutorialTextRefreshQueued = false;
         _tutorialStep = null;
