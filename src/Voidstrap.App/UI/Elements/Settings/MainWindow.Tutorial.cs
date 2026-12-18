@@ -54,7 +54,7 @@ public partial class MainWindow
     private void ShowTutorialStep(TutorialStep step)
     {
         TutorialHighlight.Visibility = Visibility.Collapsed;
-        if (step != TutorialStep.PageLinks && _tutorialStep == TutorialStep.PageLinks)
+        if (!ExpandsPageLinks(step) && _tutorialStep is { } previous && ExpandsPageLinks(previous))
             SetNavExpanded(false);
         if (step is TutorialStep.Home or TutorialStep.Breadcrumb)
         {
@@ -198,13 +198,10 @@ public partial class MainWindow
 
     private void TutorialOverlay_LayoutUpdated(object? sender, EventArgs e)
     {
-        if (_tutorialStep == TutorialStep.PageLinks && RootFrame.Content is AdvancedGeneralPage)
-        {
-            if (_breadcrumbDocked && !_navExpanded)
-                SetNavExpanded(true);
-            if (TryPlacePageLinksHighlight())
-                return;
-        }
+        if (_tutorialStep is { } current && ExpandsPageLinks(current) && _breadcrumbDocked && !_navExpanded)
+            SetNavExpanded(true);
+        if (_tutorialStep == TutorialStep.PageLinks && RootFrame.Content is AdvancedGeneralPage && TryPlacePageLinksHighlight())
+            return;
         FrameworkElement? target = (_tutorialStep, RootFrame.Content) switch
         {
             (TutorialStep.Sidebar, HomePage) => SidebarHost,
@@ -225,6 +222,8 @@ public partial class MainWindow
         }
 
         Point origin = target.TranslatePoint(new Point(), LaunchTargetOverlay);
+        if (target.IsDescendantOf(TopNavMovable))
+            origin.X += _navTargetX - _navShift.X;
         if (ReferenceEquals(target, PageBreadcrumb))
             origin.X -= PageHeaderShift.X;
         double left = Math.Max(0, origin.X - 4);
@@ -242,6 +241,8 @@ public partial class MainWindow
         if (TutorialHighlight.Visibility != Visibility.Visible)
             TutorialHighlight.Visibility = Visibility.Visible;
     }
+
+    private static bool ExpandsPageLinks(TutorialStep step) => step is TutorialStep.Library or TutorialStep.Mods or TutorialStep.PageLinks;
 
     private bool TryPlacePageLinksHighlight()
     {
@@ -310,7 +311,7 @@ public partial class MainWindow
         LaunchTargetOverlay.LayoutUpdated -= TutorialOverlay_LayoutUpdated;
         if (_tutorialStep == TutorialStep.RobloxVersion)
             SetTutorialLaunchPicker(false);
-        if (_tutorialStep == TutorialStep.PageLinks)
+        if (_tutorialStep is { } step && ExpandsPageLinks(step))
             SetNavExpanded(false);
         _tutorialOfferPending = false;
         _tutorialTextRefreshQueued = false;
