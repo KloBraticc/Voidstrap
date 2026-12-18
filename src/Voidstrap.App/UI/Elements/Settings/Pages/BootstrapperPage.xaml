@@ -107,7 +107,7 @@
                         <ColumnDefinition Width="16" />
                         <ColumnDefinition Width="*" />
                       </Grid.ColumnDefinitions>
-                      <Image Height="16" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding ImageSource, Mode=OneWay, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+                      <Image Height="16" RenderOptions.BitmapScalingMode="Linear" Source="{Binding ImageSource, Mode=OneWay, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
                       <TextBlock Grid.Column="1" Margin="8,0,0,0" Text="{Binding Path=IconType, Converter={StaticResource EnumNameConverter}}" />
                     </Grid>
                   </DataTemplate>
@@ -149,7 +149,7 @@
                             <ColumnDefinition Width="Auto" />
                           </Grid.ColumnDefinitions>
                           <Border Width="40" Height="40" Margin="0,0,12,0" CornerRadius="6" ClipToBounds="True" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
-                            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" />
+                            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" />
                           </Border>
                           <StackPanel Grid.Column="1" VerticalAlignment="Center">
                             <TextBlock FontWeight="Medium" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
@@ -180,11 +180,11 @@
                           <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <Border Width="40" Height="40" CornerRadius="6" ClipToBounds="True" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
-                          <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" />
+                          <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" />
                         </Border>
                         <ui:SymbolIcon Grid.Column="1" Margin="8,0" Symbol="ArrowRight24" FontSize="14" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
                         <Border Grid.Column="2" Width="40" Height="40" Margin="0,0,12,0" CornerRadius="6" Background="{DynamicResource SubtleFillColorSecondaryBrush}" ToolTip="{resources:Loc Ui_Bootstrapper_CustomIconColumn}">
-                          <Image Width="32" Height="32" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding CustomIconPreview, TargetNullValue={x:Null}}" />
+                          <Image Width="32" Height="32" RenderOptions.BitmapScalingMode="Linear" Source="{Binding CustomIconPreview, TargetNullValue={x:Null}}" />
                         </Border>
                         <StackPanel Grid.Column="3" VerticalAlignment="Center">
                           <TextBlock FontWeight="Medium" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />

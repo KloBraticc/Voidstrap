@@ -91,7 +91,7 @@
                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
                           <Image Source="{Binding AvatarUrl}"
                                  util:DynamicRenderSystem.LinuxImageSource="{Binding AvatarUrl}"
-                                 Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
+                                 Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear">
                             <Image.Clip>
                               <EllipseGeometry Center="17,17" RadiusX="17" RadiusY="17" />
                             </Image.Clip>

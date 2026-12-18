@@ -18,7 +18,7 @@
                 </Border.Style>
                 <ui:SymbolIcon Symbol="PersonCircle24" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
               </Border>
-              <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding AvatarUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}"><Image.Clip><EllipseGeometry Center="10,10" RadiusX="10" RadiusY="10" /></Image.Clip></Image>
+              <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding AvatarUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}"><Image.Clip><EllipseGeometry Center="10,10" RadiusX="10" RadiusY="10" /></Image.Clip></Image>
             </Grid>
             <TextBlock Margin="6,0,0,0" Text="{Binding Username}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
           </DockPanel>
@@ -60,7 +60,7 @@
                 </Border.Style>
                 <ui:SymbolIcon Symbol="Person24" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
               </Border>
-              <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+              <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
             </Grid>
             <TextBlock Margin="6,0,0,0" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
           </DockPanel>

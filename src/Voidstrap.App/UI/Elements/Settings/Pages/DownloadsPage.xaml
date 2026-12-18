@@ -125,7 +125,7 @@
                                 </Image.Effect>
                             </Image>
                             <Image x:Name="PosterArt" Source="{Binding IconImage}" Stretch="Uniform" Width="96" Height="96" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Fant" />
-                            <Image Source="{Binding LogoImage}" Stretch="Uniform" MaxWidth="64" MaxHeight="64" Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality">
+                            <Image Source="{Binding LogoImage}" Stretch="Uniform" MaxWidth="64" MaxHeight="64" Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear">
                                 <Image.Effect>
                                     <DropShadowEffect BlurRadius="18" ShadowDepth="0" Opacity="0.7" RenderingBias="Performance" />
                                 </Image.Effect>
@@ -162,7 +162,7 @@
                 </DataTemplate.Triggers>
             </DataTemplate>
             <DataTemplate x:Key="HeroCardTemplate">
-                <Border x:Name="Card" Width="250" Height="150" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,14,0" CornerRadius="12" BorderThickness="2" BorderBrush="Transparent" Cursor="Hand" RenderTransformOrigin="0.5,0.5">
+                <Border x:Name="Card" Width="250" Height="150" RenderOptions.BitmapScalingMode="Linear" Margin="0,0,14,0" CornerRadius="12" BorderThickness="2" BorderBrush="Transparent" Cursor="Hand" RenderTransformOrigin="0.5,0.5">
                     <Border.RenderTransform>
                         <ScaleTransform x:Name="CardScale" ScaleX="1" ScaleY="1" />
                     </Border.RenderTransform>
@@ -170,7 +170,7 @@
                         <MouseBinding MouseAction="LeftClick" Command="{Binding SelectCommand}" />
                     </Border.InputBindings>
                     <Grid util:RoundedClip.Radius="12">
-                        <Image Source="{Binding IconImage}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <Image Source="{Binding IconImage}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
                         <Border CornerRadius="10">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -368,7 +368,7 @@
                                             <BlurEffect Radius="26" KernelType="Gaussian" RenderingBias="Performance" />
                                         </Image.Effect>
                                     </Image>
-                                    <Image Source="{Binding IconImage}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Image Source="{Binding IconImage}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" RenderOptions.BitmapScalingMode="Linear">
                                         <Image.Style>
                                             <Style TargetType="Image">
                                                 <Setter Property="Stretch" Value="Uniform" />
@@ -384,7 +384,7 @@
                                             </Style>
                                         </Image.Style>
                                     </Image>
-                                    <Image Source="{Binding LogoImage}" Stretch="Uniform" MaxHeight="64" Margin="0,0,0,18" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Image Source="{Binding LogoImage}" Stretch="Uniform" MaxHeight="64" Margin="0,0,0,18" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear">
                                         <Image.Effect>
                                             <DropShadowEffect BlurRadius="18" ShadowDepth="0" Opacity="0.7" RenderingBias="Performance" />
                                         </Image.Effect>
@@ -468,7 +468,7 @@
                                             <Image Width="20" Height="20" util:DynamicRenderSystem.LazyImageSource="https://raw.githubusercontent.com/KloBraticc/RiShade/main/Images/RiShde.png" />
                                         </Button>
                                         <Button Style="{StaticResource AddonChipStyle}" Click="Addon_Click" Tag="swifttunnel" ToolTip="SwiftTunnel" Visibility="{Binding ShowSwiftTunnel, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                            <Image Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Voidstrap;component/Resources/AppImages/ext-swifttunnel.png" />
+                                            <Image Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Voidstrap;component/Resources/AppImages/ext-swifttunnel.png" />
                                         </Button>
                                         <Button x:Name="RojoAddonButton" Style="{StaticResource AddonChipStyle}" Click="Addon_Click" ToolTip="{resources:Loc Ui_Pages_RojoOpenInExtensions}" Visibility="{Binding ShowStudioAddons, Converter={StaticResource BooleanToVisibilityConverter}}">
                                             <Image Width="20" Height="20" util:DynamicRenderSystem.LazyImageSource="https://github.com/rojo-rbx.png" />

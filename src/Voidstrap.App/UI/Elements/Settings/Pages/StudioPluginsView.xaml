@@ -26,7 +26,7 @@
                   </Style>
                 </ui:SymbolIcon.Style>
                 </ui:SymbolIcon>
-                <Image x:Name="RowPluginIcon" Stretch="Uniform" Margin="8" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding Icon}" />
+                <Image x:Name="RowPluginIcon" Stretch="Uniform" Margin="8" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding Icon}" />
               </Grid>
             </Border>
             <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
@@ -116,7 +116,7 @@
                   </Style>
                 </ui:SymbolIcon.Style>
               </ui:SymbolIcon>
-              <Image x:Name="DetailIcon" Stretch="Uniform" Margin="10" RenderOptions.BitmapScalingMode="HighQuality" />
+              <Image x:Name="DetailIcon" Stretch="Uniform" Margin="10" RenderOptions.BitmapScalingMode="Linear" />
             </Grid>
           </Border>
           <StackPanel Grid.Column="1" Margin="16,4,0,0" VerticalAlignment="Center">

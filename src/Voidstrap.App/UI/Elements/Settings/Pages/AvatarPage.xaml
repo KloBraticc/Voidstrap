@@ -29,7 +29,7 @@
           <StackPanel>
             <Grid Width="126" Height="126" util:RoundedClip.Radius="8">
               <Border Background="{DynamicResource ControlFillColorSecondaryBrush}" />
-              <Image Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+              <Image Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
               <ui:SymbolIcon Margin="0,6,6,0" HorizontalAlignment="Right" VerticalAlignment="Top" Symbol="CheckmarkCircle24" Filled="True" FontSize="20" Foreground="{DynamicResource SystemAccentColorPrimaryBrush}" Visibility="{Binding Worn, Converter={StaticResource BooleanToVisibilityConverter}}" />
               <ui:ProgressRing Width="20" Height="20" IsIndeterminate="True" Visibility="{Binding Busy, Converter={StaticResource BooleanToVisibilityConverter}}" />
             </Grid>
@@ -54,7 +54,7 @@
           </FrameworkElement.ContextMenu>
           <Grid Width="62" Height="62" util:RoundedClip.Radius="6">
             <Border Background="{DynamicResource ControlFillColorSecondaryBrush}" />
-            <Image Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+            <Image Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
             <ui:ProgressRing Width="16" Height="16" IsIndeterminate="True" Visibility="{Binding Busy, Converter={StaticResource BooleanToVisibilityConverter}}" />
           </Grid>
         </ui:Button>

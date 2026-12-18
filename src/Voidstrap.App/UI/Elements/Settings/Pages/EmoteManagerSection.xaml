@@ -32,12 +32,12 @@
                 <ColumnDefinition Width="1" />
                 <ColumnDefinition Width="*" />
               </Grid.ColumnDefinitions>
-              <Image x:Name="BeforeImage" Margin="18,36,18,14" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Opacity="0.85" />
+              <Image x:Name="BeforeImage" Margin="18,36,18,14" Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" Opacity="0.85" />
               <Border Margin="12,10,0,0" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="9" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
                 <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_ModGen_Original}" />
               </Border>
               <Border Grid.Column="1" Margin="0,14" Background="{DynamicResource SubtleFillColorSecondaryBrush}" />
-              <Image x:Name="AfterImage" Grid.Column="2" Margin="18,36,18,14" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Cursor="SizeAll" MouseLeftButtonDown="Preview_MouseDown" MouseMove="Preview_MouseMove" MouseLeftButtonUp="Preview_MouseUp" MouseWheel="Preview_MouseWheel" />
+              <Image x:Name="AfterImage" Grid.Column="2" Margin="18,36,18,14" Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" Cursor="SizeAll" MouseLeftButtonDown="Preview_MouseDown" MouseMove="Preview_MouseMove" MouseLeftButtonUp="Preview_MouseUp" MouseWheel="Preview_MouseWheel" />
               <Border Grid.Column="2" Margin="12,10,0,0" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="9" Background="{DynamicResource SystemAccentColorPrimaryBrush}" IsHitTestVisible="False">
                 <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" Text="{resources:Loc Ui_ModGen_YourMod}" />
               </Border>

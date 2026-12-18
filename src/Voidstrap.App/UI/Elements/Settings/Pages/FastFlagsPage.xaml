@@ -367,7 +367,7 @@
           <Grid Visibility="{Binding HasNvidiaGpu, Converter={StaticResource BooleanToVisibilityConverter}}">
             <Frame x:Name="NvidiaFrame" Margin="10" Source="NvidiaFastFlagsPage.xaml" NavigationUIVisibility="Hidden" JournalOwnership="OwnsJournal" Background="Transparent" PreviewMouseWheel="NvidiaFrame_PreviewMouseWheel" Navigated="NvidiaFrame_Navigated" Visibility="Collapsed" />
             <StackPanel x:Name="NvidiaWarning" Margin="24,32" MaxWidth="620" VerticalAlignment="Center">
-              <Image HorizontalAlignment="Center" Source="pack://application:,,,/Resources/MessageBox/Warning.png" RenderOptions.BitmapScalingMode="HighQuality" Width="96" />
+              <Image HorizontalAlignment="Center" Source="pack://application:,,,/Resources/MessageBox/Warning.png" RenderOptions.BitmapScalingMode="Linear" Width="96" />
               <TextBlock HorizontalAlignment="Center" Text="{resources:Loc Common_Warning}" FontSize="48" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
               <TextBlock HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Text="{resources:Loc Ui_FastFlags_NVIDIAFFlagsAreForAdvancedUsers}" FontSize="24" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
               <TextBlock HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="16,16,16,0" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_FastFlags_TheseSettingsChangeTheNVIDIADriver}" />

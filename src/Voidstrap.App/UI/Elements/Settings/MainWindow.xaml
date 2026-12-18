@@ -268,7 +268,7 @@
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
     <Grid Name="BackgroundLayer" RowSpan="3" ZIndex="-10" ClipToBounds="True">
-      <Image Name="BackgroundImage" Stretch="UniformToFill" Opacity="1" RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False" Visibility="Visible" />
+      <Image Name="BackgroundImage" Stretch="UniformToFill" Opacity="1" RenderOptions.BitmapScalingMode="Linear" IsHitTestVisible="False" Visibility="Visible" />
       <Border Name="BackgroundBlackOverlay" Background="#FF000000" Opacity="0" IsHitTestVisible="False" />
       <Border Name="GradientLayer" IsHitTestVisible="False">
         <Border.Background>
@@ -288,7 +288,7 @@
       </Border>
     </Grid>
     <Grid x:Name="ClientBackdropLayer" Grid.RowSpan="3" Panel.ZIndex="-9" IsHitTestVisible="False" ClipToBounds="True" Opacity="0" Visibility="Collapsed">
-      <Image x:Name="ClientBackdropImage" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5">
+      <Image x:Name="ClientBackdropImage" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" RenderTransformOrigin="0.5,0.5">
         <Image.RenderTransform>
           <TransformGroup>
             <ScaleTransform ScaleX="1.08" ScaleY="1.08" />
@@ -315,7 +315,7 @@
       </Border>
     </Grid>
     <Grid x:Name="GameBackdropLayer" Grid.RowSpan="3" Panel.ZIndex="-9" IsHitTestVisible="False" ClipToBounds="True" Opacity="0" Visibility="Collapsed">
-      <Image x:Name="GameBackdropImage" Stretch="UniformToFill" VerticalAlignment="Top" RenderOptions.BitmapScalingMode="HighQuality">
+      <Image x:Name="GameBackdropImage" Stretch="UniformToFill" VerticalAlignment="Top" RenderOptions.BitmapScalingMode="Linear">
         <Image.OpacityMask>
           <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
             <GradientStop Offset="0" Color="#2E000000" />
@@ -333,7 +333,7 @@
           <SolidColorBrush Color="{DynamicResource WindowBackgroundColorPrimary}" />
         </Border.Background>
       </Border>
-      <Image Name="IntroContent" Width="120" Height="120" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{StaticResource AppIconImage}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality">
+      <Image Name="IntroContent" Width="120" Height="120" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{StaticResource AppIconImage}" Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear">
         <Image.Effect>
           <DropShadowEffect BlurRadius="28" ShadowDepth="6" Direction="270" Color="#FF000000" Opacity="0.8" />
         </Image.Effect>
@@ -468,7 +468,7 @@
         <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}" StrokeThickness="0.75" StrokeLineJoin="Round" Data="M13 2.00423C14.5977 2.00423 15.9037 3.25315 15.994 4.82327L15.999 4.999L18.25 5C19.1172 5 19.837 5.63072 19.9758 6.45858L19.9942 6.60663L20 6.75018L19.9991 10.5012L18.0015 10.5013C17.2579 10.5013 16.6353 11.0445 16.5215 11.7403L16.5062 11.8725L16.5015 12.0013C16.5015 12.7449 17.0446 13.3675 17.7405 13.4813L17.8727 13.4965L18.0014 13.5013L19.9991 13.5012L20 17.2526C20 18.1708 19.2929 18.9238 18.3934 18.9968L18.2499 19.0026L15.999 19.002L15.9949 19.1747C15.9106 20.6305 14.7881 21.8078 13.3567 21.9774L13.1763 21.9933L13 21.9984C11.4023 21.9984 10.0963 20.7495 10.0051 19.1779L10 19.002L7.75 19.0026C6.88283 19.0026 6.16298 18.3719 6.02417 17.5443L6.0058 17.3963L6 17.2528L5.999 15.001L5.836 14.9962C4.38017 14.9119 3.20285 13.7894 3.03326 12.3581L3.01736 12.1776L3.01227 12.0013C3.01227 10.4036 4.26119 9.09765 5.83593 9.0064L5.999 9.001L6 6.75C6 5.88283 6.63072 5.16298 7.45831 5.02418L7.60631 5.0058L7.74981 5L9.999 4.999L10.0051 4.82796C10.0894 3.37214 11.2119 2.19482 12.6432 2.02523L12.8237 2.00933L13 2.00423ZM13 3.50423C12.2203 3.50423 11.5795 4.09912 11.5069 4.86039L11.5 5.00497L11.4985 6.49904L7.75 6.5C7.63165 6.5 7.53251 6.58223 7.5066 6.69279L7.5 6.75018L7.49909 10.5012L6.01227 10.5013C5.18384 10.5013 4.51227 11.1729 4.51227 12.0013C4.51227 12.781 5.10716 13.4218 5.86775 13.4944L6.01219 13.5013L7.49909 13.5012L7.5 17.2526C7.5 17.371 7.58223 17.4701 7.69261 17.496L7.7499 17.5026L11.4985 17.5021L11.5 18.9984C11.5 19.8268 12.1716 20.4984 13 20.4984C13.7797 20.4984 14.4204 19.9035 14.4931 19.1434L14.5 18.9991L14.4985 17.5021L18.25 17.5026C18.3683 17.5026 18.4675 17.4204 18.4934 17.3101L18.5 17.2528L18.499 15L17.9762 15.0009L17.7968 14.9944C16.2855 14.8922 15.0927 13.6769 15.0068 12.1532L15.0019 11.976L15.0084 11.7967C15.1105 10.2854 16.3258 9.09259 17.827 9.00631L18.0014 9.00131L18.499 9.001L18.5 6.75C18.5 6.65532 18.4474 6.57294 18.3697 6.5305L18.3072 6.5066L18.2498 6.5L14.4985 6.49904L14.5 5.00423C14.5 4.17581 13.8284 3.50423 13 3.50423Z" /></Canvas></Viewbox>
       </Button>
       <Button x:Name="LinuxRuntimeTitleButton" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Menu_Sober_Title}" AutomationProperties.Name="{resources:Loc Menu_Sober_Title}" Visibility="{x:Static appUi:PlatformFeatureVisibility.LinuxIntegration}" Click="LinuxRuntimeTitleButton_Click">
-        <Image x:Name="LinuxRuntimeTitleIcon" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" Stretch="Uniform" Source="pack://application:,,,/Resources/SoberIcon.png" />
+        <Image x:Name="LinuxRuntimeTitleIcon" Width="16" Height="16" RenderOptions.BitmapScalingMode="Linear" Stretch="Uniform" Source="pack://application:,,,/Resources/SoberIcon.png" />
       </Button>
     </StackPanel>
     <vscontrols:AnimatedPopup x:Name="ModPagesMenuPopup" PlacementTarget="{Binding ElementName=ModPagesMenuButton}" Placement="Bottom" LightDismiss="True" AllowsTransparency="True" HorizontalOffset="-8" VerticalOffset="-4" Closed="OverlayPopup_Closed">
@@ -575,10 +575,10 @@
                   </ControlTemplate>
                 </ContextMenu.Template>
                 <MenuItem x:Name="HomeTargetRoblox" Header="Roblox" Tag="Active" Style="{StaticResource TopBarMenuItemStyle}" Click="HomeTargetRoblox_Click">
-                  <MenuItem.Icon><Image Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/RobloxPlayerIcon.png" /></MenuItem.Icon>
+                  <MenuItem.Icon><Image Width="16" Height="16" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/RobloxPlayerIcon.png" /></MenuItem.Icon>
                 </MenuItem>
                 <MenuItem x:Name="HomeTargetStudio" Header="{resources:Loc Common_Studio}" Style="{StaticResource TopBarMenuItemStyle}" Click="HomeTargetStudio_Click">
-                  <MenuItem.Icon><Image Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/RobloxStudioIcon.png" /></MenuItem.Icon>
+                  <MenuItem.Icon><Image Width="16" Height="16" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/RobloxStudioIcon.png" /></MenuItem.Icon>
                 </MenuItem>
               </ContextMenu>
             </ui:DropDownTitleButton.DropDownMenu>
@@ -648,7 +648,7 @@
                             <ColumnDefinition Width="*" />
                           </Grid.ColumnDefinitions>
                           <ui:SymbolIcon x:Name="ItemIcon" Grid.Column="0" Width="18" Margin="0,0,14,0" HorizontalAlignment="Center" VerticalAlignment="Center" Filled="{TemplateBinding IconFilled}" FontSize="{TemplateBinding IconSize}" Foreground="{TemplateBinding IconForeground}" Symbol="{TemplateBinding Icon}" />
-                          <Image x:Name="ItemImage" Grid.Column="0" Width="18" Margin="0,0,14,0" RenderOptions.BitmapScalingMode="HighQuality" Source="{TemplateBinding Image}" />
+                          <Image x:Name="ItemImage" Grid.Column="0" Width="18" Margin="0,0,14,0" RenderOptions.BitmapScalingMode="Linear" Source="{TemplateBinding Image}" />
                           <Grid x:Name="ItemBadge" Grid.Column="0" Width="18" Height="18" Margin="0,0,14,0" VerticalAlignment="Center" Visibility="Collapsed" IsHitTestVisible="False">
                             <Grid Width="10" Height="10" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-1,-1">
                               <ui:SymbolIcon Symbol="Flag28" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" Filled="{Binding Filled, ElementName=ItemIcon}" Foreground="{TemplateBinding IconForeground}" />
@@ -926,7 +926,7 @@
                 </Border>
                   <Grid Width="24" Height="24">
                     <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
-                    <Image x:Name="AccountButtonAvatar" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
+                    <Image x:Name="AccountButtonAvatar" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear">
                       <Image.Clip><EllipseGeometry Center="12,12" RadiusX="12" RadiusY="12" /></Image.Clip>
                     </Image>
                   </Grid>

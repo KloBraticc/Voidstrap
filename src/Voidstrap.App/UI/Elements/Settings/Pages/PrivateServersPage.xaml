@@ -121,7 +121,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
-              <Image Grid.Column="0" Width="18" Height="18" Margin="0,0,14,0" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" />
+              <Image Grid.Column="0" Width="18" Height="18" Margin="0,0,14,0" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" />
               <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextTrimming="CharacterEllipsis" Text="{Binding Name}" ToolTip="{Binding Name}">
                 <FrameworkElement.Style>
                   <Style TargetType="{x:Type TextBlock}">
@@ -158,7 +158,7 @@
       </Grid.RowDefinitions>
       <Grid Height="168" Margin="0,2,16,12">
         <Border CornerRadius="8" Background="{DynamicResource SubtleFillColorSecondaryBrush}" util:RoundedClip.Radius="8">
-          <Image Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding SelectedGame.BannerUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+          <Image Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding SelectedGame.BannerUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
         </Border>
         <Border CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
           <Border.Background>
@@ -175,7 +175,7 @@
           </Grid.ColumnDefinitions>
           <Border Width="76" Height="76" CornerRadius="10" BorderThickness="2" BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
             <Border util:RoundedClip.Radius="8">
-              <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding SelectedGame.IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+              <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding SelectedGame.IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
             </Border>
           </Border>
           <StackPanel Grid.Column="1" Margin="14,0,0,2" VerticalAlignment="Bottom">

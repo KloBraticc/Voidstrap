@@ -125,7 +125,7 @@
                 <ItemsControl.ItemTemplate>
                   <DataTemplate>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" UseLayoutRounding="True" SnapsToDevicePixels="True">
-                      <Image Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality">
+                      <Image Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear">
                         <Image.Source>
                           <MultiBinding Converter="{StaticResource ThemeSwatchConverter}">
                             <Binding />
@@ -188,7 +188,7 @@
                 <DataTemplate>
                   <StackPanel Orientation="Horizontal">
                     <Border Width="22" Height="15" Margin="0,0,10,0" VerticalAlignment="Center" CornerRadius="2" SnapsToDevicePixels="True" Visibility="{Binding Path=., Converter={StaticResource LanguageFlagVisibilityConverter}}">
-                      <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding Path=., Converter={StaticResource LanguageFlagConverter}}" />
+                      <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" Source="{Binding Path=., Converter={StaticResource LanguageFlagConverter}}" />
                     </Border>
                     <StackPanel VerticalAlignment="Center">
                       <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
@@ -448,7 +448,7 @@
                                   </Style>
                                 </ui:SymbolIcon.Style>
                               </ui:SymbolIcon>
-                              <Image Source="{Binding PreviewImage}" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality">
+                              <Image Source="{Binding PreviewImage}" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear">
                                 <Image.Style>
                                   <Style TargetType="Image">
                                     <Setter Property="Visibility" Value="Collapsed" />
@@ -531,7 +531,7 @@
                                     </Style>
                                   </ui:SymbolIcon.Style>
                                 </ui:SymbolIcon>
-                                <Image Source="{Binding PreviewImage}" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality">
+                                <Image Source="{Binding PreviewImage}" Width="20" Height="20" Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear">
                                   <Image.Style>
                                     <Style TargetType="Image">
                                       <Setter Property="Visibility" Value="Collapsed" />
@@ -595,7 +595,7 @@
               <controls:OptionControl Header="{resources:Loc Ui_Appearance_AppIcon}">
                 <StackPanel Orientation="Horizontal">
                   <Border Width="36" Height="36" Margin="0,0,10,0" CornerRadius="6" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                    <Image Width="28" Height="28" Source="{Binding AppIconPreview}" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <Image Width="28" Height="28" Source="{Binding AppIconPreview}" RenderOptions.BitmapScalingMode="Linear" />
                   </Border>
                   <ui:Button Content="{resources:Loc Ui_Appearance_ChooseImage}" Icon="ImageAdd24" Command="{Binding ChooseAppIconCommand}" />
                   <ui:Button Margin="8,0,0,0" Content="{resources:Loc Common_Reset}" Icon="ArrowReset24" Appearance="Secondary" Visibility="{Binding ResetAppIconVisibility}" Command="{Binding ResetAppIconCommand}" />
@@ -634,7 +634,7 @@
                       <ColumnDefinition Width="16" />
                       <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image Height="16" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding ImageSource, Mode=OneWay, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+                    <Image Height="16" RenderOptions.BitmapScalingMode="Linear" Source="{Binding ImageSource, Mode=OneWay, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
                     <TextBlock Grid.Column="1" Margin="8,0,0,0" Text="{Binding Path=IconType, Converter={StaticResource EnumNameConverter}}" />
                   </Grid>
                 </DataTemplate>
@@ -662,7 +662,7 @@
                           </Style.Triggers>
                         </Style>
                       </ui:Button.Style>
-                      <Image Width="40" Height="40" Source="{Binding Image}" RenderOptions.BitmapScalingMode="HighQuality" />
+                      <Image Width="40" Height="40" Source="{Binding Image}" RenderOptions.BitmapScalingMode="Linear" />
                     </ui:Button>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
@@ -682,7 +682,7 @@
                       <ColumnDefinition Width="16" />
                       <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image Height="16" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding ImageSource, Mode=OneWay, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
+                    <Image Height="16" RenderOptions.BitmapScalingMode="Linear" Source="{Binding ImageSource, Mode=OneWay, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
                     <TextBlock Grid.Column="1" Margin="8,0,0,0" Text="{Binding Path=IconType, Converter={StaticResource EnumNameConverter}}" />
                   </Grid>
                 </DataTemplate>

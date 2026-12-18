@@ -42,12 +42,12 @@
                   <ColumnDefinition Width="1" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Image x:Name="BeforeImage" Margin="18,34,18,14" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Opacity="0.85" />
+                <Image x:Name="BeforeImage" Margin="18,34,18,14" Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" Opacity="0.85" />
                 <Border Margin="12,10,0,0" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="9" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
                   <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_ModGen_Original}" />
                 </Border>
                 <Border Grid.Column="1" Margin="0,14" Background="{DynamicResource SubtleFillColorSecondaryBrush}" />
-                <Image x:Name="AfterImage" Grid.Column="2" Margin="18,34,18,14" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                <Image x:Name="AfterImage" Grid.Column="2" Margin="18,34,18,14" Stretch="Uniform" RenderOptions.BitmapScalingMode="Linear" />
                 <Border Grid.Column="2" Margin="12,10,0,0" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="9" Background="{DynamicResource SystemAccentColorPrimaryBrush}">
                   <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" Text="{resources:Loc Ui_ModGen_YourMod}" />
                 </Border>
@@ -60,7 +60,7 @@
                     <ColumnDefinition Width="*" />
                   </Grid.ColumnDefinitions>
                   <TextBlock Margin="14,0,12,0" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_ModGen_IconFont}" />
-                  <Image x:Name="FontPreviewImage" Grid.Column="1" Margin="0,10,14,10" Stretch="Uniform" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality" />
+                  <Image x:Name="FontPreviewImage" Grid.Column="1" Margin="0,10,14,10" Stretch="Uniform" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="Linear" />
                 </Grid>
               </Border>
             </Grid>

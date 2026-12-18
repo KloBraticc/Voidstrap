@@ -17,7 +17,7 @@
             <Grid>
               <ui:SymbolIcon Symbol="Link24" FontSize="22" Foreground="White" Visibility="{Binding FallbackVisibility, Mode=OneTime}" />
               <Path Width="24" Height="24" Stretch="Uniform" Fill="White" Data="{Binding Glyph, Mode=OneTime}" />
-              <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, Mode=OneTime}" />
+              <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, Mode=OneTime}" />
             </Grid>
           </Border>
           <TextBlock Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="13" FontWeight="Medium"

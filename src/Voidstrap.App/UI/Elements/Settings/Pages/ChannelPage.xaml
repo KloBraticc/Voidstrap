@@ -7,7 +7,7 @@
       <TabItem>
         <TabItem.Header>
           <StackPanel Orientation="Horizontal">
-            <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Voidstrap.png" />
+            <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Voidstrap.png" />
             <TextBlock Text="{resources:Loc Enums_Theme_Voidstrap}" />
           </StackPanel>
         </TabItem.Header>
@@ -162,7 +162,7 @@
       <TabItem x:Name="GameSettingsTab" Visibility="{x:Static platform:PlatformFeatureVisibility.NotLinux}">
         <TabItem.Header>
           <StackPanel Orientation="Horizontal">
-            <Border Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" SnapsToDevicePixels="True" RenderOptions.BitmapScalingMode="HighQuality">
+            <Border Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" SnapsToDevicePixels="True" RenderOptions.BitmapScalingMode="Linear">
               <Border.Background>
                 <ImageBrush ImageSource="pack://application:,,,/Resources/RobloxPlayerIcon.png" />
               </Border.Background>
@@ -299,7 +299,7 @@
                       </Style.Triggers>
                     </Style>
                   </FrameworkElement.Style>
-                  <Image Grid.Column="0" Width="24" Height="24" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/MessageBox/Warning.png" />
+                  <Image Grid.Column="0" Width="24" Height="24" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/MessageBox/Warning.png" />
                   <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Menu_Deployment_Channel_OutOfDate}" />
                 </StackPanel>
               </Grid>

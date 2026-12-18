@@ -70,7 +70,7 @@
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
           <Border Width="44" Height="44" VerticalAlignment="Center" CornerRadius="6" SnapsToDevicePixels="True">
-            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
+            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear">
               <Image.Source>
                 <PriorityBinding>
                   <Binding Path="ListIconImage" />

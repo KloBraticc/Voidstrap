@@ -54,7 +54,7 @@
         </Grid.RowDefinitions>
         <Border CornerRadius="10" Background="{DynamicResource ControlFillColorDefaultBrush}" Clip="{Binding TileClip, RelativeSource={RelativeSource AncestorType=UserControl}}">
           <Grid>
-            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding ThumbnailUrl}" />
+            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding ThumbnailUrl}" />
             <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8" CornerRadius="6" Padding="8,4" Background="#CC101010" ToolTip="{Binding PriceTooltip}" Visibility="{Binding PriceVisibility}">
               <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Path Width="12" Height="13" Stretch="Uniform" VerticalAlignment="Center" Fill="{StaticResource RobuxGoldBrush}" Data="{StaticResource RobuxGoldGeometry}" Visibility="{Binding RobuxIconVisibility}" />

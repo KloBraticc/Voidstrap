@@ -13,7 +13,7 @@
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <Border Grid.Column="0" Style="{StaticResource RowIcon}">
-              <Image Stretch="Uniform" Margin="8" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding Icon}" />
+              <Image Stretch="Uniform" Margin="8" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding Icon}" />
             </Border>
             <StackPanel Grid.Column="1" Margin="16,0,16,0" VerticalAlignment="Center">
               <TextBlock Style="{StaticResource RowTitle}" Text="{Binding Name}" />
@@ -95,7 +95,7 @@
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
           <Border Grid.Column="0" Width="96" Height="96" CornerRadius="14" ClipToBounds="True" Background="{DynamicResource ControlFillColorDefaultBrush}">
-            <Image x:Name="DetailIcon" Stretch="Uniform" Margin="10" RenderOptions.BitmapScalingMode="HighQuality" />
+            <Image x:Name="DetailIcon" Stretch="Uniform" Margin="10" RenderOptions.BitmapScalingMode="Linear" />
           </Border>
           <StackPanel Grid.Column="1" Margin="16,4,0,0" VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal">

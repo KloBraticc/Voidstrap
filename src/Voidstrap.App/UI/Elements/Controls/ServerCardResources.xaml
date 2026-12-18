@@ -20,7 +20,7 @@
                   <Grid Width="50" Height="50" Margin="6,4">
                     <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
                     <Border CornerRadius="25" ClipToBounds="True">
-                      <Image Width="50" Height="50" util:DynamicRenderSystem.LazyImageSource="{Binding Url, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality">
+                      <Image Width="50" Height="50" util:DynamicRenderSystem.LazyImageSource="{Binding Url, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear">
                         <Image.Clip>
                           <EllipseGeometry Center="25,25" RadiusX="25" RadiusY="25" />
                         </Image.Clip>

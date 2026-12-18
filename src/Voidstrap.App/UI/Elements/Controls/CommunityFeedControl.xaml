@@ -17,7 +17,7 @@
         <StackPanel Grid.Row="1" Margin="0,12,0,0" Orientation="Horizontal">
           <Border Width="34" Height="34" CornerRadius="4" Background="{DynamicResource ControlFillColorSecondaryBrush}">
             <Grid util:RoundedClip.Radius="4">
-              <Image Source="{Binding Review.AvatarUrl, TargetNullValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding Review.AvatarUrl}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+              <Image Source="{Binding Review.AvatarUrl, TargetNullValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding Review.AvatarUrl}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
             </Grid>
           </Border>
           <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
@@ -33,10 +33,10 @@
     </DataTemplate>
     <DataTemplate x:Key="GameShot">
       <Grid util:RoundedClip.Radius="4" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-        <Image Source="{Binding Game.ThumbnailUrl, TargetNullValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding Game.ThumbnailUrl}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+        <Image Source="{Binding Game.ThumbnailUrl, TargetNullValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding Game.ThumbnailUrl}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
         <Border Width="44" Height="44" Margin="10" HorizontalAlignment="Left" VerticalAlignment="Bottom" CornerRadius="8" BorderThickness="2" BorderBrush="#40FFFFFF">
           <Grid util:RoundedClip.Radius="6">
-            <Image Source="{Binding Game.IconUrl, TargetNullValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding Game.IconUrl}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+            <Image Source="{Binding Game.IconUrl, TargetNullValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding Game.IconUrl}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
           </Grid>
         </Border>
       </Grid>

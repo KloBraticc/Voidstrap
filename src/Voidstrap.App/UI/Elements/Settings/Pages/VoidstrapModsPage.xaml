@@ -56,7 +56,7 @@
             <Border Style="{StaticResource RowIcon}" Width="96" Height="96" VerticalAlignment="Top">
               <Grid>
                 <ui:SymbolIcon x:Name="DetailIconFallback" Symbol="PuzzlePiece24" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                <Image x:Name="DetailIcon" Stretch="Uniform" Margin="12" RenderOptions.BitmapScalingMode="HighQuality" />
+                <Image x:Name="DetailIcon" Stretch="Uniform" Margin="12" RenderOptions.BitmapScalingMode="Linear" />
               </Grid>
             </Border>
             <StackPanel Grid.Column="1" Margin="16,0,16,0">

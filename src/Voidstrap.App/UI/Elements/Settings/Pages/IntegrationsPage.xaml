@@ -113,14 +113,14 @@
                   </Grid.ColumnDefinitions>
                   <Grid Grid.Column="0" Width="60" Height="60" VerticalAlignment="Top" Margin="0,0,12,0">
                     <Border x:Name="RpcLargeImageHost" CornerRadius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                      <Image x:Name="RpcLargeImage" Stretch="UniformToFill" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality">
+                      <Image x:Name="RpcLargeImage" Stretch="UniformToFill" Visibility="Collapsed" RenderOptions.BitmapScalingMode="Linear">
                         <Image.Clip>
                           <RectangleGeometry Rect="0,0,60,60" RadiusX="8" RadiusY="8" />
                         </Image.Clip>
                       </Image>
                     </Border>
                     <Border x:Name="RpcSmallImageHost" Width="22" Height="22" CornerRadius="11" Background="{DynamicResource ControlFillColorSecondaryBrush}" BorderBrush="{DynamicResource ControlFillColorDefaultBrush}" BorderThickness="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-4,-4" Visibility="Collapsed">
-                      <Image x:Name="RpcSmallImage" Stretch="UniformToFill" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality">
+                      <Image x:Name="RpcSmallImage" Stretch="UniformToFill" Visibility="Collapsed" RenderOptions.BitmapScalingMode="Linear">
                         <Image.Clip>
                           <EllipseGeometry Center="9,9" RadiusX="9" RadiusY="9" />
                         </Image.Clip>
@@ -224,7 +224,7 @@
       <TabItem x:Name="SoberTabItem" Visibility="{x:Static platform:PlatformFeatureVisibility.LinuxIntegration}">
         <TabItem.Header>
           <StackPanel Orientation="Horizontal">
-            <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/SoberIcon.png" />
+            <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/SoberIcon.png" />
             <TextBlock Text="{resources:Loc Menu_Sober_Title}" VerticalAlignment="Center" />
           </StackPanel>
         </TabItem.Header>
@@ -253,7 +253,7 @@
             <TabItem>
               <TabItem.Header>
                 <StackPanel Orientation="Horizontal">
-                  <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/SoberIcon.png" />
+                  <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/SoberIcon.png" />
                   <TextBlock Text="{resources:Loc Menu_Sober_Title}" VerticalAlignment="Center" />
                 </StackPanel>
               </TabItem.Header>
@@ -327,7 +327,7 @@
             <TabItem>
               <TabItem.Header>
                 <StackPanel Orientation="Horizontal">
-                  <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/VinegarIcon.png" />
+                  <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/VinegarIcon.png" />
                   <TextBlock Text="Vinegar" VerticalAlignment="Center" />
                 </StackPanel>
               </TabItem.Header>
@@ -389,7 +389,7 @@
       <TabItem x:Name="MocktailTabItem" Visibility="{x:Static platform:PlatformFeatureVisibility.LinuxIntegration}">
         <TabItem.Header>
           <StackPanel Orientation="Horizontal">
-            <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/MocktailIcon.png" />
+            <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/MocktailIcon.png" />
             <TextBlock Text="{resources:Loc Menu_Mocktail_Title}" VerticalAlignment="Center" />
           </StackPanel>
         </TabItem.Header>
@@ -544,7 +544,7 @@
       <TabItem x:Name="RosemaryTabItem" Visibility="{x:Static platform:PlatformFeatureVisibility.LinuxIntegration}">
         <TabItem.Header>
           <StackPanel Orientation="Horizontal">
-            <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/RosemaryIcon.png" />
+            <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/RosemaryIcon.png" />
             <TextBlock Text="{resources:Loc Menu_Rosemary_Title}" VerticalAlignment="Center" />
           </StackPanel>
         </TabItem.Header>

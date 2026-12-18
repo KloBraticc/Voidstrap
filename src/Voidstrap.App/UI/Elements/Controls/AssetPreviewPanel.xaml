@@ -10,7 +10,7 @@
     <Border Name="ContentHost" Grid.Row="1" CornerRadius="6" ClipToBounds="True" Focusable="True" Background="#FF26262B" MouseLeftButtonDown="Host_MouseDown" MouseLeftButtonUp="Host_MouseUp" MouseRightButtonDown="Host_MouseDown" MouseRightButtonUp="Host_MouseUp" MouseMove="Host_MouseMove" MouseWheel="Host_MouseWheel">
       <Grid>
         <TextBlock Name="Placeholder" Text="{resources:Loc Ui_Misc2_SelectAnAssetToPreviewIt}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-        <Image Name="ImageView" Visibility="Collapsed" Stretch="Uniform" Margin="10" RenderOptions.BitmapScalingMode="HighQuality" />
+        <Image Name="ImageView" Visibility="Collapsed" Stretch="Uniform" Margin="10" RenderOptions.BitmapScalingMode="Linear" />
         <Viewport3D Name="Viewport" Visibility="Collapsed">
           <Viewport3D.Camera>
             <PerspectiveCamera x:Name="Camera" Position="0,0,16" LookDirection="0,0,-1" UpDirection="0,1,0" FieldOfView="45" />

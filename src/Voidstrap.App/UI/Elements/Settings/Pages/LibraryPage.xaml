@@ -353,7 +353,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
-              <Image Grid.Column="0" Width="18" Height="18" Margin="0,0,14,0" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" />
+              <Image Grid.Column="0" Width="18" Height="18" Margin="0,0,14,0" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" />
               <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="14" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextTrimming="CharacterEllipsis" Text="{Binding Name}" ToolTip="{Binding Name}">
                 <FrameworkElement.Style>
                   <Style TargetType="{x:Type TextBlock}">
@@ -421,7 +421,7 @@
                 <ColumnDefinition Width="*" />
               </Grid.ColumnDefinitions>
               <Border Width="56" Height="56" CornerRadius="8" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding AddPreviewIconUrl}" />
+                <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding AddPreviewIconUrl}" />
               </Border>
               <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="40" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding AddPreviewName}" />
             </Grid>
@@ -605,7 +605,7 @@
               </Grid.ColumnDefinitions>
               <StackPanel>
                 <Grid Height="330" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                  <Image util:DynamicRenderSystem.LazyImageSource="{Binding SelectedMedia, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+                  <Image util:DynamicRenderSystem.LazyImageSource="{Binding SelectedMedia, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
                   <controls:GameVideoView x:Name="GameVideo" VideoPath="{Binding GameVideoPath}" Visibility="{Binding GameVideoVisibility}" />
                   <Border Width="48" Height="48" CornerRadius="24" Background="#73000000" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="{Binding IsVideoLoading, Converter={StaticResource BoolToVis}}">
                     <ui:ProgressRing Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center" IsIndeterminate="True" Foreground="{DynamicResource SystemAccentBrush}" />
@@ -855,7 +855,7 @@
                             <Border CornerRadius="8" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}" Height="{Binding ActualWidth, RelativeSource={RelativeSource Self}}">
                               <Grid>
                                 <ui:SymbolIcon Symbol="TicketDiagonal24" FontSize="34" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                                <Image util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+                                <Image util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
                               </Grid>
                             </Border>
                           </Grid>
@@ -1007,7 +1007,7 @@
     <TabItem x:Name="GamesTab">
       <TabItem.Header>
         <StackPanel Orientation="Horizontal">
-          <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/RobloxPlayerIcon.png" />
+          <Image Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/RobloxPlayerIcon.png" />
           <TextBlock VerticalAlignment="Center" Text="{resources:Loc Ui_Session_Games}" />
         </StackPanel>
       </TabItem.Header>
