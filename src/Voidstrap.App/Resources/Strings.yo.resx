@@ -9410,7 +9410,7 @@ Fi sori ẹrọ SteamVR bayi?</value>
     <value>System Power ati ayo didn</value>
   </data>
   <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
-    <value>Yipada profaili agbara Linux si iṣẹ lakoko ti Mocktail nṣiṣẹ, mu pada profaili atilẹba rẹ ni ijade, mu XP0X ṣiṣẹ, ati gbe CPU ati I/O ni ayo.</value>
+    <value>Yipada profaili agbara Linux si iṣẹ lakoko ti Mocktail nṣiṣẹ, mu pada profaili atilẹba rẹ ni ijade, mu GameMode ṣiṣẹ, ati gbe CPU ati I/O ni ayo.</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
     <value>GPU Shader Cache ati Igbega Awakọ</value>
@@ -9462,19 +9462,19 @@ Fi sori ẹrọ SteamVR bayi?</value>
 Mu folda ti o yatọ ki o tun gbiyanju lẹẹkansi.</value>
   </data>
   <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
-    <value>Fifi XP0X sori ẹrọ</value>
+    <value>Fifi Mocktail sori ẹrọ</value>
   </data>
   <data name="Installer.Linux.InstallingSober" xml:space="preserve">
-    <value>Fifi XP0X sori ẹrọ</value>
+    <value>Fifi Sober sori ẹrọ</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
-    <value>XP0X ko le fi sii</value>
+    <value>Mocktail ko le fi sii</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
     <value>Mocktail ko le fi sii: {0}</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
-    <value>XP0X ko le fi sii</value>
+    <value>Rosemary ko le fi sii</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
     <value>Rosemary ko le fi sii: {0}</value>
@@ -9504,46 +9504,46 @@ Mu folda ti o yatọ ki o tun gbiyanju lẹẹkansi.</value>
     <value>gbaa lati ayelujara</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>Ṣiṣayẹwo fun XP0X...</value>
+    <value>Ṣiṣayẹwo fun Sober...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
-    <value>Ṣiṣayẹwo fun XP0X...</value>
+    <value>Ṣiṣayẹwo fun Roblox...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
     <value>Fifi Sober sori ẹrọ, eyi le gba iṣẹju diẹ...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
-    <value>XP0X ko le fi sii</value>
+    <value>Sober ko le fi sii</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
-    <value>XP1X ko ti fi sii sibẹsibẹ. Ṣe igbasilẹ ni bayi fi sori ẹrọ XP2X ati lẹhinna XP0X</value>
+    <value>Sober ko ti fi sii sibẹsibẹ. Ṣe igbasilẹ ni bayi fi sori ẹrọ Sober ati lẹhinna Roblox</value>
   </data>
   <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
     <value>Roblox {0} ti ṣe igbasilẹ ati setan lati ṣere</value>
   </data>
   <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
-    <value>Roblox ko ti ṣe igbasilẹ inu XP1X sibẹsibẹ. O ṣe igbasilẹ lori ifilọlẹ akọkọ rẹ, tabi ṣe igbasilẹ ni bayi</value>
+    <value>Roblox ko ti ṣe igbasilẹ inu Sober sibẹsibẹ. O ṣe igbasilẹ lori ifilọlẹ akọkọ rẹ, tabi ṣe igbasilẹ ni bayi</value>
   </data>
   <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
-    <value>Ṣii XP1X lati ṣe igbasilẹ XP0X</value>
+    <value>Ṣii Sober lati ṣe igbasilẹ Roblox</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
-    <value>Roblox ko pari gbigba lati ayelujara. Pari iṣeto ni window XP1X, lẹhinna gbiyanju lẹẹkansi</value>
+    <value>Roblox ko pari gbigba lati ayelujara. Pari iṣeto ni window Sober, lẹhinna gbiyanju lẹẹkansi</value>
   </data>
   <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
     <value>Sober ko ṣee wa-ri: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
-    <value>Yọ XP1X kuro ati gbogbo data rẹ bi? XP0X yoo nilo lati ṣe igbasilẹ lẹẹkansii.</value>
+    <value>Yọ Sober kuro ati gbogbo data rẹ bi? Roblox yoo nilo lati ṣe igbasilẹ lẹẹkansii.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>yiyọ XP0X kuro...</value>
+    <value>yiyọ Sober kuro...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
-    <value>XP0X ti yọkuro.</value>
+    <value>Sober ti yọkuro.</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
-    <value>XP0X ko le yọkuro</value>
+    <value>Sober ko le yọkuro</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
     <value>Yipada si Ipo Ojú-iṣẹ lati ṣafikun Roblox ati Voidstrap si ile-ikawe Steam rẹ, Steam ni lati tii fun iṣẹju kan lakoko ti ile-ikawe rẹ ti ni imudojuiwọn.</value>
@@ -9555,7 +9555,7 @@ Mu folda ti o yatọ ki o tun gbiyanju lẹẹkansi.</value>
     <value>Wiwọle wiwọle ti šetan. Tẹ ni kia kia nikan ni iyipada awọn bọtini so pọ nigba ti Roblox wa ni idojukọ.</value>
   </data>
   <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
-    <value>Mu XP0X ṣiṣẹ ni Eto Eto, Aṣiri &amp; Aabo, Wiwọle. Pada si ibi ki o mu Snap Tap ṣiṣẹ lẹhin fifun ni wiwọle.</value>
+    <value>Mu Voidstrap ṣiṣẹ ni Eto Eto, Aṣiri &amp; Aabo, Wiwọle. Pada si ibi ki o mu Snap Tap ṣiṣẹ lẹhin fifun ni wiwọle.</value>
   </data>
   <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
     <value>{0}. Fifun wiwọle ni ẹẹkan ki Snap Tap le gba lori keyboard nigba ti Roblox wa ni idojukọ.</value>
@@ -9624,7 +9624,7 @@ Mu folda ti o yatọ ki o tun gbiyanju lẹẹkansi.</value>
     <value>Idahun idahun fun afọwọṣe ronu. Linear = aworan agbaye taara, Exponential = kongẹ diẹ sii ni awọn iyara kekere.</value>
   </data>
   <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
-    <value>Ipo XP0X</value>
+    <value>Ipo SOCD</value>
   </data>
   <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
     <value>Bawo ni awọn bọtini idakeji (W+S, A+D) yanju nigbati o waye ni nigbakannaa.</value>
@@ -9705,10 +9705,10 @@ Mu folda ti o yatọ ki o tun gbiyanju lẹẹkansi.</value>
     <value>Nṣiṣẹ...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>XP1X XP0X</value>
+    <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>XP0X XP1X</value>
+    <value>NVIDIA FFlags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Iwontunwonsi, Niyanju</value>
@@ -9720,7 +9720,7 @@ Mu folda ti o yatọ ki o tun gbiyanju lẹẹkansi.</value>
     <value>Didara</value>
   </data>
   <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
-    <value>XP0X aiyipada</value>
+    <value>Roblox aiyipada</value>
   </data>
   <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
     <value>Farasin</value>

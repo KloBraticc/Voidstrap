@@ -9462,10 +9462,10 @@ Sakinisha SteamVR sasa?</value>
 Chagua folda tofauti na ujaribu tena.</value>
   </data>
   <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
-    <value>Inasakinisha XP0X</value>
+    <value>Inasakinisha Mocktail</value>
   </data>
   <data name="Installer.Linux.InstallingSober" xml:space="preserve">
-    <value>Inasakinisha XP0X</value>
+    <value>Inasakinisha Sober</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
     <value>Mocktail haikuweza kusakinishwa</value>
@@ -9504,10 +9504,10 @@ Chagua folda tofauti na ujaribu tena.</value>
     <value>Imepakuliwa</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>Inatafuta XP0X...</value>
+    <value>Inatafuta Sober...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
-    <value>Inatafuta XP0X...</value>
+    <value>Inatafuta Roblox...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
     <value>Inasakinisha Sober, hii inaweza kuchukua dakika chache...</value>
@@ -9516,7 +9516,7 @@ Chagua folda tofauti na ujaribu tena.</value>
     <value>Sober haikuweza kusakinishwa</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
-    <value>XP1X haijasakinishwa bado. Pakua sasa inasakinisha Sober na kisha Roblox</value>
+    <value>Sober haijasakinishwa bado. Pakua sasa inasakinisha Sober na kisha Roblox</value>
   </data>
   <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
     <value>Roblox {0} imepakuliwa na iko tayari kucheza</value>
@@ -9534,7 +9534,7 @@ Chagua folda tofauti na ujaribu tena.</value>
     <value>Sober haikuweza kutambuliwa: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
-    <value>Ungependa kuondoa XP1X na data yake yote? Roblox itahitaji kupakuliwa tena.</value>
+    <value>Ungependa kuondoa Sober na data yake yote? Roblox itahitaji kupakuliwa tena.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
     <value>Inaondoa Sober...</value>
@@ -9624,7 +9624,7 @@ Chagua folda tofauti na ujaribu tena.</value>
     <value>Mkondo wa kujibu kwa harakati za analogi. Linear = ramani ya moja kwa moja, Exponential = sahihi zaidi kwa kasi ya chini.</value>
   </data>
   <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
-    <value>Njia ya XP0X</value>
+    <value>Njia ya SOCD</value>
   </data>
   <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
     <value>Jinsi vitufe vilivyo kinyume (W+S, A+D) hutatua zikishikiliwa kwa wakati mmoja.</value>
@@ -9705,10 +9705,10 @@ Chagua folda tofauti na ujaribu tena.</value>
     <value>Inachakata...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox XP0X</value>
+    <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA XP1X</value>
+    <value>NVIDIA FFlags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Imesawazishwa, Inapendekezwa</value>
@@ -9720,7 +9720,7 @@ Chagua folda tofauti na ujaribu tena.</value>
     <value>Ubora</value>
   </data>
   <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
-    <value>XP0X chaguomsingi</value>
+    <value>Roblox chaguomsingi</value>
   </data>
   <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
     <value>Imefichwa</value>

@@ -9222,7 +9222,7 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
     <value>گرافڪس پس منظر</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>OpenGL ڏانھن سوئچ ڪريو جيڪڏھن توھان جو GPU ڪم ڪندڙ وولڪن ڊرائيور نه آھي.</value>
+    <value>OpenGL ڏانھن سوئچ ڪريو جيڪڏھن توھان جي GPU ۾ ڪم ڪندڙ Vulkan ڊرائيور نه آھي.</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>فريم جي شرح جي حد</value>

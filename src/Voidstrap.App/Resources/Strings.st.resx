@@ -9462,10 +9462,10 @@ Kenya SteamVR hona joale?</value>
 Khetha sephutheli se seng 'me u leke hape.</value>
   </data>
   <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
-    <value>E kenya XP0X</value>
+    <value>E kenya Mocktail</value>
   </data>
   <data name="Installer.Linux.InstallingSober" xml:space="preserve">
-    <value>E kenya XP0X</value>
+    <value>E kenya Sober</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
     <value>Mocktail ha e khone ho kengoa</value>
@@ -9534,7 +9534,7 @@ Khetha sephutheli se seng 'me u leke hape.</value>
     <value>Sober ha e ea fumanoa: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
-    <value>Tlosa XP1X le lintlha tsohle tsa eona? Roblox e tla hloka ho khoasolloa hape.</value>
+    <value>Tlosa Sober le lintlha tsohle tsa eona? Roblox e tla hloka ho khoasolloa hape.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
     <value>E tlosa Sober...</value>
@@ -9624,7 +9624,7 @@ Khetha sephutheli se seng 'me u leke hape.</value>
     <value>Sekhahla sa karabo bakeng sa motsamao oa analoge. Linear = 'mapa o tobileng, Exponential = e nepahetseng haholoanyane ka lebelo le tlase.</value>
   </data>
   <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
-    <value>Mokhoa oa XP0X</value>
+    <value>Mokhoa oa SOCD</value>
   </data>
   <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
     <value>Linotlolo tse fapaneng (W+S, A+D) li rarolla joang ha li tšoaroa ka nako e le 'ngoe.</value>
@@ -9705,10 +9705,10 @@ Khetha sephutheli se seng 'me u leke hape.</value>
     <value>E ntse e sebetsa...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox XP0X</value>
+    <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>XP0X XP1X</value>
+    <value>NVIDIA FFlags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>E leka-lekaneng, E khothalelitsoe</value>

@@ -9207,7 +9207,7 @@ Voidstrap ಪ್ರತಿ ಫೈಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸು�
     <value>ಥೀಮ್</value>
   </data>
   <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
-    <value>ಕಲರ್ ಸ್ಕೀಮ್ ರೋಬ್ಲಾಕ್ಸ್ ಮಾಕ್‌ಟೈಲ್ ಒಳಗೆ ಬಳಸುತ್ತದೆ.</value>
+    <value>Roblox, Mocktail ಒಳಗೆ ಬಳಸುವ ಕಲರ್ ಸ್ಕೀಮ್.</value>
   </data>
   <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
     <value>ಸಿಸ್ಟಮ್ ಕೀರಿಂಗ್ ಬಳಸಿ</value>
@@ -9222,7 +9222,7 @@ Voidstrap ಪ್ರತಿ ಫೈಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸು�
     <value>ಗ್ರಾಫಿಕ್ಸ್ ಬ್ಯಾಕೆಂಡ್</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>ನಿಮ್ಮ GPU ಕೆಲಸ ಮಾಡುವ ವಲ್ಕನ್ ಡ್ರೈವರ್ ಅನ್ನು ಹೊಂದಿಲ್ಲದಿದ್ದರೆ OpenGL ಗೆ ಬದಲಿಸಿ.</value>
+    <value>ನಿಮ್ಮ GPU ಕೆಲಸ ಮಾಡುವ Vulkan ಡ್ರೈವರ್ ಅನ್ನು ಹೊಂದಿಲ್ಲದಿದ್ದರೆ OpenGL ಗೆ ಬದಲಿಸಿ.</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>ಫ್ರೇಮ್ ದರ ಮಿತಿ</value>

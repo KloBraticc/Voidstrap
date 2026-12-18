@@ -9411,7 +9411,7 @@ Wụnye SteamVR ugbu a?</value>
     <value>Ike Sistemu na nkwalite izizi</value>
   </data>
   <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
-    <value>Na-atụgharị profaịlụ ike Linux ka ọ rụọ ọrụ ka Mocktail na-agba ọsọ, weghachi profaịlụ izizi gị na ọpụpụ, na-enyere GameMode aka, wee bulie XP3X na I/O mkpa.</value>
+    <value>Na-atụgharị profaịlụ ike Linux ka ọ rụọ ọrụ ka Mocktail na-agba ọsọ, weghachi profaịlụ izizi gị na ọpụpụ, na-enyere GameMode aka, wee bulie CPU na I/O mkpa.</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
     <value>GPU Shader Cache na nkwalite ọkwọ ụgbọ ala</value>
@@ -9429,7 +9429,7 @@ Wụnye SteamVR ugbu a?</value>
     <value>Oge na ngosi Voidstrap Linux</value>
   </data>
   <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
-    <value>Nhọrọ iwu prefix dị ka mangohud ma ọ bụ gamemoderun etinyere n'ihu XP1X mgbe mmalite.</value>
+    <value>Nhọrọ iwu prefix dị ka mangohud ma ọ bụ gamemoderun etinyere n'ihu Mocktail mgbe mmalite.</value>
   </data>
   <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
     <value>Ìhè</value>
@@ -9515,22 +9515,22 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
     <value>Enweghị ike ịwụnye Sober</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
-    <value>Awụnyebeghị Sober. Budata ugbu a wụnye XP2X wee wụnye Roblox</value>
+    <value>Awụnyebeghị Sober. Budata ugbu a wụnye Sober wee wụnye Roblox</value>
   </data>
   <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
-    <value>Ebudatala XP1X {0} ma dị njikere igwu egwu</value>
+    <value>Ebudatala Roblox {0} ma dị njikere igwu egwu</value>
   </data>
   <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
-    <value>Ebudatabeghị Roblox n'ime XP1X. Ọ na-ebudata na mbido mbụ gị, ma ọ bụ budata ya ugbu a</value>
+    <value>Ebudatabeghị Roblox n'ime Sober. Ọ na-ebudata na mbido mbụ gị, ma ọ bụ budata ya ugbu a</value>
   </data>
   <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
-    <value>Na-emepe XP1X iji budata Roblox</value>
+    <value>Na-emepe Sober iji budata Roblox</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
-    <value>Roblox emechabeghị nbudata. Mechaa nhazi ahụ na windo XP1X, wee nwaa ọzọ</value>
+    <value>Roblox emechabeghị nbudata. Mechaa nhazi ahụ na windo Sober, wee nwaa ọzọ</value>
   </data>
   <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
-    <value>Enweghị ike ịchọta XP1X: {0}</value>
+    <value>Enweghị ike ịchọta Sober: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
     <value>Wepu Sober na data ya niile? Roblox ga-achọ ka ebudata ọzọ.</value>
@@ -9554,7 +9554,7 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
     <value>Ịnweta nnweta adịla njikere. Snap Kpatụ na-agbanwe naanị igodo jikọtara ọnụ ka Roblox lekwasịrị anya.</value>
   </data>
   <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
-    <value>Kwado XP0X na Ntọala Sistemu, Nzuzo &amp; Nchekwa, Ịnweta. Laghachi ebe a wee mee ka Snap Tap nwee ike inye ohere.</value>
+    <value>Kwado Voidstrap na Ntọala Sistemu, Nzuzo &amp; Nchekwa, Ịnweta. Laghachi ebe a wee mee ka Snap Tap nwee ike inye ohere.</value>
   </data>
   <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
     <value>{0}. Nye ohere ịnweta otu ugboro ka Snap Tap wee weghara ahụigodo ka Roblox lekwasịrị anya.</value>
@@ -9578,7 +9578,7 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
     <value>Ntọala emulation nke njikwa</value>
   </data>
   <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
-    <value>Dochie ndenye ahụigodo WASD site na iji mkpịrịsị Xbox 360 ma ọ bụ XP0X analog. Igodo na òké ndị ọzọ emetụtaghị ya. Sistemu na-apụ na-akpaghị aka mgbe Roblox elekwasịghị anya.</value>
+    <value>Dochie ndenye ahụigodo WASD site na iji mkpịrịsị Xbox 360 ma ọ bụ DualShock 4 analog. Igodo na òké ndị ọzọ emetụtaghị ya. Sistemu na-apụ na-akpaghị aka mgbe Roblox elekwasịghị anya.</value>
   </data>
   <data name="DoubleMovement.Enable.Title" xml:space="preserve">
     <value>Kwado mmegharị ugboro abụọ</value>
@@ -9704,10 +9704,10 @@ Họrọ folda dị iche wee nwaa ọzọ.</value>
     <value>Na-ahazi...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox XP0X</value>
+    <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>NVIDIA XP1X</value>
+    <value>NVIDIA FFlags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Kwesịrị ekwesị, akwadoro</value>

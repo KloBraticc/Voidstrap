@@ -1650,7 +1650,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকে Voids
     <value>{0} ({1}গুলি)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>রোবলক্স ভিএনজি</value>
+    <value>Roblox VNG</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>ভিয়েতনাম প্লেয়ার ক্লায়েন্ট. সাইন ইন করা আপনার অ্যাকাউন্টকে স্থানান্তরিত করে এবং বিশ্বব্যাপী অ্যাপ অ্যাক্সেস সরিয়ে দেয়।</value>
@@ -9221,7 +9221,7 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
     <value>গ্রাফিক্স ব্যাকএন্ড</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>আপনার জিপিইউতে কোনো কার্যকরী ভলকান ড্রাইভার না থাকলে OpenGL-এ স্যুইচ করুন।</value>
+    <value>আপনার জিপিইউতে কোনো কার্যকরী Vulkan ড্রাইভার না থাকলে OpenGL-এ স্যুইচ করুন।</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>ফ্রেম হার সীমা</value>
@@ -9712,7 +9712,7 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
     <value>রোবলক্স এফফ্ল্যাগস</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>এনভিডিয়া এফফ্ল্যাগস</value>
+    <value>NVIDIA FFlags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>ভারসাম্যপূর্ণ, প্রস্তাবিত</value>

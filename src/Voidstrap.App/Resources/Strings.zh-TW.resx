@@ -9527,7 +9527,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>圖形後端</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>如果您的 GPU 沒有可用的 Vulkan 驅動程序，請切換到 O​​penGL。</value>
+    <value>如果您的 GPU 沒有可用的 Vulkan 驅動程式，請切換到 OpenGL。</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>幀率限制</value>
@@ -9816,7 +9816,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>已下載</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>檢查是否清醒...</value>
+    <value>正在檢查 Sober...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
     <value>正在檢查 Roblox...</value>
@@ -9849,13 +9849,13 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>刪除 Sober 及其所有資料？ Roblox 需要重新下載。</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>除去清醒...</value>
+    <value>正在移除 Sober...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
-    <value>清醒已被刪除。</value>
+    <value>Sober 已移除。</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
-    <value>清醒無法刪除</value>
+    <value>無法移除 Sober</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
     <value>切換到桌面模式將 Roblox 和 Voidstrap 新增到您的 Steam 庫中，Steam 在其庫更新時必須關閉一會兒。</value>

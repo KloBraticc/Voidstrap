@@ -1650,7 +1650,7 @@ Roblox ће се инсталирати када га покренете са Vo
     <value>{0} ({1}с)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>Роблок ВНГ</value>
+    <value>Roblox VNG</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>Клијент Вијетнамског играча. Пријављивање мигрира ваш налог и уклања глобални приступ апликацији.</value>
@@ -4917,7 +4917,7 @@ Roblox биће преузето када га покренете Voidstrap пр
     <value>Екстензије за претрагу</value>
   </data>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
-    <value>КСПХ0Кс Средства</value>
+    <value>Voidstrap Средства</value>
   </data>
   <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
     <value>Назад на екстензије</value>
@@ -9207,7 +9207,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Тема</value>
   </data>
   <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
-    <value>Шема боја коју Роблок користи унутар Моцктаил-а.</value>
+    <value>Шема боја коју Roblox користи унутар Mocktail-а.</value>
   </data>
   <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
     <value>Користите системски привезак за кључеве</value>
@@ -9222,7 +9222,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Грапхицс бацкенд</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>Пребаците се на ОпенГЛ ако ваш ГПУ нема радни Вулкан драјвер.</value>
+    <value>Пребаците се на OpenGL ако ваш ГПУ нема исправан Vulkan драјвер.</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>Ограничење брзине кадрова</value>
@@ -9405,37 +9405,37 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Неограничено</value>
   </data>
   <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
-    <value>КСПХ0Кс Мотор високих перформанси (нулти губитак квалитета)</value>
+    <value>Voidstrap Мотор високих перформанси (нулти губитак квалитета)</value>
   </data>
   <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
     <value>Омогући Хигх Перформанце Енгине</value>
   </data>
   <data name="Menu.Mocktail.HighPerformance.Description" xml:space="preserve">
-    <value>Користи више снаге КСПХ1Кс, хост КСПХ2Кс, КСПХ0Кс и кеш диска схадера да елиминише застоје и максимизира брзину кадрова без губитка визуелног квалитета.</value>
+    <value>Користи више снаге CPU, хост RAM, VRAM и кеш диска схадера да елиминише застоје и максимизира брзину кадрова без губитка визуелног квалитета.</value>
   </data>
   <data name="Menu.Mocktail.HighPerformancePower.Title" xml:space="preserve">
     <value>Снага система и повећање приоритета</value>
   </data>
   <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
-    <value>Пребацује КСПХ2Кс профил напајања на перформансе док КСПХ1Кс ради, враћа ваш оригинални профил при изласку, омогућава КСПХ0Кс и подиже приоритет КСПХ3Кс и КСПХ4Кс.</value>
+    <value>Пребацује Linux профил напајања на перформансе док Mocktail ради, враћа ваш оригинални профил при изласку, омогућава GameMode и подиже приоритет CPU и I/O.</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
-    <value>КСПХ0Кс Схадер Цацхе и Дривер Боост</value>
+    <value>GPU Схадер Цацхе и Дривер Боост</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceDriver.Description" xml:space="preserve">
-    <value>Одржава трајни КСПХ4Кс кеш схадер-а и омогућава КСПХ1Кс оптимизације са нитима, КСПХ5Кс КСПХ2Кс графичку цевоводну библиотеку и КСПХ3Кс КСПХ0Кс слање нити.</value>
+    <value>Одржава трајни 2 GB кеш схадер-а и омогућава NVIDIA оптимизације са нитима, AMD RADV графичку цевоводну библиотеку и Mesa Vulkan слање нити.</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceLatency.Title" xml:space="preserve">
     <value>Пејсинг оквира ниске латенције</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceLatency.Description" xml:space="preserve">
-    <value>Користи троструко баферовање поштанског сандучета без застоја КСПХ1Кс и ограничава чекање унапред рендерованог оквира за КСПХ0Кс на 1 оквир.</value>
+    <value>Користи троструко баферовање поштанског сандучета без застоја VSync и ограничава чекање унапред рендерованог оквира за NVIDIA на 1 оквир.</value>
   </data>
   <data name="Menu.Mocktail.Group.LinuxSession" xml:space="preserve">
-    <value>КСПХ0Кс КСПХ1Кс Сесија и приказ</value>
+    <value>Voidstrap Linux Сесија и приказ</value>
   </data>
   <data name="Menu.Mocktail.Launcher.Description" xml:space="preserve">
-    <value>Опциони префикс команде као што је КСПХ2Кс или КСПХ0Кс постављен испред КСПХ1Кс приликом покретања.</value>
+    <value>Опциони префикс команде као што је mangohud или gamemoderun постављен испред Mocktail приликом покретања.</value>
   </data>
   <data name="Menu.Mocktail.Sharpness.Light" xml:space="preserve">
     <value>Светлост</value>
@@ -9450,13 +9450,13 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Максимум</value>
   </data>
   <data name="Menu.Mocktail.Choice.DevicePc" xml:space="preserve">
-    <value>ПЦ (КСПХ0Кс)</value>
+    <value>ПЦ (Windows 11)</value>
   </data>
   <data name="Menu.Mocktail.Choice.DeviceMobile" xml:space="preserve">
-    <value>Мобилни (КСПХ0Кс)</value>
+    <value>Мобилни (Pixel 7)</value>
   </data>
   <data name="Menu.Mocktail.Choice.DeviceConsole" xml:space="preserve">
-    <value>Конзола (КСПХ0Кс)</value>
+    <value>Конзола (PS5)</value>
   </data>
   <data name="Menu.Mocktail.Choice.Immediate" xml:space="preserve">
     <value>Одмах</value>
@@ -9469,25 +9469,25 @@ Voidstrap блокира програме, друге фасцикле и ваш
 Изаберите другу фасциклу и покушајте поново.</value>
   </data>
   <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
-    <value>Инсталирање КСПХ0Кс</value>
+    <value>Инсталирање Mocktail</value>
   </data>
   <data name="Installer.Linux.InstallingSober" xml:space="preserve">
-    <value>Инсталирање КСПХ0Кс</value>
+    <value>Инсталирање Sober</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
-    <value>Није могуће инсталирати КСПХ0Кс</value>
+    <value>Није могуће инсталирати Mocktail</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
-    <value>Моцктаил није могао да се инсталира: {0}</value>
+    <value>Mocktail није могао да се инсталира: {0}</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
-    <value>Није могуће инсталирати КСПХ0Кс</value>
+    <value>Није могуће инсталирати Rosemary</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
-    <value>Рузмарин није могао да се инсталира: {0}</value>
+    <value>Rosemary није могао да се инсталира: {0}</value>
   </data>
   <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
-    <value>Собер није могао да се инсталира: {0}</value>
+    <value>Sober није могао да се инсталира: {0}</value>
   </data>
   <data name="Menu.Sober.Action.Install" xml:space="preserve">
     <value>Инсталирај</value>
@@ -9511,58 +9511,58 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Преузето</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>Проверавам трезвеног...</value>
+    <value>Проверавам Sober...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
     <value>Проверавам Роблок...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
-    <value>Инсталирање КСПХ0Кс може потрајати неколико минута...</value>
+    <value>Инсталирање Sober може потрајати неколико минута...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
-    <value>Није могуће инсталирати КСПХ0Кс</value>
+    <value>Није могуће инсталирати Sober</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
-    <value>КСПХ1Кс још увек није инсталиран. Преузимање сада инсталира КСПХ2Кс, а затим КСПХ0Кс</value>
+    <value>Sober још увек није инсталиран. Преузимање сада инсталира Sober, а затим Roblox</value>
   </data>
   <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
     <value>Роблок {0} је преузет и спреман за игру</value>
   </data>
   <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
-    <value>КСПХ0Кс још није преузет унутар КСПХ1Кс. It downloads on your first launch, or download it now</value>
+    <value>Roblox још није преузет унутар Sober. It downloads on your first launch, or download it now</value>
   </data>
   <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
-    <value>Отварање КСПХ1Кс за преузимање КСПХ0Кс</value>
+    <value>Отварање Sober за преузимање Roblox</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
-    <value>КСПХ0Кс није завршио преузимање. Finish the setup in the Sober window, then try again</value>
+    <value>Roblox није завршио преузимање. Finish the setup in the Sober window, then try again</value>
   </data>
   <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
-    <value>Није било могуће открити трезан: {0}</value>
+    <value>Није било могуће открити Sober: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
-    <value>Уклонити КСПХ1Кс и све његове податке? КСПХ0Кс ће морати поново да се преузме.</value>
+    <value>Уклонити Sober и све његове податке? Roblox ће морати поново да се преузме.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>Уклањање трезвеног...</value>
+    <value>Уклањање Sober...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
-    <value>Собер је уклоњен.</value>
+    <value>Sober је уклоњен.</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
-    <value>Није могуће уклонити КСПХ0Кс</value>
+    <value>Није могуће уклонити Sober</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
     <value>Пребаците се на режим радне површине да бисте додали Роблок и Воидстрап у вашу Стеам библиотеку, Стеам мора да се затвори на тренутак док се његова библиотека ажурира.</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.DesktopDescription" xml:space="preserve">
-    <value>Додаје КСПХ3Кс и КСПХ1Кс вашој КСПХ4Кс библиотеци са уметничким делима, тако да се отварају из режима игре на КСПХ2Кс и КСПХ0Кс.</value>
+    <value>Додаје Roblox и Voidstrap вашој Steam библиотеци са уметничким делима, тако да се отварају из режима игре на SteamOS и Steam Deck.</value>
   </data>
   <data name="Ui.Integrations.SnapTapAccess.MacGranted" xml:space="preserve">
-    <value>Приступ приступачности је спреман. Снап Тап мења само упарене тастере док је КСПХ0Кс фокусиран.</value>
+    <value>Приступ приступачности је спреман. Снап Тап мења само упарене тастере док је Roblox фокусиран.</value>
   </data>
   <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
-    <value>Омогућите КСПХ0Кс у Системским подешавањима, Приватност и безбедност, Приступачност. Вратите се овде и омогућите Снап Тап након што одобрите приступ.</value>
+    <value>Омогућите Voidstrap у Системским подешавањима, Приватност и безбедност, Приступачност. Вратите се овде и омогућите Снап Тап након што одобрите приступ.</value>
   </data>
   <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
     <value>{0}. Одобрите приступ једном како би Снап Тап могао да преузме тастатуру док је Роблок фокусиран.</value>
@@ -9586,19 +9586,19 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Подешавања емулације контролера</value>
   </data>
   <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
-    <value>Замењује КСПХ3Кс унос са тастатуре виртуелним КСПХ1Кс или КСПХ0Кс аналогним штапом. Остали тастери и миш су непромењени. Систем се аутоматски искључује када КСПХ2Кс није фокусиран.</value>
+    <value>Замењује WASD унос са тастатуре виртуелним Xbox 360 или DualShock 4 аналогним штапом. Остали тастери и миш су непромењени. Систем се аутоматски искључује када Roblox није фокусиран.</value>
   </data>
   <data name="DoubleMovement.Enable.Title" xml:space="preserve">
     <value>Омогући двоструко кретање</value>
   </data>
   <data name="DoubleMovement.Enable.Description" xml:space="preserve">
-    <value>КСПХ1Кс је блокиран да достигне КСПХ0Кс и конвертује се у аналогни стицк. Остали тастери и миш пролазе нормално.</value>
+    <value>WASD је блокиран да достигне Roblox и конвертује се у аналогни стицк. Остали тастери и миш пролазе нормално.</value>
   </data>
   <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
     <value>Тип контролера</value>
   </data>
   <data name="DoubleMovement.ControllerType.Description" xml:space="preserve">
-    <value>Који тип контролера емулирати (КСПХ1Кс или КСПХ0Кс).</value>
+    <value>Који тип контролера емулирати (Xbox 360 или PlayStation 4).</value>
   </data>
   <data name="DoubleMovement.Section.Angles" xml:space="preserve">
     <value>Подешавања угла</value>
@@ -9607,16 +9607,16 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Угао напред</value>
   </data>
   <data name="DoubleMovement.ForwardAngle.Description" xml:space="preserve">
-    <value>Стрмина дијагонала напред (КСПХ0Кс, КСПХ1Кс). Ниже = више бочно, више = више напред.</value>
+    <value>Стрмина дијагонала напред (W+A, W+D). Ниже = више бочно, више = више напред.</value>
   </data>
   <data name="DoubleMovement.StrafeAngle.Title" xml:space="preserve">
     <value>Страфе Англе</value>
   </data>
   <data name="DoubleMovement.StrafeAngle.Description" xml:space="preserve">
-    <value>Стрмина дијагонала уназад (КСПХ0Кс, КСПХ1Кс). Ниже = више бочно, више = више уназад.</value>
+    <value>Стрмина дијагонала уназад (S+A, S+D). Ниже = више бочно, више = више уназад.</value>
   </data>
   <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
-    <value>Одговор &amp; КСПХ0Кс</value>
+    <value>Одговор &amp; SOCD</value>
   </data>
   <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
     <value>Осетљивост</value>
@@ -9631,10 +9631,10 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Крива одговора за аналогно кретање. Линеарно = директно мапирање, Експоненцијално = прецизније при малим брзинама.</value>
   </data>
   <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
-    <value>КСПХ0Кс Моде</value>
+    <value>SOCD Моде</value>
   </data>
   <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
-    <value>Како се супротни тастери (КСПХ0Кс, КСПХ1Кс) решавају када се држе истовремено.</value>
+    <value>Како се супротни тастери (W+S, A+D) решавају када се држе истовремено.</value>
   </data>
   <data name="DoubleMovement.Socd.LastInputWins" xml:space="preserve">
     <value>Последњи унос побеђује</value>
@@ -9667,7 +9667,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Вези за миш и скроловање</value>
   </data>
   <data name="DoubleMovement.Section.MouseBindings.Description" xml:space="preserve">
-    <value>Дугмад миша и скроловање су блокирани са КСПХ0Кс и мапирани на тастере контролера. Покрет миша покреће прави аналогни штап за камеру. Померање покреће кратак КСПХ1Кс импулс.</value>
+    <value>Дугмад миша и скроловање су блокирани са Roblox и мапирани на тастере контролера. Покрет миша покреће прави аналогни штап за камеру. Померање покреће кратак 50ms импулс.</value>
   </data>
   <data name="DoubleMovement.Mouse.LeftClick" xml:space="preserve">
     <value>Кликните левим кликом</value>
@@ -9712,10 +9712,10 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Обрада...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>КСПХ1Кс КСПХ0Кс</value>
+    <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>КСПХ0Кс КСПХ1Кс</value>
+    <value>NVIDIA FFlags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Уравнотежено, препоручено</value>
@@ -9727,7 +9727,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Квалитет</value>
   </data>
   <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
-    <value>КСПХ0Кс подразумевано</value>
+    <value>Roblox подразумевано</value>
   </data>
   <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
     <value>Скривено</value>
@@ -9805,7 +9805,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
     <value>Радиал</value>
   </data>
   <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
-    <value>Откуцајте или налепите заставице овде у КСПХ0Кс формату...
+    <value>Откуцајте или налепите заставице овде у JSON формату...
 Пример:
 {
   "FFlagDebugDisplayFPS": "True",
@@ -9813,10 +9813,10 @@ Voidstrap блокира програме, друге фасцикле и ваш
 }</value>
   </data>
   <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
-    <value>КСПХ0Кс контрола композитора</value>
+    <value>X11 контрола композитора</value>
   </data>
   <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
-    <value>Заобиђите или привремено онемогућите КСПХ0Кс композитор док КСПХ1Кс ради и вратите га по изласку. Заобилажење по прозору избегава проблеме са приказом на више монитора и хибридним КСПХ2Кс подешавањима.</value>
+    <value>Заобиђите или привремено онемогућите X11 композитор док Roblox ради и вратите га по изласку. Заобилажење по прозору избегава проблеме са приказом на више монитора и хибридним GPU подешавањима.</value>
   </data>
   <data name="Ui.Integrations.X11Compositor.Off" xml:space="preserve">
     <value>Офф</value>

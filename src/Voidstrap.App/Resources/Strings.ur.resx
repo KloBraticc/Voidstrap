@@ -1650,7 +1650,7 @@ Roblox انسٹال ہو جائے گا جب آپ اسے پہلی بارVoidstrap
     <value>{0} ({1}s)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>روبلوکس وی این جی</value>
+    <value>Roblox VNG</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>ویتنام پلیئر کلائنٹ۔ سائن ان کرنے سے آپ کا اکاؤنٹ منتقل ہوجاتا ہے اور عالمی ایپ تک رسائی ختم ہوجاتی ہے۔</value>
@@ -9206,7 +9206,7 @@ SteamVR ابھی انسٹال کریں؟</value>
     <value>تھیم</value>
   </data>
   <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
-    <value>رنگ سکیم روبلوکس موک ٹیل کے اندر استعمال کرتا ہے۔</value>
+    <value>رنگ سکیم جو Roblox، Mocktail کے اندر استعمال کرتا ہے۔</value>
   </data>
   <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
     <value>سسٹم کیرنگ کا استعمال کریں۔</value>
@@ -9221,7 +9221,7 @@ SteamVR ابھی انسٹال کریں؟</value>
     <value>گرافکس پسدید</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>اگر آپ کے جی پی یو میں کام کرنے والا ولکن ڈرائیور نہیں ہے تو اوپن جی ایل پر جائیں۔</value>
+    <value>اگر آپ کے جی پی یو میں کام کرنے والا Vulkan ڈرائیور نہیں ہے تو OpenGL پر جائیں۔</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>فریم ریٹ کی حد</value>

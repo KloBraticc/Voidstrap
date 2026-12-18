@@ -1650,7 +1650,7 @@ Roblox इंस्टॉल हो जाएगा। इससे पहले
     <value>{0} ({1}s)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>रोबोक्स वीएनजी</value>
+    <value>Roblox VNG</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>वियतनाम खिलाड़ी ग्राहक. साइन इन करने से आपका खाता माइग्रेट हो जाता है और वैश्विक ऐप एक्सेस हट जाता है।</value>
@@ -9207,7 +9207,7 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
     <value>विषय</value>
   </data>
   <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
-    <value>रंग योजना रोबॉक्स मॉकटेल के अंदर उपयोग करता है।</value>
+    <value>रंग योजना जो Roblox, Mocktail के अंदर उपयोग करता है।</value>
   </data>
   <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
     <value>सिस्टम कीरिंग का प्रयोग करें</value>
@@ -9222,7 +9222,7 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
     <value>ग्राफ़िक्स बैकएंड</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>यदि आपके GPU में कोई कार्यशील वल्कन ड्राइवर नहीं है तो OpenGL पर स्विच करें।</value>
+    <value>यदि आपके GPU में कोई कार्यशील Vulkan ड्राइवर नहीं है तो OpenGL पर स्विच करें।</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>फ़्रेम दर सीमा</value>
@@ -9509,7 +9509,7 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
     <value>डाउनलोड</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>सोबर की जाँच की जा रही है...</value>
+    <value>Sober की जाँच की जा रही है...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
     <value>Roblox के लिए जाँच हो रही है...</value>
@@ -9542,10 +9542,10 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
     <value>Sober और उसका सारा डेटा हटाएँ? Roblox को दोबारा डाउनलोड करना होगा.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>सोबर को हटाया जा रहा है...</value>
+    <value>Sober को हटाया जा रहा है...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
-    <value>सोबर को हटा दिया गया है.</value>
+    <value>Sober को हटा दिया गया है.</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
     <value>Sober को हटाया नहीं जा सका</value>
@@ -9713,7 +9713,7 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
     <value>रोब्लॉक्स एफफ्लैग्स</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>एनवीडिया एफफ्लैग्स</value>
+    <value>NVIDIA FFlags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>संतुलित सिफारिश</value>

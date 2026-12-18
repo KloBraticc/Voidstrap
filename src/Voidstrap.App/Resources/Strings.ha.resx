@@ -9456,7 +9456,7 @@ Shigar SteamVR yanzu?</value>
     <value>Nan take</value>
   </data>
   <data name="Installer.Install.LocationFailed" xml:space="preserve">
-    <value>XP1X ya kasa gama shigarwa zuwa wannan wurin.{0}
+    <value>Voidstrap ya kasa gama shigarwa zuwa wannan wurin.{0}
 
 Zaɓi babban fayil daban kuma a sake gwadawa.</value>
   </data>
@@ -9467,19 +9467,19 @@ Zaɓi babban fayil daban kuma a sake gwadawa.</value>
     <value>Ana shigar da Sober</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
-    <value>An kasa shigar da XP0X</value>
+    <value>An kasa shigar da Mocktail</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
-    <value>An kasa shigar da XP1X: {0}</value>
+    <value>An kasa shigar da Mocktail: {0}</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
-    <value>An kasa shigar da XP0X</value>
+    <value>An kasa shigar da Rosemary</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
-    <value>An kasa shigar da XP1X: {0}</value>
+    <value>An kasa shigar da Rosemary: {0}</value>
   </data>
   <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
-    <value>An kasa shigar da XP1X: {0}</value>
+    <value>An kasa shigar da Sober: {0}</value>
   </data>
   <data name="Menu.Sober.Action.Install" xml:space="preserve">
     <value>Shigar</value>
@@ -9512,10 +9512,10 @@ Zaɓi babban fayil daban kuma a sake gwadawa.</value>
     <value>Shigar da Sober, wannan na iya ɗaukar 'yan mintuna kaɗan...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
-    <value>An kasa shigar da XP0X</value>
+    <value>An kasa shigar da Sober</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
-    <value>Ba a shigar da XP1X ba tukuna. Zazzagewa yanzu an shigar da XP2X sannan kuma Roblox</value>
+    <value>Ba a shigar da Sober ba tukuna. Zazzagewa yanzu an shigar da Sober sannan kuma Roblox</value>
   </data>
   <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
     <value>An zazzage Roblox {0} kuma an shirya don yin wasa</value>
@@ -9524,13 +9524,13 @@ Zaɓi babban fayil daban kuma a sake gwadawa.</value>
     <value>Ba a sauke Roblox a cikin Sober ba tukuna. Yana saukewa a farkon ƙaddamarwa, ko zazzage shi yanzu</value>
   </data>
   <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
-    <value>Ana buɗe XP1X don zazzage XP0X</value>
+    <value>Ana buɗe Sober don zazzage Roblox</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
     <value>Roblox bai gama zazzagewa ba. Kammala saitin a cikin taga Sober, sannan a sake gwadawa</value>
   </data>
   <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
-    <value>An kasa gano XP1X: {0}</value>
+    <value>An kasa gano Sober: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
     <value>Cire Sober da duk bayanan sa? Roblox za a buƙaci sake saukewa.</value>
@@ -9554,7 +9554,7 @@ Zaɓi babban fayil daban kuma a sake gwadawa.</value>
     <value>An shirya damar samun dama. Matsa Taɓa kawai yana canza maɓallan haɗe-haɗe yayin da Roblox ke mai da hankali.</value>
   </data>
   <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
-    <value>Kunna XP0X a cikin Saitunan Tsari, Keɓantawa &amp; Tsaro, Dama. Koma nan kuma kunna Snap Tap bayan ba da dama.</value>
+    <value>Kunna Voidstrap a cikin Saitunan Tsari, Keɓantawa &amp; Tsaro, Dama. Koma nan kuma kunna Snap Tap bayan ba da dama.</value>
   </data>
   <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
     <value>{0}. Bada damar samun dama sau ɗaya don Snap Tap zai iya ɗaukar madannai yayin da Roblox ke mai da hankali.</value>
@@ -9584,7 +9584,7 @@ Zaɓi babban fayil daban kuma a sake gwadawa.</value>
     <value>Kunna Motsi Biyu</value>
   </data>
   <data name="DoubleMovement.Enable.Description" xml:space="preserve">
-    <value>An katange XP1X daga isa Roblox kuma an canza shi zuwa sandar analog. Wasu maɓallai da linzamin kwamfuta suna wucewa ta al'ada.</value>
+    <value>An katange WASD daga isa Roblox kuma an canza shi zuwa sandar analog. Wasu maɓallai da linzamin kwamfuta suna wucewa ta al'ada.</value>
   </data>
   <data name="DoubleMovement.ControllerType.Title" xml:space="preserve">
     <value>Nau'in Mai Gudanarwa</value>

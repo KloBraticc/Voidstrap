@@ -699,7 +699,7 @@
     <value>یک بوت استرپر جایگزین برای روبلاکس با بسیاری ویژگی های جدید.</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>سرور دیسکورد</value>
+    <value>سرور Discord</value>
   </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>ریپازتوری گیت هاب</value>
@@ -885,13 +885,13 @@
     <value>پیدا کردن فعالیت</value>
   </data>
   <data name="Menu.Integrations.AllowActivityJoining.Description" xml:space="preserve">
-    <value>اجازه می دهد کسانی که بر روی پروفایلتون کلیک میکنند بتوانند وارد بازیتان شوند.</value>
+    <value>اجازه می دهد کسانی که در Discord بر روی پروفایلتون کلیک میکنند بتوانند وارد بازیتان شوند.</value>
   </data>
   <data name="Menu.Integrations.AllowActivityJoining.Title" xml:space="preserve">
     <value>اجازه فعالیت وارد شدن را میدهد</value>
   </data>
   <data name="Menu.Integrations.ShowAccountOnProfile.Description" xml:space="preserve">
-    <value>در داخل دیسکورد نشان میدهد با چه اکانت روبلاکسی درحال بازی کردن هستید.</value>
+    <value>در داخل Discord نشان میدهد با چه اکانت روبلاکسی درحال بازی کردن هستید.</value>
   </data>
   <data name="Menu.Integrations.ShowAccountOnProfile.Title" xml:space="preserve">
     <value>نشان دادن اکانت روبلاکس</value>
@@ -936,10 +936,10 @@
     <value>فعال سازی پیدا کردن فعالیت</value>
   </data>
   <data name="Menu.Integrations.RequiresActivityTracking" xml:space="preserve">
-    <value>این قابلیت به پیدا کردن فعالیت نیازمند است و دیسکورد نسخه دسکتاپ نصب شده و باز باشد). [بیشتر بدانید]({0}).</value>
+    <value>این قابلیت به پیدا کردن فعالیت نیازمند است و Discord نسخه دسکتاپ باید نصب شده و باز باشد. [بیشتر بدانید]({0}).</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Description" xml:space="preserve">
-    <value>بازی روبلاکسی که شما درحال بازی کردن هستید را در پروفایل دیسکوردتان نمایش میدهد. [کارنمیکند؟]({0})</value>
+    <value>بازی روبلاکسی که شما درحال بازی کردن هستید را در پروفایل Discord تان نمایش میدهد. [کارنمیکند؟]({0})</value>
   </data>
   <data name="Menu.Integrations.ShowGameActivity.Title" xml:space="preserve">
     <value>نشان دادن فعالیت بازی</value>

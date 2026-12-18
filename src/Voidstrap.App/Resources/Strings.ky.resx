@@ -2298,10 +2298,10 @@ Roblox , аныVoidstrap аркылуу биринчи жолу ишке кир�
     <value>Logs папкасын ачуу</value>
   </data>
   <data name="Ui.Main.VoidstrapLogs" xml:space="preserve">
-    <value>XP0X журналдары</value>
+    <value>Voidstrap журналдары</value>
   </data>
   <data name="Ui.Main.RobloxLogs" xml:space="preserve">
-    <value>XP0X журналдары</value>
+    <value>Roblox журналдары</value>
   </data>
   <data name="Ui.Main.OpenAppFolder" xml:space="preserve">
     <value>Колдонмо папкасын ачыңыз</value>
@@ -4917,7 +4917,7 @@ Roblox , аныVoidstrap аркылуу биринчи жолу ишке кир�
     <value>Издөө кеңейтүүлөрү</value>
   </data>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
-    <value>XP0X Assets</value>
+    <value>Voidstrap Assets</value>
   </data>
   <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
     <value>Кеңейтүүлөргө кайтуу</value>
@@ -5382,7 +5382,7 @@ Roblox , аныVoidstrap аркылуу биринчи жолу ишке кир�
     <value>Уюштуруу</value>
   </data>
   <data name="Ui.Misc2.RobloxNews" xml:space="preserve">
-    <value>XP0X жаңылыктары</value>
+    <value>Roblox жаңылыктары</value>
   </data>
   <data name="Ui.Misc2.OpenFeed" xml:space="preserve">
     <value>Түрмөктү ачуу</value>
@@ -9405,7 +9405,7 @@ SteamVR азыр орнотулбу?</value>
     <value>Чексиз</value>
   </data>
   <data name="Menu.Mocktail.Group.HighPerformance" xml:space="preserve">
-    <value>XP0X Жогорку өндүрүмдүүлүк кыймылдаткычы (нөл сапатты жоготуу)</value>
+    <value>Voidstrap Жогорку өндүрүмдүүлүк кыймылдаткычы (нөл сапатты жоготуу)</value>
   </data>
   <data name="Menu.Mocktail.HighPerformance.Title" xml:space="preserve">
     <value>Жогорку өндүрүмдүүлүк кыймылдаткычын иштетүү</value>
@@ -9469,25 +9469,25 @@ SteamVR азыр орнотулбу?</value>
 Башка папканы тандап, кайра аракет кылыңыз.</value>
   </data>
   <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
-    <value>XP0X орнотулууда</value>
+    <value>Mocktail орнотулууда</value>
   </data>
   <data name="Installer.Linux.InstallingSober" xml:space="preserve">
-    <value>XP0X орнотулууда</value>
+    <value>Sober орнотулууда</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
-    <value>XP0X орнотулбай койду</value>
+    <value>Mocktail орнотулбай койду</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
-    <value>XP1X орнотулбай койду: {0}</value>
+    <value>Mocktail орнотулбай койду: {0}</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
-    <value>XP0X орнотулбай койду</value>
+    <value>Rosemary орнотулбай койду</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
-    <value>XP1X орнотулбай койду: {0}</value>
+    <value>Rosemary орнотулбай койду: {0}</value>
   </data>
   <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
-    <value>XP1X орнотулбай койду: {0}</value>
+    <value>Sober орнотулбай койду: {0}</value>
   </data>
   <data name="Menu.Sober.Action.Install" xml:space="preserve">
     <value>Орнотуу</value>
@@ -9511,46 +9511,46 @@ SteamVR азыр орнотулбу?</value>
     <value>Жүктөлүп алынды</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>XP0X текшерилүүдө...</value>
+    <value>Sober текшерилүүдө...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
-    <value>XP0X текшерилүүдө...</value>
+    <value>Roblox текшерилүүдө...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
-    <value>XP0X орнотулууда, бул бир нече мүнөткө созулушу мүмкүн...</value>
+    <value>Sober орнотулууда, бул бир нече мүнөткө созулушу мүмкүн...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
-    <value>XP0X орнотулбай койду</value>
+    <value>Sober орнотулбай койду</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
-    <value>XP1X азырынча орнотула элек. Азыр жүктөп алуу Sober жана андан кийин Roblox орнотот</value>
+    <value>Sober азырынча орнотула элек. Азыр жүктөп алуу Sober жана андан кийин Roblox орнотот</value>
   </data>
   <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
     <value>Roblox {0} жүктөлүп алынды жана ойноого даяр</value>
   </data>
   <data name="Menu.Sober.Status.RobloxNotDownloaded" xml:space="preserve">
-    <value>XP0X Sober ичинде али жүктөлө элек. Ал биринчи ишке киргизгениңизде жүктөлөт же азыр жүктөп алыңыз</value>
+    <value>Roblox Sober ичинде али жүктөлө элек. Ал биринчи ишке киргизгениңизде жүктөлөт же азыр жүктөп алыңыз</value>
   </data>
   <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
     <value>Roblox жүктөп алуу үчүн Sober ачылууда</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
-    <value>XP0X жүктөлүп бүтө элек. Sober терезесинде орнотууну бүтүрүп, кайра аракет кылыңыз</value>
+    <value>Roblox жүктөлүп бүтө элек. Sober терезесинде орнотууну бүтүрүп, кайра аракет кылыңыз</value>
   </data>
   <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
-    <value>Собер табылган жок: {0}</value>
+    <value>Sober табылган жок: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
-    <value>XP1X жана анын бардык дайындары жок кылынсынбы? XP0X кайра жүктөлүшү керек болот.</value>
+    <value>Sober жана анын бардык дайындары жок кылынсынбы? Roblox кайра жүктөлүшү керек болот.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>XP0X алынып салынууда...</value>
+    <value>Sober алынып салынууда...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
-    <value>XP0X алынып салынды.</value>
+    <value>Sober алынып салынды.</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
-    <value>XP0X алынып салынбай койду</value>
+    <value>Sober алынып салынбай койду</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
     <value>Steam китепканаңызга Roblox жана Voidstrap кошуу үчүн Иш такта режимине которулуңуз, анын китепканасы жаңыртылганда Steam бир азга жабылышы керек.</value>
@@ -9586,7 +9586,7 @@ SteamVR азыр орнотулбу?</value>
     <value>контроллердин эмуляция орнотуулары</value>
   </data>
   <data name="DoubleMovement.Section.ControllerEmulation.Description" xml:space="preserve">
-    <value>WASD клавиатура киргизүүнү виртуалдык Xbox 360 же DualShock 4 аналогдук таякчасына алмаштырат. Башка баскычтар жана чычкандар таасир этпейт. XP2X фокусталбай калганда система автоматтык түрдө өчүрүлөт.</value>
+    <value>WASD клавиатура киргизүүнү виртуалдык Xbox 360 же DualShock 4 аналогдук таякчасына алмаштырат. Башка баскычтар жана чычкандар таасир этпейт. Roblox фокусталбай калганда система автоматтык түрдө өчүрүлөт.</value>
   </data>
   <data name="DoubleMovement.Enable.Title" xml:space="preserve">
     <value>Кош кыймылды иштетүү</value>
@@ -9616,7 +9616,7 @@ SteamVR азыр орнотулбу?</value>
     <value>Артка диагональдардын тиктиги (S+A, S+D). Төмөнкү = көбүрөөк каптал, жогору = көбүрөөк артка.</value>
   </data>
   <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
-    <value>Жооп жана XP0X</value>
+    <value>Жооп жана SOCD</value>
   </data>
   <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
     <value>Сезимталдуулук</value>
@@ -9631,7 +9631,7 @@ SteamVR азыр орнотулбу?</value>
     <value>Аналогдук кыймыл үчүн жооп ийри сызыгы. Сызыктуу = түз карта, Экспоненциалдык = төмөн ылдамдыкта так.</value>
   </data>
   <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
-    <value>XP0X режими</value>
+    <value>SOCD режими</value>
   </data>
   <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
     <value>Карама-каршы баскычтар (W+S, A+D) бир убакта кармаганда кантип чечилет.</value>
@@ -9712,10 +9712,10 @@ SteamVR азыр орнотулбу?</value>
     <value>Иштелүүдө...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox XP0X</value>
+    <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>XP0X FFlags</value>
+    <value>NVIDIA FFlags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Салмактуу, Сунушталган</value>
@@ -9727,7 +9727,7 @@ SteamVR азыр орнотулбу?</value>
     <value>Сапат</value>
   </data>
   <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
-    <value>XP0X демейки</value>
+    <value>Roblox демейки</value>
   </data>
   <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
     <value>Жашырылган</value>
@@ -9813,7 +9813,7 @@ SteamVR азыр орнотулбу?</value>
 }</value>
   </data>
   <data name="Ui.Integrations.X11Compositor.Title" xml:space="preserve">
-    <value>XP0X түзүүчү башкаруу</value>
+    <value>X11 түзүүчү башкаруу</value>
   </data>
   <data name="Ui.Integrations.X11Compositor.Description" xml:space="preserve">
     <value>Roblox иштеп жатканда X11 түзүүчүсүн айланып өтүңүз же убактылуу өчүрүңүз жана чыгууда аны калыбына келтириңиз. Ар бир терезени айланып өтүү мульти монитордогу жана гибриддик GPU орнотууларындагы дисплейдеги мүчүлүштүктөрдү болтурбайт.</value>

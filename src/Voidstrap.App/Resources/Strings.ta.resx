@@ -1650,7 +1650,7 @@ Roblox நீங்கள் முதல் முறையாகVoidstrap உ�
     <value>{0} ({1}வி)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>ரோப்லாக்ஸ் விஎன்ஜி</value>
+    <value>Roblox VNG</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>வியட்நாம் வீரர் வாடிக்கையாளர். உள்நுழைவது உங்கள் கணக்கை மாற்றுகிறது மற்றும் உலகளாவிய பயன்பாட்டு அணுகலை நீக்குகிறது.</value>
@@ -4959,7 +4959,7 @@ Roblox நீங்கள் முதல்முறையாகVoidstrap ம�
     <value>படைப்பாளிகள்</value>
   </data>
   <data name="Ui.Pages.NVIDIAFFlagEditor" xml:space="preserve">
-    <value>என்விடியா ஃபிளாக் எடிட்டர்</value>
+    <value>NVIDIA ஃபிளாக் எடிட்டர்</value>
   </data>
   <data name="Ui.Pages.ManageNVIDIASettingsSavedInYour" xml:space="preserve">
     <value>உங்கள் NIP சுயவிவரத்தில் சேமிக்கப்பட்ட NVIDIA அமைப்புகளை நிர்வகிக்கவும்.</value>
@@ -9712,7 +9712,7 @@ Voidstrap ஒவ்வொரு கோப்பையும் நூலகத�
     <value>ரோப்லாக்ஸ் ஃபிளாக்ஸ்</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>என்விடியா கொடிகள்</value>
+    <value>NVIDIA FFlags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>சமச்சீர், பரிந்துரைக்கப்படுகிறது</value>

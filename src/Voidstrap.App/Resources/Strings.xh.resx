@@ -9705,10 +9705,10 @@ Khetha isiqulathi seefayili esahlukileyo uze uzame kwakhona.</value>
     <value>Iyaqhuba...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>Roblox XP0X</value>
+    <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>XP0X XP1X</value>
+    <value>NVIDIA FFlags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Ulungelelwaniso, uyacetyiswa</value>

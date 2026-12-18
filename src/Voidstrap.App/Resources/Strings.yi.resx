@@ -9206,7 +9206,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>טעמע</value>
   </data>
   <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
-    <value>קאָליר סכעמע ראָבלאָקס ניצט ין מאָקקטאַיל.</value>
+    <value>קאָליר סכעמע וואָס Roblox ניצט אין Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
     <value>ניצן סיסטעם קיירינג</value>
@@ -9221,7 +9221,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
     <value>גראַפיקס באַקענד</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>באַשטימען צו OpenGL אויב דיין גפּו האט קיין ארבעטן ווולקאַן שאָפער.</value>
+    <value>באַשטימען צו OpenGL אויב דיין GPU האט נישט קיין ארבעטנדיקן Vulkan דרייווער.</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>ראַם קורס שיעור</value>

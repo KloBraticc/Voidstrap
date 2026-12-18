@@ -9522,7 +9522,7 @@ SteamVR-ро ҳозир насб кунед?</value>
     <value>Sober насб карда нашуд</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
-    <value>XP1X ҳанӯз насб нашудааст. Ҳоло зеркашӣ кунед Sober ва сипас Roblox -ро насб мекунад</value>
+    <value>Sober ҳанӯз насб нашудааст. Ҳоло зеркашӣ кунед Sober ва сипас Roblox -ро насб мекунад</value>
   </data>
   <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
     <value>Roblox {0} бор карда шудааст ва барои бозӣ омода аст</value>
@@ -9543,13 +9543,13 @@ SteamVR-ро ҳозир насб кунед?</value>
     <value>Sober ва тамоми маълумоти онро нест кунед? Roblox-ро дубора зеркашӣ кардан лозим аст.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>Хориҷ кардани XP0X...</value>
+    <value>Хориҷ кардани Sober...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
-    <value>XP0X хориҷ карда шуд.</value>
+    <value>Sober хориҷ карда шуд.</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
-    <value>XP0X хориҷ карда нашуд</value>
+    <value>Sober хориҷ карда нашуд</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
     <value>Барои илова кардани Roblox ва Voidstrap ба китобхонаи Steam-и худ ба Реҷаи Мизи корӣ гузаред, Steam ҳангоми навсозӣ кардани китобхонаи он бояд як лаҳза баста шавад.</value>
@@ -9615,7 +9615,7 @@ SteamVR-ро ҳозир насб кунед?</value>
     <value>Нирӯи диагоналҳои ақиб (S+A, S+D). Поён = бештар паҳлӯ, баландтар = бештар ақиб.</value>
   </data>
   <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
-    <value>Ҷавоб ва XP0X</value>
+    <value>Ҷавоб ва SOCD</value>
   </data>
   <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
     <value>Ҳассосият</value>
@@ -9630,7 +9630,7 @@ SteamVR-ро ҳозир насб кунед?</value>
     <value>Каҷи вокуниш ба ҳаракати аналогӣ. Хатӣ = харитасозии мустақим, Экспоненсиалӣ = дақиқтар дар суръати паст.</value>
   </data>
   <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
-    <value>Реҷаи XP0X</value>
+    <value>Реҷаи SOCD</value>
   </data>
   <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
     <value>Чӣ тавр калидҳои муқобил (W+S, A+D) ҳангоми дар як вақт нигоҳ доштан ҳал мешаванд.</value>

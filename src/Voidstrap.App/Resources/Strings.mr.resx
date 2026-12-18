@@ -9207,7 +9207,7 @@ Voidstrap लायब्ररी स्थापित करण्याप�
     <value>थीम</value>
   </data>
   <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
-    <value>Roblox मॉकटेलमध्ये रंगसंगती वापरते.</value>
+    <value>Roblox Mocktail मध्ये वापरत असलेली रंगसंगती.</value>
   </data>
   <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
     <value>सिस्टम कीरिंग वापरा</value>
@@ -9222,7 +9222,7 @@ Voidstrap लायब्ररी स्थापित करण्याप�
     <value>ग्राफिक्स बॅकएंड</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>तुमच्या GPU मध्ये कार्यरत वल्कन ड्रायव्हर नसल्यास OpenGL वर स्विच करा.</value>
+    <value>तुमच्या GPU मध्ये कार्यरत Vulkan ड्रायव्हर नसल्यास OpenGL वर स्विच करा.</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>फ्रेम दर मर्यादा</value>

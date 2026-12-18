@@ -9529,7 +9529,7 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
     <value>Roblox ገና በSober ውስጥ አልወረደም። በመጀመሪያ ጅምርዎ ላይ ይወርዳል ወይም አሁን ያውርዱት</value>
   </data>
   <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
-    <value>Roblox ለማውረድ XP1X በመክፈት ላይ</value>
+    <value>Roblox ለማውረድ Sober በመክፈት ላይ</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
     <value>Roblox ማውረዱን አላጠናቀቀም። ማዋቀሩን በSober መስኮት ይጨርሱ እና እንደገና ይሞክሩ</value>

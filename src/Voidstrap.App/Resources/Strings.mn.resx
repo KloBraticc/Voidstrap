@@ -9469,19 +9469,19 @@ SteamVR-г одоо суулгах уу?</value>
 Өөр фолдер сонгоод дахин оролдоно уу.</value>
   </data>
   <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
-    <value>XP0X суулгаж байна</value>
+    <value>Mocktail суулгаж байна</value>
   </data>
   <data name="Installer.Linux.InstallingSober" xml:space="preserve">
-    <value>XP0X суулгаж байна</value>
+    <value>Sober суулгаж байна</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
-    <value>XP0X суулгаж чадсангүй</value>
+    <value>Mocktail суулгаж чадсангүй</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
     <value>Mocktail-г суулгаж чадсангүй: {0}</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
-    <value>XP0X суулгаж чадсангүй</value>
+    <value>Rosemary суулгаж чадсангүй</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
     <value>Rosemary-г суулгаж чадсангүй: {0}</value>
@@ -9511,19 +9511,19 @@ SteamVR-г одоо суулгах уу?</value>
     <value>Татаж авсан</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>XP0X-г шалгаж байна...</value>
+    <value>Sober-г шалгаж байна...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
-    <value>XP0X-г шалгаж байна...</value>
+    <value>Roblox-г шалгаж байна...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
     <value>Sober суулгаж байна, үүнд хэдэн минут зарцуулагдана...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
-    <value>XP0X суулгаж чадсангүй</value>
+    <value>Sober суулгаж чадсангүй</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
-    <value>XP1X хараахан суулгаагүй байна. Одоо татаж аваад Sober, дараа нь Roblox суулгана</value>
+    <value>Sober хараахан суулгаагүй байна. Одоо татаж аваад Sober, дараа нь Roblox суулгана</value>
   </data>
   <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
     <value>Roblox {0} татаж аваад тоглоход бэлэн боллоо</value>
@@ -9535,22 +9535,22 @@ SteamVR-г одоо суулгах уу?</value>
     <value>Roblox татаж авахын тулд Sober-г нээж байна</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
-    <value>XP0X татаж дуусаагүй байна. Sober цонхонд тохиргоог дуусгаад дахин оролдоно уу</value>
+    <value>Roblox татаж дуусаагүй байна. Sober цонхонд тохиргоог дуусгаад дахин оролдоно уу</value>
   </data>
   <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
     <value>Sober илрүүлж чадсангүй: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
-    <value>XP1X болон түүний бүх өгөгдлийг устгах уу? XP0X-г дахин татаж авах шаардлагатай.</value>
+    <value>Sober болон түүний бүх өгөгдлийг устгах уу? Roblox-г дахин татаж авах шаардлагатай.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>XP0X-г устгаж байна...</value>
+    <value>Sober-г устгаж байна...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
-    <value>XP0X устгагдсан.</value>
+    <value>Sober устгагдсан.</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
-    <value>XP0X-г устгаж чадсангүй</value>
+    <value>Sober-г устгаж чадсангүй</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
     <value>Steam номын сандаа Roblox болон Voidstrap нэмэхийн тулд ширээний горим руу шилжинэ. Steam номын сан шинэчлэгдэж байх хооронд хэсэг хугацаанд хаах шаардлагатай.</value>

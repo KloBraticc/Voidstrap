@@ -9468,25 +9468,25 @@ SteamVR hozir o'rnatilsinmi?</value>
 Boshqa jildni tanlang va qaytadan urining.</value>
   </data>
   <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
-    <value>XP0X o'rnatilmoqda</value>
+    <value>Mocktail o'rnatilmoqda</value>
   </data>
   <data name="Installer.Linux.InstallingSober" xml:space="preserve">
-    <value>XP0X o'rnatilmoqda</value>
+    <value>Sober o'rnatilmoqda</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
-    <value>XP0X o'rnatib bo'lmadi</value>
+    <value>Mocktail o'rnatib bo'lmadi</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
-    <value>XP1X o‘rnatib bo‘lmadi: {0}</value>
+    <value>Mocktail o‘rnatib bo‘lmadi: {0}</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
-    <value>XP0X o'rnatib bo'lmadi</value>
+    <value>Rosemary o'rnatib bo'lmadi</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
-    <value>XP1X o‘rnatib bo‘lmadi: {0}</value>
+    <value>Rosemary o‘rnatib bo‘lmadi: {0}</value>
   </data>
   <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
-    <value>XP1X o‘rnatib bo‘lmadi: {0}</value>
+    <value>Sober o‘rnatib bo‘lmadi: {0}</value>
   </data>
   <data name="Menu.Sober.Action.Install" xml:space="preserve">
     <value>O'rnatish</value>
@@ -9510,16 +9510,16 @@ Boshqa jildni tanlang va qaytadan urining.</value>
     <value>Yuklab olingan</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>XP0X tekshirilmoqda...</value>
+    <value>Sober tekshirilmoqda...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
-    <value>XP0X tekshirilmoqda...</value>
+    <value>Roblox tekshirilmoqda...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
-    <value>XP0X o'rnatilmoqda, bu bir necha daqiqa vaqt olishi mumkin...</value>
+    <value>Sober o'rnatilmoqda, bu bir necha daqiqa vaqt olishi mumkin...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
-    <value>XP0X o'rnatib bo'lmadi</value>
+    <value>Sober o'rnatib bo'lmadi</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
     <value>Sober hali o'rnatilmagan. Hozir yuklab oling Sober va keyin Roblox o'rnatadi</value>
@@ -9534,22 +9534,22 @@ Boshqa jildni tanlang va qaytadan urining.</value>
     <value>Roblox yuklab olish uchun Sober ochilmoqda</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
-    <value>XP0X yuklab olishni tugatmadi. Sober oynasida sozlashni tugating, keyin qayta urinib ko'ring</value>
+    <value>Roblox yuklab olishni tugatmadi. Sober oynasida sozlashni tugating, keyin qayta urinib ko'ring</value>
   </data>
   <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
     <value>Sober aniqlanmadi: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
-    <value>XP1X va uning barcha ma'lumotlari o'chirilsinmi? Roblox qayta yuklab olinishi kerak.</value>
+    <value>Sober va uning barcha ma'lumotlari o'chirilsinmi? Roblox qayta yuklab olinishi kerak.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>XP0X olib tashlanmoqda...</value>
+    <value>Sober olib tashlanmoqda...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
-    <value>XP0X o'chirildi.</value>
+    <value>Sober o'chirildi.</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
-    <value>XP0Xni olib tashlab bo'lmadi</value>
+    <value>Soberni olib tashlab bo'lmadi</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
     <value>Steam kutubxonangizga Roblox va Voidstrap qo‘shish uchun ish stoli rejimiga o‘ting, kutubxona yangilanayotganda Steam bir lahzaga yopilishi kerak.</value>
@@ -9615,7 +9615,7 @@ Boshqa jildni tanlang va qaytadan urining.</value>
     <value>Orqa diagonallarning tikligi (S+A, S+D). Pastki = ko'proq yon tomonga, balandroq = ko'proq orqaga.</value>
   </data>
   <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
-    <value>Javob va XP0X</value>
+    <value>Javob va SOCD</value>
   </data>
   <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
     <value>Sezuvchanlik</value>
@@ -9630,7 +9630,7 @@ Boshqa jildni tanlang va qaytadan urining.</value>
     <value>Analog harakat uchun javob egri chizig'i. Chiziqli = to'g'ridan-to'g'ri xaritalash, eksponensial = past tezlikda aniqroq.</value>
   </data>
   <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
-    <value>XP0X rejimi</value>
+    <value>SOCD rejimi</value>
   </data>
   <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
     <value>Qarama-qarshi tugmalar (W+S, A+D) bir vaqtning o'zida ushlab turilganda qanday hal qilinadi.</value>

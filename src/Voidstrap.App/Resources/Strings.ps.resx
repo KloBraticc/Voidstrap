@@ -9207,7 +9207,7 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
     <value>موضوع</value>
   </data>
   <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
-    <value>د رنګ سکیم روبلوکس د موکټیل دننه کاروي.</value>
+    <value>هغه رنګ سکیم چې Roblox د Mocktail دننه کاروي.</value>
   </data>
   <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
     <value>د سیسټم کیرینګ وکاروئ</value>
@@ -9222,7 +9222,7 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
     <value>د ګرافیک پس منظر</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>OpenGL ته لاړشئ که ستاسو GPU هیڅ کار کولو والکان ډرایور نلري.</value>
+    <value>OpenGL ته لاړشئ که ستاسو GPU د کار کولو Vulkan ډرایور نلري.</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>د چوکاټ نرخ حد</value>

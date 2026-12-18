@@ -2703,7 +2703,7 @@ Maxaad jeclaan lahayd inaad samayso?</value>
     <value>Interface</value>
   </data>
   <data name="Ui.Mods.OldRobloxTopbarUi" xml:space="preserve">
-    <value>Hore XP0X TopBar UI</value>
+    <value>Hore Roblox TopBar UI</value>
   </data>
   <data name="Ui.Mods.The2014To2015TopbarAnd" xml:space="preserve">
     <value>2014 ilaa 2015 topbar iyo liiska ciyaarta, sida dulsaar ah.</value>
@@ -9363,7 +9363,7 @@ Hadda rakib SteamVR?</value>
     <value>Aaminid Fleasion's shahaado maamulka si ay wax uga beddesho hantida Roblox.</value>
   </data>
   <data name="Menu.Mocktail.Choice.RobloxDefault" xml:space="preserve">
-    <value>XP0X default</value>
+    <value>Roblox default</value>
   </data>
   <data name="Menu.Mocktail.Choice.Dark" xml:space="preserve">
     <value>Madow</value>
@@ -9411,7 +9411,7 @@ Hadda rakib SteamVR?</value>
     <value>Awooda Nidaamka iyo Kobcinta Mudnaanta</value>
   </data>
   <data name="Menu.Mocktail.HighPerformancePower.Description" xml:space="preserve">
-    <value>U beddelo astaanta awoodda Linux una beddelo waxqabadka halka Mocktail uu socdo, dib u soo celiya astaantaagii asalka ahaa markii aad bixisey, awoodna u siisay XP0X, oo waxay kor u qaadaysaa mudnaanta CPU iyo I/O.</value>
+    <value>U beddelo astaanta awoodda Linux una beddelo waxqabadka halka Mocktail uu socdo, dib u soo celiya astaantaagii asalka ahaa markii aad bixisey, awoodna u siisay GameMode, oo waxay kor u qaadaysaa mudnaanta CPU iyo I/O.</value>
   </data>
   <data name="Menu.Mocktail.HighPerformanceDriver.Title" xml:space="preserve">
     <value>GPU Shader Cache iyo Kordhinta Darawalka</value>
@@ -9463,25 +9463,25 @@ Hadda rakib SteamVR?</value>
 Dooro gal ka duwan oo isku day mar kale.</value>
   </data>
   <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
-    <value>Rakibaya XP0X</value>
+    <value>Rakibaya Mocktail</value>
   </data>
   <data name="Installer.Linux.InstallingSober" xml:space="preserve">
-    <value>Rakibaya XP0X</value>
+    <value>Rakibaya Sober</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
-    <value>XP0X lama rakibi karo</value>
+    <value>Mocktail lama rakibi karo</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
-    <value>XP1X lama rakibi karo: {0}</value>
+    <value>Mocktail lama rakibi karo: {0}</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
-    <value>XP0X lama rakibi karo</value>
+    <value>Rosemary lama rakibi karo</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
-    <value>XP1X lama rakibi karo: {0}</value>
+    <value>Rosemary lama rakibi karo: {0}</value>
   </data>
   <data name="Installer.Linux.SoberInstallFailedReason" xml:space="preserve">
-    <value>XP1X lama rakibi karo: {0}</value>
+    <value>Sober lama rakibi karo: {0}</value>
   </data>
   <data name="Menu.Sober.Action.Install" xml:space="preserve">
     <value>Ku rakib</value>
@@ -9505,19 +9505,19 @@ Dooro gal ka duwan oo isku day mar kale.</value>
     <value>La soo dejiyay</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>Hubinta XP0X...</value>
+    <value>Hubinta Sober...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
-    <value>Hubinta XP0X...</value>
+    <value>Hubinta Roblox...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
     <value>Ku rakibida Sober, tani waxay qaadan kartaa dhowr daqiiqo...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
-    <value>XP0X lama rakibi karo</value>
+    <value>Sober lama rakibi karo</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
-    <value>XP1X weli lama rakibin. Soo deji hadda waxay rakibtay XP2X ka dibna XP0X</value>
+    <value>Sober weli lama rakibin. Soo deji hadda waxay rakibtay Sober ka dibna Roblox</value>
   </data>
   <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
     <value>Roblox {0} waa la soo dejiyay oo diyaar u ah inuu ciyaaro</value>
@@ -9526,25 +9526,25 @@ Dooro gal ka duwan oo isku day mar kale.</value>
     <value>Roblox laguma soo dejin gudaha Sober weli. Waxay soo dejisanaysaa bilawgaaga ugu horreeya, ama soo deji hadda</value>
   </data>
   <data name="Menu.Sober.Status.OpeningSoberDownload" xml:space="preserve">
-    <value>Furitaanka XP1X si loo soo dejiyo XP0X</value>
+    <value>Furitaanka Sober si loo soo dejiyo Roblox</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
-    <value>XP0X ma dhamayn soo dejintii Ku dhame habaynta daaqada Sober, ka dib isku day mar kale</value>
+    <value>Roblox ma dhamayn soo dejintii Ku dhame habaynta daaqada Sober, ka dib isku day mar kale</value>
   </data>
   <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
     <value>Sober lama ogaan karo: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
-    <value>Ka saar XP1X iyo dhammaan xogteeda? Roblox waxay u baahan doontaa in dib loo soo dejiyo.</value>
+    <value>Ka saar Sober iyo dhammaan xogteeda? Roblox waxay u baahan doontaa in dib loo soo dejiyo.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>Waxa meesha ka saaraya XP0X...</value>
+    <value>Waxa meesha ka saaraya Sober...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
-    <value>XP0X waa laga saaray</value>
+    <value>Sober waa laga saaray</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
-    <value>XP0X waa la saari waayay</value>
+    <value>Sober waa la saari waayay</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
     <value>U beddel Qaabka Desktop-ka si aad ugu darto Roblox iyo Voidstrap maktabadaada Steam, Steam waa inay xirtaa wax yar inta maktabadeeda la cusboonaysiinayo.</value>
@@ -9556,7 +9556,7 @@ Dooro gal ka duwan oo isku day mar kale.</value>
     <value>Helitaanka gelitaanka waa diyaar. Taabo Qabo kaliya ayaa bedesha furayaasha lammaane halka Roblox diiradda la saarayo.</value>
   </data>
   <data name="Ui.Integrations.SnapTapAccess.MacDenied" xml:space="preserve">
-    <value>Ka yeel XP0X gudaha Nidaamka Dejinta, Qarsoonaanta &amp; Amniga, Helitaanka Halkan ku soo celi oo awood Snap Tap ka dib markaad ogolaato gelitaanka</value>
+    <value>Ka yeel Voidstrap gudaha Nidaamka Dejinta, Qarsoonaanta &amp; Amniga, Helitaanka Halkan ku soo celi oo awood Snap Tap ka dib markaad ogolaato gelitaanka</value>
   </data>
   <data name="Ui.Integrations.SnapTapAccess.LinuxHint" xml:space="preserve">
     <value>{0} Sii gelitaanka hal mar si Snap Tap uu ula wareego kiiboodhka inta Roblox diiradda saarayo.</value>
@@ -9625,7 +9625,7 @@ Dooro gal ka duwan oo isku day mar kale.</value>
     <value>Qallooca jawaabta dhaqdhaqaaqa analoogga. Khariidad toos ah = khariidad toos ah, jibbaaran = aad u saxsan xawaarihiisa hoose.</value>
   </data>
   <data name="DoubleMovement.SocdMode.Title" xml:space="preserve">
-    <value>Habka XP0X</value>
+    <value>Habka SOCD</value>
   </data>
   <data name="DoubleMovement.SocdMode.Description" xml:space="preserve">
     <value>Sida furayaasha iska soo horjeeda (W+S, A+D) u xalliyaan marka isku mar la qabto.</value>
@@ -9706,10 +9706,10 @@ Dooro gal ka duwan oo isku day mar kale.</value>
     <value>Habaynta...</value>
   </data>
   <data name="Ui.FastFlags.Tab.Roblox" xml:space="preserve">
-    <value>XP1X XP0X</value>
+    <value>Roblox FFlags</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>XP0X XP1X</value>
+    <value>NVIDIA FFlags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>Isku dheeli tiran, lagu taliyay</value>
@@ -9721,7 +9721,7 @@ Dooro gal ka duwan oo isku day mar kale.</value>
     <value>Tayada</value>
   </data>
   <data name="Ui.FastFlags.Texture.RobloxDefault" xml:space="preserve">
-    <value>XP0X default</value>
+    <value>Roblox default</value>
   </data>
   <data name="Ui.FastFlags.Texture.Hidden" xml:space="preserve">
     <value>Qarsoon</value>
@@ -9799,7 +9799,7 @@ Dooro gal ka duwan oo isku day mar kale.</value>
     <value>Radial</value>
   </data>
   <data name="FlagSearch.ValidationPlaceholder" xml:space="preserve">
-    <value>Ku qor ama ku dheji calanka halkan qaabka XP0X...
+    <value>Ku qor ama ku dheji calanka halkan qaabka JSON...
 Tusaale:
 {
  "FFlagDebugDisplayFPS": "True",

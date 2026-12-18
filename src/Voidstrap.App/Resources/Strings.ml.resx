@@ -1650,7 +1650,7 @@ Roblox നിങ്ങൾ ആദ്യമായിVoidstrap ഉപയോഗി�
     <value>{0} ({1}സെ)</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
-    <value>റോബ്ലോക്സ് വിഎൻജി</value>
+    <value>Roblox VNG</value>
   </data>
   <data name="Vng.Description" xml:space="preserve">
     <value>വിയറ്റ്നാം പ്ലെയർ ക്ലയൻ്റ്. സൈൻ ഇൻ ചെയ്യുന്നത് നിങ്ങളുടെ അക്കൗണ്ട് മൈഗ്രേറ്റ് ചെയ്യുകയും ആഗോള ആപ്പ് ആക്സസ് നീക്കം ചെയ്യുകയും ചെയ്യുന്നു.</value>
@@ -9207,7 +9207,7 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
     <value>തീം</value>
   </data>
   <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
-    <value>മോക്ക്‌ടെയിലിനുള്ളിൽ റോബ്‌ലോക്‌സ് കളർ സ്കീം ഉപയോഗിക്കുന്നു.</value>
+    <value>Mocktail നുള്ളിൽ Roblox ഉപയോഗിക്കുന്ന കളർ സ്കീം.</value>
   </data>
   <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
     <value>സിസ്റ്റം കീറിംഗ് ഉപയോഗിക്കുക</value>
@@ -9222,7 +9222,7 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
     <value>ഗ്രാഫിക്സ് ബാക്ക്എൻഡ്</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>നിങ്ങളുടെ ജിപിയുവിൽ പ്രവർത്തിക്കുന്ന വൾക്കൻ ഡ്രൈവർ ഇല്ലെങ്കിൽ OpenGL-ലേക്ക് മാറുക.</value>
+    <value>നിങ്ങളുടെ ജിപിയുവിൽ പ്രവർത്തിക്കുന്ന Vulkan ഡ്രൈവർ ഇല്ലെങ്കിൽ OpenGL-ലേക്ക് മാറുക.</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>ഫ്രെയിം നിരക്ക് പരിധി</value>
@@ -9713,7 +9713,7 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
     <value>റോബ്ലോക്സ് ഫ്ലാഗുകൾ</value>
   </data>
   <data name="Ui.FastFlags.Tab.Nvidia" xml:space="preserve">
-    <value>എൻവിഡിയ ഫ്ലാഗുകൾ</value>
+    <value>NVIDIA FFlags</value>
   </data>
   <data name="Ui.FastFlags.Profile.BalancedRecommended" xml:space="preserve">
     <value>സമതുലിതമായ, ശുപാർശ</value>

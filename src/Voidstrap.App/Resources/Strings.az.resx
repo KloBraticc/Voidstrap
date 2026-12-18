@@ -9468,19 +9468,19 @@ SteamVR indi quraşdırılsın?</value>
 Fərqli qovluq seçin və yenidən cəhd edin.</value>
   </data>
   <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
-    <value>XP0X quraşdırılır</value>
+    <value>Mocktail quraşdırılır</value>
   </data>
   <data name="Installer.Linux.InstallingSober" xml:space="preserve">
-    <value>XP0X quraşdırılır</value>
+    <value>Sober quraşdırılır</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
-    <value>XP0X quraşdırıla bilmədi</value>
+    <value>Mocktail quraşdırıla bilmədi</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
     <value>Mocktail quraşdırıla bilmədi: {0}</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
-    <value>XP0X quraşdırıla bilmədi</value>
+    <value>Rosemary quraşdırıla bilmədi</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
     <value>Rosemary quraşdırıla bilmədi: {0}</value>
@@ -9510,16 +9510,16 @@ Fərqli qovluq seçin və yenidən cəhd edin.</value>
     <value>Endirildi</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>XP0X yoxlanılır...</value>
+    <value>Sober yoxlanılır...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
-    <value>XP0X yoxlanılır...</value>
+    <value>Roblox yoxlanılır...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
     <value>Sober quraşdırılır, bu bir neçə dəqiqə çəkə bilər...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
-    <value>XP0X quraşdırıla bilmədi</value>
+    <value>Sober quraşdırıla bilmədi</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
     <value>Sober hələ quraşdırılmayıb. İndi yükləyin Sober və sonra Roblox quraşdırır</value>
@@ -9534,22 +9534,22 @@ Fərqli qovluq seçin və yenidən cəhd edin.</value>
     <value>Roblox yükləmək üçün Sober açılır</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
-    <value>XP0X endirilməsini tamamlamadı. Sober pəncərəsində quraşdırmanı tamamlayın, sonra yenidən cəhd edin</value>
+    <value>Roblox endirilməsini tamamlamadı. Sober pəncərəsində quraşdırmanı tamamlayın, sonra yenidən cəhd edin</value>
   </data>
   <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
     <value>Sober aşkarlana bilmədi: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
-    <value>XP1X və onun bütün məlumatları silinsin? XP0X yenidən endirilməli olacaq.</value>
+    <value>Sober və onun bütün məlumatları silinsin? Roblox yenidən endirilməli olacaq.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>XP0X silinir...</value>
+    <value>Sober silinir...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
-    <value>XP0X silindi.</value>
+    <value>Sober silindi.</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
-    <value>XP0X silinə bilmədi</value>
+    <value>Sober silinə bilmədi</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
     <value>Steam kitabxananıza Roblox və Voidstrap əlavə etmək üçün Masaüstü Rejiminə keçin, Steam kitabxanası yenilənərkən bir anlıq bağlanmalıdır.</value>
@@ -9615,7 +9615,7 @@ Fərqli qovluq seçin və yenidən cəhd edin.</value>
     <value>Geri diaqonalların dikliyi (S+A, S+D). Aşağı = daha çox yan, yüksək = daha geri.</value>
   </data>
   <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
-    <value>Cavab və XP0X</value>
+    <value>Cavab və SOCD</value>
   </data>
   <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
     <value>Həssaslıq</value>

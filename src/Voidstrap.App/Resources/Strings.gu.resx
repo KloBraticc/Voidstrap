@@ -9207,7 +9207,7 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
     <value>થીમ</value>
   </data>
   <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
-    <value>રંગ યોજના રોબ્લોક્સ મોકટેલની અંદર ઉપયોગ કરે છે.</value>
+    <value>રંગ યોજના રોબ્લોક્સ Mocktail ની અંદર ઉપયોગ કરે છે.</value>
   </data>
   <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
     <value>સિસ્ટમ કીરીંગનો ઉપયોગ કરો</value>
@@ -9222,7 +9222,7 @@ Voidstrap દરેક ફાઇલને ઇન્સ્ટોલ કરતા 
     <value>ગ્રાફિક્સ બેકએન્ડ</value>
   </data>
   <data name="Menu.Mocktail.GraphicsBackend.Description" xml:space="preserve">
-    <value>જો તમારા GPU માં કોઈ કાર્યરત વલ્કન ડ્રાઈવર ન હોય તો OpenGL પર સ્વિચ કરો.</value>
+    <value>જો તમારા GPU માં કોઈ કાર્યરત Vulkan ડ્રાઈવર ન હોય તો OpenGL પર સ્વિચ કરો.</value>
   </data>
   <data name="Menu.Mocktail.FrameRateLimit.Title" xml:space="preserve">
     <value>ફ્રેમ દર મર્યાદા</value>

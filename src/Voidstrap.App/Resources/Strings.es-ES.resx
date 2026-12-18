@@ -9841,19 +9841,19 @@ Elija una carpeta diferente e inténtelo de nuevo.</value>
     <value>Roblox did not finish downloading. Finalice la configuración en la ventana Sober y vuelva a intentarlo.</value>
   </data>
   <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
-    <value>No se pudo detectar sobrio: {0}</value>
+    <value>No se pudo detectar Sober: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
     <value>¿Eliminar Sober y todos sus datos? Será necesario descargar Roblox nuevamente.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>Eliminando la sobriedad...</value>
+    <value>Eliminando Sober...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
     <value>Sober ha sido eliminado.</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
-    <value>La sobriedad no se pudo eliminar.</value>
+    <value>No se pudo eliminar Sober.</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
     <value>Cambie al modo de escritorio para agregar Roblox y Voidstrap a su biblioteca Steam, Steam tiene que cerrarse por un momento mientras se actualiza su biblioteca.</value>

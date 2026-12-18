@@ -9469,19 +9469,19 @@ SteamVR қазір орнатыңыз ба?</value>
 Басқа қалтаны таңдап, әрекетті қайталаңыз.</value>
   </data>
   <data name="Installer.Linux.InstallingMocktail" xml:space="preserve">
-    <value>XP0X орнатылуда</value>
+    <value>Mocktail орнатылуда</value>
   </data>
   <data name="Installer.Linux.InstallingSober" xml:space="preserve">
-    <value>XP0X орнатылуда</value>
+    <value>Sober орнатылуда</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailed" xml:space="preserve">
-    <value>XP0X орнату мүмкін емес</value>
+    <value>Mocktail орнату мүмкін емес</value>
   </data>
   <data name="Installer.Linux.MocktailInstallFailedReason" xml:space="preserve">
     <value>Mocktail орнатылмады: {0}</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailed" xml:space="preserve">
-    <value>XP0X орнату мүмкін емес</value>
+    <value>Rosemary орнату мүмкін емес</value>
   </data>
   <data name="Installer.Linux.RosemaryInstallFailedReason" xml:space="preserve">
     <value>Rosemary орнатылмады: {0}</value>
@@ -9511,19 +9511,19 @@ SteamVR қазір орнатыңыз ба?</value>
     <value>Жүктеп алынды</value>
   </data>
   <data name="Menu.Sober.Status.CheckingSober" xml:space="preserve">
-    <value>XP0X тексерілуде...</value>
+    <value>Sober тексерілуде...</value>
   </data>
   <data name="Menu.Sober.Status.CheckingRoblox" xml:space="preserve">
-    <value>XP0X тексерілуде...</value>
+    <value>Roblox тексерілуде...</value>
   </data>
   <data name="Menu.Sober.Status.InstallingSober" xml:space="preserve">
     <value>Sober орнатылуда, бұған бірнеше минут кетуі мүмкін...</value>
   </data>
   <data name="Menu.Sober.Status.InstallFailed" xml:space="preserve">
-    <value>XP0X орнату мүмкін емес</value>
+    <value>Sober орнату мүмкін емес</value>
   </data>
   <data name="Menu.Sober.Status.NotInstalledDownload" xml:space="preserve">
-    <value>XP1X әлі орнатылмаған. Қазір жүктеп алу Sober, содан кейін Roblox орнатады</value>
+    <value>Sober әлі орнатылмаған. Қазір жүктеп алу Sober, содан кейін Roblox орнатады</value>
   </data>
   <data name="Menu.Sober.Status.RobloxReady" xml:space="preserve">
     <value>Roblox {0} жүктеліп, ойнауға дайын</value>
@@ -9535,22 +9535,22 @@ SteamVR қазір орнатыңыз ба?</value>
     <value>Roblox жүктеп алу үшін Sober ашылуда</value>
   </data>
   <data name="Menu.Sober.Status.DownloadIncomplete" xml:space="preserve">
-    <value>XP0X жүктеп алуды аяқтамады. Sober терезесінде орнатуды аяқтап, әрекетті қайталаңыз</value>
+    <value>Roblox жүктеп алуды аяқтамады. Sober терезесінде орнатуды аяқтап, әрекетті қайталаңыз</value>
   </data>
   <data name="Menu.Sober.Status.DetectFailed" xml:space="preserve">
     <value>Sober анықталмады: {0}</value>
   </data>
   <data name="Menu.Sober.Status.ConfirmRemove" xml:space="preserve">
-    <value>XP1X және оның барлық деректерін жою керек пе? XP0X қайта жүктеп алу керек.</value>
+    <value>Sober және оның барлық деректерін жою керек пе? Roblox қайта жүктеп алу керек.</value>
   </data>
   <data name="Menu.Sober.Status.RemovingSober" xml:space="preserve">
-    <value>XP0X жойылуда...</value>
+    <value>Sober жойылуда...</value>
   </data>
   <data name="Menu.Sober.Status.Removed" xml:space="preserve">
-    <value>XP0X жойылды.</value>
+    <value>Sober жойылды.</value>
   </data>
   <data name="Menu.Sober.Status.RemoveFailed" xml:space="preserve">
-    <value>XP0X жойылмады</value>
+    <value>Sober жойылмады</value>
   </data>
   <data name="Ui.Integrations.SteamShortcut.GameModeDescription" xml:space="preserve">
     <value>Steam кітапханаңызға Roblox және Voidstrap қосу үшін жұмыс үстелі режиміне ауысыңыз, Steam кітапханасы жаңартылған кезде бір сәтке жабылуы керек.</value>
@@ -9616,7 +9616,7 @@ SteamVR қазір орнатыңыз ба?</value>
     <value>Артқы диагональдардың тіктігі (S+A, S+D). Төменгі = көбірек бүйірлік, жоғары = артқа қарай.</value>
   </data>
   <data name="DoubleMovement.Section.ResponseSocd" xml:space="preserve">
-    <value>Жауап &amp; XP0X</value>
+    <value>Жауап &amp; SOCD</value>
   </data>
   <data name="DoubleMovement.Sensitivity.Title" xml:space="preserve">
     <value>Сезімталдық</value>

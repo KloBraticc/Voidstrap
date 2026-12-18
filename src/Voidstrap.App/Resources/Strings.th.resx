@@ -666,7 +666,7 @@
     <value>มีทางเลือกมากมายสำหรับ bootstrapper สำหรับ Roblox กับกลุ่มฟีเจอร์ที่มากมาย</value>
   </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
-    <value>เซิฟเวอร์ดิสคอร์ด</value>
+    <value>เซิร์ฟเวอร์ Discord</value>
   </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>ที่เก็บข้อมูลของ GitHub</value>

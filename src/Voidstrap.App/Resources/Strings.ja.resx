@@ -9513,7 +9513,7 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
     <value>テーマ</value>
   </data>
   <data name="Menu.Mocktail.Theme.Description" xml:space="preserve">
-    <value>Roblox がモクテール内で使用する配色。</value>
+    <value>Roblox が Mocktail 内で使用する配色。</value>
   </data>
   <data name="Menu.Mocktail.UseLibsecret.Title" xml:space="preserve">
     <value>システムキーリングを使用する</value>
