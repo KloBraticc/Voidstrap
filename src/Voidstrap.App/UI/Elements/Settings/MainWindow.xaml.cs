@@ -5562,6 +5562,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private double _iconsFullWidth;
 
+    private readonly TranslateTransform _navIconsSlide = new();
+
     private bool _navExpanded;
 
     private double _navTargetX = double.NaN;
@@ -5584,19 +5586,22 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             : ActualWidth - CaptionReserve;
         double movableFull = _iconsFullWidth;
         double dockedLeft = navLeft + fixedWidth + 2.0;
-        bool docked = PageBreadcrumb.HasSubPage && rightEdge - movableFull - BreadcrumbGap > dockedLeft;
+        bool docked = rightEdge - movableFull - BreadcrumbGap > dockedLeft;
         BreadcrumbHost.MaxWidth = docked
             ? Math.Max(0.0, rightEdge - movableFull - BreadcrumbGap - dockedLeft)
             : Math.Max(0.0, ActualWidth - CaptionReserve - left);
         double crumbTarget = docked ? dockedLeft - left : 0.0;
         double navTarget = docked ? BreadcrumbGap + Math.Min(BreadcrumbHost.ActualWidth, BreadcrumbHost.MaxWidth) - BreadcrumbPanel.Margin.Right - 10.0 : 0.0;
         bool changed = docked != _breadcrumbDocked;
+        PageBreadcrumb.ShowsExpander = docked && PageBreadcrumb.HasSubPage;
+        Visibility rootArrow = docked && !PageBreadcrumb.HasSubPage ? Visibility.Visible : Visibility.Collapsed;
+        RootExpander.Visibility = rootArrow;
+        RootExpanderSplit.Visibility = rootArrow;
         animate &= (changed || docked) && IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
         _breadcrumbDocked = docked;
         if (changed)
         {
             _navExpanded = false;
-            PageBreadcrumb.ShowsExpander = docked;
             ApplyNavIcons(animate);
         }
         Slide(_navShift, navTarget, ref _navTargetX, animate);
@@ -5625,6 +5630,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         bool open = !_breadcrumbDocked || _navExpanded;
         animate &= IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
         PageBreadcrumb.IsExpanded = _navExpanded;
+        RootExpanderIcon.Symbol = _navExpanded ? Wpf.Ui.Common.SymbolRegular.ChevronLeft20 : Wpf.Ui.Common.SymbolRegular.ChevronRight20;
         if (!_breadcrumbDocked && !animate)
         {
             TopNavIcons.BeginAnimation(WidthProperty, null);
@@ -5648,6 +5654,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         else
             AnimateTo(TopNavIcons, WidthProperty, 0.0, animate);
         AnimateTo(TopNavIcons, OpacityProperty, open ? 1.0 : 0.0, animate);
+        TopNavIconsContent.RenderTransform = _navIconsSlide;
+        AnimateTo(_navIconsSlide, TranslateTransform.XProperty, open ? 0.0 : -14.0, animate);
     }
 
     private static void AnimateTo(Animatable target, DependencyProperty property, double value, bool animate)
@@ -5681,7 +5689,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void CollapseNavIfLeft()
     {
-        if (!TopNavMovable.IsMouseOver && !PageBreadcrumb.IsExpanderMouseOver)
+        if (!TopNavMovable.IsMouseOver && !PageBreadcrumb.IsExpanderMouseOver && !RootExpander.IsMouseOver)
             SetNavExpanded(false);
     }
 
@@ -5689,6 +5697,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         CollapseNavIfLeft();
     }
+
+    private void RootExpander_Click(object sender, RoutedEventArgs e) => SetNavExpanded(!_navExpanded);
 
     private void PageBreadcrumb_ExpanderClicked(object? sender, EventArgs e) => SetNavExpanded(!_navExpanded);
 
