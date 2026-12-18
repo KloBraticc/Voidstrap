@@ -5560,7 +5560,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             PlaceBreadcrumb(true);
     }
 
-    private const double ExpanderWidth = 32.0;
+    private const double ExpanderWidth = 22.0;
 
     private double _iconsFullWidth;
 
@@ -5592,7 +5592,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             ? Math.Max(0.0, rightEdge - movableFull - BreadcrumbGap - dockedLeft)
             : Math.Max(0.0, ActualWidth - CaptionReserve - left);
         double crumbTarget = docked ? dockedLeft - left : 0.0;
-        double navTarget = docked ? BreadcrumbGap + Math.Min(BreadcrumbHost.ActualWidth, BreadcrumbHost.MaxWidth) - BreadcrumbPanel.Margin.Right : -dividerWidth;
+        double navTarget = docked ? BreadcrumbGap + Math.Min(BreadcrumbHost.ActualWidth, BreadcrumbHost.MaxWidth) - BreadcrumbPanel.Margin.Right - 10.0 : -dividerWidth;
         bool changed = docked != _breadcrumbDocked;
         animate &= (changed || docked) && IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
         _breadcrumbDocked = docked;

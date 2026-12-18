@@ -446,10 +446,10 @@
       </Button>
       <Border Width="1" Height="18" Margin="7,0" VerticalAlignment="Center" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
       <StackPanel x:Name="TopNavMovable" Orientation="Horizontal" Background="Transparent" MouseEnter="TopNavMovable_MouseEnter" MouseLeave="TopNavMovable_MouseLeave">
-        <Border x:Name="TopNavMovableDivider" Opacity="0" Width="1" Height="18" Margin="7,0" VerticalAlignment="Center" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
         <Button x:Name="TopNavExpander" Style="{StaticResource TopBarIconButtonStyle}" Width="0" Opacity="0" IsTabStop="False" ToolTip="{resources:Loc Ui_Nav_More}" AutomationProperties.Name="{resources:Loc Ui_Nav_More}" Click="TopNavExpander_Click">
           <Viewbox Width="12" Height="12" RenderTransformOrigin="0.5,0.5"><Viewbox.RenderTransform><RotateTransform x:Name="TopNavExpanderRotate" /></Viewbox.RenderTransform><Canvas Width="24" Height="24"><Path Style="{StaticResource TopBarLineIcon}" Data="M9 6l6 6l-6 6" /></Canvas></Viewbox>
         </Button>
+        <Border x:Name="TopNavMovableDivider" Opacity="0" Width="1" Height="18" Margin="7,0" VerticalAlignment="Center" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
         <Border x:Name="TopNavIcons" ClipToBounds="True" HorizontalAlignment="Left">
           <StackPanel x:Name="TopNavIconsContent" Orientation="Horizontal">
             <Button x:Name="PagesMenuButton" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Ui_Main_PalettePages}" AutomationProperties.Name="{resources:Loc Ui_Main_PalettePages}" Click="PagesMenuButton_Click">
