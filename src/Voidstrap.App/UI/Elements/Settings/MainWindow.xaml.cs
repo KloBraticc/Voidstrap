@@ -5585,7 +5585,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             ? TopRightPanel.TranslatePoint(new Point(0, 0), this).X
             : ActualWidth - CaptionReserve;
         double movableFull = _iconsFullWidth;
-        double dockedLeft = navLeft + fixedWidth + 2.0;
+        double dockedLeft = navLeft + fixedWidth - 4.0;
         bool docked = rightEdge - movableFull - BreadcrumbGap > dockedLeft;
         BreadcrumbHost.MaxWidth = docked
             ? Math.Max(0.0, rightEdge - movableFull - BreadcrumbGap - dockedLeft)
