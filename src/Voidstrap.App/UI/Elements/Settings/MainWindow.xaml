@@ -397,7 +397,7 @@
     <ui:Snackbar Name="SettingFailureSnackbar" Title="{resources:Loc Ui_Main_SettingNotChanged}" Grid.RowSpan="10" Margin="180,0,180,20" Panel.ZIndex="11" Icon="ErrorCircle24" Timeout="5000" />
     <ui:TitleBar Name="RootTitleBar" MinHeight="40" Padding="8" Grid.Row="0" Panel.ZIndex="1000" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True">
       <ui:TitleBar.Header>
-        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" FlowDirection="LeftToRight" Margin="145,1,0,-1">
+        <StackPanel x:Name="TopRightPanel" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" FlowDirection="LeftToRight" Margin="145,1,0,-1">
           <Border x:Name="SpotifyMini" Height="28" Margin="0,0,8,0" Padding="4,0,2,0" CornerRadius="6" Cursor="Hand" Background="{DynamicResource ControlFillColorDefaultBrush}" Visibility="Collapsed" MouseLeftButtonUp="SpotifyMini_MouseLeftButtonUp">
             <StackPanel Orientation="Horizontal">
               <Image x:Name="SpotifyMiniImage" Width="20" Height="20" VerticalAlignment="Center" Stretch="UniformToFill" />

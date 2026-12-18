@@ -5530,15 +5530,62 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private const double CaptionReserve = 320.0;
 
+    private static readonly System.ComponentModel.DependencyPropertyDescriptor HasSubPageDescriptor =
+        System.ComponentModel.DependencyPropertyDescriptor.FromProperty(Wpf.Ui.Controls.Breadcrumb.HasSubPageProperty, typeof(Wpf.Ui.Controls.Breadcrumb));
+
     private void BreadcrumbAnchor_SizeChanged(object sender, SizeChangedEventArgs e) => PlaceBreadcrumb();
 
-    private void PlaceBreadcrumb()
+    private readonly TranslateTransform _navShift = new();
+
+    private readonly TranslateTransform _breadcrumbShift = new();
+
+    private bool _breadcrumbDocked;
+
+    private static readonly IEasingFunction DockEase = CreateDockEase();
+
+    private static IEasingFunction CreateDockEase()
     {
-        double afterNav = TopNavPanel.Margin.Left + TopNavPanel.ActualWidth + BreadcrumbGap;
+        CubicEase ease = new() { EasingMode = EasingMode.EaseInOut };
+        ease.Freeze();
+        return ease;
+    }
+
+    private void PageBreadcrumb_HasSubPageChanged(object? sender, EventArgs e) => PlaceBreadcrumb(true);
+
+    private void PlaceBreadcrumb() => PlaceBreadcrumb(false);
+
+    private void PlaceBreadcrumb(bool animate)
+    {
+        TopNavPanel.RenderTransform = _navShift;
+        BreadcrumbHost.RenderTransform = _breadcrumbShift;
+        double navLeft = TopNavPanel.Margin.Left;
+        double afterNav = navLeft + TopNavPanel.ActualWidth + BreadcrumbGap;
         double afterSidebar = RootGrid.Margin.Left + SidebarHost.ActualWidth + SidebarHost.Margin.Right;
         double left = Math.Max(afterNav, afterSidebar);
         BreadcrumbHost.Margin = new Thickness(left, 0, 0, 0);
-        BreadcrumbHost.MaxWidth = Math.Max(0.0, ActualWidth - left - CaptionReserve);
+        double rightEdge = TopRightPanel.IsLoaded && TopRightPanel.ActualWidth > 0
+            ? TopRightPanel.TranslatePoint(new Point(0, 0), this).X
+            : ActualWidth - CaptionReserve;
+        bool docked = PageBreadcrumb.HasSubPage && rightEdge > afterNav;
+        double navTarget = docked ? Math.Max(0.0, rightEdge - TopNavPanel.ActualWidth - navLeft - 4.0) : 0.0;
+        double crumbTarget = docked ? navLeft - left : 0.0;
+        double limit = docked ? navLeft + navTarget - BreadcrumbGap : ActualWidth - CaptionReserve;
+        BreadcrumbHost.MaxWidth = Math.Max(0.0, limit - (left + crumbTarget));
+        animate &= docked != _breadcrumbDocked && IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
+        _breadcrumbDocked = docked;
+        Slide(_navShift, navTarget, animate);
+        Slide(_breadcrumbShift, crumbTarget, animate);
+    }
+
+    private static void Slide(TranslateTransform transform, double target, bool animate)
+    {
+        if (!animate)
+        {
+            transform.BeginAnimation(TranslateTransform.XProperty, null);
+            transform.X = target;
+            return;
+        }
+        transform.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(target, TimeSpan.FromMilliseconds(340)) { EasingFunction = DockEase });
     }
 
     public void ApplyGradientOpacityLive(double opacity)
@@ -5636,6 +5683,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             TopNavPanel.SizeChanged += BreadcrumbAnchor_SizeChanged;
             SidebarHost.SizeChanged += BreadcrumbAnchor_SizeChanged;
             SizeChanged += BreadcrumbAnchor_SizeChanged;
+            TopRightPanel.SizeChanged += BreadcrumbAnchor_SizeChanged;
+            HasSubPageDescriptor.AddValueChanged(PageBreadcrumb, PageBreadcrumb_HasSubPageChanged);
             PlaceBreadcrumb();
             Voidstrap.UI.LinuxUiPerformance.Duration("Settings window loaded work", loadedStarted);
             await ((DispatcherObject)this).Dispatcher.InvokeAsync((Action)delegate { }, (DispatcherPriority)6);
@@ -7608,6 +7657,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             TopNavPanel.SizeChanged -= BreadcrumbAnchor_SizeChanged;
             SidebarHost.SizeChanged -= BreadcrumbAnchor_SizeChanged;
             SizeChanged -= BreadcrumbAnchor_SizeChanged;
+            TopRightPanel.SizeChanged -= BreadcrumbAnchor_SizeChanged;
+            HasSubPageDescriptor.RemoveValueChanged(PageBreadcrumb, PageBreadcrumb_HasSubPageChanged);
             EffectLayer?.Dispose();
             Voidstrap.Utility.AppNotifications.Changed -= OnAppNotificationsChanged;
             StopIntroCacheTimer();
