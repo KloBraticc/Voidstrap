@@ -5576,7 +5576,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         BreadcrumbHost.RenderTransform = _breadcrumbShift;
         _iconsFullWidth = MeasureNavIcons();
         double navLeft = TopNavPanel.Margin.Left;
-        double dividerWidth = TopNavMovableDivider.ActualWidth + TopNavMovableDivider.Margin.Left + TopNavMovableDivider.Margin.Right;
         double fixedWidth = TopNavPanel.ActualWidth - TopNavMovable.ActualWidth;
         double afterNav = navLeft + fixedWidth + _iconsFullWidth + BreadcrumbGap;
         double afterSidebar = RootGrid.Margin.Left + SidebarHost.ActualWidth + SidebarHost.Margin.Right;
@@ -5585,21 +5584,20 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         double rightEdge = TopRightPanel.IsLoaded && TopRightPanel.ActualWidth > 0
             ? TopRightPanel.TranslatePoint(new Point(0, 0), this).X
             : ActualWidth - CaptionReserve;
-        double movableFull = dividerWidth + ExpanderWidth + _iconsFullWidth;
+        double movableFull = ExpanderWidth + _iconsFullWidth;
         double dockedLeft = navLeft + fixedWidth + 2.0;
         bool docked = PageBreadcrumb.HasSubPage && rightEdge - movableFull - BreadcrumbGap > dockedLeft;
         BreadcrumbHost.MaxWidth = docked
             ? Math.Max(0.0, rightEdge - movableFull - BreadcrumbGap - dockedLeft)
             : Math.Max(0.0, ActualWidth - CaptionReserve - left);
         double crumbTarget = docked ? dockedLeft - left : 0.0;
-        double navTarget = docked ? BreadcrumbGap + Math.Min(BreadcrumbHost.ActualWidth, BreadcrumbHost.MaxWidth) - BreadcrumbPanel.Margin.Right - 10.0 : -dividerWidth;
+        double navTarget = docked ? BreadcrumbGap + Math.Min(BreadcrumbHost.ActualWidth, BreadcrumbHost.MaxWidth) - BreadcrumbPanel.Margin.Right - 10.0 : 0.0;
         bool changed = docked != _breadcrumbDocked;
         animate &= (changed || docked) && IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
         _breadcrumbDocked = docked;
         if (changed)
         {
             _navExpanded = false;
-            AnimateTo(TopNavMovableDivider, OpacityProperty, docked ? 1.0 : 0.0, animate);
             AnimateTo(TopNavExpander, OpacityProperty, docked ? 1.0 : 0.0, animate);
             AnimateTo(TopNavExpander, WidthProperty, docked ? ExpanderWidth : 0.0, animate);
             ApplyNavIcons(animate);
@@ -5679,14 +5677,20 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         target.BeginAnimation(property, new DoubleAnimation(value, TimeSpan.FromMilliseconds(300)) { EasingFunction = DockEase });
     }
 
-    private void TopNavMovable_MouseEnter(object sender, MouseEventArgs e) => SetNavExpanded(true);
+    private void NavExpandZone_MouseEnter(object sender, MouseEventArgs e) => SetNavExpanded(true);
 
-    private void TopNavMovable_MouseLeave(object sender, MouseEventArgs e) => SetNavExpanded(false);
+    private void NavExpandZone_MouseLeave(object sender, MouseEventArgs e) =>
+        Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(CollapseNavIfLeft));
+
+    private void CollapseNavIfLeft()
+    {
+        if (!TopNavMovable.IsMouseOver && !TopNavExpander.IsMouseOver)
+            SetNavExpanded(false);
+    }
 
     private void NavMenuPopup_Closed(object? sender, EventArgs e)
     {
-        if (!TopNavMovable.IsMouseOver)
-            SetNavExpanded(false);
+        CollapseNavIfLeft();
     }
 
     private void TopNavExpander_Click(object sender, RoutedEventArgs e) => SetNavExpanded(!_navExpanded);
