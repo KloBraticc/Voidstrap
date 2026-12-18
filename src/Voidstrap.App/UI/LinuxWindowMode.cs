@@ -269,14 +269,18 @@ internal static class LinuxWindowMode
 				|| handle == 0)
 				return;
 			double scale = GetScale(window);
+			int maxWidth = MaxSizeLimit(window.MaxWidth, scale);
+			int maxHeight = MaxSizeLimit(window.MaxHeight, scale);
+			int minWidth = Math.Min(SizeLimit(window.MinWidth, scale), maxWidth);
+			int minHeight = Math.Min(SizeLimit(window.MinHeight, scale), maxHeight);
 			unsafe
 			{
 				Silk.NET.GLFW.Glfw.GetApi().SetWindowSizeLimits(
 					(Silk.NET.GLFW.WindowHandle*)handle,
-					SizeLimit(window.MinWidth, scale),
-					SizeLimit(window.MinHeight, scale),
-					MaxSizeLimit(window.MaxWidth, scale),
-					MaxSizeLimit(window.MaxHeight, scale));
+					minWidth,
+					minHeight,
+					maxWidth,
+					maxHeight);
 			}
 		}
 		catch (Exception ex)
