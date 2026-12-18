@@ -5678,14 +5678,36 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         target.BeginAnimation(property, new DoubleAnimation(value, TimeSpan.FromMilliseconds(300)) { EasingFunction = DockEase });
     }
 
-    private void NavExpandZone_MouseEnter(object sender, MouseEventArgs e) => SetNavExpanded(true);
+    private void NavExpandZone_MouseEnter(object sender, MouseEventArgs e)
+    {
+        _navCollapseTimer?.Stop();
+        SetNavExpanded(true);
+    }
 
-    private void NavExpandZone_MouseLeave(object sender, MouseEventArgs e) =>
-        Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(CollapseNavIfLeft));
+    private void NavExpandZone_MouseLeave(object sender, MouseEventArgs e) => QueueNavCollapse();
+
+    private DispatcherTimer? _navCollapseTimer;
+
+    private void QueueNavCollapse()
+    {
+        if (_navCollapseTimer == null)
+        {
+            _navCollapseTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(350) };
+            _navCollapseTimer.Tick += NavCollapseTimer_Tick;
+        }
+        _navCollapseTimer.Stop();
+        _navCollapseTimer.Start();
+    }
+
+    private void NavCollapseTimer_Tick(object? sender, EventArgs e)
+    {
+        _navCollapseTimer?.Stop();
+        CollapseNavIfLeft();
+    }
 
     private void CollapseNavIfLeft()
     {
-        if (!TopNavMovable.IsMouseOver && !PageBreadcrumb.IsExpanderMouseOver)
+        if (!TopNavMovable.IsMouseOver && !PageBreadcrumb.IsExpanderMouseOver && !HomeTargetButton.IsMouseOver)
             SetNavExpanded(false);
     }
 
@@ -5696,10 +5718,13 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void PageBreadcrumb_ExpanderClicked(object? sender, EventArgs e) => SetNavExpanded(!_navExpanded);
 
-    private void PageBreadcrumb_ExpanderEntered(object? sender, EventArgs e) => SetNavExpanded(true);
+    private void PageBreadcrumb_ExpanderEntered(object? sender, EventArgs e)
+    {
+        _navCollapseTimer?.Stop();
+        SetNavExpanded(true);
+    }
 
-    private void PageBreadcrumb_ExpanderLeft(object? sender, EventArgs e) =>
-        Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(CollapseNavIfLeft));
+    private void PageBreadcrumb_ExpanderLeft(object? sender, EventArgs e) => QueueNavCollapse();
 
     private void SetNavExpanded(bool expanded)
     {
@@ -7806,6 +7831,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             PageBreadcrumb.ExpanderClicked -= PageBreadcrumb_ExpanderClicked;
             PageBreadcrumb.ExpanderEntered -= PageBreadcrumb_ExpanderEntered;
             PageBreadcrumb.ExpanderLeft -= PageBreadcrumb_ExpanderLeft;
+            if (_navCollapseTimer != null)
+            {
+                _navCollapseTimer.Stop();
+                _navCollapseTimer.Tick -= NavCollapseTimer_Tick;
+                _navCollapseTimer = null;
+            }
             ModPagesMenuPopup.Closed -= NavMenuPopup_Closed;
             HasSubPageDescriptor.RemoveValueChanged(PageBreadcrumb, PageBreadcrumb_HasSubPageChanged);
             EffectLayer?.Dispose();

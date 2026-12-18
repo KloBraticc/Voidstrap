@@ -569,26 +569,29 @@
           <TranslateTransform x:Name="PageHeaderShift" />
         </Grid.RenderTransform>
         <StackPanel x:Name="PageTitleHost" Orientation="Horizontal" HorizontalAlignment="Left">
-          <ui:Breadcrumb Name="PageBreadcrumb" Margin="0" FontSize="17" HorizontalAlignment="Left" Icon="Add12" Navigation="{Binding ElementName=RootNavigation}" />
-          <ui:DropDownTitleButton x:Name="HomeTargetButton" Margin="0" Padding="6,2,8,2" ChevronSize="15" ChevronThickness="2.5" Visibility="Collapsed" Text="" ToolTip="Roblox" AutomationProperties.Name="Roblox">
-            <ui:DropDownTitleButton.DropDownMenu>
-              <ContextMenu x:Name="HomeTargetMenu" HasDropShadow="False">
-                <ContextMenu.Template>
-                  <ControlTemplate TargetType="{x:Type ContextMenu}">
-                    <Border Margin="12" MinWidth="200" Background="{DynamicResource LauncherMenuBrush}" BorderBrush="{StaticResource LauncherMenuBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="6" TextElement.FontSize="13.5" TextElement.Foreground="{StaticResource LauncherTextPrimaryBrush}">
-                      <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
-                    </Border>
-                  </ControlTemplate>
-                </ContextMenu.Template>
-                <MenuItem x:Name="HomeTargetRoblox" Header="Roblox" Tag="Active" Style="{StaticResource TopBarMenuItemStyle}" Click="HomeTargetRoblox_Click">
-                  <MenuItem.Icon><Image Width="16" Height="16" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/RobloxPlayerIcon.png" /></MenuItem.Icon>
-                </MenuItem>
-                <MenuItem x:Name="HomeTargetStudio" Header="{resources:Loc Common_Studio}" Style="{StaticResource TopBarMenuItemStyle}" Click="HomeTargetStudio_Click">
-                  <MenuItem.Icon><Image Width="16" Height="16" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/RobloxStudioIcon.png" /></MenuItem.Icon>
-                </MenuItem>
-              </ContextMenu>
-            </ui:DropDownTitleButton.DropDownMenu>
-          </ui:DropDownTitleButton>
+          <ui:Breadcrumb Name="PageBreadcrumb" Margin="0" FontSize="17" HorizontalAlignment="Left" Icon="Add12" Navigation="{Binding ElementName=RootNavigation}">
+            <ui:Breadcrumb.RootTrailing>
+              <ui:DropDownTitleButton x:Name="HomeTargetButton" Margin="2,0,0,0" Padding="4,2,4,2" ChevronSize="15" ChevronThickness="2.5" Visibility="Collapsed" Text="" ToolTip="Roblox" AutomationProperties.Name="Roblox">
+                <ui:DropDownTitleButton.DropDownMenu>
+                  <ContextMenu x:Name="HomeTargetMenu" HasDropShadow="False">
+                    <ContextMenu.Template>
+                      <ControlTemplate TargetType="{x:Type ContextMenu}">
+                        <Border Margin="12" MinWidth="200" Background="{DynamicResource LauncherMenuBrush}" BorderBrush="{StaticResource LauncherMenuBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="6" TextElement.FontSize="13.5" TextElement.Foreground="{StaticResource LauncherTextPrimaryBrush}">
+                          <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                        </Border>
+                      </ControlTemplate>
+                    </ContextMenu.Template>
+                    <MenuItem x:Name="HomeTargetRoblox" Header="Roblox" Tag="Active" Style="{StaticResource TopBarMenuItemStyle}" Click="HomeTargetRoblox_Click">
+                      <MenuItem.Icon><Image Width="16" Height="16" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/RobloxPlayerIcon.png" /></MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem x:Name="HomeTargetStudio" Header="{resources:Loc Common_Studio}" Style="{StaticResource TopBarMenuItemStyle}" Click="HomeTargetStudio_Click">
+                      <MenuItem.Icon><Image Width="16" Height="16" RenderOptions.BitmapScalingMode="Linear" Source="pack://application:,,,/Resources/RobloxStudioIcon.png" /></MenuItem.Icon>
+                    </MenuItem>
+                  </ContextMenu>
+                </ui:DropDownTitleButton.DropDownMenu>
+              </ui:DropDownTitleButton>
+            </ui:Breadcrumb.RootTrailing>
+          </ui:Breadcrumb>
         </StackPanel>
       </Grid>
     </Grid>
