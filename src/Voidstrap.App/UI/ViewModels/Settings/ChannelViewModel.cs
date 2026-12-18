@@ -1048,17 +1048,7 @@ public partial class ChannelViewModel : INotifyPropertyChanged, IDisposable
             App.Settings.Prop.VoidRPC = value;
             try
             {
-                if (Application.Current != null)
-                {
-                    foreach (Window window in Application.Current.Windows)
-                    {
-                        if (window is MainWindow mainWindow)
-                        {
-                            mainWindow.ToggleDiscordRPC(value);
-                            break;
-                        }
-                    }
-                }
+                Voidstrap.Integrations.VoidstrapDiscordStatus.SetEnabled(value);
             }
             catch (Exception ex)
             {

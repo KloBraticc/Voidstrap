@@ -984,6 +984,7 @@ public partial class App : Application
         TryStartup("Card titles", Voidstrap.UI.CardTitleWeight.Install);
         TryStartup("Title bar hover tags", Voidstrap.UI.TitleBarHoverTag.Install);
         TryStartup("Window activity", Voidstrap.UI.WindowActivity.Install);
+        TryStartup("Discord status", Voidstrap.Integrations.VoidstrapDiscordStatus.Install);
         TryStartup("Locale", Locale.Initialize);
         TryStartup("App control", Voidstrap.Utility.AppControl.Initialize);
         TryStartup("Icon font", Voidstrap.Utility.IconFontLoader.Install);

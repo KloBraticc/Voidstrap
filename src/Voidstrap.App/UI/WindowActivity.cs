@@ -24,6 +24,15 @@ public static class WindowActivity
         }
     }
 
+    public static Window? Last
+    {
+        get
+        {
+            Window? window = _active;
+            return window != null && window.IsVisible ? window : null;
+        }
+    }
+
     public static void Install()
     {
         if (_installed)

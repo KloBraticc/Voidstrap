@@ -25,9 +25,6 @@ using System.Windows.Media.Media3D;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
-using DiscordRPC;
-using DiscordRPC.Logging;
-using DiscordRPC.Message;
 using Voidstrap.Enums;
 using Voidstrap.Extensions;
 using Voidstrap.Integrations;
@@ -333,34 +330,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private bool _uiZoomQueued;
 
     private bool _bgGifPausedByDeactivate;
-
-    private DiscordRpcClient? _discordClient;
-
-    private bool _discordReady;
-
-    private DateTime _discordRetryAtUtc;
-
-    private bool _discordFailureLogged;
-
-    private bool _discordClearedLogged;
-
-    private bool _discordRpcEnabled = App.Settings.Prop.VoidRPC;
-
-    private readonly DateTime _voidRpcSessionStart = DateTime.UtcNow;
-
-    private DateTime _lastVoidRpcUpdate = DateTime.MinValue;
-
-    private bool _voidRpcSuppressed;
-
-    private string? _lastVoidRpcDetails;
-
-    private string? _lastVoidRpcExtra;
-
-    private DateTime _lastRobloxCheck = DateTime.MinValue;
-
-    private volatile bool _robloxRunningCached;
-
-    private int _robloxCheckRunning;
 
     private static readonly Dictionary<string, string> _voidRpcPageTitles = new Dictionary<string, string>
     {
@@ -5319,16 +5288,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void InitializeDiscordRPC()
     {
-        _ = SuperviseDiscordRpcAsync(_lifetimeCts.SafeToken());
         if (RootNavigation != null)
         {
             RootNavigation.Navigated += RootNavigation_RpcNavigated;
         }
         Activated += MainWindow_ActivatedRpc;
-        Voidstrap.UI.WindowActivity.Changed += WindowActivity_Changed;
-        _rpcActivityTimer = new DispatcherTimer(DispatcherPriority.Background, Dispatcher) { Interval = TimeSpan.FromSeconds(5) };
-        _rpcActivityTimer.Tick += RpcActivityTimer_Tick;
-        _rpcActivityTimer.Start();
         AddHandler(
             System.Windows.Controls.Primitives.Selector.SelectionChangedEvent,
             new System.Windows.Controls.SelectionChangedEventHandler(OnRpcTabSelectionChanged),
@@ -5340,160 +5304,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _settingsIconMotion = new Voidstrap.UI.SettingsIconMotion(SidebarSettingsButton);
         _ = RefreshAccountButtonAsync();
         Voidstrap.UI.Elements.Settings.Pages.ExtensionViewModel.AnyProgressChanged += OnExtensionProgressChanged;
-        _ = FetchRpcAvatarAsync();
-    }
-
-    private async Task SuperviseDiscordRpcAsync(CancellationToken token)
-    {
-        try
-        {
-            while (!_isClosed && !token.IsCancellationRequested)
-            {
-                if (
-                    _discordRpcEnabled
-                    && _discordClient == null
-                    && DateTime.UtcNow >= _discordRetryAtUtc
-                    && DiscordIpc.TryFindPipe(out int pipe)
-                )
-                {
-                    await Dispatcher.InvokeAsync(() => InitializeDiscordRpcClient(pipe), DispatcherPriority.Background, token);
-                }
-
-                if (_discordRpcEnabled && _discordReady)
-                    await Dispatcher.InvokeAsync(UpdateDiscordPresence, DispatcherPriority.Background, token);
-
-                await Task.Delay(DiscordIpc.PollInterval, token).ConfigureAwait(false);
-            }
-        }
-        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
-    }
-
-    private void InitializeDiscordRpcClient(int pipe)
-    {
-        if (_isClosed || !_discordRpcEnabled || _discordClient != null)
-            return;
-
-        DiscordRpcLogger logger = new DiscordRpcLogger("DiscordRichPresence::App") { Level = LogLevel.Warning };
-        DiscordRpcClient client = DiscordIpc.CreateClient(
-            "1459679943498661910",
-            pipe,
-            static () => Voidstrap.Utility.Branding.Name + " " + VoidstrapPresence.PlatformName,
-            logger
-        );
-        client.OnReady += DiscordClient_OnReady;
-        client.OnError += DiscordClient_OnError;
-        client.OnConnectionFailed += DiscordClient_OnConnectionFailed;
-        client.OnClose += DiscordClient_OnClose;
-        client.OnPresenceUpdate += DiscordClient_OnPresenceUpdate;
-        _discordClient = client;
-        try
-        {
-            client.Initialize();
-        }
-        catch
-        {
-            LogDiscordDisconnectOnce();
-            ReleaseDiscordRpcClient();
-        }
-    }
-
-    private void DiscordClient_OnConnectionFailed(object sender, ConnectionFailedMessage e)
-    {
-        if (!Dispatcher.HasShutdownStarted)
-        {
-            Dispatcher.BeginInvoke(new Action(() => RetryDiscordRpcLater(sender)));
-        }
-    }
-
-    private void DiscordClient_OnClose(object sender, CloseMessage e)
-    {
-        if (!Dispatcher.HasShutdownStarted)
-            Dispatcher.BeginInvoke(new Action(() => RetryDiscordRpcLater(sender)));
-    }
-
-    private object? _discordConfirmedClient;
-
-    private void DiscordClient_OnPresenceUpdate(object sender, PresenceMessage e)
-    {
-        if (_isClosed || !ReferenceEquals(sender, _discordClient) || ReferenceEquals(sender, _discordConfirmedClient))
-            return;
-        _discordConfirmedClient = sender;
-        _discordFailureLogged = false;
-        _discordClearedLogged = false;
-        App.Logger.WriteLine("DiscordRPC", "Discord confirmed the Voidstrap activity");
-    }
-
-    private void RetryDiscordRpcLater(object client)
-    {
-        if (!ReferenceEquals(client, _discordClient))
-            return;
-
-        LogDiscordDisconnectOnce();
-        _discordRetryAtUtc = DateTime.UtcNow + DiscordIpc.RetryDelay;
-        ReleaseDiscordRpcClient();
-    }
-
-    private void LogDiscordDisconnectOnce()
-    {
-        if (_discordFailureLogged)
-            return;
-        _discordFailureLogged = true;
-        _discordClearedLogged = false;
-        App.Logger.WriteLine(
-            "DiscordRPC",
-            "Discord connection failed, retrying in " + (int)DiscordIpc.RetryDelay.TotalSeconds + " seconds"
-        );
-    }
-
-    private void ReleaseDiscordRpcClient()
-    {
-        DiscordRpcClient? client = _discordClient;
-        _discordClient = null;
-        _discordReady = false;
-        if (client == null)
-            return;
-
-        client.OnReady -= DiscordClient_OnReady;
-        client.OnError -= DiscordClient_OnError;
-        client.OnConnectionFailed -= DiscordClient_OnConnectionFailed;
-        client.OnClose -= DiscordClient_OnClose;
-        client.OnPresenceUpdate -= DiscordClient_OnPresenceUpdate;
-        DiscordIpc.Close(client);
-        if (!_discordClearedLogged)
-        {
-            _discordClearedLogged = true;
-            App.Logger.WriteLine("DiscordRPC", "Cleared the Voidstrap status and closed the connection");
-        }
-    }
-
-    private void DiscordClient_OnReady(object sender, ReadyMessage e)
-    {
-        if (Dispatcher.HasShutdownStarted || Dispatcher.HasShutdownFinished)
-            return;
-        Dispatcher.BeginInvoke(
-            new Action(() =>
-            {
-                if (_isClosed || !ReferenceEquals(sender, _discordClient))
-                    return;
-                _discordReady = true;
-                _discordFailureLogged = false;
-                _discordClearedLogged = false;
-                _lastVoidRpcDetails = null;
-                _lastVoidRpcExtra = null;
-                _lastVoidRpcUpdate = DateTime.MinValue;
-                _voidRpcSuppressed = false;
-                App.Logger.WriteLine(
-                    "DiscordRPC",
-                    "Discord RPC is ready for " + Voidstrap.Utility.Branding.Name + " " + VoidstrapPresence.PlatformName
-                );
-                UpdateDiscordPresence();
-            })
-        );
-    }
-
-    private void DiscordClient_OnError(object sender, ErrorMessage e)
-    {
-        App.Logger.WriteLine("DiscordRPC", "DiscordRPC Error: " + e.Message);
     }
 
     private void RootNavigation_RpcNavigated(INavigation sender, RoutedNavigationEventArgs e)
@@ -5506,39 +5316,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         UpdateDiscordPresence();
     }
 
-    private DispatcherTimer? _rpcActivityTimer;
-
-    private void WindowActivity_Changed(object? sender, EventArgs e)
-    {
-        _lastVoidRpcUpdate = DateTime.MinValue;
-        UpdateDiscordPresence();
-    }
-
-    private void RpcActivityTimer_Tick(object? sender, EventArgs e)
-    {
-        UpdateDiscordPresence();
-    }
-
-    private static string? ActiveOtherWindowTitle(Window main)
-    {
-        Window? active = Voidstrap.UI.WindowActivity.Active;
-        if (active == null || ReferenceEquals(active, main))
-            return null;
-        string title = (active.Title ?? "").Trim();
-        return title.Length < 2 ? null : title;
-    }
-
     private void MainWindow_ClosedRpc(object? sender, EventArgs e)
     {
         PageBreadcrumb.RootItemChanged -= PageBreadcrumb_RootItemChanged;
         Activated -= MainWindow_ActivatedRpc;
-        Voidstrap.UI.WindowActivity.Changed -= WindowActivity_Changed;
-        if (_rpcActivityTimer != null)
-        {
-            _rpcActivityTimer.Stop();
-            _rpcActivityTimer.Tick -= RpcActivityTimer_Tick;
-            _rpcActivityTimer = null;
-        }
         RemoveHandler(
             System.Windows.Controls.Primitives.Selector.SelectionChangedEvent,
             new System.Windows.Controls.SelectionChangedEventHandler(OnRpcTabSelectionChanged)
@@ -5622,155 +5403,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (!ReferenceEquals(RootFrame.Content, _accountsPage))
         {
             RootNavigation.NavigateExternal(_accountsPage);
-        }
-    }
-
-    private string _voidRpcSmallImageUrl = "";
-
-    private string _voidRpcSmallImageText = "";
-
-    private bool _voidRpcAvatarLoading;
-
-    private void RefreshRpcAvatar()
-    {
-        _lastVoidRpcDetails = null;
-        _lastVoidRpcExtra = null;
-        _lastVoidRpcUpdate = DateTime.MinValue;
-        UpdateDiscordPresence();
-    }
-
-    private async Task FetchRpcAvatarAsync()
-    {
-        try
-        {
-            string? cookie = Voidstrap.Integrations.RobloxCookie.Get();
-            if (string.IsNullOrEmpty(cookie))
-            {
-                return;
-            }
-            _voidRpcAvatarLoading = true;
-            await Dispatcher.InvokeAsync(RefreshRpcAvatar);
-            long robloxId = 0;
-            string userName = "";
-            using (var cts = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeCts.SafeToken()))
-            using (
-                var request = new System.Net.Http.HttpRequestMessage(
-                    System.Net.Http.HttpMethod.Get,
-                    "https://users.roblox.com/v1/users/authenticated"
-                )
-            )
-            {
-                cts.CancelAfter(TimeSpan.FromSeconds(15));
-                request.Headers.TryAddWithoutValidation("Cookie", ".ROBLOSECURITY=" + cookie);
-                using var response = await App
-                    .HttpClient.SendAsync(request, System.Net.Http.HttpCompletionOption.ResponseHeadersRead, cts.Token)
-                    .ConfigureAwait(continueOnCapturedContext: false);
-                if (!response.IsSuccessStatusCode)
-                {
-                    return;
-                }
-                string text = await Voidstrap
-                    .Utility.Http.ReadStringBoundedAsync(response.Content, 200000, cts.Token)
-                    .ConfigureAwait(continueOnCapturedContext: false);
-                using var doc = System.Text.Json.JsonDocument.Parse(text);
-                if (doc.RootElement.TryGetProperty("id", out var idProp) && idProp.ValueKind == System.Text.Json.JsonValueKind.Number)
-                {
-                    idProp.TryGetInt64(out robloxId);
-                }
-                if (doc.RootElement.TryGetProperty("displayName", out var dn) && dn.ValueKind == System.Text.Json.JsonValueKind.String)
-                {
-                    userName = dn.GetString() ?? "";
-                }
-                if (
-                    string.IsNullOrEmpty(userName)
-                    && doc.RootElement.TryGetProperty("name", out var nm)
-                    && nm.ValueKind == System.Text.Json.JsonValueKind.String
-                )
-                {
-                    userName = nm.GetString() ?? "";
-                }
-            }
-            if (robloxId <= 0)
-            {
-                return;
-            }
-            string imageUrl = "";
-            using (var cts2 = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeCts.SafeToken()))
-            {
-                cts2.CancelAfter(TimeSpan.FromSeconds(15));
-                using var thumbResponse = await App
-                    .HttpClient.GetAsync(
-                        "https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds="
-                            + robloxId
-                            + "&size=150x150&format=Png&isCircular=true",
-                        System.Net.Http.HttpCompletionOption.ResponseHeadersRead,
-                        cts2.Token
-                    )
-                    .ConfigureAwait(continueOnCapturedContext: false);
-                if (!thumbResponse.IsSuccessStatusCode)
-                {
-                    return;
-                }
-                string thumbText = await Voidstrap
-                    .Utility.Http.ReadStringBoundedAsync(thumbResponse.Content, 200000, cts2.Token)
-                    .ConfigureAwait(continueOnCapturedContext: false);
-                using var thumbDoc = System.Text.Json.JsonDocument.Parse(thumbText);
-                if (
-                    thumbDoc.RootElement.TryGetProperty("data", out var dataProp)
-                    && dataProp.ValueKind == System.Text.Json.JsonValueKind.Array
-                    && dataProp.GetArrayLength() > 0
-                )
-                {
-                    var first = dataProp[0];
-                    if (first.TryGetProperty("imageUrl", out var urlProp) && urlProp.ValueKind == System.Text.Json.JsonValueKind.String)
-                    {
-                        imageUrl = urlProp.GetString() ?? "";
-                    }
-                }
-            }
-            if (string.IsNullOrEmpty(imageUrl) || imageUrl.Length > 250)
-            {
-                return;
-            }
-            if (!Uri.TryCreate(imageUrl, UriKind.Absolute, out Uri? imageUri) || imageUri.Scheme != Uri.UriSchemeHttps)
-            {
-                return;
-            }
-            string host = imageUri.Host.ToLowerInvariant();
-            if (
-                host != "tr.rbxcdn.com"
-                && !host.EndsWith(".rbxcdn.com", StringComparison.Ordinal)
-                && !host.EndsWith(".roblox.com", StringComparison.Ordinal)
-            )
-            {
-                return;
-            }
-            _voidRpcSmallImageUrl = imageUri.AbsoluteUri;
-            if (!string.IsNullOrEmpty(userName))
-            {
-                _voidRpcSmallImageText = userName;
-            }
-            _voidRpcAvatarLoading = false;
-            await Dispatcher.InvokeAsync(RefreshRpcAvatar);
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("DiscordRPC", "Avatar fetch failed: " + ex.GetType().Name);
-        }
-        finally
-        {
-            if (_voidRpcAvatarLoading)
-            {
-                _voidRpcAvatarLoading = false;
-                if (!_lifetimeCts.IsCancellationRequested)
-                {
-                    try
-                    {
-                        await Dispatcher.InvokeAsync(RefreshRpcAvatar);
-                    }
-                    catch { }
-                }
-            }
         }
     }
 
@@ -5951,26 +5583,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         return null;
     }
 
-    public void ToggleDiscordRPC(bool enabled)
-    {
-        _discordRpcEnabled = enabled;
-        if (_discordClient != null)
-        {
-            if (!_discordRpcEnabled)
-            {
-                _discordClient.ClearPresence();
-                _lastVoidRpcDetails = null;
-                _lastVoidRpcExtra = null;
-                App.Logger.WriteLine("DiscordRPC", "DiscordRPC disabled.");
-            }
-            else
-            {
-                UpdateDiscordPresence();
-                App.Logger.WriteLine("DiscordRPC", "DiscordRPC enabled.");
-            }
-        }
-    }
-
     public void ApplyGradientMovement(bool enabled)
     {
         if (!Voidstrap.Utility.Platform.IsWindows)
@@ -6010,78 +5622,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             App.Logger.WriteException("MainWindow::ApplyGradientOpacityLive", ex);
         }
     }
-
-    private bool IsRobloxRunning()
+    internal (string Details, VoidstrapPresenceContext? Context) GetDiscordStatus()
     {
-        if (_lastRobloxCheck == DateTime.MinValue && Interlocked.Exchange(ref _robloxCheckRunning, 1) == 0)
-        {
-            _lastRobloxCheck = DateTime.UtcNow;
-            RefreshRobloxRunning();
-            return _robloxRunningCached;
-        }
-        if ((DateTime.UtcNow - _lastRobloxCheck).TotalMilliseconds >= 1000.0 && Interlocked.Exchange(ref _robloxCheckRunning, 1) == 0)
-        {
-            _lastRobloxCheck = DateTime.UtcNow;
-            _ = Task.Run(RefreshRobloxRunning);
-        }
-        return _robloxRunningCached;
-    }
-
-    private void RefreshRobloxRunning()
-    {
-        try
-        {
-            _robloxRunningCached = Voidstrap.Utility.Platform.UsesLinuxHost
-                ? (
-                    Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsMocktailRunningNow()
-                    || Voidstrap.Platform.Linux.LinuxSoberProcessProbe.IsRunningNow()
-                )
-                : (
-                    Voidstrap.Utility.Platform.IsMacOS
-                        ? Voidstrap.Utility.MacRobloxProcesses.IsGameRunning()
-                        : AnyProcessRunning(Voidstrap.Utility.Platform.RobloxPlayerProcessName)
-                ) || AnyProcessRunning(Voidstrap.Utility.Platform.RobloxStudioProcessName);
-        }
-        catch
-        {
-            _robloxRunningCached = false;
-        }
-        finally
-        {
-            Interlocked.Exchange(ref _robloxCheckRunning, 0);
-        }
-    }
-
-    private static bool AnyProcessRunning(string name) => Voidstrap.Utility.ProcessScan.Any(name);
-
-    private void UpdateDiscordPresence()
-    {
-        if (_discordClient == null || !_discordReady || !_discordRpcEnabled || !DiscordIpc.IsReady(_discordClient))
-        {
-            return;
-        }
-        if (IsRobloxRunning())
-        {
-            if (!_voidRpcSuppressed)
-            {
-                try
-                {
-                    _discordClient.ClearPresence();
-                }
-                catch { }
-                _voidRpcSuppressed = true;
-                App.Logger.WriteLine("DiscordRPC", "Roblox is running, hid the Voidstrap status so the game status shows");
-                _lastVoidRpcDetails = null;
-                _lastVoidRpcExtra = null;
-            }
-            return;
-        }
-        _voidRpcSuppressed = false;
-        if ((DateTime.UtcNow - _lastVoidRpcUpdate).TotalMilliseconds < 1500.0)
-        {
-            return;
-        }
-        _lastVoidRpcUpdate = DateTime.UtcNow;
         var (text, text2) = GetCurrentPageInfo();
         string details;
         VoidstrapPresenceContext? context = VoidstrapPresence.Current;
@@ -6089,16 +5631,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             context = null;
         }
-        string? otherWindow = ActiveOtherWindowTitle(this);
-        if (Voidstrap.UI.WindowActivity.IdleFor.TotalMilliseconds >= App.PresenceIdleMs)
-        {
-            details = Voidstrap.Utility.RpcText.Mark("Idle");
-        }
-        else if (otherWindow != null)
-        {
-            details = otherWindow;
-        }
-        else if (context != null)
+        if (context != null)
         {
             details = context.Details;
         }
@@ -6127,105 +5660,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             details = Voidstrap.Utility.RpcText.Mark("Idle");
         }
-        details = DiscordPresenceGuard.Text(details);
-        if (details.Length < 2)
-        {
-            details = Voidstrap.Utility.Branding.Name;
-        }
-        string imageUrl = context != null && VoidstrapPresence.IsWebUrl(context.ImageUrl) ? DiscordPresenceGuard.Key(context.ImageUrl) : "";
-        string buttonUrl = context != null && VoidstrapPresence.IsWebUrl(context.ButtonUrl) ? context.ButtonUrl : "";
-        string extra =
-            imageUrl
-            + "|"
-            + buttonUrl
-            + "|"
-            + Voidstrap.Utility.Branding.Name
-            + "|"
-            + Voidstrap.Utility.RpcText.Render(details);
-        if (details == _lastVoidRpcDetails && extra == _lastVoidRpcExtra)
-        {
-            return;
-        }
-        string text3 = "";
-        try
-        {
-            text3 = App.Version ?? "";
-        }
-        catch
-        {
-            text3 = "";
-        }
-        string versionText = string.IsNullOrWhiteSpace(text3)
-            ? Voidstrap.Utility.Branding.Name
-            : Voidstrap.Utility.Branding.Name + " v" + text3;
-        string VoidstrapLogo = Voidstrap.Utility.Branding.RpcLogoUrl;
-        try
-        {
-            Assets assets =
-                imageUrl.Length > 0
-                    ? new Assets
-                    {
-                        LargeImageKey = imageUrl,
-                        LargeImageText = DiscordPresenceGuard.Text(context!.ImageText.Length > 0 ? context.ImageText : details),
-                        SmallImageKey = VoidstrapLogo,
-                        SmallImageText = versionText,
-                    }
-                    : new Assets
-                    {
-                        LargeImageKey = VoidstrapLogo,
-                        LargeImageText = versionText,
-                        SmallImageKey =
-                            _voidRpcSmallImageUrl.Length == 0 && _voidRpcAvatarLoading
-                                ? App.RpcLoadingImageUrl
-                                : DiscordPresenceGuard.Key(_voidRpcSmallImageUrl),
-                        SmallImageText = string.IsNullOrEmpty(_voidRpcSmallImageUrl)
-                            ? string.Empty
-                            : DiscordPresenceGuard.Text(_voidRpcSmallImageText.Length > 0 ? _voidRpcSmallImageText : "Roblox"),
-                    };
-            DiscordRPC.Button[] buttons =
-                buttonUrl.Length > 0
-                    ? new DiscordRPC.Button[2]
-                    {
-                        new DiscordRPC.Button { Label = DiscordPresenceGuard.Label(context!.ButtonLabel, "Open"), Url = buttonUrl },
-                        new DiscordRPC.Button
-                        {
-                            Label = Voidstrap.Utility.RpcText.Mark("Get") + " " + Voidstrap.Utility.Branding.Name,
-                            Url = App.ProjectDownloadLink,
-                        },
-                    }
-                    : new DiscordRPC.Button[2]
-                    {
-                        new DiscordRPC.Button
-                        {
-                            Label = Voidstrap.Utility.RpcText.Mark("Get") + " " + Voidstrap.Utility.Branding.Name,
-                            Url = App.ProjectDownloadLink,
-                        },
-                        new DiscordRPC.Button { Label = "Join the Discord", Url = "https://discord.gg/bzdbHHytFR" },
-                    };
-            if (
-                !_discordClient.SetPresenceSafe(
-                    new DiscordRPC.RichPresence
-                    {
-                        Details = details,
-                        State = null,
-                        StatusDisplay = StatusDisplayType.Name,
-                        Timestamps = new Timestamps(_voidRpcSessionStart),
-                        Assets = assets,
-                        Buttons = buttons,
-                    }
-                )
-            )
-            {
-                return;
-            }
-            _lastVoidRpcDetails = details;
-            _lastVoidRpcExtra = extra;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("DiscordRPC", "SetPresence failed: " + ex.Message);
-        }
+        return (details, context);
     }
+
+    private static void UpdateDiscordPresence() => VoidstrapDiscordStatus.Refresh();
 
     private async void MainWindow_Loaded(object? sender, RoutedEventArgs e)
     {
@@ -8258,7 +7696,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             }
         }
         catch { }
-        ReleaseDiscordRpcClient();
         try
         {
             (TryFindResource("IntroStoryboard") as Storyboard)?.Remove(IntroOverlay);
