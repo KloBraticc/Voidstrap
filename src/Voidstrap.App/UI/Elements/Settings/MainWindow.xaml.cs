@@ -5560,42 +5560,114 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             PlaceBreadcrumb(true);
     }
 
+    private const double ExpanderWidth = 32.0;
+
+    private double _iconsFullWidth;
+
+    private bool _navExpanded;
+
+    private double _navTargetX = double.NaN;
+
+    private double _crumbTargetX = double.NaN;
+
     private void PlaceBreadcrumb(bool animate)
     {
         TopNavMovable.RenderTransform = _navShift;
         BreadcrumbHost.RenderTransform = _breadcrumbShift;
+        if (!_breadcrumbDocked && double.IsNaN(TopNavIcons.Width) && TopNavIcons.ActualWidth > 0)
+            _iconsFullWidth = TopNavIcons.ActualWidth;
         double navLeft = TopNavPanel.Margin.Left;
         double dividerWidth = TopNavMovableDivider.ActualWidth + TopNavMovableDivider.Margin.Left + TopNavMovableDivider.Margin.Right;
         double fixedWidth = TopNavPanel.ActualWidth - TopNavMovable.ActualWidth;
-        double afterNav = navLeft + TopNavPanel.ActualWidth - dividerWidth + BreadcrumbGap;
+        double afterNav = navLeft + fixedWidth + _iconsFullWidth + BreadcrumbGap;
         double afterSidebar = RootGrid.Margin.Left + SidebarHost.ActualWidth + SidebarHost.Margin.Right;
         double left = Math.Max(afterNav, afterSidebar);
         BreadcrumbHost.Margin = new Thickness(left, 0, 0, 0);
         double rightEdge = TopRightPanel.IsLoaded && TopRightPanel.ActualWidth > 0
             ? TopRightPanel.TranslatePoint(new Point(0, 0), this).X
             : ActualWidth - CaptionReserve;
+        double movableFull = dividerWidth + ExpanderWidth + _iconsFullWidth;
         double dockedLeft = navLeft + fixedWidth + 2.0;
-        bool docked = PageBreadcrumb.HasSubPage && rightEdge - TopNavMovable.ActualWidth - BreadcrumbGap > dockedLeft;
+        bool docked = PageBreadcrumb.HasSubPage && rightEdge - movableFull - BreadcrumbGap > dockedLeft;
         BreadcrumbHost.MaxWidth = docked
-            ? Math.Max(0.0, rightEdge - TopNavMovable.ActualWidth - BreadcrumbGap - dockedLeft)
+            ? Math.Max(0.0, rightEdge - movableFull - BreadcrumbGap - dockedLeft)
             : Math.Max(0.0, ActualWidth - CaptionReserve - left);
         double crumbTarget = docked ? dockedLeft - left : 0.0;
         double navTarget = docked ? BreadcrumbGap + Math.Min(BreadcrumbHost.ActualWidth, BreadcrumbHost.MaxWidth) - BreadcrumbPanel.Margin.Right : -dividerWidth;
-        animate &= (docked != _breadcrumbDocked || docked) && IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
+        bool changed = docked != _breadcrumbDocked;
+        animate &= (changed || docked) && IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
         _breadcrumbDocked = docked;
-        Slide(_navShift, navTarget, animate);
-        if (animate)
-            TopNavMovableDivider.BeginAnimation(OpacityProperty, new DoubleAnimation(docked ? 1.0 : 0.0, TimeSpan.FromMilliseconds(340)) { EasingFunction = DockEase });
-        else
+        if (changed)
         {
-            TopNavMovableDivider.BeginAnimation(OpacityProperty, null);
-            TopNavMovableDivider.Opacity = docked ? 1.0 : 0.0;
+            _navExpanded = false;
+            AnimateTo(TopNavMovableDivider, OpacityProperty, docked ? 1.0 : 0.0, animate);
+            AnimateTo(TopNavExpander, OpacityProperty, docked ? 1.0 : 0.0, animate);
+            AnimateTo(TopNavExpander, WidthProperty, docked ? ExpanderWidth : 0.0, animate);
+            ApplyNavIcons(animate);
         }
-        Slide(_breadcrumbShift, crumbTarget, animate);
+        Slide(_navShift, navTarget, ref _navTargetX, animate);
+        Slide(_breadcrumbShift, crumbTarget, ref _crumbTargetX, animate);
     }
 
-    private static void Slide(TranslateTransform transform, double target, bool animate)
+    private void ApplyNavIcons(bool animate)
     {
+        bool open = !_breadcrumbDocked || _navExpanded;
+        animate &= IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
+        AnimateTo(TopNavExpanderRotate, RotateTransform.AngleProperty, _navExpanded ? 180.0 : 0.0, animate);
+        if (!_breadcrumbDocked && !animate)
+        {
+            TopNavIcons.BeginAnimation(WidthProperty, null);
+            TopNavIcons.Width = double.NaN;
+            TopNavIcons.Opacity = 1.0;
+            return;
+        }
+        AnimateTo(TopNavIcons, WidthProperty, open ? _iconsFullWidth : 0.0, animate);
+        AnimateTo(TopNavIcons, OpacityProperty, open ? 1.0 : 0.0, animate);
+    }
+
+    private static void AnimateTo(Animatable target, DependencyProperty property, double value, bool animate)
+    {
+        if (!animate)
+        {
+            target.BeginAnimation(property, null);
+            target.SetValue(property, value);
+            return;
+        }
+        target.BeginAnimation(property, new DoubleAnimation(value, TimeSpan.FromMilliseconds(300)) { EasingFunction = DockEase });
+    }
+
+    private static void AnimateTo(UIElement target, DependencyProperty property, double value, bool animate)
+    {
+        if (!animate)
+        {
+            target.BeginAnimation(property, null);
+            target.SetValue(property, value);
+            return;
+        }
+        target.BeginAnimation(property, new DoubleAnimation(value, TimeSpan.FromMilliseconds(300)) { EasingFunction = DockEase });
+    }
+
+    private void TopNavMovable_MouseEnter(object sender, MouseEventArgs e) => SetNavExpanded(true);
+
+    private void TopNavMovable_MouseLeave(object sender, MouseEventArgs e) => SetNavExpanded(false);
+
+    private void TopNavExpander_Click(object sender, RoutedEventArgs e) => SetNavExpanded(!_navExpanded);
+
+    private void SetNavExpanded(bool expanded)
+    {
+        if (!_breadcrumbDocked || expanded == _navExpanded)
+            return;
+        if (!expanded && (PagesMenuPopup.IsOpen || ModPagesMenuPopup.IsOpen))
+            return;
+        _navExpanded = expanded;
+        ApplyNavIcons(true);
+    }
+
+    private void Slide(TranslateTransform transform, double target, ref double last, bool animate)
+    {
+        if (!animate && Math.Abs(target - last) < 0.5 && transform.HasAnimatedProperties)
+            return;
+        last = target;
         if (!animate)
         {
             transform.BeginAnimation(TranslateTransform.XProperty, null);
