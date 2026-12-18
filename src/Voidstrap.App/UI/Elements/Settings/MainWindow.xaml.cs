@@ -5574,8 +5574,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         TopNavMovable.RenderTransform = _navShift;
         BreadcrumbHost.RenderTransform = _breadcrumbShift;
-        if (!_breadcrumbDocked && double.IsNaN(TopNavIcons.Width) && TopNavIcons.ActualWidth > 0)
-            _iconsFullWidth = TopNavIcons.ActualWidth;
+        _iconsFullWidth = MeasureNavIcons();
         double navLeft = TopNavPanel.Margin.Left;
         double dividerWidth = TopNavMovableDivider.ActualWidth + TopNavMovableDivider.Margin.Left + TopNavMovableDivider.Margin.Right;
         double fixedWidth = TopNavPanel.ActualWidth - TopNavMovable.ActualWidth;
@@ -5609,8 +5608,25 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         Slide(_breadcrumbShift, crumbTarget, ref _crumbTargetX, animate);
     }
 
+    private void NavIconsRelease_Completed(object? sender, EventArgs e)
+    {
+        if (sender is AnimationClock clock)
+            clock.Completed -= NavIconsRelease_Completed;
+        if (_breadcrumbDocked)
+            return;
+        TopNavIcons.BeginAnimation(WidthProperty, null);
+        TopNavIcons.Width = double.NaN;
+    }
+
+    private double MeasureNavIcons()
+    {
+        TopNavIconsContent.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        return TopNavIconsContent.DesiredSize.Width;
+    }
+
     private void ApplyNavIcons(bool animate)
     {
+        _iconsFullWidth = MeasureNavIcons();
         bool open = !_breadcrumbDocked || _navExpanded;
         animate &= IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
         AnimateTo(TopNavExpanderRotate, RotateTransform.AngleProperty, _navExpanded ? 180.0 : 0.0, animate);
@@ -5621,7 +5637,16 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             TopNavIcons.Opacity = 1.0;
             return;
         }
-        AnimateTo(TopNavIcons, WidthProperty, open ? _iconsFullWidth : 0.0, animate);
+        if (!_breadcrumbDocked)
+        {
+            if (double.IsNaN(TopNavIcons.Width))
+                TopNavIcons.Width = TopNavIcons.ActualWidth;
+            DoubleAnimation release = new(_iconsFullWidth, TimeSpan.FromMilliseconds(300)) { EasingFunction = DockEase };
+            release.Completed += NavIconsRelease_Completed;
+            TopNavIcons.BeginAnimation(WidthProperty, release);
+        }
+        else
+            AnimateTo(TopNavIcons, WidthProperty, open ? _iconsFullWidth : 0.0, animate);
         AnimateTo(TopNavIcons, OpacityProperty, open ? 1.0 : 0.0, animate);
     }
 
