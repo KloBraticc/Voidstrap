@@ -379,7 +379,7 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
     {
         if (ResizeMode != ResizeMode.CanResize && ResizeMode != ResizeMode.CanResizeWithGrip)
             return;
-        Rect work = SystemParameters.WorkArea;
+        Rect work = ResolveOwnWorkArea();
         if (work.Width <= 0 || work.Height <= 0)
             return;
         if (MinWidth > work.Width)
@@ -390,6 +390,24 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
             Width = work.Width;
         if (!double.IsNaN(Height) && Height > work.Height)
             Height = work.Height;
+    }
+
+    private Rect ResolveOwnWorkArea()
+    {
+        if (Voidstrap.Utility.Platform.IsWindows && _hwndSource != null)
+        {
+            IntPtr monitor = MonitorFromWindow(_hwndSource.Handle, 2u);
+            NativeMonitorInfo info = default(NativeMonitorInfo);
+            info.Size = System.Runtime.InteropServices.Marshal.SizeOf<NativeMonitorInfo>();
+            if (monitor != IntPtr.Zero && GetMonitorInfo(monitor, ref info) && _hwndSource.CompositionTarget is { } target)
+            {
+                System.Windows.Media.Matrix fromDevice = target.TransformFromDevice;
+                Point topLeft = fromDevice.Transform(new Point(info.Work.Left, info.Work.Top));
+                Point bottomRight = fromDevice.Transform(new Point(info.Work.Right, info.Work.Bottom));
+                return new Rect(topLeft, bottomRight);
+            }
+        }
+        return Voidstrap.Utility.ScreenMetrics.WorkArea;
     }
 
     protected override void OnActivated(EventArgs e)
