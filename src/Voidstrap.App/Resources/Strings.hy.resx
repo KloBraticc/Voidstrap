@@ -725,9 +725,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Հատուկ շնորհակալություն</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap-ի ֆորկ։</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord սերվեր</value>
   </data>
@@ -1002,9 +999,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Էմոջիի նախընտրելի տեսակը</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Ընտրեք կուրսորի ոճը, որը համապատասխանում է ձեր խաղաոճին:</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Մկնիկի կուրսորը</value>
   </data>
@@ -1019,9 +1013,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Ընդօրինակեք հին կերպարների հնչյունները</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Վերադարձրեք դասական «օֆ» մահվան ձայնը:</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Օգտագործեք հին մահվան ձայնը</value>
@@ -1128,26 +1119,14 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
     <value>Տեղադրեք</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Ավարտում</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Ետ</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Հաջորդը</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Շնորհակալություն Voidstrap-ը ներբեռնելու համար:
-
-Այս տեղադրման գործընթացը կլինի արագ և պարզ, և դուք կկարողանաք կարգավորել Voidstrap-ի ցանկացած կարգավորում տեղադրումից հետո:</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Ընտրեք, թե որտեղ տեղադրել</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox-ը նույնպես կտեղադրվի այս ճանապարհին: Փոխեք սա, եթե նախընտրում եք տեղադրել ձեր բոլոր խաղերը առանձին սկավառակի վրա: Հակառակ դեպքում, խորհուրդ է տրվում պահել սա այնպես, ինչպես կա:</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Գոյություն ունեցող տվյալներ են գտնվել: Ձեր ռեժիմներն ու կարգավորումները կվերականգնվեն:</value>
@@ -1160,15 +1139,6 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Սկսել ցանկի պատկերակը</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap-ը տեղադրվել է: 
- 
-Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործարկեքVoidstrap -ով: Մինչ այդ, դուք կարող եք կարգավորելVoidstrap -ի կարգավորումները: 
- 
-Մի օգտագործեք «Roblox Player» դյուրանցումըVoidstrap -ը չի աշխատի դրա հետ: Եթե Voidstrap-ը չի երևում վեբկայքից գործարկվելիս, աշխատասեղանից մեկ անգամ բացեքRoblox -ըVoidstrap -ով՝ այն շտկելու համար: 
- 
-Ի՞նչ կցանկանայիք անել:</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Կարգավորեք Voidstrap-ի կարգավորումները</value>
@@ -1360,9 +1330,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox-ի թարմացումը չեղարկվում է:</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Ալիք</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Գործարկեք Roblox Studio-ը</value>
@@ -1564,26 +1531,8 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Նախապատմություն և միջերես</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Անհատականացրեք տեղադրիչը և հիմնական հավելվածը:</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Ֆոնային ձյուն</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Ավելացնում է նուրբ ձյան էֆեկտ ֆոնին:</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Գրադիենտ շարժում</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Թույլ է տալիս, որ ֆոնային գրադիենտը հետևի ցուցիչին:</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Սահուն ոլորում</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Անիմացիաներ, որոնք պտտվում են ինտերֆեյսի ողջ ընթացքում:</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Մաքրել տառատեսակը</value>
@@ -1591,23 +1540,11 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Օգտագործում է տեքստի ավելի հստակ արտապատկերում Voidstrap-ի վերագործարկումից հետո:</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Պատվերով ֆոն</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Օգտագործեք պատկեր, GIF կամ տեսանյութ և կարգավորեք, թե ինչպես է այն հայտնվում:</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Գրադիենտ անթափանցիկություն</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Մուգ ծածկույթ</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Ցուցադրել ամենուր</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Հեռացնել ֆոնը</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Անհատականացնել</value>
@@ -1615,14 +1552,8 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Պատուհանի ֆոն</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Ընտրեք Voidstrap պատուհանների հետևում ցուցադրված նյութը:</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Էջի խոշորացում</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Կարգավորեք պարամետրերի էջերի չափը:</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG. հաշվի մշտական սահմանափակում</value>
@@ -2196,22 +2127,6 @@ Roblox-ը կտեղադրվի, երբ այն առաջին անգամ գործար
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>SwiftTunnel -ի վերջին թողարկումն այս համակարգչի համար հաստատված Windows տեղադրող չունի</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Ընտրեք, թե որտեղ պետք է պահվեն Voidstrap տվյալները</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap-ն այստեղ պահում է իր կարգավորումներն ու ռեժիմները: Հավելվածը մնում է իր ընթացիկ վայրում: Roblox-ը տեղադրված է առանձին հավելվածներում:</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap-ը պատրաստ է։
-
-Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործարկեքVoidstrap -ի միջոցով: Դուք կարող եք կարգավորել ձեր կարգավորումները նախքան գործարկումը:
-
-Ի՞նչ կցանկանայիք անել:</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox macOS-ի համար</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap-ը ներբեռնում է պաշտոնական Roblox հավելվածը Applications-ում, երբ առաջին անգամ սեղմում եք Գործարկել, և դրանից հետո այն թարմացնում է: Առանձին տեղադրում չի պահանջվում:</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Ընտրված մեդիա ֆայլը չհաջողվեց գտնել:</value>
@@ -4919,9 +4834,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap ակտիվներ</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Վերադարձ դեպի ընդարձակումներ</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Բացեք սկզբնաղբյուր էջը</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Roblox-ի վերջին հայտարարությունները բեռնվում են...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Ներբեռնեք սերվերը</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Ընտրեք սերվերը, որն օգտագործվում է Roblox-ի տեղադրման կամ թարմացման ժամանակ:</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Տեղակայման Roblox ալիքը տեղադրված է: Արտադրությունը լռելյայն է և այն է, ինչ ցանկանում են գրեթե բոլորը: Այլ ալիքներ, ինչպիսիք են LIVE-ը կամ zlive-ը, Roblox թեստային նախագծված են և կարող են անհասանելի լինել, որը ներբեռնելիս ցուցադրվում է որպես 403 կամ 404:</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Նախընտրելի ալիք</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Թողեք սա որպես Արտադրություն, եթե չգիտեք, որ ձեր մուտքագրած ալիքը գոյություն ունի</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Բեռնվում են թողարկման նշումները</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործա
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag Նախադրված արժեքներ</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Ստուգեք մեր ներկառուցված հատուկ թեմաներից մի քանիսը:</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux աշխատասեղանի ինտեգրում</value>
@@ -6498,9 +6392,6 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Բացեք Extensions-ում</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary -ն աշխատում է Roblox և Roblox Studio macOS տարբերակները: Այն նոր է և դեռ փորձնական։</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary Roblox-ի համար</value>
@@ -10591,5 +10482,26 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Ենթաէջում էջի կոճակները թաքնվում են։ Դրանք վերադարձնելու համար մկնիկը պահեք վերնագրի կողքի սլաքի վրա։</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Անհատականացում</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Այս ամենը կարող եք փոխել ավելի ուշ՝ կարգավորումներում:</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Թեմա</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Ամեն ինչ պատրաստ է</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap-ը տեղադրված է: Roblox-ը կներբեռնվի, երբ այն առաջին անգամ գործարկեք:</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox ը նույնպես տեղադրվում է այստեղ:</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap ն այստեղ է պահում իր կարգավորումներն ու մոդերը:</value>
   </data>
 </root>

@@ -725,9 +725,6 @@ Na u batla ho ntlafatsa mofuta oa hau o kentsoeng hajoale?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Liteboho tse khethehileng</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Lekala la Corestrap.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Seva ea Discord</value>
   </data>
@@ -1002,9 +999,6 @@ Ho khetha 'Che' ho tla iphapanyetsa temoso ena ebe e tsoela pele ho kenya.</valu
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Mofuta oa emoji o ratoang</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Khetha setaele sa cursor se lumellanang le mokhoa oa hau oa ho bapala.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Sesupo sa toeba</value>
   </data>
@@ -1019,9 +1013,6 @@ Ho khetha 'Che' ho tla iphapanyetsa temoso ena ebe e tsoela pele ho kenya.</valu
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Etsisa melumo ea litlhaku tsa khale</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Khutlisa molumo oa khale oa "oof" oa lefu.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Sebelisa molumo oa lefu la khale</value>
@@ -1128,26 +1119,14 @@ Sengoloa se seng se kanna sa se fetoleloe puong e ratoang.</value>
     <value>Kenya</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Qetello</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Morao</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>E 'ngoe</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Kea leboha ka ho khoasolla Voidstrap.
-
-Ts'ebetso ena ea ho kenya e tla ba kapele le e bonolo, 'me u tla khona ho lokisa litlhophiso tsa Voidstrap kamora ho kenya.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Khetha hore na u kenya hokae</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox le eona e tla kenngoa tseleng ena. Fetola sena haeba u khetha ho kenya lipapali tsohle tsa hau ho drive e arohaneng. Ho seng joalo, ho kgothaletswa hore o boloke sena kamoo se leng kateng.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Lintlha tse teng li fumanoe. Li-mods le litlhophiso tsa hau li tla khutlisoa.</value>
@@ -1160,15 +1139,6 @@ Ts'ebetso ena ea ho kenya e tla ba kapele le e bonolo, 'me u tla khona ho lokisa
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Qala aekhone ea Menu</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap e kentsoe!
-
-Roblox e tla kenya ha o e qala ka Voidstrap lekgetlo la pele. Pele ho moo, o kanna oa batla ho fetola litlhophiso tsa Voidstrap.
-
-Se ke oa sebelisa sekhechana sa "Roblox Player"Voidstrap e ke ke ea sebetsa le eona. Haeba Voidstrap e sa hlahe ha e qala ho tsoa webosaeteng, bula Roblox ka Voidstrap hang ho tsoa komporong ho e lokisa.
-
-U ka rata ho etsa eng?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Lokisa litlhophiso tsa Voidstrap</value>
@@ -1360,9 +1330,6 @@ O ka thabela ho nolofalletsa mokhoa oa teko?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>E hlakola ntlafatso ea Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Channel</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Hlahisa Roblox Studio</value>
@@ -1564,26 +1531,8 @@ O ka thabela ho nolofalletsa mokhoa oa teko?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Background le UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Etsa motho ka mong ea kenyang le sesebelisoa sa mantlha.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Lehloa la bokamorao</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>E eketsa phello e poteletseng ea lehloa ka morao.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Motsamao wa kgahla</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>E etsa hore bokamorao ba gradient bo latele sesupa.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Ho tsamaisetsa hantle</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Animates scrolling ho pholletsa le interface.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Hlakola fonte</value>
@@ -1591,23 +1540,11 @@ O ka thabela ho nolofalletsa mokhoa oa teko?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>E sebelisa mongolo o hlakileng haholoanyane ka mor'a hore Voidstrap e qale hape.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Tloaelo e tloaelehileng</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Sebelisa setšoantšo, GIF, kapa video 'me u rene hore na e hlaha joang.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Opacity ea likhahla</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Lefifi le koahetseng</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Hlahisa hohle</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Tlosa bokamorao</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Iketsetse</value>
@@ -1615,14 +1552,8 @@ O ka thabela ho nolofalletsa mokhoa oa teko?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Ka morao ea fensetere</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Khetha thepa e bontšitsoeng ka morao ho lifensetere tsa Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Atometsa leqephe</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Fetola boholo ba maqephe a litlhophiso.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: thibelo ea ka ho sa feleng ea akhaonto</value>
@@ -2196,22 +2127,6 @@ Ngola poleloana e nepahetseng e bontšitsoeng ka tlase ho amohela lithibelo tsen
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Tokollo ea morao-rao ea SwiftTunnel ha e na sehlomathisi se netefalitsoeng sa Windows bakeng sa komporo ena</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Khetha hore na u boloka data ea Voidstrap hokae</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap e boloka litlhophiso le li-mods tsa eona mona. Sesebelisoa se lula sebakeng sa eona sa hajoale. Roblox e kentsoe ka thoko ho Lisebelisoa.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap e se e lokile.
-
-Roblox e tla khoasolloa ha u e qala ka Voidstrap lekhetlo la pele. U ka fetola litlhophiso tsa hau pele u qala.
-
-U ka rata ho etsa eng?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox bakeng sa macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap e khoasolla sesebelisoa sa semmuso sa Roblox ho Likopo ha u qala ho tobetsa Launch, 'me e e boloke e le morao-rao ka mor'a moo. Ha ho hlokahale ho kenya ka thoko.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Faele e khethiloeng ea media ha e fumanehe.</value>
@@ -4919,9 +4834,6 @@ U ka rata ho etsa eng?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Theko ea thepa ea Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Khutlela ho likeketso</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Bula leqephe la mohloli</value>
   </data>
@@ -5393,21 +5305,6 @@ U ka rata ho etsa eng?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>E kenya liphatlalatso tsa morao-rao tsa Roblox...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Khoasolla Seva</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Khetha seva e sebelisitsoeng ha Roblox e kentsoe kapa e nchafatsoa.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Mocha oa phepelo Roblox o kentsoe ho tloha. Tlhahiso ke ea kamehla 'me ke seo hoo e batlang e le motho e mong le e mong a se batlang. Liteishene tse ling tse kang LIVE kapa zlive ke liteko tsa Roblox mme li kanna tsa se be teng, tse hlahang e le 403 kapa 404 ha u ntse u khoasolla.</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Channel e ratoang</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Tlohela sena e le Tlhahiso ntle le haeba u tseba hore mocha oo u o ngolang o teng</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>E kenya lintlha tsa tokollo</value>
   </data>
@@ -5539,9 +5436,6 @@ U ka rata ho etsa eng?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag Preset Litekanyetso</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Sheba tse ling tsa lihlooho tsa rona tse hahiloeng ka mokhoa o ikhethileng!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Khokahano ea komporo eaLinux</value>
@@ -6492,9 +6386,6 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Bula ho Li-extensions</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary e tsamaisa mefuta ea macOS ea Roblox le Roblox Studio. E ncha ebile e ntse e le liteko.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary bakeng sa Roblox</value>
@@ -10586,5 +10477,26 @@ Bulela RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Leqepheng le lenyenyane dikonopo tsa leqephe di a patwa. Beha toeba hodima motsu pela sehlooho ho di kgutlisa.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Iketsetse</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>O ka fetola tsena tsohle hamorao ho litlhophiso.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Sehlooho</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Tsohle li lokile</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap e kentsoe. Roblox e tla jarolloa ha o e qala ka lekhetlo la pele.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox le yona e kenngoa mona.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap e boloka litlhophiso tsa eona le li-mod mona.</value>
   </data>
 </root>

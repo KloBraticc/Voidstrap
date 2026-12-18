@@ -725,9 +725,6 @@ Kas soovite oma praegu installitud versiooni uuendada?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Eriline tänu</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap kahvel.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discordi server</value>
   </data>
@@ -1002,9 +999,6 @@ Kui valite „Ei”, ignoreeritakse seda hoiatust ja jätkatakse installimist.</
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Eelistatud emotikonide tüüp</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Valige kursori stiil, mis sobib teie mängustiiliga.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Hiire kursor</value>
   </data>
@@ -1019,9 +1013,6 @@ Kui valite „Ei”, ignoreeritakse seda hoiatust ja jätkatakse installimist.</
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Emuleerige vanu tegelaste helisid</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Tooge tagasi klassikaline "oof" surmaheli.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Kasutage vana surmaheli</value>
@@ -1128,26 +1119,14 @@ Mõned tekstid ei pruugi olla eelistatud keelde tõlgitud.</value>
     <value>Installige</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Lõpetamine</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Tagasi</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Edasi</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Täname, et laadisite alla Voidstrap.
-
-See installiprotsess on kiire ja lihtne ning pärast installimist saate konfigureerida mis tahes Voidstrapseadeid.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Valige, kuhu installite</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Sellele teele installitakse kaRoblox . Muutke seda, kui eelistate installida kõik mängud eraldi kettale. Vastasel juhul on soovitatav see säilitada.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Leiti olemasolevad andmed. Teie modifikatsioonid ja seaded taastatakse.</value>
@@ -1160,15 +1139,6 @@ See installiprotsess on kiire ja lihtne ning pärast installimist saate konfigur
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Menüü Start ikoon</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap on installitud! 
- 
-Roblox installitakse, kui käivitate selle koosVoidstrap -ga esimest korda. Enne seda võite soovidaVoidstrap seadeid kohandada. 
- 
-Ärge kasutage "Roblox Player" otseteedVoidstrap ei tööta sellega. KuiVoidstrap ei kuvata veebisaidilt käivitamisel, avage selle parandamiseks üks kord töölaualtRoblox koosVoidstrap -ga. 
- 
-Mida tahaksite teha?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Konfigureerige Voidstrapseaded</value>
@@ -1360,9 +1330,6 @@ Kas soovite lubada testrežiimi?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox versiooniuuenduse tühistamine.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Kanal</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Käivitage Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Kas soovite lubada testrežiimi?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Taust ja kasutajaliides</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Isikupärastage installija ja põhirakendus.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Tausta lumi</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Lisab taustale õrna lumeefekti.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Gradiendi liikumine</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Võimaldab tausta gradiendil kursorit järgida.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Sujuv kerimine</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Animeerib kerimist kogu liideses.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Selge font</value>
@@ -1591,23 +1540,11 @@ Kas soovite lubada testrežiimi?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Kasutab pärast Voidstrap taaskäivitamist teravamat teksti renderdamist.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Kohandatud taust</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Kasutage pilti, GIF-i või videot ja häälestage, kuidas see kuvatakse.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Gradiendi läbipaistmatus</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Tume ülekate</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Kuva kõikjal</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Eemalda taust</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Kohanda</value>
@@ -1615,14 +1552,8 @@ Kas soovite lubada testrežiimi?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Akna taust</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Valige Voidstrap akende taga näidatud materjal.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Lehekülje suum</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Reguleerige seadete lehtede suurust.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: püsiv kontopiirang</value>
@@ -2196,22 +2127,6 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Viimasel SwiftTunnel väljalasel pole selle arvuti jaoks kinnitatud Windows installerit</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Valige, kuhu Voidstrap andmeid salvestada</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap säilitab siin oma seaded ja modifikatsioonid. Rakendus jääb oma praegusesse asukohta. Roblox installitakse rakendustesse eraldi.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap on valmis.
-
-Roblox laaditakse alla, kui käivitate selle esimest kordaVoidstrap kaudu. Saate sätteid enne käivitamist kohandada.
-
-Mida sa teha tahaksid?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox macOSjaoks</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap laadib ametliku Roblox rakenduse alla rakendustesse, kui klõpsate esimest korda Käivita, ja hoiab seda pärast seda ajakohasena. Eraldi paigaldust pole vaja.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Valitud meediumifaili ei leitud.</value>
@@ -4919,9 +4834,6 @@ Mida sa teha tahaksid?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap varad</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Tagasi laienduste juurde</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Avage lähteleht</value>
   </data>
@@ -5393,21 +5305,6 @@ Mida sa teha tahaksid?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Uusimate Roblox teadaannete laadimine...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Laadige alla server</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Valige Roblox installimisel või värskendamisel kasutatav server.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Juurutuskanal Roblox on installitud alates. Tootmine on vaikeseade ja seda soovivad peaaegu kõik. Muud kanalid, nagu LIVE või zlive, on Roblox testversioonid ja need ei pruugi olla saadaval, mis kuvatakse allalaadimise ajal kui 403 või 404</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Eelistatud kanal</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Jätke see tootmiseks, välja arvatud juhul, kui teate, et sisestatav kanal on olemas</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Väljalaskemärkmete laadimine</value>
   </data>
@@ -5539,9 +5436,6 @@ Mida sa teha tahaksid?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlagi eelseadistatud väärtused</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Vaadake mõnda meie sisseehitatud kohandatud teemat!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux töölaua integreerimine</value>
@@ -6498,9 +6392,6 @@ Viga: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Avage jaotises Laiendused</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary kasutab Roblox ja Roblox Studio macOS versioone. See on uus ja veel eksperimentaalne.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary Robloxjaoks</value>
@@ -10590,5 +10481,26 @@ Kas lubada RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Alamlehel peidetakse lehenupud. Liigu hiirega pealkirja kõrval oleva noole kohale, et need tagasi tuua.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Isikupärastamine</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Kõike seda saate hiljem seadetes muuta.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Teema</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Kõik on valmis</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap on installitud. Roblox laaditakse alla, kui selle esimest korda käivitate.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Ka Roblox installitakse siia.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap hoiab siin oma seadeid ja modifikatsioone.</value>
   </data>
 </root>

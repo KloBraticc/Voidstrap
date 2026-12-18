@@ -656,9 +656,6 @@ Apakah Anda ingin memperbarui versi yang sudah Anda install?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Ucapan spesial</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Bootstrapper alternatif untuk Roblox dengan fitur ekstra yang banyak.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Server Discord</value>
   </data>
@@ -930,9 +927,6 @@ Memilih 'Tidak' akan mengabaikan peringatan ini dan melanjutkan instalasi.</valu
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Tipe emoji yang disukai</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Pilih di antara dua tipe kursor Roblox klasik.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Kursor mouse</value>
   </data>
@@ -947,9 +941,6 @@ Memilih 'Tidak' akan mengabaikan peringatan ini dan melanjutkan instalasi.</valu
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Tiru suara karakter lama</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Kembalikan suara mati klasik 'oof'.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Gunakan suara mati yang lama</value>
@@ -1050,26 +1041,14 @@ Beberapa teks mungkin belum diterjemahkan ke bahasa pilihan Anda.</value>
     <value>Pasang</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Penyelesaian</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Kembali</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Lanjut</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Terima kasih telah mengunduh Voidstrap.
-
-Proses instalasi akan cepat dan sederhana, dan Anda dapat mengatur pengaturan Voidstrap apa pun setelahnya.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Pilih lokasi instalasi</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox juga akan di install ke lokasi ini. Ubah lokasi ini jika Anda ingin install semua game Anda ke drive terpisah. Jika tidak, disarankan agar Anda tetap menggunakan lokasi ini.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Terdapat data sebelumnya yang ditemukan. Modifikasi dan pengaturan Anda akan dipulihkan.</value>
@@ -1082,15 +1061,6 @@ Proses instalasi akan cepat dan sederhana, dan Anda dapat mengatur pengaturan Vo
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Ikon Start Menu</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap berhasil dipasang.
-
-Roblox belum terpasang, itu akan terjadi saat Anda menjalankannya dengan Voidstrap untuk pertama kalinya. Namun, sebelum Anda melakukannya, munkin Anda mau mengkonfigurasikan pengaturan Voidstrap terlebih dahulu.
-
-Juga, hindari menggunakan pintasan "Roblox Player" untuk menjalankan Roblox, karena Voidstrap tidak akan berjalan dengan roblox. Jika Anda tidak melihat Voidstrap saat menjalankannya menggunakan situs web, jalankan Roblox dengan Voidstrap sekali untuk memperbaikinya
-
-Apa yang ingin Anda lakukan?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Atur setelan Voidstrap</value>
@@ -1276,9 +1246,6 @@ Apakah Anda ingin mengaktifkan mode uji coba?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Membatalkan pembaruan Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Saluran</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Buka Roblox Studio</value>
@@ -1468,26 +1435,8 @@ Apakah Anda ingin mengaktifkan mode uji coba?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Latar belakang dan UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Personalisasikan penginstal dan aplikasi utama.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Salju di latar belakang</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Menambahkan efek salju halus ke latar belakang.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Gerakan gradien</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Membuat gradien latar belakang mengikuti penunjuk.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Gulir halus</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Menganimasikan pengguliran di seluruh antarmuka.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Font jernih</value>
@@ -1495,23 +1444,11 @@ Apakah Anda ingin mengaktifkan mode uji coba?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Menggunakan render teks yang lebih tajam setelah Voidstrap dimulai ulang.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Latar belakang kustom</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Gunakan gambar, GIF, atau video dan atur tampilannya.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Opasitas gradien</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Lapisan gelap</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Tampilkan di mana saja</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Hapus latar belakang</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Sesuaikan</value>
@@ -1519,14 +1456,8 @@ Apakah Anda ingin mengaktifkan mode uji coba?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Latar jendela</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Pilih material yang ditampilkan di belakang jendela Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Zoom halaman</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Atur ukuran halaman pengaturan.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: pembatasan akun permanen</value>
@@ -2382,22 +2313,6 @@ Ketik persis frasa yang ditampilkan di bawah untuk menerima pembatasan ini dan m
   </data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Pilih tempat menyimpan data Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap menyimpan pengaturan dan mod di sini. Aplikasinya tetap di lokasi saat ini. Roblox diinstal terpisah di Aplikasi.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap sudah siap.
-
-Roblox akan diunduh saat Anda meluncurkannya pertama kali melalui Voidstrap. Anda dapat mengatur pengaturan sebelum meluncurkan.
-
-Apa yang ingin Anda lakukan?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox untuk macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap mengunduh aplikasi Roblox resmi ke Aplikasi saat Anda pertama kali mengklik Luncurkan, dan selalu memperbaruinya setelah itu. Tidak perlu instalasi terpisah.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>File media yang dipilih tidak dapat ditemukan.</value>
@@ -5054,9 +4969,6 @@ Apa yang ingin Anda lakukan?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Aset Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Kembali ke ekstensi</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Buka halaman sumber</value>
   </data>
@@ -5528,21 +5440,6 @@ Apa yang ingin Anda lakukan?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Memuat pengumuman Roblox terbaru...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Server unduhan</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Pilih server yang dipakai saat Roblox diinstal atau diperbarui.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Kanal deployment tempat Roblox diinstal. Production adalah bawaan dan yang diinginkan hampir semua orang. Kanal lain seperti LIVE atau zlive adalah build uji Roblox dan mungkin tidak tersedia, yang muncul sebagai 403 atau 404 saat mengunduh</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Kanal pilihan</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Biarkan Production kecuali Anda tahu kanal yang Anda ketik ada</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Memuat catatan rilis</value>
   </data>
@@ -5674,9 +5571,6 @@ Apa yang ingin Anda lakukan?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>Nilai preset FFlag</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Lihat beberapa tema kustom bawaan kami!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Integrasi desktop Linux</value>
@@ -6804,9 +6698,6 @@ Kesalahan: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Buka di Ekstensi</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary menjalankan Roblox dan Roblox Studio versi macOS. Rosemary masih baru dan masih eksperimental.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary untuk Roblox</value>
@@ -10897,5 +10788,26 @@ Aktifkan RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Di subhalaman, tombol halaman disembunyikan. Arahkan kursor ke panah di samping judul untuk memunculkannya kembali.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Personalisasi</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Anda dapat mengubah semua ini nanti di setelan.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Semua siap</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap sudah terpasang. Roblox akan diunduh saat Anda meluncurkannya pertama kali.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox juga dipasang di sini.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap menyimpan setelan dan modnya di sini.</value>
   </data>
 </root>

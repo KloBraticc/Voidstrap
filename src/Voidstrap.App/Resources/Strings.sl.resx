@@ -725,9 +725,6 @@ Ali želite nadgraditi trenutno nameščeno različico?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Posebna hvala</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Vilice Corestrap.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>strežnik Discord</value>
   </data>
@@ -1002,9 +999,6 @@ Ali želite spremeniti na predlagano lokacijo?
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Prednostna vrsta emojijev</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Izberite slog kazalca, ki ustreza vašemu slogu igranja.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Kazalec miške</value>
   </data>
@@ -1019,9 +1013,6 @@ Ali želite spremeniti na predlagano lokacijo?
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Posnemajte stare zvoke znakov</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Vrnite klasičen 'uf' zvok smrti.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Uporabi stari zvok smrti</value>
@@ -1128,26 +1119,14 @@ Nekatera besedila morda ne bodo prevedena v želeni jezik.</value>
     <value>Namestite</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Dokončanje</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Nazaj</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Naprej</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Hvala za prenos Voidstrap.
-
-Ta postopek namestitve bo hiter in preprost, po namestitvi pa boste lahko konfigurirali katero koli od nastavitev Voidstrap.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Izberite, kam želite namestiti</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Na to pot bo nameščen tudi Roblox. Spremenite to, če želite vse igre namestiti na ločen pogon. V nasprotnem primeru je priporočljivo, da ostane tako, kot je.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Najdeni obstoječi podatki. Vaši načini in nastavitve bodo obnovljeni.</value>
@@ -1160,15 +1139,6 @@ Ta postopek namestitve bo hiter in preprost, po namestitvi pa boste lahko konfig
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Ikona menija Start</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap je nameščen! 
- 
-Roblox se bo namestil, ko ga prvič zaženete z Voidstrap. Pred tem boste morda želeli prilagoditi nastavitve Voidstrap. 
- 
-Ne uporabljajte bližnjice "Roblox Player"Voidstrap ne bo deloval z njo. Če se Voidstrap ne prikaže ob zagonu s spletne strani, odprite Roblox z Voidstrap enkrat na namizju, da to popravite. 
- 
-Kaj bi rad naredil?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Konfigurirajte nastavitve Voidstrap</value>
@@ -1360,9 +1330,6 @@ Ali želite omogočiti testni način?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Preklic nadgradnje Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Kanal</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Zaženi Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Ali želite omogočiti testni način?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Ozadje in uporabniški vmesnik</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Prilagodite namestitveni program in glavno aplikacijo.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Sneg v ozadju</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Ozadju doda subtilen snežni učinek.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Gradientno gibanje</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Omogoča, da preliv ozadja sledi kazalcu.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Gladko drsenje</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Animira pomikanje po vmesniku.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Jasna pisava</value>
@@ -1591,23 +1540,11 @@ Ali želite omogočiti testni način?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Po ponovnem zagonu Voidstrap uporablja ostrejše upodabljanje besedila.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Ozadje po meri</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Uporabite sliko, GIF ali videoposnetek in prilagodite, kako se prikaže.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Prelivna motnost</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Temno prekrivanje</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Prikaz povsod</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Odstrani ozadje</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Prilagodite</value>
@@ -1615,14 +1552,8 @@ Ali želite omogočiti testni način?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Ozadje za okna</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Izberite material, prikazan za okni Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Povečava strani</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Prilagodite velikost strani z nastavitvami.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: trajna omejitev računa</value>
@@ -2196,22 +2127,6 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Najnovejša izdaja SwiftTunnel nima preverjenega namestitvenega programa Windows za ta računalnik</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Izberite, kje želite shraniti podatke Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap tukaj hrani svoje nastavitve in modifikacije. Aplikacija ostane na trenutni lokaciji. Roblox je nameščen ločeno v aplikacijah.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap je pripravljen.
-
-Roblox bo prenesen, ko ga prvič zaženete prek Voidstrap. Nastavitve lahko prilagodite pred zagonom.
-
-Kaj bi rad počel?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox za macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap prenese uradno aplikacijo Roblox v Aplikacije, ko prvič kliknete Zaženi, in jo po tem posodablja. Ločena namestitev ni potrebna.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Izbrane predstavnostne datoteke ni bilo mogoče najti.</value>
@@ -4919,9 +4834,6 @@ Kaj bi rad počel?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Sredstva Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Nazaj na razširitve</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Odprite izvorno stran</value>
   </data>
@@ -5393,21 +5305,6 @@ Kaj bi rad počel?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Nalaganje najnovejših objav Roblox ...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Prenos strežnika</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Izberite strežnik, ki se uporablja, ko je Roblox nameščen ali posodobljen.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Razmestitveni kanal Roblox je nameščen iz. Produkcija je privzeta in si jo želi skoraj vsak. Drugi kanali, kot sta LIVE ali zlive, so testne različice Roblox in morda niso na voljo, kar se med prenosom prikaže kot 403 ali 404</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Prednostni kanal</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Pustite to kot Produkcija, razen če veste, da kanal, ki ga vnašate, obstaja</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Nalaganje opomb ob izdaji</value>
   </data>
@@ -5539,9 +5436,6 @@ Kaj bi rad počel?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>Prednastavljene vrednosti FFlag</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Oglejte si nekaj naših vgrajenih tem po meri!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux integracija namizja</value>
@@ -6498,9 +6392,6 @@ Napaka: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Odpri v Razširitve</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary poganja različici macOS Roblox in Roblox Studio. Je nov in še vedno eksperimentalen.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary za Roblox</value>
@@ -10591,5 +10482,26 @@ Omogočim RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Na podstrani se gumbi strani skrijejo. Premakni miško nad puščico ob naslovu, da jih vrneš.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Prilagoditev</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Vse to lahko pozneje spremenite v nastavitvah.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Vse je pripravljeno</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap je nameščen. Roblox se bo prenesel ob prvem zagonu.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox se namesti tudi sem.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap tukaj hrani svoje nastavitve in mode.</value>
   </data>
 </root>

@@ -725,9 +725,6 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>תודה מיוחדת</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>פורק של Corestrap.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>שרת Discord</value>
   </data>
@@ -1002,9 +999,6 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>סוג אמוג'י מועדף</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>בחר סגנון סמן שמתאים לסגנון המשחק שלך.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>סמן העכבר</value>
   </data>
@@ -1019,9 +1013,6 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>חיקוי צלילי אופי ישנים</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>החזר את צליל המוות הקלאסי 'אוף'.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>השתמש בצליל מוות ישן</value>
@@ -1128,26 +1119,14 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>לְהַתְקִין</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>סִיוּם</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>בְּחֲזָרָה</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>הַבָּא</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>תודה שהורדת את Voidstrap.
-
-תהליך התקנה זה יהיה מהיר ופשוט, ותוכל להגדיר כל אחת מההגדרות של Voidstrap לאחר ההתקנה.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>בחר היכן להתקין</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox יותקן גם בנתיב זה. שנה זאת אם אתה מעדיף להתקין את כל המשחקים שלך בכונן נפרד. אחרת, מומלץ לשמור את זה כמו שהוא.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>נמצאו נתונים קיימים. האופנים וההגדרות שלך ישוחזרו.</value>
@@ -1160,15 +1139,6 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>סמל תפריט התחל</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap הותקן! 
- 
-Roblox יותקן כאשר תפעיל אותו עם Voidstrap בפעם הראשונה. לפני כן, ייתכן שתרצה לשנות את ההגדרות של Voidstrap. 
- 
-אל תשתמש בקיצור "Roblox Player", Voidstrap לא ירוץ איתו. אם Voidstrap לא מופיע בעת ההשקה מהאתר, פתח את Roblox עם Voidstrap פעם אחת משולחן העבודה כדי לתקן את זה. 
- 
-מה תרצה לעשות?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>הגדר את ההגדרות של Voidstrap</value>
@@ -1360,9 +1330,6 @@ Roblox יותקן כאשר תפעיל אותו עם Voidstrap בפעם הראש�
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>מבטל שדרוג Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>עָרוּץ</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>הפעל את Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Roblox יותקן כאשר תפעיל אותו עם Voidstrap בפעם הראש�
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>רקע וממשק משתמש</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>התאם אישית את המתקין ואת האפליקציה הראשית.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>שלג ברקע</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>מוסיף אפקט שלג עדין לרקע.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>תנועת שיפוע</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>מאפשר לשיפוע הרקע לעקוב אחר המצביע.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>גלילה חלקה</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>הנפשה של גלילה בכל הממשק.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>נקה גופן</value>
@@ -1591,23 +1540,11 @@ Roblox יותקן כאשר תפעיל אותו עם Voidstrap בפעם הראש�
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>משתמש בעיבוד טקסט חד יותר לאחר הפעלה מחדש של Voidstrap.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>רקע מותאם אישית</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>השתמש בתמונה, ב-GIF או בסרטון וכוון כיצד הם מופיעים.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>אטימות שיפוע</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>שכבת-על כהה</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>הצג בכל מקום</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>הסר רקע</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>התאמה אישית</value>
@@ -1615,14 +1552,8 @@ Roblox יותקן כאשר תפעיל אותו עם Voidstrap בפעם הראש�
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>רקע חלון</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>בחר את החומר המוצג מאחורי חלונות Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>זום עמוד</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>התאם את גודל דפי ההגדרות.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: הגבלת חשבון קבועה</value>
@@ -2196,22 +2127,6 @@ Roblox יותקן כאשר תפעיל אותו עם Voidstrap בפעם הראש�
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>המהדורה האחרונה של SwiftTunnel אינה מכילה תוכנית התקנה מאומתת של Windows עבור מחשב זה</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>בחר היכן לאחסן נתוני Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap שומר את ההגדרות והאופנים שלו כאן. האפליקציה נשארת במיקומה הנוכחי. Roblox מותקן בנפרד באפליקציות.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap מוכן.
-
-Roblox יוריד כשתפעיל אותו דרך Voidstrap בפעם הראשונה. אתה יכול לשנות את ההגדרות שלך לפני ההשקה.
-
-מה תרצה לעשות?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox עבור macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap מוריד את האפליקציה הרשמית של Roblox לאפליקציות בפעם הראשונה שתלחץ על הפעל, ושומר אותה מעודכנת לאחר מכן. אין צורך בהתקנה נפרדת.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>קובץ המדיה שנבחר לא נמצא.</value>
@@ -4919,9 +4834,6 @@ Roblox יוריד כשתפעיל אותו דרך Voidstrap בפעם הראשונ
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>נכסי Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>חזרה להרחבות</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>פתח את דף המקור</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox יוריד כשתפעיל אותו דרך Voidstrap בפעם הראשונ
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>טוען את ההכרזות האחרונות של Roblox ...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>הורדת שרת</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>בחר את השרת המשמש כאשר Roblox מותקן או מעודכן.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>ערוץ הפריסה Roblox מותקן מ. ההפקה היא ברירת המחדל והיא מה שכמעט כולם רוצים. ערוצים אחרים כגון LIVE או zlive הם מבחן Roblox ועשויים להיות לא זמינים, אשר מופיעים כ-403 או 404 בזמן ההורדה</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>ערוץ מועדף</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>השאר את זה בתור הפקה אלא אם אתה יודע שהערוץ שאתה מקליד קיים</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>טוען הערות שחרור</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox יוריד כשתפעיל אותו דרך Voidstrap בפעם הראשונ
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag ערכים מוגדרים מראש</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>בדוק כמה מהנושאים המובנים המותאמים שלנו!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>שילוב של שולחן העבודה Linux</value>
@@ -6492,9 +6386,6 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>פתח בהרחבות</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary מריץ את גרסאות macOS של Roblox ו-Roblox Studio. זה חדש ועדיין ניסיוני.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary עבור Roblox</value>
@@ -10585,5 +10476,26 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>בדף משנה כפתורי הדפים מוסתרים. רחפו מעל החץ שליד הכותרת כדי להחזיר אותם.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>התאמה אישית</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>אפשר לשנות את כל זה בהמשך בהגדרות.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>ערכת נושא</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>הכול מוכן</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap הותקן. Roblox יירד בפעם הראשונה שתפעיל אותו.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>גם Roblox מותקן כאן.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap שומר כאן את ההגדרות והמודים שלו.</value>
   </data>
 </root>

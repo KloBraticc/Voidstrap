@@ -665,9 +665,6 @@
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>特别鸣谢</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>一款专门为 Roblox 所设计且具有许多额外功能的第三方启动器。</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord 服务器</value>
   </data>
@@ -942,9 +939,6 @@
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>首选表情符号类型</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>在两种经典的 Roblox 指针样式之间进行选择。</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>鼠标指针</value>
   </data>
@@ -959,9 +953,6 @@
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>模拟旧的 Roblox 人物音效</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>启用此选项将会把 Roblox 当前的死亡音效还原为旧版的死亡音效。“Oof!”</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>使用旧的 Roblox 死亡音效</value>
@@ -1068,26 +1059,14 @@
     <value>安装 Voidstrap</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>完成</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>返回</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>下一步</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>感谢您下载 Voidstrap。
-
-安装过程快速又简单，安装后您可以配置 Voidstrap 的任何设置。</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>选择安装位置</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox 也会安装到此路径。如果您希望将所有游戏安装到其他驱动器，请修改此路径。否则建议保持不变。</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>发现数据残留；您的模组和设置将被恢复。</value>
@@ -1100,15 +1079,6 @@
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>“开始”菜单图标</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap 已安装！
-
-首次通过 Voidstrap 启动时会安装 Roblox。在此之前，您可能想调整 Voidstrap 的设置。
-
-请勿使用“Roblox Player”快捷方式，因为 Voidstrap 不会随它运行。如果从网站启动时没有出现 Voidstrap，请从桌面用 Voidstrap 打开一次 Roblox 来修复。
-
-您想做什么？</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>更改 Voidstrap 的设置</value>
@@ -1294,9 +1264,6 @@
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>正在取消 Roblox 升级。</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>频道</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>启动 Roblox Studio</value>
@@ -1486,26 +1453,8 @@
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>背景与界面</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>个性化安装程序和主应用。</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>背景飘雪</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>为背景添加轻柔的飘雪效果。</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>渐变跟随</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>让背景渐变跟随指针移动。</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>平滑滚动</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>为整个界面的滚动添加动画。</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>清晰字体</value>
@@ -1513,23 +1462,11 @@
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>重启 Voidstrap 后使用更清晰的文字渲染。</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>自定义背景</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>使用图片、GIF 或视频，并调整其显示方式。</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>渐变不透明度</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>深色遮罩</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>在所有位置显示</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>移除背景</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>自定义</value>
@@ -1537,14 +1474,8 @@
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>窗口背景材质</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>选择显示在 Voidstrap 窗口后方的材质。</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>页面缩放</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>调整设置页面的大小。</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG：永久账户限制</value>
@@ -2412,19 +2343,6 @@
   </data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>选择 Voidstrap 数据的保存位置</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap 会将其设置和模组保存在这里。应用本身保留在当前位置。Roblox 单独安装在“应用程序”中。</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap 已就绪。
-
-首次通过 Voidstrap 启动时会下载 Roblox。您可以在启动前调整设置。
-
-您想做什么？</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>首次点击“启动”时，Voidstrap 会将官方 Roblox 应用下载到“应用程序”，之后保持更新。无需单独安装。</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>找不到所选的媒体文件。</value>
@@ -5084,9 +5002,6 @@
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap 资源</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>返回扩展</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>打开源页面</value>
   </data>
@@ -5558,21 +5473,6 @@
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>正在加载最新的 Roblox 公告...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>下载服务器</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>选择安装或更新 Roblox 时使用的服务器。</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>安装 Roblox 所用的部署频道。Production 是默认值，几乎所有人都需要它。LIVE 或 zlive 等其他频道是 Roblox 测试版本，可能不可用，下载时会显示为 403 或 404</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>首选频道</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>除非确定输入的频道存在，否则请保留 Production</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>正在加载发行说明</value>
   </data>
@@ -5704,9 +5604,6 @@
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag 预设值</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>来看看我们内置的一些自定义主题吧！</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux 桌面集成</value>
@@ -6604,9 +6501,6 @@ Voidstrap 无法写入桌面文件夹。</value>
   <data name="FlagSearch.Label29" xml:space="preserve">
     <value>Ctrl+A</value>
   </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>适用于 macOS 的 Roblox</value>
-  </data>
   <data name="Ui.OverlayStudio.LayerKeystrokes" xml:space="preserve">
     <value>击键</value>
   </data>
@@ -6804,9 +6698,6 @@ Voidstrap 无法写入桌面文件夹。</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>在扩展中打开</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary 运行 macOS 版 Roblox 和 Roblox Studio。它是新项目，仍处于实验阶段。</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary 版 Roblox</value>
@@ -10896,5 +10787,26 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>在子页面中，页面按钮会收起。将鼠标悬停在标题旁的箭头上即可重新显示。</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>个性化</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>您可以稍后在设置中更改所有这些内容。</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>一切就绪</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap 已安装。Roblox 将在您首次启动时下载。</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox 也会安装在这里。</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap 会在这里保存其设置和模组。</value>
   </data>
 </root>

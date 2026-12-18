@@ -653,9 +653,6 @@ Wil je je huidige geïnstalleerde versie bijwerken?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Speciaal dankwoord</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Een alternatieve bootstrapper voor Roblox met een heleboel extra functies.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord-server</value>
   </data>
@@ -927,9 +924,6 @@ Als je 'Nee' selecteert, wordt deze waarschuwing genegeerd en wordt de installat
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Voorkeur emoji-type</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Kies tussen twee klassieke Roblox-cursorstijlen.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Muisaanwijzer</value>
   </data>
@@ -944,9 +938,6 @@ Als je 'Nee' selecteert, wordt deze waarschuwing genegeerd en wordt de installat
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Emuleer oude karaktergeluiden</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Breng het klassieke 'oof' doodsgeluid terug.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Gebruik oud doodsgeluid</value>
@@ -1053,26 +1044,14 @@ Sommige tekst is mogelijk niet vertaald naar de gekozen taal.</value>
     <value>Installeren</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Voltooiing</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Vorige</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Volgende</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Bedankt voor het downloaden van Voidstrap.
-
-De installatie is snel en eenvoudig, en daarna kun je alle instellingen van Voidstrap aanpassen.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Kies waar te installeren</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox zal ook hier geïnstalleerd worden. Verander deze als u het liever hebt dat uw games op een aparte schijf staan, hou dit anders zoals het is.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Bestaande gegevens gevonden. Uw modificaties en instellingen zullen hersteld worden.</value>
@@ -1085,15 +1064,6 @@ De installatie is snel en eenvoudig, en daarna kun je alle instellingen van Void
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Start Menu icoon</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap is met succes geïnstalleerd.
-
-Roblox is nog niet geïnstalleerd, dat zal gebeuren wanneer je Voidstrap voor het eerst gebruikt. Voor dat je dit doet, wil je misschien Voidstrap's instellingen veranderen.
-
-Vermijd ook het gebruik van de "Roblox Player" snelkoppeling om Roblox te spelen, omdat Voidstrap dan niet met Roblox lanceert. Als je Voidstrap niet ziet wanneer je Roblox lanceert vanaf de website, start dan eenmaal Roblox met Voidstrap op van je desktop om het op te lossen.
-
-Wat wilt u doen?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Voidstrap instellingen veranderen</value>
@@ -1279,9 +1249,6 @@ Wilt u de testmodus inschakelen?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox-upgrade annuleren.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Kanaal</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Start Roblox Studio</value>
@@ -1471,26 +1438,8 @@ Wilt u de testmodus inschakelen?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Achtergrond en UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Pas het installatieprogramma en de hoofdapp aan.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Sneeuw op de achtergrond</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Voegt een subtiel sneeuweffect toe aan de achtergrond.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Bewegend verloop</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Laat het achtergrondverloop de aanwijzer volgen.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Vloeiend scrollen</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Animeert het scrollen in de hele interface.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Scherp lettertype</value>
@@ -1498,23 +1447,11 @@ Wilt u de testmodus inschakelen?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Gebruikt scherpere tekstweergave nadat Voidstrap opnieuw is gestart.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Aangepaste achtergrond</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Gebruik een afbeelding, GIF of video en stel in hoe die wordt weergegeven.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Dekking van verloop</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Donkere overlay</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Overal weergeven</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Achtergrond verwijderen</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Aanpassen</value>
@@ -1522,14 +1459,8 @@ Wilt u de testmodus inschakelen?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Vensterachtergrond</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Kies het materiaal dat achter Voidstrap-vensters wordt weergegeven.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Paginazoom</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Pas de grootte van de instellingenpagina's aan.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: permanente accountbeperking</value>
@@ -2379,22 +2310,6 @@ Typ de onderstaande zin precies over om deze beperkingen te accepteren en door t
   </data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Kies waar Voidstrap-gegevens worden opgeslagen</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap bewaart hier zijn instellingen en mods. De applicatie blijft op de huidige locatie. Roblox wordt apart geïnstalleerd in Programma's.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap is klaar.
-
-Roblox wordt gedownload wanneer je het voor het eerst via Voidstrap start. Je kunt je instellingen aanpassen voordat je start.
-
-Wat wil je doen?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox voor macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap downloadt de officiële Roblox-app naar Programma's wanneer je voor het eerst op Starten klikt en houdt deze daarna up-to-date. Een aparte installatie is niet nodig.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Het gekozen mediabestand kon niet worden gevonden.</value>
@@ -5054,9 +4969,6 @@ Wat wil je doen?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap-assets</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Terug naar extensies</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Bronpagina openen</value>
   </data>
@@ -5528,21 +5440,6 @@ Wat wil je doen?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Laatste Roblox-aankondigingen laden...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Downloadserver</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Kies de server die wordt gebruikt bij het installeren of bijwerken van Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Het implementatiekanaal waaruit Roblox wordt geïnstalleerd. Production is de standaard en wat bijna iedereen wil. Andere kanalen zoals LIVE of zlive zijn testversies van Roblox en zijn mogelijk niet beschikbaar, wat bij het downloaden een 403 of 404 geeft</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Voorkeurskanaal</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Laat dit op Production tenzij je weet dat het kanaal dat je typt bestaat</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Releasenotes laden</value>
   </data>
@@ -5674,9 +5571,6 @@ Wat wil je doen?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag-presetwaarden</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Bekijk enkele van onze ingebouwde thema's!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux-bureaubladintegratie</value>
@@ -6804,9 +6698,6 @@ Fout: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Openen in Extensies</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary voert de macOS-versies van Roblox en Roblox Studio uit. Het is nieuw en nog experimenteel.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary voor Roblox</value>
@@ -10897,5 +10788,26 @@ RiShade inschakelen?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Op een subpagina worden de paginaknoppen weggeklapt. Beweeg over de pijl naast de titel om ze terug te halen.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Personaliseren</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Je kunt dit allemaal later wijzigen in de instellingen.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Thema</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Alles is klaar</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap is geïnstalleerd. Roblox wordt gedownload wanneer je het voor het eerst start.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox wordt hier ook geïnstalleerd.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap bewaart hier zijn instellingen en mods.</value>
   </data>
 </root>

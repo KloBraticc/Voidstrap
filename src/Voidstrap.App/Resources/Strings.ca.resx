@@ -725,9 +725,6 @@ Voleu actualitzar la vostra versió instal·lada actualment?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Agraïments especials</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Una forquilla Corestrap.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>ServidorDiscord</value>
   </data>
@@ -1002,9 +999,6 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Tipus d'emoji preferit</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Trieu un estil de cursor que s'adapti al vostre estil de joc.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Cursor del ratolí</value>
   </data>
@@ -1019,9 +1013,6 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Emula els sons dels personatges antics</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Torna el clàssic so de la mort "oof".</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Utilitzeu el so de la mort antic</value>
@@ -1128,26 +1119,14 @@ Seleccioneu "No" ignorarà aquest avís i continuarà la instal·lació.</value>
     <value>Instal·lar</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Finalització</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Enrere</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>A continuació</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Gràcies per descarregar Voidstrap.
-
-Aquest procés d'instal·lació serà ràpid i senzill, i podreu configurar qualsevol dels paràmetres de Voidstrap després de la instal·lació.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Trieu on instal·lar-lo</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox també s'instal·larà en aquest camí. Canvieu-ho si preferiu instal·lar tots els vostres jocs en una unitat independent. En cas contrari, es recomana mantenir-lo tal com està.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>S'han trobat dades existents. Les vostres modificacions i configuració es restauraran.</value>
@@ -1160,15 +1139,6 @@ Aquest procés d'instal·lació serà ràpid i senzill, i podreu configurar qual
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Icona del menú Inici</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>S'ha instal·lat Voidstrap! 
- 
-Roblox s'instal·larà quan l'inicieu amb Voidstrap per primera vegada. Abans d'això, és possible que vulgueu ajustar la configuració de Voidstrap. 
- 
-No utilitzeu la drecera "Roblox Player"Voidstrap no s'executarà amb ella. Si Voidstrap no apareix quan s'inicia des del lloc web, obriu Roblox amb Voidstrap una vegada des de l'escriptori per solucionar-ho. 
- 
-Què t'agradaria fer?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Configureu la configuració de Voidstrap</value>
@@ -1360,9 +1330,6 @@ Voleu habilitar el mode de prova?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>S'està cancel·lant l'actualització de Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Canal</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Inicieu Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Voleu habilitar el mode de prova?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Fons i interfície d'usuari</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Personalitza l'instal·lador i l'aplicació principal.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Neu de fons</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Afegeix un subtil efecte de neu al fons.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Moviment degradat</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Permet que el degradat de fons segueixi el punter.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Desplaçament suau</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Anima el desplaçament per la interfície.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Esborra el tipus de lletra</value>
@@ -1591,23 +1540,11 @@ Voleu habilitar el mode de prova?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Utilitza una representació de text més nítida després de reiniciar Voidstrap.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Fons personalitzat</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Utilitza una imatge, un GIF o un vídeo i ajusta com apareix.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Opacitat del degradat</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Superposició fosca</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Mostra a tot arreu</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Elimina el fons</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Personalitza</value>
@@ -1615,14 +1552,8 @@ Voleu habilitar el mode de prova?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Teló de fons de la finestra</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Trieu el material que es mostra darrere de les finestres Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Zoom de la pàgina</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Ajusteu la mida de les pàgines de configuració.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: restricció permanent del compte</value>
@@ -2196,22 +2127,6 @@ Escriviu la frase exacta que es mostra a continuació per acceptar aquestes rest
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>La darrera versió de SwiftTunnel no té cap instal·lador Windows verificat per a aquest ordinador</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Trieu on emmagatzemar les dades Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap manté la seva configuració i modificacions aquí. L'aplicació es manté a la seva ubicació actual. Roblox s'instal·la per separat a Aplicacions.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap està llest.
-
-Roblox es baixarà quan l'inicieu a través de Voidstrap per primera vegada. Podeu ajustar la vostra configuració abans d'iniciar-lo.
-
-Què t'agradaria fer?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox per a macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap descarrega l'aplicació oficial Roblox a Aplicacions la primera vegada que feu clic a Inicia, i després la manté actualitzada. No es requereix cap instal·lació independent.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>No s'ha pogut trobar el fitxer multimèdia seleccionat.</value>
@@ -4919,9 +4834,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap Actius</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Torna a les extensions</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Obriu la pàgina d'origen</value>
   </data>
@@ -5393,21 +5305,6 @@ Què t'agradaria fer?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>S'estan carregant els últims anuncis de Roblox...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Servidor de descàrrega</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Trieu el servidor utilitzat quan Roblox està instal·lat o actualitzat.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>El canal de desplegament Roblox s'instal·la des. La producció és la predeterminada i és el que gairebé tothom vol. Altres canals com LIVE o zlive són versions de prova Roblox i poden no estar disponibles, que apareixen com a 403 o 404 durant la baixada.</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Canal preferit</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Deixeu-ho com a producció tret que sàpigues que existeix el canal que esteu escrivint</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>S'estan carregant les notes de la versió</value>
   </data>
@@ -5539,9 +5436,6 @@ Què t'agradaria fer?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag valors preestablerts</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Fes una ullada a alguns dels nostres temes personalitzats integrats!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Integració d'escriptoriLinux</value>
@@ -6498,9 +6392,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Obre a Extensions</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary executa les versions macOS de Roblox i Roblox Studio. És nou i encara experimental.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary per a Roblox</value>
@@ -10590,5 +10481,26 @@ Vols activar RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>En una subpàgina els botons de pàgina s'amaguen. Passa el ratolí per la fletxa del costat del títol per tornar a mostrar-los.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Personalització</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Podeu canviar tot això més endavant a la configuració.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Tot a punt</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap s'ha instal·lat. Roblox es baixarà la primera vegada que l'inicieu.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox també s'instal·la aquí.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap desa aquí la seva configuració i els mods.</value>
   </data>
 </root>

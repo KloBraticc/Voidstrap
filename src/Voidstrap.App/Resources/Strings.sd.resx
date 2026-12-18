@@ -725,9 +725,6 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>خاص مهرباني</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>هڪ Corestrap ڪانٽو.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord سرور</value>
   </data>
@@ -1002,9 +999,6 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>ترجيح ايمجي قسم</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>هڪ ڪرسر انداز چونڊيو جيڪو توهان جي راند جي انداز سان مناسب آهي.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>مائوس ڪرسر</value>
   </data>
@@ -1019,9 +1013,6 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>پراڻي ڪردار جي آوازن کي نقل ڪريو</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>واپس آڻيو ڪلاسيڪل 'آف' موت جو آواز.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>پراڻي موت جو آواز استعمال ڪريو</value>
@@ -1128,26 +1119,14 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
     <value>انسٽال ڪريو</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>مڪمل ٿيڻ</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>پوئتي</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>اڳيان</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Voidstrapڊائون لوڊ ڪرڻ جي مهرباني.
-
-هي انسٽاليشن وارو عمل تيز ۽ سادو هوندو، ۽ توهان انسٽاليشن کان پوءِ Voidstrapجي ڪنهن به سيٽنگ کي ترتيب ڏيڻ جي قابل هوندا.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>چونڊيو جتي انسٽال ڪرڻ لاء</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox پڻ هن رستي تي نصب ڪيو ويندو. ھن کي تبديل ڪريو جيڪڏھن توھان ترجيح ڏيو پنھنجي سڀني راندين کي الڳ ڊرائيو تي انسٽال ڪريو. ٻي صورت ۾، اها صلاح ڏني وئي آهي ته توهان هن کي رکو جيئن اهو آهي.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>موجوده ڊيٽا مليا. توهان جا موڊ ۽ سيٽنگون بحال ڪيون وينديون.</value>
@@ -1160,15 +1139,6 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Start Menu آئڪن</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap نصب ڪيو ويو آهي! 
- 
-Roblox انسٽال ٿيندو جڏهن توهان ان کي پهريون ڀيروVoidstrap سان لانچ ڪندا. ان کان اڳ، توھان کي ترتيب ڏيڻ چاھيو ٿاVoidstrap جي سيٽنگون. 
- 
-استعمال نه ڪريو "Roblox پليئر" شارٽ ڪٽVoidstrap ان سان نه هلندو. جيڪڏهن ويب سائيٽ تان لانچ ڪرڻ وقتVoidstrap ظاهر نٿو ٿئي، ان کي درست ڪرڻ لاءِ ڊيسڪ ٽاپ تان هڪ ڀيروVoidstrap سانRoblox کوليو. 
- 
-توهان ڇا ڪرڻ چاهيو ٿا؟</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Voidstrapجي سيٽنگون ترتيب ڏيو</value>
@@ -1360,9 +1330,6 @@ Roblox انسٽال ٿيندو جڏهن توهان ان کي پهريون ڀير
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>منسوخ ڪرڻ Roblox اپڊيٽ.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>چينل</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Roblox Studioلانچ ڪريو</value>
@@ -1564,26 +1531,8 @@ Roblox انسٽال ٿيندو جڏهن توهان ان کي پهريون ڀير
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>پس منظر ۽ UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>انسٽالر ۽ مکيه ايپ کي ذاتي ڪريو.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>پس منظر برف</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>پس منظر ۾ ذيلي برفاني اثر شامل ڪري ٿو.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>تدريسي تحريڪ</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>پس منظر جي درجي کي پوائنٽر جي پيروي ڪرڻ ڏيو.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>هموار سکرولنگ</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>متحرڪ انٽرفيس ۾ اسڪرولنگ.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>فونٽ صاف ڪريو</value>
@@ -1591,23 +1540,11 @@ Roblox انسٽال ٿيندو جڏهن توهان ان کي پهريون ڀير
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Voidstrap ٻيهر شروع ٿيڻ کان پوء تيز ٽيڪسٽ رينڊرنگ استعمال ڪري ٿو.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>ڪسٽم پس منظر</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>هڪ تصوير، GIF، يا وڊيو استعمال ڪريو ۽ ٽيون اهو ڪيئن ظاهر ٿئي ٿو.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>گريجوئيٽ اوپيسيٽي</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>اونداهي ڍڪڻ</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>هر جڳهه ڏيکاريو</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>پس منظر کي هٽايو</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>حسب ضرورت</value>
@@ -1615,14 +1552,8 @@ Roblox انسٽال ٿيندو جڏهن توهان ان کي پهريون ڀير
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>ونڊو پس منظر</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Voidstrap ونڊوز جي پويان ڏيکاريل مواد چونڊيو.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>صفحو وڏو ڪريو</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>سيٽنگون صفحن جي سائيز کي ترتيب ڏيو.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: مستقل اڪائونٽ پابندي</value>
@@ -2196,22 +2127,6 @@ Roblox انسٽال ٿيندو جڏهن توهان ان کي پهريون ڀير
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>جديد SwiftTunnel رليز ۾ هن ڪمپيوٽر لاءِ ڪو به تصديق ٿيل Windows انسٽالر ناهي</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>چونڊيو جتي Voidstrap ڊيٽا کي ذخيرو ڪرڻ لاء</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap ان جي سيٽنگون ۽ موڊس هتي رکي ٿو. اپليڪيشن ان جي موجوده جاء تي رهي ٿو. Roblox ايپليڪيشنن ۾ الڳ الڳ نصب ٿيل آهي.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap تيار آهي.
-
-Roblox ڊائون لوڊ ڪيو ويندو جڏهن توهان ان کي پهريون ڀيروVoidstrap ذريعي لانچ ڪندا. توھان شروع ڪرڻ کان پھريان پنھنجي سيٽنگون ترتيب ڏئي سگھو ٿا.
-
-توهان ڇا ڪرڻ چاهيو ٿا؟</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox لاءِ macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap سرڪاري Roblox ايپ کي ايپليڪيشنن ۾ ڊائون لوڊ ڪري ٿو جڏهن توهان پهريون ڀيرو لانچ تي ڪلڪ ڪريو ٿا، ۽ ان کان پوءِ ان کي اپڊيٽ رکي ٿو. ڪابه الڳ تنصيب جي ضرورت ناهي.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>منتخب ٿيل ميڊيا فائل نه ملي سگهي.</value>
@@ -4919,9 +4834,6 @@ Roblox ڊائون لوڊ ڪيو ويندو جڏهن توهان ان کي پهر�
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap اثاثا</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>توسيع ڏانھن واپس</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>ذريعو صفحو کوليو</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox ڊائون لوڊ ڪيو ويندو جڏهن توهان ان کي پهر�
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>تازه ترين Roblox اعلانن کي لوڊ ڪري رهيو آهي...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>ڊائون لوڊ ڪريو سرور</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>استعمال ٿيل سرور چونڊيو جڏهن Roblox انسٽال ٿيل يا اپڊيٽ ٿيل آهي.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>ڊيپلائيمينٽ چينل Roblox کان انسٽال ٿيل آهي. پيداوار ڊفالٽ آهي ۽ اهو آهي جيڪو تقريبا هرڪو چاهي ٿو. ٻيا چينل جهڙوڪ LIVE يا zlive آهن Roblox ٽيسٽ بلڊز ۽ شايد دستياب نه هجن، جيڪي 403 يا 404 جي طور تي ظاهر ٿين ٿا جڏهن ڊائون لوڊ ڪندي</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>پسنديده چينل</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>ھن کي ڇڏي ڏيو پيداوار جي طور تي جيستائين توھان کي خبر نه آھي اھو چينل موجود آھي جيڪو توھان ٽائپ ڪري رھيا آھيو</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>لوڊ ڪندي جاري ڪيل نوٽس</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox ڊائون لوڊ ڪيو ويندو جڏهن توهان ان کي پهر�
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag جون اڳواٽ قيمتون</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>چيڪ ڪريو اسان جي ڪجهه ٺاهيل ڪسٽم موضوعات ۾!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux ڊيسڪ ٽاپ انضمام</value>
@@ -6498,9 +6392,6 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Extensions ۾ کوليو</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary Roblox ۽ Roblox Studioجا macOS ورجن هلائي ٿو. اهو نئون ۽ اڃا تجرباتي آهي.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary لاءِ Roblox</value>
@@ -10591,5 +10482,26 @@ RiShade فعال ڪجي؟</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>ذيلي صفحي تي صفحي جا بٽڻ لڪي ويندا آهن. انهن کي واپس آڻڻ لاءِ عنوان جي ڀرسان تير تي ماؤس آڻيو.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>ذاتي ڪريو</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>توهان اهو سڀ بعد ۾ سيٽنگن ۾ تبديل ڪري سگهو ٿا.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>موضوع</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>سڀ ڪجهه تيار آهي</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap نصب ٿي ويو آهي. Roblox پهريون ڀيرو لانچ ڪرڻ تي ڊائونلوڊ ٿيندو.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox پڻ هتي نصب ٿيندو آهي.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap پنهنجون سيٽنگون ۽ موڊز هتي رکي ٿو.</value>
   </data>
 </root>

@@ -668,9 +668,6 @@
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>특별히 고마운 사람들</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap의 포크입니다.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord 서버</value>
   </data>
@@ -945,9 +942,6 @@
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>선호하는 이모지 유형</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>플레이 스타일에 맞는 커서 스타일을 선택하세요.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>마우스 커서</value>
   </data>
@@ -962,9 +956,6 @@
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>예전 캐릭터 효과음 재구현하기</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>예전 'oof' 사망 효과음을 되돌립니다.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>예전 사망 효과음 사용하기</value>
@@ -1071,26 +1062,14 @@
     <value>설치</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>완료</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>뒤로</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>다음</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Voidstrap을 다운로드해 주셔서 감사합니다.
-
-설치 과정은 빠르고 간단하며, 설치 후 Voidstrap의 설정을 구성할 수 있습니다.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>설치할 위치를 선택하세요</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox도 이 경로에 설치됩니다. 다른 드라이브에 게임을 설치하신다면 경로를 바꾸시거나, 그렇지 않을 경우 경로를 유지하시는 것이 좋습니다.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>기존 데이터를 발견했습니다. 모드와 설정이 복원됩니다.</value>
@@ -1103,15 +1082,6 @@
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>시작 메뉴 아이콘</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap이 설치되었습니다!
-
-Roblox는 Voidstrap으로 처음 실행할 때 설치됩니다. 그 전에 Voidstrap의 설정을 먼저 조정해 보는 것도 좋습니다.
-
-"Roblox Player" 바로 가기는 사용하지 마세요. 해당 바로 가기로는 Voidstrap이 함께 실행되지 않습니다. 웹사이트에서 실행할 때 Voidstrap이 나타나지 않는다면, 바탕화면에서 Voidstrap으로 Roblox를 한 번 실행하면 해결됩니다.
-
-무엇을 하시겠습니까?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Voidstrap 설정하기</value>
@@ -1297,9 +1267,6 @@ Roblox는 Voidstrap으로 처음 실행할 때 설치됩니다. 그 전에 Voids
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox 업그레이드 취소 중...</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>채널</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Roblox Studio 실행하기</value>
@@ -1495,26 +1462,8 @@ Roblox는 Voidstrap으로 처음 실행할 때 설치됩니다. 그 전에 Voids
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>배경 및 UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>설치 프로그램과 메인 앱을 원하는 대로 꾸미세요.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>배경 눈 효과</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>배경에 은은하게 눈이 내리는 효과를 추가합니다.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>그라데이션 움직임</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>배경 그라데이션이 마우스 포인터를 따라 움직입니다.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>부드러운 스크롤</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>인터페이스 전체에 스크롤 애니메이션을 적용합니다.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>선명한 글꼴</value>
@@ -1522,23 +1471,11 @@ Roblox는 Voidstrap으로 처음 실행할 때 설치됩니다. 그 전에 Voids
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Voidstrap을 다시 시작하면 더 선명한 텍스트 렌더링을 사용합니다.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>사용자 지정 배경</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>이미지, GIF 또는 동영상을 배경으로 사용하고 표시 방식을 조정하세요.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>그라데이션 불투명도</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>어두운 오버레이</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>모든 곳에 표시</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>배경 제거</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>사용자 지정</value>
@@ -1546,14 +1483,8 @@ Roblox는 Voidstrap으로 처음 실행할 때 설치됩니다. 그 전에 Voids
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>창 배경 효과</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Voidstrap 창 뒤에 표시할 재질을 선택하세요.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>페이지 확대/축소</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>설정 페이지의 크기를 조정합니다.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: 영구적인 계정 제한</value>
@@ -2421,22 +2352,6 @@ VNG에 사용하는 모든 계정의 글로벌 앱 접근을 잃는 것에 동�
   </data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap 데이터를 저장할 위치 선택</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap은 설정과 모드를 여기에 저장합니다. 앱 자체는 현재 위치에 그대로 있습니다. Roblox는 응용 프로그램에 별도로 설치됩니다.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap이 준비되었습니다.
-
-Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하기 전에 설정을 조정할 수 있습니다.
-
-무엇을 하시겠습니까?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>macOS용 Roblox</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>처음 실행을 클릭하면 Voidstrap이 공식 Roblox 앱을 응용 프로그램에 다운로드하고 이후에도 계속 최신 상태로 유지합니다. 별도 설치가 필요 없습니다.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>선택한 미디어 파일을 찾을 수 없습니다.</value>
@@ -5096,9 +5011,6 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap 에셋</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>확장 프로그램으로 돌아가기</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>소스 페이지 열기</value>
   </data>
@@ -5570,21 +5482,6 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>최신 Roblox 공지를 불러오는 중...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>다운로드 서버</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Roblox를 설치하거나 업데이트할 때 사용할 서버를 선택합니다.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Roblox가 설치되는 배포 채널입니다. Production이 기본값이며 거의 모든 사용자가 원하는 채널입니다. LIVE나 zlive 같은 다른 채널은 Roblox 테스트 빌드이며 사용할 수 없을 수 있고, 이 경우 다운로드 중 403 또는 404로 표시됩니다</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>선호 채널</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>입력하는 채널이 존재한다고 확신하지 않는 한 Production으로 두십시오</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>릴리스 노트를 불러오는 중</value>
   </data>
@@ -5716,9 +5613,6 @@ Roblox는 Voidstrap으로 처음 실행할 때 다운로드됩니다. 실행하�
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag 프리셋 값</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>기본 제공 사용자 지정 테마를 확인해 보십시오!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux 데스크톱 통합</value>
@@ -6804,9 +6698,6 @@ Voidstrap이 바탕 화면 폴더에 쓸 수 없습니다.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>확장 기능에서 열기</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary는 macOS 버전 Roblox와 Roblox Studio를 실행합니다. 새로 나온 도구이며 아직 실험 단계입니다.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Roblox용 Rosemary</value>
@@ -10897,5 +10788,26 @@ RiShade를 사용하시겠습니까?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>하위 페이지에서는 페이지 버튼이 숨겨집니다. 제목 옆의 화살표에 마우스를 올리면 다시 표시됩니다.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>개인 설정</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>이 모든 항목은 나중에 설정에서 변경할 수 있습니다.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>모든 준비가 끝났습니다</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap이 설치되었습니다. Roblox는 처음 실행할 때 다운로드됩니다.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox도 여기에 설치됩니다.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap은 설정과 모드를 여기에 저장합니다.</value>
   </data>
 </root>

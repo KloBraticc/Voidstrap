@@ -725,9 +725,6 @@ Vai vēlaties jaunināt savu pašlaik instalēto versiju?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Īpašs paldies</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap dakša.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord serveris</value>
   </data>
@@ -1002,9 +999,6 @@ Izvēloties “Nē”, šis brīdinājums tiks ignorēts un tiks turpināta inst
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Vēlamais emocijzīmju veids</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Izvēlieties kursora stilu, kas atbilst jūsu spēles stilam.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Peles kursors</value>
   </data>
@@ -1019,9 +1013,6 @@ Izvēloties “Nē”, šis brīdinājums tiks ignorēts un tiks turpināta inst
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Emulējiet vecās rakstzīmju skaņas</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Atgrieziet klasisko "oof" nāves skaņu.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Izmantojiet veco nāves skaņu</value>
@@ -1128,26 +1119,14 @@ Daži teksti var netikt tulkoti vēlamajā valodā.</value>
     <value>Instalējiet</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Pabeigšana</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Atpakaļ</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Tālāk</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Paldies, ka lejupielādējāt Voidstrap.
-
-Šis instalēšanas process būs ātrs un vienkāršs, un pēc instalēšanas varēsiet konfigurēt jebkuru no Voidstrap iestatījumiem.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Izvēlieties, kur instalēt</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Šim ceļam tiks uzstādīts arī Roblox. Mainiet šo, ja vēlaties instalēt visas spēles atsevišķā diskā. Pretējā gadījumā ieteicams to paturēt tādu, kāds tas ir.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Atrasti esošie dati. Jūsu modifikācijas un iestatījumi tiks atjaunoti.</value>
@@ -1160,15 +1139,6 @@ Daži teksti var netikt tulkoti vēlamajā valodā.</value>
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Sākt izvēlnes ikona</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap ir instalēts! 
- 
-Roblox tiks instalēts, kad pirmo reizi palaižat to ar Voidstrap. Pirms tam, iespējams, vēlēsities pielāgot Voidstrap iestatījumus. 
- 
-Neizmantojiet "Roblox Player" saīsni Voidstrap ar to nedarbosies. Ja Voidstrap neparādās, palaižot no vietnes, atveriet Roblox ar Voidstrap vienreiz no darbvirsmas, lai to labotu. 
- 
-Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Konfigurējiet Voidstrap iestatījumus</value>
@@ -1360,9 +1330,6 @@ Vai vēlaties iespējot testa režīmu?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox jaunināšanas atcelšana.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Kanāls</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Palaidiet Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Vai vēlaties iespējot testa režīmu?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Fons un lietotāja saskarne</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Personalizējiet instalētāju un galveno lietotni.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Fona sniegs</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Pievieno fonam smalku sniega efektu.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Gradienta kustība</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Ļauj fona gradientam sekot rādītājam.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Vienmērīga ritināšana</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Animē ritināšanu visā saskarnē.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Notīrīt fontu</value>
@@ -1591,23 +1540,11 @@ Vai vēlaties iespējot testa režīmu?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Pēc Voidstrap restartēšanas izmanto asāku teksta renderēšanu.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Pielāgots fons</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Izmantojiet attēlu, GIF vai video un pielāgojiet to izskatu.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Gradienta necaurredzamība</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Tumšs pārklājums</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Parādīt visur</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Noņemiet fonu</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Pielāgot</value>
@@ -1615,14 +1552,8 @@ Vai vēlaties iespējot testa režīmu?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Logu fons</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Izvēlieties materiālu, kas parādīts aiz Voidstrap logiem.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Lapas tālummaiņa</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Pielāgojiet iestatījumu lapu lielumu.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: pastāvīgs konta ierobežojums</value>
@@ -2196,22 +2127,6 @@ Ierakstiet precīzu tālāk redzamo frāzi, lai pieņemtu šos ierobežojumus un
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Jaunākajā SwiftTunnel laidienā šim datoram nav pārbaudīta Windows instalēšanas programma</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Izvēlieties, kur saglabāt Voidstrap datus</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap šeit saglabā savus iestatījumus un modifikācijas. Lietojumprogramma paliek pašreizējā atrašanās vietā. Roblox tiek instalēts atsevišķi programmā Programmas.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap ir gatavs.
-
-Roblox tiks lejupielādēts, kad pirmo reizi palaižat to caur Voidstrap. Pirms palaišanas varat pielāgot iestatījumus.
-
-Ko jūs vēlētos darīt?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox priekš macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap lejupielādē oficiālo Roblox lietotni programmā Programmas, kad pirmo reizi noklikšķināt uz Palaist, un pēc tam to atjaunina. Atsevišķa uzstādīšana nav nepieciešama.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Atlasīto multivides failu nevarēja atrast.</value>
@@ -4919,9 +4834,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap aktīvi</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Atgriezties pie paplašinājumiem</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Atveriet avota lapu</value>
   </data>
@@ -5393,21 +5305,6 @@ Ko jūs vēlētos darīt?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Notiek jaunāko Roblox paziņojumu ielāde...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Lejupielādēt serveri</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Izvēlieties serveri, kas tiek izmantots, kad Roblox ir instalēts vai atjaunināts.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Izvēršanas kanāls Roblox ir instalēts no. Ražošana ir noklusējuma vērtība, un to vēlas gandrīz visi. Citi kanāli, piemēram, LIVE vai zlive, ir Roblox testa versijas, un tie var nebūt pieejami, un lejupielādes laikā tie tiek rādīti kā 403 vai 404.</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Vēlamais kanāls</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Atstājiet šo kā Produkciju, ja vien nezināt, ka kanāls, kurā rakstāt, pastāv</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Notiek izlaiduma piezīmju ielāde</value>
   </data>
@@ -5539,9 +5436,6 @@ Ko jūs vēlētos darīt?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag iepriekš iestatītās vērtības</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Apskatiet dažus no mūsu iebūvētajiem pielāgotajiem motīviem!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux darbvirsmas integrācija</value>
@@ -6498,9 +6392,6 @@ Kļūda: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Atvērt sadaļā Paplašinājumi</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary darbojas Roblox un Roblox Studio macOS versijās. Tas ir jauns un joprojām ir eksperimentāls.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary priekš Roblox</value>
@@ -10591,5 +10482,26 @@ Iespējot RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Apakšlapā lapu pogas tiek paslēptas. Novietojiet kursoru virs bultiņas blakus virsrakstam, lai tās atgrieztu.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Personalizēšana</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>To visu vēlāk varat mainīt iestatījumos.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Tēma</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Viss ir gatavs</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap ir instalēts. Roblox tiks lejupielādēts, kad to palaidīsiet pirmo reizi.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Arī Roblox tiek instalēts šeit.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap šeit glabā savus iestatījumus un modus.</value>
   </data>
 </root>

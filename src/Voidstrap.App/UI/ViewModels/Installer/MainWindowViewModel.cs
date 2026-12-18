@@ -1,57 +1,49 @@
-using System;
 using System.Windows;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
-using Voidstrap.Resources;
 
 namespace Voidstrap.UI.ViewModels.Installer;
 
 public class MainWindowViewModel : NotifyPropertyChangedViewModel
 {
-    public string NextButtonText { get; private set; } = Strings.Common_Navigation_Next;
-
-    public int CurrentStep { get; private set; }
-
-    public string StepHeading { get; private set; } = Strings.Installer_Welcome_Title;
-
-    public void SetStep(int index, string heading)
+    public MainWindowViewModel()
     {
-        CurrentStep = index;
-        StepHeading = heading;
-        OnPropertyChanged(nameof(CurrentStep));
-        OnPropertyChanged(nameof(StepHeading));
+        NextPageCommand = new RelayCommand(NextPage);
+        CloseWindowCommand = new RelayCommand(CloseWindow);
     }
 
-    public bool BackButtonEnabled { get; private set; }
+    public string NextButtonText { get; private set; } = string.Empty;
 
     public bool NextButtonEnabled { get; private set; }
 
-    public Visibility NavigationVisibility { get; private set; } = Visibility.Visible;
+    public string StepHeading { get; private set; } = string.Empty;
+
+    public Visibility CloseButtonVisibility { get; private set; } = Visibility.Visible;
 
     public int ButtonWidth { get; } = Locale.CurrentCulture.Name.StartsWith("bg", StringComparison.Ordinal) ? 112 : 96;
 
-    public ICommand BackPageCommand => new RelayCommand(BackPage);
+    public ICommand NextPageCommand { get; }
 
-    public ICommand NextPageCommand => new RelayCommand(NextPage);
+    public ICommand CloseWindowCommand { get; }
 
-    public ICommand CloseWindowCommand => new RelayCommand(CloseWindow);
-
-    public event EventHandler<string>? PageRequest;
+    public event EventHandler? NextPageRequest;
 
     public event EventHandler? CloseWindowRequest;
 
+    public void SetStep(string heading, bool lastStep)
+    {
+        StepHeading = heading;
+        CloseButtonVisibility = lastStep ? Visibility.Collapsed : Visibility.Visible;
+        OnPropertyChanged(nameof(StepHeading));
+        OnPropertyChanged(nameof(CloseButtonVisibility));
+    }
+
     public void SetButtonEnabled(string type, bool state)
     {
-        if (type == "next")
-        {
-            NextButtonEnabled = state;
-            OnPropertyChanged(nameof(NextButtonEnabled));
-        }
-        else if (type == "back")
-        {
-            BackButtonEnabled = state;
-            OnPropertyChanged(nameof(BackButtonEnabled));
-        }
+        if (type != "next")
+            return;
+        NextButtonEnabled = state;
+        OnPropertyChanged(nameof(NextButtonEnabled));
     }
 
     public void SetNextButtonText(string text)
@@ -60,18 +52,13 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
         OnPropertyChanged(nameof(NextButtonText));
     }
 
-    private void BackPage()
-    {
-        this.PageRequest?.Invoke(this, "back");
-    }
-
     private void NextPage()
     {
-        this.PageRequest?.Invoke(this, "next");
+        NextPageRequest?.Invoke(this, EventArgs.Empty);
     }
 
     private void CloseWindow()
     {
-        this.CloseWindowRequest?.Invoke(this, new EventArgs());
+        CloseWindowRequest?.Invoke(this, EventArgs.Empty);
     }
 }

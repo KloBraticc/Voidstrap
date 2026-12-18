@@ -10,8 +10,7 @@
 
 namespace Voidstrap.Resources {
     using System;
-    
-    
+
     /// <summary>
     ///   A strongly-typed resource class, for looking up localized strings, etc.
     /// </summary>
@@ -1123,41 +1122,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_FastFlags_OnlyChangeWhatYouUnderstandAnd => ResourceManager.GetString("Ui.FastFlags.OnlyChangeWhatYouUnderstandAnd", resourceCulture);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         public static string Ui_Bootstrapper_DisablesBackgroundWindowWhenLaunchingRoblox => ResourceManager.GetString("Ui.Bootstrapper.DisablesBackgroundWindowWhenLaunchingRoblox", resourceCulture);
 
         public static string Ui_Bootstrapper_DisableBackgroundWindow => ResourceManager.GetString("Ui.Bootstrapper.DisableBackgroundWindow", resourceCulture);
@@ -2162,10 +2126,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Home_LearnMore => ResourceManager.GetString("Ui.Home.LearnMore", resourceCulture);
         public static string Ui_Home_LearnMore_Description => ResourceManager.GetString("Ui.Home.LearnMore.Description", resourceCulture);
 
-
-
-
-
         public static string Ui_Friends_Title => ResourceManager.GetString("Ui.Friends.Title", resourceCulture);
 
         public static string Ui_Friends_Tooltip => ResourceManager.GetString("Ui.Friends.Tooltip", resourceCulture);
@@ -2578,8 +2538,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Pages_VoidstrapAssets => ResourceManager.GetString("Ui.Pages.VoidstrapAssets", resourceCulture);
 
-        public static string Ui_Pages_BackToExtensions => ResourceManager.GetString("Ui.Pages.BackToExtensions", resourceCulture);
-
         public static string Ui_Pages_OpenTheSourcePage => ResourceManager.GetString("Ui.Pages.OpenTheSourcePage", resourceCulture);
 
         public static string Ui_Pages_Description => ResourceManager.GetString("Ui.Pages.Description", resourceCulture);
@@ -2681,7 +2639,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Pages_OpenInstallFolder => ResourceManager.GetString("Ui.Pages.OpenInstallFolder", resourceCulture);
 
         public static string Ui_Pages_VerifyFiles => ResourceManager.GetString("Ui.Pages.VerifyFiles", resourceCulture);
-
 
         public static string Ui_Misc2_MainContributors => ResourceManager.GetString("Ui.Misc2.MainContributors", resourceCulture);
 
@@ -2924,16 +2881,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Misc2_LoadingTheLatestRobloxAnnouncements => ResourceManager.GetString("Ui.Misc2.LoadingTheLatestRobloxAnnouncements", resourceCulture);
 
-        public static string Ui_Misc2_DownloadServer => ResourceManager.GetString("Ui.Misc2.DownloadServer", resourceCulture);
-
-        public static string Ui_Misc2_ChooseTheServerUsedWhenRoblox => ResourceManager.GetString("Ui.Misc2.ChooseTheServerUsedWhenRoblox", resourceCulture);
-
-        public static string Ui_Misc2_TheDeploymentChannelRobloxIsInstalled => ResourceManager.GetString("Ui.Misc2.TheDeploymentChannelRobloxIsInstalled", resourceCulture);
-
-        public static string Ui_Misc2_PreferredChannel => ResourceManager.GetString("Ui.Misc2.PreferredChannel", resourceCulture);
-
-        public static string Ui_Misc2_LeaveThisAsProductionUnlessYou => ResourceManager.GetString("Ui.Misc2.LeaveThisAsProductionUnlessYou", resourceCulture);
-
         public static string Ui_Misc2_LoadingReleaseNotes => ResourceManager.GetString("Ui.Misc2.LoadingReleaseNotes", resourceCulture);
 
         public static string Ui_Misc2_ViewOnGitHub => ResourceManager.GetString("Ui.Misc2.ViewOnGitHub", resourceCulture);
@@ -3021,8 +2968,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Misc3_CursorPreview => ResourceManager.GetString("Ui.Misc3.CursorPreview", resourceCulture);
 
         public static string Ui_Misc3_FFlagPresetValues => ResourceManager.GetString("Ui.Misc3.FFlagPresetValues", resourceCulture);
-
-        public static string Ui_Misc3_CheckOutSomeOfOurBuilt => ResourceManager.GetString("Ui.Misc3.CheckOutSomeOfOurBuilt", resourceCulture);
 
         public static string Ui_Misc3_LinuxDesktopIntegration => ResourceManager.GetString("Ui.Misc3.LinuxDesktopIntegration", resourceCulture);
 
@@ -5487,29 +5432,6 @@ namespace Voidstrap.Resources {
         /// </summary>
         public static string Installer_MacOS_DataLocation_Title => ResourceManager.GetString("Installer.MacOS.DataLocation.Title", resourceCulture);
 
-        public static string Installer_MacOS_DataLocation_Text => ResourceManager.GetString("Installer.MacOS.DataLocation.Text", resourceCulture);
-
-        public static string Installer_MacOS_Completion_Text => ResourceManager.GetString("Installer.MacOS.Completion.Text", resourceCulture);
-
-        public static string Installer_MacOS_Roblox_Title => ResourceManager.GetString("Installer.MacOS.Roblox.Title", resourceCulture);
-
-        public static string Installer_MacOS_Roblox_Text => ResourceManager.GetString("Installer.MacOS.Roblox.Text", resourceCulture);
-
-        public static string Installer_Completion_Text {
-            get {
-                return ResourceManager.GetString("Installer.Completion.Text", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Completion.
-        /// </summary>
-        public static string Installer_Completion_Title {
-            get {
-                return ResourceManager.GetString("Installer.Completion.Title", resourceCulture);
-            }
-        }
-        
         /// <summary>
         ///   Looks up a localized string similar to Voidstrap has been installed to this location before and is still present, however the installer cannot overwrite the old executable. 
         ///
@@ -5527,15 +5449,6 @@ namespace Voidstrap.Resources {
         public static string Installer_Install_Location_DataFound {
             get {
                 return ResourceManager.GetString("Installer.Install.Location.DataFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Roblox will also be installed to this path. Change this if you prefer to install all your games to a separate drive. Otherwise, it&apos;s recommended that you keep this as it is..
-        /// </summary>
-        public static string Installer_Install_Location_Text {
-            get {
-                return ResourceManager.GetString("Installer.Install.Location.Text", resourceCulture);
             }
         }
         
@@ -5572,17 +5485,6 @@ namespace Voidstrap.Resources {
         public static string Installer_Title {
             get {
                 return ResourceManager.GetString("Installer.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Thank you for downloading Voidstrap.
-        ///
-        ///This installation process will be quick and simple, and you will be able to configure any of Voidstrap&apos;s settings after installation..
-        /// </summary>
-        public static string Installer_Welcome_MainText {
-            get {
-                return ResourceManager.GetString("Installer.Welcome.MainText", resourceCulture);
             }
         }
         
@@ -5670,12 +5572,6 @@ namespace Voidstrap.Resources {
         public static string Menu_About_Contributors_SpecialThanks {
             get {
                 return ResourceManager.GetString("Menu.About.Contributors.SpecialThanks", resourceCulture);
-            }
-        }
-        
-        public static string Menu_About_Description {
-            get {
-                return ResourceManager.GetString("Menu.About.Description", resourceCulture);
             }
         }
         
@@ -5969,15 +5865,6 @@ namespace Voidstrap.Resources {
         public static string Menu_Behaviour_AutoUpdate_Title {
             get {
                 return ResourceManager.GetString("Menu.Behaviour.AutoUpdate.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Channel.
-        /// </summary>
-        public static string Menu_Behaviour_Channel_Title {
-            get {
-                return ResourceManager.GetString("Menu.Behaviour.Channel.Title", resourceCulture);
             }
         }
         
@@ -6695,15 +6582,6 @@ namespace Voidstrap.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Choose a cursor style that suits your playstyle..
-        /// </summary>
-        public static string Menu_Mods_Presets_MouseCursor_Description {
-            get {
-                return ResourceManager.GetString("Menu.Mods.Presets.MouseCursor.Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Mouse cursor.
         /// </summary>
         public static string Menu_Mods_Presets_MouseCursor_Title {
@@ -6745,15 +6623,6 @@ namespace Voidstrap.Resources {
         public static string Menu_Mods_Presets_OldCharacterSounds_Title {
             get {
                 return ResourceManager.GetString("Menu.Mods.Presets.OldCharacterSounds.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bring back the classic &apos;oof&apos; death sound..
-        /// </summary>
-        public static string Menu_Mods_Presets_OldDeathSound_Description {
-            get {
-                return ResourceManager.GetString("Menu.Mods.Presets.OldDeathSound.Description", resourceCulture);
             }
         }
         
@@ -7149,45 +7018,21 @@ namespace Voidstrap.Resources {
 
         public static string Installer_Appearance_BackgroundUI_Title => ResourceManager.GetString("Installer.Appearance.BackgroundUI.Title", resourceCulture);
 
-        public static string Installer_Appearance_BackgroundUI_Description => ResourceManager.GetString("Installer.Appearance.BackgroundUI.Description", resourceCulture);
-
-        public static string Installer_Appearance_Snow_Title => ResourceManager.GetString("Installer.Appearance.Snow.Title", resourceCulture);
-
-        public static string Installer_Appearance_Snow_Description => ResourceManager.GetString("Installer.Appearance.Snow.Description", resourceCulture);
-
         public static string Installer_Appearance_GradientMovement_Title => ResourceManager.GetString("Installer.Appearance.GradientMovement.Title", resourceCulture);
-
-        public static string Installer_Appearance_GradientMovement_Description => ResourceManager.GetString("Installer.Appearance.GradientMovement.Description", resourceCulture);
-
-        public static string Installer_Appearance_SmoothScrolling_Title => ResourceManager.GetString("Installer.Appearance.SmoothScrolling.Title", resourceCulture);
-
-        public static string Installer_Appearance_SmoothScrolling_Description => ResourceManager.GetString("Installer.Appearance.SmoothScrolling.Description", resourceCulture);
 
         public static string Installer_Appearance_ClearFont_Title => ResourceManager.GetString("Installer.Appearance.ClearFont.Title", resourceCulture);
 
         public static string Installer_Appearance_ClearFont_Description => ResourceManager.GetString("Installer.Appearance.ClearFont.Description", resourceCulture);
 
-        public static string Installer_Appearance_Background_Title => ResourceManager.GetString("Installer.Appearance.Background.Title", resourceCulture);
-
-        public static string Installer_Appearance_Background_Description => ResourceManager.GetString("Installer.Appearance.Background.Description", resourceCulture);
-
         public static string Installer_Appearance_GradientOpacity => ResourceManager.GetString("Installer.Appearance.GradientOpacity", resourceCulture);
 
         public static string Installer_Appearance_DarkOverlay => ResourceManager.GetString("Installer.Appearance.DarkOverlay", resourceCulture);
-
-        public static string Installer_Appearance_DisplayEverywhere => ResourceManager.GetString("Installer.Appearance.DisplayEverywhere", resourceCulture);
-
-        public static string Installer_Appearance_RemoveBackground => ResourceManager.GetString("Installer.Appearance.RemoveBackground", resourceCulture);
 
         public static string Installer_Appearance_Theme_Customize => ResourceManager.GetString("Installer.Appearance.Theme.Customize", resourceCulture);
 
         public static string Installer_Appearance_Backdrop_Title => ResourceManager.GetString("Installer.Appearance.Backdrop.Title", resourceCulture);
 
-        public static string Installer_Appearance_Backdrop_Description => ResourceManager.GetString("Installer.Appearance.Backdrop.Description", resourceCulture);
-
         public static string Installer_Appearance_PageZoom_Title => ResourceManager.GetString("Installer.Appearance.PageZoom.Title", resourceCulture);
-
-        public static string Installer_Appearance_PageZoom_Description => ResourceManager.GetString("Installer.Appearance.PageZoom.Description", resourceCulture);
 
         public static string Vng_WarningTitle => ResourceManager.GetString("Vng.WarningTitle", resourceCulture);
 
@@ -7600,7 +7445,6 @@ namespace Voidstrap.Resources {
         public static string Ui_Keystrokes_Editor_ThemeCode => ResourceManager.GetString("Ui.Keystrokes.Editor.ThemeCode", resourceCulture);
         public static string Ui_Keystrokes_Editor_CodeValid => ResourceManager.GetString("Ui.Keystrokes.Editor.CodeValid", resourceCulture);
         public static string Ui_Keystrokes_Editor_CodeInvalid => ResourceManager.GetString("Ui.Keystrokes.Editor.CodeInvalid", resourceCulture);
-        public static string Installer_Linux_Runtime_RosemaryHint => ResourceManager.GetString("Installer.Linux.Runtime.RosemaryHint", resourceCulture);
         public static string Ui_Downloads_Rosemary_PlayerTitle => ResourceManager.GetString("Ui.Downloads.Rosemary.PlayerTitle", resourceCulture);
         public static string Ui_Downloads_Rosemary_PlayerSubtitle => ResourceManager.GetString("Ui.Downloads.Rosemary.PlayerSubtitle", resourceCulture);
         public static string Ui_Downloads_Rosemary_StudioTitle => ResourceManager.GetString("Ui.Downloads.Rosemary.StudioTitle", resourceCulture);
@@ -7854,11 +7698,6 @@ namespace Voidstrap.Resources {
             }
         }
 
-
-
-
-
-
         public static string Ui_VoidstrapMods_CreateButton {
             get {
                 return ResourceManager.GetString("Ui.VoidstrapMods.CreateButton", resourceCulture);
@@ -7870,7 +7709,6 @@ namespace Voidstrap.Resources {
                 return ResourceManager.GetString("Ui.VoidstrapMods.EditButton", resourceCulture);
             }
         }
-
 
         public static string Ui_VoidstrapMods_TestButton {
             get {
@@ -7896,8 +7734,6 @@ namespace Voidstrap.Resources {
             }
         }
 
-
-
         public static string Ui_VoidstrapMods_NewFileButton {
             get {
                 return ResourceManager.GetString("Ui.VoidstrapMods.NewFileButton", resourceCulture);
@@ -7910,16 +7746,11 @@ namespace Voidstrap.Resources {
             }
         }
 
-
         public static string Ui_VoidstrapMods_DeleteFileButton {
             get {
                 return ResourceManager.GetString("Ui.VoidstrapMods.DeleteFileButton", resourceCulture);
             }
         }
-
-
-
-
 
         public static string Ui_VoidstrapMods_SavedMessage {
             get {
@@ -8082,7 +7913,6 @@ namespace Voidstrap.Resources {
                 return ResourceManager.GetString("Ui.VoidstrapMods.LibraryTab", resourceCulture);
             }
         }
-
 
         public static string Ui_VoidstrapMods_LibraryRefresh {
             get {
@@ -8279,7 +8109,6 @@ namespace Voidstrap.Resources {
             }
         }
 
-
         public static string Ui_VoidstrapMods_SignInHint {
             get {
                 return ResourceManager.GetString("Ui.VoidstrapMods.SignInHint", resourceCulture);
@@ -8417,8 +8246,6 @@ namespace Voidstrap.Resources {
                 return ResourceManager.GetString("Ui.VoidstrapMods.PublishFailed", resourceCulture);
             }
         }
-
-
 
         public static string Ui_VoidstrapMods_LibraryFeatured {
             get {
@@ -8873,6 +8700,13 @@ namespace Voidstrap.Resources {
         public static string Menu_Mocktail_Choice_DeviceConsole => ResourceManager.GetString("Menu.Mocktail.Choice.DeviceConsole", resourceCulture);
         public static string Menu_Mocktail_Choice_Immediate => ResourceManager.GetString("Menu.Mocktail.Choice.Immediate", resourceCulture);
         public static string Installer_Install_LocationFailed => ResourceManager.GetString("Installer.Install.LocationFailed", resourceCulture);
+        public static string Installer_Personalize_Title => ResourceManager.GetString("Installer.Personalize.Title", resourceCulture);
+        public static string Installer_Personalize_Description => ResourceManager.GetString("Installer.Personalize.Description", resourceCulture);
+        public static string Installer_Personalize_Theme => ResourceManager.GetString("Installer.Personalize.Theme", resourceCulture);
+        public static string Installer_Done_Title => ResourceManager.GetString("Installer.Done.Title", resourceCulture);
+        public static string Installer_Done_Text => ResourceManager.GetString("Installer.Done.Text", resourceCulture);
+        public static string Installer_Install_Location_Caption => ResourceManager.GetString("Installer.Install.Location.Caption", resourceCulture);
+        public static string Installer_Install_DataLocation_Caption => ResourceManager.GetString("Installer.Install.DataLocation.Caption", resourceCulture);
         public static string Installer_Linux_InstallingMocktail => ResourceManager.GetString("Installer.Linux.InstallingMocktail", resourceCulture);
         public static string Installer_Linux_InstallingSober => ResourceManager.GetString("Installer.Linux.InstallingSober", resourceCulture);
         public static string Installer_Linux_MocktailInstallFailed => ResourceManager.GetString("Installer.Linux.MocktailInstallFailed", resourceCulture);

@@ -725,9 +725,6 @@ Häzirki gurnalan wersiýaňyzy täzelemek isleýärsiňizmi?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Specialörite sag boluň</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap forky.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord serweri</value>
   </data>
@@ -1002,9 +999,6 @@ Teklip edilýän ýere üýtgetmek isleýärsiňizmi?
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Iň gowy görülýän emoji görnüşi</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Oýnaýyş stiliňize laýyk kursor stilini saýlaň.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Syçan kursory</value>
   </data>
@@ -1019,9 +1013,6 @@ Teklip edilýän ýere üýtgetmek isleýärsiňizmi?
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Köne häsiýet seslerine öýkün</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Klassiki 'oof' ölüm sesini yzyna getiriň.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Köne ölüm sesini ulanyň</value>
@@ -1128,26 +1119,14 @@ Käbir tekstleri ileri tutulýan dile terjime edip bolmaz.</value>
     <value>Gurnama</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Tamamlamak</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Yzyna</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Indiki</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Voidstrapgöçürip alanyňyz üçin sag boluň.
-
-Bu gurnama prosesi çalt we ýönekeý bolar we gurnanyňyzdan soň Voidstrapsazlamalarynyň islendik birini düzüp bilersiňiz.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Nirä gurmalydygyny saýlaň</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Bu ýoldaRoblox hem gurlar. Gameshli oýunlaryňyzy aýratyn diskde gurnamak isleseňiz muny üýtgediň. Otherwiseogsam, muny bolşy ýaly saklamagyňyz maslahat berilýär.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Bar bolan maglumatlar tapyldy Modleriňiz we sazlamalaryňyz dikeldiler.</value>
@@ -1160,15 +1139,6 @@ Bu gurnama prosesi çalt we ýönekeý bolar we gurnanyňyzdan soň Voidstrapsaz
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Menýu nyşany</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap guruldy! 
- 
-Roblox ilkinji gezekVoidstrap bilen işe girizilende gurar. Ondan öň,Voidstrap sazlamalaryny sazlamak isläp bilersiňiz. 
- 
-"Roblox pleýer" salgylanmasyny ulanmaňVoidstrap onuň bilen işlemez. Web sahypasyndan işe girizilendeVoidstrap görünmeýän bolsa, ony düzetmek üçin iş stolundan bir gezekVoidstrap bilenRoblox açyň. 
- 
-Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Voidstrapsazlamalaryny düzüň</value>
@@ -1360,9 +1330,6 @@ Synag re modeimini işletmek isleýärsiňizmi?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox täzelenmesini ýatyrmak.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Kanal</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Roblox Studioişe giriziň</value>
@@ -1564,26 +1531,8 @@ Synag re modeimini işletmek isleýärsiňizmi?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Fon we UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Gurnaýjyny we esasy programmany şahsylaşdyryň.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Fonda gar</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Fonda inçe gar effekti goşýar.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Gradient hereketi</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Fon gradientiniň görkezijini yzarlamagyna mümkinçilik berýär.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Smoothuwaş aýlamak</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Interfeýsiň hemme ýerinde aýlanyş animasiýalary.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Şrift arassala</value>
@@ -1591,23 +1540,11 @@ Synag re modeimini işletmek isleýärsiňizmi?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Voidstrap täzeden başlandan soň has ýiti tekst görnüşini ulanýar.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Hususy fon</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Surat, GIF ýa-da wideo ulanyň we onuň görnüşini sazlaň.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Gradient açyklygy</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Garaňky örtük</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Hemme ýerde görkez</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Fony aýyryň</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Düzelt</value>
@@ -1615,14 +1552,8 @@ Synag re modeimini işletmek isleýärsiňizmi?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Penjiräniň fonunda</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Voidstrap penjireleriniň aňyrsynda görkezilen materialy saýlaň.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Sahypany ulaltmak</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Sazlama sahypalarynyň ululygyny sazlaň.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: hasabyň hemişelik çäklendirilmegi</value>
@@ -2196,22 +2127,6 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Iň soňky SwiftTunnel goýberilişinde bu kompýuter üçin tassyklanan Windows gurnawçysy ýok</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap maglumatlary nirede saklamalydygyny saýlaň</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap bu ýerde sazlamalaryny we rejelerini saklaýar. Programma häzirki ýerinde galýar. Roblox Programmalarda aýratyn gurulýar.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap taýýar.
-
-Roblox ilkinji gezekVoidstrap arkaly işe girizilende göçüriler. Işletmezden ozal sazlamalaryňyzy sazlap bilersiňiz.
-
-Näme etmek isleýärsiňiz?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>macOSüçinRoblox</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap resmi “ Roblox ” programmasyny “Launch” -e ilkinji gezek basanyňyzda Programmalara göçürip alýar we şondan soň täzeläp durýar. Aýry gurnama talap edilmeýär.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Saýlanan media faýly tapylmady</value>
@@ -4919,9 +4834,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap Aktiwleri</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Giňeldişlere dolan</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Çeşme sahypasyny açyň</value>
   </data>
@@ -5393,21 +5305,6 @@ Näme etmek isleýärsiňiz?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Iň soňky Roblox bildirişlerini ýüklemek ...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Serweri göçürip alyň</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Roblox gurlanda ýa-da täzelenende ulanylýan serweri saýlaň.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Roblox ýerleşdiriş kanaly guruldy. Önümçilik adaty we hemmeleriň diýen ýaly isleýän zady. LIVE ýa-da zlive ýaly beýleki kanallar Roblox synag gurluşydyr we elýeterli däl bolup biler, göçürip alanyňyzda 403 ýa-da 404 görnüşinde görkezilýär</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Iň gowy görülýän kanal</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Typazýan kanalyňyzyň bardygyny bilmeseňiz, Önümçilik hökmünde goýuň</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Goýberiş bellikleri ýüklenýär</value>
   </data>
@@ -5539,9 +5436,6 @@ Näme etmek isleýärsiňiz?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag deslapky bahalary</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Customörite mowzuklarda gurlan käbir zatlarymyza göz aýlaň!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux iş stoly integrasiýasy</value>
@@ -6498,9 +6392,6 @@ roralňyşlyk: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Giňeldişlerde açyň</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary , Roblox we Roblox Studio-iň macOS wersiýalaryny işledýär. Täze we henizem eksperimental.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>RobloxüçinRosemary</value>
@@ -10590,5 +10481,26 @@ RiShade açylsynmy?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Kiçi sahypada sahypa düwmeleri gizlenýär. Olary yzyna getirmek üçin sözbaşynyň gapdalyndaky oka kursory getiriň.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Şahsylaşdyrmak</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Bularyň hemmesini soňra sazlamalarda üýtgedip bilersiňiz.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Mowzuk</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Hemme zat taýýar</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap guruldy. Roblox ony ilkinji gezek işe girizeniňizde ýüklenip alnar.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox hem şu ýere gurnalýar.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap sazlamalaryny we modlaryny şu ýerde saklaýar.</value>
   </data>
 </root>

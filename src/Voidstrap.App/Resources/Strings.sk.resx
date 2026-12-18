@@ -725,9 +725,6 @@ Chceli by ste aktualizovať svoju aktuálne nainštalovanú verziu?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Špeciálne poďakovanie</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Vidlica Corestrap.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>server Discord</value>
   </data>
@@ -1002,9 +999,6 @@ Výber 'Nie' bude ignorovať toto varovanie a pokračovať v inštalácii.</valu
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Preferovaný typ emodži</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Vyberte si štýl kurzora, ktorý vyhovuje vášmu štýlu hry.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Kurzor myši</value>
   </data>
@@ -1019,9 +1013,6 @@ Výber 'Nie' bude ignorovať toto varovanie a pokračovať v inštalácii.</valu
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Emulujte staré zvuky postáv</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Prineste späť klasický zvuk smrti „oof“.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Použite starý zvuk smrti</value>
@@ -1128,26 +1119,14 @@ Niektorý text nemusí byť preložený do preferovaného jazyka.</value>
     <value>Inštalovať</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Dokončenie</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Späť</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Ďalej</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Ďakujeme, že ste si stiahli Voidstrap.
-
-Tento proces inštalácie bude rýchly a jednoduchý a po inštalácii budete môcť nakonfigurovať akékoľvek nastavenia Voidstrap.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Vyberte miesto inštalácie</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Na túto cestu sa nainštaluje aj Roblox. Zmeňte to, ak chcete inštalovať všetky hry na samostatný disk. V opačnom prípade sa odporúča ponechať to tak, ako je.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Našli sa existujúce údaje. Vaše mody a nastavenia budú obnovené.</value>
@@ -1160,15 +1139,6 @@ Tento proces inštalácie bude rýchly a jednoduchý a po inštalácii budete m�
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Ikona ponuky Štart</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap bol nainštalovaný! 
- 
-Roblox sa nainštaluje, keď ho prvýkrát spustíte s Voidstrap. Predtým možno budete chcieť upraviť nastavenia Voidstrap. 
- 
-Nepoužívajte skratku „Roblox Player“Voidstrap sa s ním nespustí. Ak sa Voidstrap pri spustení z webovej stránky nezobrazí, otvorte Roblox s Voidstrap raz z pracovnej plochy a opravte to. 
- 
-Čo by ste chceli robiť?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Nakonfigurujte nastavenia Voidstrap</value>
@@ -1360,9 +1330,6 @@ Chcete povoliť testovací režim?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Zrušenie aktualizácie Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>kanál</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Spustite Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Chcete povoliť testovací režim?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Pozadie a používateľské rozhranie</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Prispôsobte si inštalačný program a hlavnú aplikáciu.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Sneh v pozadí</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Pridáva na pozadie jemný snehový efekt.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Gradientný pohyb</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Umožňuje prechod pozadia sledovať ukazovateľ.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Plynulé rolovanie</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Animuje rolovanie v rozhraní.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Jasné písmo</value>
@@ -1591,23 +1540,11 @@ Chcete povoliť testovací režim?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Používa ostrejšie vykresľovanie textu po reštarte Voidstrap.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Vlastné pozadie</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Použite obrázok, GIF alebo video a vylaďte, ako vyzerá.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Nepriehľadnosť gradientu</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Tmavé prekrytie</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Zobraziť všade</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Odstráňte pozadie</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Prispôsobiť</value>
@@ -1615,14 +1552,8 @@ Chcete povoliť testovací režim?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Pozadie okna</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Vyberte materiál zobrazený za oknami Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Priblíženie stránky</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Upravte veľkosť strán nastavení.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: trvalé obmedzenie účtu</value>
@@ -2196,22 +2127,6 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Najnovšie vydanie SwiftTunnel nemá overený inštalačný program Windows pre tento počítač</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Vyberte, kam chcete uložiť údaje Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap si tu uchováva svoje nastavenia a mody. Aplikácia zostane na svojom aktuálnom mieste. Roblox sa inštaluje samostatne v Aplikáciách.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap je pripravený.
-
-Roblox sa stiahne, keď ho prvýkrát spustíte cez Voidstrap. Pred spustením môžete upraviť nastavenia.
-
-Čo by ste chceli robiť?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox pre macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap stiahne oficiálnu aplikáciu Roblox do aplikácie Aplikácie po prvom kliknutí na tlačidlo Spustiť a potom ju udržiava v aktuálnom stave. Nevyžaduje sa žiadna samostatná inštalácia.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Vybraný mediálny súbor sa nepodarilo nájsť.</value>
@@ -4919,9 +4834,6 @@ Roblox sa stiahne, keď ho prvýkrát spustíte cez Voidstrap. Pred spustením m
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Aktíva Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Späť na rozšírenia</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Otvorte zdrojovú stránku</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox sa stiahne, keď ho prvýkrát spustíte cez Voidstrap. Pred spustením m
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Načítavajú sa najnovšie oznámenia Roblox ...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Stiahnuť Server</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Vyberte server, ktorý sa použije pri inštalácii alebo aktualizácii Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Kanál nasadenia Roblox sa inštaluje z. Výroba je predvolená a chce ju takmer každý. Ostatné kanály ako LIVE alebo zlive sú testovacie zostavy Roblox a môžu byť nedostupné, čo sa pri sťahovaní zobrazuje ako 403 alebo 404</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Preferovaný kanál</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Ak neviete, že kanál, ktorý píšete, existuje, ponechajte toto ako Produkcia</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Načítavajú sa poznámky k vydaniu</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox sa stiahne, keď ho prvýkrát spustíte cez Voidstrap. Pred spustením m
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>Prednastavené hodnoty FFlag</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Pozrite si niektoré z našich vstavaných vlastných tém!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Integrácia stolného počítačaLinux</value>
@@ -6498,9 +6392,6 @@ Chyba: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Otvoriť v rozšíreniach</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary prevádzkuje verzie macOS Roblox a Roblox Studio. Je to nové a stále experimentálne.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary pre Roblox</value>
@@ -10591,5 +10482,26 @@ Zapnúť RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Na podstránke sa tlačidlá stránok schovajú. Prejdite myšou na šípku vedľa nadpisu a znova sa zobrazia.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Prispôsobenie</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Všetko to môžete neskôr zmeniť v nastaveniach.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Všetko je pripravené</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap je nainštalovaný. Roblox sa stiahne pri prvom spustení.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox sa nainštaluje aj sem.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap tu uchováva svoje nastavenia a módy.</value>
   </data>
 </root>

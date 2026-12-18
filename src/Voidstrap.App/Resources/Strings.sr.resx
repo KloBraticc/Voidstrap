@@ -725,9 +725,6 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Посебно хвала</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Блокстрап виљушка.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord сервер</value>
   </data>
@@ -1002,9 +999,6 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Жељени тип емоџија</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Изаберите стил курсора који одговара вашем стилу игре.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Курсор миша</value>
   </data>
@@ -1019,9 +1013,6 @@ Windows ће тражити да потврдите брисање сертиф�
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Емулирајте старе звукове карактера</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Вратите класични 'ооф' звук смрти.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Користите стари звук смрти</value>
@@ -1128,26 +1119,14 @@ Windows ће тражити да потврдите брисање сертиф�
     <value>Инсталирај</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Завршетак</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Назад</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Следеће</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Хвала што сте преузели Voidstrap.
-
-Овај процес инсталације ће бити брз и једноставан, а ви ћете моћи да конфигуришете било који од њих Voidstrap'с подешавања након инсталације.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Изаберите где желите да инсталирате</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox ће такође бити инсталиран на овој стази. Промените ово ако више волите да инсталирате све своје игре на посебан диск. У супротном, препоручује се да ово задржите како јесте.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Пронађени су постојећи подаци. Ваши модови и подешавања ће бити враћени.</value>
@@ -1160,15 +1139,6 @@ Windows ће тражити да потврдите брисање сертиф�
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Икона Старт менија</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap је инсталиран! 
-
-Roblox ће се инсталирати када га покренете са Voidstrap први пут. Пре тога, можда ћете желети да се прилагодите Voidstrapподешавања. 
-
-Не користите "Roblox Плаиер". Voidstrap неће трчати с тим. Ако Voidstrap се не појављује приликом покретања са веб локације, отворите Roblox са Voidstrap једном са радне површине да то поправите. 
-
-Шта би волео да радиш?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Конфигуришите Voidstrapподешавања корисника</value>
@@ -1360,9 +1330,6 @@ Roblox ће се инсталирати када га покренете са Vo
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Отказивање Roblox надоградити.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Канал</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Покрени Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Позадина и кориснички интерфејс</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Персонализујте инсталатер и главну апликацију.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Позадински снег</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Додаје суптилан ефекат снега у позадини.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Градијентно кретање</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Омогућава да градијент позадине прати показивач.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Глатко померање</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Анимира скроловање кроз интерфејс.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Цлеар фонт</value>
@@ -1591,23 +1540,11 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Користи оштрије приказивање текста после Voidstrap рестартује.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Прилагођена позадина</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Користите слику, ГИФ или видео и подесите како изгледа.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Прозирност градијента</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Тамно прекривање</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Прикажи свуда</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Уклони позадину</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Прилагодите</value>
@@ -1615,14 +1552,8 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Позадина прозора</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Изаберите материјал приказан иза Voidstrap прозори.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Зумирање странице</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Подесите величину страница са подешавањима.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: трајно ограничење налога</value>
@@ -2196,22 +2127,6 @@ Roblox ће се инсталирати када га покренете са Vo
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Најновије SwiftTunnel издање није потврђено Windows инсталатер за овај рачунар</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Изаберите где ћете складиштити Voidstrap података</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap задржава своја подешавања и модове овде. Апликација остаје на тренутној локацији. Roblox се засебно инсталира у апликацијама.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap је спреман.
-
-Roblox биће преузето када га покренете Voidstrap први пут. Можете да прилагодите подешавања пре покретања.
-
-Шта би волео да радиш?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox за macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap преузима званични Roblox апликацију у Апликације када први пут кликнете на Покрени и одржава је ажурном након тога. Није потребна посебна инсталација.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Изабрана медијска датотека није пронађена.</value>
@@ -4919,9 +4834,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap Средства</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Назад на екстензије</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Отворите изворну страницу</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Учитавање најновијег Roblox саопштења...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Преузми сервер</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Изаберите сервер који се користи када Roblox је инсталиран или ажуриран.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Канал за имплементацију Roblox је инсталиран са. Производња је подразумевана и то је оно што скоро сви желе. Остали канали као што су ЛИВЕ или зливе су Roblox тестне верзије и можда неће бити доступне, што се приказује као 403 или 404 током преузимања</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Жељени канал</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Оставите ово као продукцију осим ако не знате да канал који куцате постоји</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Учитавање напомена о издању</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox биће преузето када га покренете Voidstrap пр
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>ФФлаг Унапред подешене вредности</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Погледајте неке од наших уграђених прилагођених тема!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux десктоп интеграција</value>
@@ -6498,9 +6392,6 @@ Voidstrap није могао да пише у фасциклу радне по�
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Отворите у додацима</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary покреће тхе macOS верзије Roblox и Roblox Studio. Ново је и још увек експериментално.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary за Roblox</value>
@@ -10593,5 +10484,26 @@ Voidstrap блокира програме, друге фасцикле и ваш
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>На подстраници се дугмад страница сакривају. Пређите мишем преко стрелице поред наслова да их вратите.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Персонализација</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Све ово можете касније да промените у подешавањима.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Све је спремно</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap је инсталиран. Roblox ће се преузети када га први пут покренете.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox се такође инсталира овде.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap овде чува своја подешавања и модове.</value>
   </data>
 </root>

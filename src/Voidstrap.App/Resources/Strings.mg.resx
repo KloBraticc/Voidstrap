@@ -725,9 +725,6 @@ Te hanavao ny kinova napetrakao amin'izao fotoana izao ve ianao?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Misaotra manokana</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Sampana Corestrap.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord mpizara</value>
   </data>
@@ -1002,9 +999,6 @@ Ny fisafidianana 'Tsia' dia tsy hiraharaha ity fampitandremana ity ary hanohy ny
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Karazana emoji tiana</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Mifidiana fomba cursor mifanaraka amin'ny fomba filalaovanao.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Tondro totozy</value>
   </data>
@@ -1019,9 +1013,6 @@ Ny fisafidianana 'Tsia' dia tsy hiraharaha ity fampitandremana ity ary hanohy ny
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Alaivo sary an-tsaina ny feon'olona taloha</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Avereno ilay feo mahazatra 'oof' maty.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Ampiasao ny feo maty taloha</value>
@@ -1128,26 +1119,14 @@ Mety tsy adika amin'ny fiteny tiana ny lahatsoratra sasany.</value>
     <value>hametraka</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>vita</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>indray</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Manaraka</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Misaotra anao nandefa Voidstrap.
-
-Haingana sy tsotra ity fizotry ny fametrahana ity, ary azonao atao ny manitsy ny firafitry ny Voidstrap aorian'ny fametrahana azy.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Fidio ny toerana hametrahana azy</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox dia hapetraka amin'ity lalana ity ihany koa. Ovay izany raha tianao ny hametraka ny lalao rehetra amin'ny fiara misaraka. Raha tsy izany, dia asaina mitazona izany amin'ny maha izy azy ianao.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Hita ny angona efa misy. Haverina amin'ny laoniny ny mods sy ny kiranao.</value>
@@ -1160,15 +1139,6 @@ Haingana sy tsotra ity fizotry ny fametrahana ity, ary azonao atao ny manitsy ny
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Kisary Start Menu</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap dia napetraka!
-
-Roblox dia hapetraka rehefa sambany vao manomboka miaraka amin'ny Voidstrap ianao. Alohan'izany dia azonao atao ny manitsy ny firafitry ny Voidstrap.
-
-Aza mampiasa ny hitsin-dàlana "Roblox Player"Voidstrap dia tsy hihazakazaka miaraka aminy. Raha toa ka tsy miseho ny Voidstrap rehefa manomboka amin'ny tranokala, sokafy indray mandeha avy eo amin'ny desktop ny Roblox miaraka amin'ny Voidstrap mba hanamboarana azy.
-
-Inona no tianao hatao?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Ampifanaraho ny firafitry ny Voidstrap</value>
@@ -1360,9 +1330,6 @@ Te-handefa fomba fitsapana ve ianao?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Fanafoanana ny fanavaozana Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>fantsona</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Alefaso ny Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Te-handefa fomba fitsapana ve ianao?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Background sy UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Ataovy manokana ny installer sy ny fampiharana lehibe.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Oram-panala any ambadika</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Manampy effet oram-panala malefaka amin'ny lamosina.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Hetsika gradient</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Avelao hanaraka ny tondro ny gradient ambadika.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Mihodina malefaka</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Animates mikoriana manerana ny interface.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Hazavao ny endritsoratra</value>
@@ -1591,23 +1540,11 @@ Te-handefa fomba fitsapana ve ianao?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Mampiasa famandrihana lahatsoratra maranitra kokoa rehefa manomboka ny Voidstrap.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Ambadika manokana</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Mampiasà sary, GIF, na video ary ampifanaraho ny fomba fisehony.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>gradient opacity</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Overlay maizina</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Asehoy eny rehetra eny</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Esory ny lafika</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Ataovy miavaka</value>
@@ -1615,14 +1552,8 @@ Te-handefa fomba fitsapana ve ianao?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Laharam-baravarankely</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Fidio ny fitaovana aseho ao ambadiky ny varavarankely Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Zoom pejy</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Ahitsio ny haben'ny pejin'ny fanovana.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: famerana kaonty maharitra</value>
@@ -2196,22 +2127,6 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Ny famoahana SwiftTunnel farany dia tsy manana installer Windows voamarina ho an'ity solosaina ity</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Fidio ny toerana hitahirizana ny angona Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Ny Voidstrap dia mitazona ny fandrindrany sy ny mods eto. Ny fampiharana dia mijanona amin'ny toerana misy azy ankehitriny. Roblox dia napetraka misaraka amin'ny Applications.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap dia vonona.
-
-Roblox dia alaina rehefa sambany ianao no manomboka amin'ny Voidstrap. Azonao atao ny manitsy ny toe-javatra alohan'ny hanombohanao.
-
-Inona no tianao hatao?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox ho an'ny macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap dia misintona ny fampiharana ofisialy Roblox ao amin'ny Applications amin'ny fotoana voalohany manindry ny Launch, ary mitazona azy io ho vaovao aorian'izay. Tsy ilaina ny fametrahana manokana.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Tsy hita ny rakitra media voafantina.</value>
@@ -4919,9 +4834,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap fananana</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Hiverina any amin'ny extension</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Sokafy ny pejy loharano</value>
   </data>
@@ -5393,21 +5305,6 @@ Inona no tianao hatao?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Mandefa ny fanambarana Roblox farany...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Mpizara fampidinana</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Fidio ny mpizara ampiasaina rehefa apetraka na havaozina ny Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Ny fantsona fandefasana Roblox dia napetraka avy amin'ny. Ny famokarana no default ary saika tadiavin'ny rehetra. Ny fantsona hafa toa ny LIVE na zlive dia fanamboarana fitsapana Roblox ary mety tsy misy, izay miseho ho 403 na 404 rehefa misintona.</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Fantsona tiana</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Avelao ho Production ity raha tsy fantatrao fa misy ny fantsona soratanao</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Mametraka naoty famoahana</value>
   </data>
@@ -5539,9 +5436,6 @@ Inona no tianao hatao?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag Preset Sanda</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Jereo ny sasany amin'ireo lohahevitra namboarinay!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Fampidirana amin'ny birao Linux</value>
@@ -6492,9 +6386,6 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Hiverina any amin'ny Extensions</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary dia mitantana ny macOS dikan-Roblox sy Roblox Studio. Vaovao izy io ary mbola andrana.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary ho an'ny Roblox</value>
@@ -10585,5 +10476,26 @@ Alefa ve ny RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Amin'ny zana-pejy dia afenina ny bokotra pejy. Atsofohy eo amin'ny zana-tsipìka eo akaikin'ny lohateny ny totozy mba hamerenana azy.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Ataovy manokana</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Azonao ovaina any aoriana ao amin'ny fikirana daholo ireo.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Lohahevitra</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Vonona ny zava-drehetra</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voapetraka ny Voidstrap. Hampidinina ny Roblox amin'ny voalohany hanokafanao azy.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Apetraka eto koa ny Roblox.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Eto no itahirizan'ny Voidstrap ny fikirany sy ny mods.</value>
   </data>
 </root>

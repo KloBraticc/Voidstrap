@@ -725,9 +725,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>განსაკუთრებული მადლობა</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap ფორკი.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord სერვერი</value>
   </data>
@@ -1002,9 +999,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>სასურველი emoji ტიპი</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>აირჩიეთ კურსორის სტილი, რომელიც შეესაბამება თქვენს სათამაშო სტილს.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>მაუსის კურსორი</value>
   </data>
@@ -1019,9 +1013,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>ძველი პერსონაჟების ბგერების მიბაძვა</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>დააბრუნეთ კლასიკური "უფის" სიკვდილის ხმა.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>გამოიყენეთ ძველი სიკვდილის ხმა</value>
@@ -1128,26 +1119,14 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>დააინსტალირეთ</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>დასრულება</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>უკან</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>შემდეგი</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>გმადლობთ Voidstrapჩამოტვირთვისთვის.
-
-ეს ინსტალაციის პროცესი იქნება სწრაფი და მარტივი და თქვენ შეძლებთ Voidstrap-ის ნებისმიერი პარამეტრის კონფიგურაციას ინსტალაციის შემდეგ.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>აირჩიეთ სად დააინსტალიროთ</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox ასევე დაინსტალირდება ამ გზაზე. შეცვალეთ ეს, თუ გირჩევნიათ თქვენი ყველა თამაშის ცალკე დისკზე დაყენება. წინააღმდეგ შემთხვევაში, რეკომენდირებულია შეინარჩუნოთ ის, როგორც არის.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>ნაპოვნია არსებული მონაცემები. თქვენი რეჟიმები და პარამეტრები აღდგება.</value>
@@ -1160,15 +1139,6 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>დაწყების მენიუს ხატულა</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap დაინსტალირებულია! 
- 
-Roblox დაინსტალირდება, როდესაც პირველად გაუშვითVoidstrap -ით. მანამდე შეიძლება დაგჭირდეთVoidstrap -ის პარამეტრების შეცვლა. 
- 
-არ გამოიყენოთ "Roblox Player" მალსახმობიVoidstrap არ იმუშავებს მასთან. თუVoidstrap არ გამოჩნდება ვებსაიტიდან გაშვებისას, გახსენითRoblox Voidstrap-ით ერთხელ დესკტოპიდან მის გამოსასწორებლად. 
- 
-რის გაკეთებას ისურვებდით?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Voidstrap-ის პარამეტრების კონფიგურაცია</value>
@@ -1360,9 +1330,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox განახლების გაუქმება.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>არხი</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>გაუშვით Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>ფონი და ინტერფეისი</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>დააინსტალირეთ ინსტალერი და მთავარი აპლიკაცია.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>ფონის თოვლი</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>ამატებს თოვლის დახვეწილ ეფექტს ფონზე.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>გრადიენტური მოძრაობა</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>საშუალებას აძლევს ფონის გრადიენტს მიჰყვეს მაჩვენებელს.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>გლუვი გადახვევა</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>აცოცხლებს ინტერფეისის გადახვევას.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>შრიფტის გასუფთავება</value>
@@ -1591,23 +1540,11 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>იყენებს უფრო მკვეთრ ტექსტს Voidstrap გადატვირთვის შემდეგ.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>მორგებული ფონი</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>გამოიყენეთ სურათი, GIF ან ვიდეო და დააკონკრეტეთ, როგორ გამოჩნდება.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>გრადიენტის გამჭვირვალობა</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>მუქი გადაფარვა</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>ჩვენება ყველგან</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>ფონის წაშლა</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>მორგება</value>
@@ -1615,14 +1552,8 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>ფანჯრის ფონი</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>აირჩიეთ მასალა, რომელიც ნაჩვენებია Voidstrap ფანჯრების უკან.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>გვერდის მასშტაბირება</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>დაარეგულირეთ პარამეტრების გვერდების ზომა.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: ანგარიშის მუდმივი შეზღუდვა</value>
@@ -2196,22 +2127,6 @@ Roblox დაინსტალირდება, როდესაც პი�
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>SwiftTunnel -ის უახლეს გამოშვებას არ აქვს დადასტურებული Windows ინსტალერი ამ კომპიუტერისთვის</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>აირჩიეთ სად შეინახოთ Voidstrap მონაცემები</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap აქ ინახავს თავის პარამეტრებსა და რეჟიმებს. აპლიკაცია რჩება მის ამჟამინდელ ადგილას. Roblox დაინსტალირებულია ცალკე აპლიკაციებში.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap მზად არის.
-
-Roblox ჩამოიტვირთება, როდესაც მას პირველად გაუშვითVoidstrap -ით. თქვენ შეგიძლიათ შეცვალოთ თქვენი პარამეტრები გაშვებამდე.
-
-რისი გაკეთება გსურთ?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox macOS-სთვის</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap ჩამოტვირთავს ოფიციალურ Roblox აპს Applications-ში პირველად დააწკაპუნეთ Launch-ზე და ამის შემდეგ განაახლებს მას. ცალკე ინსტალაცია არ არის საჭირო.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>არჩეული მედია ფაილი ვერ მოიძებნა.</value>
@@ -4919,9 +4834,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap აქტივები</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>დაბრუნება გაფართოებებზე</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>გახსენით წყაროს გვერდი</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>მიმდინარეობს უახლესი Roblox განცხადებების ჩატვირთვა...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>ჩამოტვირთეთ სერვერი</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>აირჩიეთ სერვერი, რომელიც გამოიყენება Roblox ინსტალაციის ან განახლებისას.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>განლაგების არხი Roblox დაინსტალირებულია. წარმოება ნაგულისხმევია და არის ის, რაც თითქმის ყველას სურს. სხვა არხები, როგორიცაა LIVE ან zlive, არის Roblox ტესტის ნაგებობები და შეიძლება მიუწვდომელი იყოს, რაც ჩამოტვირთვისას გამოჩნდება როგორც 403 ან 404</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>სასურველი არხი</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>დატოვეთ ეს როგორც Production, თუ არ იცით, რომ არხი, რომელსაც ბეჭდავთ, არსებობს</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>იტვირთება გამოშვების შენიშვნები</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox ჩამოიტვირთება, როდესაც მას 
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag წინასწარ დაყენებული მნიშვნელობები</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>შეამოწმეთ ზოგიერთი ჩვენი ჩაშენებული მორგებული თემა!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux დესკტოპის ინტეგრაცია</value>
@@ -6498,9 +6392,6 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>გახსენით გაფართოებებში</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary გადის Roblox და Roblox Studio macOS ვერსიებს. ახალია და ჯერ კიდევ ექსპერიმენტულია.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary Roblox-სთვის</value>
@@ -10591,5 +10482,26 @@ Uptime: {1}
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>ქვეგვერდზე გვერდის ღილაკები იმალება. მათ დასაბრუნებლად მიიტანეთ კურსორი სათაურის გვერდით მდებარე ისარზე.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>პერსონალიზაცია</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>ამ ყველაფრის შეცვლა მოგვიანებით პარამეტრებში შეგიძლიათ.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>თემა</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>ყველაფერი მზადაა</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap დაინსტალირებულია. Roblox ჩამოიტვირთება, როცა მას პირველად გაუშვებთ.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox იც აქ დაინსტალირდება.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap აქ ინახავს თავის პარამეტრებსა და მოდებს.</value>
   </data>
 </root>

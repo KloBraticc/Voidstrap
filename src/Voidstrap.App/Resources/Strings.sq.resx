@@ -725,9 +725,6 @@ Dëshironi të përmirësoni versionin tuaj të instaluar aktualisht?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Faleminderit special</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Një pirun Corestrap.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>ServeriDiscord</value>
   </data>
@@ -1002,9 +999,6 @@ Zgjedhja 'Jo' do ta shpërfillë këtë paralajmërim dhe do të vazhdojë insta
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Lloji i preferuar i emoji-ve</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Zgjidhni një stil kursori që i përshtatet stilit tuaj të lojës.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Kursori i miut</value>
   </data>
@@ -1019,9 +1013,6 @@ Zgjedhja 'Jo' do ta shpërfillë këtë paralajmërim dhe do të vazhdojë insta
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Imitoni tingujt e vjetër të personazheve</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Kthejeni tingullin klasik të vdekjes 'oof'.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Përdorni tingullin e vjetër të vdekjes</value>
@@ -1128,26 +1119,14 @@ Disa tekste mund të mos përkthehen në gjuhën e preferuar.</value>
     <value>Instaloni</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Përfundimi</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Mbrapa</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Tjetra</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Faleminderit që keni shkarkuar Voidstrap.
-
-Ky proces instalimi do të jetë i shpejtë dhe i thjeshtë dhe ju do të jeni në gjendje të konfiguroni cilindo nga cilësimet e Voidstrap pas instalimit.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Zgjidhni ku të instaloni</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox gjithashtu do të instalohet në këtë rrugë. Ndryshojeni këtë nëse preferoni të instaloni të gjitha lojërat tuaja në një disk të veçantë. Përndryshe, rekomandohet që ta mbani këtë siç është.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Të dhënat ekzistuese u gjetën. Modalitetet dhe cilësimet tuaja do të rikthehen.</value>
@@ -1160,15 +1139,6 @@ Ky proces instalimi do të jetë i shpejtë dhe i thjeshtë dhe ju do të jeni n
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Ikona e menysë Start</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap është instaluar! 
- 
-Roblox do të instalohet kur ta lëshoni për herë të parë me Voidstrap. Përpara kësaj, mund të dëshironi të rregulloni cilësimet e Voidstrap. 
- 
-Mos përdorni shkurtoren "Roblox Player",Voidstrap nuk do të funksionojë me të. Nëse Voidstrap nuk shfaqet kur niset nga faqja e internetit, hapni Roblox me Voidstrap një herë nga desktopi për ta rregulluar. 
- 
-Çfarë dëshironi të bëni?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Konfiguro cilësimet e Voidstrap</value>
@@ -1360,9 +1330,6 @@ Dëshironi të aktivizoni modalitetin e testimit?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Po anulon përditësimin Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Kanali</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Nisni Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Dëshironi të aktivizoni modalitetin e testimit?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Sfondi dhe UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Personalizo instaluesin dhe aplikacionin kryesor.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Bora në sfond</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Shton një efekt delikate bore në sfond.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Lëvizja e gradientit</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Lejon gradientin e sfondit të ndjekë treguesin.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Lëvizje e qetë</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Animon lëvizjen në të gjithë ndërfaqen.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Pastro fontin</value>
@@ -1591,23 +1540,11 @@ Dëshironi të aktivizoni modalitetin e testimit?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Përdor interpretim më të mprehtë të tekstit pas rinisjes së Voidstrap.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Sfondi i personalizuar</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Përdorni një imazh, GIF ose video dhe rregulloni se si shfaqet.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Opaciteti i gradientit</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Mbivendosja e errët</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Shfaq kudo</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Hiq sfondin</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Personalizoje</value>
@@ -1615,14 +1552,8 @@ Dëshironi të aktivizoni modalitetin e testimit?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Sfondi i dritares</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Zgjidhni materialin e treguar pas dritareve Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Zmadhimi i faqes</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Rregulloni madhësinë e faqeve të cilësimeve.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: kufizim i përhershëm i llogarisë</value>
@@ -2196,22 +2127,6 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Publikimi i fundit i SwiftTunnel nuk ka instalues të verifikuar Windows për këtë kompjuter</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Zgjidhni ku të ruani të dhënat Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap i ruan cilësimet dhe modalitetet e tij këtu. Aplikacioni qëndron në vendndodhjen e tij aktuale. Roblox është instaluar veçmas në Aplikacionet.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap është gati.
-
-Roblox do të shkarkohet kur ta lëshoni për herë të parë përmes Voidstrap. Mund të rregulloni cilësimet tuaja përpara nisjes.
-
-Çfarë dëshironi të bëni?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox për macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap shkarkon aplikacionin zyrtar Roblox në Aplikacionet herën e parë që klikoni Launch dhe e mban të përditësuar pas kësaj. Nuk kërkohet instalim i veçantë.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Skedari i zgjedhur i medias nuk mund të gjendej.</value>
@@ -4919,9 +4834,6 @@ Roblox do të shkarkohet kur ta lëshoni për herë të parë përmes Voidstrap.
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Asetet Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Kthehu te shtesat</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Hapni faqen burimore</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox do të shkarkohet kur ta lëshoni për herë të parë përmes Voidstrap.
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Po ngarkohen njoftimet më të fundit të Roblox...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Serveri i shkarkimit</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Zgjidhni serverin e përdorur kur instalohet ose përditësohet Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Kanali i vendosjes Roblox është instaluar nga. Prodhimi është standardi dhe është ajo që pothuajse të gjithë duan. Kanale të tjera si LIVE ose zlive janë versione të testit Roblox dhe mund të mos jenë të disponueshme, të cilat shfaqen si 403 ose 404 gjatë shkarkimit</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Kanali i preferuar</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Lëreni këtë si "Produksion" nëse nuk e dini se kanali që po shkruani ekziston</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Po ngarkohen shënimet e publikimit</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox do të shkarkohet kur ta lëshoni për herë të parë përmes Voidstrap.
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>Vlerat e paracaktuara FFlag</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Shikoni disa nga temat tona të ndërtuara me porosi!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Integrimi i desktopitLinux</value>
@@ -6498,9 +6392,6 @@ Voidstrap nuk mund të shkruante në dosjen e desktopit.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Hapni në Zgjerime</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary ekzekuton versionet macOS të Roblox dhe Roblox Studio. Është e re dhe ende eksperimentale.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary për Roblox</value>
@@ -10591,5 +10482,26 @@ Të aktivizohet RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Në një nënfaqe butonat e faqeve fshihen. Kalo miun mbi shigjetën pranë titullit për t'i rikthyer.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Personalizimi</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Të gjitha këto mund t'i ndryshoni më vonë te cilësimet.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Gjithçka është gati</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap u instalua. Roblox do të shkarkohet herën e parë që e nisni.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Edhe Roblox instalohet këtu.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap i ruan këtu cilësimet dhe modet e tij.</value>
   </data>
 </root>

@@ -725,9 +725,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>ప్రత్యేక ధన్యవాదాలు</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>ఒక బ్లాక్స్స్ట్రాప్ ఫోర్క్.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord సర్వర్</value>
   </data>
@@ -1002,9 +999,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>ప్రాధాన్య ఎమోజి రకం</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>మీ ప్లేస్టైల్కు సరిపోయే కర్సర్ శైలిని ఎంచుకోండి.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>మౌస్ కర్సర్</value>
   </data>
@@ -1019,9 +1013,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>పాత అక్షర శబ్దాలను అనుకరించండి</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>క్లాసిక్ 'ఊఫ్' డెత్ సౌండ్ని తిరిగి తీసుకురండి.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>పాత మరణ ధ్వనిని ఉపయోగించండి</value>
@@ -1128,26 +1119,14 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
     <value>ఇన్స్టాల్ చేయండి</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>పూర్తి</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>వెనుకకు</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>తదుపరి</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Voidstrapని డౌన్లోడ్ చేసినందుకు ధన్యవాదాలు.
-
-ఈ ఇన్స్టాలేషన్ ప్రక్రియ త్వరగా మరియు సరళంగా ఉంటుంది మరియు మీరు ఇన్స్టాలేషన్ తర్వాత Voidstrapసెట్టింగ్లలో దేనినైనా కాన్ఫిగర్ చేయగలరు.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>ఎక్కడ ఇన్స్టాల్ చేయాలో ఎంచుకోండి</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox కూడా ఈ మార్గానికి ఇన్స్టాల్ చేయబడుతుంది. మీరు మీ అన్ని గేమ్లను ప్రత్యేక డ్రైవ్కి ఇన్స్టాల్ చేయాలనుకుంటే దీన్ని మార్చండి. లేకపోతే, మీరు దీన్ని అలాగే ఉంచాలని సిఫార్సు చేయబడింది.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>ఇప్పటికే ఉన్న డేటా కనుగొనబడింది. మీ మోడ్లు మరియు సెట్టింగ్లు పునరుద్ధరించబడతాయి.</value>
@@ -1160,15 +1139,6 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>ప్రారంభ మెను చిహ్నం</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap ఇన్స్టాల్ చేయబడింది! 
- 
-Roblox మీరు దీన్ని మొదటిసారిVoidstrap తో ప్రారంభించినప్పుడు ఇన్స్టాల్ చేయబడుతుంది. దానికి ముందు, మీరుVoidstrap సెట్టింగ్లను సర్దుబాటు చేయాలనుకోవచ్చు. 
- 
-"Roblox ప్లేయర్" షార్ట్కట్ని ఉపయోగించవద్దుVoidstrap దానితో రన్ చేయదు. వెబ్సైట్ నుండి ప్రారంభించేటప్పుడుVoidstrap కనిపించకపోతే, దాన్ని పరిష్కరించడానికి డెస్క్టాప్ నుండి ఒకసారిVoidstrap తోRoblox ని తెరవండి. 
- 
-మీరు ఏమి చేయాలనుకుంటున్నారు?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Voidstrapసెట్టింగ్లను కాన్ఫిగర్ చేయండి</value>
@@ -1360,9 +1330,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox అప్గ్రేడ్ని రద్దు చేస్తోంది.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>ఛానెల్</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Roblox Studioని ప్రారంభించండి</value>
@@ -1564,26 +1531,8 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>నేపథ్యం మరియు UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>ఇన్స్టాలర్ మరియు ప్రధాన యాప్ను వ్యక్తిగతీకరించండి.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>నేపథ్య మంచు</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>నేపథ్యానికి సూక్ష్మ మంచు ప్రభావాన్ని జోడిస్తుంది.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>గ్రేడియంట్ ఉద్యమం</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>నేపథ్య ప్రవణత పాయింటర్ను అనుసరించేలా చేస్తుంది.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>స్మూత్ స్క్రోలింగ్</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>ఇంటర్ఫేస్ అంతటా స్క్రోలింగ్ను యానిమేట్ చేస్తుంది.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>ఫాంట్ను క్లియర్ చేయండి</value>
@@ -1591,23 +1540,11 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Voidstrap పునఃప్రారంభించిన తర్వాత పదునైన వచన రెండరింగ్ని ఉపయోగిస్తుంది.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>అనుకూల నేపథ్యం</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>చిత్రం, GIF లేదా వీడియోని ఉపయోగించండి మరియు అది ఎలా కనిపిస్తుందో ట్యూన్ చేయండి.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>గ్రేడియంట్ అస్పష్టత</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>ముదురు ఓవర్లే</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>ప్రతిచోటా ప్రదర్శించండి</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>నేపథ్యాన్ని తీసివేయండి</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>అనుకూలీకరించండి</value>
@@ -1615,14 +1552,8 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>విండో బ్యాక్డ్రాప్</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Voidstrap విండోస్ వెనుక చూపిన మెటీరియల్ని ఎంచుకోండి.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>పేజీ జూమ్</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>సెట్టింగ్ల పేజీల పరిమాణాన్ని సర్దుబాటు చేయండి.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: శాశ్వత ఖాతా పరిమితి</value>
@@ -2196,22 +2127,6 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>తాజా SwiftTunnel విడుదలలో ఈ కంప్యూటర్ కోసం ధృవీకరించబడిన Windows ఇన్స్టాలర్ లేదు</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap డేటాను ఎక్కడ నిల్వ చేయాలో ఎంచుకోండి</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap దాని సెట్టింగ్లు మరియు మోడ్లను ఇక్కడ ఉంచుతుంది. అప్లికేషన్ దాని ప్రస్తుత స్థానంలోనే ఉంటుంది. Roblox అప్లికేషన్లలో విడిగా ఇన్స్టాల్ చేయబడింది.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap సిద్ధంగా ఉంది. మీరు మొదటిసారిVoidstrap ద్వారా ప్రారంభించినప్పుడు
-
-Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు ప్రారంభించే ముందు మీ సెట్టింగ్లను సర్దుబాటు చేయవచ్చు.
-
-మీరు ఏమి చేయాలనుకుంటున్నారు?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>macOSకోసంRoblox</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap మీరు లాంచ్ని మొదటిసారి క్లిక్ చేసినప్పుడు అధికారిక Roblox యాప్ని అప్లికేషన్లలోకి డౌన్లోడ్ చేస్తుంది మరియు ఆ తర్వాత దాన్ని తాజాగా ఉంచుతుంది. ప్రత్యేక సంస్థాపన అవసరం లేదు.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>ఎంచుకున్న మీడియా ఫైల్ కనుగొనబడలేదు.</value>
@@ -4919,9 +4834,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap ఆస్తులు</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>పొడిగింపులకు తిరిగి వెళ్ళు</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>సోర్స్ పేజీని తెరవండి</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>తాజా Roblox ప్రకటనలను లోడ్ చేస్తోంది...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>సర్వర్ని డౌన్లోడ్ చేయండి</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Roblox ఇన్స్టాల్ చేయబడినప్పుడు లేదా నవీకరించబడినప్పుడు ఉపయోగించే సర్వర్ను ఎంచుకోండి.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>విస్తరణ ఛానెల్ Roblox నుండి ఇన్స్టాల్ చేయబడింది. ఉత్పత్తి డిఫాల్ట్ మరియు దాదాపు ప్రతి ఒక్కరూ కోరుకునేది. LIVE లేదా zlive వంటి ఇతర ఛానెల్లు Roblox టెస్ట్ బిల్డ్లు మరియు అందుబాటులో ఉండకపోవచ్చు, ఇది డౌన్లోడ్ చేస్తున్నప్పుడు 403 లేదా 404గా చూపబడుతుంది</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>ప్రాధాన్య ఛానెల్</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>మీరు టైప్ చేస్తున్న ఛానెల్ ఉందని మీకు తెలియకపోతే దీన్ని ఉత్పత్తిగా వదిలివేయండి</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>విడుదల గమనికలను లోడ్ చేస్తోంది</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox డౌన్లోడ్ చేయబడుతుంది. మీరు 
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>ఫ్లాగ్ ప్రీసెట్ విలువలు</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>మా అంతర్నిర్మిత అనుకూల థీమ్లలో కొన్నింటిని చూడండి!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux డెస్క్టాప్ ఇంటిగ్రేషన్</value>
@@ -6498,9 +6392,6 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>పొడిగింపులలో తెరవండి</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary Roblox మరియు Roblox Studioయొక్క macOS వెర్షన్లను అమలు చేస్తుంది. ఇది కొత్తది మరియు ఇప్పటికీ ప్రయోగాత్మకమైనది.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>RobloxకోసంRosemary</value>
@@ -10590,5 +10481,26 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>ఉప పేజీలో పేజీ బటన్‌లు దాగిపోతాయి. వాటిని తిరిగి చూపడానికి శీర్షిక పక్కన ఉన్న బాణంపై హోవర్ చేయండి.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>వ్యక్తిగతీకరించండి</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>వీటన్నింటినీ మీరు తర్వాత సెట్టింగ్లలో మార్చవచ్చు.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>థీమ్</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>అంతా సిద్ధంగా ఉంది</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap ఇన్స్టాల్ చేయబడింది. మీరు Roblox ను మొదటిసారి ప్రారంభించినప్పుడు అది డౌన్లోడ్ అవుతుంది.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox కూడా ఇక్కడే ఇన్స్టాల్ అవుతుంది.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap తన సెట్టింగ్లు మరియు మోడ్లను ఇక్కడ ఉంచుతుంది.</value>
   </data>
 </root>

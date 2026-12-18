@@ -674,9 +674,6 @@
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Особлива Подяка</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Альтернативний завантажник (бутстраппер) для Roblox з купою додаткових функцій.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord сервер</value>
   </data>
@@ -951,9 +948,6 @@
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Бажаний тип емодзі</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Вибирайте між двома класичними стилями курсору Roblox.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Курсор миші</value>
   </data>
@@ -968,9 +962,6 @@
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Використовувати старі звуки персонажів</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Повернути класичний звук смерті "oof".</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Використовувати старий звук смерті</value>
@@ -1077,26 +1068,14 @@
     <value>Встановити</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Завершення</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Назад</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Далі</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Дякуємо, що завантажили Voidstrap.
-
-Встановлення буде швидким і простим, а після нього Ви зможете налаштувати будь які параметри Voidstrap.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Виберіть місце встановлення</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox також буде встановлено за цим шляхом. Змініть це, якщо ви віддаєте перевагу встановлювати всі свої ігри на окремий диск. В іншому випадку рекомендується залишити це як є.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Знайдено наявні дані. Ваші моди та налаштування будуть відновлені.</value>
@@ -1109,15 +1088,6 @@
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Значок у меню Пуск</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap успішно встановлено.
-
-Roblox ще не встановлено; це станеться, коли ви запустите його з Voidstrap вперше. Однак перед цим ви можете налаштувати параметри Voidstrap.
-
-Також уникайте використання ярлика "Roblox Player" для запуску Roblox, оскільки Voidstrap не запуститься разом з ним. Якщо ви не бачите, що Voidstrap з'являється при запуску з вебсайту, просто запустіть Roblox через Voidstrap один раз з робочого столу, щоб виправити це.
-
-Що ви бажаєте зробити?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Налаштувати параметри Voidstrap</value>
@@ -1303,9 +1273,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Скасування оновлення Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Канал</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Запустити Roblox Studio</value>
@@ -1498,26 +1465,8 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Фон та інтерфейс</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Налаштуйте вигляд інсталятора й основного застосунку.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Сніг на фоні</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Додає на фон легкий ефект снігу.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Рух градієнта</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Градієнт фону слідує за вказівником.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Плавне прокручування</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Анімує прокручування в усьому інтерфейсі.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Чіткий шрифт</value>
@@ -1525,23 +1474,11 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Використовує чіткіше відображення тексту після перезапуску Voidstrap.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Власний фон</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Використайте зображення, GIF або відео й налаштуйте, як воно виглядає.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Непрозорість градієнта</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Темне накладання</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Показувати всюди</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Прибрати фон</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Налаштувати</value>
@@ -1549,14 +1486,8 @@ Roblox ще не встановлено; це станеться, коли ви 
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Фон вікна</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Виберіть матеріал, що показується за вікнами Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Масштаб сторінок</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Налаштуйте розмір сторінок налаштувань.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: незворотне обмеження облікового запису</value>
@@ -2424,22 +2355,6 @@ Roblox ще не встановлено; це станеться, коли ви 
   </data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Виберіть, де зберігати дані Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap зберігає тут свої налаштування й моди. Сам застосунок залишається на поточному місці. Roblox встановлюється окремо в папку Програми.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap готовий.
-
-Roblox буде завантажено під час першого запуску через Voidstrap. Перед запуском Ви можете змінити налаштування.
-
-Що Ви хочете зробити?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox для macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap завантажує офіційний застосунок Roblox у папку Програми під час першого натискання кнопки Запустити й надалі оновлює його. Окреме встановлення не потрібне.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Вибраний медіафайл не знайдено.</value>
@@ -5099,9 +5014,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Ресурси Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Назад до розширень</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Відкрити сторінку джерела</value>
   </data>
@@ -5573,21 +5485,6 @@ Roblox буде завантажено під час першого запуск
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Завантаження останніх оголошень Roblox...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Сервер завантаження</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Виберіть сервер, що використовується під час встановлення або оновлення Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Канал розгортання, з якого встановлюється Roblox. Production типовий і потрібен майже всім. Інші канали, як-от LIVE або zlive, це тестові збірки Roblox, вони можуть бути недоступні, що проявляється як помилка 403 або 404 під час завантаження</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Бажаний канал</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Залиште Production, якщо не впевнені, що введений канал існує</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Завантаження приміток до випуску</value>
   </data>
@@ -5719,9 +5616,6 @@ Roblox буде завантажено під час першого запуск
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>Значення пресетів FFlag</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Перегляньте наші вбудовані теми!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Інтеграція з робочим столом Linux</value>
@@ -6804,9 +6698,6 @@ Voidstrap не зміг записати до теки робочого стол
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Відкрити в Розширеннях</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary запускає версії Roblox і Roblox Studio для macOS. Він новий і поки експериментальний.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary для Roblox</value>
@@ -10896,5 +10787,26 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>На підсторінці кнопки сторінок ховаються. Наведіть вказівник на стрілку біля заголовка, щоб повернути їх.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Персоналізація</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Усе це можна змінити пізніше в налаштуваннях.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Усе готово</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap встановлено. Roblox завантажиться під час першого запуску.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox також встановлюється сюди.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap зберігає тут свої налаштування та моди.</value>
   </data>
 </root>

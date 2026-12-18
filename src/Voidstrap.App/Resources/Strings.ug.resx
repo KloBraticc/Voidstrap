@@ -725,9 +725,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>ئالاھىدە رەھمەت</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap فوركى.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord مۇلازىمېتىرى</value>
   </data>
@@ -1002,9 +999,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>ئامراق emoji تىپى</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>ئويناش ئۇسلۇبىڭىزغا ماس كېلىدىغان نۇر بەلگىسىنى تاللاڭ.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>مائۇس نۇر بەلگىسى</value>
   </data>
@@ -1019,9 +1013,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>كونا خاراكتېردىكى ئاۋازلارنى تەقلىد قىلىڭ</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>كلاسسىك «oof» ئۆلۈم ئاۋازىنى قايتۇرۇپ كېلىڭ.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>كونا ئۆلۈم ئاۋازىنى ئىشلىتىڭ</value>
@@ -1128,26 +1119,14 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
     <value>قاچىلاش</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>تامام</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>قايتىش</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>كېيىنكى</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Voidstrapنى چۈشۈرگەنلىكىڭىزگە رەھمەت.
-
-بۇ قاچىلاش جەريانى تېز ھەم ئاددىي بولىدۇ ، قاچىلاپ بولغاندىن كېيىن Voidstrapنىڭ خالىغان تەڭشەكلىرىنى تەڭشىيەلەيسىز.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>قەيەرگە قاچىلاشنى تاللاڭ</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>بۇ يولغاRoblox ئورنىتىلىدۇ. ئەگەر بارلىق ئويۇنلىرىڭىزنى ئايرىم دىسكىغا ئورنىتىشنى ياقتۇرسىڭىز بۇنى ئۆزگەرتىڭ. بولمىسا ، بۇنى ھازىرقىدەك ساقلىشىڭىز تەۋسىيە قىلىنىدۇ.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>مەۋجۇت سانلىق مەلۇمات تېپىلدى. ھالىتىڭىز ۋە تەڭشەكلىرىڭىز ئەسلىگە كېلىدۇ.</value>
@@ -1160,15 +1139,6 @@ Windows كېيىنكى گۇۋاھنامىنى ئۆچۈرۈۋېتىشىڭىزنى
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>تىزىملىك سىنبەلگىسىنى باشلاش</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap ئورنىتىلدى! 
- 
-Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنىتىدۇ. ئۇنىڭدىن بۇرۇن ، سىزVoidstrap نىڭ تەڭشىكىنى تەڭشىسىڭىز بولىدۇ. 
- 
-«Roblox قويغۇچ» تېزلەتمىسىVoidstrap نى ئىشلەتمەڭ. ئەگەرVoidstrap توربېكەتتىن قوزغالغاندا كۆرۈنمىسە ، ئۈستەل يۈزىدىنVoidstrap بىلەنRoblox نى بىر قېتىم ئېچىڭ. 
- 
-نېمە قىلماقچى؟</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Voidstrapنىڭ تەڭشەكلىرىنى سەپلەڭ</value>
@@ -1360,9 +1330,6 @@ Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنى
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox يېڭىلاشنى ئەمەلدىن قالدۇردى.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Channel</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Roblox Studioنى قوزغىتىڭ</value>
@@ -1564,26 +1531,8 @@ Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنى
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>تەگلىك ۋە UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>قاچىلاش پروگراممىسى ۋە ئاساسلىق ئەپنى خاسلاشتۇرۇڭ.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>تەگلىك قار</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>تەگلىككە ئىنچىكە قار ئېففېكتى قوشىدۇ.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>ئاستا-ئاستا ھەرىكەت</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>تەگلىك تەدرىجىي كۆرسەتكۈچكە ئەگىشىڭ.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>سىلىقلاش</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>كۆرۈنمە يۈزىدە دومىلاشنى جانلاندۇرىدۇ.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>خەت نۇسخىسىنى تازىلاش</value>
@@ -1591,23 +1540,11 @@ Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنى
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Voidstrap قايتا قوزغىتىلغاندىن كېيىن تېخىمۇ ئۆتكۈر تېكىست تەسۋىرنى ئىشلىتىدۇ.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>ئىختىيارى تەگلىك</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>رەسىم ، GIF ياكى سىن ئىشلىتىپ ئۇنىڭ قانداق كۆرۈنگەنلىكىنى تەڭشەڭ.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>رەڭ ئۆتكۈنچىسى سۈزۈكلۈكى</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>قاراڭغۇ قاپلاش</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>ھەممە يەردە كۆرسىتىڭ</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>تەگلىكنى ئۆچۈرۈڭ</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Customize</value>
@@ -1615,14 +1552,8 @@ Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنى
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>كۆزنەك ئارقا كۆرۈنۈشى</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Voidstrap كۆزنەكنىڭ ئارقىسىدا كۆرسىتىلگەن ماتېرىيالنى تاللاڭ.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>بەت چوڭايتىش</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>تەڭشەك بېتىنىڭ چوڭ-كىچىكلىكىنى تەڭشەڭ.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: دائىملىق ھېسابات چەكلىمىسى</value>
@@ -2196,22 +2127,6 @@ Roblox تۇنجى قېتىمVoidstrap بىلەن چىقارغاندا ئورنى
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>ئەڭ يېڭى SwiftTunnel ئېلان قىلىنغان بۇ كومپيۇتېرغا دەلىللەنگەن Windows قاچىلىغۇچ يوق</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap سانلىق مەلۇماتلىرىنى قەيەردە ساقلاشنى تاللاڭ</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap ئۇنىڭ تەڭشىكى ۋە ھالىتىنى بۇ يەردە ساقلايدۇ. بۇ پروگرامما ھازىرقى ئورنىدا تۇرىدۇ. Roblox قوللىنىشچان پروگراممىلارغا ئايرىم ئورنىتىلغان.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap تەييار.
-
-Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈشۈرۈلىدۇ. قوزغىتىشتىن بۇرۇن تەڭشەكلىرىڭىزنى تەڭشىيەلەيسىز.
-
-نېمە قىلماقچى؟</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>macOSئۈچۈنRoblox</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap تۇنجى قېتىم Launch نى چەككەندە رەسمىي Roblox دېتالىنى قوللىنىشچان پروگراممىلارغا چۈشۈرۈپ ، ئۇنىڭدىن كېيىن يېڭىلاپ تۇرىدۇ. ئايرىم قاچىلاش ھاجەتسىز.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>تاللانغان مېدىيا ھۆججىتىنى تاپالمىدى.</value>
@@ -4919,9 +4834,6 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap مۈلكى</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>كېڭەيتىلمىگە قايتىڭ</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>مەنبە بېتىنى ئېچىڭ</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>ئەڭ يېڭى Roblox ئېلانلىرىنى يۈكلەۋاتىدۇ...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>مۇلازىمېتىرنى چۈشۈرۈڭ</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Roblox قاچىلىغاندا ياكى يېڭىلانغاندا ئىشلىتىلىدىغان مۇلازىمېتىرنى تاللاڭ.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>ئورۇنلاشتۇرۇش قانىلى Roblox دىن ئورنىتىلغان. ئىشلەپچىقىرىش سۈكۈتتىكى بولۇپ ، ھەممە ئادەم دېگۈدەك ئارزۇ قىلىدۇ. LIVE ياكى zlive غا ئوخشاش باشقا قاناللار Roblox سىناق قۇرۇلمىسى بولۇپ ، ئۇنى ئىشلەتكىلى بولمايدۇ ، بۇ چۈشۈرۈش جەريانىدا 403 ياكى 404 قىلىپ كۆرسىتىلىدۇ</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>ياقتۇرىدىغان قانال</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>ئەگەر سىز يېزىۋاتقان قانالنىڭ بارلىقىنى بىلمىسىڭىز ، بۇنى ئىشلەپچىقىرىش دەپ قويۇپ قويۇڭ</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>قويۇپ بېرىش خاتىرىسىنى يۈكلەۋاتىدۇ</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox تۇنجى قېتىمVoidstrap ئارقىلىق چىقارغاندا چۈ
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag ئالدىن بېكىتىلگەن قىممەت</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>ئۆزىمىزنىڭ خاس ئۇسلۇبتىكى قۇرغانلىرىمىزنى تەكشۈرۈپ بېقىڭ!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux ئۈستەلئۈستىنى بىرلەشتۈرۈش</value>
@@ -6498,9 +6392,6 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>كېڭەيتىلمە ھالەتتە ئېچىڭ</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary Roblox ۋە Roblox Studioنىڭ macOS نۇسخىسىنى ئىجرا قىلىدۇ. ئۇ يېڭى ۋە يەنىلا سىناق.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>RobloxئۈچۈنRosemary</value>
@@ -10590,5 +10481,26 @@ RiShade نى قوزغىتامسىز؟</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>تارماق بەتتە بەت كۇنۇپكىلىرى يوشۇرۇلىدۇ. ئۇلارنى قايتۇرۇش ئۈچۈن ماۋزۇ يېنىدىكى يا ئوقنىڭ ئۈستىگە نۇر بەلگىنى ئېلىپ بېرىڭ.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>خاسلاشتۇرۇش</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>بۇلارنىڭ ھەممىسىنى كېيىن تەڭشەكلەردە ئۆزگەرتەلەيسىز.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>باشتېما</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>ھەممە نەرسە تەييار</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap ئورنىتىلدى. Roblox نى تۇنجى قېتىم قوزغاتقاندا چۈشۈرۈلىدۇ.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox مۇ مۇشۇ يەرگە ئورنىتىلىدۇ.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap تەڭشەك ۋە مودلىرىنى مۇشۇ يەردە ساقلايدۇ.</value>
   </data>
 </root>

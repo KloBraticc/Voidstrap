@@ -692,9 +692,6 @@
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>شكر خاص</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>أداة تمهيد بديلة لـ Roblox مع مجموعة من الميزات الإضافية.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>سيرفر Discord</value>
   </data>
@@ -969,9 +966,6 @@
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>نوع الإيموجي المفضل</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>الاختيار بين أشكال مؤشر Roblox الكلاسيكية.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>مؤشر الفأرة</value>
   </data>
@@ -986,9 +980,6 @@
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>استخدام أصوات الشخصيات القديمة</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>إعادة صوت الموت الكلاسيكي 'اووف'.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>استخدام صوت الموت القديم</value>
@@ -1095,26 +1086,14 @@
     <value>تثبيت</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>إكمال</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>السابق</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>التالي</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>شكرًا لك على تنزيل Voidstrap.
-
-ستكون عملية التثبيت سريعة وبسيطة، ويمكنك ضبط أي من إعدادات Voidstrap بعد التثبيت.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>اختر مكان التثبيت</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>سيتم أيضا تثبيت Roblox على هذا المسار. قم بتغيير هذا إذا كنت تفضل تثبيت جميع ألعابك إلى محرك أقراص منفصل. وإلا، من المستحسن أن تحافظ على هذا كما هي.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>تم العثور على البيانات الموجودة. سيتم استعادة الإضافات والإعدادات الخاصة بك.</value>
@@ -1127,15 +1106,6 @@
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>أيقونة قائمة ابدأ</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>تم تثبيت Voidstrap.
-
-لم يتم تثبيت Roblox بعد، وسيحدث ذلك عند تشغيله باستخدام Voidstrap للمرة الأولى. ومع ذلك، قبل القيام بذلك، قد ترغب في تكوين إعدادات Voidstrap أولاً.
-
-تجنب أيضًا استخدام اختصار "Roblox Player" لتشغيل Roblox، حيث لن يتم تشغيل Voidstrap مع Roblox. إذا لم تشاهد Voidstrap يظهر عند التشغيل من موقع الويب، فما عليك سوى تشغيل Roblox باستخدام Voidstrap مرة واحدة من سطح المكتب لإصلاح المشكلة.
-
-ماذا تريد أن تفعل؟</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>ضبط إعدادات Voidstrap</value>
@@ -1321,9 +1291,6 @@
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>إلغاء ترقية Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>القناة</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>تشغيل Roblox Studio</value>
@@ -1516,26 +1483,8 @@
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>الخلفية والواجهة</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>خصّص المثبّت والتطبيق الرئيسي.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>ثلج في الخلفية</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>يضيف تأثير ثلج خفيفًا إلى الخلفية.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>حركة التدرج</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>يجعل تدرج الخلفية يتبع المؤشر.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>تمرير سلس</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>يحرّك التمرير في جميع أنحاء الواجهة.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>خط واضح</value>
@@ -1543,23 +1492,11 @@
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>يستخدم عرضًا أوضح للنص بعد إعادة تشغيل Voidstrap.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>خلفية مخصصة</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>استخدم صورة أو GIF أو فيديو واضبط طريقة ظهوره.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>شفافية التدرج</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>طبقة داكنة</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>العرض في كل مكان</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>إزالة الخلفية</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>تخصيص</value>
@@ -1567,14 +1504,8 @@
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>خلفية النافذة</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>اختر المادة المعروضة خلف نوافذ Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>تكبير الصفحة</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>اضبط حجم صفحات الإعدادات.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: قيود دائمة على الحساب</value>
@@ -2442,22 +2373,6 @@
   </data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>اختر مكان حفظ بيانات Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>يحفظ Voidstrap إعداداته وتعديلاته هنا. يبقى التطبيق في موقعه الحالي. يُثبَّت Roblox بشكل منفصل في التطبيقات.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap جاهز.
-
-سيتم تنزيل Roblox عند تشغيله لأول مرة عبر Voidstrap. يمكنك ضبط الإعدادات قبل التشغيل.
-
-ماذا تريد أن تفعل؟</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox لنظام macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>ينزّل Voidstrap تطبيق Roblox الرسمي إلى التطبيقات عند النقر على تشغيل لأول مرة، ويحافظ على تحديثه بعد ذلك. لا حاجة إلى تثبيت منفصل.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>تعذّر العثور على ملف الوسائط المحدد.</value>
@@ -5117,9 +5032,6 @@
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>موارد Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>العودة إلى الإضافات</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>فتح صفحة المصدر</value>
   </data>
@@ -5591,21 +5503,6 @@
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>جارٍ تحميل أحدث إعلانات Roblox...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>خادم التنزيل</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>اختر الخادم المستخدم عند تثبيت Roblox أو تحديثه.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>قناة النشر التي يُثبَّت منها Roblox. Production هي الافتراضية وما يريده الجميع تقريبًا. القنوات الأخرى مثل LIVE أو zlive إصدارات تجريبية من Roblox وقد لا تكون متاحة، ويظهر ذلك كخطأ 403 أو 404 أثناء التنزيل</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>القناة المفضلة</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>اتركها على Production ما لم تكن متأكدًا من وجود القناة التي تكتبها</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>جارٍ تحميل ملاحظات الإصدار</value>
   </data>
@@ -5737,9 +5634,6 @@
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>القيم المسبقة لـ FFlag</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>اطّلع على بعض السمات المخصصة المدمجة لدينا!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>التكامل مع سطح مكتب Linux</value>
@@ -6804,9 +6698,6 @@
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>فتح في الإضافات</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>يشغّل Rosemary إصدارات macOS من Roblox و Roblox Studio. إنه جديد ولا يزال تجريبيًا.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary لـ Roblox</value>
@@ -10896,5 +10787,26 @@
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>في الصفحة الفرعية تختفي أزرار الصفحات. مرر فوق السهم بجانب العنوان لإظهارها مرة أخرى.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>التخصيص</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>يمكنك تغيير كل هذا لاحقًا من الإعدادات.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>السمة</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>كل شيء جاهز</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>تم تثبيت Voidstrap. سيتم تنزيل Roblox في أول مرة تشغّله فيها.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>سيتم تثبيت Roblox هنا أيضًا.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>يحتفظ Voidstrap بإعداداته وتعديلاته هنا.</value>
   </data>
 </root>

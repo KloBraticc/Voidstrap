@@ -671,9 +671,6 @@ Szeretné frissíteni a jelenleg telepített verzióját?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Különleges Köszönet</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Egy alternatív indító a Roblox-hoz csomó extra funkcióval.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord szerver</value>
   </data>
@@ -948,9 +945,6 @@ A 'Nem' választása figyelmen kívül hagyja ezt a figyelmeztetést, és folyta
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Előnyben részesített emoji típus</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Válassz két klasszikus Roblox kurzorstílus használata közül.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Egér kurzor</value>
   </data>
@@ -965,9 +959,6 @@ A 'Nem' választása figyelmen kívül hagyja ezt a figyelmeztetést, és folyta
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Régi karakterhangok visszahozása</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>A klasszikus 'oof' hang visszahozása.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Régi halálhang használata</value>
@@ -1074,26 +1065,14 @@ Előfordulhat, hogy egyes szövegek nincsenek lefordítva a választott nyelvre.
     <value>Telepítés</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Teljesítés</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Vissza</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Következő</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Köszönjük, hogy letöltötted a Voidstrapet.
-
-A telepítés gyors és egyszerű lesz, utána pedig bármelyik Voidstrap beállítást módosíthatod.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Válassza ki, hogy hova telepítse</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>A Roblox is erre az útvonalra lesz telepítve. Módosítsa ezt, ha az összes játékot külön meghajtóra szeretné telepíteni. Egyébként ajánlott, hogy ezt a beállítást hagyja meg.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Meglévő adatok észlelve. A modok és a beállítások visszaállításra kerülnek.</value>
@@ -1106,15 +1085,6 @@ A telepítés gyors és egyszerű lesz, utána pedig bármelyik Voidstrap beáll
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Start menü ikon</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>A Voidstrap sikeresen telepítve.
-
-A Roblox még nem lett telepítve, ez akkor fog megtörténni, amikor először indítod el a Voidstrap segítségével. Mielőtt azonban ezt megtennéd, érdemes először a Voidstrap beállításait konfigurálni.
-
-Továbbá kerülje a „Roblox Player” parancsikon használatát a Roblox elindításához, mivel a Voidstrap nem fog elindulni a Roblox-szal együtt. Ha a weboldalról való indításkor nem jelenik meg a Voidstrap, egyszerűen indítsd el a Robloxot a Voidstrap segítségével egyszer az asztalról, hogy a probléma megoldódjon.
-
-Mit szeretnél tenni?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>A Voidstrap beállításainak konfigurálása</value>
@@ -1300,9 +1270,6 @@ Szeretné engedélyezni a teszt üzemmódot?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox frissítés megszakítása.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Csatorna</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Roblox Studio elindítása</value>
@@ -1492,26 +1459,8 @@ Szeretné engedélyezni a teszt üzemmódot?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Háttér és felület</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Szabd személyre a telepítőt és a fő alkalmazást.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Hó a háttérben</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Finom hóeffektust ad a háttérhez.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Színátmenet mozgása</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>A háttér színátmenete követi a mutatót.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Sima görgetés</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Animálja a görgetést a teljes felületen.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Tiszta betűtípus</value>
@@ -1519,23 +1468,11 @@ Szeretné engedélyezni a teszt üzemmódot?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>A Voidstrap újraindítása után élesebb szövegmegjelenítést használ.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Egyéni háttér</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Használj képet, GIF-et vagy videót, és állítsd be, hogyan jelenjen meg.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Színátmenet átlátszatlansága</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Sötét fedőréteg</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Megjelenítés mindenhol</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Háttér eltávolítása</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Testreszabás</value>
@@ -1543,14 +1480,8 @@ Szeretné engedélyezni a teszt üzemmódot?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Ablak háttere</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Válaszd ki a Voidstrap ablakai mögött megjelenő anyagot.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Oldal nagyítása</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Állítsd be a beállítási oldalak méretét.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: végleges fiókkorlátozás</value>
@@ -2418,22 +2349,6 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
   </data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Válaszd ki, hová kerüljenek a Voidstrap adatai</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>A Voidstrap itt tárolja a beállításait és modjait. Maga az alkalmazás a jelenlegi helyén marad. A Roblox külön települ az Alkalmazások mappába.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>A Voidstrap készen áll.
-
-A Roblox letöltődik, amikor először indítod el a Voidstrapon keresztül. Az indítás előtt módosíthatod a beállításaidat.
-
-Mit szeretnél tenni?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox macOS-re</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>A Voidstrap az Indítás gomb első megnyomásakor letölti a hivatalos Roblox alkalmazást az Alkalmazások mappába, és ezután naprakészen tartja. Nincs szükség külön telepítésre.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>A kiválasztott médiafájl nem található.</value>
@@ -5093,9 +5008,6 @@ Mit szeretnél tenni?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap erőforrások</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Vissza a bővítményekhez</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Forrásoldal megnyitása</value>
   </data>
@@ -5567,21 +5479,6 @@ Mit szeretnél tenni?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>A legújabb Roblox bejelentések betöltése...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Letöltési szerver</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Válaszd ki a Roblox telepítésekor vagy frissítésekor használt szervert.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>A telepítési csatorna, ahonnan a Roblox települ. A Production az alapértelmezett, és szinte mindenki ezt szeretné. Más csatornák, például a LIVE vagy a zlive, a Roblox tesztverziói, és lehet, hogy nem érhetők el, ami letöltéskor 403 vagy 404 hibaként jelenik meg</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Előnyben részesített csatorna</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Hagyd Productionön, hacsak nem tudod, hogy a beírt csatorna létezik</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Kiadási megjegyzések betöltése</value>
   </data>
@@ -5713,9 +5610,6 @@ Mit szeretnél tenni?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag előbeállított értékek</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Nézd meg néhány beépített témánkat!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux asztali integráció</value>
@@ -6804,9 +6698,6 @@ Hiba: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Megnyitás a Bővítményekben</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>A Rosemary a Roblox és a Roblox Studio macOS verzióit futtatja. Új, és még kísérleti.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary a Robloxhoz</value>
@@ -10897,5 +10788,26 @@ Bekapcsolod a RiShade-et?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Aloldalon az oldalgombok elrejtőznek. Vidd az egeret a cím melletti nyílra, hogy visszahozd őket.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Személyre szabás</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Mindezt később módosíthatod a beállításokban.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Minden készen áll</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>A Voidstrap telepítve. A Roblox az első indításkor töltődik le.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>A Roblox is ide települ.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>A Voidstrap itt tárolja a beállításait és a modjait.</value>
   </data>
 </root>

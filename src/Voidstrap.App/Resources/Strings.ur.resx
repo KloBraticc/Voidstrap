@@ -725,9 +725,6 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>خصوصی شکریہ</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>ایک Corestrap فورک۔</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord سرور</value>
   </data>
@@ -1002,9 +999,6 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>ترجیحی ایموجی قسم</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>ایک کرسر اسٹائل کا انتخاب کریں جو آپ کے پلے اسٹائل کے مطابق ہو۔</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>ماؤس کرسر</value>
   </data>
@@ -1019,9 +1013,6 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>پرانے کردار کی آوازوں کی تقلید کریں۔</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>کلاسک 'oof' موت کی آواز کو واپس لائیں۔</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>پرانی موت کی آواز استعمال کریں۔</value>
@@ -1128,26 +1119,14 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
     <value>انسٹال کریں۔</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>تکمیل</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>پیچھے</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>اگلا</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Voidstrapڈاؤن لوڈ کرنے کا شکریہ۔
-
-یہ انسٹالیشن کا عمل تیز اور آسان ہو گا، اور آپ انسٹالیشن کے بعد Voidstrapکی کسی بھی سیٹنگ کو کنفیگر کر سکیں گے۔</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>منتخب کریں کہ کہاں انسٹال کرنا ہے۔</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>اس راستے پرRoblox بھی نصب کیا جائے گا۔ اگر آپ اپنے تمام گیمز کو الگ ڈرائیو پر انسٹال کرنا چاہتے ہیں تو اسے تبدیل کریں۔ بصورت دیگر، یہ تجویز کیا جاتا ہے کہ آپ اسے ویسے ہی رکھیں۔</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>موجودہ ڈیٹا ملا۔ آپ کے موڈز اور سیٹنگز بحال ہو جائیں گی۔</value>
@@ -1160,15 +1139,6 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>اسٹارٹ مینو آئیکن</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap انسٹال ہو گیا ہے! 
- 
-Roblox انسٹال ہو جائے گا جب آپ اسے پہلی بارVoidstrap کے ساتھ لانچ کریں گے۔ اس سے پہلے، آپVoidstrap کی ترتیبات کو ایڈجسٹ کرنا چاہتے ہیں۔ 
- 
-"Roblox Player" کا شارٹ کٹ استعمال نہ کریںVoidstrap اس کے ساتھ نہیں چلے گا۔ اگر ویب سائٹ سے لانچ کرتے وقتVoidstrap ظاہر نہیں ہوتا ہے، تو اسے ٹھیک کرنے کے لیے ایک بار ڈیسک ٹاپ سےVoidstrap کے ساتھRoblox کھولیں۔ 
- 
-آپ کیا کرنا چاہیں گے؟</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Voidstrapکی ترتیبات کو ترتیب دیں۔</value>
@@ -1360,9 +1330,6 @@ Roblox انسٹال ہو جائے گا جب آپ اسے پہلی بارVoidstrap
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox اپ گریڈ کو منسوخ کرنا۔</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>چینل</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Roblox Studioلانچ کریں۔</value>
@@ -1564,26 +1531,8 @@ Roblox انسٹال ہو جائے گا جب آپ اسے پہلی بارVoidstrap
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>پس منظر اور UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>انسٹالر اور مین ایپ کو ذاتی بنائیں۔</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>پس منظر میں برف</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>پس منظر میں ایک لطیف برفانی اثر شامل کرتا ہے۔</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>تدریجی حرکت</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>پس منظر کے میلان کو پوائنٹر کی پیروی کرنے دیتا ہے۔</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>ہموار سکرولنگ</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>پورے انٹرفیس میں اسکرولنگ کو متحرک کرتا ہے۔</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>فونٹ صاف کریں۔</value>
@@ -1591,23 +1540,11 @@ Roblox انسٹال ہو جائے گا جب آپ اسے پہلی بارVoidstrap
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Voidstrap دوبارہ شروع ہونے کے بعد تیز ٹیکسٹ رینڈرنگ کا استعمال کرتا ہے۔</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>حسب ضرورت پس منظر</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>ایک تصویر، GIF، یا ویڈیو استعمال کریں اور ٹیون کریں کہ یہ کیسے ظاہر ہوتا ہے۔</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>تدریجی دھندلاپن</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>گہرا اوورلے</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>ہر جگہ ڈسپلے کریں۔</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>پس منظر کو ہٹا دیں۔</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>حسب ضرورت بنائیں</value>
@@ -1615,14 +1552,8 @@ Roblox انسٹال ہو جائے گا جب آپ اسے پہلی بارVoidstrap
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>کھڑکی کا پس منظر</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Voidstrap ونڈوز کے پیچھے دکھایا گیا مواد منتخب کریں۔</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>صفحہ زوم</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>ترتیبات کے صفحات کے سائز کو ایڈجسٹ کریں۔</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: اکاؤنٹ پر مستقل پابندی</value>
@@ -2196,22 +2127,6 @@ Roblox انسٹال ہو جائے گا جب آپ اسے پہلی بارVoidstrap
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>تازہ ترین SwiftTunnel ریلیز میں اس کمپیوٹر کے لیے کوئی تصدیق شدہ Windows انسٹالر نہیں ہے۔</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>منتخب کریں کہ Voidstrap ڈیٹا کہاں ذخیرہ کرنا ہے۔</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap اپنی ترتیبات اور موڈز کو یہاں رکھتا ہے۔ ایپلیکیشن اپنے موجودہ مقام پر رہتی ہے۔ Roblox ایپلی کیشنز میں الگ سے انسٹال ہے۔</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap تیار ہے۔ جب آپ اسے پہلی بارVoidstrap کے ذریعے لانچ کریں گے تو
-
-Roblox ڈاؤن لوڈ ہو جائے گا۔ آپ لانچ کرنے سے پہلے اپنی ترتیبات کو ایڈجسٹ کر سکتے ہیں۔
-
-آپ کیا کرنا چاہیں گے؟</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox برائے macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>جب آپ پہلی بار لانچ پر کلک کرتے ہیں توVoidstrap آفیشل Roblox ایپ کو ایپلی کیشنز میں ڈاؤن لوڈ کرتا ہے، اور اس کے بعد اسے اپ ٹو ڈیٹ رکھتا ہے۔ علیحدہ تنصیب کی ضرورت نہیں ہے۔</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>منتخب میڈیا فائل نہیں مل سکی۔</value>
@@ -4919,9 +4834,6 @@ Roblox ڈاؤن لوڈ ہو جائے گا۔ آپ لانچ کرنے سے پہلے
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap اثاثے</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>ایکسٹینشنز پر واپس جائیں۔</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>سورس پیج کھولیں۔</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox ڈاؤن لوڈ ہو جائے گا۔ آپ لانچ کرنے سے پہلے
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>تازہ ترین Roblox اعلانات لوڈ ہو رہے ہیں...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>سرور ڈاؤن لوڈ کریں۔</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Roblox انسٹال یا اپ ڈیٹ ہونے پر استعمال ہونے والا سرور منتخب کریں۔</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>تعیناتی چینل Roblox سے انسٹال ہے۔ پیداوار ڈیفالٹ ہے اور وہی ہے جو تقریباً ہر کوئی چاہتا ہے۔ دوسرے چینلز جیسے کہ LIVE یا zlive Roblox ٹیسٹ کی تعمیرات ہیں اور یہ غیر دستیاب ہو سکتے ہیں، جو ڈاؤن لوڈ کرتے وقت 403 یا 404 کے طور پر ظاہر ہوتے ہیں۔</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>پسندیدہ چینل</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>اسے پروڈکشن کے طور پر چھوڑ دیں جب تک کہ آپ کو معلوم نہ ہو کہ آپ جس چینل کو ٹائپ کر رہے ہیں وہ موجود ہے۔</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>ریلیز نوٹس لوڈ ہو رہا ہے۔</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox ڈاؤن لوڈ ہو جائے گا۔ آپ لانچ کرنے سے پہلے
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag پیش سیٹ اقدار</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>ہمارے بلٹ ان حسب ضرورت تھیمز میں سے کچھ کو چیک کریں!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux ڈیسک ٹاپ انضمام</value>
@@ -6498,9 +6392,6 @@ Voidstrap ڈیسک ٹاپ فولڈر میں نہیں لکھ سکتا۔</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>ایکسٹینشنز میں کھولیں۔</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary Roblox اور Roblox Studioکے macOS ورژن چلاتا ہے۔ یہ نیا ہے اور اب بھی تجرباتی ہے۔</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary برائے Roblox</value>
@@ -10590,5 +10481,26 @@ RiShade فعال کریں؟</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>ذیلی صفحے پر صفحے کے بٹن چھپ جاتے ہیں۔ انہیں واپس لانے کے لیے عنوان کے ساتھ والے تیر پر ماؤس لائیں۔</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>ذاتی بنائیں</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>آپ یہ سب بعد میں ترتیبات میں تبدیل کر سکتے ہیں۔</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>تھیم</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>سب کچھ تیار ہے</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap انسٹال ہو گیا ہے۔ جب آپ Roblox کو پہلی بار لانچ کریں گے تو یہ ڈاؤن لوڈ ہو جائے گا۔</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox بھی یہیں انسٹال ہوتا ہے۔</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap اپنی ترتیبات اور موڈز یہیں رکھتا ہے۔</value>
   </data>
 </root>

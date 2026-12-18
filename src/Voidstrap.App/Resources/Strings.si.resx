@@ -725,9 +725,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>විශේෂ ස්තුතිය</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap Fork එකක්.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord සේවාදායකය</value>
   </data>
@@ -1002,9 +999,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>කැමති ඉමොජි වර්ගය</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>ඔබගේ ක්‍රීඩා විලාසයට ගැලපෙන කර්සර විලාසයක් තෝරන්න.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>මූසික කර්සරය</value>
   </data>
@@ -1019,9 +1013,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>පැරණි අක්ෂර ශබ්ද අනුකරණය කරන්න</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>සම්භාව්‍ය 'ඕෆ්' මරණ ශබ්දය නැවත ගෙන එන්න.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>පැරණි මරණ ශබ්දය භාවිතා කරන්න</value>
@@ -1128,26 +1119,14 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
     <value>ස්ථාපනය කරන්න</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>සම්පූර්ණ කිරීම</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>ආපසු</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>ඊළඟ</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Voidstrapබාගත කිරීම ගැන ඔබට ස්තුතියි.
-
-මෙම ස්ථාපන ක්‍රියාවලිය ඉක්මන් සහ සරල වනු ඇති අතර, ස්ථාපනය කිරීමෙන් පසු Voidstrapහි ඕනෑම සැකසුම් වින්‍යාස කිරීමට ඔබට හැකි වනු ඇත.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>ස්ථාපනය කළ යුතු ස්ථානය තෝරන්න</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox ද මෙම මාර්ගයට ස්ථාපනය කෙරේ. ඔබ ඔබගේ සියලුම ක්‍රීඩා වෙනම ධාවකයකට ස්ථාපනය කිරීමට කැමති නම් මෙය වෙනස් කරන්න. එසේ නොමැතිනම්, මෙය එලෙසම තබා ගැනීම රෙකමදාරු කරනු ලැබේ.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>පවතින දත්ත හමු විය. ඔබගේ mods සහ සැකසුම් ප්‍රතිසාධනය කරනු ලැබේ.</value>
@@ -1160,15 +1139,6 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>ආරම්භක මෙනු නිරූපකය</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap ස්ථාපනය කර ඇත! 
- 
-Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් කරන විට ස්ථාපනය කරනු ඇත. ඊට පෙර, ඔබටVoidstrap හි සැකසුම් සකස් කිරීමට අවශ්‍ය විය හැකිය. 
- 
-"Roblox Player" කෙටිමඟ භාවිතා නොකරන්නVoidstrap එය සමඟ ධාවනය නොවේ. වෙබ් අඩවියෙන් දියත් කරන විටVoidstrap දිස් නොවේ නම්, එය නිවැරදි කිරීමට ඩෙස්ක්ටොප් එකෙන් එක් වරක්Roblox සමඟVoidstrap විවෘත කරන්න. 
- 
-ඔබ කුමක් කිරීමට කැමතිද?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Voidstrapහි සැකසුම් වින්‍යාස කරන්න</value>
@@ -1360,9 +1330,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox උත්ශ්‍රේණි කිරීම අවලංගු කරමින්.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>නාලිකාව</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Roblox Studioදියත් කරන්න</value>
@@ -1564,26 +1531,8 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>පසුබිම සහ UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>ස්ථාපකය සහ ප්‍රධාන යෙදුම පුද්ගලීකරණය කරන්න.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>පසුබිම් හිම</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>පසුබිමට සියුම් හිම ආචරණයක් එක් කරයි.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>අනුක්‍රමණ චලනය</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>පසුබිම් අනුක්‍රමය දර්ශකය අනුගමනය කිරීමට ඉඩ දෙන්න.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>සුමට අනුචලනය</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>අතුරු මුහුණත පුරා අනුචලනය සජීවීකරණය කරයි.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>අකුරු පැහැදිලි කරන්න</value>
@@ -1591,23 +1540,11 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Voidstrap නැවත ආරම්භ කිරීමෙන් පසු තියුණු පෙළ විදැහුම්කරණය භාවිතා කරයි.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>අභිරුචි පසුබිම</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>රූපයක්, GIF, හෝ වීඩියෝවක් භාවිතා කර එය පෙනෙන ආකාරය සුසර කරන්න.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>ශ්‍රේණියේ පාරාන්ධතාව</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>අඳුරු ආවරණ</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>සෑම තැනකම ප්රදර්ශනය කරන්න</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>පසුබිම ඉවත් කරන්න</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>අභිරුචිකරණය කරන්න</value>
@@ -1615,14 +1552,8 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>කවුළු පසුබිම</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Voidstrap කවුළු පිටුපස පෙන්වා ඇති ද්රව්ය තෝරන්න.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>පිටු විශාලනය</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>සැකසුම් පිටු වල ප්‍රමාණය සකසන්න.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: ස්ථිර ගිණුම් සීමා කිරීම</value>
@@ -2196,22 +2127,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap සමඟ දියත් �
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>නවතම SwiftTunnel නිකුතුවෙහි මෙම පරිගණකය සඳහා සත්‍යාපිත Windows ස්ථාපකයක් නොමැත</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap දත්ත ගබඩා කළ යුතු ස්ථානය තෝරන්න</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap එහි සැකසුම් සහ මාදිලි මෙහි තබා ගනී. යෙදුම එහි වත්මන් ස්ථානයේ පවතී. Roblox යෙදුම්වල වෙන වෙනම ස්ථාපනය කර ඇත.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap සූදානම්.
-
-Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත් කරන විට බාගත කරනු ඇත. දියත් කිරීමට පෙර ඔබට ඔබගේ සැකසුම් සකස් කළ හැක.
-
-ඔබ කුමක් කිරීමට කැමතිද?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>macOSසඳහාRoblox</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap ඔබ ප්‍රථම වරට දියත් කරන්න ක්ලික් කරන විට නිල Roblox යෙදුම යෙදුම් වෙත බාගත කරයි, ඉන්පසු එය යාවත්කාලීනව තබයි. වෙනම ස්ථාපනයක් අවශ්ය නොවේ.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>තෝරාගත් මාධ්‍ය ගොනුව සොයාගත නොහැකි විය.</value>
@@ -4919,9 +4834,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap වත්කම්</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>දිගු වෙත ආපසු</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>මූලාශ්ර පිටුව විවෘත කරන්න</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>නවතම Roblox නිවේදන පූරණය කරමින්...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>බාගත සේවාදායකය</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Roblox ස්ථාපනය කර හෝ යාවත්කාලීන කරන විට භාවිතා කරන සේවාදායකය තෝරන්න.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Roblox යෙදවුම් නාලිකාව ස්ථාපනය කර ඇත. නිෂ්පාදනය පෙරනිමිය වන අතර එය සෑම කෙනෙකුටම පාහේ අවශ්‍ය වේ. LIVE හෝ zlive වැනි අනෙකුත් නාලිකා Roblox පරීක්ෂණ ගොඩනැංවීම් වන අතර ඒවා බාගැනීමේදී 403 හෝ 404 ලෙස පෙන්වනු ලැබිය නොහැක.</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>කැමති නාලිකාව</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>ඔබ ටයිප් කරන නාලිකාව පවතින බව ඔබ දන්නේ නම් මිස මෙය නිෂ්පාදනය ලෙස තබන්න</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>නිකුතු සටහන් පූරණය කරමින්</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox ඔබ එය පළමු වරටVoidstrap හරහා දියත�
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag පෙරසැකසුම් අගයන්</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>අපගේ ගොඩනඟන ලද අභිරුචි තේමා කිහිපයක් පරීක්ෂා කරන්න!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux ඩෙස්ක්ටොප් ඒකාබද්ධ කිරීම</value>
@@ -6498,9 +6392,6 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>දිගු තුළ විවෘත කරන්න</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary Roblox සහ Roblox Studioහි macOS අනුවාද ධාවනය කරයි. එය අලුත් සහ තවමත් පර්යේෂණාත්මක ය.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>RobloxසඳහාRosemary</value>
@@ -10591,5 +10482,26 @@ RiShade සබල කරන්නද?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>උප පිටුවක පිටු බොත්තම් සැඟවේ. ඒවා නැවත ගෙන ඒමට මාතෘකාව අසල ඊතලය මත කර්සරය තබන්න.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>පුද්ගලීකරණය</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>ඔබට මේ සියල්ල පසුව සැකසුම් තුළ වෙනස් කළ හැක.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>තේමාව</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>සියල්ල සූදානම්</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap ස්ථාපනය කර ඇත. ඔබ Roblox පළමු වරට දියත් කරන විට එය බාගත වේ.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox ද මෙහිම ස්ථාපනය වේ.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap එහි සැකසුම් සහ මොඩ් මෙහි තබා ගනී.</value>
   </data>
 </root>

@@ -725,9 +725,6 @@ Ti kii ba ṣe bẹ, jọwọ ṣabọ iyasọtọ yii nipasẹ [GitHub atejade]
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>O ṣeun pataki</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Ẹka Corestrap.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>olupin Discord</value>
   </data>
@@ -1002,9 +999,6 @@ Iyipada si ipo atẹle ni a daba:
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Iru emoji ti o fẹ</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Yan ara kọsọ ti o baamu playstyle rẹ.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Asin kọsọ</value>
   </data>
@@ -1019,9 +1013,6 @@ Iyipada si ipo atẹle ni a daba:
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Emulate atijọ ti ohun kikọ silẹ</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Mu ohun iku 'oof' Ayebaye pada wa.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Lo ohun iku atijọ</value>
@@ -1128,26 +1119,14 @@ Diẹ ninu awọn ọrọ le ma ṣe tumọ si ede ti o fẹ.</value>
     <value>Fi sori ẹrọ</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Ipari</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Pada</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Itele</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>O ṣeun fun igbasilẹ Voidstrap.
-
-Ilana fifi sori ẹrọ yoo yara ati rọrun, ati pe iwọ yoo ni anfani lati tunto eyikeyi awọn eto Voidstrap lẹhin fifi sori ẹrọ.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Yan ibiti o ti fi sori ẹrọ si</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox yoo tun fi sori ẹrọ si ọna yii. Yi eyi pada ti o ba fẹ lati fi gbogbo awọn ere rẹ sori ẹrọ si kọnputa lọtọ. Bibẹẹkọ, o gba ọ niyanju pe ki o tọju eyi bi o ti jẹ.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Awọn data ti o wa tẹlẹ ti ri. Awọn mods ati awọn eto rẹ yoo pada sipo.</value>
@@ -1160,15 +1139,6 @@ Ilana fifi sori ẹrọ yoo yara ati rọrun, ati pe iwọ yoo ni anfani lati tu
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Bẹrẹ Akojọ aṣyn aami</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap ti fi sori ẹrọ!
-
-Roblox yoo fi sori ẹrọ nigbati o ṣe ifilọlẹ pẹlu Voidstrap fun igba akọkọ. Ṣaaju pe, o le fẹ lati ṣatunṣe awọn eto Voidstrap.
-
-Maṣe lo ọna abuja "Roblox Player"Voidstrap kii yoo ṣiṣẹ pẹlu rẹ. Ti Voidstrap ko ba han nigbati o ṣe ifilọlẹ lati oju opo wẹẹbu, ṣii Roblox pẹlu Voidstrap lẹẹkan lati tabili tabili lati ṣatunṣe.
-
-Kini iwọ yoo fẹ lati ṣe?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Ṣe atunto awọn eto Voidstrap</value>
@@ -1360,9 +1330,6 @@ Lakoko ti o ti ṣiṣẹ, yoo ṣe ifilọlẹ Roblox laifọwọyi lẹhin tit
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Ifagile igbesoke Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>ikanni</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Lọlẹ Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Lakoko ti o ti ṣiṣẹ, yoo ṣe ifilọlẹ Roblox laifọwọyi lẹhin tit
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Lẹhin ati UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Ṣe ara ẹni insitola ati ohun elo akọkọ.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Egbon abẹlẹ</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Ṣe afikun ipa egbon arekereke si abẹlẹ.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Iṣipopada isọdi</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Jẹ ki isale isale tẹle itọka naa.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Yi lọ dan</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Animates yi lọ jakejado ni wiwo.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Ko fonti kuro</value>
@@ -1591,23 +1540,11 @@ Lakoko ti o ti ṣiṣẹ, yoo ṣe ifilọlẹ Roblox laifọwọyi lẹhin tit
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Nlo ifọrọranṣẹ ti o nipọn lẹhin ti Voidstrap tun bẹrẹ.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Aṣa abẹlẹ</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Lo aworan, GIF, tabi fidio ki o tune bi o ṣe han.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Àìmọye dídí</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Dudu agbekọja</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Ṣe afihan nibi gbogbo</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Yọ abẹlẹ kuro</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Ṣe akanṣe</value>
@@ -1615,14 +1552,8 @@ Lakoko ti o ti ṣiṣẹ, yoo ṣe ifilọlẹ Roblox laifọwọyi lẹhin tit
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Ẹ̀yìn fèrèsé</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Yan ohun elo ti o han lẹhin awọn window Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Sun-un oju-iwe</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Ṣatunṣe iwọn awọn oju-iwe eto.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: ihamọ iroyin titilai</value>
@@ -2196,22 +2127,6 @@ Tẹ ọrọ gangan ti o han ni isalẹ lati gba awọn ihamọ wọnyi ati tẹ
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Itusilẹ SwiftTunnel tuntun ko ni insitola Windows ti o jẹrisi fun kọnputa yii</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Yan ibiti o ti fipamọ data Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap ntọju awọn eto rẹ ati awọn mods nibi. Ohun elo naa duro ni ipo lọwọlọwọ. Roblox ti fi sori ẹrọ lọtọ ni Awọn ohun elo.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap ti šetan.
-
-Roblox yoo ṣe igbasilẹ nigbati o ṣe ifilọlẹ nipasẹVoidstrap fun igba akọkọ. O le ṣatunṣe awọn eto rẹ ṣaaju ifilọlẹ.
-
-Kini iwọ yoo fẹ lati ṣe?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox fun macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap ṣe igbasilẹ ohun elo Roblox osise sinu Awọn ohun elo ni igba akọkọ ti o tẹ Ifilọlẹ, ati pe o jẹ ki o di ọjọ lẹhin iyẹn. Ko si fifi sori lọtọ ti a beere.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Faili media ti o yan ko ṣee ri.</value>
@@ -4919,9 +4834,6 @@ Kini iwọ yoo fẹ lati ṣe?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap Awọn ohun-ini</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Pada si awọn amugbooro</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Ṣii oju-iwe orisun</value>
   </data>
@@ -5393,21 +5305,6 @@ Kini iwọ yoo fẹ lati ṣe?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Nkojọpọ awọn ikede Roblox tuntun…</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Olupin ìgbàsílẹ̀</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Yan olupin ti a lo nigbati Roblox ti fi sii tabi imudojuiwọn.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Ikanni imuṣiṣẹ Roblox ti fi sori ẹrọ lati. Ṣiṣejade jẹ aiyipada ati pe o jẹ ohun ti o fẹrẹ fẹ gbogbo eniyan. Awọn ikanni miiran bii LIVE tabi zlive jẹ awọn igbelewọn idanwo Roblox ati pe o le ko si, eyiti o fihan bi 403 tabi 404 lakoko gbigba lati ayelujara</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Ikanni ti o fẹ</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Fi eyi silẹ bi iṣelọpọ ayafi ti o ba mọ ikanni ti o n tẹ wa</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Ikojọpọ awọn akọsilẹ idasilẹ</value>
   </data>
@@ -5539,9 +5436,6 @@ Kini iwọ yoo fẹ lati ṣe?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>Awọn iye Tito tẹlẹ FFlag</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Ṣayẹwo diẹ ninu awọn akori aṣa ti a ṣe sinu wa!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux tabili Integration</value>
@@ -6492,9 +6386,6 @@ Voidstrap ko le kọ si folda tabili.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Ṣii ni Awọn amugbooro</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary nṣiṣẹ awọn ẹya macOS ti Roblox ati Roblox Studio. O ti wa ni titun ati ki o tun esiperimenta.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary fun Roblox</value>
@@ -10586,5 +10477,26 @@ Apeere:
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Lórí ojú ìwé kékeré, àwọn bọ́tìnnì ojú ìwé á farapamọ́. Gbé àsín sórí ọfà tó wà lẹ́gbẹ̀ẹ́ àkọlé láti mú wọn padà.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Ṣe é bí o ṣe fẹ́</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>O le yí gbogbo èyí padà nígbà míì nínú àwọn ètò.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Àkòrí</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Ohun gbogbo ti ṣetán</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>A ti fi Voidstrap sori ẹrọ. Roblox yóò gba sílẹ̀ nígbà àkọ́kọ́ tí o bá ṣí i.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>A tún máa ń fi Roblox sí ibí.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap ń tọ́jú àwọn ètò àti mod rẹ̀ sí ibí.</value>
   </data>
 </root>

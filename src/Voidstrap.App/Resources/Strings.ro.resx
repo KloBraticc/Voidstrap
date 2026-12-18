@@ -659,9 +659,6 @@ Doriți să actualizați versiunea instalată în prezent?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Mulțumiri speciale</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Un inițializator alternativ pentru Roblox cu o mulțime de funcții suplimentare.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Server de Discord</value>
   </data>
@@ -936,9 +933,6 @@ Selectarea „Nu” va ignora acest avertisment și va continua instalarea.</val
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Tipuri de Emoji preferate</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Alegeți între două cursoare clasice de Roblox.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Cursorul mouse-ului</value>
   </data>
@@ -953,9 +947,6 @@ Selectarea „Nu” va ignora acest avertisment și va continua instalarea.</val
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Emulează sunetele vechi ale caracterelor</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Aduce înapoi sunetul clasic „oof” al morții.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Folosește sunetul de moarte vechi</value>
@@ -1062,26 +1053,14 @@ Unele texte s ar putea să nu fie traduse în limba aleasă.</value>
     <value>Instalează</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Completare</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Înapoi</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Înainte</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Îți mulțumim că ai descărcat Voidstrap.
-
-Instalarea va fi rapidă și simplă, iar după aceea poți configura oricare dintre setările Voidstrap.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Alege unde să instalezi</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox va fi instalat și în această locație. Schimbați asta dacă preferi să instalezi toate jocurile pe un disc separat. În caz contrar, este recomandat să lași setarea așa cum este.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Date existente au fost găsite. Modurile și setările tale vor fi restaurate.</value>
@@ -1094,15 +1073,6 @@ Instalarea va fi rapidă și simplă, iar după aceea poți configura oricare di
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Pictogramă în meniul Start</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap a fost instalat cu succes.
-
-Roblox nu a fost încă instalat; acest lucru se va întâmpla atunci când îl lansezi pentru prima dată cu Voidstrap. Totuși, înainte de a face asta, s-ar putea să vrei să configurezi mai întâi setările Voidstrap.
-
-De asemenea, evită să folosești comanda rapidă "Roblox Player" pentru a lansa Roblox, deoarece Voidstrap nu va porni cu Roblox. Dacă nu vezi Voidstrap când lansezi de pe site, lansează o dată Roblox cu Voidstrap de pe desktop pentru a rezolva problema.
-
-Ce ai vrea să faci?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Configurează setările Voidstrap</value>
@@ -1285,9 +1255,6 @@ Doriți să activați modul de testare?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Se anulează actualizarea Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Canal</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Lansează Roblox Studio</value>
@@ -1477,26 +1444,8 @@ Doriți să activați modul de testare?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Fundal și interfață</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Personalizează programul de instalare și aplicația principală.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Zăpadă pe fundal</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Adaugă un efect subtil de zăpadă pe fundal.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Mișcarea gradientului</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Face ca gradientul fundalului să urmeze cursorul.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Derulare lină</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Animează derularea în toată interfața.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Font clar</value>
@@ -1504,23 +1453,11 @@ Doriți să activați modul de testare?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Folosește o randare mai clară a textului după repornirea Voidstrap.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Fundal personalizat</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Folosește o imagine, un GIF sau un videoclip și ajustează cum apare.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Opacitatea gradientului</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Suprapunere întunecată</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Afișează peste tot</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Elimină fundalul</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Personalizează</value>
@@ -1528,14 +1465,8 @@ Doriți să activați modul de testare?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Fundalul ferestrei</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Alege materialul afișat în spatele ferestrelor Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Zoomul paginii</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Ajustează dimensiunea paginilor de setări.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: restricție permanentă a contului</value>
@@ -2400,22 +2331,6 @@ Scrie exact fraza afișată mai jos pentru a accepta aceste restricții și a co
   </data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Alege unde să fie stocate datele Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap își păstrează aici setările și modurile. Aplicația rămâne în locația curentă. Roblox este instalat separat în Aplicații.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap este gata.
-
-Roblox va fi descărcat când îl lansezi prima dată prin Voidstrap. Îți poți ajusta setările înainte de lansare.
-
-Ce vrei să faci?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox pentru macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap descarcă aplicația oficială Roblox în Aplicații prima dată când apeși Lansează și o menține actualizată după aceea. Nu este necesară o instalare separată.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Fișierul media selectat nu a fost găsit.</value>
@@ -5075,9 +4990,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Resurse Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Înapoi la extensii</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Deschide pagina sursă</value>
   </data>
@@ -5549,21 +5461,6 @@ Ce vrei să faci?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Se încarcă cele mai noi anunțuri Roblox...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Server de descărcare</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Alege serverul folosit la instalarea sau actualizarea Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Canalul de implementare din care se instalează Roblox. Production este implicit și ceea ce vrea aproape toată lumea. Alte canale precum LIVE sau zlive sunt versiuni de test Roblox și pot fi indisponibile, ceea ce apare ca 403 sau 404 la descărcare</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Canal preferat</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Lasă Production dacă nu știi sigur că există canalul pe care îl tastezi</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Se încarcă notele de lansare</value>
   </data>
@@ -5695,9 +5592,6 @@ Ce vrei să faci?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>Valori presetate FFlag</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Încearcă câteva dintre temele noastre integrate!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Integrare cu desktopul Linux</value>
@@ -6804,9 +6698,6 @@ Eroare: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Deschide în Extensii</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary rulează versiunile macOS ale Roblox și Roblox Studio. Este nou și încă experimental.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary pentru Roblox</value>
@@ -10897,5 +10788,26 @@ Activezi RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Pe o subpagină butoanele paginilor se ascund. Treci cu mouse-ul peste săgeata de lângă titlu ca să le aduci înapoi.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Personalizare</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Poți schimba toate acestea mai târziu din setări.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Temă</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Totul este gata</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap este instalat. Roblox se va descărca prima dată când îl pornești.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Și Roblox se instalează aici.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap își păstrează aici setările și modurile.</value>
   </data>
 </root>

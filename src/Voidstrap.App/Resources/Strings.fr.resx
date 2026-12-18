@@ -641,9 +641,6 @@ Voulez vous mettre à jour la version installée ?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Remerciements spéciaux</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Un bootstrapper alternatif pour Roblox avec plein de fonctionnalités en plus.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Serveur Discord</value>
   </data>
@@ -908,9 +905,6 @@ Sélectionner 'Non' ignorera cet avertissement et continuera l'installation.</va
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Type d'emoji préféré</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Choisissez entre deux styles classiques de curseur Roblox.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Curseur de la souris</value>
   </data>
@@ -925,9 +919,6 @@ Sélectionner 'Non' ignorera cet avertissement et continuera l'installation.</va
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Émuler les anciens sons de personnage</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Remplacez le son de mort par le classique "OOF".</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Utiliser l'ancien son de mort</value>
@@ -1031,26 +1022,14 @@ Certains textes peuvent ne pas être traduits dans la langue choisie.</value>
     <value>Installer</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Finalisation</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Retour</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Suivant</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Merci d'avoir téléchargé Voidstrap.
-
-L'installation sera rapide et simple, et vous pourrez configurer tous les paramètres de Voidstrap ensuite.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Choisissez où installer</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox sera également installé à cet emplacement. Modifiez ceci si vous préférez installer tous vos jeux sur un disque séparé. Sinon, il est recommandé de laisser cela tel quel.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Des données existantes ont été trouvées. Vos mods et paramètres vont être restaurés.</value>
@@ -1063,15 +1042,6 @@ L'installation sera rapide et simple, et vous pourrez configurer tous les param�
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Icône du menu Démarrer</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap a été installé avec succès.
-
-Roblox n'a pas encore été installé ; cela se fera lors de votre premier lancement avec Voidstrap. Cependant, avant de le faire, vous voudrez peut-être d'abord configurer les paramètres de Voidstrap.
-
-Évitez également d'utiliser le raccourci "Roblox Player" pour lancer Roblox, car Voidstrap ne se lancera pas avec Roblox. Si vous ne voyez pas Voidstrap apparaître lors du lancement depuis le site web, il suffit de lancer Roblox avec Voidstrap une fois depuis le bureau pour corriger cela.
-
-Que souhaitez-vous faire ?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Configurer les paramètres de Voidstrap</value>
@@ -1258,9 +1228,6 @@ Voulez-vous activer le mode test ?</value>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Annulation de la mise à niveau de Roblox.</value>
   </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Canal</value>
-  </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Lancer Roblox Studio</value>
   </data>
@@ -1437,26 +1404,8 @@ Voulez-vous activer le mode test ?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Arrière-plan et interface</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Personnalisez l'installateur et l'application principale.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Neige en arrière-plan</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Ajoute un léger effet de neige à l'arrière-plan.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Mouvement du dégradé</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Fait suivre le pointeur au dégradé d'arrière-plan.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Défilement fluide</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Anime le défilement dans toute l'interface.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Police nette</value>
@@ -1464,23 +1413,11 @@ Voulez-vous activer le mode test ?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Utilise un rendu du texte plus net après le redémarrage de Voidstrap.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Arrière-plan personnalisé</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Utilisez une image, un GIF ou une vidéo et ajustez son apparence.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Opacité du dégradé</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Superposition sombre</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Afficher partout</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Supprimer l'arrière-plan</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Personnaliser</value>
@@ -1488,14 +1425,8 @@ Voulez-vous activer le mode test ?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Arrière-plan des fenêtres</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Choisissez le matériau affiché derrière les fenêtres de Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Zoom de la page</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Ajustez la taille des pages de paramètres.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG : restriction permanente du compte</value>
@@ -2342,22 +2273,6 @@ Saisissez exactement la phrase affichée ci-dessous pour accepter ces restrictio
   </data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Choisissez où stocker les données de Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap conserve ici ses paramètres et ses mods. L'application reste à son emplacement actuel. Roblox est installé séparément dans Applications.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap est prêt.
-
-Roblox sera téléchargé lorsque vous le lancerez pour la première fois via Voidstrap. Vous pouvez ajuster vos paramètres avant le lancement.
-
-Que souhaitez-vous faire ?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox pour macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap télécharge l'application Roblox officielle dans Applications la première fois que vous cliquez sur Lancer, puis la maintient à jour. Aucune installation séparée n'est nécessaire.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Le fichier multimédia sélectionné est introuvable.</value>
@@ -5014,9 +4929,6 @@ Que souhaitez-vous faire ?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Ressources Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Retour aux extensions</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Ouvrir la page source</value>
   </data>
@@ -5488,21 +5400,6 @@ Que souhaitez-vous faire ?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Chargement des dernières annonces Roblox...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Serveur de téléchargement</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Choisissez le serveur utilisé quand Roblox est installé ou mis à jour.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Le canal de déploiement depuis lequel Roblox est installé. Production est le canal par défaut et celui que presque tout le monde veut. Les autres canaux comme LIVE ou zlive sont des versions de test de Roblox et peuvent être indisponibles, ce qui apparaît comme une erreur 403 ou 404 au téléchargement</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Canal préféré</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Laissez Production sauf si vous savez que le canal saisi existe</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Chargement des notes de version</value>
   </data>
@@ -5634,9 +5531,6 @@ Que souhaitez-vous faire ?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>Valeurs prédéfinies des FFlags</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Découvrez quelques-uns de nos thèmes personnalisés intégrés !</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Intégration au bureau Linux</value>
@@ -6803,9 +6697,6 @@ Erreur : {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Ouvrir dans Extensions</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary exécute les versions macOS de Roblox et de Roblox Studio. Il est récent et encore expérimental.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary pour Roblox</value>
@@ -10895,5 +10786,26 @@ Activer RiShade ?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Sur une sous-page, les boutons de page se replient. Survolez la flèche à côté du titre pour les faire réapparaître.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Personnaliser</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Vous pourrez modifier tout cela plus tard dans les paramètres.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Thème</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Tout est prêt</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap est installé. Roblox sera téléchargé lors de son premier lancement.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox est aussi installé ici.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap conserve ici ses paramètres et ses mods.</value>
   </data>
 </root>

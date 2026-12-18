@@ -665,9 +665,6 @@ Yüklü sürümü yükseltmek ister misiniz?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Özel Teşekkür</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Roblox için ek özelliklere sahip alternatif bir bootstrapper.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord sunucusu</value>
   </data>
@@ -939,9 +936,6 @@ Aşağıdaki konuma değiştirilmesi önerilir:
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Tercih edilen emoji türü</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>İki klasik Roblox imleç stilini kullanmak arasında seçim yapın.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Fare imleci</value>
   </data>
@@ -956,9 +950,6 @@ Aşağıdaki konuma değiştirilmesi önerilir:
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Eski karakter seslerini kullan</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Klasik 'oof' ölüm sesini geri getir.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Eski ölüm sesini kullan</value>
@@ -1065,26 +1056,14 @@ Bazı metinler seçtiğiniz dile çevrilmemiş olabilir.</value>
     <value>Yükle</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Tamamla</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Geri</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>İleri</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Voidstrap ı indirdiğiniz için teşekkürler.
-
-Kurulum hızlı ve basit olacak, ardından Voidstrap ayarlarının herhangi birini yapılandırabilirsiniz.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Yüklenecek yeri seç</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox bu yola da yüklenecektir. Oyunlarınızı başka bir depolama sürücüsüne yüklemeyi tercih ediyorsanız bunu değiştirin. Onun dışında, bunu olduğu gibi tutmanız önerilir.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Mevcut veri bulundu. Modlarınız ve ayarlarınız geri yüklenecek.</value>
@@ -1097,15 +1076,6 @@ Kurulum hızlı ve basit olacak, ardından Voidstrap ayarlarının herhangi biri
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Başlat Menü simgesi</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap başarıyla yüklendi.
-
-Roblox henüz yüklenmedi, Voidstrap'ı ilk defa başlattığınızda yüklenecektir. Ancak, bunu yapmadan önce, Voidstrap'ın ayarlarını yapılandırmak isteyebilirsiniz.
-
-Ayrıca, Roblox'u başlatmak için "Roblox Player" kısayolunu kullanmaktan sakının, yoksa Voidstrap Roblox ile başlatılmayacaktır. Eğer siteden başlattığınızda Voidstrap'ı göremezseniz, düzeltmek için Roblox'u Voidstrap ile masaüstünden bir kez başlatmanız yeterlidir.
-
-Ne yapmak istersiniz?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Voidstrap'ın ayarlarını yapılandır</value>
@@ -1291,9 +1261,6 @@ Test modu açmak ister misiniz?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox yükseltmesi iptal ediliyor.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Kanal</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Roblox Studio'u başlat</value>
@@ -1486,26 +1453,8 @@ Test modu açmak ister misiniz?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Arka plan ve arayüz</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Yükleyiciyi ve ana uygulamayı kişiselleştirin.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Arka planda kar</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Arka plana hafif bir kar efekti ekler.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Gradyan hareketi</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Arka plan gradyanının işaretçiyi takip etmesini sağlar.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Akıcı kaydırma</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Arayüzün tamamında kaydırmayı canlandırır.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Net yazı tipi</value>
@@ -1513,23 +1462,11 @@ Test modu açmak ister misiniz?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Voidstrap yeniden başlatıldıktan sonra daha keskin metin işleme kullanır.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Özel arka plan</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Bir resim, GIF veya video kullanın ve nasıl görüneceğini ayarlayın.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Gradyan opaklığı</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Koyu katman</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Her yerde göster</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Arka planı kaldır</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Özelleştir</value>
@@ -1537,14 +1474,8 @@ Test modu açmak ister misiniz?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Pencere arka planı</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Voidstrap pencerelerinin arkasında gösterilen malzemeyi seçin.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Sayfa yakınlaştırma</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Ayar sayfalarının boyutunu ayarlayın.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: kalıcı hesap kısıtlaması</value>
@@ -2412,22 +2343,6 @@ Bu kısıtlamaları kabul edip devam etmek için aşağıda gösterilen ifadeyi 
   </data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap verilerinin nerede saklanacağını seçin</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap ayarlarını ve modlarını burada tutar. Uygulama mevcut konumunda kalır. Roblox ayrı olarak Uygulamalar klasörüne yüklenir.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap hazır.
-
-Roblox, Voidstrap üzerinden ilk kez başlattığınızda indirilecek. Başlatmadan önce ayarlarınızı düzenleyebilirsiniz.
-
-Ne yapmak istersiniz?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>macOS için Roblox</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap, Başlat'a ilk tıkladığınızda resmi Roblox uygulamasını Uygulamalar klasörüne indirir ve sonrasında güncel tutar. Ayrı bir kurulum gerekmez.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Seçilen medya dosyası bulunamadı.</value>
@@ -5087,9 +5002,6 @@ Ne yapmak istersiniz?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap varlıkları</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Uzantılara dön</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Kaynak sayfasını aç</value>
   </data>
@@ -5561,21 +5473,6 @@ Ne yapmak istersiniz?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Son Roblox duyuruları yükleniyor...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>İndirme sunucusu</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Roblox kurulurken veya güncellenirken kullanılan sunucuyu seçin.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Roblox'un kurulduğu dağıtım kanalı. Production varsayılandır ve neredeyse herkesin istediğidir. LIVE veya zlive gibi diğer kanallar Roblox test sürümleridir ve kullanılamayabilir, bu da indirirken 403 veya 404 olarak görünür</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Tercih edilen kanal</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Yazdığınız kanalın var olduğundan emin değilseniz Production olarak bırakın</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Sürüm notları yükleniyor</value>
   </data>
@@ -5707,9 +5604,6 @@ Ne yapmak istersiniz?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag hazır değerleri</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Yerleşik özel temalarımızdan bazılarına göz atın!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux masaüstü entegrasyonu</value>
@@ -6804,9 +6698,6 @@ Hata: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Uzantılarda aç</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary, Roblox ve Roblox Studio'nun macOS sürümlerini çalıştırır. Yenidir ve hâlâ deneyseldir.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Roblox için Rosemary</value>
@@ -10896,5 +10787,26 @@ RiShade etkinleştirilsin mi?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Alt sayfada sayfa düğmeleri gizlenir. Geri getirmek için başlığın yanındaki okun üzerine gelin.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Kişiselleştir</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Bunların hepsini daha sonra ayarlardan değiştirebilirsiniz.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Her şey hazır</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap yüklendi. Roblox, ilk kez başlattığınızda indirilecek.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox da buraya yüklenir.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap ayarlarını ve modlarını burada saklar.</value>
   </data>
 </root>

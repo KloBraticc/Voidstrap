@@ -725,9 +725,6 @@ Hazırda quraşdırılmış versiyanızı təkmilləşdirmək istərdinizmi?</va
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Xüsusi Təşəkkürlər</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap forkudur.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord serveri</value>
   </data>
@@ -1002,9 +999,6 @@ Təklif olunan yerə dəyişmək istərdinizmi?
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Tercih edilən emoji növü</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Oyun tərzinizə uyğun kursor üslubunu seçin.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Siçan kursoru</value>
   </data>
@@ -1019,9 +1013,6 @@ Təklif olunan yerə dəyişmək istərdinizmi?
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Köhnə xarakter səslərini təqlid edin</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Klassik "uf" ölüm səsini geri gətirin.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Köhnə ölüm səsindən istifadə edin</value>
@@ -1128,26 +1119,14 @@ Bəzi mətn üstünlük verilən dilə tərcümə olunmaya bilər.</value>
     <value>Quraşdırın</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Tamamlama</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Geri</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Sonrakı</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Voidstrapyüklədiyiniz üçün təşəkkür edirik.
-
-Bu quraşdırma prosesi tez və sadə olacaq və siz quraşdırmadan sonra Voidstrapparametrlərindən hər hansı birini konfiqurasiya edə biləcəksiniz.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Quraşdırılacağı yeri seçin</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox də bu yola quraşdırılacaq. Bütün oyunlarınızı ayrı bir sürücüyə quraşdırmaq istəyirsinizsə, bunu dəyişdirin. Əks halda, bunu olduğu kimi saxlamağınız tövsiyə olunur.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Mövcud data tapıldı. Modlarınız və parametrləriniz bərpa olunacaq.</value>
@@ -1160,15 +1139,6 @@ Bu quraşdırma prosesi tez və sadə olacaq və siz quraşdırmadan sonra Voids
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Başlat Menyu simgesi</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap quraşdırılıb! 
- 
-Roblox onuVoidstrap ilə ilk dəfə işə saldığınız zaman quraşdırılacaq. Bundan əvvəlVoidstrap parametrlərini tənzimləmək istəyə bilərsiniz. 
- 
-"Roblox Player" qısa yolundan istifadə etməyinVoidstrap onunla işləməyəcək. Veb saytdan işə salındıqdaVoidstrap görünmürsə, onu düzəltmək üçün masaüstündən bir dəfəRoblox iləVoidstrap -i açın. 
- 
-Nə etmək istərdiniz?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Voidstrapparametrlərini konfiqurasiya edin</value>
@@ -1360,9 +1330,6 @@ Test rejimini aktiv etmək istərdinizmi?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox təkmilləşdirməsi ləğv edilir.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Kanal</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Roblox Studio-i işə salın</value>
@@ -1564,26 +1531,8 @@ Test rejimini aktiv etmək istərdinizmi?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Fon və UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Quraşdırıcını və əsas proqramı fərdiləşdirin.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Fon qar</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Arxa fona incə qar effekti əlavə edir.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Gradient hərəkəti</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Fon qradiyentinin göstəricini izləməsinə imkan verir.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Hamar sürüşmə</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>İnterfeys boyunca sürüşməni canlandırır.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Şrifti təmizləyin</value>
@@ -1591,23 +1540,11 @@ Test rejimini aktiv etmək istərdinizmi?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Voidstrap yenidən başladıqdan sonra daha kəskin mətn renderindən istifadə edir.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Fərdi fon</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Şəkil, GIF və ya videodan istifadə edin və onun necə göründüyünü tənzimləyin.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Qradient qeyri-şəffaflıq</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Tünd örtük</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Hər yerdə göstərin</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Fonu silin</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Fərdiləşdirin</value>
@@ -1615,14 +1552,8 @@ Test rejimini aktiv etmək istərdinizmi?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Pəncərə fonu</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Voidstrap pəncərələrinin arxasında göstərilən materialı seçin.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Səhifə böyütmə</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Parametrlər səhifələrinin ölçüsünü tənzimləyin.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: daimi hesab məhdudiyyəti</value>
@@ -2196,22 +2127,6 @@ Bu məhdudiyyətləri qəbul etmək və davam etmək üçün aşağıda göstər
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Ən son SwiftTunnel buraxılışında bu kompüter üçün təsdiqlənmiş Windows quraşdırıcı yoxdur</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap məlumatının harada saxlanacağını seçin</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap parametrlərini və modlarını burada saxlayır. Tətbiq hazırkı yerində qalır. Roblox Proqramlarda ayrıca quraşdırılır.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap hazırdır.
-
-Roblox onu ilk dəfəVoidstrap vasitəsilə işə saldığınız zaman endiriləcək. Başlamazdan əvvəl parametrlərinizi düzəldə bilərsiniz.
-
-Nə etmək istərdiniz?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>macOSüçünRoblox</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap, siz "Başlat" düyməsini ilk dəfə kliklədiyiniz zaman rəsmi Roblox tətbiqini Tətbiqlərə endirir və bundan sonra onu güncəl saxlayır. Ayrı bir quraşdırma tələb olunmur.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Seçilmiş media faylı tapılmadı.</value>
@@ -4919,9 +4834,6 @@ Nə etmək istərdiniz?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap Aktivləri</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Uzatmalara qayıt</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Mənbə səhifəsini açın</value>
   </data>
@@ -5393,21 +5305,6 @@ Nə etmək istərdiniz?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Ən son Roblox elanları yüklənir...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Server yükləyin</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Roblox quraşdırıldıqda və ya yeniləndikdə istifadə olunan serveri seçin.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Roblox yerləşdirmə kanalı quraşdırılmışdır. İstehsal standartdır və demək olar ki, hər kəsin istədiyi budur. LIVE və ya zlive kimi digər kanallar Roblox test quruluşlarıdır və endirərkən 403 və ya 404 kimi görünən əlçatan olmaya bilər.</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Tercih olunan kanal</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Yazdığınız kanalın mövcud olduğunu bilmirsinizsə, bunu İstehsal olaraq buraxın</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Buraxılış qeydləri yüklənir</value>
   </data>
@@ -5539,9 +5436,6 @@ Nə etmək istərdiniz?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>Əvvəlcədən təyin edilmiş dəyərləri FFlag</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Quraşdırılmış fərdi mövzularımızdan bəzilərinə baxın!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux masaüstü inteqrasiyası</value>
@@ -6498,9 +6392,6 @@ Xətası: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Genişlənmələrdə açın</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary Roblox və Roblox Studio macOS versiyalarını idarə edir. Yenidir və hələ də eksperimentaldır.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>RobloxüçünRosemary</value>
@@ -10592,5 +10483,26 @@ RiShade aktiv edilsin?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Alt səhifədə səhifə düymələri gizlənir. Onları geri gətirmək üçün başlığın yanındakı oxun üzərinə gəlin.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Fərdiləşdirmə</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Bütün bunları sonra parametrlərdə dəyişə bilərsiniz.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Mövzu</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Hər şey hazırdır</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap quraşdırıldı. Roblox onu ilk dəfə işə saldığınız zaman endiriləcək.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox da bura quraşdırılır.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap parametrlərini və modlarını burada saxlayır.</value>
   </data>
 </root>

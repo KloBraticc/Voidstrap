@@ -602,9 +602,6 @@ Gusto mo bang i upgrade ang kasalukuyang naka install na bersyon?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Namumukod-tanging pasasalamat</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Isang alternatibong bootstrapper para sa Roblox na may maraming karagdagang feature.</value>
-  </data>
   <data name="Menu.About.GithubRepository" xml:space="preserve">
     <value>Github repository</value>
   </data>
@@ -864,9 +861,6 @@ Ang pagpili ng 'Hindi' ay hindi papansinin ang babalang ito at itutuloy ang pag-
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Gustong uri ng emoji</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Pumili sa dalawang klase ng classic Roblox cursor style.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Cursor ng mouse</value>
   </data>
@@ -881,9 +875,6 @@ Ang pagpili ng 'Hindi' ay hindi papansinin ang babalang ito at itutuloy ang pag-
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Kopyahin ang dating tunog ng character</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Ibalik ang classic 'oof' death sound.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Gamitin ang dating death sound</value>
@@ -981,26 +972,14 @@ Maaaring hindi pa naisasalin ang ilang teksto sa napili mong wika.</value>
     <value>I-install</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Pagkumpleto</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Bumalik</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Sunod</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Salamat sa pag download ng Voidstrap.
-
-Mabilis at simple ang pag install, at maaari mong i configure ang anumang setting ng Voidstrap pagkatapos nito.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Piliin kung saan i-install</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Ang Roblox ay mai-install din sa path nito. Baguhin mo ito kung gusto mong i-install lahat ng laro mo sa isang hiwalay na drive. Kung hindi, inirerekumenda na huwag na lang ibahin.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>May natagpuang existing data. Ang mods at settings mo ay naiibalik na sa dating kalagayan.</value>
@@ -1013,15 +992,6 @@ Mabilis at simple ang pag install, at maaari mong i configure ang anumang settin
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Start Menu na icon</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Nai-install ng matagumpay ang Voidstrap.
-
-Hindi pa nainstall ang Roblox, yan ang mangyayari kapag nilaunch mo gamit ang Voidstrap sa unahang pagkakataon.
-
-Gayundin, iwasang paggamit ng "Roblox Player" shortcut para i-launch ang Roblox, dahil hindi la-launch ang Voidstrap kasama ang Roblox. Kung hindi mo nakitang lumilitaw ang Voidstrap kapag nag-lalaunch siya galing sa website, i-launch mo yung Roblox kasama ang Voidstrap ng isang beses galing sa desktop para ayusin ito.
-
-Ano ang gusto mong gawin?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>I-configure mga Voidstrap settings</value>
@@ -1359,26 +1329,8 @@ Gusto mo bang i-enable ang "Test Mode"?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Background at UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>I-personalize ang installer at ang pangunahing app.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Niyebe sa background</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Nagdaragdag ng banayad na epekto ng niyebe sa background.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Galaw ng gradient</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Pinasusunod ang background gradient sa pointer.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Malinis na pag-scroll</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Nag-a-animate ng pag-scroll sa buong interface.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Malinaw na font</value>
@@ -1386,23 +1338,11 @@ Gusto mo bang i-enable ang "Test Mode"?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Gumagamit ng mas matalas na text rendering pagkatapos i-restart ang Voidstrap.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Custom na background</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Gumamit ng larawan, GIF o video at ayusin kung paano ito lumalabas.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Opacity ng gradient</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Madilim na overlay</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Ipakita kahit saan</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Alisin ang background</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>I-customize</value>
@@ -1410,14 +1350,8 @@ Gusto mo bang i-enable ang "Test Mode"?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Backdrop ng window</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Piliin ang materyal na ipinapakita sa likod ng mga window ng Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Zoom ng pahina</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Ayusin ang laki ng mga pahina ng setting.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: permanenteng limitasyon sa account</value>
@@ -2249,22 +2183,6 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   </data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Piliin kung saan ise-save ang data ng Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Dito sine-save ng Voidstrap ang mga setting at mod nito. Mananatili ang app sa kasalukuyang lokasyon nito. Hiwalay na naka-install ang Roblox sa Applications.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Handa na ang Voidstrap.
-
-Mada-download ang Roblox sa unang paglunsad mo nito sa pamamagitan ng Voidstrap. Maaari mo munang ayusin ang mga setting bago maglunsad.
-
-Ano ang gusto mong gawin?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox para sa macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Dina-download ng Voidstrap ang opisyal na Roblox app sa Applications sa unang pag-click mo ng Ilunsad, at pinananatili itong updated pagkatapos. Hindi kailangan ng hiwalay na installation.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Hindi mahanap ang napiling media file.</value>
@@ -4915,9 +4833,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Mga Asset ng Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Bumalik sa mga extension</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Buksan ang source page</value>
   </data>
@@ -5389,21 +5304,6 @@ Ano ang gusto mong gawin?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Nilo load ang pinakabagong anunsyo ng Roblox...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Download server</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Piliin ang server na ginagamit kapag ini install o ina update ang Roblox.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Ang deployment channel kung saan ini install ang Roblox. Ang Production ang default at ang gusto ng halos lahat. Ang ibang channel gaya ng LIVE o zlive ay mga test build ng Roblox at maaaring hindi available, na lumalabas bilang 403 o 404 habang nagda download</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Gustong channel</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Iwanan sa Production maliban kung alam mong umiiral ang channel na tina type mo</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Nilo load ang release notes</value>
   </data>
@@ -5535,9 +5435,6 @@ Ano ang gusto mong gawin?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>Mga preset value ng FFlag</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Tingnan ang ilan sa mga built in naming custom theme!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Integrasyon sa Linux desktop</value>
@@ -6498,9 +6395,6 @@ Error: {0}</value>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
   </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Channel</value>
-  </data>
   <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
     <value>Pasadya</value>
   </data>
@@ -6803,9 +6697,6 @@ Error: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Buksan sa Extensions</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Pinapatakbo ng Rosemary ang mga macOS na bersyon ng Roblox at Roblox Studio. Bago pa ito at eksperimental pa.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary para sa Roblox</value>
@@ -10895,5 +10786,26 @@ I-enable ang RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Sa sub page, nakatago ang mga button ng page. I-hover ang arrow sa tabi ng pamagat para ibalik ang mga ito.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>I-personalize</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Mababago mo ang lahat ng ito sa ibang pagkakataon sa mga setting.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Handa na ang lahat</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Naka-install na ang Voidstrap. Mada-download ang Roblox sa unang beses na ilunsad mo ito.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Dito rin naka-install ang Roblox.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Dito itinatago ng Voidstrap ang mga setting at mod nito.</value>
   </data>
 </root>

@@ -9256,7 +9256,9 @@ internal static class WindowAudit
             window.FindName("StepHeadingText") is not System.Windows.Controls.TextBlock heading
             || !string.Equals(heading.Text, Voidstrap.Resources.Strings.Installer_Install_Title, StringComparison.Ordinal)
             || BoundsInWindow(heading, window).Top < -1.0
-            || window.FindName("StepIcon") is not Wpf.Ui.Controls.SymbolIcon
+            || heading.ActualWidth + 1.0 < Voidstrap.UI.LinuxInlineText.MeasureCached(heading, heading.Text)
+            || window.FindName("StepDots") is not System.Windows.Controls.Panel dots
+            || dots.Children.Count == 0
             || window.FindName("RootFrame") is not FrameworkElement frame
             || frame.ActualWidth <= 0.0
             || frame.ActualHeight <= 0.0

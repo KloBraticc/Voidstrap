@@ -1,10 +1,4 @@
-using System;
-using System.CodeDom.Compiler;
-using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
-using System.Windows.Markup;
-using Voidstrap.Resources;
 using Voidstrap.UI.ViewModels.Installer;
 using Wpf.Ui.Controls;
 
@@ -16,21 +10,15 @@ public partial class InstallPage : UiPage
 
     public InstallPage()
     {
-        base.DataContext = _viewModel;
-        InstallViewModel viewModel = _viewModel;
-        viewModel.SetCanContinueEvent = (EventHandler<bool>)Delegate.Combine(viewModel.SetCanContinueEvent, (EventHandler<bool>)delegate (object? _, bool state)
-        {
-            if (Window.GetWindow((DependencyObject)(object)this) is MainWindow mainWindow)
-            {
-                mainWindow.SetButtonEnabled("next", state);
-            }
-        });
+        DataContext = _viewModel;
         InitializeComponent();
     }
 
     private void UiPage_Loaded(object sender, RoutedEventArgs e)
     {
-        if (Window.GetWindow((DependencyObject)(object)this) is MainWindow mainWindow && mainWindow.IsCurrentPage(this))
+        _viewModel.SetCanContinueEvent -= ViewModel_SetCanContinue;
+        _viewModel.SetCanContinueEvent += ViewModel_SetCanContinue;
+        if (Window.GetWindow(this) is MainWindow mainWindow && mainWindow.IsCurrentPage(this))
         {
             mainWindow.SetNextButtonText(Strings.Common_Navigation_Install);
             mainWindow.NextPageAsyncCallback = NextPageCallbackAsync;
@@ -38,7 +26,18 @@ public partial class InstallPage : UiPage
         }
     }
 
-    public System.Threading.Tasks.Task<bool> NextPageCallbackAsync()
+    private void UiPage_Unloaded(object sender, RoutedEventArgs e)
+    {
+        _viewModel.SetCanContinueEvent -= ViewModel_SetCanContinue;
+    }
+
+    private void ViewModel_SetCanContinue(object? sender, bool state)
+    {
+        if (Window.GetWindow(this) is MainWindow mainWindow)
+            mainWindow.SetButtonEnabled("next", state);
+    }
+
+    public Task<bool> NextPageCallbackAsync()
     {
         _viewModel.SetImport(ImportControl.PendingPlan);
         return _viewModel.DoInstallAsync(ReportSoberInstall);

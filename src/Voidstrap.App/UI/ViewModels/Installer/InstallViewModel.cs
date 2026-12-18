@@ -1,5 +1,3 @@
-using System;
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Forms;
 using System.Windows.Input;
@@ -16,7 +14,7 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
 
     private System.Threading.CancellationTokenSource? _soberCancellation;
 
-    public EventHandler<bool>? SetCanContinueEvent;
+    public event EventHandler<bool>? SetCanContinueEvent;
 
     public Voidstrap.Models.SettingTasks.ShortcutTask PlayerIconTask { get; }
     public Voidstrap.Models.SettingTasks.ShortcutTask StudioIconTask { get; }
@@ -58,14 +56,14 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
     public string ErrorMessage => installer.InstallLocationError;
 
     public string InstallLocationTitle =>
-        Voidstrap.Utility.Platform.IsMacOS
-            ? Voidstrap.Resources.Strings.Installer_MacOS_DataLocation_Title
-            : Voidstrap.Resources.Strings.Installer_Install_Location_Title;
+        Voidstrap.Utility.Platform.IsWindows
+            ? Strings.Installer_Install_Location_Title
+            : Strings.Installer_MacOS_DataLocation_Title;
 
     public string InstallLocationDescription =>
-        Voidstrap.Utility.Platform.IsMacOS
-            ? Voidstrap.Resources.Strings.Installer_MacOS_DataLocation_Text
-            : Voidstrap.Resources.Strings.Installer_Install_Location_Text;
+        Voidstrap.Utility.Platform.IsWindows
+            ? Strings.Installer_Install_Location_Caption
+            : Strings.Installer_Install_DataLocation_Caption;
 
     public string SoberInstallStatus
     {
@@ -85,15 +83,6 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
     public bool RosemaryAvailable => Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Platform.Linux.LinuxRosemary.IsSupportedHost;
 
     public bool MocktailAvailable => Voidstrap.Utility.Platform.UsesLinuxHost && Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.IsSupportedHost;
-
-    public Visibility RosemaryVisibility =>
-        (RosemaryAvailable || MocktailAvailable) && !Voidstrap.Utility.Platform.IsFreeBSD ? Visibility.Visible : Visibility.Collapsed;
-
-    public Visibility RosemaryOptionVisibility =>
-        RosemaryAvailable && !Voidstrap.Utility.Platform.IsFreeBSD ? Visibility.Visible : Visibility.Collapsed;
-
-    public Visibility MocktailOptionVisibility =>
-        MocktailAvailable && !Voidstrap.Utility.Platform.IsFreeBSD ? Visibility.Visible : Visibility.Collapsed;
 
     private string _selectedLinuxRuntime = Voidstrap.Utility.Platform.IsFreeBSD
         ? Voidstrap.Utility.LinuxRuntimeChoice.Rosemary
@@ -181,8 +170,6 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
     public ICommand BrowseInstallLocationCommand => new RelayCommand(BrowseInstallLocation);
 
     public ICommand ResetInstallLocationCommand => new RelayCommand(ResetInstallLocation);
-
-    public ICommand OpenFolderCommand => new RelayCommand(OpenFolder);
 
     public InstallViewModel()
     {
@@ -399,7 +386,7 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
         {
             Microsoft.Win32.OpenFolderDialog dialog = new()
             {
-                Title = "Choose the Voidstrap installation folder",
+                Title = Strings.Ui_ChooseInstallLocation,
                 InitialDirectory = InstallLocation,
             };
             if (dialog.ShowDialog() == true)
@@ -422,29 +409,5 @@ public class InstallViewModel : NotifyPropertyChangedViewModel
     {
         InstallLocation = _originalInstallLocation;
         OnPropertyChanged(nameof(InstallLocation));
-    }
-
-    private void OpenFolder()
-    {
-        if (!Voidstrap.Utility.Platform.IsWindows)
-        {
-            Voidstrap.Utility.PlatformShell.TryOpenFolder(Paths.Base);
-            return;
-        }
-
-        try
-        {
-            ProcessStartInfo startInfo = new ProcessStartInfo
-            {
-                FileName = Voidstrap.Utility.PlatformShell.WindowsTool("explorer.exe"),
-                UseShellExecute = true,
-            };
-            startInfo.ArgumentList.Add(Paths.Base);
-            Process.Start(startInfo);
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("InstallViewModel::OpenFolder", "Could not open the install folder: " + ex.Message);
-        }
     }
 }

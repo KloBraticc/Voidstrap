@@ -725,9 +725,6 @@ Vil du opgradere din aktuelt installerede version?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Særlig tak</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>En Corestrap-fork.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord server</value>
   </data>
@@ -1002,9 +999,6 @@ Valg af 'Nej' vil ignorere denne advarsel og fortsætte installationen.</value>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Foretrukken emoji-type</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Vælg en markørstil, der passer til din spillestil.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Musemarkør</value>
   </data>
@@ -1019,9 +1013,6 @@ Valg af 'Nej' vil ignorere denne advarsel og fortsætte installationen.</value>
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Efterlign gamle karakterlyde</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Bring den klassiske 'oof' dødslyd tilbage.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Brug gammel dødslyd</value>
@@ -1128,26 +1119,14 @@ Noget tekst er muligvis ikke oversat til det foretrukne sprog.</value>
     <value>Installere</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Fuldførelse</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Tilbage</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Næste</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Tak, fordi du downloadede Voidstrap.
-
-Denne installationsproces vil være hurtig og enkel, og du vil være i stand til at konfigurere alle Voidstrap's indstillinger efter installationen.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Vælg, hvor du vil installere</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox vil også blive installeret på denne sti. Skift dette, hvis du foretrækker at installere alle dine spil på et separat drev. Ellers anbefales det, at du holder dette som det er.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Eksisterende data fundet. Dine mods og indstillinger vil blive gendannet.</value>
@@ -1160,15 +1139,6 @@ Denne installationsproces vil være hurtig og enkel, og du vil være i stand til
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Startmenu-ikonet</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap er blevet installeret! 
- 
-Roblox installeres, når du starter den medVoidstrap for første gang. Før det vil du måske justereVoidstrap s indstillinger. 
- 
-Brug ikke genvejen "Roblox Player"Voidstrap kører ikke med den. HvisVoidstrap ikke vises, når du starter fra webstedet, skal du åbneRoblox medVoidstrap én gang fra skrivebordet for at rette det. 
- 
-Hvad vil du gerne lave?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Konfigurer Voidstrap's indstillinger</value>
@@ -1360,9 +1330,6 @@ Vil du aktivere testtilstand?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Annullerer Roblox-opgradering.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Kanal</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Start Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Vil du aktivere testtilstand?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Baggrund og UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Tilpas installationsprogrammet og hovedappen.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Baggrund sne</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Tilføjer en subtil sneeffekt til baggrunden.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Gradientbevægelse</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Lader baggrundsgradienten følge markøren.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Glat rulning</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Animerer rulning gennem grænsefladen.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Ryd skrifttype</value>
@@ -1591,23 +1540,11 @@ Vil du aktivere testtilstand?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Bruger skarpere tekstgengivelse efter genstart af Voidstrap .</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Brugerdefineret baggrund</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Brug et billede, GIF eller video, og juster, hvordan det ser ud.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Gradient opacitet</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Mørkt overlæg</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Vises overalt</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Fjern baggrund</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Tilpas</value>
@@ -1615,14 +1552,8 @@ Vil du aktivere testtilstand?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Vindues baggrund</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Vælg det materiale, der vises bag Voidstrap vinduer.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Side zoom</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Juster størrelsen på indstillingssiderne.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: permanent kontobegrænsning</value>
@@ -2196,22 +2127,6 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Den seneste SwiftTunnel -udgivelse har ikke noget verificeret Windows-installationsprogram til denne computer</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Vælg, hvor Voidstrap-data skal gemmes</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap beholder sine indstillinger og mods her. Applikationen forbliver på sin nuværende placering. Roblox installeres separat i applikationer.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap er klar.
-
-Roblox vil blive downloadet, når du starter den gennemVoidstrap for første gang. Du kan justere dine indstillinger før start.
-
-Hvad vil du gerne lave?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox til macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap downloader den officielle Roblox-app til applikationer, første gang du klikker på Start, og holder den opdateret derefter. Der kræves ingen separat installation.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Den valgte mediefil kunne ikke findes.</value>
@@ -4919,9 +4834,6 @@ Hvad vil du gerne lave?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap-aktiver</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Tilbage til udvidelser</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Åbn kildesiden</value>
   </data>
@@ -5393,21 +5305,6 @@ Hvad vil du gerne lave?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Indlæser de seneste Roblox-meddelelser...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Download server</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Vælg den server, der bruges, når Roblox er installeret eller opdateret.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Implementeringskanalen Roblox er installeret fra. Produktion er standard og er, hvad næsten alle ønsker. Andre kanaler såsom LIVE eller zlive er Roblox test builds og kan være utilgængelige, som dukker op som en 403 eller 404 under download</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Foretrukken kanal</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Lad dette være produktion, medmindre du ved, at den kanal, du skriver, eksisterer</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Indlæser release notes</value>
   </data>
@@ -5539,9 +5436,6 @@ Hvad vil du gerne lave?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag forudindstillede værdier</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Tjek nogle af vores indbyggede brugerdefinerede temaer!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux skrivebordsintegration</value>
@@ -6498,9 +6392,6 @@ Fejl: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Åbn i Extensions</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary kører macOS-versionerne af Roblox og Roblox Studio. Det er nyt og stadig eksperimenterende.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary til Roblox</value>
@@ -10590,5 +10481,26 @@ Aktivér RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>På en underside gemmes sideknapperne væk. Hold musen over pilen ved siden af titlen for at få dem frem igen.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Tilpas</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Du kan ændre alt dette senere i indstillingerne.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Alt er klar</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap er installeret. Roblox bliver downloadet første gang, du starter det.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox bliver også installeret her.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap gemmer sine indstillinger og mods her.</value>
   </data>
 </root>

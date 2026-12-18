@@ -1,11 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Voidstrap.Enums;
-using Voidstrap.Models.SettingTasks;
-using Voidstrap.Models.SettingTasks.Base;
-using Voidstrap.Utility;
-
 namespace Voidstrap.UI.ViewModels.Installer;
 
 public class ModsViewModel : NotifyPropertyChangedViewModel
@@ -13,9 +5,6 @@ public class ModsViewModel : NotifyPropertyChangedViewModel
     private readonly IReadOnlyList<BaseTask> _tasks;
 
     public ModPresetTask OldDeathSoundTask { get; } = new ModPresetTask("OldDeathSound", "content\\sounds\\oof.ogg", "Sounds.OldDeath.ogg");
-
-    public ModPresetTask OldAvatarBackgroundTask { get; } =
-        new ModPresetTask("OldAvatarBackground", "ExtraContent\\places\\Mobile.rbxl", "OldAvatarBackground.rbxl");
 
     public ModPresetTask OldCharacterSoundsTask { get; } =
         new ModPresetTask(
@@ -59,11 +48,13 @@ public class ModsViewModel : NotifyPropertyChangedViewModel
             App.Settings.Prop.CursorType = CursorTypeTask.OriginalState;
         CursorStyles = CursorTypeTask.Selections.Where(static type => type != CursorType.Custom).ToArray();
 
-        _tasks = [CursorTypeTask, OldAvatarBackgroundTask, OldCharacterSoundsTask, OldDeathSoundTask];
+        _tasks = [CursorTypeTask, OldCharacterSoundsTask, OldDeathSoundTask];
     }
 
     public void Apply()
     {
+        const string LOG_IDENT = "InstallerModsViewModel::Apply";
+
         foreach (BaseTask task in _tasks)
         {
             if (task.Changed)
@@ -74,7 +65,7 @@ public class ModsViewModel : NotifyPropertyChangedViewModel
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine("InstallerModsViewModel::Apply", "Could not apply " + task.Name + ": " + ex.Message);
+                    App.Logger.WriteLine(LOG_IDENT, "Could not apply " + task.Name + ": " + ex.Message);
                 }
             }
 

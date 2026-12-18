@@ -725,9 +725,6 @@ Viltu uppfæra útgáfuna þína sem nú er uppsett?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Sérstakar þakkir</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap-forkur.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord þjónn</value>
   </data>
@@ -1002,9 +999,6 @@ Ef þú velur 'Nei' mun þessi viðvörun hunsa og uppsetningin heldur áfram.</
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Æskileg emoji tegund</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Veldu bendillstíl sem hentar þínum leikstíl.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Músarbendill</value>
   </data>
@@ -1019,9 +1013,6 @@ Ef þú velur 'Nei' mun þessi viðvörun hunsa og uppsetningin heldur áfram.</
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Herma eftir gömlum persónuhljóðum</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Komdu aftur með klassíska 'oof' dauðahljóðið.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Notaðu gamalt dauðahljóð</value>
@@ -1128,26 +1119,14 @@ Sum texti gæti ekki verið þýddur á valið tungumál.</value>
     <value>Settu upp</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Frágangur</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Til baka</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Næst</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Þakka þér fyrir að hlaða niður Voidstrap.
-
-Þetta uppsetningarferli verður fljótlegt og einfalt og þú munt geta stillt hvaða stillingar Voidstrapsem er eftir uppsetningu.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Veldu hvar á að setja upp</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox verður einnig sett upp á þessa slóð. Breyttu þessu ef þú vilt setja alla leikina þína upp á sérstakt drif. Annars er mælt með því að halda þessu eins og það er.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Fyrirliggjandi gögn fundust. Stillingar þínar og stillingar verða endurheimtar.</value>
@@ -1160,15 +1139,6 @@ Sum texti gæti ekki verið þýddur á valið tungumál.</value>
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Start Valmynd táknið</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap hefur verið sett upp! 
- 
-Roblox mun setja upp þegar þú ræsir það meðVoidstrap í fyrsta skipti. Fyrir það gætirðu viljað breyta stillingumVoidstrap . 
- 
-Ekki nota "Roblox Player" flýtileiðinaVoidstrap mun ekki keyra með honum. EfVoidstrap birtist ekki þegar ræst er af vefsíðunni, opnaðuRoblox meðVoidstrap einu sinni af skjáborðinu til að laga það. 
- 
-Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Stilltu stillingar Voidstrap</value>
@@ -1360,9 +1330,6 @@ Viltu virkja prófunarham?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Hættir við Roblox uppfærslu.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Rás</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Ræstu Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Viltu virkja prófunarham?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Bakgrunnur og HÍ</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Sérsníddu uppsetningarforritið og aðalappið.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Snjór í bakgrunni</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Bætir fíngerðum snjóáhrifum við bakgrunninn.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Hallahreyfing</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Leyfir bakgrunnshallanum fylgja bendilinn.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Slétt flun</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Hreyfir að fletta í gegnum viðmótið.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Hreinsa leturgerð</value>
@@ -1591,23 +1540,11 @@ Viltu virkja prófunarham?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Notar skarpari textagerð eftir að Voidstrap endurræsir.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Sérsniðinn bakgrunnur</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Notaðu mynd, GIF eða myndband og stilltu hvernig það birtist.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Ógegnsæi halla</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Dökk yfirborð</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Sýna alls staðar</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Fjarlægðu bakgrunn</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Sérsníða</value>
@@ -1615,14 +1552,8 @@ Viltu virkja prófunarham?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Glugga bakgrunnur</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Veldu efnið sem sýnt er á bak við Voidstrap gluggana.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Aðdráttur síðu</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Stilltu stærð stillingarsíður.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: varanleg reikningstakmörkun</value>
@@ -2196,22 +2127,6 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Nýjasta SwiftTunnel útgáfan hefur ekkert staðfest Windows uppsetningarforrit fyrir þessa tölvu</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Veldu hvar á að geyma Voidstrap gögn</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap heldur stillingum sínum og stillingum hér. Forritið helst á núverandi staðsetningu sinni. Roblox er sett upp sérstaklega í forritum.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap er tilbúið.
-
-Roblox verður hlaðið niður þegar þú ræsir það í gegnumVoidstrap í fyrsta skipti. Þú getur breytt stillingunum þínum áður en þú byrjar.
-
-Hvað myndir þú vilja gera?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox fyrir macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap hleður niður opinberu Roblox appinu í forrit í fyrsta skipti sem þú smellir á Ræsa og heldur því uppfærðu eftir það. Engin sérstök uppsetning er nauðsynleg.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Valin miðilsskrá fannst ekki.</value>
@@ -4919,9 +4834,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap eignir</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Aftur í viðbætur</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Opnaðu upprunasíðuna</value>
   </data>
@@ -5393,21 +5305,6 @@ Hvað myndir þú vilja gera?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Hleður nýjustu Roblox tilkynningunum...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Sækja netþjón</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Veldu netþjóninn sem notaður er þegar Roblox er uppsettur eða uppfærður.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Dreifingarrásin Roblox er sett upp frá. Framleiðsla er sjálfgefið og er það sem næstum allir vilja. Aðrar rásir eins og LIVE eða zlive eru Roblox prófunarsmíðar og gætu verið ófáanlegar, sem birtast sem 403 eða 404 við niðurhal</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Valin rás</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Skildu þetta eftir sem framleiðslu nema þú vitir að rásin sem þú ert að slá inn sé til</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Hleður útgáfunótum</value>
   </data>
@@ -5539,9 +5436,6 @@ Hvað myndir þú vilja gera?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag forstillt gildi</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Skoðaðu nokkur af innbyggðu sérsniðnu þemunum okkar!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux skrifborð samþætting</value>
@@ -6498,9 +6392,6 @@ Villa: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Opið í viðbótum</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary keyrir macOS útgáfur af Roblox og Roblox Studio. Það er nýtt og enn tilraunakennt.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary fyrir Roblox</value>
@@ -10591,5 +10482,26 @@ Virkja RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Á undirsíðu eru síðuhnapparnir faldir. Færðu bendilinn yfir örina við hliðina á titlinum til að fá þá aftur.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Sérsníða</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Þú getur breytt þessu öllu síðar í stillingunum.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Þema</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Allt er tilbúið</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap hefur verið sett upp. Roblox verður sótt þegar þú ræsir það í fyrsta sinn.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox er líka sett upp hér.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap geymir stillingar sínar og mods hér.</value>
   </data>
 </root>

@@ -725,9 +725,6 @@ Ungathanda ukuthuthukisa inguqulo yakho efakiwe njengamanje?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Siyabonga ngokukhethekile</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Igatsha le-Corestrap.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Iseva ye-Discord</value>
   </data>
@@ -1002,9 +999,6 @@ Ukukhetha okuthi 'Cha' kuzoziba lesi sexwayiso futhi kuqhubeke nokufaka.</value>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Uhlobo lwe-emoji oluncanyelwayo</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Khetha isitayela sekhesa esifanela indlela yakho yokudlala.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Ikhesa yegundane</value>
   </data>
@@ -1019,9 +1013,6 @@ Ukukhetha okuthi 'Cha' kuzoziba lesi sexwayiso futhi kuqhubeke nokufaka.</value>
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Lingisa imisindo yezinhlamvu ezindala</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Buyisa umsindo wokufa we-'oof' wakudala.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Sebenzisa umsindo wokufa omdala</value>
@@ -1128,26 +1119,14 @@ Omunye umbhalo ungase ungahunyushelwa olimini oluncanyelwayo.</value>
     <value>Faka</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Ukuqedwa</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Emuva</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Olandelayo</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Siyabonga ngokulanda i-Voidstrap.
-
-Le nqubo yokufaka izoshesha futhi ibe lula, futhi uzokwazi ukumisa noma yiziphi izilungiselelo ze-Voidstrap ngemva kokufakwa.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Khetha ukuthi uzofaka kuphi</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>I-Roblox nayo izofakwa kule ndlela. Shintsha lokhu uma ukhetha ukufaka yonke imidlalo yakho kudrayivu ehlukile. Uma kungenjalo, kunconywa ukuthi ugcine lokhu njengoba kunje.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Kutholwe idatha ekhona. Amamodi akho nezilungiselelo kuzobuyiswa.</value>
@@ -1160,13 +1139,6 @@ Le nqubo yokufaka izoshesha futhi ibe lula, futhi uzokwazi ukumisa noma yiziphi 
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Qala isithonjana semenyu</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>I-Voidstrap ifakiwe! I-Roblox izofaka uma uyethula nge-Voidstrap okokuqala ngqa. Ngaphambi kwalokho, ungase ufune ukulungisa izilungiselelo ze-Voidstrap. I-
-
-Ungasebenzisi isinqamuleli esithi "Roblox Player"Voidstrap ngeke isebenze nayo. Uma i-Voidstrap ingaveli ngenkathi yethulwa kuwebhusayithi, vula i-Roblox nge-Voidstrap kanye kudeskithophu ukuze uyilungise.
-
-Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Lungiselela izilungiselelo ze-Voidstrap</value>
@@ -1358,9 +1330,6 @@ Ungathanda ukunika amandla imodi yokuhlola?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Ikhansela ukuthuthukiswa kwe-Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Isiteshi</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Yethula i-Roblox Studio</value>
@@ -1562,26 +1531,8 @@ Ungathanda ukunika amandla imodi yokuhlola?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Ingemuva ne-UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Yenza kube ngokwakho isifaki nohlelo lokusebenza oluyinhloko.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Iqhwa elingemuva</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Yengeza umphumela weqhwa ocashile ngemuva.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Ukunyakaza kwegradient</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Ivumela i-gradient yangemuva ilandele isikhombisi.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Ukuskrola okubushelelezi</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Igqwayiza ukuskrola kuso sonke isixhumi esibonakalayo.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Sula ifonti</value>
@@ -1589,23 +1540,11 @@ Ungathanda ukunika amandla imodi yokuhlola?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Isebenzisa ukunikezwa kombhalo okubukhali ngemva kokuthi i-Voidstrap iqale kabusha.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Ingemuva langokwezifiso</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Sebenzisa isithombe, i-GIF, noma ividiyo futhi ushune ukuthi ivela kanjani.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Ukufiphala kwegradient</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Imbondela emnyama</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Bonisa yonke indawo</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Susa ingemuva</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Enza ngendlela oyifisayo</value>
@@ -1613,14 +1552,8 @@ Ungathanda ukunika amandla imodi yokuhlola?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Ingemuva lewindi</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Khetha izinto eziboniswa ngemuva kwe-Voidstrap windows.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Ukusondeza kwekhasi</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Lungisa usayizi wamakhasi wezilungiselelo.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>I-Roblox VNG: umkhawulo we-akhawunti unomphela</value>
@@ -2194,20 +2127,6 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Ukukhishwa kwakamuva kwe- SwiftTunnel akunaso isifaki se- Windows esiqinisekisiwe sale khompyutha</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Khetha ukuthi uzogcina kuphi idatha ye-Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>I-Voidstrap igcina izilungiselelo zayo namamodi lapha. Uhlelo lokusebenza luhlala endaweni yalo yamanje. I-Roblox ifakwe ngokuhlukile kokuthi Izinhlelo zokusebenza.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>I-Voidstrap isilungile. I-Roblox izolandwa uma uyethula nge-Voidstrap okokuqala ngqa. Ungalungisa izilungiselelo zakho ngaphambi kokuyiqalisa.
-
-Yini ongathanda ukuyenza?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>I-Roblox ye- macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>I-Voidstrap ilanda uhlelo lokusebenza olusemthethweni lwe-Roblox kokuthi Izicelo lapho uchofoza okokuqala u-Launch, futhi ilugcine lunolwazi lwakamuva ngemva kwalokho. Akukho ukufakwa okuhlukile okudingekayo.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Ifayela lemidiya elikhethiwe alitholakalanga.</value>
@@ -4915,9 +4834,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Izimpahla ze-Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Buyela ezandisweni</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Vula ikhasi lomthombo</value>
   </data>
@@ -5389,21 +5305,6 @@ Yini ongathanda ukuyenza?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Ilayisha izimemezelo zakamuva ze-Roblox...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Landa iseva</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Khetha iseva esetshenziswa lapho i-Roblox ifakiwe noma ibuyekezwa.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Isiteshi sokuphakelwa i-Roblox sifakwe sisuka. Ukukhiqiza kuyikhona okuzenzakalelayo futhi yilokho cishe wonke umuntu akufunayo. Ezinye iziteshi ezifana ne-LIVE noma i-zlive zingamakhi wokuhlola we-Roblox futhi angase angatholakali, okubonisa njenge-403 noma 404 ngenkathi ulanda.</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Isiteshi esincanyelwayo</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Shiya lokhu njengoMkhiqizo ngaphandle uma wazi ukuthi isiteshi osibhalayo sikhona</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Ilayisha amanothi okukhululwa</value>
   </data>
@@ -5535,9 +5436,6 @@ Yini ongathanda ukuyenza?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag Amanani Asethiwe</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Bheka ezinye zezindikimba zethu ezakhelwe ngokwezifiso!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Ukuhlanganiswa kwedeskithophu ye-Linux</value>
@@ -6492,9 +6390,6 @@ Iphutha: {0}</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Vula Kuzandiso</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>I-Rosemary isebenzisa izinguqulo ze- macOS ze-Roblox ne-Roblox Studio. Yintsha futhi isahlolwa.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>I-Rosemary ye-Roblox</value>
@@ -10584,5 +10479,26 @@ Vula i-RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Ekhasini elingaphansi izinkinobho zamakhasi ziyafihlwa. Beka igundane phezu komcibisholo oseduze nesihloko ukuze zibuye.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Yenza ngokwakho</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Ungashintsha konke lokhu kamuva kuzilungiselelo.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Itimu</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Konke sekulungile</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>I-Voidstrap ifakiwe. I-Roblox izolandwa okokuqala uma uyiqala.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>I-Roblox nayo ifakwa lapha.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>I-Voidstrap igcina izilungiselelo zayo nama-mod lapha.</value>
   </data>
 </root>

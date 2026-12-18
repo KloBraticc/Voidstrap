@@ -725,9 +725,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>ልዩ ምስጋና</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>የCorestrap ፎርክ።</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord አገልጋይ</value>
   </data>
@@ -1002,9 +999,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>ተመራጭ የኢሞጂ አይነት</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>የእርስዎን playstyle የሚስማማ የጠቋሚ ዘይቤ ይምረጡ።</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>የመዳፊት ጠቋሚ</value>
   </data>
@@ -1019,9 +1013,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>የድሮ ገፀ ባህሪ ድምፆችን አስመስለው</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>የሚታወቀው የ'oof' ሞት ድምጽ ይመልሱ።</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>የድሮውን የሞት ድምጽ ተጠቀም</value>
@@ -1128,26 +1119,14 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ጫን</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>ማጠናቀቅ</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>ተመለስ</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>ቀጥሎ</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Voidstrapስላወረዱ እናመሰግናለን።
-
-ይህ የመጫን ሂደት ፈጣን እና ቀላል ይሆናል፣ እና ከተጫነ በኋላ ማንኛውንም የ Voidstrapቅንብሮችን ማዋቀር ይችላሉ።</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>የት እንደሚጫኑ ይምረጡ</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox ወደዚህ መንገድም ይጫናል። ሁሉንም ጨዋታዎችዎን ወደ ሌላ ድራይቭ መጫን ከመረጡ ይህንን ይቀይሩት። ያለበለዚያ ይህንን እንዳለ እንዲያቆዩት ይመከራል።</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>ነባር ውሂብ ተገኝቷል። የእርስዎ ሞጁሎች እና ቅንብሮች ወደነበሩበት ይመለሳሉ።</value>
@@ -1160,15 +1139,6 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>የጀምር ምናሌ አዶ</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap ተጭኗል! 
- 
-Roblox በVoidstrap ለመጀመሪያ ጊዜ ሲያስጀምሩ ይጭናል። ከዚያ በፊት የVoidstrap ቅንብሮችን ማስተካከል ይፈልጉ ይሆናል። 
- 
-የ"Roblox ተጫዋች" አቋራጭVoidstrap አይጠቀሙበትም።Voidstrap ከድር ጣቢያው ሲጀመር የማይታይ ከሆነ ለማስተካከልRoblox በVoidstrap አንዴ ከዴስክቶፕ ላይ ይክፈቱት። 
- 
-ምን ማድረግ ይፈልጋሉ?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>የ Voidstrapቅንብሮችን ያዋቅሩ</value>
@@ -1360,9 +1330,6 @@ Roblox በVoidstrap ለመጀመሪያ ጊዜ ሲያስጀምሩ ይጭናል።
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>የ Roblox ማሻሻልን በመሰረዝ ላይ።</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>ቻናል</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Roblox Studioን ያስጀምሩ</value>
@@ -1564,26 +1531,8 @@ Roblox በVoidstrap ለመጀመሪያ ጊዜ ሲያስጀምሩ ይጭናል።
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>ዳራ እና ዩአይ</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>ጫኚውን እና ዋናውን መተግበሪያ ያብጁ።</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>የበስተጀርባ በረዶ</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>ከበስተጀርባ ስውር የበረዶ ተጽእኖን ይጨምራል።</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>ቀስ በቀስ እንቅስቃሴ</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>የበስተጀርባ ቅልመት ጠቋሚውን እንዲከተል ያድርጉ።</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>ለስላሳ ማሸብለል</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>በይነገጹ በሙሉ የሚሽከረከሩ አኒሜትሮች።</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>ቅርጸ-ቁምፊን አጽዳ</value>
@@ -1591,23 +1540,11 @@ Roblox በVoidstrap ለመጀመሪያ ጊዜ ሲያስጀምሩ ይጭናል።
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Voidstrap ድጋሚ ከጀመረ በኋላ ጥርት ያለ የጽሁፍ አቀራረብን ይጠቀማል።</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>ብጁ ዳራ</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>ምስል፣ ጂአይኤፍ ወይም ቪዲዮ ተጠቀም እና እንዴት እንደሚታይ አስተካክል።</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>ቀስ በቀስ ግልጽነት</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>ጨለማ ተደራቢ</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>በሁሉም ቦታ አሳይ</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>ዳራ አስወግድ</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>አብጅ</value>
@@ -1615,14 +1552,8 @@ Roblox በVoidstrap ለመጀመሪያ ጊዜ ሲያስጀምሩ ይጭናል።
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>የመስኮት ዳራ</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>ከ Voidstrap መስኮቶች በስተጀርባ የሚታየውን ቁሳቁስ ይምረጡ።</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>ገጽ ማጉላት</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>የቅንብሮች ገጾችን መጠን ያስተካክሉ።</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: ቋሚ የመለያ ገደብ</value>
@@ -2196,22 +2127,6 @@ Roblox በVoidstrap ለመጀመሪያ ጊዜ ሲያስጀምሩ ይጭናል።
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>የቅርብ ጊዜው የ SwiftTunnel ልቀት ለዚህ ኮምፒውተር ምንም የተረጋገጠ Windows ጫኝ የለውም</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>የ Voidstrap ውሂብ የት እንደሚከማች ይምረጡ</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap ቅንብሮቹን እና ሞዲሶቹን እዚህ ያቆያል። አፕሊኬሽኑ አሁን ባለበት ቦታ ይቆያል። Roblox በመተግበሪያዎች ውስጥ በተናጠል ተጭኗል።</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap ዝግጁ ነው።
-
-Roblox ለመጀመሪያ ጊዜ በVoidstrap በኩል ሲያስጀምሩት ይወርዳል። ከመጀመርዎ በፊት ቅንብሮችዎን ማስተካከል ይችላሉ።
-
-ምን ማድረግ ይፈልጋሉ?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox ለ macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap ይፋዊውን Roblox መተግበሪያ ለመጀመሪያ ጊዜ አስጀምርን ሲጫኑ ወደ አፕሊኬሽኖች ያወርዳል እና ከዚያ በኋላ ወቅታዊ ያደርገዋል። የተለየ መጫን አያስፈልግም.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>የተመረጠው የሚዲያ ፋይል ሊገኝ አልቻለም።</value>
@@ -4919,9 +4834,6 @@ Roblox ለመጀመሪያ ጊዜ በVoidstrap በኩል ሲያስጀምሩት �
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap ንብረቶች</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>ወደ ቅጥያዎች ተመለስ</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>የምንጭ ገጹን ይክፈቱ</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox ለመጀመሪያ ጊዜ በVoidstrap በኩል ሲያስጀምሩት �
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>የቅርብ ጊዜውን የ Roblox ማስታወቂያዎችን በመጫን ላይ...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>አውርድ አገልጋይ</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Roblox ሲጫን ወይም ሲዘመን ጥቅም ላይ የዋለውን አገልጋይ ይምረጡ።</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>የማሰማራት ቻናል Roblox ተጭኗል ከ. ማምረት ነባሪ ነው እና ሁሉም ሰው ማለት ይቻላል የሚፈልገው ነው። እንደ LIVE ወይም zlive ያሉ ሌሎች ቻናሎች የ Roblox የሙከራ ግንባታዎች ናቸው እና ላይገኙ ይችላሉ፣ ይህም በማውረድ ጊዜ እንደ 403 ወይም 404 ይታያል</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>ተመራጭ ሰርጥ</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>የምትተይቡት ቻናል እንዳለ እስካላወቁ ድረስ ይህንን እንደ ፕሮዳክሽን ይተዉት።</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>የመልቀቂያ ማስታወሻዎችን በመጫን ላይ</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox ለመጀመሪያ ጊዜ በVoidstrap በኩል ሲያስጀምሩት �
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag ቅድመ-ቅምጥ ዋጋዎች</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>አንዳንድ አብሮ የተሰሩ ብጁ ገጽታዎችን ይመልከቱ!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>የLinux ዴስክቶፕ ውህደት</value>
@@ -6498,9 +6392,6 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>በቅጥያዎች ውስጥ ክፈት</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary የ macOS የ Roblox እና Roblox Studioስሪቶችን ይሰራል። አዲስ እና አሁንም የሙከራ ነው.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary ለ Roblox</value>
@@ -10590,5 +10481,26 @@ RiShade ይንቃ?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>በንዑስ ገጽ ላይ የገጽ አዝራሮቹ ይደበቃሉ። እንዲመለሱ ከርዕሱ አጠገብ ያለውን ቀስት ላይ ያንዣብቡ።</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>ያብጁ</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>ይህን ሁሉ በኋላ በቅንብሮች ውስጥ መቀየር ይችላሉ።</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>ጭብጥ</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>ሁሉም ዝግጁ ነው</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap ተጭኗል። Roblox ለመጀመሪያ ጊዜ ሲያስጀምሩት ይወርዳል።</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox እዚህም ይጫናል።</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap ቅንብሮቹን እና ሞዶቹን እዚህ ያስቀምጣል።</value>
   </data>
 </root>

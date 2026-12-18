@@ -1,0 +1,55 @@
+<ui:UiPage x:Class="Voidstrap.UI.Elements.Installer.Pages.PersonalizePage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:platform="clr-namespace:Voidstrap.UI" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Title="{resources:Loc Installer_Personalize_Title}" Scrollable="True">
+  <StackPanel Margin="0,0,4,16">
+    <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Installer_Personalize_Description}" TextWrapping="Wrap" />
+    <StackPanel x:Name="ThemePanel">
+      <controls:OptionControl Header="{resources:Loc Installer_Personalize_Theme}">
+        <ComboBox Width="220" Height="34" Padding="10,5" VerticalContentAlignment="Center" ItemsSource="{Binding BindableThemes}" SelectedItem="{Binding Theme, Mode=TwoWay}">
+          <ComboBox.Resources>
+            <platform:ThemeSwatchConverter x:Key="ThemeSwatchConverter" />
+          </ComboBox.Resources>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal">
+                <Image Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality">
+                  <Image.Source>
+                    <MultiBinding Converter="{StaticResource ThemeSwatchConverter}">
+                      <Binding />
+                      <Binding Path="Revision" Source="{x:Static platform:ThemeSwatchSource.Instance}" />
+                    </MultiBinding>
+                  </Image.Source>
+                </Image>
+                <TextBlock VerticalAlignment="Center" Text="{Binding Converter={StaticResource EnumNameConverter}}" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ComboBox>
+      </controls:OptionControl>
+      <Border Margin="0,4,0,0" Padding="16,13,16,14" CornerRadius="{DynamicResource ControlCornerRadius}" BorderThickness="1" BorderBrush="{DynamicResource ControlElevationBorderBrush}" Visibility="{Binding CustomThemeEditorVisibility}">
+        <Border.Background>
+          <SolidColorBrush Color="{DynamicResource ControlFillColorDefault}" />
+        </Border.Background>
+        <controls:CustomThemePanel />
+      </Border>
+    </StackPanel>
+    <StackPanel x:Name="ModsPanel">
+      <controls:OptionControl Margin="0,-4,0,0" Header="{resources:Loc Menu_Mods_Presets_MouseCursor_Title}">
+        <ComboBox Width="220" Height="34" Padding="10,5" VerticalContentAlignment="Center" ItemsSource="{Binding CursorStyles, Mode=OneTime}" SelectedItem="{Binding SelectedCursorType, Mode=TwoWay}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal">
+                <Image Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding Path=., Converter={StaticResource CursorPreviewConverter}}" />
+                <TextBlock VerticalAlignment="Center" Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ComboBox>
+      </controls:OptionControl>
+      <controls:OptionControl Margin="0,-4,0,0" Header="{resources:Loc Menu_Mods_Presets_OldCharacterSounds_Title}">
+        <ui:ToggleSwitch IsChecked="{Binding OldCharacterSoundsTask.NewState, Mode=TwoWay}" />
+      </controls:OptionControl>
+      <controls:OptionControl Margin="0,-4,0,0" Header="{resources:Loc Menu_Mods_Presets_OldDeathSound_Title}">
+        <ui:ToggleSwitch IsChecked="{Binding OldDeathSoundTask.NewState, Mode=TwoWay}" />
+      </controls:OptionControl>
+    </StackPanel>
+  </StackPanel>
+</ui:UiPage>

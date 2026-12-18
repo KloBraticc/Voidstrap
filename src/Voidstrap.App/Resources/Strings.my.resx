@@ -725,9 +725,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>အထူးကျေးဇူးတင်ပါသည်။</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Corestrap ခက်ရင်း။</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Discord ဆာဗာ</value>
   </data>
@@ -1002,9 +999,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>နှစ်သက်သော အီမိုဂျီအမျိုးအစား</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>သင့်ကစားဟန်နှင့် ကိုက်ညီသော ကာဆာပုံစံကို ရွေးချယ်ပါ။</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>မောက်စ်ညွှန်း</value>
   </data>
@@ -1019,9 +1013,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>ဇာတ်ကောင်ဟောင်း အသံများကို အတုယူပါ။</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>ဂန္ထဝင် 'oof' သေခြင်းအသံကို ပြန်ယူပါ။</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>သေခြင်းတရားဟောင်းကို သုံးပါ။</value>
@@ -1128,26 +1119,14 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
     <value>တပ်ဆင်ပါ။</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>ပြီးစီးခြင်း။</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>ကျော</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>နောက်တစ်ခု</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Voidstrapကိုဒေါင်းလုဒ်လုပ်သည့်အတွက် ကျေးဇူးတင်ပါသည်။
-
-ဤတပ်ဆင်မှုလုပ်ငန်းစဉ်သည် မြန်ဆန်ပြီး ရိုးရှင်းမည်ဖြစ်ပြီး တပ်ဆင်ပြီးနောက် Voidstrap၏ ဆက်တင်များကို သင် configure ပြုလုပ်နိုင်မည်ဖြစ်သည်။</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>တပ်ဆင်ရမည့်နေရာကို ရွေးပါ။</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox ကိုလည်း ဤလမ်းကြောင်းတွင် ထည့်သွင်းပါမည်။ သင့်ဂိမ်းအားလုံးကို သီးခြား drive တစ်ခုတွင် ထည့်သွင်းလိုပါက ၎င်းကို ပြောင်းလဲပါ။ မဟုတ်ပါက ၎င်းကို ဤအတိုင်းသိမ်းဆည်းထားရန် အကြံပြုထားသည်။</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>လက်ရှိ ဒေတာကို တွေ့ရှိခဲ့သည်။ သင့်မွမ်းမံမှုများနှင့် ဆက်တင်များကို ပြန်လည်ရယူပါမည်။</value>
@@ -1160,15 +1139,6 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Start Menu သင်္ကေတ</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap ကို ထည့်သွင်းပြီးပါပြီ။ 
- 
-Roblox သည် ၎င်းကိုVoidstrap ဖြင့် ပထမဆုံးအကြိမ် စတင်သောအခါ ထည့်သွင်းပါမည်။ ယင်းမတိုင်မီတွင် သင်သည်Voidstrap ၏ဆက်တင်များကို ချိန်ညှိလိုပေမည်။ 
- 
-"Roblox Player" ဖြတ်လမ်းကို မသုံးပါနှင့်Voidstrap သည် ၎င်းနှင့်အတူ လုပ်ဆောင်မည်မဟုတ်ပါ။ အကယ်၍Voidstrap သည် ဝဘ်ဆိုက်မှ စတင်သောအခါတွင် မပေါ်ပါက၊ ၎င်းကို ပြင်ဆင်ရန် desktop မှVoidstrap ဖြင့်Roblox ကို တစ်ကြိမ်ဖွင့်ပါ။ 
- 
-မင်းဘာလုပ်ချင်လဲ။</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Voidstrap၏ ဆက်တင်များကို ပြင်ဆင်ပါ။</value>
@@ -1360,9 +1330,6 @@ Roblox သည် ၎င်းကိုVoidstrap ဖြင့် ပထမဆု�
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Roblox အဆင့်မြှင့်တင်မှုကို ပယ်ဖျက်နေသည်။</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>လက်ပံတန်း</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Roblox Studioကိုဖွင့်ပါ။</value>
@@ -1564,26 +1531,8 @@ Roblox သည် ၎င်းကိုVoidstrap ဖြင့် ပထမဆု�
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>နောက်ခံနှင့် UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>ထည့်သွင်းသူနှင့် ပင်မအက်ပ်ကို စိတ်ကြိုက်ပြင်ဆင်ပါ။</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>နောက်ခံနှင်း</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>နောက်ခံတွင် သိမ်မွေ့သော နှင်းသက်ရောက်မှုကို ပေါင်းထည့်သည်။</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Gradient လှုပ်ရှားမှု</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>နောက်ခံအရောင်ဖျော့ဖျော့ကို ညွှန်ပြချက်နောက်ကို လိုက်ခွင့်ပြုပါ။</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>ချောမွေ့စွာ ရွေ့လျားခြင်း။</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>အင်တာဖေ့စ်တစ်လျှောက် လှုပ်ရှားနေသော လှုပ်ရှားရုပ်ပုံများ။</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>ဖောင့်ကိုရှင်းလင်းပါ။</value>
@@ -1591,23 +1540,11 @@ Roblox သည် ၎င်းကိုVoidstrap ဖြင့် ပထမဆု�
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Voidstrap ပြန်လည်စတင်ပြီးနောက် ပိုမိုပြတ်သားသော စာသားပြန်ဆိုခြင်းကို အသုံးပြုသည်။</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>စိတ်ကြိုက်နောက်ခံ</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>ရုပ်ပုံ၊ GIF သို့မဟုတ် ဗီဒီယိုကို အသုံးပြုပြီး ပေါ်လာပုံကို ချိန်ညှိပါ။</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>အရောင်ပြောင်း ပွင့်လင်းမှု</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>အမှောင်ထပ်ပေးသည်။</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>နေရာတိုင်းတွင်ပြသပါ။</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>နောက်ခံကို ဖယ်ရှားပါ။</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>စိတ်ကြိုက်လုပ်ပါ။</value>
@@ -1615,14 +1552,8 @@ Roblox သည် ၎င်းကိုVoidstrap ဖြင့် ပထမဆု�
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>ပြတင်းပေါက် နောက်ခံပုံ</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Voidstrap ဝင်းဒိုးများနောက်တွင် ပြထားသည့် ပစ္စည်းကို ရွေးပါ။</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>စာမျက်နှာချဲ</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>ဆက်တင်စာမျက်နှာများ၏ အရွယ်အစားကို ချိန်ညှိပါ။</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: အမြဲတမ်းအကောင့်ကန့်သတ်ချက်</value>
@@ -2196,22 +2127,6 @@ Roblox သည် ၎င်းကိုVoidstrap ဖြင့် ပထမဆု�
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>နောက်ဆုံးထွက် SwiftTunnel ထုတ်ဝေမှုတွင် ဤကွန်ပျူတာအတွက် အတည်ပြုထားသော Windows ထည့်သွင်းမှု မရှိပါ။</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Voidstrap ဒေတာ သိမ်းဆည်းမည့်နေရာကို ရွေးချယ်ပါ။</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap သည် ၎င်း၏ဆက်တင်များနှင့် မွမ်းမံမှုများကို ဤနေရာတွင် သိမ်းဆည်းထားသည်။ အပလီကေးရှင်းသည် ၎င်း၏လက်ရှိတည်နေရာတွင် ရှိနေသည်။ Roblox ကို Applications များတွင် သီးခြားထည့်သွင်းထားသည်။</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap အဆင်သင့်ဖြစ်ပါပြီ။
-
-Roblox သည် ၎င်းကိုVoidstrap မှတစ်ဆင့် ပထမဆုံးအကြိမ် စတင်သောအခါတွင် ဒေါင်းလုဒ်လုပ်ပါမည်။ မစတင်မီ သင့်ဆက်တင်များကို ချိန်ညှိနိုင်သည်။
-
-မင်းဘာလုပ်ချင်လဲ။</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>macOSအတွက်Roblox</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap သည် သင် Launch ကို နှိပ်လိုက်သည်နှင့် ပထမဆုံးသော တရားဝင် Roblox အက်ပ်ကို အပလီကေးရှင်းများထဲသို့ ဒေါင်းလုဒ်လုပ်ကာ ၎င်းကို အပ်ဒိတ်လုပ်ပြီးနောက် ဆက်လက်ထားရှိပါ။ သီးခြားတပ်ဆင်ရန်မလိုအပ်ပါ။</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>ရွေးချယ်ထားသော မီဒီယာဖိုင်ကို ရှာမတွေ့ပါ။</value>
@@ -4919,9 +4834,6 @@ Roblox သည် ၎င်းကိုVoidstrap မှတစ်ဆင့် ပ�
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Voidstrap ပိုင်ဆိုင်မှုများ</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>extensions သို့ ပြန်သွားရန်</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>အရင်းအမြစ်စာမျက်နှာကိုဖွင့်ပါ။</value>
   </data>
@@ -5393,21 +5305,6 @@ Roblox သည် ၎င်းကိုVoidstrap မှတစ်ဆင့် ပ�
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>နောက်ဆုံးထွက် Roblox ကြေငြာချက်များကို တင်နေသည်...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Server ကိုဒေါင်းလုဒ်လုပ်ပါ။</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Roblox ကို ထည့်သွင်းသည့်အခါ သို့မဟုတ် အပ်ဒိတ်လုပ်သည့်အခါ အသုံးပြုသည့် ဆာဗာကို ရွေးချယ်ပါ။</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>ဖြန့်ကျက်မှုချန်နယ် Roblox ကို ထည့်သွင်းထားသည်။ ထုတ်လုပ်မှုသည် မူရင်းဖြစ်ပြီး လူတိုင်းနီးပါးလိုချင်သည့်အရာဖြစ်သည်။ LIVE သို့မဟုတ် zlive ကဲ့သို့သော အခြားချန်နယ်များသည် Roblox စမ်းသပ်တည်ဆောက်မှုများဖြစ်ပြီး ဒေါင်းလုဒ်လုပ်နေစဉ် 403 သို့မဟုတ် 404 အဖြစ်ပြသထားသည့် မရနိုင်ပါ။</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>ဦးစားပေးချန်နယ်</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>သင်ရိုက်နေသည့်ချန်နယ်ရှိနေကြောင်း သင်မသိပါက ၎င်းကို ထုတ်လုပ်ရေးအဖြစ် ထားလိုက်ပါ။</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>ထုတ်ဝေမှုမှတ်စုများကို ဖွင့်နေသည်။</value>
   </data>
@@ -5539,9 +5436,6 @@ Roblox သည် ၎င်းကိုVoidstrap မှတစ်ဆင့် ပ�
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag ကြိုတင်သတ်မှတ်တန်ဖိုးများ</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>ကျွန်ုပ်တို့၏ စိတ်ကြိုက် အပြင်အဆင်အချို့ကို ကြည့်ရှုပါ။</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Linux ဒက်စ်တော့ ပေါင်းစပ်မှု</value>
@@ -6498,9 +6392,6 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>တိုးချဲ့မှုများတွင် ဖွင့်ပါ။</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary သည် Roblox နှင့် Roblox Studio၏ macOS ဗားရှင်းများကို လုပ်ဆောင်သည်။ ၎င်းသည် အသစ်ဖြစ်ပြီး စမ်းသပ်ဆဲဖြစ်သည်။</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Robloxအတွက်Rosemary</value>
@@ -10590,5 +10481,26 @@ RiShade ကို ဖွင့်မလား?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>စာမျက်နှာခွဲတွင် စာမျက်နှာခလုတ်များ ဝှက်ထားသည်။ ပြန်ပေါ်စေရန် ခေါင်းစဉ်ဘေးရှိ မြှားပေါ်တွင် မောက်စ်တင်ပါ။</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>စိတ်ကြိုက်ပြင်ဆင်ရန်</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>ဤအရာအားလုံးကို နောက်မှ ဆက်တင်များတွင် ပြောင်းလဲနိုင်ပါသည်။</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>အပြင်အဆင်</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>အားလုံး အဆင်သင့်ဖြစ်ပါပြီ</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap ကို ထည့်သွင်းပြီးပါပြီ။ Roblox ကို ပထမဆုံးအကြိမ် ဖွင့်သည့်အခါ ဒေါင်းလုဒ်လုပ်ပါမည်။</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox ကိုလည်း ဤနေရာတွင် ထည့်သွင်းပါသည်။</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap သည် ၎င်း၏ ဆက်တင်များနှင့် mod များကို ဤနေရာတွင် သိမ်းဆည်းထားပါသည်။</value>
   </data>
 </root>

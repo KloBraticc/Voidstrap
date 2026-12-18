@@ -725,9 +725,6 @@ Je, ungependa kuboresha toleo lako lililosakinishwa kwa sasa?</value>
   <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
     <value>Shukrani za pekee</value>
   </data>
-  <data name="Menu.About.Description" xml:space="preserve">
-    <value>Tawi la Corestrap.</value>
-  </data>
   <data name="Menu.About.DiscordServer" xml:space="preserve">
     <value>Seva ya Discord</value>
   </data>
@@ -1002,9 +999,6 @@ Kuchagua 'Hapana' kutapuuza onyo hili na kuendelea na usakinishaji.</value>
   <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
     <value>Aina ya emoji inayopendelewa</value>
   </data>
-  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
-    <value>Chagua mtindo wa mshale unaofaa mtindo wako wa kucheza.</value>
-  </data>
   <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
     <value>Mshale wa panya</value>
   </data>
@@ -1019,9 +1013,6 @@ Kuchagua 'Hapana' kutapuuza onyo hili na kuendelea na usakinishaji.</value>
   </data>
   <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
     <value>Iga sauti za wahusika wa zamani</value>
-  </data>
-  <data name="Menu.Mods.Presets.OldDeathSound.Description" xml:space="preserve">
-    <value>Rudisha sauti ya kifo cha 'oof'.</value>
   </data>
   <data name="Menu.Mods.Presets.OldDeathSound.Title" xml:space="preserve">
     <value>Tumia sauti ya kifo cha zamani</value>
@@ -1128,26 +1119,14 @@ Baadhi ya maandishi yanaweza yasitafsiriwe kwa lugha inayopendekezwa.</value>
     <value>Sakinisha</value>
     <comment>Refers to "Install" as a verb</comment>
   </data>
-  <data name="Installer.Completion.Title" xml:space="preserve">
-    <value>Kukamilika</value>
-  </data>
   <data name="Common.Navigation.Back" xml:space="preserve">
     <value>Nyuma</value>
   </data>
   <data name="Common.Navigation.Next" xml:space="preserve">
     <value>Inayofuata</value>
   </data>
-  <data name="Installer.Welcome.MainText" xml:space="preserve">
-    <value>Asante kwa kupakua Voidstrap.
-
-Mchakato huu wa usakinishaji utakuwa wa haraka na rahisi, na utaweza kusanidi mipangilio yoyote ya Voidstrap baada ya usakinishaji.</value>
-    <comment>{0} and {1} are URLs</comment>
-  </data>
   <data name="Installer.Install.Location.Title" xml:space="preserve">
     <value>Chagua mahali pa kusakinisha</value>
-  </data>
-  <data name="Installer.Install.Location.Text" xml:space="preserve">
-    <value>Roblox pia itasakinishwa kwa njia hii. Badilisha hii ikiwa ungependa kusakinisha michezo yako yote kwenye hifadhi tofauti. Vinginevyo, inashauriwa kuweka hii kama ilivyo.</value>
   </data>
   <data name="Installer.Install.Location.DataFound" xml:space="preserve">
     <value>Data iliyopo imepatikana. Mipangilio na mods zako zitarejeshwa.</value>
@@ -1160,15 +1139,6 @@ Mchakato huu wa usakinishaji utakuwa wa haraka na rahisi, na utaweza kusanidi mi
   </data>
   <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
     <value>Anzisha ikoni ya Menyu</value>
-  </data>
-  <data name="Installer.Completion.Text" xml:space="preserve">
-    <value>Voidstrap imesakinishwa!
-
-Roblox itasakinisha utakapoizindua ukitumia Voidstrap kwa mara ya kwanza. Kabla ya hapo, unaweza kutaka kurekebisha mipangilio ya Voidstrap.
-
-Usitumie njia ya mkato ya "Roblox Player"Voidstrap haitafanya kazi nayo. Ikiwa Voidstrap haionekani wakati wa kuzindua kutoka kwa tovuti, fungua Roblox ukitumia Voidstrap mara moja kutoka kwenye eneo-kazi ili kuirekebisha.
-
-Je, ungependa kufanya nini?</value>
   </data>
   <data name="Installer.Completion.Settings.Title" xml:space="preserve">
     <value>Sanidi mipangilio ya Voidstrap</value>
@@ -1360,9 +1330,6 @@ Je, ungependa kuwezesha hali ya jaribio?</value>
   </data>
   <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
     <value>Inaghairi uboreshaji wa Roblox.</value>
-  </data>
-  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
-    <value>Kituo</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>Zindua Roblox Studio</value>
@@ -1564,26 +1531,8 @@ Je, ungependa kuwezesha hali ya jaribio?</value>
   <data name="Installer.Appearance.BackgroundUI.Title" xml:space="preserve">
     <value>Mandharinyuma na UI</value>
   </data>
-  <data name="Installer.Appearance.BackgroundUI.Description" xml:space="preserve">
-    <value>Binafsisha kisakinishi na programu kuu.</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Title" xml:space="preserve">
-    <value>Theluji ya asili</value>
-  </data>
-  <data name="Installer.Appearance.Snow.Description" xml:space="preserve">
-    <value>Huongeza athari ndogo ya theluji kwenye usuli.</value>
-  </data>
   <data name="Installer.Appearance.GradientMovement.Title" xml:space="preserve">
     <value>Mwendo wa gradient</value>
-  </data>
-  <data name="Installer.Appearance.GradientMovement.Description" xml:space="preserve">
-    <value>Huruhusu upinde rangi wa usuli kufuata kielekezi.</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Title" xml:space="preserve">
-    <value>Usogezaji laini</value>
-  </data>
-  <data name="Installer.Appearance.SmoothScrolling.Description" xml:space="preserve">
-    <value>Huhuisha usogezaji katika kiolesura chote.</value>
   </data>
   <data name="Installer.Appearance.ClearFont.Title" xml:space="preserve">
     <value>Futa fonti</value>
@@ -1591,23 +1540,11 @@ Je, ungependa kuwezesha hali ya jaribio?</value>
   <data name="Installer.Appearance.ClearFont.Description" xml:space="preserve">
     <value>Hutumia uonyeshaji wa maandishi makali zaidi baada ya Voidstrap kuwasha tena.</value>
   </data>
-  <data name="Installer.Appearance.Background.Title" xml:space="preserve">
-    <value>Mandharinyuma maalum</value>
-  </data>
-  <data name="Installer.Appearance.Background.Description" xml:space="preserve">
-    <value>Tumia picha, GIF au video na urekebishe jinsi inavyoonekana.</value>
-  </data>
   <data name="Installer.Appearance.GradientOpacity" xml:space="preserve">
     <value>Uwazi wa gradient</value>
   </data>
   <data name="Installer.Appearance.DarkOverlay" xml:space="preserve">
     <value>Uwekeleaji wa giza</value>
-  </data>
-  <data name="Installer.Appearance.DisplayEverywhere" xml:space="preserve">
-    <value>Onyesha kila mahali</value>
-  </data>
-  <data name="Installer.Appearance.RemoveBackground" xml:space="preserve">
-    <value>Ondoa usuli</value>
   </data>
   <data name="Installer.Appearance.Theme.Customize" xml:space="preserve">
     <value>Binafsisha</value>
@@ -1615,14 +1552,8 @@ Je, ungependa kuwezesha hali ya jaribio?</value>
   <data name="Installer.Appearance.Backdrop.Title" xml:space="preserve">
     <value>Mandhari ya dirisha</value>
   </data>
-  <data name="Installer.Appearance.Backdrop.Description" xml:space="preserve">
-    <value>Chagua nyenzo iliyoonyeshwa nyuma ya madirisha ya Voidstrap.</value>
-  </data>
   <data name="Installer.Appearance.PageZoom.Title" xml:space="preserve">
     <value>Kuza ukurasa</value>
-  </data>
-  <data name="Installer.Appearance.PageZoom.Description" xml:space="preserve">
-    <value>Rekebisha saizi ya kurasa za mipangilio.</value>
   </data>
   <data name="Vng.WarningTitle" xml:space="preserve">
     <value>Roblox VNG: kizuizi cha kudumu cha akaunti</value>
@@ -2196,22 +2127,6 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="SwiftTunnel.NoInstaller" xml:space="preserve"><value>Toleo la hivi punde la SwiftTunnel halina kisakinishi cha Windows kilichothibitishwa cha kompyuta hii</value></data>
   <data name="Installer.MacOS.DataLocation.Title" xml:space="preserve">
     <value>Chagua mahali pa kuhifadhi data ya Voidstrap</value>
-  </data>
-  <data name="Installer.MacOS.DataLocation.Text" xml:space="preserve">
-    <value>Voidstrap huweka mipangilio na mods zake hapa. Programu inakaa katika eneo lake la sasa. Roblox imesakinishwa tofauti katika Programu.</value>
-  </data>
-  <data name="Installer.MacOS.Completion.Text" xml:space="preserve">
-    <value>Voidstrap iko tayari.
-
-Roblox itapakuliwa utakapoizindua kupitia Voidstrap kwa mara ya kwanza. Unaweza kurekebisha mipangilio yako kabla ya kuzindua.
-
-Je, ungependa kufanya nini?</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Title" xml:space="preserve">
-    <value>Roblox ya macOS</value>
-  </data>
-  <data name="Installer.MacOS.Roblox.Text" xml:space="preserve">
-    <value>Voidstrap inapakua programu rasmi ya Roblox kwenye Programu mara ya kwanza unapobofya Uzinduzi, na kuisasisha baada ya hapo. Hakuna ufungaji tofauti unahitajika.</value>
   </data>
   <data name="HomepageMedia.Preview.FileMissing" xml:space="preserve">
     <value>Faili ya midia iliyochaguliwa haikupatikana.</value>
@@ -4919,9 +4834,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Pages.VoidstrapAssets" xml:space="preserve">
     <value>Mali ya Voidstrap</value>
   </data>
-  <data name="Ui.Pages.BackToExtensions" xml:space="preserve">
-    <value>Rudi kwa viendelezi</value>
-  </data>
   <data name="Ui.Pages.OpenTheSourcePage" xml:space="preserve">
     <value>Fungua ukurasa wa chanzo</value>
   </data>
@@ -5393,21 +5305,6 @@ Je, ungependa kufanya nini?</value>
   <data name="Ui.Misc2.LoadingTheLatestRobloxAnnouncements" xml:space="preserve">
     <value>Inapakia matangazo ya hivi punde ya Roblox...</value>
   </data>
-  <data name="Ui.Misc2.DownloadServer" xml:space="preserve">
-    <value>Pakua Seva</value>
-  </data>
-  <data name="Ui.Misc2.ChooseTheServerUsedWhenRoblox" xml:space="preserve">
-    <value>Chagua seva inayotumiwa wakati Roblox imesakinishwa au kusasishwa.</value>
-  </data>
-  <data name="Ui.Misc2.TheDeploymentChannelRobloxIsInstalled" xml:space="preserve">
-    <value>Kituo cha kupeleka Roblox kimesakinishwa kutoka. Uzalishaji ndio chaguo-msingi na ndio karibu kila mtu anataka. Vituo vingine kama vile LIVE au zlive ni majaribio ya Roblox na huenda visipatikane, ambayo huonekana kama 403 au 404 wakati wa kupakua.</value>
-  </data>
-  <data name="Ui.Misc2.PreferredChannel" xml:space="preserve">
-    <value>Kituo unachopendelea</value>
-  </data>
-  <data name="Ui.Misc2.LeaveThisAsProductionUnlessYou" xml:space="preserve">
-    <value>Acha hii kama Uzalishaji isipokuwa unajua kituo unachoandika kipo</value>
-  </data>
   <data name="Ui.Misc2.LoadingReleaseNotes" xml:space="preserve">
     <value>Inapakia maelezo kuhusu toleo</value>
   </data>
@@ -5539,9 +5436,6 @@ Je, ungependa kufanya nini?</value>
   </data>
   <data name="Ui.Misc3.FFlagPresetValues" xml:space="preserve">
     <value>FFlag Maadili yaliyowekwa mapema</value>
-  </data>
-  <data name="Ui.Misc3.CheckOutSomeOfOurBuilt" xml:space="preserve">
-    <value>Angalia baadhi ya mada zetu zilizojengwa ndani maalum!</value>
   </data>
   <data name="Ui.Misc3.LinuxDesktopIntegration" xml:space="preserve">
     <value>Ujumuishaji wa desktop yaLinux</value>
@@ -6492,9 +6386,6 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   </data>
   <data name="Ui.Home.RiShadeRelease.OpenExtension" xml:space="preserve">
     <value>Fungua katika Viendelezi</value>
-  </data>
-  <data name="Installer.Linux.Runtime.RosemaryHint" xml:space="preserve">
-    <value>Rosemary inaendesha matoleo ya macOS ya Roblox na Roblox Studio. Ni mpya na bado ni ya majaribio.</value>
   </data>
   <data name="Ui.Downloads.Rosemary.PlayerTitle" xml:space="preserve">
     <value>Rosemary ya Roblox</value>
@@ -10586,5 +10477,26 @@ Washa RiShade?</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
     <value>Kwenye ukurasa mdogo vitufe vya ukurasa hufichwa. Elea juu ya mshale ulio kando ya kichwa ili kuvirudisha.</value>
+  </data>
+  <data name="Installer.Personalize.Title" xml:space="preserve">
+    <value>Binafsisha</value>
+  </data>
+  <data name="Installer.Personalize.Description" xml:space="preserve">
+    <value>Unaweza kubadilisha haya yote baadaye katika mipangilio.</value>
+  </data>
+  <data name="Installer.Personalize.Theme" xml:space="preserve">
+    <value>Mandhari</value>
+  </data>
+  <data name="Installer.Done.Title" xml:space="preserve">
+    <value>Kila kitu kiko tayari</value>
+  </data>
+  <data name="Installer.Done.Text" xml:space="preserve">
+    <value>Voidstrap imesakinishwa. Roblox itapakuliwa mara ya kwanza utakapoizindua.</value>
+  </data>
+  <data name="Installer.Install.Location.Caption" xml:space="preserve">
+    <value>Roblox pia husakinishwa hapa.</value>
+  </data>
+  <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
+    <value>Voidstrap huhifadhi mipangilio na mods zake hapa.</value>
   </data>
 </root>
