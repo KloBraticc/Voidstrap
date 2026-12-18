@@ -10547,4 +10547,40 @@ Zapnúť RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Nie je k dispozícii žiadny ovládač DualSense ani Xbox. Pripojte jeden a zatvorte ostatné nástroje ovládača, ak je zaneprázdnený.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Efekty</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Animované častice za aplikáciou</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Fyzika myši</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Odtláčajte častice myšou</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Množstvo</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Štýl</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Hviezdy</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Svätojánske mušky</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Okvetné lístky</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bubliny</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Žeravé uhlíky</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfety</value>
+  </data>
 </root>

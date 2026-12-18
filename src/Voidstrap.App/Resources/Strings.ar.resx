@@ -10852,4 +10852,40 @@
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>لا تتوفر وحدة تحكم DualSense أو Xbox. قم بتوصيل واحدة وأغلق أدوات التحكم الأخرى إذا كانت مشغولة.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>التأثيرات</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>جزيئات متحركة خلف التطبيق</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>فيزياء الفأرة</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>ادفع الجزيئات بالفأرة</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>الكمية</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>النمط</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>نجوم</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>يراعات</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>بتلات</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>فقاعات</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>جمر</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>قصاصات ملونة</value>
+  </data>
 </root>

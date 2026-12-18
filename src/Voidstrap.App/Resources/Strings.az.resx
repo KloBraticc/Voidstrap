@@ -10548,4 +10548,40 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Əlçatan DualSense və ya Xbox nəzarətçisi yoxdur. Birini qoşun və məşğuldursa, digər nəzarətçi alətlərini bağlayın.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Effektlər</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Tətbiqin arxasında animasiyalı hissəciklər</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Siçan fizikası</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Hissəcikləri siçanla itələyin</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Miqdar</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Üslub</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Ulduzlar</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>İşıldaquşlar</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Ləçəklər</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Qabarcıqlar</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Közlər</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfetti</value>
+  </data>
 </root>

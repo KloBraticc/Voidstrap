@@ -10546,4 +10546,40 @@ RiShade ይንቃ?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>ምንም DualSense ወይም Xbox መቆጣጠሪያ የለም። አንዱን ያገናኙ እና ስራ የበዛበት ከሆነ ሌሎች የመቆጣጠሪያ መሳሪያዎችን ይዝጉ።</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>ተፅዕኖዎች</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>ከመተግበሪያው ጀርባ የሚታዩ ተንቀሳቃሽ ቅንጣቶች</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>የመዳፊት ፊዚክስ</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>ቅንጣቶቹን በመዳፊትዎ ይግፉ</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>መጠን</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>ቅጥ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>ኮከቦች</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>የእሳት ዝንቦች</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>የአበባ ቅጠሎች</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>አረፋዎች</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>ፍም</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>ኮንፈቲ</value>
+  </data>
 </root>

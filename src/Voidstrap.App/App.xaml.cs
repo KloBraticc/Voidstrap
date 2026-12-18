@@ -1673,6 +1673,7 @@ public partial class App : Application
 
         ResetHardwareAccelerationOnce();
         ResetWindowBackdropOnce();
+        Voidstrap.UI.Effects.AmbientEffects.MigrateLegacySnow();
         ResetServerInfoInTitleOnce();
         ResetClockOverlayOnce();
     }

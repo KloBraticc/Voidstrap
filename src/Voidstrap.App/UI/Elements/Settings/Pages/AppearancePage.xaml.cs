@@ -237,4 +237,10 @@ public partial class AppearancePage : UiPage
         if (Window.GetWindow(this) is MainWindow mainWindow)
             mainWindow.OpenThemeEditorPage();
     }
+
+    private void OpenEffects_Click(object sender, RoutedEventArgs e)
+    {
+        if (Window.GetWindow(this) is MainWindow mainWindow)
+            mainWindow.OpenEffectsPage();
+    }
 }

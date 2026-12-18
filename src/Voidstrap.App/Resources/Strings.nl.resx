@@ -10853,4 +10853,40 @@ RiShade inschakelen?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Geen DualSense of Xbox controller beschikbaar. Sluit er een aan en sluit andere controllertools als hij bezet is.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Effecten</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Geanimeerde deeltjes achter de app</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Muisfysica</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Duw de deeltjes rond met je muis</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Hoeveelheid</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stijl</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Sterren</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Vuurvliegjes</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Bloemblaadjes</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bellen</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Gloeiende sintels</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Confetti</value>
+  </data>
 </root>

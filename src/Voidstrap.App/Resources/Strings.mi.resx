@@ -10546,4 +10546,40 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Kāore he kaiwhakahaere DualSense, Xbox rānei e wātea ana. Honoa tētahi ka kati i ētahi atu taputapu kaiwhakahaere mēnā kei te pukumahi.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Ngā pānga</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Ngā matūriki korikori kei muri i te taupānga</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Ahupūngao kiore</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Pana i ngā matūriki ki tō kiore</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Rahinga</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Kāhua</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Ngā whetū</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Ngā pūrerehua ahi</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Ngā puapua</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Ngā mirumiru</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Ngā ngārahu</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Pepa tae</value>
+  </data>
 </root>

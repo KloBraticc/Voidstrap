@@ -10853,4 +10853,40 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Нет доступного контроллера DualSense или Xbox. Подключите его и закройте другие инструменты контроллера, если он занят.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Эффекты</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Анимированные частицы позади приложения</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Физика мыши</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Толкайте частицы мышью</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Стиль</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Звёзды</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Светлячки</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Лепестки</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Пузыри</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Угольки</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Конфетти</value>
+  </data>
 </root>

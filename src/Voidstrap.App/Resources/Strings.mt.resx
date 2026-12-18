@@ -10547,4 +10547,40 @@ Tixgħel RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>L-ebda kontrollur DualSense jew Xbox disponibbli. Qabbad wieħed u agħlaq għodod oħra tal-kontrollur jekk ikun okkupat.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Effetti</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Partiċelli animati wara l-app</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Fiżika tal-maws</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Imbotta l-partiċelli bil-maws tiegħek</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Ammont</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Stilel</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Ħanfus tad-dawl</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Petali</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bżieżaq</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Ġamar</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfetti</value>
+  </data>
 </root>

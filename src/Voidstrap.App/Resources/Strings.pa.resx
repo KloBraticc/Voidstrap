@@ -10547,4 +10547,40 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>ਕੋਈ DualSense ਜਾਂ Xbox ਕੰਟਰੋਲਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਇੱਕ ਕਨੈਕਟ ਕਰੋ ਅਤੇ ਵਿਅਸਤ ਹੋਣ ਤੇ ਹੋਰ ਕੰਟਰੋਲਰ ਟੂਲ ਬੰਦ ਕਰੋ।</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>ਇਫੈਕਟ</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>ਐਪ ਦੇ ਪਿੱਛੇ ਐਨੀਮੇਟਡ ਕਣ</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>ਮਾਊਸ ਭੌਤਿਕੀ</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>ਮਾਊਸ ਨਾਲ ਕਣਾਂ ਨੂੰ ਧੱਕੋ</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>ਮਾਤਰਾ</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>ਸ਼ੈਲੀ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>ਤਾਰੇ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>ਜੁਗਨੂੰ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>ਪੱਤੀਆਂ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>ਬੁਲਬੁਲੇ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>ਅੰਗਾਰੇ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>ਕਨਫੈਟੀ</value>
+  </data>
 </root>

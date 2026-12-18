@@ -10546,4 +10546,40 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Δεν υπάρχει διαθέσιμο χειριστήριο DualSense ή Xbox. Συνδέστε ένα και κλείστε άλλα εργαλεία χειριστηρίου εάν είναι απασχολημένο.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Εφέ</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Κινούμενα σωματίδια πίσω από την εφαρμογή</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Φυσική ποντικιού</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Σπρώξτε τα σωματίδια με το ποντίκι</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Ποσότητα</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Στυλ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Αστέρια</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Πυγολαμπίδες</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Πέταλα</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Φυσαλίδες</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Θράκα</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Κομφετί</value>
+  </data>
 </root>

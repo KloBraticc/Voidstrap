@@ -10853,4 +10853,40 @@ Ativar o RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Nenhum controle DualSense ou Xbox disponível. Conecte um e feche outras ferramentas de controle se ele estiver ocupado.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Efeitos</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Partículas animadas atrás do app</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Física do mouse</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Empurre as partículas com o mouse</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Quantidade</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Estilo</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Estrelas</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Vaga-lumes</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Pétalas</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bolhas</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Brasas</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Confete</value>
+  </data>
 </root>

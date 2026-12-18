@@ -10547,4 +10547,40 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Níl aon rialtóir DualSense ná Xbox ar fáil. Ceangail ceann agus dún uirlisí rialtóra eile má tá sé gnóthach.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Maisíochtaí</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Cáithníní beochana taobh thiar den aip</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Fisic na luiche</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Brúigh na cáithníní le do luch</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Méid</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stíl</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Réaltaí</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Lampróga</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Peitil</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Boilgeoga</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Aibhleoga</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Coinfití</value>
+  </data>
 </root>

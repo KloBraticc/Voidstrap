@@ -10546,4 +10546,40 @@ Omogućiti RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Nema dostupnog DualSense ili Xbox kontrolera. Povežite jedan i zatvorite druge alate kontrolera ako je zauzet.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Efekti</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Animirane čestice iza aplikacije</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Fizika miša</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Gurajte čestice mišem</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Količina</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Zvijezde</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Krijesnice</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Latice</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Mjehurići</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Žar</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfete</value>
+  </data>
 </root>

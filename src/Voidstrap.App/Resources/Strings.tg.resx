@@ -10548,4 +10548,40 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Ягон контроллери DualSense ё Xbox дастрас нест. Якеро пайваст кунед ва агар банд бошад, дигар асбобҳои контроллерро пӯшед.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Эффектҳо</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Зарраҳои аниматсионӣ дар паси барнома</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Физикаи муш</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Зарраҳоро бо муш тела диҳед</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Миқдор</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Услуб</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Ситораҳо</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Кирмакҳои шабтоб</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Гулбаргҳо</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Ҳубобчаҳо</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Шарораҳо</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Конфетти</value>
+  </data>
 </root>

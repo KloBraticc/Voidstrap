@@ -10542,4 +10542,40 @@ Washa RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Hakuna kidhibiti cha DualSense au Xbox kinachopatikana. Unganisha kimoja na ufunge zana zingine za kidhibiti ikiwa kina shughuli.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Madoido</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Chembe zinazosonga nyuma ya programu</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Fizikia ya kipanya</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Sukuma chembe kwa kipanya chako</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Kiasi</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Mtindo</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Nyota</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Vimulimuli</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Petali</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Viputo</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Makaa</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Karatasi za rangi</value>
+  </data>
 </root>

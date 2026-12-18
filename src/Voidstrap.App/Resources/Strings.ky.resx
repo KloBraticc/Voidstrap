@@ -10549,4 +10549,40 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Жеткиликтүү DualSense же Xbox контроллери жок. Бирөөнү туташтырыңыз жана ал бош эмес болсо, башка контроллер куралдарын жабыңыз.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Эффекттер</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Колдонмонун артындагы анимацияланган бөлүкчөлөр</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Чычкан физикасы</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Бөлүкчөлөрдү чычкан менен түртүңүз</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Көлөм</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Стиль</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Жылдыздар</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Жалтырак коңуздар</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Желекчелер</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Көбүкчөлөр</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Чок</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Конфетти</value>
+  </data>
 </root>

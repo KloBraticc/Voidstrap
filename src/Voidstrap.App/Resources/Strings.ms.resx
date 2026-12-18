@@ -10853,4 +10853,40 @@ Dayakan RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Tiada pengawal DualSense atau Xbox tersedia. Sambungkan satu dan tutup alat pengawal lain jika ia sibuk.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Kesan</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Zarah animasi di belakang aplikasi</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Fizik tetikus</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Tolak zarah dengan tetikus anda</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Jumlah</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Gaya</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Bintang</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Kelip-kelip</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Kelopak</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Buih</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Bara</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfeti</value>
+  </data>
 </root>

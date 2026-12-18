@@ -514,27 +514,6 @@ public class AppearanceViewModel : NotifyPropertyChangedViewModel, Voidstrap.UI.
         }
     }
 
-    public bool Snowww
-    {
-        get { return App.Settings.Prop.SnowWOWSOCOOLWpfSnowbtw; }
-        set
-        {
-            if (App.Settings.Prop.SnowWOWSOCOOLWpfSnowbtw == value)
-            {
-                return;
-            }
-            App.Settings.Prop.SnowWOWSOCOOLWpfSnowbtw = value;
-            App.Settings.SaveDeferred();
-            OnPropertyChanged(nameof(Snowww));
-            ApplyToMainWindow(
-                delegate (MainWindow mainWindow)
-                {
-                    mainWindow.ApplySnow(value);
-                }
-            );
-        }
-    }
-
     public bool GRADmentFR
     {
         get { return App.Settings.Prop.GRADmentFR; }

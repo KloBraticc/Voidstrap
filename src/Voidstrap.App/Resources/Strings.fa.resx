@@ -10852,4 +10852,40 @@ RiShade فعال شود؟</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>هیچ کنترلر DualSense یا Xbox در دسترس نیست. یکی را وصل کنید و اگر مشغول است ابزارهای دیگر کنترلر را ببندید.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>جلوه‌ها</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>ذرات متحرک پشت برنامه</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>فیزیک ماوس</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>ذرات را با ماوس جابه‌جا کنید</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>مقدار</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>سبک</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>ستاره‌ها</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>کرم‌های شب‌تاب</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>گلبرگ‌ها</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>حباب‌ها</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>اخگرها</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>کاغذ رنگی</value>
+  </data>
 </root>

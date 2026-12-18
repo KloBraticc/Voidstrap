@@ -10547,4 +10547,40 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>មិនមានឧបករណ៍បញ្ជា DualSense ឬ Xbox ទេ។ ភ្ជាប់មួយ ហើយបិទឧបករណ៍បញ្ជាផ្សេងទៀតប្រសិនបើវារវល់។</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>បែបផែន</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>ភាគល្អិតមានចលនានៅពីក្រោយកម្មវិធី</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>រូបវិទ្យាកណ្ដុរ</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>រុញភាគល្អិតដោយកណ្ដុររបស់អ្នក</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>ចំនួន</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>រចនាប័ទ្ម</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>ផ្កាយ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>អំពិលអំពែក</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>ផ្កាត្របក</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>ពពុះ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>រងើក</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>ក្រដាសពណ៌</value>
+  </data>
 </root>

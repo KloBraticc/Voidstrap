@@ -10541,4 +10541,40 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Tsy misy fanaraha-maso DualSense na Xbox. Ampifandraiso iray ary akatony ny fitaovana fanaraha-maso hafa raha sahirana izy.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Effets</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Poti mihetsika ao ambadiky ny fampiharana</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Fizika totozy</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Atosiho amin'ny totozy ireo poti</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Habetsahana</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Fomba</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Kintana</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Fanomby</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Felam-boninkazo</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bobongy</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Vain'afo</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Taratasy miloko</value>
+  </data>
 </root>

@@ -10541,4 +10541,40 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Enweghị njikwa DualSense ma ọ bụ Xbox dị. Jikọọ otu ma mechie ngwa njikwa ndị ọzọ ma ọ bụrụ na ọ nọ n&#x27;ọrụ.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Mmetụta</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Ụmụ irighiri na-emegharị n'azụ ngwa ahụ</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Fiziks òké</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Jiri òké gị kwagharịa ụmụ irighiri ahụ</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Ọnụọgụ</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Ụdị</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Kpakpando</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Ụmụ ahụhụ ọkụ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Akwụkwọ okooko</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Afụfụ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Icheku ọkụ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Kọnfeti</value>
+  </data>
 </root>

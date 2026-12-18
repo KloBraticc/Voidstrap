@@ -10546,4 +10546,40 @@ RiShade gaitu?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Ez dago DualSense edo Xbox kontrolagailurik erabilgarri. Konektatu bat eta itxi beste kontrolagailu tresnak okupatuta badago.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Efektuak</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Aplikazioaren atzean animatutako partikulak</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Saguaren fisika</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Bultzatu partikulak saguarekin</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Kopurua</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Estiloa</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Izarrak</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Ipurtargiak</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Petaloak</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Burbuilak</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Txingarrak</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfetia</value>
+  </data>
 </root>

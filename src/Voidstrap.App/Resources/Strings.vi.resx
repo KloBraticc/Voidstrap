@@ -10852,4 +10852,40 @@ Bật RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Không có tay cầm DualSense hoặc Xbox nào khả dụng. Hãy kết nối một tay cầm và đóng các công cụ tay cầm khác nếu nó đang bận.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Hiệu ứng</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Hạt hoạt ảnh phía sau ứng dụng</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Vật lý chuột</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Đẩy các hạt bằng chuột của bạn</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Số lượng</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Kiểu</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Sao</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Đom đóm</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Cánh hoa</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bong bóng</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Tàn lửa</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Hoa giấy</value>
+  </data>
 </root>

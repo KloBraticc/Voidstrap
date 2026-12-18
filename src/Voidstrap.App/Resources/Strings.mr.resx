@@ -10547,4 +10547,40 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>कोणताही DualSense किंवा Xbox कंट्रोलर उपलब्ध नाही. एक कनेक्ट करा आणि व्यस्त असल्यास इतर कंट्रोलर टूल्स बंद करा.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>इफेक्ट्स</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>अ‍ॅपच्या मागे अ‍ॅनिमेटेड कण</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>माउस भौतिकी</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>माउसने कण ढकला</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>प्रमाण</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>शैली</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>तारे</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>काजवे</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>पाकळ्या</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>बुडबुडे</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>निखारे</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>कॉन्फेटी</value>
+  </data>
 </root>

@@ -10546,4 +10546,40 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>DualSense သို့မဟုတ် Xbox ထိန်းချုပ်ကိရိယာ မရနိုင်ပါ။ တစ်ခုကို ချိတ်ဆက်ပြီး အလုပ်များနေပါက အခြားထိန်းချုပ်ကိရိယာ ကိရိယာများကို ပိတ်ပါ။</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>အကျိုးသက်ရောက်မှုများ</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>အက်ပ်နောက်ကွယ်ရှိ လှုပ်ရှားအမှုန်များ</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>မောက်စ် ရူပဗေဒ</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>မောက်စ်ဖြင့် အမှုန်များကို တွန်းပါ</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>ပမာဏ</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>ပုံစံ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>ကြယ်များ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>ပိုးစုန်းကြူး</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>ပွင့်ချပ်များ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>ပူဖောင်းများ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>မီးကျီးခဲ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>စက္ကူပွင့်</value>
+  </data>
 </root>

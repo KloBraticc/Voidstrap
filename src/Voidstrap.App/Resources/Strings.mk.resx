@@ -10547,4 +10547,40 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Нема достапен DualSense или Xbox контролер. Поврзете еден и затворете ги другите алатки за контролер ако е зафатен.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Ефекти</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Анимирани честички зад апликацијата</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Физика на глувчето</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Туркај ги честичките со глувчето</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Количина</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Стил</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Ѕвезди</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Светулки</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Ливчиња</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Меурчиња</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Жар</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Конфети</value>
+  </data>
 </root>

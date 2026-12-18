@@ -10852,4 +10852,40 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>ไม่มีคอนโทรลเลอร์ DualSense หรือ Xbox ที่ใช้งานได้ เชื่อมต่อหนึ่งตัวและปิดเครื่องมือคอนโทรลเลอร์อื่นหากไม่ว่าง</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>เอฟเฟกต์</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>อนุภาคเคลื่อนไหวด้านหลังแอป</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>ฟิสิกส์เมาส์</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>ดันอนุภาคด้วยเมาส์ของคุณ</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>ปริมาณ</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>สไตล์</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>ดาว</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>หิ่งห้อย</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>กลีบดอกไม้</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>ฟองอากาศ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>ถ่านไฟ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>กระดาษโปรย</value>
+  </data>
 </root>

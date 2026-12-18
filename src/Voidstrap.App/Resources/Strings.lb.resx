@@ -10547,4 +10547,40 @@ RiShade aktivéieren?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Keen DualSense oder Xbox Controller verfügbar. Verbannt een a maacht aner Controller Tools zou, wann en beschäftegt ass.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Effekter</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Animéiert Partikelen hannert der App</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Mausphysik</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Dréck d'Partikelen mat der Maus ronderëm</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Quantitéit</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Stären</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Glühwiermercher</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Bléieblieder</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bléiser</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Glout</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfetti</value>
+  </data>
 </root>

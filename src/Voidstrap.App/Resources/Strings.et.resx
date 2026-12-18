@@ -10546,4 +10546,40 @@ Kas lubada RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>DualSense või Xbox kontrollerit pole saadaval. Ühendage üks ja sulgege muud kontrolleri tööriistad, kui see on hõivatud.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Efektid</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Animeeritud osakesed rakenduse taga</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Hiire füüsika</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Lükka osakesi hiirega</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Kogus</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stiil</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Tähed</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Jaaniussid</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Kroonlehed</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Mullid</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Söed</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfetid</value>
+  </data>
 </root>

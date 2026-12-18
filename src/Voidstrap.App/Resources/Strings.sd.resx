@@ -10547,4 +10547,40 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>ڪو به DualSense يا Xbox ڪنٽرولر دستياب ناهي. هڪ ڳنڍيو ۽ جيڪڏهن مصروف هجي ته ٻيا ڪنٽرولر اوزار بند ڪريو.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>اثرات</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>ايپ جي پويان متحرڪ ذرا</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>مائوس فزڪس</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>ذرن کي مائوس سان ڌڪيو</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>مقدار</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>انداز</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>تارا</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>ٽانڊاڻا</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>پنکڙيون</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>ڦوٽا</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>چڻنگون</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>رنگين ڪاغذ</value>
+  </data>
 </root>

@@ -10542,4 +10542,40 @@ Apeere:
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Ko si oludari DualSense tabi Xbox to wa. So ọkan pọ ki o si pa awọn irinṣẹ oludari miiran ti o ba n ṣiṣẹ lọwọ.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Àwọn ipa</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Àwọn pàǹtí tó ń gbéra lẹ́yìn áàpù</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Físíìsì àsín</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Ti àwọn pàǹtí náà pẹ̀lú àsín rẹ</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Iye</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Àṣà</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Ìràwọ̀</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Tàná tàná</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Ewé òdòdó</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Ìhó</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Ẹyin iná</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Bébà aláwọ̀</value>
+  </data>
 </root>

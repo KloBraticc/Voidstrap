@@ -818,7 +818,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void OnLinuxReducedMotionChanged(object? sender, EventArgs e)
     {
         CompositionTarget.Rendering -= CompositionTarget_Rendering;
-        SnowCanvas?.SetActive(false);
+        EffectLayer?.SetActive(false);
         RootNavigation.TransitionDuration = 0;
     }
 
@@ -971,6 +971,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             || ReferenceEquals(page, _voidstrapModsPage)
             || ReferenceEquals(page, _modPacksPage)
             || ReferenceEquals(page, _themeEditorPage)
+            || ReferenceEquals(page, _effectsPage)
             || ReferenceEquals(page, _friendsPage)
         )
         {
@@ -1119,7 +1120,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (content is not DownloadsPage)
             SetClientBackdrop(null);
         bool hasOwnSidebar = content is LibraryPage or PrivateServersPage or AccountsPage;
-        bool hidesSidebar = content is VoidstrapModsPage or ModPacksPage or DownloadsPage or NewsPage or ExtensionPage or FriendsPage or AvatarPage or ThemeEditorPage;
+        bool hidesSidebar = content is VoidstrapModsPage or ModPacksPage or DownloadsPage or NewsPage or ExtensionPage or FriendsPage or AvatarPage or ThemeEditorPage or EffectsPage;
         SetRootNavigationShown(!hasOwnSidebar && !hidesSidebar);
         SidebarToggle.Visibility = hidesSidebar ? Visibility.Collapsed : Visibility.Visible;
         SynchronizeSidebarSelection(content);
@@ -3165,6 +3166,15 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private ModPacksPage? _modPacksPage;
 
     private ThemeEditorPage? _themeEditorPage;
+
+    private EffectsPage? _effectsPage;
+
+    internal void OpenEffectsPage()
+    {
+        _effectsPage ??= new EffectsPage();
+        if (!ReferenceEquals(RootFrame.Content, _effectsPage))
+            RootNavigation.NavigateExternal(_effectsPage);
+    }
 
     internal void OpenThemeEditorPage()
     {
@@ -5599,17 +5609,16 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
     }
 
-    public void ApplySnow(bool enabled)
+    private void RefreshEffects()
     {
-        try
-        {
-            SnowCanvas?.SetActive(enabled && IsActive && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion);
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteException("MainWindow::ApplySnow", ex);
-        }
+        if (EffectLayer == null)
+            return;
+        EffectLayer.Physics = Voidstrap.UI.Effects.AmbientEffects.Physics;
+        EffectLayer.Apply(Voidstrap.UI.Effects.AmbientEffects.Active);
+        EffectLayer.SetActive(IsActive && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion);
     }
+
+    private void AmbientEffects_Changed(object? sender, EventArgs e) => RefreshEffects();
 
     public void ApplyGradientOpacityLive(double opacity)
     {
@@ -5700,14 +5709,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 CompositionTarget.Rendering -= CompositionTarget_Rendering;
                 CompositionTarget.Rendering += CompositionTarget_Rendering;
             }
-            if (App.Settings.Prop.SnowWOWSOCOOLWpfSnowbtw && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion)
-            {
-                SnowCanvas?.SetActive(IsActive);
-            }
-            else if (SnowCanvas != null)
-            {
-                SnowCanvas.SetActive(false);
-            }
+            Voidstrap.UI.Effects.AmbientEffects.Changed -= AmbientEffects_Changed;
+            Voidstrap.UI.Effects.AmbientEffects.Changed += AmbientEffects_Changed;
+            RefreshEffects();
             Voidstrap.UI.LinuxUiPerformance.Duration("Settings window loaded work", loadedStarted);
             await ((DispatcherObject)this).Dispatcher.InvokeAsync((Action)delegate { }, (DispatcherPriority)6);
             PlayIntro();
@@ -6906,10 +6910,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             OpenView(Voidstrap.UI.TaskbarJumpList.ModInstallView);
         UpdateButtonContent();
         RefreshManageModsStatus();
-        if (App.Settings.Prop.SnowWOWSOCOOLWpfSnowbtw && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion)
-        {
-            SnowCanvas?.SetActive(true);
-        }
+        EffectLayer?.SetActive(!Voidstrap.UI.LinuxUiPerformance.ReducedMotion);
         try
         {
             _visibilityTimer.Start();
@@ -6942,7 +6943,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         base.OnDeactivated(e);
         HideHoverTag(false);
         CloseOverlayPopups();
-        SnowCanvas?.SetActive(false);
+        EffectLayer?.SetActive(false);
         try
         {
             _visibilityTimer.Stop();
@@ -7684,7 +7685,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 _logsSubmenuCloseTimer.Tick -= LogsSubmenuCloseTimer_Tick;
                 _logsSubmenuCloseTimer = null;
             }
-            SnowCanvas?.Dispose();
+            Voidstrap.UI.Effects.AmbientEffects.Changed -= AmbientEffects_Changed;
+            EffectLayer?.Dispose();
             Voidstrap.Utility.AppNotifications.Changed -= OnAppNotificationsChanged;
             StopIntroCacheTimer();
             StopIntroWatchdog();

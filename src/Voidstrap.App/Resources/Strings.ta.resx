@@ -10546,4 +10546,40 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>DualSense அல்லது Xbox கட்டுப்படுத்தி எதுவும் இல்லை. ஒன்றை இணைத்து, பிஸியாக இருந்தால் பிற கட்டுப்படுத்தி கருவிகளை மூடவும்.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>எஃபெக்ட்கள்</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>ஆப்பின் பின்னால் அனிமேஷன் துகள்கள்</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>மவுஸ் இயற்பியல்</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>மவுஸால் துகள்களைத் தள்ளுங்கள்</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>அளவு</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>பாணி</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>நட்சத்திரங்கள்</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>மின்மினிப் பூச்சிகள்</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>இதழ்கள்</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>குமிழ்கள்</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>கனல்கள்</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>கான்ஃபெட்டி</value>
+  </data>
 </root>

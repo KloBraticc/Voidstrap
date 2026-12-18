@@ -10541,4 +10541,40 @@ A kunna RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Babu DualSense ko Xbox mai sarrafawa da ke akwai. Haɗa ɗaya kuma rufe sauran kayan aikin sarrafawa idan yana aiki.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Tasiri</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Ƙwayoyi masu motsi a bayan manhajar</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Kimiyyar linzamin kwamfuta</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Tura ƙwayoyin da linzamin kwamfutarka</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Yawa</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Salo</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Taurari</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Ƙwarin wuta</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Furannin fure</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Kumfa</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Garwashi</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Takardun biki</value>
+  </data>
 </root>

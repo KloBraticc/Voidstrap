@@ -10858,4 +10858,40 @@ Enable RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>No available DualSense or Xbox controller. Connect one and close other controller tools if it is busy.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Effects</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Animated particles drawn behind the app</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Mouse physics</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Push the particles around with your mouse</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Stars</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Fireflies</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Petals</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bubbles</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Embers</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Confetti</value>
+  </data>
 </root>

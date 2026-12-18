@@ -293,6 +293,9 @@ namespace Voidstrap.Models.Persistable
         public bool EnableCustomStatusDisplay { get; set; } = true;
         public bool RenameClientToEuroTrucks2 { get; set; } = false;
         public bool SnowWOWSOCOOLWpfSnowbtw { get; set; } = false;
+        public string EffectPresetId { get; set; } = "";
+        public bool EffectPhysics { get; set; } = true;
+        public List<Voidstrap.Models.EffectPreset> CustomEffectPresets { get; set; } = new();
 
         public string ClientPath { get; set; } = Path.Combine(Paths.Base, "Roblox", "Player");
 

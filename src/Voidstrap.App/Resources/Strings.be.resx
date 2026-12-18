@@ -10546,4 +10546,40 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Няма даступнага кантролера DualSense або Xbox. Падключыце адзін і зачыніце іншыя інструменты кантролера, калі ён заняты.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Эфекты</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Анімаваныя часціцы за праграмай</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Фізіка мышы</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Штурхайце часціцы мышшу</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Колькасць</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Стыль</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Зоркі</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Светлячкі</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Пялёсткі</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Бурбалкі</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Іскры</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Канфеці</value>
+  </data>
 </root>

@@ -10851,4 +10851,40 @@ I-enable ang RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Walang available na DualSense o Xbox controller. Magkonekta ng isa at isara ang ibang controller tool kung abala ito.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Mga epekto</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Gumagalaw na mga particle sa likod ng app</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Physics ng mouse</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Itulak ang mga particle gamit ang mouse mo</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Dami</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Istilo</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Mga bituin</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Mga alitaptap</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Mga talulot</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Mga bula</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Baga</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Confetti</value>
+  </data>
 </root>

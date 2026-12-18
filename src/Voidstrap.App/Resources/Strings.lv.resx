@@ -10547,4 +10547,40 @@ Iespējot RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Nav pieejama DualSense vai Xbox kontrollera. Pievienojiet vienu un aizveriet citus kontrollera rīkus, ja tas ir aizņemts.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Efekti</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Animētas daļiņas aiz lietotnes</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Peles fizika</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Stumiet daļiņas ar peli</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Daudzums</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stils</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Zvaigznes</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Jāņtārpiņi</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Ziedlapiņas</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Burbuļi</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Ogles</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfeti</value>
+  </data>
 </root>

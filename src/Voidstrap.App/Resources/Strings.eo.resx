@@ -10546,4 +10546,40 @@ Ekzemplo:
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Neniu disponebla DualSense aŭ Xbox regilo. Konektu unu kaj fermu aliajn regilajn ilojn se ĝi estas okupata.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Efektoj</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Animaciaj eroj malantaŭ la aplikaĵo</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Musa fiziko</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Puŝu la erojn per via muso</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Kvanto</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stilo</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Steloj</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Lampiroj</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Petaloj</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Vezikoj</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Ardaĵoj</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfetoj</value>
+  </data>
 </root>

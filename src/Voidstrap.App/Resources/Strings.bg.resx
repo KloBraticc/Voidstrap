@@ -10852,4 +10852,40 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Няма наличен контролер DualSense или Xbox. Свържете един и затворете другите инструменти за контролера, ако е зает.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Ефекти</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Анимирани частици зад приложението</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Физика на мишката</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Бутайте частиците с мишката</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Стил</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Звезди</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Светулки</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Листенца</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Мехурчета</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Жарава</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Конфети</value>
+  </data>
 </root>

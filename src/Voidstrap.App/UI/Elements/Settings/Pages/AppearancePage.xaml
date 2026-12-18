@@ -26,6 +26,9 @@
                   <ui:Button Content="{resources:Loc Menu_Appearance_Accent_System}" Command="{Binding ResetAccentCommand}" />
                 </StackPanel>
               </controls:OptionControl>
+              <controls:OptionControl Header="{resources:Loc Ui_Effects_Title}" Description="{resources:Loc Ui_Effects_Description}">
+                <ui:Button Icon="Sparkle24" Content="{resources:Loc Ui_Appearance_OpenEditor}" Click="OpenEffects_Click" />
+              </controls:OptionControl>
               <controls:OptionControl Margin="0,0,0,8" Header="{resources:Loc Ui_ModGen_FillGradient}">
                 <ui:ToggleSwitch IsChecked="{Binding AccentGradientEnabled, Mode=TwoWay}" />
               </controls:OptionControl>
@@ -69,9 +72,6 @@
                   </controls:OptionControl>
                   <controls:OptionControl Header="{resources:Loc Ui_Appearance_BackgroundEverywhere}" Description="{resources:Loc Ui_Appearance_BackgroundEverywhereDescription}">
                     <ui:ToggleSwitch Background="{DynamicResource SystemAccentBrush}" IsChecked="{Binding BackgroundEverywhere, Mode=TwoWay}" />
-                  </controls:OptionControl>
-                  <controls:OptionControl Header="{resources:Loc Ui_Appearance_Snow}" Description="{resources:Loc Ui_Appearance_SnowDescription}">
-                    <ui:ToggleSwitch Background="{DynamicResource SystemAccentBrush}" IsChecked="{Binding Snowww, Mode=TwoWay}" />
                   </controls:OptionControl>
                   <controls:OptionControl Header="{resources:Loc Installer_Appearance_GradientMovement_Title}" Description="{resources:Loc Ui_Appearance_GradientMovementDescription}">
                     <ui:ToggleSwitch Background="{DynamicResource SystemAccentBrush}" IsChecked="{Binding GRADmentFR, Mode=TwoWay}" />

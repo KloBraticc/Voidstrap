@@ -10547,4 +10547,40 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>DualSense හෝ Xbox පාලකයක් නොමැත. එකක් සම්බන්ධ කර එය කාර්යබහුල නම් වෙනත් පාලක මෙවලම් වසා දමන්න.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>ප්‍රයෝග</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>යෙදුම පිටුපස සජීවිකරණ අංශු</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>මූසික භෞතිකය</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>ඔබේ මූසිකයෙන් අංශු තල්ලු කරන්න</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>ප්‍රමාණය</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>විලාසය</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>තරු</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>කණාමැදිරියන්</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>පෙති</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>බුබුළු</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>අඟුරු</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>කොන්ෆෙටි</value>
+  </data>
 </root>

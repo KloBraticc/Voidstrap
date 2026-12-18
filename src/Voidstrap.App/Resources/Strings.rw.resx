@@ -10547,4 +10547,40 @@ Gufungura RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Nta DualSense cyangwa Xbox igenzura iboneka. Huza imwe kandi ufunge ibindi bikoresho bigenzura niba ihuze.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Ingaruka</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Uduce tugenda inyuma ya porogaramu</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Fiziki y'imbeba</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Sunika uduce ukoresheje imbeba yawe</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Ingano</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Imiterere</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Inyenyeri</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Inzuki z'urumuri</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Amababi y'indabo</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Ibibyimba</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Amakara</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Impapuro z'amabara</value>
+  </data>
 </root>

@@ -10547,4 +10547,40 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Nuk ka kontrollues DualSense ose Xbox të disponueshëm. Lidhni një dhe mbyllni mjetet e tjera të kontrolluesit nëse është i zënë.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Efekte</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Grimca të animuara pas aplikacionit</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Fizika e miut</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Shtyji grimcat me miun</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Sasia</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stili</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Yje</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Xixëllonja</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Petale</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Flluska</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Prush</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfeti</value>
+  </data>
 </root>

@@ -10853,4 +10853,40 @@ Activezi RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Nu este disponibil niciun controler DualSense sau Xbox. Conectează unul și închide alte instrumente pentru controler dacă este ocupat.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Efecte</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Particule animate în spatele aplicației</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Fizica mouse-ului</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Împinge particulele cu mouse-ul</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Cantitate</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Stele</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Licurici</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Petale</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bule</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Jar</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Confetti</value>
+  </data>
 </root>

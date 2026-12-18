@@ -10547,4 +10547,40 @@ Uptime: {1}
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>ხელმისაწვდომი DualSense ან Xbox კონტროლერი არ არის. შეაერთეთ ერთი და დახურეთ სხვა კონტროლერის ხელსაწყოები, თუ ის დაკავებულია.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>ეფექტები</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>ანიმირებული ნაწილაკები აპის უკან</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>მაუსის ფიზიკა</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>უბიძგეთ ნაწილაკებს მაუსით</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>რაოდენობა</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>სტილი</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>ვარსკვლავები</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>ციცინათელები</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>ფურცლები</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>ბუშტები</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>ნაკვერჩხლები</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>კონფეტი</value>
+  </data>
 </root>

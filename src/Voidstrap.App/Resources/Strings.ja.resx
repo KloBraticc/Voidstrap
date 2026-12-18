@@ -10853,4 +10853,40 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>利用可能な DualSense または Xbox コントローラーがありません。接続し、使用中の場合は他のコントローラー ツールを閉じてください。</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>エフェクト</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>アプリの背後に描かれるアニメーション粒子</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>マウス物理</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>マウスで粒子を押し動かします</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>量</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>スタイル</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>星</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>ホタル</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>花びら</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>泡</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>火の粉</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>紙吹雪</value>
+  </data>
 </root>

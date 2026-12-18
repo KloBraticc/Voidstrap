@@ -10547,4 +10547,40 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>कुनै DualSense वा Xbox कन्ट्रोलर उपलब्ध छैन। एउटा जडान गर्नुहोस् र व्यस्त भएमा अन्य कन्ट्रोलर उपकरणहरू बन्द गर्नुहोस्।</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>इफेक्टहरू</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>एपको पछाडि एनिमेटेड कणहरू</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>माउस भौतिकी</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>माउसले कणहरू धकेल्नुहोस्</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>मात्रा</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>शैली</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>ताराहरू</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>जुनकीरीहरू</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>पत्रदलहरू</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>बुलबुलाहरू</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>अंगारहरू</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>कन्फेटी</value>
+  </data>
 </root>

@@ -10547,4 +10547,40 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>DualSense അല്ലെങ്കിൽ Xbox കൺട്രോളർ ലഭ്യമല്ല. ഒന്ന് ബന്ധിപ്പിച്ച് തിരക്കിലാണെങ്കിൽ മറ്റ് കൺട്രോളർ ടൂളുകൾ അടയ്ക്കുക.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>ഇഫക്റ്റുകൾ</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>ആപ്പിന് പിന്നിലെ ആനിമേറ്റഡ് കണങ്ങൾ</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>മൗസ് ഭൗതികം</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>മൗസ് ഉപയോഗിച്ച് കണങ്ങളെ തള്ളുക</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>അളവ്</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>ശൈലി</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>നക്ഷത്രങ്ങൾ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>മിന്നാമിനുങ്ങുകൾ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>ഇതളുകൾ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>കുമിളകൾ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>കനലുകൾ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>കോൺഫെറ്റി</value>
+  </data>
 </root>

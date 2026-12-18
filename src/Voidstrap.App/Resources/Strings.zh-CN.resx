@@ -10852,4 +10852,40 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>没有可用的 DualSense 或 Xbox 控制器。请连接一个，如果它正被占用，请关闭其他控制器工具。</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>特效</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>在应用后方绘制的动画粒子</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>鼠标物理</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>用鼠标推动粒子</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>样式</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>星星</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>萤火虫</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>花瓣</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>气泡</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>余烬</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>彩纸</value>
+  </data>
 </root>

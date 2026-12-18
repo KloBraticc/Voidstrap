@@ -8990,5 +8990,17 @@ namespace Voidstrap.Resources {
         public static string Ui_Integrations_X11Compositor_Off => ResourceManager.GetString("Ui.Integrations.X11Compositor.Off", resourceCulture);
         public static string Ui_Integrations_X11Compositor_PerWindowBypass => ResourceManager.GetString("Ui.Integrations.X11Compositor.PerWindowBypass", resourceCulture);
         public static string Ui_Integrations_X11Compositor_DisableWhilePlaying => ResourceManager.GetString("Ui.Integrations.X11Compositor.DisableWhilePlaying", resourceCulture);
-    }
+            public static string Ui_Effects_Title => ResourceManager.GetString("Ui.Effects.Title", resourceCulture);
+        public static string Ui_Effects_Description => ResourceManager.GetString("Ui.Effects.Description", resourceCulture);
+        public static string Ui_Effects_Physics => ResourceManager.GetString("Ui.Effects.Physics", resourceCulture);
+        public static string Ui_Effects_PhysicsDescription => ResourceManager.GetString("Ui.Effects.PhysicsDescription", resourceCulture);
+        public static string Ui_Effects_Density => ResourceManager.GetString("Ui.Effects.Density", resourceCulture);
+        public static string Ui_Effects_Style => ResourceManager.GetString("Ui.Effects.Style", resourceCulture);
+        public static string Ui_Effects_Kind_Stars => ResourceManager.GetString("Ui.Effects.Kind.Stars", resourceCulture);
+        public static string Ui_Effects_Kind_Fireflies => ResourceManager.GetString("Ui.Effects.Kind.Fireflies", resourceCulture);
+        public static string Ui_Effects_Kind_Petals => ResourceManager.GetString("Ui.Effects.Kind.Petals", resourceCulture);
+        public static string Ui_Effects_Kind_Bubbles => ResourceManager.GetString("Ui.Effects.Kind.Bubbles", resourceCulture);
+        public static string Ui_Effects_Kind_Embers => ResourceManager.GetString("Ui.Effects.Kind.Embers", resourceCulture);
+        public static string Ui_Effects_Kind_Confetti => ResourceManager.GetString("Ui.Effects.Kind.Confetti", resourceCulture);
+}
 }

@@ -10851,4 +10851,40 @@ Activer RiShade ?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Aucune manette DualSense ou Xbox disponible. Connectez-en une et fermez les autres outils de manette si elle est occupée.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Effets</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Particules animées derrière l'application</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Physique de la souris</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Poussez les particules avec votre souris</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Quantité</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Étoiles</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Lucioles</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Pétales</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bulles</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Braises</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Confettis</value>
+  </data>
 </root>

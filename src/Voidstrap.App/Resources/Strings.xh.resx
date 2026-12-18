@@ -10542,4 +10542,40 @@ Vula i-RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Akukho silawuli se DualSense okanye Xbox esikhoyo. Qhagamshela esinye uze uvale ezinye izixhobo zesilawuli ukuba sixakekile.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Iziphumo</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Amasuntswana ashukumayo emva kwe app</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Ifiziksi yemawusi</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Tyhala amasuntswana ngemawusi yakho</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Inani</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Isimbo</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Iinkwenkwezi</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Iinambuzane ezikhanyayo</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Amagqabi entyatyambo</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Amaqamza</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Amalahle</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Amaphepha anemibala</value>
+  </data>
 </root>

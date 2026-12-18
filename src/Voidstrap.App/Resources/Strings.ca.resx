@@ -10546,4 +10546,40 @@ Vols activar RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>No hi ha cap controlador DualSense o Xbox disponible. Connecteu-ne un i tanqueu altres eines del controlador si està ocupat.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Efectes</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Partícules animades darrere de l'aplicació</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Física del ratolí</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Empeny les partícules amb el ratolí</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Quantitat</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Estil</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Estrelles</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Cuques de llum</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Pètals</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bombolles</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Brases</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Confeti</value>
+  </data>
 </root>

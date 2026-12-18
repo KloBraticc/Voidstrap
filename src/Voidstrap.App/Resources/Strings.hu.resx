@@ -10853,4 +10853,40 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Nincs elérhető DualSense vagy Xbox kontroller. Csatlakoztass egyet, és zárd be a többi kontrollereszközt, ha foglalt.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Effektek</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Animált részecskék az alkalmazás mögött</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Egérfizika</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Lökd arrébb a részecskéket az egérrel</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Mennyiség</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stílus</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Csillagok</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Szentjánosbogarak</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Szirmok</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Buborékok</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Parázs</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfetti</value>
+  </data>
 </root>

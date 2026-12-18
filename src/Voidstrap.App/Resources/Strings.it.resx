@@ -10853,4 +10853,40 @@ Attivare RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Nessun controller DualSense o Xbox disponibile. Collegane uno e chiudi gli altri strumenti del controller se è occupato.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Effetti</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Particelle animate dietro l'app</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Fisica del mouse</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Spingi le particelle con il mouse</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Quantità</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stile</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Stelle</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Lucciole</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Petali</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bolle</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Braci</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Coriandoli</value>
+  </data>
 </root>

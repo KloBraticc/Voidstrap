@@ -10853,4 +10853,40 @@ Pavyzdys:
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Nėra pasiekiamo DualSense ar Xbox valdiklio. Prijunkite vieną ir uždarykite kitus valdiklio įrankius, jei jis užimtas.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Efektai</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Animuotos dalelės už programos</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Pelės fizika</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Stumdykite daleles pele</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Kiekis</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stilius</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Žvaigždės</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Jonvabaliai</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Žiedlapiai</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Burbulai</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Žarijos</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfeti</value>
+  </data>
 </root>

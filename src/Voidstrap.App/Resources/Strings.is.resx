@@ -10547,4 +10547,40 @@ Virkja RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Enginn DualSense eða Xbox stýripinni í boði. Tengdu einn og lokaðu öðrum stýripinnaverkfærum ef hann er upptekinn.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Áhrif</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Hreyfðar agnir á bak við forritið</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Músareðlisfræði</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Ýttu ögnunum til með músinni</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Magn</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stíll</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Stjörnur</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Eldflugur</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Krónublöð</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Loftbólur</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Glæður</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfetti</value>
+  </data>
 </root>

@@ -10547,4 +10547,40 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>કોઈ DualSense અથવા Xbox કંટ્રોલર ઉપલબ્ધ નથી. એક કનેક્ટ કરો અને જો તે વ્યસ્ત હોય તો અન્ય કંટ્રોલર સાધનો બંધ કરો.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>ઇફેક્ટ્સ</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>એપ પાછળ એનિમેટેડ કણો</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>માઉસ ફિઝિક્સ</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>માઉસથી કણોને ધકેલો</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>પ્રમાણ</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>શૈલી</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>તારા</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>આગિયા</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>પાંખડીઓ</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>પરપોટા</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>અંગારા</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>કોન્ફેટી</value>
+  </data>
 </root>

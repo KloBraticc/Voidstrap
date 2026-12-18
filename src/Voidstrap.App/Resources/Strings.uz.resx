@@ -10548,4 +10548,40 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Mavjud DualSense yoki Xbox kontrolleri yo&#x27;q. Birini ulang va band bo&#x27;lsa, boshqa kontroller vositalarini yoping.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Effektlar</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Ilova ortidagi animatsiyali zarrachalar</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Sichqoncha fizikasi</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Zarrachalarni sichqoncha bilan suring</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Miqdor</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Uslub</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Yulduzlar</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Yaltiroq qo'ng'izlar</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Gulbarglar</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Pufakchalar</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Cho'g'lar</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfetti</value>
+  </data>
 </root>

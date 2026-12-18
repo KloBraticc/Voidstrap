@@ -10546,4 +10546,40 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>קיין DualSense אָדער Xbox קאָנטראָללער איז נישט בנימצא. פֿאַרבינדט איינעם און פֿאַרמאַכט אַנדערע קאָנטראָללער מכשירים אויב ער איז פֿאַרנומען.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>עפֿעקטן</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>אַנימירטע פּאַרטיקלען הינטער דער אַפּ</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>מויז פֿיזיק</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>שטופּט די פּאַרטיקלען מיט דער מויז</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>צאָל</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>סטיל</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>שטערן</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>פֿײַערפֿליגן</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>בלעטלעך</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>בלאָזן</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>זשאַר</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>קאָנפֿעטי</value>
+  </data>
 </root>

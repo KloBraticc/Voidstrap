@@ -10852,4 +10852,40 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>DualSense tai Xbox ohjainta ei ole saatavilla. Liitä yksi ja sulje muut ohjaintyökalut, jos se on varattu.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Tehosteet</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Animoituja hiukkasia sovelluksen takana</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Hiiren fysiikka</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Työnnä hiukkasia hiirelläsi</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Määrä</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Tyyli</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Tähdet</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Tulikärpäset</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Terälehdet</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Kuplat</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Hiillos</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfetti</value>
+  </data>
 </root>

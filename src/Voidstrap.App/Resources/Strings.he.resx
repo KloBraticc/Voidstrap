@@ -10541,4 +10541,40 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>אין בקר DualSense או Xbox זמין. חבר אחד וסגור כלי בקר אחרים אם הוא תפוס.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>אפקטים</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>חלקיקים מונפשים מאחורי האפליקציה</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>פיזיקת עכבר</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>דחפו את החלקיקים עם העכבר</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>כמות</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>סגנון</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>כוכבים</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>גחליליות</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>עלי כותרת</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>בועות</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>גחלים</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>קונפטי</value>
+  </data>
 </root>

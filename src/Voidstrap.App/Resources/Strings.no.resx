@@ -10547,4 +10547,40 @@ Aktivere RiShade?</value>
   <data name="Ui.Controller.NoControllerAny" xml:space="preserve">
     <value>Ingen tilgjengelig DualSense eller Xbox kontroller. Koble til en og lukk andre kontrollerverktøy hvis den er opptatt.</value>
   </data>
+  <data name="Ui.Effects.Title" xml:space="preserve">
+    <value>Effekter</value>
+  </data>
+  <data name="Ui.Effects.Description" xml:space="preserve">
+    <value>Animerte partikler bak appen</value>
+  </data>
+  <data name="Ui.Effects.Physics" xml:space="preserve">
+    <value>Musefysikk</value>
+  </data>
+  <data name="Ui.Effects.PhysicsDescription" xml:space="preserve">
+    <value>Dytt partiklene rundt med musen</value>
+  </data>
+  <data name="Ui.Effects.Density" xml:space="preserve">
+    <value>Mengde</value>
+  </data>
+  <data name="Ui.Effects.Style" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Ui.Effects.Kind.Stars" xml:space="preserve">
+    <value>Stjerner</value>
+  </data>
+  <data name="Ui.Effects.Kind.Fireflies" xml:space="preserve">
+    <value>Ildfluer</value>
+  </data>
+  <data name="Ui.Effects.Kind.Petals" xml:space="preserve">
+    <value>Kronblader</value>
+  </data>
+  <data name="Ui.Effects.Kind.Bubbles" xml:space="preserve">
+    <value>Bobler</value>
+  </data>
+  <data name="Ui.Effects.Kind.Embers" xml:space="preserve">
+    <value>Glør</value>
+  </data>
+  <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
+    <value>Konfetti</value>
+  </data>
 </root>
