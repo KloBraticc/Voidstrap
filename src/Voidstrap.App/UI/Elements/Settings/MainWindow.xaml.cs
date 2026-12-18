@@ -5681,6 +5681,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ApplyNavIcons(true);
     }
 
+    private static readonly CubicEase NavAwayEase = CreatePageHeaderEase();
+
     private void Slide(TranslateTransform transform, double target, ref double last, bool animate)
     {
         if (!animate && Math.Abs(target - last) < 0.5 && transform.HasAnimatedProperties)
@@ -5692,7 +5694,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             transform.X = target;
             return;
         }
-        transform.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(target, TimeSpan.FromMilliseconds(340)) { EasingFunction = DockEase });
+        bool away = ReferenceEquals(transform, _navShift) && target > transform.X;
+        transform.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(target, TimeSpan.FromMilliseconds(away ? 110 : 200)) { EasingFunction = away ? NavAwayEase : DockEase });
     }
 
     public void ApplyGradientOpacityLive(double opacity)
