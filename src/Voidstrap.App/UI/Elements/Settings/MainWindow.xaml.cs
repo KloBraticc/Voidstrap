@@ -5638,6 +5638,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private static void AnimateTo(UIElement target, DependencyProperty property, double value, bool animate)
     {
+        if (property == WidthProperty && target is FrameworkElement element && double.IsNaN(element.Width))
+            element.Width = element.ActualWidth;
         if (!animate)
         {
             target.BeginAnimation(property, null);
