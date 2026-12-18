@@ -154,6 +154,7 @@ public partial class SessionDock : Window
         ["reviews"] = "reviews",
         ["web"] = "web",
         ["clips"] = "clips",
+        ["keybindings"] = "keybindings",
     };
     private bool _resumeOnFocus;
     private bool _resumePopout;
@@ -229,10 +230,112 @@ public partial class SessionDock : Window
 
     private void OnDockKey(object sender, System.Windows.Input.KeyEventArgs e)
     {
-        if (e.Key != System.Windows.Input.Key.Escape)
-            return;
-        e.Handled = true;
-        CloseDock();
+        System.Windows.Input.Key key = e.Key == System.Windows.Input.Key.System ? e.SystemKey : e.Key;
+        uint modifiers = 0;
+        System.Windows.Input.ModifierKeys held = System.Windows.Input.Keyboard.Modifiers;
+        if (held.HasFlag(System.Windows.Input.ModifierKeys.Control)) modifiers |= OverlayShortcut.Control;
+        if (held.HasFlag(System.Windows.Input.ModifierKeys.Alt)) modifiers |= OverlayShortcut.Alt;
+        if (held.HasFlag(System.Windows.Input.ModifierKeys.Shift)) modifiers |= OverlayShortcut.Shift;
+        if (held.HasFlag(System.Windows.Input.ModifierKeys.Windows)) modifiers |= OverlayShortcut.Windows;
+
+        uint virtualKey = (uint)System.Windows.Input.KeyInterop.VirtualKeyFromKey(key);
+        foreach (KeyValuePair<string, OverlayShortcut> binding in App.Settings.Prop.SessionKeybindings ?? [])
+        {
+            if (binding.Value.Key == virtualKey && binding.Value.Modifiers == modifiers)
+            {
+                e.Handled = true;
+                RunCatalogKeybinding(binding.Key);
+                return;
+            }
+        }
+
+        if (key == System.Windows.Input.Key.Escape && modifiers == 0)
+        {
+            e.Handled = true;
+            CloseDock();
+        }
+    }
+
+    public static bool IsMusicCatalogKeybinding(string command) =>
+        command is "Previous track"
+            or "Play / pause"
+            or "Next track"
+            or "Seek backward"
+            or "Seek forward"
+            or "Volume down"
+            or "Volume up"
+            or "Mute";
+
+    public static bool TryRunGlobalCatalogKeybinding(string command)
+    {
+        switch (command)
+        {
+            case "Previous track":
+                _ = SpotifyNowPlaying.SkipAsync(false);
+                return true;
+            case "Play / pause":
+                _ = SpotifyNowPlaying.ToggleAsync();
+                return true;
+            case "Next track":
+                _ = SpotifyNowPlaying.SkipAsync(true);
+                return true;
+            case "Seek backward":
+                _ = SpotifyNowPlaying.SeekRelativeAsync(TimeSpan.FromSeconds(-10));
+                return true;
+            case "Seek forward":
+                _ = SpotifyNowPlaying.SeekRelativeAsync(TimeSpan.FromSeconds(10));
+                return true;
+            case "Volume down":
+                _ = SpotifyNowPlaying.ChangeVolumeAsync(-0.05);
+                return true;
+            case "Volume up":
+                _ = SpotifyNowPlaying.ChangeVolumeAsync(0.05);
+                return true;
+            case "Mute":
+                _ = SpotifyNowPlaying.ToggleMuteAsync();
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    public void RunCatalogKeybinding(string command)
+    {
+        switch (command)
+        {
+            case "Chat with friends": OpenAction("chat"); break;
+            case "Server browser": OpenAction("browser"); break;
+            case "Games": OpenAction("games"); break;
+            case "Game history": OpenAction("history"); break;
+            case "Music": OpenAction("music"); break;
+            case "Server details": OpenAction("details"); break;
+            case "Community reviews": OpenAction("reviews"); break;
+            case "Browser": OpenAction("web"); break;
+            case "Copy invite": OpenAction("invite"); break;
+            case "Server location": RunQuickToggle("quick:location"); break;
+            case "Clock": RunQuickToggle("quick:clock"); break;
+            case "Crosshair": RunQuickToggle("quick:crosshair"); break;
+            case "Keystrokes": RunQuickToggle("quick:keystrokes"); break;
+            case "Music island": RunQuickToggle("quick:music"); break;
+            case "Previous track": _ = SpotifyNowPlaying.SkipAsync(false); break;
+            case "Play / pause": _ = SpotifyNowPlaying.ToggleAsync(); break;
+            case "Next track": _ = SpotifyNowPlaying.SkipAsync(true); break;
+            case "Seek backward": _ = SpotifyNowPlaying.SeekRelativeAsync(TimeSpan.FromSeconds(-10)); break;
+            case "Seek forward": _ = SpotifyNowPlaying.SeekRelativeAsync(TimeSpan.FromSeconds(10)); break;
+            case "Volume down": _ = SpotifyNowPlaying.ChangeVolumeAsync(-0.05); break;
+            case "Volume up": _ = SpotifyNowPlaying.ChangeVolumeAsync(0.05); break;
+            case "Mute": _ = SpotifyNowPlaying.ToggleMuteAsync(); break;
+            case "Expand / collapse island":
+                if (_nowPlaying != null)
+                    MorphIsland(!_islandExpanded);
+                break;
+            case "Close / hide island":
+                if (Voidstrap.Utility.Platform.UsesLinuxHost)
+                    _islandWindow?.Hide();
+                else
+                    NowPlayingPopup.IsOpen = false;
+                break;
+        }
     }
 
     public bool IsOpen => _opened && !_closed;

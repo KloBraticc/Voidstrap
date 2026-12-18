@@ -51,6 +51,7 @@ public sealed partial class OverlayShortcut
             return "Num " + (key - 0x60);
         return key switch
         {
+            0x1B => "Esc",
             0x20 => "Space",
             0x09 => "Tab",
             0x0D => "Enter",

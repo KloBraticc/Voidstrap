@@ -325,6 +325,7 @@ public sealed partial class SessionPanelWindow : Window
             "server" => "\uE946",
             "reviews" => "\uE734",
             "web" => "\uE774",
+            "keybindings" => "\uE765",
             _ => null,
         };
 
@@ -847,6 +848,8 @@ public sealed partial class SessionPanelWindow : Window
     private void OnKey(object sender, KeyEventArgs e)
     {
         if (_view is SessionNotificationSettings { IsRecordingShortcut: true })
+            return;
+        if (_view is SessionKeybindingsWindow keybindings && keybindings.HandleHostedPreviewKeyDown(e))
             return;
         if (_view is SessionOverlayLayoutEditor { IsScreenDragActive: true })
             return;

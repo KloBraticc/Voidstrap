@@ -381,6 +381,8 @@ namespace Voidstrap.Models.Persistable
 
         public bool SessionDockSpotify { get; set; } = true;
 
+        public bool AllowMusicIslandShortcutsOutsideGame { get; set; } = false;
+
         public bool DockToggleServerLocation { get; set; }
 
         public bool DockToggleClock { get; set; }
@@ -407,6 +409,10 @@ namespace Voidstrap.Models.Persistable
 
         // Shortcut that opens the session dock, Ctrl+Alt+L by default; a key of 0 means no shortcut
         public OverlayShortcut SessionDockShortcut { get; set; } = new();
+
+        // Additional Session Dock and Music Island keybindings. These are kept separately from the
+        // registered global shortcuts above until those actions have dedicated settings fields.
+        public Dictionary<string, OverlayShortcut> SessionKeybindings { get; set; } = [];
 
         public bool ClipperEnabled { get; set; } = false;
 

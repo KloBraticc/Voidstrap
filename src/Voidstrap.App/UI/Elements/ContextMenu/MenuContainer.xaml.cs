@@ -93,6 +93,8 @@ public partial class MenuContainer : WpfUiWindow
     private bool _crosshairHotkeySuspended;
     private OverlayShortcut? _registeredCrosshairShortcut;
     private IDisposable? _portableCrosshairHotkey;
+    private readonly Dictionary<int, string> _catalogHotkeyCommands = [];
+    private readonly Dictionary<int, IDisposable> _portableCatalogHotkeys = [];
     private int _clipSaveActive;
     private SessionNotifier? _sessionNotifier;
 
@@ -161,6 +163,7 @@ public partial class MenuContainer : WpfUiWindow
             _source?.AddHook(WindowMessage);
         }
         RefreshSessionDockHotkey();
+        RefreshCatalogHotkeys();
         RefreshRiShadeHotkey();
         RefreshClipperHotkey();
         RefreshCrosshairHotkey();
@@ -226,6 +229,91 @@ public partial class MenuContainer : WpfUiWindow
             return;
         }
         instance.RefreshSessionDockHotkey();
+    }
+
+    public static void SyncCatalogHotkeys()
+    {
+        MenuContainer? instance = _currentInstance;
+        if (instance == null || instance._closed)
+            return;
+        if (!instance.Dispatcher.CheckAccess())
+        {
+            instance.Dispatcher.BeginInvoke(new Action(instance.RefreshCatalogHotkeys));
+            return;
+        }
+        instance.RefreshCatalogHotkeys();
+    }
+
+    private const int CatalogHotkeyBase = 0x5800;
+    private const int CatalogHotkeyLimit = 0x58FF;
+
+    private void RefreshCatalogHotkeys()
+    {
+        if (_closed)
+            return;
+        if (Voidstrap.Utility.Platform.IsWindows)
+        {
+            foreach (int id in _catalogHotkeyCommands.Keys.ToArray())
+                UnregisterHotKey(_handle, id);
+        }
+        foreach (IDisposable hotkey in _portableCatalogHotkeys.Values)
+            hotkey.Dispose();
+        _catalogHotkeyCommands.Clear();
+        _portableCatalogHotkeys.Clear();
+
+        int idCounter = CatalogHotkeyBase;
+        foreach (KeyValuePair<string, OverlayShortcut> entry in App.Settings.Prop.SessionKeybindings ?? [])
+        {
+            if (idCounter > CatalogHotkeyLimit || entry.Value?.IsSet != true)
+                continue;
+            int id = idCounter++;
+            _catalogHotkeyCommands[id] = entry.Key;
+            if (Voidstrap.UI.PortableOverlay.Active)
+            {
+                string command = entry.Key;
+                IDisposable? hotkey = RegisterPortableShortcut(
+                    entry.Value,
+                    () =>
+                    {
+                        if (!_closed && !Dispatcher.HasShutdownStarted)
+                            Dispatcher.BeginInvoke(new Action(() => ExecuteCatalogHotkey(command)));
+                    }
+                );
+                if (hotkey != null)
+                    _portableCatalogHotkeys[id] = hotkey;
+            }
+            else if (Voidstrap.Utility.Platform.IsWindows)
+                RegisterHotKey(_handle, id, entry.Value.Modifiers | 0x4000, entry.Value.Key);
+        }
+    }
+
+    private void ExecuteCatalogHotkey(string command)
+    {
+        if (_closed)
+            return;
+        try
+        {
+            if (SessionDock.IsMusicCatalogKeybinding(command))
+            {
+                if (_activityWatcher is { InGame: true } || App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame)
+                    SessionDock.TryRunGlobalCatalogKeybinding(command);
+                return;
+            }
+            if (_activityWatcher is not { InGame: true })
+                return;
+            if (_activityWatcher == null)
+            {
+                if (_sessionDock != null)
+                    _sessionDock.RunCatalogKeybinding(command);
+                return;
+            }
+            SessionDock dock = EnsureSessionDock(_activityWatcher);
+            dock.RunCatalogKeybinding(command);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException("MenuContainer::CatalogHotkey", ex);
+        }
     }
 
     public static void SyncRiShadeHotkey()
@@ -619,6 +707,12 @@ public partial class MenuContainer : WpfUiWindow
 
     private IntPtr WindowMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
+        if (message == 0x0312 && _catalogHotkeyCommands.TryGetValue(wParam.ToInt32(), out string? catalogCommand))
+        {
+            handled = true;
+            ExecuteCatalogHotkey(catalogCommand);
+            return IntPtr.Zero;
+        }
         if (message == 0x0312 && wParam.ToInt32() == CrosshairHotkeyId)
         {
             handled = true;
@@ -744,6 +838,9 @@ public partial class MenuContainer : WpfUiWindow
                     "Settings",
                     () => new SessionNotificationSettings(CurrentGameIconSource, _activityWatcher?.Data?.GameName, SendTestNotification)
                 );
+                break;
+            case "keybindings":
+                _sessionDock?.ShowTool("keybindings", "Keybindings", () => new SessionKeybindingsWindow());
                 break;
             case "clips":
                 if (App.Settings.Prop.ClipperEnabled)

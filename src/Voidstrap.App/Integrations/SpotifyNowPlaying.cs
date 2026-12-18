@@ -97,6 +97,74 @@ public static class SpotifyNowPlaying
         return _fromApp ? PressAsync(next ? "control-button-skip-forward" : "control-button-skip-back") : SpotifyDesktopSession.SkipAsync(next);
     }
 
+    public static async Task SeekRelativeAsync(TimeSpan delta)
+    {
+        if (Voidstrap.Utility.Platform.IsMacOS)
+            return;
+        SpotifyDesktopTrack? track = await ReadAsync(null).ConfigureAwait(false);
+        if (track is not { Duration.Ticks: > 0 })
+            return;
+        double position = track.PositionNow.TotalSeconds + delta.TotalSeconds;
+        double progress = Math.Clamp(position / track.Duration.TotalSeconds, 0, 1);
+        if (_fromApp)
+        {
+            Dispatcher? dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher == null || dispatcher.HasShutdownStarted || !SpotifyEngine.Shared.IsRunning)
+                return;
+            if (dispatcher.CheckAccess())
+                await SpotifyEngine.Shared.SeekAsync(progress).ConfigureAwait(false);
+            else
+                await dispatcher.InvokeAsync(() => SpotifyEngine.Shared.SeekAsync(progress)).Task.Unwrap();
+        }
+        else
+            await SpotifyDesktopSession.SeekAsync(progress, track.Duration).ConfigureAwait(false);
+    }
+
+    public static async Task SetVolumeAsync(double volume)
+    {
+        if (Voidstrap.Utility.Platform.IsMacOS)
+            return;
+        volume = Math.Clamp(volume, 0, 1);
+        if (_fromApp)
+        {
+            Dispatcher? dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher == null || dispatcher.HasShutdownStarted || !SpotifyEngine.Shared.IsRunning)
+                return;
+            if (dispatcher.CheckAccess())
+                await SpotifyEngine.Shared.SetVolumeAsync(volume).ConfigureAwait(false);
+            else
+                await dispatcher.InvokeAsync(() => SpotifyEngine.Shared.SetVolumeAsync(volume)).Task.Unwrap();
+        }
+        else
+            await SpotifyDesktopSession.SetVolumeAsync(volume).ConfigureAwait(false);
+    }
+
+    private static bool _muted;
+    private static double _volumeBeforeMute = 1;
+
+    public static async Task ToggleMuteAsync()
+    {
+        if (Voidstrap.Utility.Platform.IsMacOS)
+            return;
+        if (_muted)
+        {
+            await SetVolumeAsync(_volumeBeforeMute).ConfigureAwait(false);
+            _muted = false;
+            return;
+        }
+        SpotifyDesktopTrack? track = await ReadAsync(null).ConfigureAwait(false);
+        _volumeBeforeMute = track?.Volume ?? 1;
+        await SetVolumeAsync(0).ConfigureAwait(false);
+        _muted = true;
+    }
+
+    public static async Task ChangeVolumeAsync(double delta)
+    {
+        SpotifyDesktopTrack? track = await ReadAsync(null).ConfigureAwait(false);
+        await SetVolumeAsync((track?.Volume ?? 1) + delta).ConfigureAwait(false);
+        _muted = false;
+    }
+
     private static async Task PressAsync(string control)
     {
         Dispatcher? dispatcher = Application.Current?.Dispatcher;

@@ -1176,6 +1176,19 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
         }
     }
 
+    public bool AllowMusicIslandShortcutsOutsideGame
+    {
+        get => App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame;
+        set
+        {
+            if (App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame == value)
+                return;
+            App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame = value;
+            App.Settings.SaveDeferred();
+            OnPropertyChanged(nameof(AllowMusicIslandShortcutsOutsideGame));
+        }
+    }
+
     public bool DockToggleServerLocation
     {
         get => App.Settings.Prop.DockToggleServerLocation;
