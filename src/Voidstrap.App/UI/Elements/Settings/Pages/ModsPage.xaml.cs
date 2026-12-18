@@ -205,8 +205,6 @@ public partial class ModsPage : UiPage
             Voidstrap.UI.BreadcrumbHeader.Set(this, plugin);
         else
             Voidstrap.UI.BreadcrumbHeader.Clear(this);
-        if (Window.GetWindow(this) is Voidstrap.UI.Elements.Settings.MainWindow mainWindow)
-            mainWindow.RefreshGlobalSearchBoxVisibility();
     }
 
     private void OnBreadcrumbBack(object sender, RoutedEventArgs e)

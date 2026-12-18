@@ -169,8 +169,6 @@ public partial class FastFlagsPage : UiPage
                 Voidstrap.UI.BreadcrumbHeader.Clear(this);
         }
 
-        if (Window.GetWindow(this) is Voidstrap.UI.Elements.Settings.MainWindow mainWindow)
-            mainWindow.RefreshGlobalSearchBoxVisibility();
     }
 
     private void RestartNvidiaWarning(object sender, RoutedEventArgs e)

@@ -390,8 +390,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private double _targetRotation;
 
-    private DispatcherTimer _searchDebounceTimer = null!;
-
     private readonly List<PageSearchTarget> _pageSearchTargets = new List<PageSearchTarget>();
 
     private readonly List<TopSearchEntry> _topSearchEntriesList = new List<TopSearchEntry>();
@@ -454,20 +452,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private Dictionary<string, SymbolRegular>? _defaultSidebarIcons;
 
     private Dictionary<string, BitmapSource?>? _defaultSidebarImages;
-
-    private readonly List<Type> _pagesToHideSearchBox = new List<Type>
-    {
-        typeof(HomePage),
-        typeof(FastFlagEditorPage),
-        typeof(DownloadsPage),
-        typeof(NvidiaFFlagEditorPage),
-        typeof(ReleasesPage),
-        typeof(DonoPage),
-        typeof(LibraryPage),
-        typeof(PrivateServersPage),
-        typeof(AccountsPage),
-        typeof(AvatarPage),
-    };
 
     private LibraryPage? _libraryPage;
 
@@ -1110,7 +1094,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 Voidstrap.Integrations.Plugins.PluginAnchors.ApplyAll();
             })
         );
-        RefreshGlobalSearchBoxVisibility();
         if (BreadcrumbPanel != null)
         {
             BreadcrumbPanel.Visibility = Visibility.Visible;
@@ -1253,45 +1236,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             PageHeaderSlides[fromX] = slide;
         }
         return slide;
-    }
-
-    internal void RefreshGlobalSearchBoxVisibility()
-    {
-        object? content = RootFrame.Content;
-        bool hideSearchBox =
-            content != null
-            && (
-                _pagesToHideSearchBox.Contains(content.GetType())
-                || content is Voidstrap.UI.Elements.Settings.Pages.FastFlagsPage fastFlagsPage && fastFlagsPage.IsAdvancedTabSelected
-                || content is ModPacksPage modPacksPage && modPacksPage.IsModPackSelected
-            );
-        _searchSpanTimer?.Stop();
-        _searchBoxHidden = hideSearchBox;
-        bool animating = Wpf.Ui.Animations.Transitions.ApplyVisibilityTransition(GlobalSearchBox, !hideSearchBox, 160);
-        if (BreadcrumbPanel == null)
-            return;
-        if (hideSearchBox && animating)
-        {
-            if (_searchSpanTimer == null)
-            {
-                _searchSpanTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(180) };
-                _searchSpanTimer.Tick += SearchSpanTimer_Tick;
-            }
-            _searchSpanTimer.Start();
-            return;
-        }
-        Grid.SetColumnSpan(BreadcrumbPanel, hideSearchBox ? 2 : 1);
-    }
-
-    private System.Windows.Threading.DispatcherTimer? _searchSpanTimer;
-
-    private bool _searchBoxHidden;
-
-    private void SearchSpanTimer_Tick(object? sender, EventArgs e)
-    {
-        _searchSpanTimer?.Stop();
-        if (BreadcrumbPanel != null && _searchBoxHidden)
-            Grid.SetColumnSpan(BreadcrumbPanel, 2);
     }
 
     private void UpdateTopNavActive(object? content)
@@ -2167,7 +2111,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             IndexDynamicPageSearchEntries(page);
         }
-        PerformSearch(GlobalSearchBox.Text?.Trim() ?? "");
         if (pending)
         {
             ApplyPendingTopSearchEntry();
@@ -4417,7 +4360,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
         if (!string.IsNullOrWhiteSpace(searchQuery))
         {
-            GlobalSearchBox.Text = searchQuery;
             PerformSearch(searchQuery);
         }
 
@@ -4458,28 +4400,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         RootNavigation.Navigate(pageType);
     }
 
-    private void GlobalSearchBox_TextChanged(object sender, TextChangedEventArgs e)
-    {
-        if (_searchDebounceTimer == null)
-        {
-            _searchDebounceTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150L) };
-            _searchDebounceTimer.Tick += SearchDebounceTimer_Tick;
-        }
-        _searchDebounceTimer.Stop();
-        _searchDebounceTimer.Start();
-    }
-
-    private void SearchDebounceTimer_Tick(object? sender, EventArgs e)
-    {
-        _searchDebounceTimer?.Stop();
-        PerformSearch(GlobalSearchBox.Text?.Trim() ?? "");
-    }
-
     private readonly List<PageSearchTarget> _searchMatches = new List<PageSearchTarget>();
-
-    private int _searchMatchIndex;
-
-    private string _searchMatchQuery = "";
 
     private void PerformSearch(string query)
     {
@@ -4487,7 +4408,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (query.Length == 0 || RootFrame.Content is not Page page)
         {
             _searchMatches.Clear();
-            _searchMatchQuery = "";
             return;
         }
         try
@@ -4507,8 +4427,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             }
             _searchMatches.Clear();
             _searchMatches.AddRange(ranked.OrderBy(item => item.Rank).Select(item => item.Target));
-            _searchMatchIndex = 0;
-            _searchMatchQuery = query;
             if (_searchMatches.Count > 0)
                 ScrollToSearchMatch(_searchMatches[0]);
         }
@@ -4516,34 +4434,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             App.Logger.WriteException("MainWindow::PerformSearch", ex);
         }
-    }
-
-    private void GlobalSearchBox_PreviewKeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Escape)
-        {
-            GlobalSearchBox.Text = "";
-            _searchMatches.Clear();
-            e.Handled = true;
-            return;
-        }
-        if (e.Key != Key.Enter)
-            return;
-        e.Handled = true;
-        _searchDebounceTimer?.Stop();
-        string query = GlobalSearchBox.Text?.Trim() ?? "";
-        if (!string.Equals(query, _searchMatchQuery, StringComparison.Ordinal) || _searchMatches.Count == 0)
-        {
-            PerformSearch(query);
-            return;
-        }
-        int step = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? -1 : 1;
-        _searchMatchIndex = ((_searchMatchIndex + step) % _searchMatches.Count + _searchMatches.Count) % _searchMatches.Count;
-        PageSearchTarget match = _searchMatches[_searchMatchIndex];
-        if (match.Element.IsVisible)
-            ScrollToSearchMatch(match);
-        else
-            PerformSearch(query);
     }
 
     private static void ScrollToSearchMatch(PageSearchTarget match)
@@ -7611,12 +7501,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         TeardownHoverTag();
         if (_friendsPage != null)
             _friendsPage.RequestCountChanged -= FriendsPage_RequestCountChanged;
-        if (_searchSpanTimer != null)
-        {
-            _searchSpanTimer.Stop();
-            _searchSpanTimer.Tick -= SearchSpanTimer_Tick;
-            _searchSpanTimer = null;
-        }
         if (_isClosed)
             return;
         _isClosed = true;
@@ -7690,12 +7574,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             Voidstrap.Utility.AppNotifications.Changed -= OnAppNotificationsChanged;
             StopIntroCacheTimer();
             StopIntroWatchdog();
-            DispatcherTimer searchDebounceTimer = _searchDebounceTimer;
-            if (searchDebounceTimer != null)
-            {
-                searchDebounceTimer.Stop();
-                searchDebounceTimer.Tick -= SearchDebounceTimer_Tick;
-            }
         }
         catch { }
         try

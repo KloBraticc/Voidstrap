@@ -948,12 +948,7 @@
           <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Grid Row="0" Margin="0,0,0,5">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="Auto" />
-          </Grid.ColumnDefinitions>
-          <Grid Grid.Column="0" x:Name="BreadcrumbPanel" Margin="0,0,12,0" VerticalAlignment="Center" ClipToBounds="True">
+          <Grid x:Name="BreadcrumbPanel" Margin="0,0,12,0" VerticalAlignment="Center" ClipToBounds="True">
             <Grid.RenderTransform>
               <TranslateTransform x:Name="PageHeaderShift" />
             </Grid.RenderTransform>
@@ -980,9 +975,6 @@
               </ui:DropDownTitleButton>
             </StackPanel>
           </Grid>
-          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-            <ui:TextBox Name="GlobalSearchBox" Width="240" Height="36" Margin="0,0,8,0" VerticalContentAlignment="Center" HorizontalAlignment="Stretch" Visibility="Collapsed" PlaceholderText="{resources:Loc Ui_Main_SearchPlaceholder}" ClearButtonEnabled="True" Icon="Search24" TextChanged="GlobalSearchBox_TextChanged" PreviewKeyDown="GlobalSearchBox_PreviewKeyDown" />
-          </StackPanel>
         </Grid>
         <Border Name="PageSurface" Grid.Row="1" Margin="0" Padding="12,10,2,0" CornerRadius="8,0,0,0" Background="{DynamicResource LayerFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="1,1,0,0" SnapsToDevicePixels="True" UseLayoutRounding="True">
           <Grid>

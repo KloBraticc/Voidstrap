@@ -163,8 +163,6 @@ public partial class ModPacksPage : UiPage
             Voidstrap.UI.BreadcrumbHeader.Set(this, mod.Name);
         else
             Voidstrap.UI.BreadcrumbHeader.SetLocalized(this, nameof(Voidstrap.Resources.Strings.Ui_Mods_ModPacks));
-        if (Window.GetWindow(this) is MainWindow mainWindow)
-            mainWindow.RefreshGlobalSearchBoxVisibility();
     }
 
     private void OnBreadcrumbBack(object sender, RoutedEventArgs e)
