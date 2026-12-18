@@ -5560,8 +5560,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             PlaceBreadcrumb(true);
     }
 
-    private const double ExpanderWidth = 22.0;
-
     private double _iconsFullWidth;
 
     private bool _navExpanded;
@@ -5584,7 +5582,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         double rightEdge = TopRightPanel.IsLoaded && TopRightPanel.ActualWidth > 0
             ? TopRightPanel.TranslatePoint(new Point(0, 0), this).X
             : ActualWidth - CaptionReserve;
-        double movableFull = ExpanderWidth + _iconsFullWidth;
+        double movableFull = _iconsFullWidth;
         double dockedLeft = navLeft + fixedWidth + 2.0;
         bool docked = PageBreadcrumb.HasSubPage && rightEdge - movableFull - BreadcrumbGap > dockedLeft;
         BreadcrumbHost.MaxWidth = docked
@@ -5598,8 +5596,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         if (changed)
         {
             _navExpanded = false;
-            AnimateTo(TopNavExpander, OpacityProperty, docked ? 1.0 : 0.0, animate);
-            AnimateTo(TopNavExpander, WidthProperty, docked ? ExpanderWidth : 0.0, animate);
+            PageBreadcrumb.ShowsExpander = docked;
             ApplyNavIcons(animate);
         }
         Slide(_navShift, navTarget, ref _navTargetX, animate);
@@ -5627,7 +5624,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _iconsFullWidth = MeasureNavIcons();
         bool open = !_breadcrumbDocked || _navExpanded;
         animate &= IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
-        AnimateTo(TopNavExpanderRotate, RotateTransform.AngleProperty, _navExpanded ? 180.0 : 0.0, animate);
+        PageBreadcrumb.IsExpanded = _navExpanded;
         if (!_breadcrumbDocked && !animate)
         {
             TopNavIcons.BeginAnimation(WidthProperty, null);
@@ -5684,7 +5681,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void CollapseNavIfLeft()
     {
-        if (!TopNavMovable.IsMouseOver && !TopNavExpander.IsMouseOver)
+        if (!TopNavMovable.IsMouseOver && !PageBreadcrumb.IsExpanderMouseOver)
             SetNavExpanded(false);
     }
 
@@ -5693,7 +5690,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         CollapseNavIfLeft();
     }
 
-    private void TopNavExpander_Click(object sender, RoutedEventArgs e) => SetNavExpanded(!_navExpanded);
+    private void PageBreadcrumb_ExpanderClicked(object? sender, EventArgs e) => SetNavExpanded(!_navExpanded);
+
+    private void PageBreadcrumb_ExpanderEntered(object? sender, EventArgs e) => SetNavExpanded(true);
+
+    private void PageBreadcrumb_ExpanderLeft(object? sender, EventArgs e) =>
+        Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(CollapseNavIfLeft));
 
     private void SetNavExpanded(bool expanded)
     {
@@ -5817,6 +5819,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             TopRightPanel.SizeChanged += BreadcrumbAnchor_SizeChanged;
             BreadcrumbHost.SizeChanged += BreadcrumbHost_SizeChanged;
             PagesMenuPopup.Closed += NavMenuPopup_Closed;
+            PageBreadcrumb.ExpanderClicked += PageBreadcrumb_ExpanderClicked;
+            PageBreadcrumb.ExpanderEntered += PageBreadcrumb_ExpanderEntered;
+            PageBreadcrumb.ExpanderLeft += PageBreadcrumb_ExpanderLeft;
             ModPagesMenuPopup.Closed += NavMenuPopup_Closed;
             HasSubPageDescriptor.AddValueChanged(PageBreadcrumb, PageBreadcrumb_HasSubPageChanged);
             PlaceBreadcrumb();
@@ -7794,6 +7799,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             TopRightPanel.SizeChanged -= BreadcrumbAnchor_SizeChanged;
             BreadcrumbHost.SizeChanged -= BreadcrumbHost_SizeChanged;
             PagesMenuPopup.Closed -= NavMenuPopup_Closed;
+            PageBreadcrumb.ExpanderClicked -= PageBreadcrumb_ExpanderClicked;
+            PageBreadcrumb.ExpanderEntered -= PageBreadcrumb_ExpanderEntered;
+            PageBreadcrumb.ExpanderLeft -= PageBreadcrumb_ExpanderLeft;
             ModPagesMenuPopup.Closed -= NavMenuPopup_Closed;
             HasSubPageDescriptor.RemoveValueChanged(PageBreadcrumb, PageBreadcrumb_HasSubPageChanged);
             EffectLayer?.Dispose();
