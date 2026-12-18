@@ -5687,13 +5687,52 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         last = target;
         double current = transform.X;
-        if (!animate || (ReferenceEquals(transform, _navShift) && target > current))
+        bool nav = ReferenceEquals(transform, _navShift);
+        if (nav)
+            ClearTitleReveal();
+        if (!animate)
         {
             transform.BeginAnimation(TranslateTransform.XProperty, null);
             transform.X = target;
             return;
         }
-        transform.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(target, TimeSpan.FromMilliseconds(200)) { EasingFunction = DockEase });
+        TimeSpan duration = TimeSpan.FromMilliseconds(200);
+        if (nav && target > current)
+            RevealTitleBehindNav(current, target, duration);
+        transform.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(target, duration) { EasingFunction = DockEase });
+    }
+
+    private RectangleGeometry? _titleReveal;
+
+    private void RevealTitleBehindNav(double from, double to, TimeSpan duration)
+    {
+        double width = BreadcrumbHost.ActualWidth;
+        double height = BreadcrumbHost.ActualHeight + 40.0;
+        Rect start = new(-2000.0, -20.0, 2000.0 + Math.Max(0.0, width + from - to), height);
+        Rect end = new(-2000.0, -20.0, 2000.0 + width, height);
+        RectangleGeometry clip = new(start);
+        _titleReveal = clip;
+        BreadcrumbHost.Clip = clip;
+        RectAnimation reveal = new(start, end, duration) { EasingFunction = DockEase };
+        reveal.Completed += TitleReveal_Completed;
+        clip.BeginAnimation(RectangleGeometry.RectProperty, reveal);
+    }
+
+    private void TitleReveal_Completed(object? sender, EventArgs e)
+    {
+        if (sender is AnimationClock clock)
+            clock.Completed -= TitleReveal_Completed;
+        ClearTitleReveal();
+    }
+
+    private void ClearTitleReveal()
+    {
+        if (_titleReveal == null)
+            return;
+        _titleReveal.BeginAnimation(RectangleGeometry.RectProperty, null);
+        if (ReferenceEquals(BreadcrumbHost.Clip, _titleReveal))
+            BreadcrumbHost.Clip = null;
+        _titleReveal = null;
     }
 
     public void ApplyGradientOpacityLive(double opacity)
