@@ -557,7 +557,36 @@
         </StackPanel>
       </Border>
     </vscontrols:AnimatedPopup>
-    <Grid Name="RootGrid" Row="1" Margin="8,12,0,0" MouseMove="RootGrid_MouseMove" MouseLeave="RootGrid_MouseLeave">
+    <Grid x:Name="BreadcrumbHost" Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Panel.ZIndex="1001">
+      <Grid x:Name="BreadcrumbPanel" Margin="0,0,12,0" VerticalAlignment="Center" ClipToBounds="True">
+        <Grid.RenderTransform>
+          <TranslateTransform x:Name="PageHeaderShift" />
+        </Grid.RenderTransform>
+        <StackPanel x:Name="PageTitleHost" Orientation="Horizontal" HorizontalAlignment="Left">
+          <ui:Breadcrumb Name="PageBreadcrumb" Margin="6,0,0,0" FontSize="17" HorizontalAlignment="Left" Icon="Add12" Navigation="{Binding ElementName=RootNavigation}" />
+          <ui:DropDownTitleButton x:Name="HomeTargetButton" Margin="0" Padding="6,2,8,2" ChevronSize="15" ChevronThickness="2.5" Visibility="Collapsed" Text="" ToolTip="Roblox" AutomationProperties.Name="Roblox">
+            <ui:DropDownTitleButton.DropDownMenu>
+              <ContextMenu x:Name="HomeTargetMenu" HasDropShadow="False">
+                <ContextMenu.Template>
+                  <ControlTemplate TargetType="{x:Type ContextMenu}">
+                    <Border Margin="12" MinWidth="200" Background="{DynamicResource LauncherMenuBrush}" BorderBrush="{StaticResource LauncherMenuBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="6" TextElement.FontSize="13.5" TextElement.Foreground="{StaticResource LauncherTextPrimaryBrush}">
+                      <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                    </Border>
+                  </ControlTemplate>
+                </ContextMenu.Template>
+                <MenuItem x:Name="HomeTargetRoblox" Header="Roblox" Tag="Active" Style="{StaticResource TopBarMenuItemStyle}" Click="HomeTargetRoblox_Click">
+                  <MenuItem.Icon><Image Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/RobloxPlayerIcon.png" /></MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="HomeTargetStudio" Header="{resources:Loc Common_Studio}" Style="{StaticResource TopBarMenuItemStyle}" Click="HomeTargetStudio_Click">
+                  <MenuItem.Icon><Image Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/RobloxStudioIcon.png" /></MenuItem.Icon>
+                </MenuItem>
+              </ContextMenu>
+            </ui:DropDownTitleButton.DropDownMenu>
+          </ui:DropDownTitleButton>
+        </StackPanel>
+      </Grid>
+    </Grid>
+    <Grid Name="RootGrid" Row="1" Margin="8,0,0,0" MouseMove="RootGrid_MouseMove" MouseLeave="RootGrid_MouseLeave">
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition Height="*" />
@@ -947,35 +976,6 @@
           <RowDefinition Height="Auto" />
           <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <Grid Row="0" Margin="0,0,0,5">
-          <Grid x:Name="BreadcrumbPanel" Margin="0,0,12,0" VerticalAlignment="Center" ClipToBounds="True">
-            <Grid.RenderTransform>
-              <TranslateTransform x:Name="PageHeaderShift" />
-            </Grid.RenderTransform>
-            <StackPanel x:Name="PageTitleHost" Orientation="Horizontal" HorizontalAlignment="Left">
-              <ui:Breadcrumb Name="PageBreadcrumb" Margin="6,0,0,0" FontSize="17" HorizontalAlignment="Left" Icon="Add12" Navigation="{Binding ElementName=RootNavigation}" />
-              <ui:DropDownTitleButton x:Name="HomeTargetButton" Margin="0" Padding="6,2,8,2" ChevronSize="15" ChevronThickness="2.5" Visibility="Collapsed" Text="" ToolTip="Roblox" AutomationProperties.Name="Roblox">
-                <ui:DropDownTitleButton.DropDownMenu>
-                  <ContextMenu x:Name="HomeTargetMenu" HasDropShadow="False">
-                    <ContextMenu.Template>
-                      <ControlTemplate TargetType="{x:Type ContextMenu}">
-                        <Border Margin="12" MinWidth="200" Background="{DynamicResource LauncherMenuBrush}" BorderBrush="{StaticResource LauncherMenuBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="6" TextElement.FontSize="13.5" TextElement.Foreground="{StaticResource LauncherTextPrimaryBrush}">
-                          <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
-                        </Border>
-                      </ControlTemplate>
-                    </ContextMenu.Template>
-                    <MenuItem x:Name="HomeTargetRoblox" Header="Roblox" Tag="Active" Style="{StaticResource TopBarMenuItemStyle}" Click="HomeTargetRoblox_Click">
-                      <MenuItem.Icon><Image Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/RobloxPlayerIcon.png" /></MenuItem.Icon>
-                    </MenuItem>
-                    <MenuItem x:Name="HomeTargetStudio" Header="{resources:Loc Common_Studio}" Style="{StaticResource TopBarMenuItemStyle}" Click="HomeTargetStudio_Click">
-                      <MenuItem.Icon><Image Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/RobloxStudioIcon.png" /></MenuItem.Icon>
-                    </MenuItem>
-                  </ContextMenu>
-                </ui:DropDownTitleButton.DropDownMenu>
-              </ui:DropDownTitleButton>
-            </StackPanel>
-          </Grid>
-        </Grid>
         <Border Name="PageSurface" Grid.Row="1" Margin="0" Padding="12,10,2,0" CornerRadius="8,0,0,0" Background="{DynamicResource LayerFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="1,1,0,0" SnapsToDevicePixels="True" UseLayoutRounding="True">
           <Grid>
             <Grid.RowDefinitions>

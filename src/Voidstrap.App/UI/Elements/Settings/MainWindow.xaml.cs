@@ -5510,6 +5510,21 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void AmbientEffects_Changed(object? sender, EventArgs e) => RefreshEffects();
 
+    private const double BreadcrumbGap = 12.0;
+
+    private const double CaptionReserve = 320.0;
+
+    private void BreadcrumbAnchor_SizeChanged(object sender, SizeChangedEventArgs e) => PlaceBreadcrumb();
+
+    private void PlaceBreadcrumb()
+    {
+        double afterNav = TopNavPanel.Margin.Left + TopNavPanel.ActualWidth + BreadcrumbGap;
+        double afterSidebar = RootGrid.Margin.Left + SidebarHost.ActualWidth + SidebarHost.Margin.Right + BreadcrumbGap;
+        double left = Math.Max(afterNav, afterSidebar);
+        BreadcrumbHost.Margin = new Thickness(left, 0, 0, 0);
+        BreadcrumbHost.MaxWidth = Math.Max(0.0, ActualWidth - left - CaptionReserve);
+    }
+
     public void ApplyGradientOpacityLive(double opacity)
     {
         try
@@ -5602,6 +5617,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             Voidstrap.UI.Effects.AmbientEffects.Changed -= AmbientEffects_Changed;
             Voidstrap.UI.Effects.AmbientEffects.Changed += AmbientEffects_Changed;
             RefreshEffects();
+            TopNavPanel.SizeChanged += BreadcrumbAnchor_SizeChanged;
+            SidebarHost.SizeChanged += BreadcrumbAnchor_SizeChanged;
+            SizeChanged += BreadcrumbAnchor_SizeChanged;
+            PlaceBreadcrumb();
             Voidstrap.UI.LinuxUiPerformance.Duration("Settings window loaded work", loadedStarted);
             await ((DispatcherObject)this).Dispatcher.InvokeAsync((Action)delegate { }, (DispatcherPriority)6);
             PlayIntro();
@@ -7570,6 +7589,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 _logsSubmenuCloseTimer = null;
             }
             Voidstrap.UI.Effects.AmbientEffects.Changed -= AmbientEffects_Changed;
+            TopNavPanel.SizeChanged -= BreadcrumbAnchor_SizeChanged;
+            SidebarHost.SizeChanged -= BreadcrumbAnchor_SizeChanged;
+            SizeChanged -= BreadcrumbAnchor_SizeChanged;
             EffectLayer?.Dispose();
             Voidstrap.Utility.AppNotifications.Changed -= OnAppNotificationsChanged;
             StopIntroCacheTimer();
