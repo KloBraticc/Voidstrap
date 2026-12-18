@@ -5678,6 +5678,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void TopNavMovable_MouseLeave(object sender, MouseEventArgs e) => SetNavExpanded(false);
 
+    private void NavMenuPopup_Closed(object? sender, EventArgs e)
+    {
+        if (!TopNavMovable.IsMouseOver)
+            SetNavExpanded(false);
+    }
+
     private void TopNavExpander_Click(object sender, RoutedEventArgs e) => SetNavExpanded(!_navExpanded);
 
     private void SetNavExpanded(bool expanded)
@@ -5801,6 +5807,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             SizeChanged += BreadcrumbAnchor_SizeChanged;
             TopRightPanel.SizeChanged += BreadcrumbAnchor_SizeChanged;
             BreadcrumbHost.SizeChanged += BreadcrumbHost_SizeChanged;
+            PagesMenuPopup.Closed += NavMenuPopup_Closed;
+            ModPagesMenuPopup.Closed += NavMenuPopup_Closed;
             HasSubPageDescriptor.AddValueChanged(PageBreadcrumb, PageBreadcrumb_HasSubPageChanged);
             PlaceBreadcrumb();
             Voidstrap.UI.LinuxUiPerformance.Duration("Settings window loaded work", loadedStarted);
@@ -7776,6 +7784,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             SizeChanged -= BreadcrumbAnchor_SizeChanged;
             TopRightPanel.SizeChanged -= BreadcrumbAnchor_SizeChanged;
             BreadcrumbHost.SizeChanged -= BreadcrumbHost_SizeChanged;
+            PagesMenuPopup.Closed -= NavMenuPopup_Closed;
+            ModPagesMenuPopup.Closed -= NavMenuPopup_Closed;
             HasSubPageDescriptor.RemoveValueChanged(PageBreadcrumb, PageBreadcrumb_HasSubPageChanged);
             EffectLayer?.Dispose();
             Voidstrap.Utility.AppNotifications.Changed -= OnAppNotificationsChanged;
