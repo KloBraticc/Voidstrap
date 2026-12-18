@@ -5681,21 +5681,19 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ApplyNavIcons(true);
     }
 
-    private static readonly CubicEase NavAwayEase = CreatePageHeaderEase();
-
     private void Slide(TranslateTransform transform, double target, ref double last, bool animate)
     {
         if (!animate && Math.Abs(target - last) < 0.5 && transform.HasAnimatedProperties)
             return;
         last = target;
-        if (!animate)
+        double current = transform.X;
+        if (!animate || (ReferenceEquals(transform, _navShift) && target > current))
         {
             transform.BeginAnimation(TranslateTransform.XProperty, null);
             transform.X = target;
             return;
         }
-        bool away = ReferenceEquals(transform, _navShift) && target > transform.X;
-        transform.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(target, TimeSpan.FromMilliseconds(away ? 110 : 200)) { EasingFunction = away ? NavAwayEase : DockEase });
+        transform.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(target, TimeSpan.FromMilliseconds(200)) { EasingFunction = DockEase });
     }
 
     public void ApplyGradientOpacityLive(double opacity)
