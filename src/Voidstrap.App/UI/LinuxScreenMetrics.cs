@@ -98,7 +98,7 @@ internal static class LinuxScreenMetrics
             if (unchanged && !force)
                 return false;
 
-            if (!Publish(width, height, workLeft, workTop, workWidth, workHeight))
+            if (!Publish(width, height, workLeft, workTop, workWidth, workHeight, ReadVirtualSize(width, height)))
                 return false;
 
             _width = width;
@@ -172,7 +172,18 @@ internal static class LinuxScreenMetrics
         return true;
     }
 
-    private static bool Publish(int width, int height, int workLeft, int workTop, int workWidth, int workHeight)
+    private static (int Width, int Height) ReadVirtualSize(int primaryWidth, int primaryHeight)
+    {
+        if (
+            Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetScreenBounds(out int width, out int height)
+            && width >= primaryWidth
+            && height >= primaryHeight
+        )
+            return (width, height);
+        return (primaryWidth, primaryHeight);
+    }
+
+    private static bool Publish(int width, int height, int workLeft, int workTop, int workWidth, int workHeight, (int Width, int Height) virtualSize)
     {
         try
         {
@@ -190,8 +201,8 @@ internal static class LinuxScreenMetrics
             {
                 SetDouble(type, slotType, cacheValid, "_primaryScreenWidth", "PrimaryScreenWidth", width);
                 SetDouble(type, slotType, cacheValid, "_primaryScreenHeight", "PrimaryScreenHeight", height);
-                SetDouble(type, slotType, cacheValid, "_virtualScreenWidth", "VirtualScreenWidth", width);
-                SetDouble(type, slotType, cacheValid, "_virtualScreenHeight", "VirtualScreenHeight", height);
+                SetDouble(type, slotType, cacheValid, "_virtualScreenWidth", "VirtualScreenWidth", virtualSize.Width);
+                SetDouble(type, slotType, cacheValid, "_virtualScreenHeight", "VirtualScreenHeight", virtualSize.Height);
                 SetDouble(type, slotType, cacheValid, "_virtualScreenLeft", "VirtualScreenLeft", 0);
                 SetDouble(type, slotType, cacheValid, "_virtualScreenTop", "VirtualScreenTop", 0);
                 SetDouble(type, slotType, cacheValid, "_maximizedPrimaryScreenWidth", "MaximizedPrimaryScreenWidth", workWidth);
