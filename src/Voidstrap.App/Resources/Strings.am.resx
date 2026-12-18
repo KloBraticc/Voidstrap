@@ -355,7 +355,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>አስቀምጥ</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>አለመግባባት ሀብታም መገኘት</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>እገዛ</value>
@@ -701,7 +701,7 @@ Windows የምስክር ወረቀቱን መሰረዝዎን እንዲያረጋግ
     <value>ሰማያዊ</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>ባዶ ወጥመድ</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap ወደ አዲስ ስሪት ተሻሽሏል።</value>
@@ -1350,10 +1350,10 @@ Roblox በVoidstrap ለመጀመሪያ ጊዜ ሲያስጀምሩ ይጭናል።
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
-    <value>ጂኤልን ክፈት</value>
+    <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>ቩልካን</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ጫን</value>
@@ -1403,7 +1403,7 @@ Roblox በVoidstrap ለመጀመሪያ ጊዜ ሲያስጀምሩ ይጭናል።
     <value>ስቱዲዮ</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox ስቱዲዮ</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>የተጫዋች ምዝግብ ማስታወሻዎች</value>
@@ -1460,7 +1460,7 @@ Roblox በVoidstrap ለመጀመሪያ ጊዜ ሲያስጀምሩ ይጭናል።
     <value>የቅርብ ጊዜ ዝመናዎች እና ማስታወቂያዎች</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>ጨዋ</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>የ Linux runtimes Voidstrap Roblox ማስጀመሪያዎችን ያዋቅሩ። Sober ተጫዋቹን ያስኬዳል፣ Vinegar ስቱዲዮን ይሰራል። Voidstrap የሚቀይረው እርስዎ በግልጽ የሻሯቸውን አማራጮች ብቻ ነው።</value>
@@ -6518,10 +6518,10 @@ Voidstrap ወደ ዴስክቶፕ አቃፊው መፃፍ አልቻለም።</valu
     <value>Mocktailን በመጠቀም Robloxን በLinux ያስኬዳል።</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>ሞክቴል</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>ሮዝሜሪ</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary የ Roblox እና Roblox Studio ን በ Linuxላይ የ macOS ስሪቶችን እንዴት እንደሚያሄድ ያዋቅሩ።</value>
@@ -8403,10 +8403,10 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
     <value>ከፍለጋዎ ጋር የሚዛመዱ ሞዶች የሉም</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>ሮቦሎክስ</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox ስቱዲዮ</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>ቅንብሮችን አስገባ</value>

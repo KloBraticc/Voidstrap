@@ -355,7 +355,7 @@ Windows sal jou vra om die uitvee van die sertifikaat volgende te bevestig. Klik
     <value>Stoor</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Onenigheid Ryk Teenwoordigheid</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Help</value>
@@ -1460,7 +1460,7 @@ Wil jy toetsmodus aktiveer?</value>
     <value>Jongste opdaterings en aankondigings</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Nugter</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Stel die Linux looptye Voidstrap loods Roblox met. Sober bestuur die speler, Vinegar bestuur Studio. Voidstrap verander slegs opsies wat jy eksplisiet ignoreer.</value>
@@ -6521,7 +6521,7 @@ Fout: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Roosmaryn</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Stel op hoe Rosemary die macOS-weergawes van Roblox en Roblox Studio op Linuxlaat loop.</value>

@@ -701,7 +701,7 @@ Ki te kore, tena koa ripoata mai i tenei tuunga ma te [GitHub issue]({1}) me te 
     <value>Kahurangi</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Korekore</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Kua whakahoutia a Voidstrap ki tetahi putanga hou</value>
@@ -1459,7 +1459,7 @@ Kei te pirangi koe ki te whakahohe i te aratau whakamatautau?</value>
     <value>Nga whakahoutanga hou me nga panui</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Maamaa</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Whirihorahia te Linux runtime Voidstrap whakarewa Roblox ki. Ka whakahaerehia e Sober te kaitakaro, ko Vinegar te whakahaere Studio. Ka huri te Voidstrap i nga whiringa ka whakakorea e koe.</value>

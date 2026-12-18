@@ -355,7 +355,7 @@ Windows se jgħidlek biex tikkonferma li tħassar iċ-ċertifikat li jmiss. Ikkl
     <value>Ħlief</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Preżenza Sinjuri</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Għajnuna</value>
@@ -6521,7 +6521,7 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Klin</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Ikkonfigura kif Rosemary imexxi l-verżjonijiet macOS ta ' Roblox u Roblox Studio fuq Linux.</value>

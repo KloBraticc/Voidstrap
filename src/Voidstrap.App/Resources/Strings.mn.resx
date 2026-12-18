@@ -701,7 +701,7 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
     <value>Цэнхэр</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Хоосон тууз</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap шинэ хувилбарт шинэчлэгдсэн</value>
@@ -1353,7 +1353,7 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Вулкан</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Ачаалал</value>
@@ -1460,7 +1460,7 @@ Roblox-гVoidstrap -тэй анх удаа ажиллуулахад суулга
     <value>Хамгийн сүүлийн үеийн шинэчлэлтүүд болон зарлалууд</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Ухаантай</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>-ийг тохируулна уу Linux ажиллах хугацаа Voidstrap хөөргөдөг Roblox хамт. Sober тоглогч ажиллуулдаг, Vinegar Studio ажиллуулдаг. Voidstrap зөвхөн таны хүчингүй болгосон сонголтуудыг өөрчилнө.</value>
@@ -6518,10 +6518,10 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
     <value>Mocktail-ээр дамжуулан Linux дээр Roblox ажиллуулна.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Моктейль</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Розмари</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary Roblox болон Roblox Studio -ийн macOS хувилбаруудыг Linuxдээр хэрхэн ажиллуулахыг тохируулна уу.</value>

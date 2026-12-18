@@ -701,7 +701,7 @@ Windows папросіць вас пацвердзіць выдаленне се
     <value>Сіні</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Войдстрап</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap быў абноўлены да новай версіі</value>
@@ -1353,7 +1353,7 @@ Roblox будзе ўсталяваны пры першым запуску з д�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Вулкан</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Нагрузка</value>
@@ -1403,7 +1403,7 @@ Roblox будзе ўсталяваны пры першым запуску з д�
     <value>Студыя</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Студыя Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Журналы гульцоў</value>
@@ -1460,7 +1460,7 @@ Roblox будзе ўсталяваны пры першым запуску з д�
     <value>Апошнія абнаўленні і аб'явы</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Цвярозы</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Наладзьце асяроддзе выканання Linux, з дапамогай якога Voidstrap запускае Roblox. Sober кіруе плэерам, Vinegar кіруе Studio. Voidstrap змяняе толькі параметры, якія вы відавочна перавызначаеце.</value>
@@ -6518,10 +6518,10 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
     <value>Запускае Roblox у Linux праз Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Моктэйль</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Размарын</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Наладзьце, як Rosemary запускае версіі macOS Roblox і Roblox Studio на Linux.</value>
@@ -8406,7 +8406,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Студыя Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Імпарт налад</value>

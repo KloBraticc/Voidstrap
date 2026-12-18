@@ -355,7 +355,7 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
     <value>बचत गर्नुहोस्</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord रिच उपस्थिति</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>मद्दत गर्नुहोस्</value>
@@ -701,7 +701,7 @@ Windows ले तपाईंलाई अर्को प्रमाणपत
     <value>निलो</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>भोइडस्ट्र्याप</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap लाई नयाँ संस्करणमा अपग्रेड गरिएको छ</value>
@@ -1353,7 +1353,7 @@ Roblox स्थापना हुनेछ जब तपाईंले यस
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>वल्कन</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>लोड</value>
@@ -1403,7 +1403,7 @@ Roblox स्थापना हुनेछ जब तपाईंले यस
     <value>स्टुडियो</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>रोब्लोक्स स्टुडियो</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>खेलाडी लगहरू</value>
@@ -1460,7 +1460,7 @@ Roblox स्थापना हुनेछ जब तपाईंले यस
     <value>नवीनतम अपडेट र घोषणाहरू</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>शान्त</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux रनटाइमहरू कन्फिगर गर्नुहोस् Voidstrap सँग Roblox सुरु हुन्छ। Sober ले प्लेयर चलाउँछ, Vinegar स्टुडियो चलाउँछ। Voidstrap ले तपाईंले स्पष्ट रूपमा ओभरराइड गर्ने विकल्पहरू मात्र परिवर्तन गर्दछ।</value>
@@ -6518,10 +6518,10 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
     <value>Mocktail मार्फत Linux मा Roblox चलाउँछ।</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>मकटेल</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>रोजमेरी</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary ले Linuxमा Roblox र Roblox Studio को macOS संस्करणहरू कसरी चलाउँछ कन्फिगर गर्नुहोस्।</value>
@@ -8404,10 +8404,10 @@ Voidstrap ले प्रत्येक फाइललाई लाइब्�
     <value>तपाईंको खोजसँग मिल्ने मोड छैन</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>रोब्लोक्स</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>रोब्लोक्स स्टुडियो</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>सेटिङहरू आयात गर्नुहोस्</value>

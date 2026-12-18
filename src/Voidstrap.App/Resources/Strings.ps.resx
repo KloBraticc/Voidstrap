@@ -355,7 +355,7 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
     <value>خوندي کړئ</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>د بډایه شتون اختلاف</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>مرسته</value>
@@ -701,7 +701,7 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
     <value>آبي</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>وایډسټراپ</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap نوي نسخه ته لوړ شوی</value>
@@ -1353,7 +1353,7 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>ولکان</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>بار</value>
@@ -1403,7 +1403,7 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
     <value>سټوډیو</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>روبلوکس سټوډیو</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>د لوبغاړو ثبتونه</value>
@@ -1460,7 +1460,7 @@ Roblox به نصب شي کله چې تاسو د لومړي ځل لپاره دVoi
     <value>وروستي تازه معلومات او اعلانونه</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>هوښیار</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>د Linux رن ټایم ترتیب کړئ Voidstrap د Roblox سره پیل کوي. Sober لوبغاړی چلوي، Vinegar سټوډیو چلوي. Voidstrap یوازې هغه اختیارونه بدلوي چې تاسو یې په ښکاره ډول پورته کوئ.</value>
@@ -6518,7 +6518,7 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
     <value>Roblox د Mocktail له لارې په Linux کې چلوي.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>ماکټیل</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
     <value>Rosemary</value>
@@ -8404,10 +8404,10 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
     <value>هېڅ موډ ستاسو له لټون سره سمون نه لري</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>روبلوکس</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>روبلوکس سټوډیو</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>ترتیبات راوړل</value>

@@ -355,7 +355,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>সংরক্ষণ করুন</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>ডিসকর্ড রিচ প্রেজেন্স</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>সাহায্য</value>
@@ -701,7 +701,7 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
     <value>নীল</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>ভয়ডস্ট্র্যাপ</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap একটি নতুন সংস্করণে আপগ্রেড করা হয়েছে৷</value>
@@ -1353,7 +1353,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকে Voids
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>ভলকান</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>লোড</value>
@@ -1403,7 +1403,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকে Voids
     <value>স্টুডিও</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>রোবলক্স স্টুডিও</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>প্লেয়ার লগ</value>
@@ -1662,7 +1662,7 @@ Roblox ইনস্টল হবে যখন আপনি এটিকে Voids
     <value>VNG অপসারণ করা একটি অ্যাকাউন্ট স্থানান্তরকে বিপরীত করে না বা বিশ্বব্যাপী অ্যাপ অ্যাক্সেস পুনরুদ্ধার করে না।</value>
   </data>
   <data name="Mtu.Title" xml:space="preserve">
-    <value>এমটিইউ</value>
+    <value>MTU</value>
   </data>
   <data name="Mtu.Description" xml:space="preserve">
     <value>Roblox সহ সমস্ত অ্যাপের জন্য প্যাকেটের আকার সীমিত করে। প্রশাসক অ্যাক্সেস প্রয়োজন এবং পুনরায় আরম্ভ করার পরে অব্যাহত থাকে। পিং উন্নত নাও হতে পারে.</value>
@@ -8403,10 +8403,10 @@ Voidstrap লাইব্রেরি ইনস্টল করার আগে 
     <value>আপনার অনুসন্ধানের সাথে মেলে এমন কোনো মড নেই</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>রোবলক্স</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>রোবলক্স স্টুডিও</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>সেটিংস ইমপোর্ট করুন</value>

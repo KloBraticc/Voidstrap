@@ -343,7 +343,7 @@
     <value>حذف</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>مشاركه تفاعلك على "Discord"</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>مساعدة</value>
@@ -6578,19 +6578,19 @@
     <value>الترا جراي</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>حزام الفراغ</value>
+    <value>Voidstrap</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
-    <value>برنامج OpenGL</value>
+    <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>فولكان</value>
+    <value>Vulkan</value>
   </data>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>دليل الإصدار</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>استوديو روبلوكس</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
@@ -8709,10 +8709,10 @@
     <value>لا توجد تعديلات تطابق بحثك</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>روبلوكس</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>استوديو روبلوكس</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>استيراد الإعدادات</value>

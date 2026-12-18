@@ -701,7 +701,7 @@ Windows ga-ajụ gị ka ị gosi na ihichapụ akwụkwọ na-esote. Pịa Ee i
     <value>Acha anụnụ anụnụ</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Ọdụdọ</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Ekwalitela Voidstrap ka ọ bụrụ ụdị ọhụrụ</value>
@@ -1350,7 +1350,7 @@ Mgbe enyere ya aka, ọ ga-amalite na-akpaghị aka Roblox ka emechiri Ntọala,
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
-    <value>Mepee GL</value>
+    <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>
@@ -1403,7 +1403,7 @@ Mgbe enyere ya aka, ọ ga-amalite na-akpaghị aka Roblox ka emechiri Ntọala,
     <value>Ụlọ ihe nkiri</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Ụlọ ọrụ Roblox Studio</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Ndekọ ọkpụkpọ</value>
@@ -1460,7 +1460,7 @@ Mgbe enyere ya aka, ọ ga-amalite na-akpaghị aka Roblox ka emechiri Ntọala,
     <value>Mmelite na ọkwa kacha ọhụrụ</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Dị nro</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Hazie Linux runtimes Voidstrap ji malite Roblox. Sober na-agba onye ọkpụkpọ ahụ, Vinegar na-agba Studio. Voidstrap na-agbanwe naanị nhọrọ ị kagburu ozugbo.</value>
@@ -8401,7 +8401,7 @@ kwe ya?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Ụlọ ọrụ Roblox Studio</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Bubata ntọala</value>

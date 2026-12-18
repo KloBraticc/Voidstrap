@@ -6539,7 +6539,7 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
     <value>保存</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord のリッチなプレゼンス</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.OK" xml:space="preserve">
     <value>わかりました</value>
@@ -6578,19 +6578,19 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
     <value>ウルトラグレー</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>ヴォイドストラップ</value>
+    <value>Voidstrap</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>バルカン</value>
+    <value>Vulkan</value>
   </data>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>バージョンガイド</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>ロブロックススタジオ</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
@@ -8710,10 +8710,10 @@ Voidstrapはプログラム、他のフォルダー、Robloxのログイン情�
     <value>検索に一致する MOD はありません</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>ロブロックス</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>ロブロックススタジオ</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>設定をインポート</value>

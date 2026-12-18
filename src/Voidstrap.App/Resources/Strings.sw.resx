@@ -355,7 +355,7 @@ Windows itakuuliza uthibitishe kufuta cheti hapo baadaye. Bofya Ndiyo ili kumali
     <value>Hifadhi</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Tajiri Uwepo</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Msaada</value>
@@ -701,7 +701,7 @@ Ikiwa sivyo, basi tafadhali ripoti ubaguzi huu kupitia [ toleo laGitHub ]({1}) p
     <value>Bluu</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Mkanda wa utupu</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap imeboreshwa hadi toleo jipya</value>
@@ -1403,7 +1403,7 @@ Je, ungependa kuwezesha hali ya jaribio?</value>
     <value>Studio</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Studio ya Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Kumbukumbu za wachezaji</value>
@@ -1460,7 +1460,7 @@ Je, ungependa kuwezesha hali ya jaribio?</value>
     <value>Taarifa za hivi punde na matangazo</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Kiasi</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Sanidi nyakati za utekelezaji za Linux Voidstrap itazindua Roblox na. Sober inaendesha kicheza, Vinegar inaendesha Studio. Voidstrap hubadilisha chaguo pekee unazobatilisha kwa uwazi.</value>
@@ -8400,7 +8400,7 @@ Je, unairuhusu?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Studio ya Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Leta mipangilio</value>

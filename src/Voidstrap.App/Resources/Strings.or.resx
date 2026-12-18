@@ -355,7 +355,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ସଞ୍ଚୟ କରନ୍ତୁ |</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>ଅସନ୍ତୁଷ୍ଟ ଧନୀ ଉପସ୍ଥିତି |</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>ସାହାଯ୍ୟ</value>
@@ -701,7 +701,7 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
     <value>ନୀଳ</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>ଶୂନ୍ୟସ୍ଥାନ</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap କୁ ଏକ ନୂତନ ସଂସ୍କରଣକୁ ଉନ୍ନତ କରାଯାଇଛି |</value>
@@ -1353,7 +1353,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>ଭାଲକାନ୍</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ଲୋଡ୍ କର |</value>
@@ -1403,7 +1403,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ଷ୍ଟୁଡିଓ</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>ରୋବ୍ଲକ୍ସ ଷ୍ଟୁଡିଓ |</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>ପ୍ଲେୟାର୍ ଲଗ୍ |</value>
@@ -1460,7 +1460,7 @@ Roblox ସଂସ୍ଥାପିତ ହେବ | ଏହାପୂର୍ବରୁ, �
     <value>ସର୍ବଶେଷ ଅଦ୍ୟତନ ଏବଂ ଘୋଷଣା |</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>ସାବ୍ୟସ୍ତ |</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux ଚାଲିବା ସମୟକୁ ବିନ୍ୟାସ କରନ୍ତୁ Voidstrap ସହିତ Roblox ଲଞ୍ଚ କରେ | Sober ପ୍ଲେୟାର ଚଲାଇଥାଏ, Vinegar ଷ୍ଟୁଡିଓ ଚଲାଇଥାଏ | Voidstrap କେବଳ ବିକଳ୍ପଗୁଡ଼ିକୁ ପରିବର୍ତ୍ତନ କରେ ଯାହାକୁ ଆପଣ ସ୍ପଷ୍ଟ ଭାବରେ ନବଲିଖନ କରନ୍ତି |</value>
@@ -6518,10 +6518,10 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
     <value>Mocktail ମାଧ୍ୟମରେ Linux ରେ Roblox ଚଲାଏ।</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>ମକଟେଲ୍ |</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>ରୋଜେମାରି |</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary Roblox ଏବଂ Roblox Studio ର macOS ସଂସ୍କରଣକୁ Linuxରେ କିପରି ଚଲାଇଥାଏ ତାହା ବିନ୍ୟାସ କରନ୍ତୁ |</value>
@@ -8404,10 +8404,10 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
     <value>ଆପଣଙ୍କ ସନ୍ଧାନ ସହ ମେଳ ଖାଉଥିବା ମୋଡ୍ ନାହିଁ</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>ରୋବ୍ଲକ୍ସ |</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>ରୋବ୍ଲକ୍ସ ଷ୍ଟୁଡିଓ |</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>ସେଟିଂସ ଆମଦାନୀ କରନ୍ତୁ</value>

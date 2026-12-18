@@ -355,7 +355,7 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
     <value>შენახვა</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>უთანხმოება მდიდარი ყოფნა</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>დახმარება</value>
@@ -1353,7 +1353,7 @@ Roblox დაინსტალირდება, როდესაც პი�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>ვულკანი</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ჩატვირთვა</value>
@@ -1460,7 +1460,7 @@ Roblox დაინსტალირდება, როდესაც პი�
     <value>უახლესი განახლებები და განცხადებები</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>ფხიზელი</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux-ის კონფიგურაცია Voidstrap აწარმოებს Roblox-ს. Sober მართავს მოთამაშეს, Vinegar მართავს Studio. Voidstrap ცვლის მხოლოდ იმ ვარიანტებს, რომლებსაც აშკარად უგულებელყოფთ.</value>
@@ -6518,10 +6518,10 @@ Voidstrap-მ დესკტოპის საქაღალდეში ვ�
     <value>Roblox-ს Linux-ზე Mocktail-ის მეშვეობით უშვებს.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>მოქტეილი</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>როზმარინი</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>დააკონფიგურირეთ, როგორ გაუშვებს Rosemary Roblox-ისა და Roblox Studio -ის macOS ვერსიებს Linux-ზე.</value>
@@ -8404,7 +8404,7 @@ Voidstrap ამოწმებს ყველა ფაილს ბიბლ�
     <value>თქვენს ძიებას არცერთი მოდი არ ემთხვევა</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>რობლოქსი</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
     <value>Roblox Studio</value>

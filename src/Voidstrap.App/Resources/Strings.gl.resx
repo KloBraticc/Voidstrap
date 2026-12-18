@@ -355,7 +355,7 @@ Windows pedirache que confirmes a eliminación do certificado a continuación. F
     <value>Gardar</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Presenza</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Axuda</value>
@@ -701,7 +701,7 @@ Se non, informe desta excepción a través dun [ problemaGitHub ]({1}) xunto cun
     <value>Azul</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Correa do baleiro</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap actualizouse a unha nova versión</value>
@@ -1353,7 +1353,7 @@ Quere activar o modo de proba?</value>
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulcán</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Carga</value>
@@ -1403,7 +1403,7 @@ Quere activar o modo de proba?</value>
     <value>Estudio</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Estudio Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Rexistros dos xogadores</value>
@@ -1460,7 +1460,7 @@ Quere activar o modo de proba?</value>
     <value>Últimas actualizacións e anuncios</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sobrio</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Configure os tempos de execución de Linux que Voidstrap lanza Roblox. Sober executa o reprodutor, Vinegar executa Studio. Voidstrap só cambia as opcións que anulas explícitamente.</value>
@@ -6521,7 +6521,7 @@ Erro: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Romeu</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Configure como Rosemary executa as versións macOS de Roblox e Roblox Studio en Linux.</value>
@@ -8407,7 +8407,7 @@ Permíteo?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Estudio Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Importar axustes</value>

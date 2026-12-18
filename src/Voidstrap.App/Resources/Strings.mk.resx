@@ -355,7 +355,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Зачувај</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Раздор Богато присуство</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Помош</value>
@@ -701,7 +701,7 @@ Windows ќе побара од вас да го потврдите бришењ�
     <value>Сина</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Празнич</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap е надграден во нова верзија</value>
@@ -1353,7 +1353,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Вулкан</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Вчитај</value>
@@ -1403,7 +1403,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Студио</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Роблокс студио</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Дневници на играчи</value>
@@ -1460,7 +1460,7 @@ Roblox ќе се инсталира кога ќе го стартувате со
     <value>Најнови ажурирања и објави</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Трезен</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Конфигурирајте ги Linux работните времиња со Voidstrap го лансира Roblox. Sober го води плеерот, Vinegar го води Studio. Voidstrap ги менува само опциите што експлицитно ги отфрлате.</value>
@@ -6518,10 +6518,10 @@ Voidstrap не можеше да запише во папката на рабо�
     <value>Го извршува Roblox на Linux преку Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Моктел</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Рузмарин</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Конфигурирајте како Rosemary ги извршува верзиите macOS на Roblox и Roblox Studio на Linux.</value>
@@ -8404,10 +8404,10 @@ Voidstrap ја проверува секоја датотека во библи�
     <value>Ниеден мод не одговара на пребарувањето</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>Роблокс</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Роблокс студио</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Увези поставки</value>

@@ -6593,7 +6593,7 @@ Virhe: {0}</value>
     <value>Roblox Studio</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Raitis</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -6827,7 +6827,7 @@ Virhe: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosmariini</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Määritä, miten Rosemary suorittaa Robloxin ja Roblox Studion macOS-versioita Linuxissa.</value>

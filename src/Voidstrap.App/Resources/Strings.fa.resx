@@ -343,7 +343,7 @@
     <value>حذف</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>حضور غنی دیسکورد</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>کمک</value>
@@ -6581,19 +6581,19 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
     <value>فوق خاکستری</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>نوار خالی</value>
+    <value>Voidstrap</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>ولکان</value>
+    <value>Vulkan</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>استودیو Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>هوشیار</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -6824,10 +6824,10 @@ Voidstrap نتوانست در پوشهٔ دسکتاپ بنویسد.</value>
     <value>Roblox را در Linux با Mocktail اجرا می‌کند.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>موکتل</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>رزماری</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>تنظیم کنید Rosemary چگونه نسخه‌های macOS بازی Roblox و Roblox Studio را در Linux اجرا کند.</value>
@@ -8709,10 +8709,10 @@ Voidstrap برنامه‌ها، پوشه‌های دیگر و ورود شما ب
     <value>هیچ مادی با جستجوی شما مطابقت ندارد</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>روبلوکس</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>استودیو Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>وارد کردن تنظیمات</value>

@@ -355,7 +355,7 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
     <value>సేవ్ చేయండి</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>డిస్కార్డ్ రిచ్ ప్రెజెన్స్</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>సహాయం</value>
@@ -701,7 +701,7 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
     <value>నీలం</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>వాయిడ్‌స్ట్రాప్</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap కొత్త వెర్షన్కి అప్గ్రేడ్ చేయబడింది</value>
@@ -1353,7 +1353,7 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>వల్కన్</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>లోడ్ చేయండి</value>
@@ -1403,7 +1403,7 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
     <value>స్టూడియో</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>రోబ్లాక్స్ స్టూడియో</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>ప్లేయర్ లాగ్లు</value>
@@ -1460,7 +1460,7 @@ Roblox మీరు దీన్ని మొదటిసారిVoidstrap త�
     <value>తాజా నవీకరణలు మరియు ప్రకటనలు</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>హుందాగా</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux రన్టైమ్లను Voidstrap ప్రారంభించిన Roblox ని కాన్ఫిగర్ చేయండి. Sober ప్లేయర్ని నడుపుతుంది, Vinegar స్టూడియోని నడుపుతుంది. Voidstrap మీరు స్పష్టంగా భర్తీ చేసే ఎంపికలను మాత్రమే మారుస్తుంది.</value>
@@ -6518,10 +6518,10 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
     <value>Mocktail ద్వారా Linuxలో Robloxను నడుపుతుంది.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>మాక్‌టెయిల్</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>రోజ్మేరీ</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary Linuxలో Roblox మరియు Roblox Studio యొక్క macOS వెర్షన్లను ఎలా అమలు చేస్తుందో కాన్ఫిగర్ చేయండి.</value>
@@ -8403,10 +8403,10 @@ Voidstrap ప్రతి ఫైల్ను ఇన్స్టాల్ చే�
     <value>మీ శోధనకు సరిపోలే మోడ్‌లు లేవు</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>రోబ్లాక్స్</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>రోబ్లాక్స్ స్టూడియో</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>సెట్టింగ్‌లను దిగుమతి చేయండి</value>

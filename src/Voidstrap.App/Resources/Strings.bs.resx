@@ -1460,7 +1460,7 @@ Dok je omogućen, automatski će pokrenuti Robloxnakon zatvaranja postavki i pon
     <value>Najnovija ažuriranja i najave</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Trezan</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Konfigurišite Linux vremena izvođenja sa kojima Voidstrap pokreće Roblox. Sober pokreće plejer, Vinegar pokreće Studio. Voidstrap mijenja samo opcije koje eksplicitno poništavate.</value>

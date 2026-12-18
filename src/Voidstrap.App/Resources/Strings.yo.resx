@@ -355,7 +355,7 @@ Windows yoo beere lọwọ rẹ lati jẹrisi piparẹ ijẹrisi naa ni atẹle.
     <value>Fipamọ</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Rich Wiwa</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Egba Mi O</value>
@@ -1350,7 +1350,7 @@ Lakoko ti o ti ṣiṣẹ, yoo ṣe ifilọlẹ Roblox laifọwọyi lẹhin tit
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
-    <value>Ṣii GL</value>
+    <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
     <value>Vulkan</value>

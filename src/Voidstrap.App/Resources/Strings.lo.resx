@@ -355,7 +355,7 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
     <value>ບັນທຶກ</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>ຄວາມຂັດແຍ້ງທີ່ອຸດົມສົມບູນ</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>ຊ່ວຍເຫຼືອ</value>
@@ -701,7 +701,7 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
     <value>ສີຟ້າ</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>ເຊືອກຜູກ</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap ໄດ້ຮັບການອັບເກຣດເປັນເວີຊັ່ນໃໝ່</value>
@@ -1353,7 +1353,7 @@ Roblox ຈະຕິດຕັ້ງເມື່ອທ່ານເປີດມັ�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>ວັລຄານ</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ໂຫຼດ</value>
@@ -1460,7 +1460,7 @@ Roblox ຈະຕິດຕັ້ງເມື່ອທ່ານເປີດມັ�
     <value>ອັບເດດ ແລະປະກາດຫຼ້າສຸດ</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>ມີສະຕິ</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>ຕັ້ງຄ່າ Linux runtimes Voidstrap ເປີດຕົວ Roblox ກັບ. Sober ແລ່ນເຄື່ອງຫຼິ້ນ, Vinegar ແລ່ນ Studio. Voidstrap ປ່ຽນແປງພຽງແຕ່ທາງເລືອກທີ່ທ່ານລົບລ້າງຢ່າງຈະແຈ້ງ.</value>

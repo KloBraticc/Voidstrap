@@ -6460,7 +6460,7 @@ Erreur : {0}</value>
     <value>Enregistrer</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Présence riche en discorde</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.OK" xml:space="preserve">
     <value>D'accord</value>
@@ -6523,7 +6523,7 @@ Erreur : {0}</value>
     <value>Orange</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Sangle du Vide</value>
+    <value>Voidstrap</value>
   </data>
   <data name="Menu.About.Contributors.Code" xml:space="preserve">
     <value>Coder</value>
@@ -6544,7 +6544,7 @@ Erreur : {0}</value>
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulcan</value>
+    <value>Vulkan</value>
   </data>
   <data name="Dialog.Exception.Version" xml:space="preserve">
     <value>Version {0}</value>
@@ -6559,7 +6559,7 @@ Erreur : {0}</value>
     <value>Atelier</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Studio Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Common.Type" xml:space="preserve">
     <value>Tapez</value>
@@ -6568,7 +6568,7 @@ Erreur : {0}</value>
     <value>Message</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Sobre</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -6823,10 +6823,10 @@ Erreur : {0}</value>
     <value>Lance Roblox sous Linux avec Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Cocktail sans alcool</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Romarin</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Configurez la façon dont Rosemary exécute les versions macOS de Roblox et de Roblox Studio sous Linux.</value>
@@ -8711,7 +8711,7 @@ Autoriser ?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Studio Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Importer les paramètres</value>

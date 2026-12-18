@@ -6523,7 +6523,7 @@ Error: {0}</value>
     <value>Username</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Matino</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.HiDpi.Title" xml:space="preserve">
     <value>Mataas na DPI scaling</value>

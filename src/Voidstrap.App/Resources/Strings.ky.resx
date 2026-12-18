@@ -1353,7 +1353,7 @@ Roblox , аныVoidstrap менен биринчи жолу ишке кирги�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Вулкан</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Жүктөө</value>
@@ -1460,7 +1460,7 @@ Roblox , аныVoidstrap менен биринчи жолу ишке кирги�
     <value>Акыркы жаңылыктар жана жарыялар</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Собер</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux иштөө убактысын конфигурациялаңыз Voidstrap Roblox менен ишке киргизет. Sober ойноткучту, Vinegar Studio иштетет. Voidstrap сиз ачык эле жокко чыгарган параметрлерди гана өзгөртөт.</value>
@@ -6521,7 +6521,7 @@ Voidstrap рабочий папкага жаза алган жок.</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Розмари</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary Linuxде Roblox жана Roblox Studio macOS версияларын кантип иштетээрин конфигурациялаңыз.</value>

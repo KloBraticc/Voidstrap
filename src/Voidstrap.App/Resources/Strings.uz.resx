@@ -1403,7 +1403,7 @@ Test rejimini yoqmoqchimisiz?</value>
     <value>Studiya</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox studiyasi</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>O'yinchi jurnallari</value>
@@ -1460,7 +1460,7 @@ Test rejimini yoqmoqchimisiz?</value>
     <value>Eng so'nggi yangilanishlar va e'lonlar</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Hushyor</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux ish vaqtlarini sozlang Voidstrap Roblox bilan ishga tushiriladi. Sober pleerni, Vinegar Studioni boshqaradi. Voidstrap faqat siz aniq bekor qilgan variantlarni o'zgartiradi.</value>
@@ -6518,7 +6518,7 @@ xatosi: {0}</value>
     <value>Roblox-ni Linux-da Mocktail orqali ishga tushiradi.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mokteyl</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
     <value>Rosemary</value>
@@ -8406,7 +8406,7 @@ Ruxsat berasizmi?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox studiyasi</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Sozlamalarni import qilish</value>

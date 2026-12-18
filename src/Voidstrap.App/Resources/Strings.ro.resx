@@ -6518,7 +6518,7 @@ Eroare: {0}</value>
     <value>Salvați</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Prezență bogată în discord</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.OK" xml:space="preserve">
     <value>Bine</value>
@@ -6590,7 +6590,7 @@ Eroare: {0}</value>
     <value>Roblox Studio</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Treaz</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -6827,7 +6827,7 @@ Eroare: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rozmarin</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Setează cum rulează Rosemary versiunile macOS ale Roblox și Roblox Studio pe Linux.</value>

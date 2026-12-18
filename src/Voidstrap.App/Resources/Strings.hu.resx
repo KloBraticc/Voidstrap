@@ -6536,7 +6536,7 @@ Hiba: {0}</value>
     <value>Mentés</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord gazdag jelenlét</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
     <value>Roblox (~2014)</value>
@@ -6590,10 +6590,10 @@ Hiba: {0}</value>
     <value>Stúdió</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox Stúdió</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Józan</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -6827,7 +6827,7 @@ Hiba: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rozmaring</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Állítsd be, hogyan futtassa a Rosemary a Roblox és a Roblox Studio macOS verzióit Linuxon.</value>
@@ -8713,7 +8713,7 @@ Engedélyezed?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox Stúdió</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Beállítások importálása</value>

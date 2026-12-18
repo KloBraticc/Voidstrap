@@ -355,7 +355,7 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
     <value>לְהַצִיל</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>נוכחות עשירה בדיסקורד</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>עֶזרָה</value>
@@ -1353,7 +1353,7 @@ Roblox יותקן כאשר תפעיל אותו עם Voidstrap בפעם הראש�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>וולקן</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>לִטעוֹן</value>
@@ -1403,7 +1403,7 @@ Roblox יותקן כאשר תפעיל אותו עם Voidstrap בפעם הראש�
     <value>סטוּדִיוֹ</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>סטודיו רובלוקס</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>יומני שחקן</value>
@@ -8398,10 +8398,10 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
     <value>אין מודים שתואמים לחיפוש</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>רובלוקס</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>סטודיו רובלוקס</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>ייבוא הגדרות</value>

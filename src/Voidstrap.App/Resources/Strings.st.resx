@@ -1403,7 +1403,7 @@ O ka thabela ho nolofalletsa mokhoa oa teko?</value>
     <value>Setudio</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Studio ea Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Lirafshoa tsa libapali</value>
@@ -1460,7 +1460,7 @@ O ka thabela ho nolofalletsa mokhoa oa teko?</value>
     <value>Lintlafatso tsa morao-rao le litsebiso</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Ho hlaphohetsoe kelellong</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Lokisa linako tsa Linux Voidstrap e qala Roblox ka. Sober e tsamaisa sebapali, Vinegar e tsamaisa Studio. Voidstrap e fetola feela likhetho tseo u li hlakolang ka ho hlaka.</value>
@@ -8400,7 +8400,7 @@ E lumella?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Studio ea Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Kenya disetting</value>

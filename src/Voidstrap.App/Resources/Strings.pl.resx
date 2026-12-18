@@ -343,7 +343,7 @@ Następnie Windows poprosi cię o potwierdzenie usunięcia certyfikatu. Kliknij 
     <value>Usuń</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Status aktywności Discord</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Pomoc</value>
@@ -6572,13 +6572,13 @@ Błąd: {0}</value>
     <value>Ultraszary</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>Pusty pasek</value>
+    <value>Voidstrap</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Wulkan</value>
+    <value>Vulkan</value>
   </data>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>Przewodnik po wersji</value>
@@ -6587,10 +6587,10 @@ Błąd: {0}</value>
     <value>Studio</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Studio Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Trzeźwy</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -6824,10 +6824,10 @@ Błąd: {0}</value>
     <value>Uruchamia Roblox w systemie Linux przez Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Makieta</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rozmaryn</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Ustaw, jak Rosemary uruchamia wersje Roblox i Roblox Studio na macOS w systemie Linux.</value>
@@ -8713,7 +8713,7 @@ Zezwolić?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Studio Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Importuj ustawienia</value>

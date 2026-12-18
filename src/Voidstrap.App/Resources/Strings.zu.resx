@@ -355,7 +355,7 @@ Windows izokucela ukuthi uqinisekise ukususa isitifiketi ngokulandelayo. Chofoza
     <value>Londoloza</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>I-Discord Rich Presence</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Usizo</value>
@@ -701,7 +701,7 @@ Uma kungenjalo, sicela ubike lokhu okuhlukile [ngenkinga ye-GitHub ]({1}) kanye 
     <value>Okuluhlaza okwesibhakabhaka</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>I-Voidstrap</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>I-Voidstrap ithuthukiselwe enguqulweni entsha</value>
@@ -1348,10 +1348,10 @@ Ungathanda ukunika amandla imodi yokuhlola?</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
-    <value>I-OpenGL</value>
+    <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>I-Vulkan</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Layisha</value>
@@ -1401,7 +1401,7 @@ Ungathanda ukunika amandla imodi yokuhlola?</value>
     <value>Isitudiyo</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>I-Roblox Studio</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Izingodo zabadlali</value>
@@ -1458,7 +1458,7 @@ Ungathanda ukunika amandla imodi yokuhlola?</value>
     <value>Izibuyekezo zakamuva nezimemezelo</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Esangulukile</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Lungiselela izikhathi zokugijima ze- Linux i-Voidstrap eyethula i-Roblox nge. I- Sober isebenzisa isidlali, i- Vinegar iqhuba iSitudiyo. I-Voidstrap ishintsha kuphela izinketho ozibhala ngaphezulu ngokusobala.</value>
@@ -6512,10 +6512,10 @@ Iphutha: {0}</value>
     <value>Isebenzisa i-Roblox ku-Linux nge-Mocktail.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>I-Mocktail</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>I-rosemary</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Lungiselela ukuthi i- Rosemary izisebenzisa kanjani izinguqulo ze- macOS ze-Roblox ne-Roblox Studio ku- Linux.</value>
@@ -8395,10 +8395,10 @@ Uyakuvumela?</value>
     <value>Ayikho i mod ehambisana nosesho lwakho</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>I-Roblox</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>I-Roblox Studio</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Ngenisa izilungiselelo</value>

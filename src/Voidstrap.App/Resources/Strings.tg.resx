@@ -1353,7 +1353,7 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Вулкан</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Бор кардан</value>
@@ -1403,7 +1403,7 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
     <value>Студия</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Студияи Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Сабти плеер</value>
@@ -1460,7 +1460,7 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
     <value>Навсозиҳои охирин ва эълонҳо</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Ҳушёр</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Вақтҳои кории Linux-ро танзим кунед Voidstrap Roblox-ро бо. Sober плеерро идора мекунад, Vinegar Studio -ро идора мекунад. Voidstrap танҳо вариантҳоеро, ки шумо ба таври возеҳ бекор мекунед, тағир медиҳад.</value>
@@ -1662,7 +1662,7 @@ Roblox вақте насб мешавад, ки шумо онро боVoidstrap 
     <value>Хориҷ кардани VNG муҳоҷирати ҳисобро бозмегардонад ё дастрасии глобалии барномаро барқарор намекунад.</value>
   </data>
   <data name="Mtu.Title" xml:space="preserve">
-    <value>МТУ</value>
+    <value>MTU</value>
   </data>
   <data name="Mtu.Description" xml:space="preserve">
     <value>Андозаи бастаҳоро барои ҳама барномаҳо, аз ҷумла Roblox, маҳдуд мекунад. Дастрасии администраторро талаб мекунад ва пас аз бозоғозӣ боқӣ мемонад. Шояд пингро беҳтар накунад.</value>
@@ -6518,10 +6518,10 @@ Voidstrap ба ҷузвдони мизи корӣ навишта натавон�
     <value>Roblox-ро дар Linux тавассути Mocktail иҷро мекунад.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Моктейл</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Розмари</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Танзим кунед, ки чӣ тавр Rosemary версияҳои macOS-и Roblox ва Roblox Studio -ро дар Linuxиҷро мекунад.</value>
@@ -8406,7 +8406,7 @@ Voidstrap пеш аз насб кардани он ҳар як файлро бо
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Студияи Roblox</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Воридоти танзимот</value>

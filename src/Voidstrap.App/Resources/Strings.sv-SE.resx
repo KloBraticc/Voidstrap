@@ -6496,7 +6496,7 @@ Fel: {0}</value>
     <value>Spara</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord rik närvaro</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.OK" xml:space="preserve">
     <value>OK</value>
@@ -6580,7 +6580,7 @@ Fel: {0}</value>
     <value>Roblox Studio</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Nykter</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -6826,7 +6826,7 @@ Fel: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rosmarin</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Ställ in hur Rosemary kör macOS-versionerna av Roblox och Roblox Studio på Linux.</value>

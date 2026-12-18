@@ -355,7 +355,7 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
     <value>ಉಳಿಸಿ</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>ಅಪಶ್ರುತಿ ಶ್ರೀಮಂತ ಉಪಸ್ಥಿತಿ</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>ಸಹಾಯ</value>
@@ -701,7 +701,7 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
     <value>ನೀಲಿ</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>ಶೂನ್ಯಪಟ್ಟಿ</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap ಅನ್ನು ಹೊಸ ಆವೃತ್ತಿಗೆ ಅಪ್ಗ್ರೇಡ್ ಮಾಡಲಾಗಿದೆ</value>
@@ -1350,10 +1350,10 @@ Roblox ನೀವು ಅದನ್ನು ಮೊದಲ ಬಾರಿಗೆVoidstrap 
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
-    <value>ಓಪನ್ ಜಿಎಲ್</value>
+    <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>ವಲ್ಕನ್</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>ಲೋಡ್ ಮಾಡಿ</value>
@@ -1403,7 +1403,7 @@ Roblox ನೀವು ಅದನ್ನು ಮೊದಲ ಬಾರಿಗೆVoidstrap 
     <value>ಸ್ಟುಡಿಯೋ</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>ರೋಬ್ಲಾಕ್ಸ್ ಸ್ಟುಡಿಯೋ</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>ಆಟಗಾರರ ದಾಖಲೆಗಳು</value>
@@ -1460,7 +1460,7 @@ Roblox ನೀವು ಅದನ್ನು ಮೊದಲ ಬಾರಿಗೆVoidstrap 
     <value>ಇತ್ತೀಚಿನ ನವೀಕರಣಗಳು ಮತ್ತು ಪ್ರಕಟಣೆಗಳು</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>ಸಮಚಿತ್ತ</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux ರನ್ಟೈಮ್ಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ Voidstrap Roblox ಅನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ. Sober ಪ್ಲೇಯರ್ ಅನ್ನು ನಡೆಸುತ್ತದೆ, Vinegar ಸ್ಟುಡಿಯೋವನ್ನು ನಡೆಸುತ್ತದೆ. Voidstrap ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಅತಿಕ್ರಮಿಸುವ ಆಯ್ಕೆಗಳನ್ನು ಮಾತ್ರ ಬದಲಾಯಿಸುತ್ತದೆ.</value>
@@ -6518,10 +6518,10 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
     <value>Mocktail ಮೂಲಕ Linux ನಲ್ಲಿ Roblox ಅನ್ನು ಚಲಾಯಿಸುತ್ತದೆ.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>ಮಾಕ್ಟೇಲ್</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>ರೋಸ್ಮರಿ</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Rosemary Linuxನಲ್ಲಿ Roblox ಮತ್ತು Roblox Studio ನ macOS ಆವೃತ್ತಿಗಳನ್ನು ಹೇಗೆ ರನ್ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ.</value>
@@ -8404,10 +8404,10 @@ Voidstrap ಪ್ರತಿ ಫೈಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸು�
     <value>ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಹೊಂದುವ ಮಾಡ್ ಇಲ್ಲ</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>ರೋಬ್ಲಾಕ್ಸ್</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>ರೋಬ್ಲಾಕ್ಸ್ ಸ್ಟುಡಿಯೋ</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಿ</value>

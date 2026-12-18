@@ -6530,7 +6530,7 @@ Voidstrap не можа да запише в папката на работни�
     <value>Запазване</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Богато присъствие на Discord</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
     <value>Roblox (~2014)</value>
@@ -6584,7 +6584,7 @@ Voidstrap не можа да запише в папката на работни�
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Вулкан</value>
+    <value>Vulkan</value>
   </data>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>VersionGuid</value>
@@ -6593,7 +6593,7 @@ Voidstrap не можа да запише в папката на работни�
     <value>Roblox Studio</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Трезвен</value>
+    <value>Sober</value>
   </data>
   <data name="Vng.Title" xml:space="preserve">
     <value>Roblox VNG</value>
@@ -6827,7 +6827,7 @@ Voidstrap не можа да запише в папката на работни�
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Розмарин</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Настройте как Rosemary стартира версиите за macOS на Roblox и Roblox Studio в Linux.</value>

@@ -343,7 +343,7 @@
     <value>刪除</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord 活動狀態</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>幫助</value>
@@ -6572,13 +6572,13 @@ Voidstrap 無法寫入桌面資料夾。</value>
     <value>超灰</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>虛空帶</value>
+    <value>Voidstrap</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.OpenGL" xml:space="preserve">
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>伏爾甘</value>
+    <value>Vulkan</value>
   </data>
   <data name="Common.VersionGuid" xml:space="preserve">
     <value>版本指南</value>
@@ -6587,7 +6587,7 @@ Voidstrap 無法寫入桌面資料夾。</value>
     <value>工作室</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>羅布樂思工作室</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
     <value>Sober</value>
@@ -6596,7 +6596,7 @@ Voidstrap 無法寫入桌面資料夾。</value>
     <value>羅布樂思 VNG</value>
   </data>
   <data name="Mtu.Title" xml:space="preserve">
-    <value>最大傳輸單元</value>
+    <value>MTU</value>
   </data>
   <data name="FlagSearch.Label27" xml:space="preserve">
     <value>Ctrl+V</value>
@@ -8709,10 +8709,10 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>沒有符合你搜尋的模組</value>
   </data>
   <data name="Menu.Mods.Managed.TargetRoblox" xml:space="preserve">
-    <value>羅布樂思</value>
+    <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>羅布樂思工作室</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>匯入設定</value>

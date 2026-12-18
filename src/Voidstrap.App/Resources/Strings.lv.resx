@@ -355,7 +355,7 @@ Windows lūgs jums apstiprināt sertifikāta dzēšanu. Noklikšķiniet uz Jā, 
     <value>Saglabāt</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Nesaskaņu bagāta klātbūtne</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Palīdzība</value>
@@ -1353,7 +1353,7 @@ Vai vēlaties iespējot testa režīmu?</value>
     <value>OpenGL</value>
   </data>
   <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
-    <value>Vulkāns</value>
+    <value>Vulkan</value>
   </data>
   <data name="Menu.Load" xml:space="preserve">
     <value>Ielādēt</value>
@@ -1403,7 +1403,7 @@ Vai vēlaties iespējot testa režīmu?</value>
     <value>Studija</value>
   </data>
   <data name="Common.RobloxStudio" xml:space="preserve">
-    <value>Roblox studija</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Context.PlayerLogs" xml:space="preserve">
     <value>Spēlētāju žurnāli</value>
@@ -1460,7 +1460,7 @@ Vai vēlaties iespējot testa režīmu?</value>
     <value>Jaunākie atjauninājumi un paziņojumi</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Prātīgs</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux izpildlaika konfigurēšana Voidstrap palaiž Roblox ar. Sober vada atskaņotāju, Vinegar vada Studio. Voidstrap maina tikai tās opcijas, kuras jūs nepārprotami ignorējat.</value>
@@ -6521,7 +6521,7 @@ Kļūda: {0}</value>
     <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Rozmarīns</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Konfigurējiet, kā Rosemary palaiž Roblox un Roblox Studio macOS versijas uz Linux.</value>
@@ -8407,7 +8407,7 @@ Vai atļaut?</value>
     <value>Roblox</value>
   </data>
   <data name="Menu.Mods.Managed.TargetStudio" xml:space="preserve">
-    <value>Roblox studija</value>
+    <value>Roblox Studio</value>
   </data>
   <data name="Menu.Import.Title" xml:space="preserve">
     <value>Importēt iestatījumus</value>

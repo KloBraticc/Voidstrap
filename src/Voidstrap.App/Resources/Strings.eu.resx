@@ -355,7 +355,7 @@ Windows-k hurrengo ziurtagiria ezabatzea berresteko eskatuko dizu. Sakatu Bai ga
     <value>Gorde</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>Discord Presentzia aberatsa</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>Laguntza</value>
@@ -1460,7 +1460,7 @@ Proba modua gaitu nahi duzu?</value>
     <value>Azken eguneratzeak eta iragarkiak</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>Soila</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Konfiguratu Linux exekuzio-denborak Voidstrap-k Roblox abiarazten dituena. Sober-k erreproduzitzailea exekutatzen du, Vinegar-k Studio. Voidstrap-k esplizituki gainidazten dituzun aukerak soilik aldatzen ditu.</value>
@@ -6518,10 +6518,10 @@ Errorea: {0}</value>
     <value>Roblox Linuxen exekutatzen du Mocktail erabiliz.</value>
   </data>
   <data name="Menu.Mocktail.Title" xml:space="preserve">
-    <value>Mocktaila</value>
+    <value>Mocktail</value>
   </data>
   <data name="Menu.Rosemary.Title" xml:space="preserve">
-    <value>Erromeroa</value>
+    <value>Rosemary</value>
   </data>
   <data name="Menu.Rosemary.Description" xml:space="preserve">
     <value>Konfiguratu Rosemary -k Roblox eta Roblox Studio -ren macOS bertsioak Linux-en nola exekutatzen dituen.</value>

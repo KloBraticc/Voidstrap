@@ -355,7 +355,7 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
     <value>သိမ်းဆည်းပါ။</value>
   </data>
   <data name="Common.DiscordRichPresence" xml:space="preserve">
-    <value>သဘောထားကွဲလွဲမှု ကြွယ်ဝမှုရှိနေခြင်း။</value>
+    <value>Discord Rich Presence</value>
   </data>
   <data name="Common.Help" xml:space="preserve">
     <value>ကူညီကြပါ</value>
@@ -701,7 +701,7 @@ Windows သည် နောက်တစ်ကြိမ် လက်မှတ်�
     <value>အပြာ</value>
   </data>
   <data name="Enums.Theme.Voidstrap" xml:space="preserve">
-    <value>ခါးပတ်ကြိုး</value>
+    <value>Voidstrap</value>
   </data>
   <data name="InstallChecker.Updated" xml:space="preserve">
     <value>Voidstrap ကို ဗားရှင်းအသစ်သို့ အဆင့်မြှင့်တင်ထားပါသည်။</value>
@@ -1460,7 +1460,7 @@ Roblox သည် ၎င်းကိုVoidstrap ဖြင့် ပထမဆု�
     <value>နောက်ဆုံးရ အပ်ဒိတ်များနှင့် ကြေငြာချက်များ</value>
   </data>
   <data name="Menu.Sober.Title" xml:space="preserve">
-    <value>သမ္မာသတိ၊</value>
+    <value>Sober</value>
   </data>
   <data name="Menu.Sober.Description" xml:space="preserve">
     <value>Linux runtimes Voidstrap ကို Roblox ဖြင့် သတ်မှတ်ပါ။ Sober သည် ပလေယာကိုလုပ်ဆောင်သည်၊ Vinegar သည် Studio ကိုလုပ်ဆောင်သည်။ Voidstrap သည် သင် အထူးတလည် အစားထိုးထားသော ရွေးချယ်မှုများကိုသာ ပြောင်းလဲပါသည်။</value>
