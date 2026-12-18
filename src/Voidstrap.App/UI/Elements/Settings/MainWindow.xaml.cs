@@ -5593,10 +5593,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         double crumbTarget = docked ? dockedLeft - left : 0.0;
         double navTarget = docked ? BreadcrumbGap + Math.Min(BreadcrumbHost.ActualWidth, BreadcrumbHost.MaxWidth) - BreadcrumbPanel.Margin.Right - 10.0 : 0.0;
         bool changed = docked != _breadcrumbDocked;
-        PageBreadcrumb.ShowsExpander = docked && PageBreadcrumb.HasSubPage;
-        Visibility rootArrow = docked && !PageBreadcrumb.HasSubPage ? Visibility.Visible : Visibility.Collapsed;
-        RootExpander.Visibility = rootArrow;
-        RootExpanderSplit.Visibility = rootArrow;
+        PageBreadcrumb.ShowsExpander = docked;
         animate &= (changed || docked) && IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
         _breadcrumbDocked = docked;
         if (changed)
@@ -5630,7 +5627,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         bool open = !_breadcrumbDocked || _navExpanded;
         animate &= IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
         PageBreadcrumb.IsExpanded = _navExpanded;
-        RootExpanderIcon.Symbol = _navExpanded ? Wpf.Ui.Common.SymbolRegular.ChevronLeft20 : Wpf.Ui.Common.SymbolRegular.ChevronRight20;
         if (!_breadcrumbDocked && !animate)
         {
             TopNavIcons.BeginAnimation(WidthProperty, null);
@@ -5689,7 +5685,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void CollapseNavIfLeft()
     {
-        if (!TopNavMovable.IsMouseOver && !PageBreadcrumb.IsExpanderMouseOver && !RootExpander.IsMouseOver)
+        if (!TopNavMovable.IsMouseOver && !PageBreadcrumb.IsExpanderMouseOver)
             SetNavExpanded(false);
     }
 
@@ -5697,8 +5693,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         CollapseNavIfLeft();
     }
-
-    private void RootExpander_Click(object sender, RoutedEventArgs e) => SetNavExpanded(!_navExpanded);
 
     private void PageBreadcrumb_ExpanderClicked(object? sender, EventArgs e) => SetNavExpanded(!_navExpanded);
 

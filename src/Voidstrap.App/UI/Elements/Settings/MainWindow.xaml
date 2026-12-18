@@ -589,23 +589,6 @@
               </ContextMenu>
             </ui:DropDownTitleButton.DropDownMenu>
           </ui:DropDownTitleButton>
-          <Border x:Name="RootExpanderSplit" Width="1" Margin="6,8,0,6" Background="{DynamicResource DividerStrokeColorDefaultBrush}" Visibility="Collapsed" />
-          <Button x:Name="RootExpander" Margin="2,2,0,0" Padding="0" Focusable="False" Cursor="Hand" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="Collapsed" AutomationProperties.Name="{resources:Loc Ui_Nav_More}" Click="RootExpander_Click" MouseEnter="NavExpandZone_MouseEnter" MouseLeave="NavExpandZone_MouseLeave">
-            <Button.Template>
-              <ControlTemplate TargetType="{x:Type Button}">
-                <Border x:Name="Square" Padding="7,4,7,4" Background="Transparent" CornerRadius="4">
-                  <ContentPresenter VerticalAlignment="Center" />
-                </Border>
-                <ControlTemplate.Triggers>
-                  <Trigger Property="IsMouseOver" Value="True">
-                    <Setter TargetName="Square" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
-                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-                  </Trigger>
-                </ControlTemplate.Triggers>
-              </ControlTemplate>
-            </Button.Template>
-            <ui:SymbolIcon x:Name="RootExpanderIcon" FontSize="12" Symbol="ChevronRight20" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-          </Button>
         </StackPanel>
       </Grid>
     </Grid>
