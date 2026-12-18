@@ -5565,24 +5565,32 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         TopNavMovable.RenderTransform = _navShift;
         BreadcrumbHost.RenderTransform = _breadcrumbShift;
         double navLeft = TopNavPanel.Margin.Left;
+        double dividerWidth = TopNavMovableDivider.ActualWidth + TopNavMovableDivider.Margin.Left + TopNavMovableDivider.Margin.Right;
         double fixedWidth = TopNavPanel.ActualWidth - TopNavMovable.ActualWidth;
-        double afterNav = navLeft + TopNavPanel.ActualWidth + BreadcrumbGap;
+        double afterNav = navLeft + TopNavPanel.ActualWidth - dividerWidth + BreadcrumbGap;
         double afterSidebar = RootGrid.Margin.Left + SidebarHost.ActualWidth + SidebarHost.Margin.Right;
         double left = Math.Max(afterNav, afterSidebar);
         BreadcrumbHost.Margin = new Thickness(left, 0, 0, 0);
         double rightEdge = TopRightPanel.IsLoaded && TopRightPanel.ActualWidth > 0
             ? TopRightPanel.TranslatePoint(new Point(0, 0), this).X
             : ActualWidth - CaptionReserve;
-        double dockedLeft = navLeft + fixedWidth + BreadcrumbGap;
+        double dockedLeft = navLeft + fixedWidth + 2.0;
         bool docked = PageBreadcrumb.HasSubPage && rightEdge - TopNavMovable.ActualWidth - BreadcrumbGap > dockedLeft;
         BreadcrumbHost.MaxWidth = docked
             ? Math.Max(0.0, rightEdge - TopNavMovable.ActualWidth - BreadcrumbGap - dockedLeft)
             : Math.Max(0.0, ActualWidth - CaptionReserve - left);
         double crumbTarget = docked ? dockedLeft - left : 0.0;
-        double navTarget = docked ? Math.Min(BreadcrumbHost.ActualWidth, BreadcrumbHost.MaxWidth) : 0.0;
+        double navTarget = docked ? BreadcrumbGap + Math.Min(BreadcrumbHost.ActualWidth, BreadcrumbHost.MaxWidth) - BreadcrumbPanel.Margin.Right : -dividerWidth;
         animate &= (docked != _breadcrumbDocked || docked) && IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
         _breadcrumbDocked = docked;
         Slide(_navShift, navTarget, animate);
+        if (animate)
+            TopNavMovableDivider.BeginAnimation(OpacityProperty, new DoubleAnimation(docked ? 1.0 : 0.0, TimeSpan.FromMilliseconds(340)) { EasingFunction = DockEase });
+        else
+        {
+            TopNavMovableDivider.BeginAnimation(OpacityProperty, null);
+            TopNavMovableDivider.Opacity = docked ? 1.0 : 0.0;
+        }
         Slide(_breadcrumbShift, crumbTarget, animate);
     }
 
