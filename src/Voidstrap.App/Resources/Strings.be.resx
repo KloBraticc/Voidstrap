@@ -10582,4 +10582,10 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Канфеці</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>За ўсім</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Маляваць эфекты за карткамі і элементамі кіравання, а не над імі</value>
+  </data>
 </root>

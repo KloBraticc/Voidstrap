@@ -10889,4 +10889,10 @@ Activezi RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Confetti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>În spatele tuturor</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Desenează efectele în spatele cardurilor și controalelor, nu deasupra lor</value>
+  </data>
 </root>

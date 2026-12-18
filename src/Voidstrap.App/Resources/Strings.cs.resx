@@ -10888,4 +10888,10 @@ Zapnout RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfety</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Za vším</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Vykreslovat efekty za kartami a ovládacími prvky místo nad nimi</value>
+  </data>
 </root>

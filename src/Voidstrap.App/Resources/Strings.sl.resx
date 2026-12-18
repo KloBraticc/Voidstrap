@@ -10583,4 +10583,10 @@ Omogočim RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfeti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Za vsem</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Riši učinke za karticami in kontrolniki namesto čeznje</value>
+  </data>
 </root>

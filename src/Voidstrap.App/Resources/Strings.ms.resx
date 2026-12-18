@@ -10889,4 +10889,10 @@ Dayakan RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfeti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Di belakang semua</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Lukis kesan di belakang kad dan kawalan dan bukan di atasnya</value>
+  </data>
 </root>

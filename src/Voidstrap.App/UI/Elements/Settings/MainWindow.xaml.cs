@@ -5503,12 +5503,28 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         if (EffectLayer == null)
             return;
+        RefreshEffects(Voidstrap.UI.Effects.AmbientEffects.Active);
+    }
+
+    private void RefreshEffects(Voidstrap.Models.EffectPreset? preset)
+    {
+        if (EffectLayer == null)
+            return;
         EffectLayer.Physics = Voidstrap.UI.Effects.AmbientEffects.Physics;
-        EffectLayer.Apply(Voidstrap.UI.Effects.AmbientEffects.Active);
+        Panel.SetZIndex(EffectLayer, Voidstrap.UI.Effects.AmbientEffects.Behind ? 0 : EffectsOnTopZIndex);
+        EffectLayer.Apply(preset);
         EffectLayer.SetActive(IsActive && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion);
     }
 
-    private void AmbientEffects_Changed(object? sender, EventArgs e) => RefreshEffects();
+    private const int EffectsOnTopZIndex = 998;
+
+    private void AmbientEffects_Changed(object? sender, EventArgs e)
+    {
+        if (sender is Voidstrap.Models.EffectPreset preview)
+            RefreshEffects(preview);
+        else
+            RefreshEffects();
+    }
 
     private const double BreadcrumbGap = 12.0;
 

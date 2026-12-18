@@ -10582,4 +10582,10 @@ Ekzemplo:
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfetoj</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Malantaŭ ĉio</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Desegni la efektojn malantaŭ kartoj kaj regiloj anstataŭ super ili</value>
+  </data>
 </root>

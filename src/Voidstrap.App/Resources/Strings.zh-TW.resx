@@ -10890,4 +10890,10 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>彩紙</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>放在所有內容後面</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>將特效繪製在卡片和控制項後面，而不是覆蓋在上面</value>
+  </data>
 </root>

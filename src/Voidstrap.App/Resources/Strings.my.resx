@@ -10582,4 +10582,10 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>စက္ကူပွင့်</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>အားလုံး၏နောက်တွင်</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>အကျိုးသက်ရောက်မှုများကို ကတ်များနှင့် ထိန်းချုပ်မှုများ၏ အပေါ်တွင်မဟုတ်ဘဲ နောက်တွင် ဆွဲပါ</value>
+  </data>
 </root>

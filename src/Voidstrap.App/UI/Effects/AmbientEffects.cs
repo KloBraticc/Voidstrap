@@ -25,6 +25,8 @@ public static class AmbientEffects
 
     public static bool Physics => App.Settings.Prop.EffectPhysics;
 
+    public static bool Behind => App.Settings.Prop.EffectBehind;
+
     public static bool IsBuiltin(EffectPreset preset) => Builtins.Contains(preset);
 
     public static EffectPreset? Find(string? id)
@@ -60,6 +62,14 @@ public static class AmbientEffects
         App.Settings.Prop.EffectPhysics = enabled;
         Save();
     }
+
+    public static void SetBehind(bool enabled)
+    {
+        App.Settings.Prop.EffectBehind = enabled;
+        Save();
+    }
+
+    public static void Preview(EffectPreset preset) => Changed?.Invoke(preset, EventArgs.Empty);
 
     public static EffectPreset CreateCustom(EffectPreset source)
     {

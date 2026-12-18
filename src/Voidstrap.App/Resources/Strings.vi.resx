@@ -10888,4 +10888,10 @@ Bật RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Hoa giấy</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Phía sau mọi thứ</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Vẽ hiệu ứng phía sau thẻ và điều khiển thay vì đè lên trên</value>
+  </data>
 </root>

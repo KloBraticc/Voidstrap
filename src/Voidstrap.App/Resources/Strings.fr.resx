@@ -10887,4 +10887,10 @@ Activer RiShade ?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Confettis</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Derrière tout</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Dessiner les effets derrière les cartes et les contrôles plutôt que par dessus</value>
+  </data>
 </root>

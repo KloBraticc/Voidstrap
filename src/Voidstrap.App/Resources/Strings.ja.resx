@@ -10889,4 +10889,10 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>紙吹雪</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>すべての背面</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>エフェクトをカードやコントロールの上ではなく背面に描画します</value>
+  </data>
 </root>

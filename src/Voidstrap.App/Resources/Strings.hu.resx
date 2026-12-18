@@ -10889,4 +10889,10 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfetti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Minden mögött</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Az effektek a kártyák és vezérlők mögött jelenjenek meg, ne fölöttük</value>
+  </data>
 </root>

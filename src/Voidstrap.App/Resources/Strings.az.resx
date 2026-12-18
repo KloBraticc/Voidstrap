@@ -10584,4 +10584,10 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfetti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Hər şeyin arxasında</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Effektləri kartların və idarəetmə elementlərinin üstündə deyil, arxasında çəkin</value>
+  </data>
 </root>

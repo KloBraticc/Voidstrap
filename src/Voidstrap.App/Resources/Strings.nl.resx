@@ -10889,4 +10889,10 @@ RiShade inschakelen?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Confetti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Achter alles</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Teken de effecten achter kaarten en bedieningselementen in plaats van erover</value>
+  </data>
 </root>

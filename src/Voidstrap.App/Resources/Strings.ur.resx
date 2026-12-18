@@ -10582,4 +10582,10 @@ RiShade فعال کریں؟</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>کنفیٹی</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>ہر چیز کے پیچھے</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>اثرات کو کارڈز اور کنٹرولز کے اوپر نہیں بلکہ پیچھے بنائیں</value>
+  </data>
 </root>

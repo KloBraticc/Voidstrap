@@ -10888,4 +10888,10 @@
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>قصاصات ملونة</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>خلف كل شيء</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>ارسم التأثيرات خلف البطاقات وعناصر التحكم بدلا من فوقها</value>
+  </data>
 </root>

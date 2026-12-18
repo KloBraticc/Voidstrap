@@ -10577,4 +10577,10 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>קונפטי</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>מאחורי הכול</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>ציור האפקטים מאחורי כרטיסים ופקדים במקום מעליהם</value>
+  </data>
 </root>

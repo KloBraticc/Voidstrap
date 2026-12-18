@@ -10583,4 +10583,10 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>ਕਨਫੈਟੀ</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>ਸਭ ਦੇ ਪਿੱਛੇ</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>ਇਫੈਕਟਾਂ ਨੂੰ ਕਾਰਡਾਂ ਅਤੇ ਕੰਟਰੋਲਾਂ ਦੇ ਉੱਪਰ ਨਹੀਂ, ਪਿੱਛੇ ਦਿਖਾਓ</value>
+  </data>
 </root>

@@ -10582,4 +10582,10 @@ Galluogi RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Conffeti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Y tu ôl i bopeth</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Lluniwch yr effeithiau y tu ôl i gardiau a rheolyddion yn lle drostynt</value>
+  </data>
 </root>

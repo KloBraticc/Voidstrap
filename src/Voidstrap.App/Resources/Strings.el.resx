@@ -10582,4 +10582,10 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Κομφετί</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Πίσω από όλα</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Σχεδίαση των εφέ πίσω από κάρτες και στοιχεία ελέγχου αντί από πάνω</value>
+  </data>
 </root>

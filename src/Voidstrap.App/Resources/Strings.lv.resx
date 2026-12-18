@@ -10583,4 +10583,10 @@ Iespējot RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfeti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Aiz visa</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Zīmēt efektus aiz kartītēm un vadīklām, nevis virs tām</value>
+  </data>
 </root>

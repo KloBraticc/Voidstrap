@@ -10582,4 +10582,10 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>رەڭلىك قەغەز</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>ھەممىنىڭ ئارقىسىدا</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>ئۈنۈملەرنى كارتا ۋە كونتروللارنىڭ ئۈستىگە ئەمەس، ئارقىسىغا سىزىش</value>
+  </data>
 </root>

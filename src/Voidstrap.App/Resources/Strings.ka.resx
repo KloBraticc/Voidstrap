@@ -10583,4 +10583,10 @@ Uptime: {1}
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>კონფეტი</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>ყველაფრის უკან</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>ეფექტების დახატვა ბარათებისა და მართვის ელემენტების უკან და არა ზემოდან</value>
+  </data>
 </root>

@@ -8993,6 +8993,8 @@ namespace Voidstrap.Resources {
             public static string Ui_Effects_Title => ResourceManager.GetString("Ui.Effects.Title", resourceCulture);
         public static string Ui_Effects_Description => ResourceManager.GetString("Ui.Effects.Description", resourceCulture);
         public static string Ui_Effects_Physics => ResourceManager.GetString("Ui.Effects.Physics", resourceCulture);
+        public static string Ui_Effects_Behind => ResourceManager.GetString("Ui.Effects.Behind", resourceCulture);
+        public static string Ui_Effects_BehindDescription => ResourceManager.GetString("Ui.Effects.BehindDescription", resourceCulture);
         public static string Ui_Effects_PhysicsDescription => ResourceManager.GetString("Ui.Effects.PhysicsDescription", resourceCulture);
         public static string Ui_Effects_Density => ResourceManager.GetString("Ui.Effects.Density", resourceCulture);
         public static string Ui_Effects_Style => ResourceManager.GetString("Ui.Effects.Style", resourceCulture);

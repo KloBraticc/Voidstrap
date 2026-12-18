@@ -10583,4 +10583,10 @@ Gufungura RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Impapuro z'amabara</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Inyuma ya byose</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Shushanya ingaruka inyuma y'amakarita n'igenzura aho kuba hejuru yabyo</value>
+  </data>
 </root>

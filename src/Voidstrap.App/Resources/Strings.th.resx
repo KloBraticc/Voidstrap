@@ -10888,4 +10888,10 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>กระดาษโปรย</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>อยู่หลังทุกอย่าง</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>วาดเอฟเฟกต์ไว้หลังการ์ดและตัวควบคุมแทนที่จะอยู่ด้านบน</value>
+  </data>
 </root>

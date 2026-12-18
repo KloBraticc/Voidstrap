@@ -10583,4 +10583,10 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Конфети</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Зад сè</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Цртај ги ефектите зад картичките и контролите наместо над нив</value>
+  </data>
 </root>

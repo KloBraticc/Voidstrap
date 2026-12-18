@@ -10585,4 +10585,10 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Конфетти</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Бүхний ард</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Эффектүүдийг карт болон удирдлагын дээр биш, ард нь зурах</value>
+  </data>
 </root>

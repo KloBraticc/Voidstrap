@@ -10888,4 +10888,10 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfetti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Kaiken takana</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Piirrä tehosteet korttien ja säätimien taakse niiden päälle piirtämisen sijaan</value>
+  </data>
 </root>

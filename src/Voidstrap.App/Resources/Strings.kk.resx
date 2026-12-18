@@ -10585,4 +10585,10 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Конфетти</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Барлығының артында</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Әсерлерді карточкалар мен басқару элементтерінің үстіне емес, артына салу</value>
+  </data>
 </root>

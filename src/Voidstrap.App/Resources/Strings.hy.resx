@@ -10583,4 +10583,10 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Կոնֆետի</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Ամեն ինչի հետևում</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Նկարել էֆեկտները քարտերի և կառավարման տարրերի հետևում, ոչ թե վրայից</value>
+  </data>
 </root>

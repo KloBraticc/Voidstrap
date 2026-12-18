@@ -10583,4 +10583,10 @@ RiShade चालू करें?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>कॉन्फ़ेटी</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>सबके पीछे</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>इफ़ेक्ट को कार्ड और कंट्रोल के ऊपर नहीं, उनके पीछे दिखाएँ</value>
+  </data>
 </root>

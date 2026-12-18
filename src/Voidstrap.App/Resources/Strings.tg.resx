@@ -10584,4 +10584,10 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Конфетти</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Дар паси ҳама</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Эффектҳоро на болои кортҳо ва идоракунакҳо, балки дар паси онҳо кашед</value>
+  </data>
 </root>

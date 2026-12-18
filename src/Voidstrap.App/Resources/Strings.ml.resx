@@ -10583,4 +10583,10 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>കോൺഫെറ്റി</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>എല്ലാത്തിനും പിന്നിൽ</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>ഇഫക്റ്റുകൾ കാർഡുകൾക്കും നിയന്ത്രണങ്ങൾക്കും മുകളിലല്ല, പിന്നിൽ വരയ്ക്കുക</value>
+  </data>
 </root>

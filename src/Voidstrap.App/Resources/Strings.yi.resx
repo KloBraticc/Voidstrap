@@ -10582,4 +10582,10 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>קאָנפֿעטי</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>הינטער אַלץ</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>צייכן די עפֿעקטן הינטער קאַרטלעך און קאָנטראָלן אַנשטאָט איבער זיי</value>
+  </data>
 </root>

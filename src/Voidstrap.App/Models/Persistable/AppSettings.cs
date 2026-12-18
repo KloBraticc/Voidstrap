@@ -295,6 +295,7 @@ namespace Voidstrap.Models.Persistable
         public bool SnowWOWSOCOOLWpfSnowbtw { get; set; } = false;
         public string EffectPresetId { get; set; } = "";
         public bool EffectPhysics { get; set; } = true;
+        public bool EffectBehind { get; set; } = false;
         public List<Voidstrap.Models.EffectPreset> CustomEffectPresets { get; set; } = new();
 
         public string ClientPath { get; set; } = Path.Combine(Paths.Base, "Roblox", "Player");

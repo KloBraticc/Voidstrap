@@ -10577,4 +10577,10 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Kọnfeti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>N'azụ ihe niile</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>See mmetụta ndị ahụ n'azụ kaadị na njikwa kama n'elu ha</value>
+  </data>
 </root>

@@ -10583,4 +10583,10 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>ក្រដាសពណ៌</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>នៅពីក្រោយអ្វីៗទាំងអស់</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>គូរបែបផែននៅពីក្រោយកាត និងការគ្រប់គ្រង ជំនួសឱ្យនៅពីលើ</value>
+  </data>
 </root>

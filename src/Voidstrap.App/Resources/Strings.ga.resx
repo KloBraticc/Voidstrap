@@ -10583,4 +10583,10 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Coinfití</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Taobh thiar de gach rud</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Tarraing na maisíochtaí taobh thiar de chártaí agus rialuithe in ionad os a gcionn</value>
+  </data>
 </root>

@@ -10583,4 +10583,10 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>ಕಾನ್ಫೆಟಿ</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>ಎಲ್ಲದರ ಹಿಂದೆ</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>ಎಫೆಕ್ಟ್‌ಗಳನ್ನು ಕಾರ್ಡ್ ಮತ್ತು ಕಂಟ್ರೋಲ್‌ಗಳ ಮೇಲೆ ಅಲ್ಲ, ಹಿಂದೆ ಚಿತ್ರಿಸಿ</value>
+  </data>
 </root>

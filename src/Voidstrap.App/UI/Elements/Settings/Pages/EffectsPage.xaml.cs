@@ -32,9 +32,9 @@ public partial class EffectsPage : UiPage
         _saveTimer.Tick += SaveTimer_Tick;
         _loading = true;
         PhysicsToggle.IsChecked = AmbientEffects.Physics;
+        BehindToggle.IsChecked = AmbientEffects.Behind;
         KindBox.ItemsSource = Enum.GetValues<EffectKind>().Select(kind => new KindItem(kind, AmbientEffects.KindName(kind))).ToList();
         _loading = false;
-        Preview.Physics = AmbientEffects.Physics;
         RebuildList(AmbientEffects.Active);
     }
 
@@ -42,7 +42,6 @@ public partial class EffectsPage : UiPage
     {
         FlushSave();
         _saveTimer.Tick -= SaveTimer_Tick;
-        Preview.SetActive(false);
     }
 
     private void RebuildList(EffectPreset? select)
@@ -75,13 +74,6 @@ public partial class EffectsPage : UiPage
             ColorBox.Text = preset.Color;
             _loading = false;
         }
-        UpdatePreview();
-    }
-
-    private void UpdatePreview()
-    {
-        Preview.Apply(Selected);
-        Preview.SetActive(Selected != null);
     }
 
     private void PresetList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -95,9 +87,12 @@ public partial class EffectsPage : UiPage
 
     private void PhysicsToggle_Click(object sender, RoutedEventArgs e)
     {
-        bool enabled = PhysicsToggle.IsChecked == true;
-        Preview.Physics = enabled;
-        AmbientEffects.SetPhysics(enabled);
+        AmbientEffects.SetPhysics(PhysicsToggle.IsChecked == true);
+    }
+
+    private void BehindToggle_Click(object sender, RoutedEventArgs e)
+    {
+        AmbientEffects.SetBehind(BehindToggle.IsChecked == true);
     }
 
     private void Duplicate_Click(object sender, RoutedEventArgs e)
@@ -130,7 +125,7 @@ public partial class EffectsPage : UiPage
         preset.Opacity = OpacitySlider.Value;
         string color = ColorBox.Text.Trim();
         preset.Color = color.Length == 0 || IsColor(color) ? color : preset.Color;
-        UpdatePreview();
+        AmbientEffects.Preview(preset);
         _saveTimer.Stop();
         _saveTimer.Start();
     }

@@ -1,10 +1,5 @@
-<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.EffectsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:effects="clr-namespace:Voidstrap.UI.Effects" xmlns:resources="clr-namespace:Voidstrap.Resources" Title="{resources:Loc Ui_Effects_Title}" ui:Breadcrumb.Header="{resources:Loc Ui_Effects_Title}" Scrollable="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Loaded="Page_Loaded" Unloaded="Page_Unloaded">
+<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.EffectsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:resources="clr-namespace:Voidstrap.Resources" Title="{resources:Loc Ui_Effects_Title}" ui:Breadcrumb.Header="{resources:Loc Ui_Effects_Title}" Scrollable="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Loaded="Page_Loaded" Unloaded="Page_Unloaded">
   <StackPanel Margin="0,4,14,14">
-    <Border Height="240" CornerRadius="8" ClipToBounds="True" BorderThickness="1" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-      <Grid Background="Transparent">
-        <effects:AmbientEffectLayer x:Name="Preview" />
-      </Grid>
-    </Border>
     <ui:CardControl Margin="0,8,0,0" BorderThickness="1" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
       <ui:CardControl.Header>
         <StackPanel>
@@ -13,6 +8,15 @@
         </StackPanel>
       </ui:CardControl.Header>
       <ui:ToggleSwitch x:Name="PhysicsToggle" Click="PhysicsToggle_Click" />
+    </ui:CardControl>
+    <ui:CardControl Margin="0,8,0,0" BorderThickness="1" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+      <ui:CardControl.Header>
+        <StackPanel>
+          <TextBlock FontSize="14" Text="{resources:Loc Ui_Effects_Behind}" />
+          <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Ui_Effects_BehindDescription}" TextWrapping="Wrap" />
+        </StackPanel>
+      </ui:CardControl.Header>
+      <ui:ToggleSwitch x:Name="BehindToggle" Click="BehindToggle_Click" />
     </ui:CardControl>
     <TextBlock Margin="0,24,0,0" FontSize="20" FontWeight="Medium" Text="{resources:Loc Common_Presets}" />
     <ListBox x:Name="PresetList" Margin="0,8,0,0" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="PresetList_SelectionChanged">

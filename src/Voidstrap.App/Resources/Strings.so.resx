@@ -10579,4 +10579,10 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Waraaqo midab leh</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Gadaashii wax walba</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Ku sawir saamaynta gadaasha kaararka iyo kontaroolada halkii ay dushooda ka ahaan lahayd</value>
+  </data>
 </root>

@@ -10585,4 +10585,10 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Конфете</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Иза свега</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Цртај ефекте иза картица и контрола уместо преко њих</value>
+  </data>
 </root>

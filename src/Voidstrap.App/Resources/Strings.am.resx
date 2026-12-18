@@ -10582,4 +10582,10 @@ RiShade ይንቃ?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>ኮንፈቲ</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>ከሁሉም ጀርባ</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>ተፅዕኖዎቹን ከካርዶች እና መቆጣጠሪያዎች በላይ ሳይሆን ከኋላቸው ይሳሉ</value>
+  </data>
 </root>

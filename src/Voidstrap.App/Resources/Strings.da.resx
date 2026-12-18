@@ -10582,4 +10582,10 @@ Aktivér RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfetti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Bag alt</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Tegn effekterne bag kort og kontroller i stedet for oven på dem</value>
+  </data>
 </root>

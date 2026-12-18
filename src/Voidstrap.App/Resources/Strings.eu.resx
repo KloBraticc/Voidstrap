@@ -10582,4 +10582,10 @@ RiShade gaitu?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfetia</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Guztiaren atzean</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Marraztu efektuak txartelen eta kontrolen atzean, gainean beharrean</value>
+  </data>
 </root>

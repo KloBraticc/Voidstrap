@@ -10582,4 +10582,10 @@ RiShade açylsynmy?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfetti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Hemme zadyň aňyrsynda</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Effektleri kartlaryň we dolandyryş elementleriniň üstünde däl-de, aňyrsynda çyzyň</value>
+  </data>
 </root>

@@ -10888,4 +10888,10 @@ RiShade فعال شود؟</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>کاغذ رنگی</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>پشت همه چیز</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>جلوه‌ها را به‌جای روی کارت‌ها و کنترل‌ها، پشت آن‌ها بکشید</value>
+  </data>
 </root>

@@ -10577,4 +10577,10 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Taratasy miloko</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Ao ambadiky ny zavatra rehetra</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Sario ao ambadiky ny karatra sy ny fanaraha-maso ny vokatra fa tsy eo amboniny</value>
+  </data>
 </root>

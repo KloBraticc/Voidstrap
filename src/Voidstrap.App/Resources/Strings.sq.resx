@@ -10583,4 +10583,10 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfeti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Pas gjithçkaje</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Vizato efektet pas kartave dhe kontrolleve në vend të sipër tyre</value>
+  </data>
 </root>

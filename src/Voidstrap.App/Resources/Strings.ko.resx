@@ -10889,4 +10889,10 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>색종이</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>모든 항목 뒤에 표시</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>효과를 카드와 컨트롤 위가 아닌 뒤에 그립니다</value>
+  </data>
 </root>

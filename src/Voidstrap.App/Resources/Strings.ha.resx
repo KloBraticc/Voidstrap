@@ -10577,4 +10577,10 @@ A kunna RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Takardun biki</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>A bayan komai</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Zana tasirin a bayan katuna da abubuwan sarrafawa maimakon a samansu</value>
+  </data>
 </root>

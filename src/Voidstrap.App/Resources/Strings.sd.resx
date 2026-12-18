@@ -10583,4 +10583,10 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>رنگين ڪاغذ</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>هر شيءِ جي پويان</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>اثرن کي ڪارڊن ۽ ڪنٽرولن جي مٿان نه پر پويان ٺاهيو</value>
+  </data>
 </root>

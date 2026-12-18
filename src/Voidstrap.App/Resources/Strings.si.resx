@@ -10583,4 +10583,10 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>කොන්ෆෙටි</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>සියල්ලට පිටුපසින්</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>බලපෑම් කාඩ්පත් සහ පාලන මත නොව ඒවාට පිටුපසින් අඳින්න</value>
+  </data>
 </root>

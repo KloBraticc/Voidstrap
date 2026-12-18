@@ -10888,4 +10888,10 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Конфеті</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Позаду всього</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Малювати ефекти за картками й елементами керування, а не поверх них</value>
+  </data>
 </root>

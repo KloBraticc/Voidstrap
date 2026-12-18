@@ -10889,4 +10889,10 @@ Aktifkan RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfeti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Di belakang semuanya</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Gambar efek di belakang kartu dan kontrol, bukan di atasnya</value>
+  </data>
 </root>

@@ -10889,4 +10889,10 @@ Attivare RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Coriandoli</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Dietro a tutto</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Disegna gli effetti dietro schede e controlli invece che sopra</value>
+  </data>
 </root>

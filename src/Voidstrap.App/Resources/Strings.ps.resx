@@ -10583,4 +10583,10 @@ RiShade فعال شي؟</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>رنګه کاغذونه</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>د هر څه شاته</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>اغېزې د کارتونو او کنټرولونو پر سر نه بلکې شاته رسم کړئ</value>
+  </data>
 </root>

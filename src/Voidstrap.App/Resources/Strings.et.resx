@@ -10582,4 +10582,10 @@ Kas lubada RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfetid</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Kõige taga</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Joonista efektid kaartide ja juhtelementide taha, mitte nende peale</value>
+  </data>
 </root>

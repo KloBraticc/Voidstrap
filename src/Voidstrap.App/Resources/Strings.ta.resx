@@ -10582,4 +10582,10 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>கான்ஃபெட்டி</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>எல்லாவற்றுக்கும் பின்னால்</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>விளைவுகளை அட்டைகள் மற்றும் கட்டுப்பாடுகளின் மேல் அல்லாமல் பின்னால் வரையவும்</value>
+  </data>
 </root>

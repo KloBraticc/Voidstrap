@@ -10583,4 +10583,10 @@ Tixgħel RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfetti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Wara kollox</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Iddisinja l-effetti wara l-kards u l-kontrolli minflok fuqhom</value>
+  </data>
 </root>

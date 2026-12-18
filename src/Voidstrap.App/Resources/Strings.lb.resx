@@ -10583,4 +10583,10 @@ RiShade aktivéieren?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Konfetti</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Hannert allem</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>D'Effekter hannert Kaarten a Kontrollen zeechnen amplaz driwwer</value>
+  </data>
 </root>

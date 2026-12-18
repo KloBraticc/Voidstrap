@@ -10583,4 +10583,10 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>କନଫେଟି</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>ସବୁ ପଛରେ</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>ଇଫେକ୍ଟଗୁଡ଼ିକୁ କାର୍ଡ ଓ କଣ୍ଟ୍ରୋଲ ଉପରେ ନୁହେଁ, ପଛରେ ଆଙ୍କନ୍ତୁ</value>
+  </data>
 </root>

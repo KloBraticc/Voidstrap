@@ -10582,4 +10582,10 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Effects.Kind.Confetti" xml:space="preserve">
     <value>Pepa tae</value>
   </data>
+  <data name="Ui.Effects.Behind" xml:space="preserve">
+    <value>Ki muri i ngā mea katoa</value>
+  </data>
+  <data name="Ui.Effects.BehindDescription" xml:space="preserve">
+    <value>Tuhia ngā pānga ki muri i ngā kāri me ngā mana, kaua ki runga</value>
+  </data>
 </root>
