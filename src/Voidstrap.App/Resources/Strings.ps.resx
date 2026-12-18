@@ -10589,4 +10589,7 @@ RiShade فعال شي؟</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>اغېزې د کارتونو او کنټرولونو پر سر نه بلکې شاته رسم کړئ</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>په فرعي پاڼه کې د پاڼې تڼۍ پټېږي. د بېرته راوستلو لپاره د سرلیک تر څنګ غشي ته موږک یوسئ.</value>
+  </data>
 </root>

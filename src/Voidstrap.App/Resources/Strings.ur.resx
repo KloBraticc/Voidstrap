@@ -10588,4 +10588,7 @@ RiShade فعال کریں؟</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>اثرات کو کارڈز اور کنٹرولز کے اوپر نہیں بلکہ پیچھے بنائیں</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>ذیلی صفحے پر صفحے کے بٹن چھپ جاتے ہیں۔ انہیں واپس لانے کے لیے عنوان کے ساتھ والے تیر پر ماؤس لائیں۔</value>
+  </data>
 </root>

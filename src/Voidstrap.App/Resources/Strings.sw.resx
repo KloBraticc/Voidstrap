@@ -10584,4 +10584,7 @@ Washa RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Chora madoido nyuma ya kadi na vidhibiti badala ya juu yake</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Kwenye ukurasa mdogo vitufe vya ukurasa hufichwa. Elea juu ya mshale ulio kando ya kichwa ili kuvirudisha.</value>
+  </data>
 </root>

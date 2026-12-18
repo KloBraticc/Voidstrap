@@ -10589,4 +10589,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>គូរបែបផែននៅពីក្រោយកាត និងការគ្រប់គ្រង ជំនួសឱ្យនៅពីលើ</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>នៅលើទំព័ររង ប៊ូតុងទំព័រត្រូវបានលាក់។ ដាក់ទស្សន៍ទ្រនិចលើព្រួញនៅជាប់ចំណងជើង ដើម្បីបង្ហាញវាវិញ។</value>
+  </data>
 </root>

@@ -10589,4 +10589,7 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>इफेक्टहरू कार्ड र कन्ट्रोलमाथि होइन, पछाडि देखाउनुहोस्</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>उप पृष्ठमा पृष्ठ बटनहरू लुक्छन्। तिनलाई फिर्ता ल्याउन शीर्षकछेउको तीरमाथि होभर गर्नुहोस्।</value>
+  </data>
 </root>

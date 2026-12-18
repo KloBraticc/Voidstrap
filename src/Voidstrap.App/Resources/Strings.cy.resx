@@ -10588,4 +10588,7 @@ Galluogi RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Lluniwch yr effeithiau y tu ôl i gardiau a rheolyddion yn lle drostynt</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Ar is-dudalen mae botymau'r tudalennau'n cuddio. Hofranwch dros y saeth wrth ymyl y teitl i ddod â nhw'n ôl.</value>
+  </data>
 </root>

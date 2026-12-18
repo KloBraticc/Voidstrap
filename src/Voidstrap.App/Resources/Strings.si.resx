@@ -10589,4 +10589,7 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>බලපෑම් කාඩ්පත් සහ පාලන මත නොව ඒවාට පිටුපසින් අඳින්න</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>උප පිටුවක පිටු බොත්තම් සැඟවේ. ඒවා නැවත ගෙන ඒමට මාතෘකාව අසල ඊතලය මත කර්සරය තබන්න.</value>
+  </data>
 </root>

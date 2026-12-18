@@ -10584,4 +10584,7 @@ Vula i-RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Zoba iziphumo ngasemva kwamakhadi nezilawuli endaweni yokuba phezu kwazo</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Kwiphepha elingaphantsi amaqhosha amaphepha ayafihlwa. Beka imouse phezu kotolo ecaleni kwesihloko ukuze abuye.</value>
+  </data>
 </root>

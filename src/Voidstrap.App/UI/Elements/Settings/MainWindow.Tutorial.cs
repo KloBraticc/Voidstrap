@@ -12,7 +12,7 @@ namespace Voidstrap.UI.Elements.Settings;
 
 public partial class MainWindow
 {
-    private enum TutorialStep { Welcome, Home, Sidebar, SidebarToggle, Library, Mods, Breadcrumb, Overlays, RobloxVersion }
+    private enum TutorialStep { Welcome, Home, Sidebar, SidebarToggle, Library, Mods, Breadcrumb, PageLinks, Overlays, RobloxVersion }
 
     private TutorialStep? _tutorialStep;
     private bool _tutorialOfferPending;
@@ -54,6 +54,8 @@ public partial class MainWindow
     private void ShowTutorialStep(TutorialStep step)
     {
         TutorialHighlight.Visibility = Visibility.Collapsed;
+        if (step != TutorialStep.PageLinks && _tutorialStep == TutorialStep.PageLinks)
+            SetNavExpanded(false);
         if (step is TutorialStep.Home or TutorialStep.Breadcrumb)
         {
             _tutorialBreadcrumbTransform ??= new TransformGroup { Children = { _tutorialHighlightOffset, PageHeaderShift } };
@@ -92,6 +94,7 @@ public partial class MainWindow
             TutorialStep.Library => (nameof(Strings.Ui_Pages_Library), nameof(Strings.Tutorial_Library)),
             TutorialStep.Mods => (nameof(Strings.Ui_Nav_VoidstrapMods), nameof(Strings.Tutorial_Mods)),
             TutorialStep.Breadcrumb => (nameof(Strings.Tutorial_BreadcrumbTitle), nameof(Strings.Tutorial_Breadcrumb)),
+            TutorialStep.PageLinks => (nameof(Strings.Ui_Main_PalettePages), nameof(Strings.Tutorial_PageLinks)),
             TutorialStep.Overlays => (nameof(Strings.Ui_Mods_Overlays), nameof(Strings.Tutorial_Overlays)),
             TutorialStep.RobloxVersion => (nameof(Strings.Ui_Main_ChooseRobloxVersion), nameof(Strings.Tutorial_RobloxVersion)),
             _ => (nameof(Strings.Installer_Welcome_Title), nameof(Strings.Tutorial_Welcome)),
@@ -149,6 +152,7 @@ public partial class MainWindow
                     NavigateTutorialPage(typeof(ModsPage));
                 break;
             case TutorialStep.Breadcrumb:
+            case TutorialStep.PageLinks:
                 if (RootFrame.Content is BehaviourPage deployment)
                     QueueTutorialAdvancedGeneral(deployment);
                 else if (RootFrame.Content is not AdvancedGeneralPage)
@@ -161,7 +165,7 @@ public partial class MainWindow
     {
         Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
         {
-            if (_tutorialStep == TutorialStep.Breadcrumb && ReferenceEquals(RootFrame.Content, deployment))
+            if (_tutorialStep is TutorialStep.Breadcrumb or TutorialStep.PageLinks && ReferenceEquals(RootFrame.Content, deployment))
                 deployment.OpenAdvancedGeneral();
         }));
     }
@@ -194,6 +198,13 @@ public partial class MainWindow
 
     private void TutorialOverlay_LayoutUpdated(object? sender, EventArgs e)
     {
+        if (_tutorialStep == TutorialStep.PageLinks && RootFrame.Content is AdvancedGeneralPage)
+        {
+            if (_breadcrumbDocked && !_navExpanded)
+                SetNavExpanded(true);
+            if (TryPlacePageLinksHighlight())
+                return;
+        }
         FrameworkElement? target = (_tutorialStep, RootFrame.Content) switch
         {
             (TutorialStep.Sidebar, HomePage) => SidebarHost,
@@ -230,6 +241,28 @@ public partial class MainWindow
             TutorialHighlight.Height = height;
         if (TutorialHighlight.Visibility != Visibility.Visible)
             TutorialHighlight.Visibility = Visibility.Visible;
+    }
+
+    private bool TryPlacePageLinksHighlight()
+    {
+        if (!_breadcrumbDocked || PageBreadcrumb.Template?.FindName("PART_Expander", PageBreadcrumb) is not FrameworkElement arrow
+            || !arrow.IsVisible || !TopNavMovable.IsVisible || PresentationSource.FromVisual(LaunchTargetOverlay) == null)
+            return false;
+        Point start = arrow.TranslatePoint(new Point(), LaunchTargetOverlay);
+        start.X += _crumbTargetX - _breadcrumbShift.X;
+        Point end = TopNavMovable.TranslatePoint(new Point(TopNavMovable.ActualWidth, TopNavMovable.ActualHeight), LaunchTargetOverlay);
+        end.X += _navTargetX - _navShift.X;
+        double left = Math.Max(0, start.X - 4);
+        double top = Math.Max(0, Math.Min(start.Y, end.Y - TopNavMovable.ActualHeight) - 4);
+        double width = Math.Max(0, Math.Min(LaunchTargetOverlay.ActualWidth, end.X + 4) - left);
+        double height = Math.Max(0, end.Y + 4 - top);
+        TutorialHighlight.RenderTransform = _tutorialHighlightOffset;
+        _tutorialHighlightOffset.X = left;
+        _tutorialHighlightOffset.Y = top;
+        TutorialHighlight.Width = width;
+        TutorialHighlight.Height = height;
+        TutorialHighlight.Visibility = Visibility.Visible;
+        return true;
     }
 
     private void TutorialBack_Click(object sender, RoutedEventArgs e)
@@ -277,6 +310,8 @@ public partial class MainWindow
         LaunchTargetOverlay.LayoutUpdated -= TutorialOverlay_LayoutUpdated;
         if (_tutorialStep == TutorialStep.RobloxVersion)
             SetTutorialLaunchPicker(false);
+        if (_tutorialStep == TutorialStep.PageLinks)
+            SetNavExpanded(false);
         _tutorialOfferPending = false;
         _tutorialTextRefreshQueued = false;
         _tutorialStep = null;

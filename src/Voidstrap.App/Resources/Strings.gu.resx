@@ -10589,4 +10589,7 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>ઇફેક્ટ્સ કાર્ડ અને કંટ્રોલ ઉપર નહીં પણ તેમની પાછળ દોરો</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>પેટા પેજ પર પેજ બટનો છુપાઈ જાય છે. તેમને પાછા લાવવા શીર્ષકની બાજુના તીર પર હોવર કરો.</value>
+  </data>
 </root>

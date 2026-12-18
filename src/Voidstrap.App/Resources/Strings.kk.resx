@@ -10591,4 +10591,7 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Әсерлерді карточкалар мен басқару элементтерінің үстіне емес, артына салу</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Ішкі бетте бет түймелері жасырылады. Оларды қайтару үшін тақырып жанындағы көрсеткіге меңзерді апарыңыз.</value>
+  </data>
 </root>

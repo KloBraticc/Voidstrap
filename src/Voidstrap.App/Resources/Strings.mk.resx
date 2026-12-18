@@ -10589,4 +10589,7 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Цртај ги ефектите зад картичките и контролите наместо над нив</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>На подстраница копчињата за страници се кријат. Поминете со глувчето над стрелката до насловот за да ги вратите.</value>
+  </data>
 </root>

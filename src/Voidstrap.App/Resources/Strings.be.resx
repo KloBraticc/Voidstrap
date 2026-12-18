@@ -10588,4 +10588,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Маляваць эфекты за карткамі і элементамі кіравання, а не над імі</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>На падстаронцы кнопкі старонак хаваюцца. Навядзіце на стрэлку побач з загалоўкам, каб вярнуць іх.</value>
+  </data>
 </root>

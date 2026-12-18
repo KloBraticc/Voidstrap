@@ -10584,4 +10584,7 @@ Apeere:
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Ya àwọn ipa lẹ́yìn àwọn káàdì àti àwọn ìṣàkóso dípò lórí wọn</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Lórí ojú ìwé kékeré, àwọn bọ́tìnnì ojú ìwé á farapamọ́. Gbé àsín sórí ọfà tó wà lẹ́gbẹ̀ẹ́ àkọlé láti mú wọn padà.</value>
+  </data>
 </root>

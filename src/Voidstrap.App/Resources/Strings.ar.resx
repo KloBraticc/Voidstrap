@@ -10894,4 +10894,7 @@
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>ارسم التأثيرات خلف البطاقات وعناصر التحكم بدلا من فوقها</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>في الصفحة الفرعية تختفي أزرار الصفحات. مرر فوق السهم بجانب العنوان لإظهارها مرة أخرى.</value>
+  </data>
 </root>

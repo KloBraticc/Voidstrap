@@ -10893,4 +10893,7 @@ RiShade aktivieren?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Zeichne die Effekte hinter Karten und Steuerelementen statt darüber</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Auf einer Unterseite werden die Seitenschaltflächen eingeklappt. Fahr mit der Maus über den Pfeil neben dem Titel, um sie wieder anzuzeigen.</value>
+  </data>
 </root>

@@ -10588,4 +10588,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Σχεδίαση των εφέ πίσω από κάρτες και στοιχεία ελέγχου αντί από πάνω</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Σε υποσελίδα τα κουμπιά σελίδων κρύβονται. Περάστε τον δείκτη πάνω από το βέλος δίπλα στον τίτλο για να εμφανιστούν ξανά.</value>
+  </data>
 </root>

@@ -10588,4 +10588,7 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Tuhia ngā pānga ki muri i ngā kāri me ngā mana, kaua ki runga</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>I tētahi whārangi iti ka hunaia ngā pātene whārangi. Tāwēwē ki runga i te pere i te taha o te taitara kia hoki mai ai.</value>
+  </data>
 </root>

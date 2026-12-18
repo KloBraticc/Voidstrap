@@ -10591,4 +10591,7 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Эффекттерди карточкалар менен башкаруу элементтеринин үстүнө эмес, артына тартуу</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Ички бетте бет баскычтары жашырылат. Аларды кайтаруу үчүн аталыштын жанындагы жебеге курсорду алып барыңыз.</value>
+  </data>
 </root>

@@ -10588,4 +10588,7 @@ RiShade gaitu?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Marraztu efektuak txartelen eta kontrolen atzean, gainean beharrean</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Azpiorri batean orri botoiak ezkutatu egiten dira. Pasatu sagua izenburuaren ondoko geziaren gainetik berriro agertzeko.</value>
+  </data>
 </root>

@@ -10893,4 +10893,7 @@ Aktivera RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Rita effekterna bakom kort och kontroller i stället för ovanpå dem</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>På en undersida döljs sidknapparna. Håll muspekaren över pilen bredvid titeln för att få fram dem igen.</value>
+  </data>
 </root>

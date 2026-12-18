@@ -10894,4 +10894,7 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Piirrä tehosteet korttien ja säätimien taakse niiden päälle piirtämisen sijaan</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Alasivulla sivupainikkeet piilotetaan. Vie hiiri otsikon vieressä olevan nuolen päälle, niin ne palaavat.</value>
+  </data>
 </root>

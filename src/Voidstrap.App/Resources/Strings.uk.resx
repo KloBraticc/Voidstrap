@@ -10894,4 +10894,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Малювати ефекти за картками й елементами керування, а не поверх них</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>На підсторінці кнопки сторінок ховаються. Наведіть вказівник на стрілку біля заголовка, щоб повернути їх.</value>
+  </data>
 </root>

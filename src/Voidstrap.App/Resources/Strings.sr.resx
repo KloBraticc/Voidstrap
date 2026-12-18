@@ -10591,4 +10591,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Цртај ефекте иза картица и контрола уместо преко њих</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>На подстраници се дугмад страница сакривају. Пређите мишем преко стрелице поред наслова да их вратите.</value>
+  </data>
 </root>

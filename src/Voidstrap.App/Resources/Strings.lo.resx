@@ -10589,4 +10589,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>ແຕ້ມເອັບເຟັກຢູ່ຫຼັງບັດ ແລະ ຕົວຄວບຄຸມ ແທນທີ່ຈະຢູ່ເທິງ</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>ໃນໜ້າຍ່ອຍ ປຸ່ມໜ້າຈະຖືກເຊື່ອງໄວ້. ວາງເມົ້າເທິງລູກສອນຂ້າງຫົວຂໍ້ເພື່ອໃຫ້ມັນກັບມາ.</value>
+  </data>
 </root>

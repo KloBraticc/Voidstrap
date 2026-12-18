@@ -10588,4 +10588,7 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>ئۈنۈملەرنى كارتا ۋە كونتروللارنىڭ ئۈستىگە ئەمەس، ئارقىسىغا سىزىش</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>تارماق بەتتە بەت كۇنۇپكىلىرى يوشۇرۇلىدۇ. ئۇلارنى قايتۇرۇش ئۈچۈن ماۋزۇ يېنىدىكى يا ئوقنىڭ ئۈستىگە نۇر بەلگىنى ئېلىپ بېرىڭ.</value>
+  </data>
 </root>

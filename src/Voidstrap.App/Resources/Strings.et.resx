@@ -10588,4 +10588,7 @@ Kas lubada RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Joonista efektid kaartide ja juhtelementide taha, mitte nende peale</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Alamlehel peidetakse lehenupud. Liigu hiirega pealkirja kõrval oleva noole kohale, et need tagasi tuua.</value>
+  </data>
 </root>

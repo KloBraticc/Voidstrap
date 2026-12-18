@@ -10894,4 +10894,7 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Efektleri kartların ve denetimlerin üstüne değil arkasına çizin</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Alt sayfada sayfa düğmeleri gizlenir. Geri getirmek için başlığın yanındaki okun üzerine gelin.</value>
+  </data>
 </root>

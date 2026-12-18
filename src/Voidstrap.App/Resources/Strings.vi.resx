@@ -10894,4 +10894,7 @@ Bật RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Vẽ hiệu ứng phía sau thẻ và điều khiển thay vì đè lên trên</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Ở trang con, các nút trang sẽ được thu gọn. Di chuột lên mũi tên cạnh tiêu đề để hiện lại chúng.</value>
+  </data>
 </root>

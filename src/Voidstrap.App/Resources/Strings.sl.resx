@@ -10589,4 +10589,7 @@ Omogočim RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Riši učinke za karticami in kontrolniki namesto čeznje</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Na podstrani se gumbi strani skrijejo. Premakni miško nad puščico ob naslovu, da jih vrneš.</value>
+  </data>
 </root>

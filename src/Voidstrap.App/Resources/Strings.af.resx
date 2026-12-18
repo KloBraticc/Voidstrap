@@ -10588,4 +10588,7 @@ Aktiveer RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Teken die effekte agter kaarte en kontroles in plaas van daaroor</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Op 'n subbladsy word die bladsyknoppies weggesteek. Beweeg oor die pyltjie langs die titel om hulle terug te bring.</value>
+  </data>
 </root>

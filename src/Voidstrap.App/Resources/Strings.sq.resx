@@ -10589,4 +10589,7 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Vizato efektet pas kartave dhe kontrolleve në vend të sipër tyre</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Në një nënfaqe butonat e faqeve fshihen. Kalo miun mbi shigjetën pranë titullit për t'i rikthyer.</value>
+  </data>
 </root>

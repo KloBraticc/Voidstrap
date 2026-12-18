@@ -10589,4 +10589,7 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>ഇഫക്റ്റുകൾ കാർഡുകൾക്കും നിയന്ത്രണങ്ങൾക്കും മുകളിലല്ല, പിന്നിൽ വരയ്ക്കുക</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>ഉപ പേജിൽ പേജ് ബട്ടണുകൾ മറയും. അവ തിരികെ കൊണ്ടുവരാൻ ശീർഷകത്തിനടുത്തുള്ള അമ്പടയാളത്തിൽ ഹോവർ ചെയ്യുക.</value>
+  </data>
 </root>

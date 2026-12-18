@@ -10589,4 +10589,7 @@ RiShade सुरू करायचे?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>इफेक्ट्स कार्ड आणि कंट्रोल्सच्या वर नव्हे तर मागे दाखवा</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>उप पेजवर पेज बटणे लपतात. ती परत आणण्यासाठी शीर्षकाजवळील बाणावर होव्हर करा.</value>
+  </data>
 </root>

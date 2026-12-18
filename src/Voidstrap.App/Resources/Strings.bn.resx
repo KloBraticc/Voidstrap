@@ -10588,4 +10588,7 @@ RiShade চালু করবেন?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>ইফেক্টগুলো কার্ড ও কন্ট্রোলের উপরে না দেখিয়ে পেছনে দেখান</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>সাব পেজে পেজ বোতামগুলো লুকিয়ে যায়। সেগুলো ফিরিয়ে আনতে শিরোনামের পাশের তীরের উপর হোভার করুন।</value>
+  </data>
 </root>

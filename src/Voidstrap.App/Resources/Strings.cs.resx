@@ -10894,4 +10894,7 @@ Zapnout RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Vykreslovat efekty za kartami a ovládacími prvky místo nad nimi</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Na podstránce se tlačítka stránek schovají. Najeďte na šipku vedle nadpisu a znovu se zobrazí.</value>
+  </data>
 </root>

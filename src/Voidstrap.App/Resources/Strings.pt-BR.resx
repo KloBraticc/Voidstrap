@@ -10895,4 +10895,7 @@ Ativar o RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Desenhe os efeitos atrás dos cartões e controles em vez de por cima</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Em uma subpágina os botões de página se recolhem. Passe o mouse sobre a seta ao lado do título para trazê-los de volta.</value>
+  </data>
 </root>

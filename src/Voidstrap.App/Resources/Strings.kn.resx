@@ -10589,4 +10589,7 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>ಎಫೆಕ್ಟ್‌ಗಳನ್ನು ಕಾರ್ಡ್ ಮತ್ತು ಕಂಟ್ರೋಲ್‌ಗಳ ಮೇಲೆ ಅಲ್ಲ, ಹಿಂದೆ ಚಿತ್ರಿಸಿ</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>ಉಪ ಪುಟದಲ್ಲಿ ಪುಟ ಬಟನ್‌ಗಳು ಮರೆಯಾಗುತ್ತವೆ. ಅವನ್ನು ಮತ್ತೆ ತರಲು ಶೀರ್ಷಿಕೆಯ ಪಕ್ಕದ ಬಾಣದ ಮೇಲೆ ಹೋವರ್ ಮಾಡಿ.</value>
+  </data>
 </root>

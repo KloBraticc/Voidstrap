@@ -10591,4 +10591,7 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Эффектүүдийг карт болон удирдлагын дээр биш, ард нь зурах</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Дэд хуудсанд хуудасны товчнууд нуугдана. Тэдгээрийг буцааж гаргахын тулд гарчгийн хажуугийн сум дээр хулганаа аваачна уу.</value>
+  </data>
 </root>

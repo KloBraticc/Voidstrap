@@ -10589,4 +10589,7 @@ Activar RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Debuxa os efectos detrás das tarxetas e controis en vez de enriba</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Nunha subpáxina os botóns de páxina agóchanse. Pasa o rato pola frecha xunto ao título para volver mostralos.</value>
+  </data>
 </root>

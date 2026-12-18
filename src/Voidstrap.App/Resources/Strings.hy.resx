@@ -10589,4 +10589,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Նկարել էֆեկտները քարտերի և կառավարման տարրերի հետևում, ոչ թե վրայից</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Ենթաէջում էջի կոճակները թաքնվում են։ Դրանք վերադարձնելու համար մկնիկը պահեք վերնագրի կողքի սլաքի վրա։</value>
+  </data>
 </root>

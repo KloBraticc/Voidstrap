@@ -10895,4 +10895,7 @@ Aktifkan RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Gambar efek di belakang kartu dan kontrol, bukan di atasnya</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Di subhalaman, tombol halaman disembunyikan. Arahkan kursor ke panah di samping judul untuk memunculkannya kembali.</value>
+  </data>
 </root>

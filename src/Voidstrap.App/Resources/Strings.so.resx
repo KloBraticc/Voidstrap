@@ -10585,4 +10585,7 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Ku sawir saamaynta gadaasha kaararka iyo kontaroolada halkii ay dushooda ka ahaan lahayd</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Bog hoosaadka badhamada bogga waa la qariyaa. Jiirka saar falaarta ku xigta cinwaanka si aad u soo celiso.</value>
+  </data>
 </root>

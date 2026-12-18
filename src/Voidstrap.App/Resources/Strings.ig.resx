@@ -10583,4 +10583,7 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>See mmetụta ndị ahụ n'azụ kaadị na njikwa kama n'elu ha</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Na obere peeji, a na-ezo bọtịnụ peeji. Bugharịa òké n'elu akụ dị n'akụkụ aha ahụ iji weghachite ha.</value>
+  </data>
 </root>

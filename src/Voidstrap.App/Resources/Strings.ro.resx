@@ -10895,4 +10895,7 @@ Activezi RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Desenează efectele în spatele cardurilor și controalelor, nu deasupra lor</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Pe o subpagină butoanele paginilor se ascund. Treci cu mouse-ul peste săgeata de lângă titlu ca să le aduci înapoi.</value>
+  </data>
 </root>

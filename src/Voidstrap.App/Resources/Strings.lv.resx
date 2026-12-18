@@ -10589,4 +10589,7 @@ Iespējot RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Zīmēt efektus aiz kartītēm un vadīklām, nevis virs tām</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Apakšlapā lapu pogas tiek paslēptas. Novietojiet kursoru virs bultiņas blakus virsrakstam, lai tās atgrieztu.</value>
+  </data>
 </root>

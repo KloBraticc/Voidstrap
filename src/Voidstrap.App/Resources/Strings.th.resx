@@ -10894,4 +10894,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>วาดเอฟเฟกต์ไว้หลังการ์ดและตัวควบคุมแทนที่จะอยู่ด้านบน</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>ในหน้าย่อย ปุ่มหน้าจะถูกซ่อนไว้ วางเมาส์บนลูกศรข้างชื่อเพื่อให้ปุ่มกลับมา</value>
+  </data>
 </root>

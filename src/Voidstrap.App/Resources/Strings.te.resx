@@ -10588,4 +10588,7 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>ఎఫెక్ట్‌లను కార్డ్‌లు మరియు కంట్రోల్‌ల పైన కాకుండా వెనుక గీయండి</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>ఉప పేజీలో పేజీ బటన్‌లు దాగిపోతాయి. వాటిని తిరిగి చూపడానికి శీర్షిక పక్కన ఉన్న బాణంపై హోవర్ చేయండి.</value>
+  </data>
 </root>

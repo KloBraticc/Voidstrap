@@ -10588,4 +10588,7 @@ Aktivér RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Tegn effekterne bag kort og kontroller i stedet for oven på dem</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>På en underside gemmes sideknapperne væk. Hold musen over pilen ved siden af titlen for at få dem frem igen.</value>
+  </data>
 </root>

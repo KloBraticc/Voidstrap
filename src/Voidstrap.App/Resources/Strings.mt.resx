@@ -10589,4 +10589,7 @@ Tixgħel RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Iddisinja l-effetti wara l-kards u l-kontrolli minflok fuqhom</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>F'sottopaġna l-buttuni tal-paġni jinħbew. Għaddi l-maws fuq il-vleġġa ħdejn it-titlu biex terġa' ġġibhom.</value>
+  </data>
 </root>

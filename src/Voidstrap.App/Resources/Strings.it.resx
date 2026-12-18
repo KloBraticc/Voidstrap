@@ -10895,4 +10895,7 @@ Attivare RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Disegna gli effetti dietro schede e controlli invece che sopra</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>In una sottopagina i pulsanti delle pagine si nascondono. Passa il mouse sulla freccia accanto al titolo per farli riapparire.</value>
+  </data>
 </root>

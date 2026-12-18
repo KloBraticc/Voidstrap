@@ -10589,4 +10589,7 @@ Virkja RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Teikna áhrifin á bak við spjöld og stjórntæki í stað þess að ofan á þau</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Á undirsíðu eru síðuhnapparnir faldir. Færðu bendilinn yfir örina við hliðina á titlinum til að fá þá aftur.</value>
+  </data>
 </root>

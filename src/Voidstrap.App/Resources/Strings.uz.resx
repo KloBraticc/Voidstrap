@@ -10590,4 +10590,7 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Effektlarni kartalar va boshqaruv elementlari ustida emas, orqasida chizish</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Ichki sahifada sahifa tugmalari yashiriladi. Ularni qaytarish uchun sarlavha yonidagi strelkaga kursorni olib boring.</value>
+  </data>
 </root>

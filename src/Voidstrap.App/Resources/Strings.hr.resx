@@ -10895,4 +10895,7 @@ Omogućiti RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Crtaj efekte iza kartica i kontrola umjesto preko njih</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Na podstranici se gumbi stranica sakriju. Prijeđi mišem preko strelice pokraj naslova da ih vratiš.</value>
+  </data>
 </root>

@@ -10588,4 +10588,7 @@ RiShade açylsynmy?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Effektleri kartlaryň we dolandyryş elementleriniň üstünde däl-de, aňyrsynda çyzyň</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Kiçi sahypada sahypa düwmeleri gizlenýär. Olary yzyna getirmek üçin sözbaşynyň gapdalyndaky oka kursory getiriň.</value>
+  </data>
 </root>

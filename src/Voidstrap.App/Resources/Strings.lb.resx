@@ -10589,4 +10589,7 @@ RiShade aktivéieren?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>D'Effekter hannert Kaarten a Kontrollen zeechnen amplaz driwwer</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Op enger Ënnersäit ginn d'Säiteknäppercher verstoppt. Fuer mat der Maus iwwer de Feil nieft dem Titel, fir se zréckzekréien.</value>
+  </data>
 </root>

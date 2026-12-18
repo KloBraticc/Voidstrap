@@ -10893,4 +10893,7 @@ Activer RiShade ?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Dessiner les effets derrière les cartes et les contrôles plutôt que par dessus</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Sur une sous-page, les boutons de page se replient. Survolez la flèche à côté du titre pour les faire réapparaître.</value>
+  </data>
 </root>

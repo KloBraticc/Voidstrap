@@ -10583,4 +10583,7 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Sario ao ambadiky ny karatra sy ny fanaraha-maso ny vokatra fa tsy eo amboniny</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Amin'ny zana-pejy dia afenina ny bokotra pejy. Atsofohy eo amin'ny zana-tsipìka eo akaikin'ny lohateny ny totozy mba hamerenana azy.</value>
+  </data>
 </root>

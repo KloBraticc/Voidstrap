@@ -10583,4 +10583,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>ציור האפקטים מאחורי כרטיסים ופקדים במקום מעליהם</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>בדף משנה כפתורי הדפים מוסתרים. רחפו מעל החץ שליד הכותרת כדי להחזיר אותם.</value>
+  </data>
 </root>

@@ -10895,4 +10895,7 @@ Włączyć RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Rysuj efekty za kartami i kontrolkami zamiast nad nimi</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Na podstronie przyciski stron się chowają. Najedź na strzałkę obok tytułu, aby je przywrócić.</value>
+  </data>
 </root>

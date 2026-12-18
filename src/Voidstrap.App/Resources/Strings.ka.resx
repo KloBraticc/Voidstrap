@@ -10589,4 +10589,7 @@ Uptime: {1}
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>ეფექტების დახატვა ბარათებისა და მართვის ელემენტების უკან და არა ზემოდან</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>ქვეგვერდზე გვერდის ღილაკები იმალება. მათ დასაბრუნებლად მიიტანეთ კურსორი სათაურის გვერდით მდებარე ისარზე.</value>
+  </data>
 </root>

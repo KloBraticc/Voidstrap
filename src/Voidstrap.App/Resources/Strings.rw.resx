@@ -10589,4 +10589,7 @@ Gufungura RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Shushanya ingaruka inyuma y'amakarita n'igenzura aho kuba hejuru yabyo</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Ku rupapuro rw'imbere buto z'impapuro zirahishwa. Shyira imbeba ku mwambi uri iruhande rw'umutwe kugira ngo zigaruke.</value>
+  </data>
 </root>

@@ -10588,4 +10588,7 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>விளைவுகளை அட்டைகள் மற்றும் கட்டுப்பாடுகளின் மேல் அல்லாமல் பின்னால் வரையவும்</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>துணைப் பக்கத்தில் பக்க பொத்தான்கள் மறைக்கப்படும். அவற்றை மீண்டும் காண தலைப்புக்கு அருகிலுள்ள அம்புக்குறி மீது சுட்டியை வைக்கவும்.</value>
+  </data>
 </root>

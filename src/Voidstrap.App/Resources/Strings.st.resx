@@ -10584,4 +10584,7 @@ Bulela RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Taka ditlamorao ka morao ho dikarete le ditaolo ho ena le ka hodima tsona</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Leqepheng le lenyenyane dikonopo tsa leqephe di a patwa. Beha toeba hodima motsu pela sehlooho ho di kgutlisa.</value>
+  </data>
 </root>

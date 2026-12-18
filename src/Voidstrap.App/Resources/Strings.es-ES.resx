@@ -10894,4 +10894,7 @@ Ejemplo:
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Dibuja los efectos detrás de las tarjetas y los controles en lugar de encima</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>En una subpágina los botones de página se ocultan. Pasa el ratón por la flecha junto al título para volver a mostrarlos.</value>
+  </data>
 </root>

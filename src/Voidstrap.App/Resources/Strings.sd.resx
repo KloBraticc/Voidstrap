@@ -10589,4 +10589,7 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>اثرن کي ڪارڊن ۽ ڪنٽرولن جي مٿان نه پر پويان ٺاهيو</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>ذيلي صفحي تي صفحي جا بٽڻ لڪي ويندا آهن. انهن کي واپس آڻڻ لاءِ عنوان جي ڀرسان تير تي ماؤس آڻيو.</value>
+  </data>
 </root>

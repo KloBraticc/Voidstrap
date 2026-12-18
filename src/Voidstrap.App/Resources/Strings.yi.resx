@@ -10588,4 +10588,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>צייכן די עפֿעקטן הינטער קאַרטלעך און קאָנטראָלן אַנשטאָט איבער זיי</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>אויף אַ אונטערבלאַט ווערן די בלאַט קנעפּלעך באַהאַלטן. פֿירט די מויז איבער דעם פֿײַל לעבן דעם טיטל זיי צוריקצוברענגען.</value>
+  </data>
 </root>

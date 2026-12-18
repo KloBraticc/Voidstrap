@@ -10588,4 +10588,7 @@ Vols activar RiShade?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Dibuixa els efectes darrere de les targetes i els controls en lloc de sobre</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>En una subpàgina els botons de pàgina s'amaguen. Passa el ratolí per la fletxa del costat del títol per tornar a mostrar-los.</value>
+  </data>
 </root>

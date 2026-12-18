@@ -10590,4 +10590,7 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Effektləri kartların və idarəetmə elementlərinin üstündə deyil, arxasında çəkin</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Alt səhifədə səhifə düymələri gizlənir. Onları geri gətirmək üçün başlığın yanındakı oxun üzərinə gəlin.</value>
+  </data>
 </root>

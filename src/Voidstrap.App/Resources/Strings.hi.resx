@@ -10589,4 +10589,7 @@ RiShade चालू करें?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>इफ़ेक्ट को कार्ड और कंट्रोल के ऊपर नहीं, उनके पीछे दिखाएँ</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>सब पेज पर पेज बटन छिप जाते हैं। उन्हें वापस लाने के लिए शीर्षक के पास वाले तीर पर होवर करें।</value>
+  </data>
 </root>

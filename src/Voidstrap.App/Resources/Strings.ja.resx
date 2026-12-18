@@ -10895,4 +10895,7 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>エフェクトをカードやコントロールの上ではなく背面に描画します</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>サブページではページボタンが折りたたまれます。タイトルの横にある矢印にカーソルを合わせると再び表示されます。</value>
+  </data>
 </root>

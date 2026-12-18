@@ -10895,4 +10895,7 @@ RiShade inschakelen?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>Teken de effecten achter kaarten en bedieningselementen in plaats van erover</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>Op een subpagina worden de paginaknoppen weggeklapt. Beweeg over de pijl naast de titel om ze terug te halen.</value>
+  </data>
 </root>

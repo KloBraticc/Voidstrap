@@ -10588,4 +10588,7 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Effects.BehindDescription" xml:space="preserve">
     <value>အကျိုးသက်ရောက်မှုများကို ကတ်များနှင့် ထိန်းချုပ်မှုများ၏ အပေါ်တွင်မဟုတ်ဘဲ နောက်တွင် ဆွဲပါ</value>
   </data>
+  <data name="Tutorial.PageLinks" xml:space="preserve">
+    <value>စာမျက်နှာခွဲတွင် စာမျက်နှာခလုတ်များ ဝှက်ထားသည်။ ပြန်ပေါ်စေရန် ခေါင်းစဉ်ဘေးရှိ မြှားပေါ်တွင် မောက်စ်တင်ပါ။</value>
+  </data>
 </root>
