@@ -5612,7 +5612,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     {
         if (sender is AnimationClock clock)
             clock.Completed -= NavIconsRelease_Completed;
-        if (_breadcrumbDocked)
+        if (_breadcrumbDocked && !_navExpanded)
             return;
         TopNavIcons.BeginAnimation(WidthProperty, null);
         TopNavIcons.Width = double.NaN;
@@ -5637,7 +5637,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             TopNavIcons.Opacity = 1.0;
             return;
         }
-        if (!_breadcrumbDocked)
+        if (open && animate)
         {
             if (double.IsNaN(TopNavIcons.Width))
                 TopNavIcons.Width = TopNavIcons.ActualWidth;
@@ -5645,8 +5645,13 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             release.Completed += NavIconsRelease_Completed;
             TopNavIcons.BeginAnimation(WidthProperty, release);
         }
+        else if (open)
+        {
+            TopNavIcons.BeginAnimation(WidthProperty, null);
+            TopNavIcons.Width = double.NaN;
+        }
         else
-            AnimateTo(TopNavIcons, WidthProperty, open ? _iconsFullWidth : 0.0, animate);
+            AnimateTo(TopNavIcons, WidthProperty, 0.0, animate);
         AnimateTo(TopNavIcons, OpacityProperty, open ? 1.0 : 0.0, animate);
     }
 
