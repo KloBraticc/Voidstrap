@@ -5554,11 +5554,18 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void PlaceBreadcrumb() => PlaceBreadcrumb(false);
 
+    private void BreadcrumbHost_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (_breadcrumbDocked && e.WidthChanged)
+            PlaceBreadcrumb(true);
+    }
+
     private void PlaceBreadcrumb(bool animate)
     {
-        TopNavPanel.RenderTransform = _navShift;
+        TopNavMovable.RenderTransform = _navShift;
         BreadcrumbHost.RenderTransform = _breadcrumbShift;
         double navLeft = TopNavPanel.Margin.Left;
+        double fixedWidth = TopNavPanel.ActualWidth - TopNavMovable.ActualWidth;
         double afterNav = navLeft + TopNavPanel.ActualWidth + BreadcrumbGap;
         double afterSidebar = RootGrid.Margin.Left + SidebarHost.ActualWidth + SidebarHost.Margin.Right;
         double left = Math.Max(afterNav, afterSidebar);
@@ -5566,12 +5573,14 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         double rightEdge = TopRightPanel.IsLoaded && TopRightPanel.ActualWidth > 0
             ? TopRightPanel.TranslatePoint(new Point(0, 0), this).X
             : ActualWidth - CaptionReserve;
-        bool docked = PageBreadcrumb.HasSubPage && rightEdge > afterNav;
-        double navTarget = docked ? Math.Max(0.0, rightEdge - TopNavPanel.ActualWidth - navLeft - 4.0) : 0.0;
-        double crumbTarget = docked ? navLeft - left : 0.0;
-        double limit = docked ? navLeft + navTarget - BreadcrumbGap : ActualWidth - CaptionReserve;
-        BreadcrumbHost.MaxWidth = Math.Max(0.0, limit - (left + crumbTarget));
-        animate &= docked != _breadcrumbDocked && IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
+        double dockedLeft = navLeft + fixedWidth + BreadcrumbGap;
+        bool docked = PageBreadcrumb.HasSubPage && rightEdge - TopNavMovable.ActualWidth - BreadcrumbGap > dockedLeft;
+        BreadcrumbHost.MaxWidth = docked
+            ? Math.Max(0.0, rightEdge - TopNavMovable.ActualWidth - BreadcrumbGap - dockedLeft)
+            : Math.Max(0.0, ActualWidth - CaptionReserve - left);
+        double crumbTarget = docked ? dockedLeft - left : 0.0;
+        double navTarget = docked ? Math.Min(BreadcrumbHost.ActualWidth, BreadcrumbHost.MaxWidth) : 0.0;
+        animate &= (docked != _breadcrumbDocked || docked) && IsLoaded && !Voidstrap.UI.LinuxUiPerformance.ReducedMotion;
         _breadcrumbDocked = docked;
         Slide(_navShift, navTarget, animate);
         Slide(_breadcrumbShift, crumbTarget, animate);
@@ -5684,6 +5693,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             SidebarHost.SizeChanged += BreadcrumbAnchor_SizeChanged;
             SizeChanged += BreadcrumbAnchor_SizeChanged;
             TopRightPanel.SizeChanged += BreadcrumbAnchor_SizeChanged;
+            BreadcrumbHost.SizeChanged += BreadcrumbHost_SizeChanged;
             HasSubPageDescriptor.AddValueChanged(PageBreadcrumb, PageBreadcrumb_HasSubPageChanged);
             PlaceBreadcrumb();
             Voidstrap.UI.LinuxUiPerformance.Duration("Settings window loaded work", loadedStarted);
@@ -7658,6 +7668,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             SidebarHost.SizeChanged -= BreadcrumbAnchor_SizeChanged;
             SizeChanged -= BreadcrumbAnchor_SizeChanged;
             TopRightPanel.SizeChanged -= BreadcrumbAnchor_SizeChanged;
+            BreadcrumbHost.SizeChanged -= BreadcrumbHost_SizeChanged;
             HasSubPageDescriptor.RemoveValueChanged(PageBreadcrumb, PageBreadcrumb_HasSubPageChanged);
             EffectLayer?.Dispose();
             Voidstrap.Utility.AppNotifications.Changed -= OnAppNotificationsChanged;
