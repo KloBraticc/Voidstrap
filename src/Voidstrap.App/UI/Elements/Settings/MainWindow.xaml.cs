@@ -7624,7 +7624,15 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             DiscardOversizedLinuxState();
             ClampSavedLinuxPosition();
         }
-        if (!linux && (_state.LeftUpdateV2 > SystemParameters.VirtualScreenWidth || _state.TopUpdateV2 > SystemParameters.VirtualScreenHeight))
+        if (
+            !linux
+            && (
+                _state.LeftUpdateV2 < SystemParameters.VirtualScreenLeft
+                || _state.TopUpdateV2 < SystemParameters.VirtualScreenTop
+                || _state.LeftUpdateV2 > SystemParameters.VirtualScreenLeft + SystemParameters.VirtualScreenWidth
+                || _state.TopUpdateV2 > SystemParameters.VirtualScreenTop + SystemParameters.VirtualScreenHeight
+            )
+        )
         {
             _state.LeftUpdateV2 = 0.0;
             _state.TopUpdateV2 = 0.0;
@@ -7637,7 +7645,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             base.Height = _state.HeightUpdateV2;
         }
-        if (_state.LeftUpdateV2 > 0.0 && _state.TopUpdateV2 > 0.0)
+        bool savedPosition = Voidstrap.Utility.Platform.IsWindows
+            ? _state.LeftUpdateV2 != 0.0 || _state.TopUpdateV2 != 0.0
+            : _state.LeftUpdateV2 > 0.0 && _state.TopUpdateV2 > 0.0;
+        if (savedPosition)
         {
             base.WindowStartupLocation = WindowStartupLocation.Manual;
             base.Left = _state.LeftUpdateV2;
