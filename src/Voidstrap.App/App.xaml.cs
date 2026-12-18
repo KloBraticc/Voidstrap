@@ -46,6 +46,8 @@ public partial class App : Application
 
     public const int MacVirtualDisplayDefaultRefreshRate = 240;
 
+    internal const int PresenceIdleMs = 20 * 60 * 1000;
+
     public const int MacVirtualDisplayMinRefreshRate = 30;
 
     public const int MacVirtualDisplayMaxRefreshRate = 480;
@@ -981,6 +983,7 @@ public partial class App : Application
         TryStartup("Tooltip placement", InstallPortableToolTipPlacement);
         TryStartup("Card titles", Voidstrap.UI.CardTitleWeight.Install);
         TryStartup("Title bar hover tags", Voidstrap.UI.TitleBarHoverTag.Install);
+        TryStartup("Window activity", Voidstrap.UI.WindowActivity.Install);
         TryStartup("Locale", Locale.Initialize);
         TryStartup("App control", Voidstrap.Utility.AppControl.Initialize);
         TryStartup("Icon font", Voidstrap.Utility.IconFontLoader.Install);

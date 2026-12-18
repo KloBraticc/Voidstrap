@@ -5325,6 +5325,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             RootNavigation.Navigated += RootNavigation_RpcNavigated;
         }
         Activated += MainWindow_ActivatedRpc;
+        Voidstrap.UI.WindowActivity.Changed += WindowActivity_Changed;
+        _rpcActivityTimer = new DispatcherTimer(DispatcherPriority.Background, Dispatcher) { Interval = TimeSpan.FromSeconds(5) };
+        _rpcActivityTimer.Tick += RpcActivityTimer_Tick;
+        _rpcActivityTimer.Start();
         AddHandler(
             System.Windows.Controls.Primitives.Selector.SelectionChangedEvent,
             new System.Windows.Controls.SelectionChangedEventHandler(OnRpcTabSelectionChanged),
@@ -5502,10 +5506,39 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         UpdateDiscordPresence();
     }
 
+    private DispatcherTimer? _rpcActivityTimer;
+
+    private void WindowActivity_Changed(object? sender, EventArgs e)
+    {
+        _lastVoidRpcUpdate = DateTime.MinValue;
+        UpdateDiscordPresence();
+    }
+
+    private void RpcActivityTimer_Tick(object? sender, EventArgs e)
+    {
+        UpdateDiscordPresence();
+    }
+
+    private static string? ActiveOtherWindowTitle(Window main)
+    {
+        Window? active = Voidstrap.UI.WindowActivity.Active;
+        if (active == null || ReferenceEquals(active, main))
+            return null;
+        string title = (active.Title ?? "").Trim();
+        return title.Length < 2 ? null : title;
+    }
+
     private void MainWindow_ClosedRpc(object? sender, EventArgs e)
     {
         PageBreadcrumb.RootItemChanged -= PageBreadcrumb_RootItemChanged;
         Activated -= MainWindow_ActivatedRpc;
+        Voidstrap.UI.WindowActivity.Changed -= WindowActivity_Changed;
+        if (_rpcActivityTimer != null)
+        {
+            _rpcActivityTimer.Stop();
+            _rpcActivityTimer.Tick -= RpcActivityTimer_Tick;
+            _rpcActivityTimer = null;
+        }
         RemoveHandler(
             System.Windows.Controls.Primitives.Selector.SelectionChangedEvent,
             new System.Windows.Controls.SelectionChangedEventHandler(OnRpcTabSelectionChanged)
@@ -6056,7 +6089,16 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             context = null;
         }
-        if (context != null)
+        string? otherWindow = ActiveOtherWindowTitle(this);
+        if (Voidstrap.UI.WindowActivity.IdleFor.TotalMilliseconds >= App.PresenceIdleMs)
+        {
+            details = Voidstrap.Utility.RpcText.Mark("Idle");
+        }
+        else if (otherWindow != null)
+        {
+            details = otherWindow;
+        }
+        else if (context != null)
         {
             details = context.Details;
         }
