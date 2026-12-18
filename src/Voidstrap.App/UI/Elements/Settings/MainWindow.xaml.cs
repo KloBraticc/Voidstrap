@@ -1122,7 +1122,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
         UpdateBreadcrumbIcon();
         RefreshHomeTargetButton();
-        AnimatePageHeader(18.0);
         if (_tutorialOfferPending && e.Content is Page)
             Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(OfferBasicTutorial));
     }
