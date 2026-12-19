@@ -124,30 +124,7 @@
     </Style>
   </ui:UiPage.Resources>
   <StackPanel Margin="0,0,18,18">
-    <Border Style="{StaticResource Card}" Margin="0" Padding="18,16">
-      <Grid>
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <Image Width="56" Height="56" VerticalAlignment="Top" Source="pack://application:,,,/Voidstrap.png" RenderOptions.BitmapScalingMode="HighQuality" />
-        <StackPanel Grid.Column="1" Margin="16,0,0,0">
-          <TextBlock FontSize="22" FontWeight="SemiBold" Text="Voidstrap" />
-          <TextBlock Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
-            <Run Text="{resources:Loc Common_Version}" /><Run Text=" " /><Run Text="{x:Static voidstrap:App.Version}" />
-          </TextBlock>
-          <WrapPanel Margin="0,12,0,0">
-            <ui:Button Margin="0,0,6,6" Appearance="Primary" Icon="Code24" Content="{resources:Loc Menu_About_GithubRepository}" Click="Link_Click" Tag="https://github.com/KloBraticc/Voidstrap" />
-            <ui:Button Margin="0,0,6,6" Icon="ArrowDownload24" Content="{resources:Loc Ui_Misc2_Releases}" Click="Link_Click" Tag="https://github.com/KloBraticc/Voidstrap/releases" />
-            <ui:Button Margin="0,0,6,6" Icon="Chat24" Content="{resources:Loc Menu_About_DiscordServer}" Click="Link_Click" Tag="https://discord.gg/X3CRTP66VG" />
-            <ui:Button Margin="0,0,6,6" Icon="Bug24" Content="{resources:Loc Menu_About_ReportIssue}" Click="Link_Click" Tag="https://github.com/KloBraticc/Voidstrap/issues" />
-            <ui:Button Margin="0,0,6,6" Icon="Globe24" Content="voidstrapp.pages.dev" Click="Link_Click" Tag="https://voidstrapp.pages.dev" />
-          </WrapPanel>
-        </StackPanel>
-      </Grid>
-    </Border>
-
-    <TextBlock Style="{StaticResource SectionTitle}" Text="{resources:Loc Ui_Misc2_MainContributors}" />
+    <TextBlock Margin="0" Style="{StaticResource SectionTitle}" Text="{resources:Loc Ui_Misc2_MainContributors}" />
     <TextBlock Style="{StaticResource SectionSubtitle}" Text="{resources:Loc Ui_Misc2_ThePeopleWhoMadeVoidstrapPossible}" />
     <UniformGrid Margin="-4,6,-4,0" Columns="2">
       <UniformGrid.Resources>
