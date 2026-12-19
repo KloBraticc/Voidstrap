@@ -149,6 +149,12 @@ namespace Voidstrap.Integrations.FastFlagPreview
                 _failures = 0;
                 return image;
             }
+            catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
+            {
+                if (Interlocked.Exchange(ref _failures, MaxFailures) < MaxFailures)
+                    App.Logger.WriteLine(LOG_IDENT, "The preview renderer library cannot load on this system, previews are off: " + ex.Message);
+                throw;
+            }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 _failures++;
