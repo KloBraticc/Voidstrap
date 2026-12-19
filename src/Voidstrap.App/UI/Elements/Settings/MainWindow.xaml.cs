@@ -282,6 +282,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
         public bool IsSetting { get; init; }
 
+        public bool DetailIsKey { get; init; }
+
+        public bool IsGame { get; init; }
+
         public string TitleBefore { get; init; } = "";
 
         public string TitleMatch { get; init; } = "";
@@ -403,6 +407,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private int _commandPaletteSelected = -1;
 
     private const int CommandPaletteMaxSettings = 30;
+
+    private const int CommandPaletteMaxRecent = 5;
+
+    private readonly List<CommandPaletteRow> _commandPaletteRecent = new List<CommandPaletteRow>();
 
     private int _commandPaletteSearchGeneration;
 
@@ -3272,6 +3280,67 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         CommandPaletteSearchBox.Focus();
     }
 
+    private void CommandPaletteModeSettings_Click(object sender, RoutedEventArgs e) => SetCommandPaletteMode(false);
+
+    private void CommandPaletteModeGames_Click(object sender, RoutedEventArgs e) => SetCommandPaletteMode(true);
+
+    private void SetCommandPaletteMode(bool games)
+    {
+        if (!_commandPaletteOpen || _commandPaletteGames == games)
+        {
+            FocusCommandPalette();
+            return;
+        }
+        _commandPaletteGames = games;
+        ApplyCommandPaletteMode();
+        RefreshCommandPaletteResults();
+        FocusCommandPalette();
+    }
+
+    private void AddCommandPaletteRecentRows(bool games)
+    {
+        List<CommandPaletteRow> recent = _commandPaletteRecent.Where(row => row.IsGame == games).ToList();
+        if (recent.Count == 0)
+            return;
+        _commandPaletteRows.Add(new CommandPaletteRow { IsHeader = true, Title = Strings.Ui_Session_Recent });
+        foreach (CommandPaletteRow row in recent)
+            _commandPaletteRows.Add(CopyCommandPaletteRow(row));
+    }
+
+    private static CommandPaletteRow CopyCommandPaletteRow(CommandPaletteRow row) =>
+        new CommandPaletteRow
+        {
+            Title = row.Title,
+            TitleBefore = row.Title,
+            Detail = row.Detail,
+            Icon = row.Icon,
+            ImageUrl = row.ImageUrl,
+            Open = row.Open,
+            IsSetting = row.IsSetting,
+            DetailIsKey = row.DetailIsKey,
+            IsGame = row.IsGame,
+        };
+
+    private void RememberCommandPaletteRow(CommandPaletteRow row)
+    {
+        if (row.IsHeader || row.Open == null)
+            return;
+        _commandPaletteRecent.RemoveAll(item => item.IsGame == row.IsGame && item.Title == row.Title && item.Detail == row.Detail);
+        _commandPaletteRecent.Insert(0, CopyCommandPaletteRow(row));
+        int kept = 0;
+        _commandPaletteRecent.RemoveAll(item => item.IsGame == row.IsGame && ++kept > CommandPaletteMaxRecent);
+    }
+
+    private void OpenCommandPaletteRow(CommandPaletteRow row)
+    {
+        Action? open = row.Open;
+        if (open == null)
+            return;
+        RememberCommandPaletteRow(row);
+        CloseCommandPalette();
+        open();
+    }
+
     private void ResetCommandPalette()
     {
         CancelCommandPaletteSearch();
@@ -3297,6 +3366,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void ApplyCommandPaletteMode()
     {
         CommandPalettePlaceholder.Text = _commandPaletteGames ? Strings.Ui_Main_SearchRobloxGames : Strings.Ui_Main_SearchTitle;
+        CommandPaletteModeSettings.Tag = _commandPaletteGames ? null : "Active";
+        CommandPaletteModeGames.Tag = _commandPaletteGames ? "Active" : null;
         CommandPaletteEmptyHint.Visibility = _commandPaletteGames ? Visibility.Collapsed : Visibility.Visible;
     }
 
@@ -3432,6 +3503,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _commandPaletteRows.Clear();
         _commandPaletteSelected = -1;
         int results = 0;
+        if (query.Length == 0)
+        {
+            AddCommandPaletteRecentRows(true);
+            results = _commandPaletteRows.Count(row => !row.IsHeader);
+        }
         long direct = ParseCommandPalettePlaceId(query);
         if (direct > 0)
         {
@@ -3442,7 +3518,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                     "",
                     SymbolRegular.Play24,
                     "",
-                    () => LaunchRobloxGameFromPalette(direct)
+                    () => LaunchRobloxGameFromPalette(direct),
+                    isGame: true
                 )
             );
             results++;
@@ -3460,7 +3537,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                         SymbolRegular.Games24,
                         query,
                         () => LaunchRobloxGameFromPalette(captured),
-                        imageUrl: iconUrl
+                        imageUrl: iconUrl,
+                        isGame: true
                     )
                 );
                 results++;
@@ -3652,6 +3730,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _commandPaletteRows.Clear();
         _commandPaletteSelected = -1;
         int results = 0;
+        if (snapshot.Query.Length == 0)
+        {
+            AddCommandPaletteRecentRows(false);
+            results += _commandPaletteRows.Count(row => !row.IsHeader);
+        }
         if (pages.Count > 0 && snapshot.Query.Length == 0)
         {
             foreach (
@@ -3669,7 +3752,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 _commandPaletteRows.Add(new CommandPaletteRow { IsHeader = true, Title = title });
                 foreach (CommandPalettePage page in sectionPages)
                 {
-                    _commandPaletteRows.Add(CreateCommandPaletteRow(page.Name, page.Shortcut, page.Icon, snapshot.Query, page.Open));
+                    _commandPaletteRows.Add(CreateCommandPaletteRow(page.Name, page.Shortcut, page.Icon, snapshot.Query, page.Open, detailIsKey: true));
                     results++;
                 }
             }
@@ -3679,7 +3762,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             _commandPaletteRows.Add(new CommandPaletteRow { IsHeader = true, Title = Strings.Ui_Main_PalettePages });
             foreach (CommandPalettePage page in pages)
             {
-                _commandPaletteRows.Add(CreateCommandPaletteRow(page.Name, page.Shortcut, page.Icon, snapshot.Query, page.Open));
+                _commandPaletteRows.Add(CreateCommandPaletteRow(page.Name, page.Shortcut, page.Icon, snapshot.Query, page.Open, detailIsKey: true));
                 results++;
             }
         }
@@ -3748,7 +3831,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         string query,
         Action open,
         bool isSetting = false,
-        string? imageUrl = null
+        string? imageUrl = null,
+        bool detailIsKey = false,
+        bool isGame = false
     )
     {
         (string before, string match, string after) = SplitCommandPaletteMatch(title, query);
@@ -3763,6 +3848,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             ImageUrl = imageUrl,
             Open = open,
             IsSetting = isSetting,
+            DetailIsKey = detailIsKey,
+            IsGame = isGame,
         };
     }
 
@@ -3816,6 +3903,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         CommandPalettePlaceholder.Visibility = string.IsNullOrEmpty(CommandPaletteSearchBox.Text)
             ? Visibility.Visible
             : Visibility.Collapsed;
+        CommandPaletteClearButton.Visibility = string.IsNullOrEmpty(CommandPaletteSearchBox.Text)
+            ? Visibility.Collapsed
+            : Visibility.Visible;
         if (!_commandPaletteOpen)
         {
             return;
@@ -3993,13 +4083,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             return;
         }
-        Action? open = _commandPaletteRows[_commandPaletteSelected].Open;
-        if (open == null)
-        {
-            return;
-        }
-        CloseCommandPalette();
-        open();
+        OpenCommandPaletteRow(_commandPaletteRows[_commandPaletteSelected]);
     }
 
     private void CommandPaletteRow_MouseEnter(object sender, MouseEventArgs e)
@@ -4024,13 +4108,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 return;
             }
             SelectCommandPaletteRow(index);
-            Action? open = row.Open;
-            if (open == null)
-            {
-                return;
-            }
-            CloseCommandPalette();
-            open();
+            OpenCommandPaletteRow(row);
         }
     }
 
@@ -5948,6 +6026,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         )
         {
             Voidstrap.Integrations.Plugins.PluginRestyle.ToggleSuspended();
+            e.Handled = true;
+            return;
+        }
+        if (e.Key == Key.Escape && _commandPaletteOpen && !string.IsNullOrEmpty(CommandPaletteSearchBox.Text))
+        {
+            CommandPaletteSearchBox.Clear();
             e.Handled = true;
             return;
         }

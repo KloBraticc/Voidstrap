@@ -1171,48 +1171,96 @@
       </Border>
       <Border x:Name="TutorialHighlight" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False"
               BorderBrush="{DynamicResource SystemAccentColorPrimaryBrush}" BorderThickness="2" CornerRadius="8" />
-      <Border x:Name="CommandPalettePanel" Style="{StaticResource RinDialogPanelStyle}" Width="600" Padding="24">
+      <Border x:Name="CommandPalettePanel" Style="{StaticResource RinDialogPanelStyle}" Width="620" Padding="0">
         <Border.RenderTransform>
           <ScaleTransform x:Name="CommandPalettePanelScale" ScaleX="1" ScaleY="1" />
         </Border.RenderTransform>
+        <Border.Resources>
+          <Style x:Key="PaletteModeChipStyle" TargetType="{x:Type Button}">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="Margin" Value="0,0,4,0" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource LauncherTextSecondaryBrush}" />
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                  <Border x:Name="Chip" Padding="{TemplateBinding Padding}" CornerRadius="6" Background="{TemplateBinding Background}">
+                    <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <MultiTrigger>
+                      <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="True" />
+                        <Condition Property="Tag" Value="{x:Null}" />
+                      </MultiTrigger.Conditions>
+                      <Setter TargetName="Chip" Property="Background" Value="{StaticResource LauncherControlBrush}" />
+                    </MultiTrigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+              <Trigger Property="Tag" Value="Active">
+                <Setter Property="Background" Value="{StaticResource LauncherMenuHoverBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+              </Trigger>
+            </Style.Triggers>
+          </Style>
+          <Style x:Key="PaletteKeyCapStyle" TargetType="{x:Type Border}">
+            <Setter Property="Height" Value="20" />
+            <Setter Property="MinWidth" Value="20" />
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Background" Value="{StaticResource LauncherControlBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource LauncherMenuBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+          </Style>
+        </Border.Resources>
         <StackPanel>
-          <Border Height="50" Padding="16,0,6,0" CornerRadius="10" Background="{StaticResource LauncherControlBrush}" BorderBrush="{StaticResource LauncherMenuBorderBrush}" BorderThickness="1">
-            <Grid>
-              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-              <ui:SymbolIcon Symbol="Search24" FontSize="18" VerticalAlignment="Center" Foreground="{StaticResource LauncherTextSecondaryBrush}" />
-              <TextBlock x:Name="CommandPalettePlaceholder" Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="15" Text="{resources:Loc Ui_Main_SearchTitle}" Foreground="{StaticResource LauncherTextTertiaryBrush}" IsHitTestVisible="False" />
-              <TextBox x:Name="CommandPaletteSearchBox" Grid.Column="1" Margin="10,0,0,0" FontSize="15" Style="{StaticResource TopSearchTextBoxStyle}" TextChanged="CommandPaletteSearchBox_TextChanged" PreviewKeyDown="CommandPaletteSearchBox_PreviewKeyDown" />
-              <ui:Button Grid.Column="2" Width="36" Height="36" Padding="0" Appearance="Transparent" Icon="Dismiss24" FontSize="16" ToolTip="{resources:Loc Ui_Main_ClearSearch}" AutomationProperties.Name="{resources:Loc Ui_Main_ClearSearch}" Click="CommandPaletteClear_Click" />
-            </Grid>
-          </Border>
-          <TextBlock x:Name="CommandPaletteCount" Margin="2,14,0,4" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource LauncherTextSecondaryBrush}" />
-          <Grid x:Name="CommandPaletteResultsArea" Height="440" Margin="0,4,0,0">
+          <Grid Height="54" Margin="20,4,10,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <ui:SymbolIcon Symbol="Search24" FontSize="18" VerticalAlignment="Center" Foreground="{StaticResource LauncherTextSecondaryBrush}" />
+            <TextBlock x:Name="CommandPalettePlaceholder" Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" FontSize="15" Text="{resources:Loc Ui_Main_SearchTitle}" Foreground="{StaticResource LauncherTextTertiaryBrush}" IsHitTestVisible="False" />
+            <TextBox x:Name="CommandPaletteSearchBox" Grid.Column="1" Margin="12,0,0,0" FontSize="15" Style="{StaticResource TopSearchTextBoxStyle}" TextChanged="CommandPaletteSearchBox_TextChanged" PreviewKeyDown="CommandPaletteSearchBox_PreviewKeyDown" />
+            <ui:Button x:Name="CommandPaletteClearButton" Grid.Column="2" Width="32" Height="32" Padding="0" Appearance="Transparent" Icon="Dismiss24" FontSize="14" Visibility="Collapsed" ToolTip="{resources:Loc Ui_Main_ClearSearch}" AutomationProperties.Name="{resources:Loc Ui_Main_ClearSearch}" Click="CommandPaletteClear_Click" />
+          </Grid>
+          <Grid Margin="16,0,20,10">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal">
+              <Button x:Name="CommandPaletteModeSettings" Style="{StaticResource PaletteModeChipStyle}" Content="{resources:Loc Ui_Main_PaletteSettings}" AutomationProperties.Name="{resources:Loc Ui_Main_SearchTitle}" Click="CommandPaletteModeSettings_Click" />
+              <Button x:Name="CommandPaletteModeGames" Style="{StaticResource PaletteModeChipStyle}" Content="{resources:Loc Ui_Main_PaletteGames}" AutomationProperties.Name="{resources:Loc Ui_Main_SearchRobloxGames}" Click="CommandPaletteModeGames_Click" />
+            </StackPanel>
+            <TextBlock x:Name="CommandPaletteCount" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource LauncherTextTertiaryBrush}" TextTrimming="CharacterEllipsis" />
+          </Grid>
+          <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
+          <Grid x:Name="CommandPaletteResultsArea" Height="420">
             <ScrollViewer x:Name="CommandPaletteResultsScroll" Padding="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-              <ItemsControl x:Name="CommandPaletteResultsList" Margin="0,0,14,0" Focusable="False">
+              <ItemsControl x:Name="CommandPaletteResultsList" Margin="10,4,10,8" Focusable="False">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate>
                     <Grid>
-                      <TextBlock x:Name="PaletteHeader" Margin="4,12,4,8" FontSize="11.5" FontWeight="SemiBold" Text="{Binding Title}" Foreground="{StaticResource LauncherTextTertiaryBrush}" Visibility="Collapsed" />
-                      <Border x:Name="PaletteRow" Margin="0,0,0,6" CornerRadius="8" Background="{StaticResource LauncherControlBrush}" BorderBrush="Transparent" BorderThickness="1" Cursor="Hand" MouseEnter="CommandPaletteRow_MouseEnter" MouseLeftButtonUp="CommandPaletteRow_MouseLeftButtonUp">
-                        <StackPanel>
-                          <Grid Height="44">
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                            <ui:SymbolIcon x:Name="PaletteSymbol" Margin="14,0,0,0" Symbol="{Binding Icon}" FontSize="17" VerticalAlignment="Center" Foreground="{StaticResource LauncherTextSecondaryBrush}" />
-                            <Border x:Name="PaletteImage" Width="28" Height="28" Margin="8,0,-6,0" CornerRadius="6" VerticalAlignment="Center" Background="{StaticResource LauncherMenuHoverBrush}" Visibility="Collapsed">
-                              <Border.Clip><RectangleGeometry Rect="0,0,28,28" RadiusX="6" RadiusY="6" /></Border.Clip>
-                              <Image util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" />
-                            </Border>
-                            <TextBlock Grid.Column="1" Margin="12,0,10,0" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"><Run Text="{Binding TitleBefore, Mode=OneWay}" /><Run Text="{Binding TitleMatch, Mode=OneWay}" Foreground="{DynamicResource SystemAccentBrush}" /><Run Text="{Binding TitleAfter, Mode=OneWay}" /></TextBlock>
-                            <Border x:Name="PaletteShortcut" Grid.Column="2" Height="22" Margin="0,0,12,0" Padding="7,0" CornerRadius="5" VerticalAlignment="Center" Background="{StaticResource LauncherMenuHoverBrush}">
-                              <TextBlock VerticalAlignment="Center" FontSize="11.5" Text="{Binding Detail}" Foreground="{StaticResource LauncherTextSecondaryBrush}" />
-                            </Border>
-                          </Grid>
-                          <Grid x:Name="PaletteLocation" Margin="0,-8,0,10" Visibility="Collapsed">
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-                            <Path Margin="22,0,0,4" Width="12" Height="11" VerticalAlignment="Center" Data="M1,0 V10 H12" Stroke="{StaticResource LauncherTextTertiaryBrush}" StrokeThickness="1.2" SnapsToDevicePixels="True" />
-                            <TextBlock Grid.Column="1" Margin="8,0,12,0" VerticalAlignment="Center" FontSize="12.5" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" Foreground="{StaticResource LauncherTextTertiaryBrush}" />
-                          </Grid>
-                        </StackPanel>
+                      <TextBlock x:Name="PaletteHeader" Margin="10,12,10,6" FontSize="11.5" FontWeight="SemiBold" Text="{Binding Title}" Foreground="{StaticResource LauncherTextTertiaryBrush}" Visibility="Collapsed" />
+                      <Border x:Name="PaletteRow" Height="40" Margin="0,1" CornerRadius="6" Background="Transparent" Cursor="Hand" MouseEnter="CommandPaletteRow_MouseEnter" MouseLeftButtonUp="CommandPaletteRow_MouseLeftButtonUp">
+                        <Grid>
+                          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                          <Border x:Name="PaletteAccent" Width="3" Height="16" CornerRadius="1.5" VerticalAlignment="Center" Background="{DynamicResource SystemAccentBrush}" Visibility="Hidden" />
+                          <ui:SymbolIcon x:Name="PaletteSymbol" Grid.Column="1" Width="24" Margin="9,0,0,0" Symbol="{Binding Icon}" FontSize="16" VerticalAlignment="Center" Foreground="{StaticResource LauncherTextSecondaryBrush}" />
+                          <Border x:Name="PaletteImage" Grid.Column="1" Width="24" Height="24" Margin="9,0,0,0" CornerRadius="5" VerticalAlignment="Center" Background="{StaticResource LauncherMenuHoverBrush}" Visibility="Collapsed">
+                            <Border.Clip><RectangleGeometry Rect="0,0,24,24" RadiusX="5" RadiusY="5" /></Border.Clip>
+                            <Image util:DynamicRenderSystem.LazyImageSource="{Binding ImageUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" />
+                          </Border>
+                          <TextBlock Grid.Column="2" Margin="10,0,12,0" VerticalAlignment="Center" FontSize="13.5" TextTrimming="CharacterEllipsis"><Run Text="{Binding TitleBefore, Mode=OneWay}" /><Run Text="{Binding TitleMatch, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource SystemAccentBrush}" /><Run Text="{Binding TitleAfter, Mode=OneWay}" /></TextBlock>
+                          <Border x:Name="PaletteShortcut" Grid.Column="3" Style="{StaticResource PaletteKeyCapStyle}" Margin="0,0,10,0" Visibility="Collapsed">
+                            <TextBlock VerticalAlignment="Center" FontSize="11" Text="{Binding Detail}" Foreground="{StaticResource LauncherTextSecondaryBrush}" />
+                          </Border>
+                          <TextBlock x:Name="PaletteDetail" Grid.Column="3" MaxWidth="200" Margin="0,0,12,0" VerticalAlignment="Center" FontSize="12" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" Foreground="{StaticResource LauncherTextTertiaryBrush}" />
+                        </Grid>
                       </Border>
                     </Grid>
                     <DataTemplate.Triggers>
@@ -1220,9 +1268,9 @@
                         <Setter TargetName="PaletteHeader" Property="Visibility" Value="Visible" />
                         <Setter TargetName="PaletteRow" Property="Visibility" Value="Collapsed" />
                       </DataTrigger>
-                      <DataTrigger Binding="{Binding IsSetting}" Value="True">
-                        <Setter TargetName="PaletteLocation" Property="Visibility" Value="Visible" />
-                        <Setter TargetName="PaletteShortcut" Property="Visibility" Value="Collapsed" />
+                      <DataTrigger Binding="{Binding DetailIsKey}" Value="True">
+                        <Setter TargetName="PaletteShortcut" Property="Visibility" Value="Visible" />
+                        <Setter TargetName="PaletteDetail" Property="Visibility" Value="Collapsed" />
                       </DataTrigger>
                       <DataTrigger Binding="{Binding HasImage}" Value="True">
                         <Setter TargetName="PaletteImage" Property="Visibility" Value="Visible" />
@@ -1232,8 +1280,9 @@
                         <Setter TargetName="PaletteShortcut" Property="Visibility" Value="Collapsed" />
                       </DataTrigger>
                       <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                        <Setter TargetName="PaletteRow" Property="Background" Value="{StaticResource LauncherMenuHoverBrush}" />
-                        <Setter TargetName="PaletteRow" Property="BorderBrush" Value="{DynamicResource SystemAccentBrush}" />
+                        <Setter TargetName="PaletteRow" Property="Background" Value="{StaticResource LauncherControlBrush}" />
+                        <Setter TargetName="PaletteAccent" Property="Visibility" Value="Visible" />
+                        <Setter TargetName="PaletteSymbol" Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
                       </DataTrigger>
                     </DataTemplate.Triggers>
                   </DataTemplate>
@@ -1246,17 +1295,19 @@
               <TextBlock x:Name="CommandPaletteEmptyHint" Margin="0,4,0,0" HorizontalAlignment="Center" TextAlignment="Center" FontSize="12" Text="{resources:Loc Ui_Main_NoResultsHint}" Foreground="{StaticResource LauncherTextTertiaryBrush}" />
             </StackPanel>
           </Grid>
-          <StackPanel Height="30" Margin="0,8,0,0" Orientation="Horizontal" VerticalAlignment="Center" TextElement.FontSize="11.5" TextElement.Foreground="{StaticResource LauncherTextTertiaryBrush}">
-            <Border Width="20" Height="20" CornerRadius="5" Background="{StaticResource LauncherMenuHoverBrush}"><ui:SymbolIcon Symbol="ChevronUp24" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
-            <Border Width="20" Height="20" Margin="3,0,0,0" CornerRadius="5" Background="{StaticResource LauncherMenuHoverBrush}"><ui:SymbolIcon Symbol="ChevronDown24" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
-            <TextBlock Margin="6,0,14,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToMove}" />
-            <Border Height="20" Padding="6,0" CornerRadius="5" Background="{StaticResource LauncherMenuHoverBrush}"><TextBlock VerticalAlignment="Center" FontSize="11" Text="{Binding Source='Enter', Converter={x:Static wpfconv:ShortcutTextConverter.Instance}}" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
-            <TextBlock Margin="6,0,14,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToOpen}" />
-            <Border Height="20" Padding="6,0" CornerRadius="5" Background="{StaticResource LauncherMenuHoverBrush}"><TextBlock VerticalAlignment="Center" FontSize="11" Text="Esc" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
-            <TextBlock Margin="6,0,14,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToClose}" />
-            <Border Height="20" Padding="6,0" CornerRadius="5" Background="{StaticResource LauncherMenuHoverBrush}"><TextBlock VerticalAlignment="Center" FontSize="11" Text="{Binding Source='Ctrl L', Converter={x:Static wpfconv:ShortcutTextConverter.Instance}}" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
-            <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_SearchRobloxGames}" TextTrimming="CharacterEllipsis" />
-          </StackPanel>
+          <Border Style="{StaticResource RinDialogFooterStyle}" Height="40" Padding="18,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" TextElement.FontSize="11.5" TextElement.Foreground="{StaticResource LauncherTextTertiaryBrush}">
+              <Border Style="{StaticResource PaletteKeyCapStyle}" Padding="0"><ui:SymbolIcon Symbol="ChevronUp24" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
+              <Border Style="{StaticResource PaletteKeyCapStyle}" Margin="3,0,0,0" Padding="0"><ui:SymbolIcon Symbol="ChevronDown24" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
+              <TextBlock Margin="6,0,16,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToMove}" />
+              <Border Style="{StaticResource PaletteKeyCapStyle}"><TextBlock VerticalAlignment="Center" FontSize="11" Text="{Binding Source='Enter', Converter={x:Static wpfconv:ShortcutTextConverter.Instance}}" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
+              <TextBlock Margin="6,0,16,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToOpen}" />
+              <Border Style="{StaticResource PaletteKeyCapStyle}"><TextBlock VerticalAlignment="Center" FontSize="11" Text="Esc" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
+              <TextBlock Margin="6,0,16,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToClose}" />
+              <Border Style="{StaticResource PaletteKeyCapStyle}"><TextBlock VerticalAlignment="Center" FontSize="11" Text="{Binding Source='Ctrl L', Converter={x:Static wpfconv:ShortcutTextConverter.Instance}}" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
+              <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_SearchRobloxGames}" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </Border>
         </StackPanel>
       </Border>
       <Border x:Name="NotificationsPanel" Style="{StaticResource RinDialogPanelStyle}" Width="440">
