@@ -128,6 +128,7 @@ public partial class SpotifyLibraryView : UserControl
             SignInButton.Content = Voidstrap.Resources.Strings.Ui_Mods_View;
             SignInButton.Visibility = Visibility.Visible;
             SearchBox.Visibility = Visibility.Visible;
+            LibraryScroll.Visibility = Visibility.Visible;
             PlayerCard.Visibility = Visibility.Visible;
             ItemsList.Visibility = Visibility.Collapsed;
             OpenHeader.Visibility = Visibility.Collapsed;
@@ -210,6 +211,7 @@ public partial class SpotifyLibraryView : UserControl
         SignInButton.Content = Voidstrap.Resources.Strings.Accounts_SignInBrowser.Replace("Roblox", "Spotify");
         SignInButton.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         SearchBox.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+        LibraryScroll.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
         PlayerCard.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
     }
 

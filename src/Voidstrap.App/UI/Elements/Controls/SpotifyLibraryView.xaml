@@ -2,13 +2,13 @@
   <Grid>
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
     <ui:TextBox x:Name="SearchBox" Grid.Row="0" Margin="0,0,0,10" Icon="Search24" ClearButtonEnabled="True" PlaceholderText="{resources:Loc Ui_AppCode_Search}" KeyDown="SearchBox_KeyDown" TextChanged="SearchBox_TextChanged" />
     <ProgressBar x:Name="Loading" Grid.Row="0" Height="2" VerticalAlignment="Bottom" IsIndeterminate="True" Visibility="Collapsed" />
-    <ui:DynamicScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+    <ui:DynamicScrollViewer x:Name="LibraryScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
       <StackPanel>
       <Grid x:Name="OpenHeader" Margin="0,0,6,8" Visibility="Collapsed">
         <Grid.ColumnDefinitions>
