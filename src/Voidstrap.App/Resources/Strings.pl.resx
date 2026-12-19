@@ -10519,9 +10519,6 @@ Włączyć RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Do crosire uruchamiane jest środowisko wykonawcze modułu cieniującego RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Model RiDepth został dokładnie dostrojony.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Jego dodatkowe uprawnienia NVIDIA DLSS w RiShade.</value>
   </data>

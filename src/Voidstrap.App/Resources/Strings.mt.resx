@@ -10213,9 +10213,6 @@ Tixgħel RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Sa crosire, ix-shader runtime RiShade jibda.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Il-mudell RiDepth huwa rfinat minn.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Is-setgħat miżjuda tiegħu NVIDIA DLSS fi RiShade.</value>
   </data>

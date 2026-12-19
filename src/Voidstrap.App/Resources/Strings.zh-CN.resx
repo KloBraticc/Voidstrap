@@ -10518,9 +10518,6 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>在 crosire 之前，着色器运行时 RiShade 运行。</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>模型RiDepth经过微调。</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>它的附加功能是 RiShade 中的 NVIDIA DLSS。</value>
   </data>

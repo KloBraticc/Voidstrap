@@ -10519,9 +10519,6 @@ Aktifkan RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Pada crosire, runtime shader RiShade berjalan.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Model RiDepth disetel dengan baik.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Kekuatan tambahannya NVIDIA DLSS di RiShade.</value>
   </data>

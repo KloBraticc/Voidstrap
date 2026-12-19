@@ -10213,9 +10213,6 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire द्वारा, शेडर रनटाइम RiShade चल्छ।</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>मोडेल RiDepth बाट राम्रो ट्युन गरिएको छ।</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>यसको थप शक्तिहरू NVIDIA DLSS RiShade मा।</value>
   </data>

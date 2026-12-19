@@ -10212,9 +10212,6 @@ RiShade فعال کریں؟</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire تک، شیڈر رن ٹائم RiShade چلتا ہے۔</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>ماڈل RiDepth سے ٹھیک ہے۔</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>اس کے اختیارات میں اضافہ NVIDIA DLSS RiShade میں۔</value>
   </data>

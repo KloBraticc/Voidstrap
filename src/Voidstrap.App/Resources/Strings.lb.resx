@@ -10213,9 +10213,6 @@ RiShade aktivéieren?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Vun crosire leeft d'Shader Runtime RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>De Modell RiDepth ass gutt ausgestallt.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Seng Add-on Muechten NVIDIA DLSS an RiShade.</value>
   </data>

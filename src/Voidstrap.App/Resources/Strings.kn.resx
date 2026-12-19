@@ -10213,9 +10213,6 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire ಮೂಲಕ, ಶೇಡರ್ ರನ್‌ಟೈಮ್ RiShade ರನ್ ಆಗುತ್ತದೆ.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>ಮಾದರಿ RiDepth ಉತ್ತಮ ಟ್ಯೂನ್ ಆಗಿದೆ.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>ಇದರ ಆಡ್ ಆನ್ ಪವರ್ಸ್ NVIDIA DLSS ರಲ್ಲಿ RiShade.</value>
   </data>

@@ -10213,9 +10213,6 @@ Iespējot RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Līdz crosire palaiž ēnotāja izpildlaiku RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Modelis RiDepth ir precīzi noregulēts no.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Tās papildu pilnvaras NVIDIA DLSS RiShade.</value>
   </data>

@@ -10519,9 +10519,6 @@ Activezi RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Până la crosire, rulează shader-ul RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Modelul RiDepth este reglat fin de la.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Puterile sale suplimentare NVIDIA DLSS în RiShade.</value>
   </data>

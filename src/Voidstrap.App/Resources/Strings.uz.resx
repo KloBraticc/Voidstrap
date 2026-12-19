@@ -10214,9 +10214,6 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire tomonidan shaderning ishlash vaqti RiShade ishlaydi.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Model RiDepth dan yaxshi sozlangan.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Uning qo'shimcha kuchlari NVIDIA DLSS RiShade da.</value>
   </data>

@@ -10214,9 +10214,6 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire-ə qədər şeyderin işləmə vaxtı RiShade işləyir.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Model RiDepth-dən yaxşı tənzimlənmişdir.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Onun əlavə səlahiyyətləri NVIDIA DLSS RiShade-də.</value>
   </data>

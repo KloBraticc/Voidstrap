@@ -10207,9 +10207,6 @@ A kunna RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Ta crosire, shader runtime RiShade yana gudana.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Samfurin RiDepth yana da kyau daga.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Yana ƙarawa akan iko NVIDIA DLSS a cikin RiShade.</value>
   </data>

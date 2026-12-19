@@ -10212,9 +10212,6 @@ Aktivér RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Ved crosire løber skyggekørslen RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Modellen RiDepth er finjusteret fra.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Dens tilføjelse giver NVIDIA DLSS i RiShade.</value>
   </data>

@@ -10519,9 +10519,6 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>A crosire-ig a shader futási ideje RiShade lefut.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>A RiDepth modell finomhangolása a.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Kiegészítő hatáskörei NVIDIA DLSS a RiShade-ban.</value>
   </data>

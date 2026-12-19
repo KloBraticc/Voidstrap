@@ -10212,9 +10212,6 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire ئارقىلىق ، سايە ئىجرا قىلىش ۋاقتى RiShade ئىجرا بولىدۇ.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>مودېل RiDepth ياخشى تەڭشەلدى.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>ئۇنىڭ RiShade دىكى NVIDIA DLSS غا كۈچ قوشۇشى.</value>
   </data>

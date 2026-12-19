@@ -10213,9 +10213,6 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>ໂດຍ crosire, shader runtime RiShade ແລ່ນ.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>ຮູບແບບ RiDepth ໄດ້ຖືກປັບດີຈາກ.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>ມັນເພີ່ມພະລັງງານ NVIDIA DLSS ໃນ RiShade.</value>
   </data>

@@ -10213,9 +10213,6 @@ Virkja RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Eftir crosire rennur skyggingartíminn RiShade út.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Líkanið RiDepth er fínstillt frá.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Aukastyrkur þess NVIDIA DLSS í RiShade.</value>
   </data>

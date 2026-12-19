@@ -10212,9 +10212,6 @@ Kas lubada RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire töötab varjundi käitusaeg RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Mudel RiDepth on peenhäälestatud alates.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Selle lisavolitused NVIDIA DLSS aastal RiShade.</value>
   </data>

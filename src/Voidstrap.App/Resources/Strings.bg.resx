@@ -10518,9 +10518,6 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>До crosire се изпълнява времето за изпълнение на шейдъра RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Моделът RiDepth е фино настроен от.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Неговата добавка към правомощия NVIDIA DLSS в RiShade.</value>
   </data>

@@ -10518,9 +10518,6 @@ Ejemplo:
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>En crosire, se ejecuta el tiempo de ejecución del sombreador RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>El modelo RiDepth está ajustado.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Su complemento potencia NVIDIA DLSS en RiShade.</value>
   </data>

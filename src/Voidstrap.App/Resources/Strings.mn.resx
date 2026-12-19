@@ -10215,9 +10215,6 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire гэхэд шэйдерийн ажиллах хугацаа RiShade ажиллана.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Загвар RiDepth-аас нарийн тааруулсан байна.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Түүний нэмэлт хүч нь NVIDIA DLSS дотор RiShade.</value>
   </data>

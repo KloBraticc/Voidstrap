@@ -2690,7 +2690,6 @@ namespace Voidstrap.Resources {
         public static string Ui_About_Credits_FishstrapBase => ResourceManager.GetString("Ui.About.Credits.FishstrapBase", resourceCulture);
         public static string Ui_About_Credits_WpfUi => ResourceManager.GetString("Ui.About.Credits.WpfUi", resourceCulture);
         public static string Ui_About_Credits_ReShade => ResourceManager.GetString("Ui.About.Credits.ReShade", resourceCulture);
-        public static string Ui_About_Credits_DepthAnything => ResourceManager.GetString("Ui.About.Credits.DepthAnything", resourceCulture);
         public static string Ui_About_Credits_RenoDX => ResourceManager.GetString("Ui.About.Credits.RenoDX", resourceCulture);
         public static string Ui_About_Credits_Sober => ResourceManager.GetString("Ui.About.Credits.Sober", resourceCulture);
         public static string Ui_About_Credits_Bibata => ResourceManager.GetString("Ui.About.Credits.Bibata", resourceCulture);

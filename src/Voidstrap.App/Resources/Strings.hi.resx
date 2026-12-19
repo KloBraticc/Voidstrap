@@ -10213,9 +10213,6 @@ RiShade चालू करें?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire तक, शेडर रनटाइम RiShade चलता है।</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>मॉडल RiDepth को ठीक से ट्यून किया गया है।</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>RiShade में इसकी अतिरिक्त शक्तियां NVIDIA DLSS हैं।</value>
   </data>

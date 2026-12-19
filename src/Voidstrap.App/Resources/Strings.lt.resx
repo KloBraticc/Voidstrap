@@ -10519,9 +10519,6 @@ Pavyzdys:
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Iki crosire paleidžiamas atspalvio vykdymo laikas RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Modelis RiDepth yra tiksliai sureguliuotas iš.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Jo papildomos galios NVIDIA DLSS RiShade.</value>
   </data>

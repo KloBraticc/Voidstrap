@@ -10212,9 +10212,6 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Hei te crosire, ka rere te wa mahi whakamarumaru RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Ko te tauira RiDepth he mea pai mai i.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Ko tana taapiri i nga mana NVIDIA DLSS i RiShade.</value>
   </data>

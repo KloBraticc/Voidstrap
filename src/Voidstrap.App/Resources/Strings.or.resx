@@ -10213,9 +10213,6 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire ଦ୍ୱାରା, RiShade ଚାଲୁଥିବା ଶେଡର୍ ରନ୍ ଟାଇମ୍ |</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>ମଡେଲ୍ RiDepth ରୁ ଭଲ ଭାବରେ ପ୍ରସ୍ତୁତ |</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>RiShade ରେ ଏହାର ଶକ୍ତି ଯୋଗ NVIDIA DLSS |</value>
   </data>

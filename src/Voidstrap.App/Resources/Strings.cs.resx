@@ -10518,9 +10518,6 @@ Zapnout RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Do crosire se spustí runtime shaderu RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Model RiDepth je doladěn od.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Jeho přidané mocniny NVIDIA DLSS v RiShade.</value>
   </data>

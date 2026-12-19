@@ -10517,9 +10517,6 @@ RiShade aktivieren?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Bei crosire läuft die Shader-Laufzeit RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Das Modell RiDepth ist fein abgestimmt.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Seine Zusatzkräfte NVIDIA DLSS in RiShade.</value>
   </data>

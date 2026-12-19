@@ -10213,9 +10213,6 @@ Activar RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Ata o crosire, execútase o tempo de execución do sombreador RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>O modelo RiDepth está axustado.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Os seus poderes adicionais NVIDIA DLSS en RiShade.</value>
   </data>

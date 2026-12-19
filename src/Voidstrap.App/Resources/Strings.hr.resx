@@ -10519,9 +10519,6 @@ Omogućiti RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Do crosire pokreće se vrijeme izvođenja shadera RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Model RiDepth je fino podešen iz.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Njegove dodatne moći NVIDIA DLSS u RiShade.</value>
   </data>

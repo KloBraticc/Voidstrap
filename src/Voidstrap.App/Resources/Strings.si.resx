@@ -10213,9 +10213,6 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire වන විට, ෂේඩර් ධාවන කාලය RiShade ධාවනය වේ.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>ආකෘතිය RiDepth හොඳින් සුසර කර ඇත.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>එහි RiShade තුළ NVIDIA DLSS බල එකතු කිරීම.</value>
   </data>

@@ -10212,9 +10212,6 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire အားဖြင့်၊ shader runtime RiShade လည်ပတ်သည်။</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>မော်ဒယ် RiDepth သည် ကောင်းမွန်စွာ ချိန်ညှိထားသည်။</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>၎င်း၏ ပါဝါများကို NVIDIA DLSS RiShade တွင် ပေါင်းထည့်သည်။</value>
   </data>

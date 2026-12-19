@@ -10517,9 +10517,6 @@ I-enable ang RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Sa pamamagitan ng crosire, tumatakbo ang shader runtime RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Ang modelo RiDepth ay pinong nakatutok mula sa.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Ang mga karagdagan nito sa kapangyarihan NVIDIA DLSS sa RiShade.</value>
   </data>

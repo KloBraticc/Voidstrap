@@ -382,11 +382,6 @@
           <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_ReShade}" />
         </TextBlock>
         <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/DepthAnything/Depth-Anything-V2"><Run Text="Depth Anything V2" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_DepthAnything}" />
-        </TextBlock>
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
           <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/clshortfuse/renodx"><Run Text="RenoDX" /></Hyperlink>
           <LineBreak />
           <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_RenoDX}" />

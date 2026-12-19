@@ -10213,9 +10213,6 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire, ഷേഡർ റൺടൈം RiShade പ്രവർത്തിക്കുന്നു.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>മോഡൽ RiDepth നന്നായി ട്യൂൺ ചെയ്തിട്ടുണ്ട്.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>RiShade എന്നതിലെ NVIDIA DLSS അതിൻ്റെ ആഡ് ഓൺ പവർ.</value>
   </data>

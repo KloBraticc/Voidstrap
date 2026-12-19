@@ -10518,9 +10518,6 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire mennessä varjostimen suoritusaika RiShade suoritetaan.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Malli RiDepth on hienosäädetty alkaen.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Sen lisävaltuudet NVIDIA DLSS kohdassa RiShade.</value>
   </data>

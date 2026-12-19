@@ -10213,9 +10213,6 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Deri në crosire, koha e ekzekutimit të shaderit RiShade shkon.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Modeli RiDepth është akorduar mirë nga.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Fuqitë e tij shtesë NVIDIA DLSS në RiShade.</value>
   </data>

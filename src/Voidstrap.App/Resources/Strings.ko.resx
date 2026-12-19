@@ -10519,9 +10519,6 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire에 의해 셰이더 런타임 RiShade이 실행됩니다.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>모델 RiDepth는 미세 조정되었습니다.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>RiShade의 NVIDIA DLSS 능력에 추가됩니다.</value>
   </data>

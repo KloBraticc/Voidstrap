@@ -10518,9 +10518,6 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>До crosire запускається середовище виконання шейдера RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Модель RiDepth налаштована з.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Його додаткові повноваження NVIDIA DLSS у RiShade.</value>
   </data>

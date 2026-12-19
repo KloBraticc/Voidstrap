@@ -10207,9 +10207,6 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Site crosire, shader runtime RiShade na-agba ọsọ.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Ụdị RiDepth dị mma site na.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Ọ na-agbakwunye na ike NVIDIA DLSS na RiShade.</value>
   </data>

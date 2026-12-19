@@ -10524,9 +10524,6 @@ Enable RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>By crosire, the shader runtime RiShade runs.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>The model RiDepth is fine tuned from.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Its add on powers NVIDIA DLSS in RiShade.</value>
   </data>

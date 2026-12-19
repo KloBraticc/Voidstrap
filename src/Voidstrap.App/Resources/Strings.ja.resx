@@ -10519,9 +10519,6 @@ RiShade を有効にしますか?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire までに、シェーダー ランタイム RiShade が実行されます。</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>モデルRiDepthから微調整されています。</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>RiShade の追加パワー NVIDIA DLSS。</value>
   </data>

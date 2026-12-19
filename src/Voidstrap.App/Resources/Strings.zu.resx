@@ -10210,9 +10210,6 @@ Vula i-RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Ngo-crosire, isikhathi sokusebenza se-shader RiShade siyasebenza.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Imodeli RiDepth ishunwe kahle.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Ingeza emandleni NVIDIA DLSS kokuthi RiShade.</value>
   </data>

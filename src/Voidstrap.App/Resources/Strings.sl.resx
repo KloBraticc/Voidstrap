@@ -10213,9 +10213,6 @@ Omogočim RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Do crosire se zažene izvajalno okolje senčila RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Model RiDepth je natančno nastavljen iz.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Njegov dodatek k moči NVIDIA DLSS v RiShade.</value>
   </data>

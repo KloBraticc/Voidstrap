@@ -10212,9 +10212,6 @@ RiShade ይንቃ?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>በ crosire፣ የሻደር ሩጫ ጊዜ RiShade ይሰራል።</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>ሞዴሉ RiDepth በጥሩ ሁኔታ የተስተካከለ ነው።</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>በRiShade ውስጥ በስልጣን ላይ ይጨምራል NVIDIA DLSS።</value>
   </data>

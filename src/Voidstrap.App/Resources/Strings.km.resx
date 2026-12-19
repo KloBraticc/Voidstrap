@@ -10213,9 +10213,6 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>ដោយ crosire ពេលវេលាដំណើរការ shader RiShade ដំណើរការ។</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>ម៉ូដែល RiDepth ត្រូវបានកែសម្រួលយ៉ាងល្អពី។</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>វាបន្ថែមលើថាមពល NVIDIA DLSS នៅក្នុង RiShade ។</value>
   </data>

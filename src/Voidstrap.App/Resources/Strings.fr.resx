@@ -10517,9 +10517,6 @@ Activer RiShade ?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Par crosire, le runtime du shader RiShade s'exécute.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Le modèle RiDepth est affiné à partir de.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Ses pouvoirs supplémentaires sont NVIDIA DLSS dans RiShade.</value>
   </data>

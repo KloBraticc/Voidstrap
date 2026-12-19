@@ -10209,9 +10209,6 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Marka la eego crosire, wakhtiga shader runtime RiShade wuu socdaa.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Qaabka RiDepth wuu ku fiican yahay.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Waxay ku darsataa awoodaha NVIDIA DLSS gudaha RiShade.</value>
   </data>

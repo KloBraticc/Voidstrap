@@ -10213,9 +10213,6 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire દ્વારા, શેડર રનટાઇમ RiShade ચાલે છે.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>મોડલ RiDepth થી ફાઇન ટ્યુન થયેલ છે.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>RiShade માં તેની શક્તિઓનો ઉમેરો NVIDIA DLSS.</value>
   </data>

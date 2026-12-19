@@ -10207,9 +10207,6 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Amin'ny crosire, mandeha ny fotoana fiasan'ny shader RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Ny modely RiDepth dia namboarina tsara avy amin'ny.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Fanampiny amin'ny hery NVIDIA DLSS ao amin'ny RiShade.</value>
   </data>

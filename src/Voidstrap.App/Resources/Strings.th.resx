@@ -10518,9 +10518,6 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>โดย crosire รันไทม์เชเดอร์ RiShade จะทำงาน</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>โมเดล RiDepth ได้รับการปรับแต่งอย่างละเอียด</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>เพิ่มพลัง NVIDIA DLSS ใน RiShade</value>
   </data>

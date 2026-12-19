@@ -10212,9 +10212,6 @@ RiShade gaitu?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire-rako, itzalgailuaren exekuzio-denbora RiShade abiarazten da.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>RiDepth eredua ondo moldatua dago.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Bere botere gehigarriak NVIDIA DLSS RiShade-n ditu.</value>
   </data>

@@ -10212,9 +10212,6 @@ RiShade açylsynmy?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire bilen, kölegäniň iş wagty RiShade işleýär.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Model RiDepth gowy düzüldi.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>RiShade -de NVIDIA DLSS güýç goşýar.</value>
   </data>

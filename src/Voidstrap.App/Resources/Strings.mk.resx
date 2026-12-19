@@ -10213,9 +10213,6 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>До crosire, траењето на шејдерот RiShade работи.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Моделот RiDepth е фино подесен од.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Нејзините дополнителни овластувања NVIDIA DLSS во RiShade.</value>
   </data>

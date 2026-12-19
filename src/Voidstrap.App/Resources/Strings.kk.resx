@@ -10215,9 +10215,6 @@ RiShade қосылсын ба?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire кезінде шейдердің орындалу уақыты RiShade іске қосылады.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>RiDepth үлгісі мына жерден жақсы реттелген.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Оның қосымша қуаттары RiShade ішіндегі NVIDIA DLSS.</value>
   </data>

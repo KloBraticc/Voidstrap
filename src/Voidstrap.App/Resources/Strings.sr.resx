@@ -10215,9 +10215,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>До crosire, рунтиме схадер RiShade се покреће.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Модел RiDepth је фино подешен.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Његов додатак на овлашћења NVIDIA DLSS у RiShade.</value>
   </data>

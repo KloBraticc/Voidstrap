@@ -10212,9 +10212,6 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Да crosire запускаецца асяроддзе выканання шэйдара RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Мадэль RiDepth дакладна настроена з.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Яго дадатковыя паўнамоцтвы NVIDIA DLSS у RiShade.</value>
   </data>

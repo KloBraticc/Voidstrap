@@ -10212,9 +10212,6 @@ Ekzemplo:
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Antaŭ crosire, la ombra rultempo RiShade funkcias.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>La modelo RiDepth estas bone agordita de.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Ĝiaj aldonaj potencoj NVIDIA DLSS en RiShade.</value>
   </data>

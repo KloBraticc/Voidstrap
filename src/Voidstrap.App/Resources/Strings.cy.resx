@@ -10212,9 +10212,6 @@ Galluogi RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Erbyn crosire, mae'r amser rhedeg shader RiShade yn rhedeg.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Mae'r model RiDepth wedi'i fireinio o.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Mae ei ychwanegiad ar bwerau NVIDIA DLSS yn RiShade.</value>
   </data>

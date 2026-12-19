@@ -10213,9 +10213,6 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire ਦੁਆਰਾ, ਸ਼ੈਡਰ ਰਨਟਾਈਮ RiShade ਚੱਲਦਾ ਹੈ।</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>ਮਾਡਲ RiDepth ਤੋਂ ਵਧੀਆ ਟਿਊਨ ਕੀਤਾ ਗਿਆ ਹੈ।</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>ਇਸ ਦੀਆਂ ਸ਼ਕਤੀਆਂ NVIDIA DLSS RiShade ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ।</value>
   </data>

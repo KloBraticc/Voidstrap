@@ -10519,9 +10519,6 @@ Dayakan RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Menjelang crosire, masa jalan shader RiShade berjalan.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Model RiDepth ditala dengan baik dari.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Penambahan kuasa NVIDIA DLSS dalam RiShade.</value>
   </data>

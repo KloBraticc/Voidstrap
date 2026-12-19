@@ -10212,9 +10212,6 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire மூலம், ஷேடர் இயக்க நேரம் RiShade இயங்குகிறது.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>மாதிரி RiDepth இருந்து நன்றாக டியூன் செய்யப்பட்டுள்ளது.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>அதன் ஆட் ஆன் பவர்ஸ் NVIDIA DLSS இல் RiShade.</value>
   </data>

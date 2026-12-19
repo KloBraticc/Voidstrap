@@ -10212,9 +10212,6 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>דורך crosire, די שאַדער רונטימע RiShade לויפט.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>דער מאָדעל RiDepth איז פיין טונד פֿון.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>זיין לייגן אויף כוחות NVIDIA DLSS אין RiShade.</value>
   </data>

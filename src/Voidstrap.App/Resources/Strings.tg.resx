@@ -10214,9 +10214,6 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>То crosire, вақти иҷрошавии шейдер RiShade иҷро мешавад.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Модели RiDepth хуб танзим шудааст, аз.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Илова бар ваколатҳои он NVIDIA DLSS дар RiShade.</value>
   </data>

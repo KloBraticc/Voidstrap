@@ -10213,9 +10213,6 @@ RiShade فعال شي؟</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>د crosire په واسطه، د شیډر د چلولو وخت RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>موډل RiDepth له دې څخه ښه دی.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>دا په RiShade کې د واکونو اضافه کول NVIDIA DLSS.</value>
   </data>

@@ -10213,9 +10213,6 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>ذريعي crosire، shader runtime RiShade هلندو آهي.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>ماڊل RiDepth کان ٺيڪ ٺهيل آهي.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>ان جي طاقتن ۾ اضافو NVIDIA DLSS RiShade ۾.</value>
   </data>

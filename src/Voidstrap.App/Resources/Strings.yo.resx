@@ -10208,9 +10208,6 @@ Apeere:
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Nipasẹ crosire, akoko asiko shader RiShade nṣiṣẹ.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Awọn awoṣe RiDepth ti wa ni itanran aifwy lati.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>O ṣe afikun lori awọn agbara NVIDIA DLSS ni RiShade.</value>
   </data>

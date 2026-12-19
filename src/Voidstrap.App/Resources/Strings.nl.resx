@@ -10519,9 +10519,6 @@ RiShade inschakelen?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Vanaf crosire wordt de shader-runtime RiShade uitgevoerd.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Het model RiDepth is verfijnd.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>De extra bevoegdheden zijn NVIDIA DLSS in RiShade.</value>
   </data>

@@ -10517,9 +10517,6 @@ Aktivera RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Med crosire, körs shader-körtiden RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Modellen RiDepth är finjusterad från.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Dess tillägg ger NVIDIA DLSS i RiShade.</value>
   </data>

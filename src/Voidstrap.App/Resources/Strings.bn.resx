@@ -10212,9 +10212,6 @@ RiShade চালু করবেন?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>দ্বারা crosire, shader রানটাইম RiShade চলে।</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>মডেলটি RiDepth থেকে সূক্ষ্ম সুর করা হয়েছে।</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>এটির RiShade মধ্যে ক্ষমতার যোগ NVIDIA DLSS।</value>
   </data>

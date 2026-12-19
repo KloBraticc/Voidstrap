@@ -10518,9 +10518,6 @@ Bật RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Đến crosire, thời gian chạy đổ bóng RiShade sẽ chạy.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Mô hình RiDepth được tinh chỉnh từ đó.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Nó bổ sung thêm sức mạnh NVIDIA DLSS trong RiShade.</value>
   </data>

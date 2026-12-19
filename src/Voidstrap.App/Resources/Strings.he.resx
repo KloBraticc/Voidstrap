@@ -10207,9 +10207,6 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>עד crosire, זמן הריצה של הצללה RiShade פועל.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>הדגם RiDepth מכוון היטב.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>תוספת הסמכויות שלו NVIDIA DLSS ב-RiShade.</value>
   </data>

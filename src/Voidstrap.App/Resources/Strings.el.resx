@@ -10212,9 +10212,6 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Μέχρι το crosire, εκτελείται ο χρόνος εκτέλεσης του shader RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Το μοντέλο RiDepth είναι καλά συντονισμένο από.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Οι πρόσθετες δυνάμεις του NVIDIA DLSS στο RiShade.</value>
   </data>

@@ -10215,9 +10215,6 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire менен, шейдердин иштөө убактысы RiShade иштейт.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>модели RiDepth чейин жакшы туураланган.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Анын кошумча ыйгарым укуктары NVIDIA DLSS RiShade ичинде.</value>
   </data>

@@ -10212,9 +10212,6 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>crosire నాటికి, షేడర్ రన్‌టైమ్ RiShade నడుస్తుంది.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>మోడల్ RiDepth నుండి చక్కగా ట్యూన్ చేయబడింది.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>దీని యాడ్ ఆన్ పవర్స్ NVIDIA DLSS RiShadeలో.</value>
   </data>

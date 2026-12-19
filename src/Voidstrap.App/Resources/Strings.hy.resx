@@ -10213,9 +10213,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Ըստ crosire-ի, Shader-ի գործարկման ժամանակը RiShade աշխատում է:</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>RiDepth մոդելը լավ լարված է:</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Դրա լրացուցիչ լիազորությունները NVIDIA DLSS RiShade-ում:</value>
   </data>

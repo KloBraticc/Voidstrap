@@ -10518,9 +10518,6 @@ RiShade فعال شود؟</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>تا crosire، زمان اجرای سایه زن RiShade اجرا می شود.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>مدل RiDepth به خوبی تنظیم شده است.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>قدرت های اضافی آن NVIDIA DLSS در RiShade است.</value>
   </data>

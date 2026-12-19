@@ -10213,9 +10213,6 @@ Gufungura RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Kuri crosire, shader ikora RiShade iriruka.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Icyitegererezo RiDepth cyateguwe neza kuva.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Ongeraho kububasha NVIDIA DLSS muri RiShade.</value>
   </data>

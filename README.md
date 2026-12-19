@@ -510,7 +510,6 @@ Voidstrap would not exist without the projects and people below. Thank you all.
 ### RiShade
 
 - **[ReShade](https://github.com/crosire/reshade)** by crosire, the shader runtime RiShade runs.
-- **[Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2)**, the model RiDepth is fine tuned from.
 - **[RenoDX](https://github.com/clshortfuse/renodx)**, whose add-on powers NVIDIA DLSS in RiShade.
 
 ### Platforms and features

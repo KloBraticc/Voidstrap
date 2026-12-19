@@ -10208,9 +10208,6 @@ Bulela RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Ka crosire, nako ea ho sebetsa ea shader RiShade e ea sebetsa.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Mohlala RiDepth o hlophisitsoe hantle ho tloha ho.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Keketso ea eona holim'a matla NVIDIA DLSS ho RiShade.</value>
   </data>

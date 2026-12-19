@@ -10212,9 +10212,6 @@ Aktiveer RiShade?</value>
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>Teen crosire loop die shader-looptyd RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>Die model RiDepth is fyn ingestel vanaf.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>Sy byvoegingskragte NVIDIA DLSS in RiShade.</value>
   </data>

@@ -10518,9 +10518,6 @@
   <data name="Ui.About.Credits.ReShade" xml:space="preserve">
     <value>بواسطة crosire، يتم تشغيل وقت تشغيل التظليل RiShade.</value>
   </data>
-  <data name="Ui.About.Credits.DepthAnything" xml:space="preserve">
-    <value>النموذج RiDepth منضبط جيدًا.</value>
-  </data>
   <data name="Ui.About.Credits.RenoDX" xml:space="preserve">
     <value>إضافتها على الصلاحيات NVIDIA DLSS في RiShade.</value>
   </data>
