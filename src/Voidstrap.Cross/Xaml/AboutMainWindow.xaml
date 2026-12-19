@@ -31,20 +31,123 @@
       <Setter Property="FontSize" Value="16" />
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
+    <Style x:Key="AboutNavItem" TargetType="{x:Type ui:NavigationItem}">
+      <Setter Property="Margin" Value="0,0,0,4" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Cursor" Value="Arrow" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+      <Setter Property="Focusable" Value="True" />
+      <Setter Property="SnapsToDevicePixels" Value="True" />
+      <Setter Property="OverridesDefaultStyle" Value="True" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type ui:NavigationItem}">
+            <Border x:Name="MainBorder" Background="Transparent" BorderThickness="1" CornerRadius="5">
+              <Grid>
+                <Rectangle x:Name="ActiveRectangle" Width="3" Height="0" Margin="-1,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Opacity="0.0" RadiusX="1.5" RadiusY="1.5">
+                  <Rectangle.Fill>
+                    <SolidColorBrush Color="{DynamicResource SystemAccentColorSecondary}" />
+                  </Rectangle.Fill>
+                </Rectangle>
+                <StackPanel x:Name="ItemContent" Margin="16,8" HorizontalAlignment="Left" Orientation="Horizontal">
+                  <ui:SymbolIcon x:Name="ItemIcon" Width="18" Margin="0,0,14,0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18" Symbol="{TemplateBinding Icon}" />
+                  <ContentPresenter x:Name="ItemLabel" VerticalAlignment="Center" TextElement.FontSize="14" />
+                </StackPanel>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsActive" Value="True">
+                <Setter TargetName="MainBorder" Property="Background">
+                  <Setter.Value>
+                    <SolidColorBrush Color="{DynamicResource SubtleFillColorSecondary}" />
+                  </Setter.Value>
+                </Setter>
+                <Setter TargetName="ActiveRectangle" Property="Height" Value="17" />
+                <Setter TargetName="ActiveRectangle" Property="Opacity" Value="1" />
+                <Trigger.EnterActions>
+                  <BeginStoryboard x:Name="PillSelected">
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetName="ActiveRectangle" Storyboard.TargetProperty="(Rectangle.Opacity)" From="0.0" To="1.0" Duration="00:00:00.25">
+                        <DoubleAnimation.EasingFunction>
+                          <QuadraticEase EasingMode="EaseOut" />
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                      <DoubleAnimation Storyboard.TargetName="ActiveRectangle" Storyboard.TargetProperty="(Rectangle.Height)" From="0" To="17" Duration="00:00:00.667">
+                        <DoubleAnimation.EasingFunction>
+                          <QuinticEase EasingMode="EaseOut" />
+                        </DoubleAnimation.EasingFunction>
+                      </DoubleAnimation>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <RemoveStoryboard BeginStoryboardName="PillSelected" />
+                </Trigger.ExitActions>
+              </Trigger>
+              <MultiTrigger>
+                <MultiTrigger.Conditions>
+                  <Condition Property="IsMouseOver" Value="True" />
+                  <Condition Property="IsActive" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="MainBorder" Property="Background">
+                  <Setter.Value>
+                    <SolidColorBrush Opacity="0.5" Color="{DynamicResource SubtleFillColorSecondary}" />
+                  </Setter.Value>
+                </Setter>
+              </MultiTrigger>
+              <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ui:NavigationFluent}}}" Value="icons">
+                <Setter TargetName="ItemLabel" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="ItemIcon" Property="Margin" Value="0" />
+                <Setter TargetName="ItemContent" Property="Margin" Value="0,8" />
+                <Setter TargetName="ItemContent" Property="HorizontalAlignment" Value="Center" />
+              </DataTrigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
     <Style x:Key="AboutNavigation" TargetType="{x:Type ui:NavigationFluent}" BasedOn="{StaticResource {x:Type ui:NavigationFluent}}">
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="{x:Type ui:NavigationFluent}">
-            <Grid Width="188">
+            <Grid>
               <Grid.RowDefinitions>
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
               </Grid.RowDefinitions>
               <ItemsControl Grid.Row="0" Focusable="False" ItemsSource="{TemplateBinding Items}" KeyboardNavigation.DirectionalNavigation="Contained" />
-              <Border Grid.Row="1" Padding="0,6,0,0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+              <Border Grid.Row="1" Padding="0,8,0,0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource ControlElevationBorderBrush}">
                 <ItemsControl Focusable="False" ItemsSource="{TemplateBinding Footer}" KeyboardNavigation.DirectionalNavigation="Contained" />
               </Border>
             </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Resources>
+        <Style TargetType="{x:Type ui:NavigationItem}" BasedOn="{StaticResource AboutNavItem}" />
+      </Style.Resources>
+    </Style>
+    <Style x:Key="SidebarToggleButton" TargetType="{x:Type Button}">
+      <Setter Property="Width" Value="32" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border x:Name="Bg" Background="Transparent" CornerRadius="5">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+              </Trigger>
+            </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
       </Setter>
@@ -61,17 +164,20 @@
         <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
-      <ui:NavigationFluent x:Name="RootNavigation" Grid.Column="0" Margin="0,0,12,12" Style="{StaticResource AboutNavigation}" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0" Navigated="RootNavigation_Navigated">
-        <ui:NavigationFluent.Items>
-          <ui:NavigationItem Content="{resources:Loc Menu_About_Title}" Icon="Info24" PageTag="about" PageType="{x:Type pages:AboutPage}" />
-          <ui:NavigationItem Content="{resources:Loc Ui_Misc3_Supporters}" Icon="Heart24" PageTag="supporters" PageType="{x:Type pages:SupportersPage}" />
-          <ui:NavigationItem Content="{resources:Loc About_Translators_Title}" Icon="Translate24" PageTag="translators" PageType="{x:Type pages:TranslatorsPage}" />
-          <ui:NavigationItem Content="{resources:Loc About_Licenses_Title}" Icon="Code24" PageTag="licenses" PageType="{x:Type pages:LicensesPage}" />
-        </ui:NavigationFluent.Items>
-        <ui:NavigationFluent.Footer>
-          <ui:NavigationItem x:Name="LinksNavItem" Margin="0" Content="{resources:Loc Common_Help}" Icon="Link24" PageTag="aboutlinks" Click="LinksNavItem_Click" />
-        </ui:NavigationFluent.Footer>
-      </ui:NavigationFluent>
+      <Grid x:Name="AboutSidebar" Grid.Column="0" Width="225" Margin="0,0,10,12" HorizontalAlignment="Left" ClipToBounds="True">
+        <ui:NavigationFluent x:Name="RootNavigation" Style="{StaticResource AboutNavigation}" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0" Navigated="RootNavigation_Navigated">
+          <ui:NavigationFluent.Items>
+            <ui:NavigationItem Content="{resources:Loc Menu_About_Title}" Icon="Info24" PageTag="about" PageType="{x:Type pages:AboutPage}" />
+            <ui:NavigationItem Content="{resources:Loc Ui_Misc3_Supporters}" Icon="Heart24" PageTag="supporters" PageType="{x:Type pages:SupportersPage}" />
+            <ui:NavigationItem Content="{resources:Loc About_Translators_Title}" Icon="Translate24" PageTag="translators" PageType="{x:Type pages:TranslatorsPage}" />
+            <ui:NavigationItem Content="{resources:Loc About_Licenses_Title}" Icon="Code24" PageTag="licenses" PageType="{x:Type pages:LicensesPage}" />
+          </ui:NavigationFluent.Items>
+          <ui:NavigationFluent.Footer>
+            <ui:NavigationItem x:Name="LinksNavItem" Margin="0" Content="{resources:Loc Common_Help}" Icon="Link24" PageTag="aboutlinks" Click="LinksNavItem_Click" />
+          </ui:NavigationFluent.Footer>
+        </ui:NavigationFluent>
+        <Border x:Name="SidebarResizer" Width="8" Margin="0,0,-4,0" HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE" Panel.ZIndex="50" ToolTip="{resources:Loc Ui_Main_ResizeSidebar}" MouseLeftButtonDown="SidebarResizer_MouseLeftButtonDown" MouseMove="SidebarResizer_MouseMove" MouseLeftButtonUp="SidebarResizer_MouseLeftButtonUp" />
+      </Grid>
       <vscontrols:AnimatedPopup x:Name="LinksPopup" PlacementTarget="{Binding ElementName=LinksNavItem}" Placement="Right" LightDismiss="True" AllowsTransparency="True" HorizontalOffset="8">
         <Border Margin="12" MinWidth="230" Padding="4" Background="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
           <StackPanel>
@@ -96,7 +202,11 @@
           <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <StackPanel Grid.Row="0" Margin="0,0,0,10" Orientation="Horizontal">
-          <ui:SymbolIcon x:Name="PageIcon" Margin="2,0,8,0" VerticalAlignment="Center" FontSize="20" Symbol="Info24" />
+          <Button x:Name="SidebarToggle" Margin="0,0,6,0" VerticalAlignment="Center" Style="{StaticResource SidebarToggleButton}" ToolTip="{resources:Loc Ui_Main_ToggleSidebar}" AutomationProperties.Name="{resources:Loc Ui_Main_ToggleSidebar}" Click="SidebarToggle_Click">
+            <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path x:Name="SidebarToggleIcon" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Data="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2H5a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2z M9 3v18 M16 9l-3 3 3 3" /></Canvas></Viewbox>
+          </Button>
+          <Border Width="1" Height="18" Margin="0,0,10,0" VerticalAlignment="Center" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
+          <ui:SymbolIcon x:Name="PageIcon" Margin="0,0,8,0" VerticalAlignment="Center" FontSize="20" Symbol="Info24" />
           <ui:DropDownTitleButton x:Name="PageTitleButton" IsFlat="True" Padding="2" FontSize="17" FontWeight="SemiBold" ChevronSize="14" ChevronThickness="2.5">
             <ui:DropDownTitleButton.DropDownMenu>
               <ContextMenu x:Name="PageMenu">

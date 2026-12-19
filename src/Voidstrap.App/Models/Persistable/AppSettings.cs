@@ -604,6 +604,7 @@ namespace Voidstrap.Models.Persistable
         public List<string> SidebarHiddenItems { get; set; } = [];
 
         public double LibrarySidebarWidth { get; set; } = 225;
+        public double AboutSidebarWidth { get; set; } = 225;
         public double PrivateServersSidebarWidth { get; set; } = 225;
         public double AccountsSidebarWidth { get; set; } = 225;
         public List<string> ColorPickerRecent { get; set; } = [];
