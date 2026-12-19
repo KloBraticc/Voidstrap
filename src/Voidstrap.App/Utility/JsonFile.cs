@@ -262,7 +262,14 @@ internal static class JsonFile
         {
             encoding = new UTF8Encoding(false, true);
         }
-        return encoding.GetString(bytes);
+        try
+        {
+            return encoding.GetString(bytes);
+        }
+        catch (DecoderFallbackException ex)
+        {
+            throw new InvalidDataException("The file is not valid text", ex);
+        }
     }
 
     private static bool IsValid(string path)
