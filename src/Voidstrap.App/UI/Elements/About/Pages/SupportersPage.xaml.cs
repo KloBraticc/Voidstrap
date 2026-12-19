@@ -1,9 +1,4 @@
-using System;
-using System.CodeDom.Compiler;
-using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
-using System.Windows.Markup;
 using Voidstrap.UI.ViewModels.About;
 using Wpf.Ui.Controls;
 
@@ -17,7 +12,7 @@ public partial class SupportersPage : UiPage
 
     public SupportersPage()
     {
-        base.DataContext = _viewModel;
+        DataContext = _viewModel;
         InitializeComponent();
         Loaded += UiPage_Loaded;
     }
@@ -27,14 +22,10 @@ public partial class SupportersPage : UiPage
         _viewModel.UpdateColumns(ActualWidth);
         Window? window = Window.GetWindow(this);
         if (window == null || ReferenceEquals(window, _owner))
-        {
             return;
-        }
 
         if (_owner != null)
-        {
             _owner.Closed -= Owner_Closed;
-        }
         _owner = window;
         _owner.Closed += Owner_Closed;
     }
@@ -46,11 +37,13 @@ public partial class SupportersPage : UiPage
             _owner.Closed -= Owner_Closed;
             _owner = null;
         }
+        Loaded -= UiPage_Loaded;
         _viewModel.Dispose();
     }
 
     private void UiPage_SizeChanged(object sender, SizeChangedEventArgs e)
     {
-        _viewModel.WindowResizeEvent?.Invoke(sender, e);
+        if (e.WidthChanged)
+            _viewModel.UpdateColumns(e.NewSize.Width);
     }
 }

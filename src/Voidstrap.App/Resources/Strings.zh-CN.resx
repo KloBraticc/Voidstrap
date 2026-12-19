@@ -10926,4 +10926,19 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>让音乐快捷键在您不在游戏中时也能使用。</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>组件清单</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>每个附带组件及其条款和来源</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>无法加载许可声明。</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>请求超时。</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>无法下载支持者列表。请检查您的网络连接后重试。</value>
+  </data>
 </root>

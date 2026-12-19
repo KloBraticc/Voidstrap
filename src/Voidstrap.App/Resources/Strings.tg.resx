@@ -10622,4 +10622,19 @@ RiShade фаъол карда шавад?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Бигзор миёнбурҳои мусиқӣ ҳангоми набудан дар бозӣ низ кор кунанд.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Рӯйхати ҷузъҳо</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Ҳар ҷузъи воридшуда бо шартҳо ва манбаи худ</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Огоҳиномаҳои иҷозатнома бор карда нашуданд.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Мӯҳлати дархост ба охир расид.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Рӯйхати дастгирикунандагонро зеркашӣ кардан нашуд. Пайвастро тафтиш карда, дубора кӯшиш кунед.</value>
+  </data>
 </root>

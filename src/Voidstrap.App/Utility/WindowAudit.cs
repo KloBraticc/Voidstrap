@@ -8659,10 +8659,6 @@ internal static class WindowAudit
         {
             AuditInstallerLayout(installer);
         }
-        if (window is Voidstrap.UI.Elements.About.MainWindow about)
-        {
-            AuditAboutHeaderText(about);
-        }
         if (Voidstrap.Utility.Platform.UsesLinuxHost && window is Voidstrap.UI.Elements.Settings.MainWindow settings)
         {
             AuditLinuxMainWindowSurface(settings);
@@ -9109,74 +9105,6 @@ internal static class WindowAudit
             current = System.Windows.Media.VisualTreeHelper.GetParent(current) ?? (current as FrameworkElement)?.Parent;
         }
         return string.Join(" > ", parts);
-    }
-
-    private static void AuditAboutHeaderText(Voidstrap.UI.Elements.About.MainWindow window)
-    {
-        const string subtitleSource = "A simple yet advanced Corestrap fork.";
-        window.Navigate(typeof(Voidstrap.UI.Elements.About.Pages.AboutPage));
-        Pump();
-        Pump();
-        window.UpdateLayout();
-        System.Windows.Controls.TextBlock? subtitle = FindVisualDescendants<System.Windows.Controls.TextBlock>(window)
-            .Where(block => string.Equals(Voidstrap.UI.LinuxTextGuard.GetSourceText(block), subtitleSource, StringComparison.Ordinal))
-            .OrderByDescending(block => block.IsVisible)
-            .FirstOrDefault();
-        if (subtitle == null)
-        {
-            throw new InvalidOperationException("About header subtitle was unavailable");
-        }
-
-        if (
-            !string.Equals(subtitle.Text, subtitleSource, StringComparison.Ordinal)
-            || subtitle.Text.Contains('\n')
-            || subtitle.Text.Contains('\r')
-            || Voidstrap.UI.LinuxTextGuard.IsAutomaticallyWrapped(subtitle)
-        )
-        {
-            throw new InvalidOperationException("About header subtitle was split or altered");
-        }
-
-        for (int attempt = 0; attempt < 30 && subtitle.ActualWidth <= 0.0; attempt++)
-        {
-            Pump(100);
-            window.UpdateLayout();
-        }
-
-        double requiredWidth = Voidstrap.UI.LinuxInlineText.MeasureCached(subtitle, subtitleSource);
-        if (subtitle.ActualWidth + 1.0 < requiredWidth)
-        {
-            throw new InvalidOperationException(
-                "About header subtitle is narrower than its complete sentence, "
-                    + subtitle.ActualWidth.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)
-                    + " of "
-                    + requiredWidth.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)
-                    + " px in "
-                    + subtitle.FontFamily.Source
-                    + ", desired "
-                    + subtitle.DesiredSize
-                    + ", width "
-                    + subtitle.Width
-                    + ", max "
-                    + subtitle.MaxWidth
-                    + ", measured "
-                    + subtitle.IsMeasureValid
-                    + ", arranged "
-                    + subtitle.IsArrangeValid
-                    + ", wrapping "
-                    + subtitle.TextWrapping
-                    + ", "
-                    + DescribeAncestors(subtitle)
-            );
-        }
-
-        List<Voidstrap.UI.Elements.Controls.Expander> expanders = FindVisualDescendants<Voidstrap.UI.Elements.Controls.Expander>(window);
-        if (expanders.Count != 3 || expanders.Any(Wpf.Ui.Controls.ExpanderMotion.GetUseLinuxAnimationClock))
-        {
-            throw new InvalidOperationException("The three About expanders did not retain their isolated legacy motion path");
-        }
-
-        Emit("About header text audit: PASS, subtitle preserved on one line and three expanders excluded from Linux motion changes");
     }
 
     private static void AuditRestartNotificationInput(Voidstrap.UI.Elements.Settings.MainWindow window)

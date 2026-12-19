@@ -10926,4 +10926,19 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Anna musiikin pikanäppäimet toimia, kun et ole pelissä.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Komponenttiluettelo</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Jokainen mukana oleva komponentti ehtoineen ja lähteineen</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Lisenssi-ilmoituksia ei voitu ladata.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Pyyntö aikakatkaistiin.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Tukijaluetteloa ei voitu ladata. Tarkista yhteytesi ja yritä uudelleen.</value>
+  </data>
 </root>

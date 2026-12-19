@@ -10621,4 +10621,19 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>ನೀವು ಆಟದಲ್ಲಿ ಇಲ್ಲದಿರುವಾಗ ಸಂಗೀತ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು ಕಾರ್ಯನಿರ್ವಹಿಸಲಿ.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>ಘಟಕಗಳ ಪಟ್ಟಿ</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>ಒಳಗೊಂಡಿರುವ ಪ್ರತಿಯೊಂದು ಘಟಕ ಅದರ ಷರತ್ತುಗಳು ಮತ್ತು ಮೂಲದೊಂದಿಗೆ</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>ಪರವಾನಗಿ ಸೂಚನೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>ವಿನಂತಿಯ ಸಮಯ ಮೀರಿದೆ.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>ಬೆಂಬಲಿಗರ ಪಟ್ಟಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
 </root>

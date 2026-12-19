@@ -10615,4 +10615,19 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>תן לקיצורי מוזיקה לעבוד בזמן שאתה לא במשחק.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>רשימת רכיבים</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>כל רכיב כלול עם התנאים והמקור שלו</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>לא ניתן היה לטעון את הודעות הרישיון.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>תם הזמן לבקשה.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>לא ניתן היה להוריד את רשימת התומכים. בדוק את החיבור ונסה שוב.</value>
+  </data>
 </root>

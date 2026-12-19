@@ -10925,4 +10925,19 @@ Aktivera RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Låt musikkortkommandon fungera när du inte är i ett spel.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Komponentförteckning</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Varje medföljande komponent med dess villkor och källa</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Licensmeddelandena kunde inte läsas in.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Tidsgränsen för begäran överskreds.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Listan över supportrar kunde inte laddas ner. Kontrollera din anslutning och försök igen.</value>
+  </data>
 </root>

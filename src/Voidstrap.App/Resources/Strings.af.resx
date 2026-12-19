@@ -10620,4 +10620,19 @@ Aktiveer RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Laat musiekkortpaaie werk terwyl jy nie in 'n speletjie is nie.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Komponentlys</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Elke ingeslote komponent met sy voorwaardes en bron</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Die lisensiekennisgewings kon nie gelaai word nie.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Die versoek het uitgetel.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Die ondersteunerlys kon nie afgelaai word nie. Gaan jou verbinding na en probeer weer.</value>
+  </data>
 </root>

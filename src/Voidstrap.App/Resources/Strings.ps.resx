@@ -10621,4 +10621,19 @@ RiShade فعال شي؟</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>پرېږدئ چې د موسیقۍ لنډلارې هغه وخت هم کار وکړي چې تاسو په لوبه کې نه یاست.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>د برخو لړلیک</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>هره شامله برخه د خپلو شرایطو او سرچینې سره</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>د جواز خبرتیاوې نه شوې پورته کېدای.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>د غوښتنې وخت پای ته ورسېد.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>د ملاتړو لړلیک نه شو ښکته کېدای. خپل اتصال وګورئ او بیا هڅه وکړئ.</value>
+  </data>
 </root>

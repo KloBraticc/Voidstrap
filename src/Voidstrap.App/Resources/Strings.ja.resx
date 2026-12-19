@@ -10927,4 +10927,19 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>ゲームをしていないときでも音楽のショートカットを機能させましょう。</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>コンポーネント一覧</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>同梱されている各コンポーネントとその条件および入手元</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>ライセンス通知を読み込めませんでした。</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>リクエストがタイムアウトしました。</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>サポーター一覧をダウンロードできませんでした。接続を確認してもう一度お試しください。</value>
+  </data>
 </root>

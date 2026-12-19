@@ -10621,4 +10621,19 @@ Activar RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Permite que os atallos de música funcionen mentres non esteas nun xogo.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Inventario de compoñentes</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Cada compoñente incluído coas súas condicións e a súa orixe</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Non se puideron cargar os avisos de licenza.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>A solicitude esgotou o tempo de espera.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Non se puido descargar a lista de colaboradores. Comproba a conexión e téntao de novo.</value>
+  </data>
 </root>

@@ -10926,4 +10926,19 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Нека музикалните преки пътища работят, докато не сте в игра.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Списък на компонентите</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Всеки включен компонент с неговите условия и източник</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Лицензионните бележки не можаха да бъдат заредени.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Времето за заявката изтече.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Списъкът с поддръжници не можа да бъде изтеглен. Проверете връзката си и опитайте отново.</value>
+  </data>
 </root>

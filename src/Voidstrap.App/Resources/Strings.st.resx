@@ -10616,4 +10616,19 @@ Bulela RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Dumella dikgutsufatso tsa mmino ho sebetsa ha o se papading.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Lethathamo la dikarolo</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Karolo e nngwe le e nngwe e kenyeleditsweng le dipehelo tsa yona le mohlodi wa yona</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Ditsebiso tsa laesense ha di a kgona ho jarollwa.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Nako ya kopo e fedile.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Lethathamo la batshehetsi ha le a kgona ho jarollwa. Hlahloba kgokahano ya hao mme o leke hape.</value>
+  </data>
 </root>

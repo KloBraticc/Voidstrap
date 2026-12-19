@@ -10621,4 +10621,19 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>നിങ്ങൾ ഗെയിമിലല്ലാത്ത സമയത്ത് സംഗീത കുറുക്കുവഴികൾ പ്രവർത്തിക്കാൻ അനുവദിക്കുക.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>ഘടകങ്ങളുടെ പട്ടിക</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>ഉൾപ്പെടുത്തിയ ഓരോ ഘടകവും അതിന്റെ നിബന്ധനകളും ഉറവിടവും സഹിതം</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>ലൈസൻസ് അറിയിപ്പുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>അഭ്യർത്ഥനയുടെ സമയം കഴിഞ്ഞു.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>പിന്തുണയ്ക്കുന്നവരുടെ പട്ടിക ഡൗൺലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
+  </data>
 </root>

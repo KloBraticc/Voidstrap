@@ -10620,4 +10620,19 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Αφήστε τις συντομεύσεις μουσικής να λειτουργούν ενώ δεν είστε σε παιχνίδι.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Κατάλογος στοιχείων</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Κάθε ενσωματωμένο στοιχείο με τους όρους και την πηγή του</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η φόρτωση των σημειώσεων αδειών.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Το αίτημα έληξε.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η λήψη της λίστας υποστηρικτών. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</value>
+  </data>
 </root>

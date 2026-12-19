@@ -10616,4 +10616,19 @@ Apeere:
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Jẹ́ kí àwọn ọ̀nà àbùjá orin ṣiṣẹ́ nígbà tí o kò sí nínú eré.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Àkójọ àwọn ẹ̀yà</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Gbogbo ẹ̀yà tí a fi kún pẹ̀lú àwọn òfin àti orísun rẹ̀</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Kò ṣeé ṣe láti ṣí àwọn ìkéde ìwé àṣẹ.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Àkókò ìbéèrè náà ti tán.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Kò ṣeé ṣe láti gba àkójọ àwọn olùtìlẹ́yìn sílẹ̀. Ṣàyẹ̀wò ìsopọ̀ rẹ kí o sì gbìyànjú lẹ́ẹ̀kan sí i.</value>
+  </data>
 </root>

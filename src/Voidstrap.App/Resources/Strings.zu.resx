@@ -10618,4 +10618,19 @@ Vula i-RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Vumela izinqamuleli zomculo zisebenze uma ungekho emdlalweni.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Uhlu lwezingxenye</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Ingxenye ngayinye efakiwe nemigomo nomthombo wayo</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Izaziso zelayisense azikwazanga ukulayishwa.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Isikhathi sesicelo siphelile.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Uhlu lwabasekeli alukwazanga ukulandwa. Hlola ukuxhumana kwakho bese uzama futhi.</value>
+  </data>
 </root>

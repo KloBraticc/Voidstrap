@@ -111,7 +111,7 @@ public class SupportersViewModel : NotifyPropertyChangedViewModel, IDisposable
             {
                 return;
             }
-            error = "The request timed out.";
+            error = Strings.About_Supporters_TimedOut;
         }
         catch (Exception ex)
         {
@@ -126,7 +126,7 @@ public class SupportersViewModel : NotifyPropertyChangedViewModel, IDisposable
         if (data == null)
         {
             LoadedState = GenericTriState.Failed;
-            LoadError = string.IsNullOrEmpty(error) ? "The supporter list could not be downloaded. Check your connection and try again." : error;
+            LoadError = string.IsNullOrEmpty(error) ? Strings.About_Supporters_LoadFailed : error;
             OnPropertyChanged(nameof(LoadError));
             OnPropertyChanged(nameof(LoadedState));
             return;

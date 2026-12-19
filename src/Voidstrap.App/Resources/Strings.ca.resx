@@ -10620,4 +10620,19 @@ Vols activar RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Deixa que les dreceres de música funcionin mentre no estiguis en un joc.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Inventari de components</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Cada component inclòs amb les seves condicions i el seu origen</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>No s'han pogut carregar els avisos de llicència.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>La sol·licitud ha esgotat el temps.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>No s'ha pogut baixar la llista de col·laboradors. Comprova la connexió i torna-ho a provar.</value>
+  </data>
 </root>

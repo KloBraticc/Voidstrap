@@ -10927,4 +10927,19 @@ Pavyzdys:
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Leiskite muzikos spartiesiems klavišams veikti, kai nedalyvaujate žaidime.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Komponentų sąrašas</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Kiekvienas įtrauktas komponentas su jo sąlygomis ir šaltiniu</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Nepavyko įkelti licencijų pranešimų.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Baigėsi užklausos laikas.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Nepavyko atsisiųsti rėmėjų sąrašo. Patikrinkite ryšį ir bandykite dar kartą.</value>
+  </data>
 </root>

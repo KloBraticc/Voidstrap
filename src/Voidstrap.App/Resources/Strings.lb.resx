@@ -10621,4 +10621,19 @@ RiShade aktivéieren?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Loosst d'Musek Ofkiirzungen funktionnéieren wann Dir net an engem Spill sidd.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Komponentenlëscht</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>All abegraff Komponent mat hire Konditiounen an hirer Quell</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>D'Lizenzhiweiser konnten net geluede ginn.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>D'Ufro huet ze laang gedauert.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>D'Lëscht vun den Ënnerstëtzer konnt net erofgeluede ginn. Kuck deng Verbindung no a probéier nach eng Kéier.</value>
+  </data>
 </root>

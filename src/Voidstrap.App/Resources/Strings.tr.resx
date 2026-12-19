@@ -10926,4 +10926,19 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Bir oyunda değilken de müzik kısayollarının çalışmasına izin verin.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Bileşen listesi</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Dahil edilen her bileşen, koşulları ve kaynağıyla birlikte</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Lisans bildirimleri yüklenemedi.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>İstek zaman aşımına uğradı.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Destekçi listesi indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</value>
+  </data>
 </root>

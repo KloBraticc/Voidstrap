@@ -10926,4 +10926,19 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Музичні сполучення клавіш працюють, навіть коли Ви не в грі.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Список компонентів</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Кожен включений компонент з умовами та джерелом</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Не вдалося завантажити ліцензійні повідомлення.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Час очікування запиту минув.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Не вдалося завантажити список підтримувачів. Перевірте підключення та спробуйте ще раз.</value>
+  </data>
 </root>

@@ -10926,4 +10926,19 @@ Zapnout RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Nechte hudební zkratky fungovat, když nejste ve hře.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Seznam komponent</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Každá přibalená komponenta s podmínkami a zdrojem</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Licenční upozornění se nepodařilo načíst.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Vypršel časový limit požadavku.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Seznam podporovatelů se nepodařilo stáhnout. Zkontrolujte připojení a zkuste to znovu.</value>
+  </data>
 </root>

@@ -10621,4 +10621,19 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>ਜਦੋਂ ਤੁਸੀਂ ਗੇਮ ਵਿੱਚ ਨਾ ਹੋਵੋ ਤਾਂ ਵੀ ਸੰਗੀਤ ਸ਼ਾਰਟਕੱਟ ਕੰਮ ਕਰਨ ਦਿਓ।</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>ਹਿੱਸਿਆਂ ਦੀ ਸੂਚੀ</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>ਹਰ ਸ਼ਾਮਲ ਹਿੱਸਾ ਆਪਣੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਸਰੋਤ ਨਾਲ</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>ਲਾਇਸੈਂਸ ਸੂਚਨਾਵਾਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀਆਂ।</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>ਬੇਨਤੀ ਦਾ ਸਮਾਂ ਖਤਮ ਹੋ ਗਿਆ।</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>ਸਮਰਥਕਾਂ ਦੀ ਸੂਚੀ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
 </root>

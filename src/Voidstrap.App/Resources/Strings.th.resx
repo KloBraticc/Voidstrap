@@ -10926,4 +10926,19 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>ให้ปุ่มลัดเพลงทำงานแม้คุณไม่ได้อยู่ในเกม</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>รายการส่วนประกอบ</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>ส่วนประกอบทุกชิ้นที่รวมมาพร้อมเงื่อนไขและแหล่งที่มา</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>ไม่สามารถโหลดประกาศสัญญาอนุญาตได้</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>คำขอหมดเวลา</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>ไม่สามารถดาวน์โหลดรายชื่อผู้สนับสนุนได้ โปรดตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</value>
+  </data>
 </root>

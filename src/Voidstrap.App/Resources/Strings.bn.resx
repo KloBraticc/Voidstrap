@@ -10620,4 +10620,19 @@ RiShade চালু করবেন?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>আপনি একটি গেম না থাকাকালীন সঙ্গীত শর্টকাটগুলিকে কাজ করতে দিন৷</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>উপাদানের তালিকা</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>প্রতিটি অন্তর্ভুক্ত উপাদান তার শর্ত ও উৎস সহ</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>লাইসেন্স বিজ্ঞপ্তিগুলো লোড করা যায়নি।</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>অনুরোধের সময় শেষ হয়ে গেছে।</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>সমর্থকদের তালিকা ডাউনলোড করা যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</value>
+  </data>
 </root>

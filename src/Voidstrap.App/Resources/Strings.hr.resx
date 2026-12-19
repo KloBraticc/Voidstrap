@@ -10927,4 +10927,19 @@ Omogućiti RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Neka glazbeni prečaci rade dok niste u igri.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Popis komponenti</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Svaka uključena komponenta s uvjetima i izvorom</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Obavijesti o licencama nije bilo moguće učitati.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Zahtjev je istekao.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Popis podržavatelja nije bilo moguće preuzeti. Provjeri vezu i pokušaj ponovno.</value>
+  </data>
 </root>

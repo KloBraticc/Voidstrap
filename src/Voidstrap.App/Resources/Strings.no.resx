@@ -10621,4 +10621,19 @@ Aktivere RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>La musikkhurtigtaster virke når du ikke er i et spill.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Komponentoversikt</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Hver medfølgende komponent med vilkår og kilde</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Lisensmerknadene kunne ikke lastes inn.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Forespørselen fikk tidsavbrudd.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Listen over støttespillere kunne ikke lastes ned. Sjekk tilkoblingen og prøv igjen.</value>
+  </data>
 </root>

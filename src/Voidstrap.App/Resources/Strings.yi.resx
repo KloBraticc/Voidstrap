@@ -10620,4 +10620,19 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>לאָזט מוזיק־קיצורים אַרבעטן ווען איר זענט ניט אין אַ שפּיל.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>רשימה פֿון קאָמפּאָנענטן</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>יעדער אַרײַנגערעכנטער קאָמפּאָנענט מיט זײַנע באַדינגונגען און מקור</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>מע האָט ניט געקענט לאָדן די ליצענץ־מעלדונגען.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>די בקשה האָט זיך אויסגעצײַט.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>מע האָט ניט געקענט אַראָפּלאָדן די רשימה פֿון שטיצער. קאָנטראָלירט אײַער פֿאַרבינדונג און פּרוּווט נאָך אַ מאָל.</value>
+  </data>
 </root>

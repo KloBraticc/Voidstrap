@@ -10621,4 +10621,19 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>ଆପଣ ଖେଳରେ ନଥିବା ବେଳେ ମଧ୍ୟ ସଙ୍ଗୀତ ସର୍ଟକଟ୍ କାମ କରନ୍ତୁ।</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>ଉପାଦାନ ତାଲିକା</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>ପ୍ରତ୍ୟେକ ଅନ୍ତର୍ଭୁକ୍ତ ଉପାଦାନ ଏହାର ସର୍ତ୍ତ ଏବଂ ଉତ୍ସ ସହିତ</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>ଲାଇସେନ୍ସ ବିଜ୍ଞପ୍ତିଗୁଡ଼ିକ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>ଅନୁରୋଧର ସମୟ ସମାପ୍ତ ହେଲା।</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>ସମର୍ଥକଙ୍କ ତାଲିକା ଡାଉନଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
 </root>

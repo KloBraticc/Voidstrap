@@ -2324,6 +2324,11 @@ namespace Voidstrap.Resources {
         public static string Ui_Misc_CommandPlacedInFrontOfSober => ResourceManager.GetString("Ui.Misc.CommandPlacedInFrontOfSober", resourceCulture);
 
         public static string Ui_Misc_None => ResourceManager.GetString("Ui.Misc.None", resourceCulture);
+        public static string About_Licenses_Inventory_Title => ResourceManager.GetString("About.Licenses.Inventory.Title", resourceCulture);
+        public static string About_Licenses_Inventory_Description => ResourceManager.GetString("About.Licenses.Inventory.Description", resourceCulture);
+        public static string About_Licenses_NoticesFailed => ResourceManager.GetString("About.Licenses.NoticesFailed", resourceCulture);
+        public static string About_Supporters_TimedOut => ResourceManager.GetString("About.Supporters.TimedOut", resourceCulture);
+        public static string About_Supporters_LoadFailed => ResourceManager.GetString("About.Supporters.LoadFailed", resourceCulture);
         public static string Ui_Keybindings_Title => ResourceManager.GetString("Ui.Keybindings.Title", resourceCulture);
         public static string Ui_Keybindings_SettingsDescription => ResourceManager.GetString("Ui.Keybindings.SettingsDescription", resourceCulture);
         public static string Ui_Keybindings_Open => ResourceManager.GetString("Ui.Keybindings.Open", resourceCulture);

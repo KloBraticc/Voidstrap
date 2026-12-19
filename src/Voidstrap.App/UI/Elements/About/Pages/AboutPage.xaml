@@ -1,412 +1,408 @@
-<ui:UiPage x:Class="Voidstrap.UI.Elements.About.Pages.AboutPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:models="clr-namespace:Voidstrap.UI.ViewModels" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:util="clr-namespace:Voidstrap.Utility" Title="AboutPage" Scrollable="True">
+<ui:UiPage x:Class="Voidstrap.UI.Elements.About.Pages.AboutPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:util="clr-namespace:Voidstrap.Utility" xmlns:voidstrap="clr-namespace:Voidstrap" Title="AboutPage" Scrollable="True">
   <ui:UiPage.Resources>
-    <Style x:Key="AboutSectionTitle" TargetType="{x:Type TextBlock}">
-      <Setter Property="Margin" Value="0,24,0,0" />
-      <Setter Property="FontSize" Value="18" />
+    <Style x:Key="Card" TargetType="{x:Type Border}">
+      <Setter Property="Margin" Value="0,8,0,0" />
+      <Setter Property="Padding" Value="16,12" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+    <Style x:Key="SectionTitle" TargetType="{x:Type TextBlock}">
+      <Setter Property="Margin" Value="0,22,0,0" />
+      <Setter Property="FontSize" Value="16" />
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
-    <Style x:Key="AboutSectionSubtitle" TargetType="{x:Type TextBlock}">
+    <Style x:Key="SectionSubtitle" TargetType="{x:Type TextBlock}">
       <Setter Property="Margin" Value="0,2,0,0" />
+      <Setter Property="FontSize" Value="12" />
       <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
       <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
-    <Style x:Key="ContributorAvatar" TargetType="{x:Type Border}">
-      <Setter Property="Width" Value="44" />
-      <Setter Property="Height" Value="44" />
+    <Style x:Key="GroupTitle" TargetType="{x:Type TextBlock}">
+      <Setter Property="Margin" Value="0,0,0,8" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style x:Key="Muted" TargetType="{x:Type TextBlock}">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Divider" TargetType="{x:Type Border}">
+      <Setter Property="Height" Value="1" />
+      <Setter Property="Margin" Value="-16,12" />
+      <Setter Property="Background" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
+    </Style>
+    <Style x:Key="Avatar" TargetType="{x:Type Border}">
+      <Setter Property="Width" Value="36" />
+      <Setter Property="Height" Value="36" />
       <Setter Property="VerticalAlignment" Value="Center" />
       <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
       <Setter Property="Clip">
         <Setter.Value>
-          <RectangleGeometry RadiusX="22" RadiusY="22" Rect="0,0,44,44" />
+          <RectangleGeometry RadiusX="18" RadiusY="18" Rect="0,0,36,36" />
         </Setter.Value>
       </Setter>
     </Style>
+    <Style x:Key="Chip" TargetType="{x:Type Button}">
+      <Setter Property="Margin" Value="0,0,6,6" />
+      <Setter Property="Padding" Value="10,4" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border x:Name="Chip" Padding="{TemplateBinding Padding}" Background="{DynamicResource ControlFillColorSecondaryBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12">
+              <ContentPresenter VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Chip" Property="Background" Value="{DynamicResource ControlFillColorTertiaryBrush}" />
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Chip" Property="Background" Value="{DynamicResource ControlFillColorTertiaryBrush}" />
+              </Trigger>
+              <Trigger Property="Tag" Value="{x:Null}">
+                <Setter Property="Cursor" Value="Arrow" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter TargetName="Chip" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="LinkRow" TargetType="{x:Type Button}">
+      <Setter Property="Margin" Value="-8,0" />
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border x:Name="Row" Padding="{TemplateBinding Padding}" Background="Transparent" CornerRadius="4">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ContentPresenter VerticalAlignment="Center" />
+                <ui:SymbolIcon x:Name="Arrow" Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="14" Symbol="Open24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Opacity="0" />
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                <Setter TargetName="Arrow" Property="Opacity" Value="1" />
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="LinkName" TargetType="{x:Type TextBlock}">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style x:Key="InfoKey" TargetType="{x:Type TextBlock}">
+      <Setter Property="Margin" Value="0,5,24,5" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Style>
+    <Style x:Key="InfoValue" TargetType="{x:Type TextBlock}">
+      <Setter Property="Margin" Value="0,5" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style x:Key="InfoRowLine" TargetType="{x:Type Border}">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+      <Setter Property="Height" Value="1" />
+      <Setter Property="Background" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
+    </Style>
   </ui:UiPage.Resources>
   <StackPanel Margin="0,0,18,18">
-    <TextBlock Style="{StaticResource AboutSectionTitle}" Text="{resources:Loc Ui_Misc2_MainContributors}" />
-    <TextBlock Style="{StaticResource AboutSectionSubtitle}" Text="{resources:Loc Ui_Misc2_ThePeopleWhoMadeVoidstrapPossible}" />
-    <UniformGrid Margin="-4,6,-4,0" Columns="2">
-      <UniformGrid.Resources>
-        <Style TargetType="{x:Type ui:Card}" BasedOn="{StaticResource {x:Type ui:Card}}">
-          <Setter Property="VerticalAlignment" Value="Stretch" />
-        </Style>
-      </UniformGrid.Resources>
-      <ui:Card Margin="4" Padding="12">
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-          </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource ContributorAvatar}">
-            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/195697851?v=4" />
-          </Border>
-          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-            <TextBlock FontSize="15" FontWeight="SemiBold" Text="Bratic" />
-            <TextBlock Margin="0,1,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_LoveEveryoneWithAPurpose}" TextWrapping="Wrap" />
-          </StackPanel>
-        </Grid>
-      </ui:Card>
-      <ui:Card Margin="4" Padding="12">
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-          </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource ContributorAvatar}">
-                        <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/216225335?v=4" />
-          </Border>
-          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-            <TextBlock FontSize="15" FontWeight="SemiBold" Text="Meddsam" />
-            <TextBlock Margin="0,1,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_FroststrapOwner}" TextWrapping="Wrap" />
-          </StackPanel>
-        </Grid>
-      </ui:Card>
-      <ui:Card Margin="4" Padding="12">
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-          </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource ContributorAvatar}">
-            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/193777251?v=4" />
-          </Border>
-          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-            <TextBlock FontSize="15" FontWeight="SemiBold" Text="Midaskira" />
-            <TextBlock Margin="0,1,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_RetiredCoOwnerWasLikeA}" TextWrapping="Wrap" />
-          </StackPanel>
-        </Grid>
-      </ui:Card>
-      <ui:Card Margin="4" Padding="12">
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-          </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource ContributorAvatar}">
-            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/213444273?v=4" />
-          </Border>
-          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-            <TextBlock FontSize="15" FontWeight="SemiBold" Text="NoRam" />
-            <TextBlock Margin="0,1,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_AKindSoulThatHelpedOn}" TextWrapping="Wrap" />
-          </StackPanel>
-        </Grid>
-      </ui:Card>
-      <ui:Card Margin="4" Padding="12">
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-          </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource ContributorAvatar}">
-            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/105540464?v=4" />
-          </Border>
-          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-            <TextBlock FontSize="15" FontWeight="SemiBold" Text="Levent" />
-            <TextBlock Margin="0,1,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_AKindSoulThatHelpedOn}" TextWrapping="Wrap" />
-          </StackPanel>
-        </Grid>
-      </ui:Card>
-      <ui:Card Margin="4" Padding="12">
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-          </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource ContributorAvatar}">
-            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/194078013?v=4" />
-          </Border>
-          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-            <TextBlock FontSize="15" FontWeight="SemiBold" Text="7bt" />
-            <TextBlock Margin="0,1,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_AKindSoulThatHelpedOn}" TextWrapping="Wrap" />
-          </StackPanel>
-        </Grid>
-      </ui:Card>
-    </UniformGrid>
-    <TextBlock Style="{StaticResource AboutSectionTitle}" Text="{resources:Loc Menu_About_Contributors}" />
-    <TextBlock Style="{StaticResource AboutSectionSubtitle}" Text="{resources:Loc Menu_About_Contributors_Description}" />
-    <Grid Margin="0,10,0,0">
+    <Border Style="{StaticResource Card}" Margin="0" Padding="18,16">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Image Width="56" Height="56" VerticalAlignment="Top" Source="pack://application:,,,/Voidstrap.png" RenderOptions.BitmapScalingMode="HighQuality" />
+        <StackPanel Grid.Column="1" Margin="16,0,0,0">
+          <TextBlock FontSize="22" FontWeight="SemiBold" Text="Voidstrap" />
+          <TextBlock Margin="0,2,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+            <Run Text="{resources:Loc Common_Version}" /><Run Text=" " /><Run Text="{x:Static voidstrap:App.Version}" />
+          </TextBlock>
+          <WrapPanel Margin="0,12,0,0">
+            <ui:Button Margin="0,0,6,6" Appearance="Primary" Icon="Code24" Content="{resources:Loc Menu_About_GithubRepository}" Click="Link_Click" Tag="https://github.com/KloBraticc/Voidstrap" />
+            <ui:Button Margin="0,0,6,6" Icon="ArrowDownload24" Content="{resources:Loc Ui_Misc2_Releases}" Click="Link_Click" Tag="https://github.com/KloBraticc/Voidstrap/releases" />
+            <ui:Button Margin="0,0,6,6" Icon="Chat24" Content="{resources:Loc Menu_About_DiscordServer}" Click="Link_Click" Tag="https://discord.gg/X3CRTP66VG" />
+            <ui:Button Margin="0,0,6,6" Icon="Bug24" Content="{resources:Loc Menu_About_ReportIssue}" Click="Link_Click" Tag="https://github.com/KloBraticc/Voidstrap/issues" />
+            <ui:Button Margin="0,0,6,6" Icon="Globe24" Content="voidstrapp.pages.dev" Click="Link_Click" Tag="https://voidstrapp.pages.dev" />
+          </WrapPanel>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Margin="0,22,0,0">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
-      <controls:Expander Grid.Column="0" Margin="0,0,4,0" HeaderIcon="Code24" HeaderText="{resources:Loc Menu_About_Contributors_Code}" IsExpanded="False">
-        <StackPanel>
-          <controls:MarkdownTextBlock MarkdownText="[Bratic](https://github.com/KloBraticc)" />
-          <controls:MarkdownTextBlock MarkdownText="[Luci](https://github.com/Luc6i)" />
-          <controls:MarkdownTextBlock MarkdownText="[Midaskira](https://www.roblox.com/users/2438075486/profile)" />
-          <controls:MarkdownTextBlock MarkdownText="7bt" />
-          <controls:MarkdownTextBlock MarkdownText="[pizzaboxer](https://github.com/pizzaboxer)" />
-          <controls:MarkdownTextBlock MarkdownText="[lolmanurfunny](https://github.com/lolmanurfunny)" />
-          <controls:MarkdownTextBlock MarkdownText="[Meddsam](https://github.com/RealMeddsam/Froststrap)" />
-          <controls:MarkdownTextBlock MarkdownText="[Matt](https://github.com/bluepilledgreat)" />
-          <controls:MarkdownTextBlock MarkdownText="[stoof](https://www.youtube.com/@stoofis)" />
-          <controls:MarkdownTextBlock MarkdownText="[1011025m](https://github.com/1011025m)" />
-          <controls:MarkdownTextBlock MarkdownText="[EasternBloxxer](https://github.com/EasternBloxxer)" />
-          <controls:MarkdownTextBlock MarkdownText="[sitiom](https://github.com/sitiom)" />
-          <controls:MarkdownTextBlock MarkdownText="[Extravi](https://github.com/Extravi)" />
-          <controls:MarkdownTextBlock MarkdownText="[EpixScripts](https://github.com/EpixScripts)" />
-          <controls:MarkdownTextBlock MarkdownText="[swatTurret](https://github.com/swatTurret)" />
-          <controls:MarkdownTextBlock MarkdownText="[fxeP1](https://github.com/fxeP1)" />
-          <controls:MarkdownTextBlock MarkdownText="[Redusofficial](https://github.com/Redusofficial)" />
-          <controls:MarkdownTextBlock MarkdownText="[srthMD](https://github.com/srthMD)" />
-          <controls:MarkdownTextBlock MarkdownText="[axellse](https://github.com/axellse)" />
-          <controls:MarkdownTextBlock MarkdownText="[BlueOutside](https://github.com/BlueOutside)" />
-          <controls:MarkdownTextBlock MarkdownText="[Cedri4](https://github.com/Cedri4)" />
-          <controls:MarkdownTextBlock MarkdownText="[Pedrodroks34](https://github.com/Pedrodroks34)" />
-          <controls:MarkdownTextBlock MarkdownText="[heronkil777-debug](https://github.com/heronkil777-debug)" />
-          <controls:MarkdownTextBlock MarkdownText="[obaba-samich](https://github.com/obaba-samich)" />
-        </StackPanel>
-      </controls:Expander>
-      <controls:Expander Grid.Column="1" Margin="4,0,4,0" HeaderIcon="AppsAddIn28" HeaderText="{resources:Loc Menu_About_Contributors_FeatureIdeas}" IsExpanded="False">
-        <StackPanel>
-          <controls:MarkdownTextBlock MarkdownText="NoRam" />
-          <controls:MarkdownTextBlock MarkdownText="Levent" />
-          <controls:MarkdownTextBlock MarkdownText="[TnoobixRT](https://guns.lol/tnoobixrt)" />
-          <controls:MarkdownTextBlock MarkdownText="[Flemish](https://www.discord.com/users/1286961047990702124)" />
-          <controls:MarkdownTextBlock MarkdownText="[RecBacon](https://www.discord.com/users/931627573656559656)" />
-          <controls:MarkdownTextBlock MarkdownText="[he3als](https://github.com/he3als)" />
-          <controls:MarkdownTextBlock MarkdownText="[NikSavchenk0](https://github.com/NikSavchenk0)" />
-          <controls:MarkdownTextBlock MarkdownText="[carter0nline](https://github.com/carter0nline)" />
-          <controls:MarkdownTextBlock MarkdownText="[MehKako](https://github.com/MehKako)" />
-          <controls:MarkdownTextBlock MarkdownText="[knivesofeylis](https://github.com/knivesofeylis)" />
-          <controls:MarkdownTextBlock MarkdownText="[sha4owz](https://github.com/sha4owz)" />
-          <controls:MarkdownTextBlock MarkdownText="[DaMlgNoodle](https://github.com/DaMlgNoodle)" />
-          <controls:MarkdownTextBlock MarkdownText="[nakoyasha](https://github.com/nakoyasha)" />
-          <controls:MarkdownTextBlock MarkdownText="[exurd](https://github.com/exurd)" />
-          <controls:MarkdownTextBlock MarkdownText="[0xFE0F](https://github.com/0xFE0F)" />
-          <controls:MarkdownTextBlock MarkdownText="[Alexa](https://github.com/GoingCrazyDude)" />
-          <controls:MarkdownTextBlock MarkdownText="[CfwSky](https://www.roblox.com/users/129425241/profile)" />
-          <controls:MarkdownTextBlock MarkdownText="[ruubloo](https://www.roblox.com/users/158082266/profile)" />
-          <controls:MarkdownTextBlock MarkdownText="[toyoda165](https://www.roblox.com/users/923416649/profile)" />
-          <controls:MarkdownTextBlock MarkdownText="[ShadowCodeX](https://github.com/ShadowCodeX-debug)" />
-          <controls:MarkdownTextBlock MarkdownText="[AskaLangly](https://github.com/AskaLangly)" />
-          <controls:MarkdownTextBlock MarkdownText="[Encythe](https://github.com/Encythe)" />
-          <controls:MarkdownTextBlock MarkdownText="[hugo9655](https://github.com/hugo9655)" />
-          <controls:MarkdownTextBlock MarkdownText="[CubesterYT](https://github.com/CubesterYT)" />
-          <controls:MarkdownTextBlock MarkdownText="[TheRealSpriteMan1337](https://github.com/TheRealSpriteMan1337)" />
-          <controls:MarkdownTextBlock MarkdownText="[ms-gitblox](https://github.com/ms-gitblox)" />
-          <controls:MarkdownTextBlock MarkdownText="[Luximoz](https://github.com/Luximoz)" />
-        </StackPanel>
-      </controls:Expander>
-      <controls:Expander Grid.Column="2" Margin="4,0,0,0" HeaderIcon="Heart16" HeaderText="{resources:Loc Menu_About_Contributors_SpecialThanks}" IsExpanded="False">
-        <StackPanel>
-          <controls:MarkdownTextBlock MarkdownText="[Fishstrap](https://github.com/returnrqt/)" />
-          <controls:MarkdownTextBlock MarkdownText="[Corestrap](https://github.com/selvoxel/corestrap)" />
-          <controls:MarkdownTextBlock MarkdownText="[Froststrap](https://github.com/RealMeddsam/Froststrap)" />
-          <controls:MarkdownTextBlock MarkdownText="[Fleasion](https://github.com/fleasion/Fleasion)" />
-          <controls:MarkdownTextBlock MarkdownText="[MaximumADHD](https://github.com/MaximumADHD)" />
-          <controls:MarkdownTextBlock MarkdownText="[Multako](https://www.roblox.com/users/2485612194/profile)" />
-          <controls:MarkdownTextBlock MarkdownText="[axstin](https://github.com/axstin)" />
-          <controls:MarkdownTextBlock MarkdownText="[Mantaraix](https://github.com/Mantaraix)" />
-          <controls:MarkdownTextBlock MarkdownText="[apprehensions](https://github.com/apprehensions)" />
-          <controls:MarkdownTextBlock MarkdownText="[NetSoftworks](https://github.com/netsoftwork)" />
-          <controls:MarkdownTextBlock MarkdownText="[Naveandice](https://github.com/Naveandice)" />
-          <controls:MarkdownTextBlock MarkdownText="[Skylan](https://github.com/Skylan031)" />
-          <controls:MarkdownTextBlock MarkdownText="[Xaurchark](https://github.com/nicolasfp1)" />
-          <controls:MarkdownTextBlock MarkdownText="[c_llie](https://discord.com/users/1053052072779583488)" />
-          <controls:MarkdownTextBlock MarkdownText="[axellse](https://github.com/axellse)" />
-          <controls:MarkdownTextBlock MarkdownText="[BlueOutside](https://github.com/BlueOutside)" />
-        </StackPanel>
-      </controls:Expander>
+      <TextBlock VerticalAlignment="Bottom" FontSize="16" FontWeight="SemiBold" Text="{resources:Loc Ui_Misc2_BuildInformation}" />
+      <ui:Button x:Name="CopyBuildButton" Grid.Column="1" Icon="Copy24" Content="{resources:Loc Common_CopyText}" Click="CopyBuild_Click" />
     </Grid>
-    <StackPanel Visibility="{Binding BuildInformationVisibility, Mode=OneTime}">
-      <TextBlock Style="{StaticResource AboutSectionTitle}" Text="{resources:Loc Ui_Misc2_BuildInformation}" />
-      <ui:Card Margin="0,10,0,0" Padding="16,10">
-        <Grid>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="*" />
-          </Grid.RowDefinitions>
+    <Border Style="{StaticResource Card}" Padding="16,6">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Style="{StaticResource InfoRowLine}" />
+        <TextBlock Grid.Row="0" Style="{StaticResource InfoKey}" Text="{resources:Loc Common_Version}" />
+        <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource InfoValue}" Text="{x:Static voidstrap:App.Version}" />
+        <Border Grid.Row="1" Style="{StaticResource InfoRowLine}" />
+        <TextBlock Grid.Row="1" Style="{StaticResource InfoKey}" Text="{resources:Loc Ui_Pages_Updated}" />
+        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource InfoValue}" Text="{Binding BuildTimestamp, Mode=OneTime}" />
+        <Border Grid.Row="2" Style="{StaticResource InfoRowLine}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}" />
+        <TextBlock Grid.Row="2" Style="{StaticResource InfoKey}" Text="{resources:Loc Ui_Misc2_CommitHash}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}" />
+        <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource InfoValue}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}">
+          <Hyperlink Click="Hyperlink_Click" Tag="{Binding BuildCommitHashUrl, Mode=OneTime}"><Run Text="{Binding CommitHash, Mode=OneTime}" /></Hyperlink>
+        </TextBlock>
+        <TextBlock Grid.Row="3" Style="{StaticResource InfoKey}" Text="{resources:Loc Menu_DotNetRuntime_Title}" />
+        <TextBlock x:Name="RuntimeValue" Grid.Row="3" Grid.Column="1" Style="{StaticResource InfoValue}" />
+      </Grid>
+    </Border>
+
+    <TextBlock Style="{StaticResource SectionTitle}" Text="{resources:Loc Ui_Misc2_MainContributors}" />
+    <TextBlock Style="{StaticResource SectionSubtitle}" Text="{resources:Loc Ui_Misc2_ThePeopleWhoMadeVoidstrapPossible}" />
+    <Border Style="{StaticResource Card}" Padding="8">
+      <UniformGrid Columns="2">
+        <Grid Margin="8">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
-          <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,4,20,4" FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Pages_Updated}" />
-          <TextBlock Grid.Row="0" Grid.Column="1" Margin="0,4,0,4" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding BuildTimestamp, Mode=OneTime}" />
-          <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,4,20,4" FontSize="14" FontWeight="Medium" Text="{resources:Loc Common_Version}" />
-          <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,4,0,4" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding Version, Mode=OneTime}" />
-          <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,4,20,4" FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Misc2_CommitHash}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}" />
-          <TextBlock Grid.Row="2" Grid.Column="1" Margin="0,4,0,4" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}">
-            <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="{Binding BuildCommitHashUrl, Mode=OneTime}" Foreground="{DynamicResource TextFillColorTertiaryBrush}">
-              <TextBlock Text="{Binding CommitHash, Mode=OneTime}" />
-            </Hyperlink>
-          </TextBlock>
+          <Border Style="{StaticResource Avatar}"><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/195697851?v=4" /></Border>
+          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource LinkName}" Text="Bratic" />
+            <TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_Misc2_LoveEveryoneWithAPurpose}" />
+          </StackPanel>
         </Grid>
-      </ui:Card>
-    </StackPanel>
-    <TextBlock Style="{StaticResource AboutSectionTitle}" Text="{resources:Loc Ui_Misc2_ThirdPartyNotices}" />
-    <ui:Card Margin="0,10,0,0" Padding="16,12">
-      <TextBlock Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_ThisSoftwareContainsSourceCodeProvided}" TextWrapping="Wrap" />
-    </ui:Card>
-    <ui:Card Margin="0,10,0,0" Padding="16,12">
+        <Grid Margin="8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Avatar}"><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/216225335?v=4" /></Border>
+          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource LinkName}" Text="Meddsam" />
+            <TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_Misc2_FroststrapOwner}" />
+          </StackPanel>
+        </Grid>
+        <Grid Margin="8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Avatar}"><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/193777251?v=4" /></Border>
+          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource LinkName}" Text="Midaskira" />
+            <TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_Misc2_RetiredCoOwnerWasLikeA}" />
+          </StackPanel>
+        </Grid>
+        <Grid Margin="8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Avatar}"><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/213444273?v=4" /></Border>
+          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource LinkName}" Text="NoRam" />
+            <TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_Misc2_AKindSoulThatHelpedOn}" />
+          </StackPanel>
+        </Grid>
+        <Grid Margin="8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Avatar}"><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/105540464?v=4" /></Border>
+          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource LinkName}" Text="Levent" />
+            <TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_Misc2_AKindSoulThatHelpedOn}" />
+          </StackPanel>
+        </Grid>
+        <Grid Margin="8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Avatar}"><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/194078013?v=4" /></Border>
+          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource LinkName}" Text="7bt" />
+            <TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_Misc2_AKindSoulThatHelpedOn}" />
+          </StackPanel>
+        </Grid>
+      </UniformGrid>
+    </Border>
+
+    <TextBlock Style="{StaticResource SectionTitle}" Text="{resources:Loc Menu_About_Contributors}" />
+    <TextBlock Style="{StaticResource SectionSubtitle}" Text="{resources:Loc Menu_About_Contributors_Description}" />
+    <Border Style="{StaticResource Card}">
       <StackPanel>
-        <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Mods_OldRobloxTopbarUi}" />
-        <TextBlock Margin="0,6,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" Text="{resources:Loc Ui_Misc2_TheClassicTopbarOptionRebuildsTwo}" />
-        <TextBlock Margin="0,6,0,0">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://gamebanana.com/mods/711267" Foreground="{DynamicResource TextFillColorTertiaryBrush}">
-            <TextBlock Text="{resources:Loc Ui_Misc2_20142015TopbarAndMenuBy}" />
-          </Hyperlink>
-        </TextBlock>
-        <TextBlock Margin="0,2,0,0">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://gamebanana.com/mods/620117" Foreground="{DynamicResource TextFillColorTertiaryBrush}">
-            <TextBlock Text="NoGuiRBX, Hide TopBar! by Einshine" />
-          </Hyperlink>
-        </TextBlock>
+        <TextBlock Style="{StaticResource GroupTitle}" Text="{resources:Loc Menu_About_Contributors_Code}" />
+        <WrapPanel>
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Bratic" Tag="https://github.com/KloBraticc" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Luci" Tag="https://github.com/Luc6i" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Midaskira" Tag="https://www.roblox.com/users/2438075486/profile" />
+          <Button Style="{StaticResource Chip}" Content="7bt" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="pizzaboxer" Tag="https://github.com/pizzaboxer" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="lolmanurfunny" Tag="https://github.com/lolmanurfunny" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Meddsam" Tag="https://github.com/RealMeddsam/Froststrap" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Matt" Tag="https://github.com/bluepilledgreat" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="stoof" Tag="https://www.youtube.com/@stoofis" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="1011025m" Tag="https://github.com/1011025m" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="EasternBloxxer" Tag="https://github.com/EasternBloxxer" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="sitiom" Tag="https://github.com/sitiom" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Extravi" Tag="https://github.com/Extravi" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="EpixScripts" Tag="https://github.com/EpixScripts" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="swatTurret" Tag="https://github.com/swatTurret" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="fxeP1" Tag="https://github.com/fxeP1" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Redusofficial" Tag="https://github.com/Redusofficial" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="srthMD" Tag="https://github.com/srthMD" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="axellse" Tag="https://github.com/axellse" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="BlueOutside" Tag="https://github.com/BlueOutside" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Cedri4" Tag="https://github.com/Cedri4" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Pedrodroks34" Tag="https://github.com/Pedrodroks34" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="heronkil777-debug" Tag="https://github.com/heronkil777-debug" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="obaba-samich" Tag="https://github.com/obaba-samich" />
+        </WrapPanel>
+        <Border Style="{StaticResource Divider}" Margin="-16,6,-16,12" />
+        <TextBlock Style="{StaticResource GroupTitle}" Text="{resources:Loc Menu_About_Contributors_FeatureIdeas}" />
+        <WrapPanel>
+          <Button Style="{StaticResource Chip}" Content="NoRam" />
+          <Button Style="{StaticResource Chip}" Content="Levent" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="TnoobixRT" Tag="https://guns.lol/tnoobixrt" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Flemish" Tag="https://www.discord.com/users/1286961047990702124" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="RecBacon" Tag="https://www.discord.com/users/931627573656559656" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="he3als" Tag="https://github.com/he3als" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="NikSavchenk0" Tag="https://github.com/NikSavchenk0" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="carter0nline" Tag="https://github.com/carter0nline" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="MehKako" Tag="https://github.com/MehKako" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="knivesofeylis" Tag="https://github.com/knivesofeylis" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="sha4owz" Tag="https://github.com/sha4owz" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="DaMlgNoodle" Tag="https://github.com/DaMlgNoodle" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="nakoyasha" Tag="https://github.com/nakoyasha" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="exurd" Tag="https://github.com/exurd" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="0xFE0F" Tag="https://github.com/0xFE0F" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Alexa" Tag="https://github.com/GoingCrazyDude" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="CfwSky" Tag="https://www.roblox.com/users/129425241/profile" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="ruubloo" Tag="https://www.roblox.com/users/158082266/profile" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="toyoda165" Tag="https://www.roblox.com/users/923416649/profile" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="ShadowCodeX" Tag="https://github.com/ShadowCodeX-debug" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="AskaLangly" Tag="https://github.com/AskaLangly" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Encythe" Tag="https://github.com/Encythe" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="hugo9655" Tag="https://github.com/hugo9655" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="CubesterYT" Tag="https://github.com/CubesterYT" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="TheRealSpriteMan1337" Tag="https://github.com/TheRealSpriteMan1337" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="ms-gitblox" Tag="https://github.com/ms-gitblox" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Luximoz" Tag="https://github.com/Luximoz" />
+        </WrapPanel>
+        <Border Style="{StaticResource Divider}" Margin="-16,6,-16,12" />
+        <TextBlock Style="{StaticResource GroupTitle}" Text="{resources:Loc Menu_About_Contributors_SpecialThanks}" />
+        <WrapPanel>
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Fishstrap" Tag="https://github.com/returnrqt/" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Corestrap" Tag="https://github.com/selvoxel/corestrap" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Froststrap" Tag="https://github.com/RealMeddsam/Froststrap" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Fleasion" Tag="https://github.com/fleasion/Fleasion" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="MaximumADHD" Tag="https://github.com/MaximumADHD" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Multako" Tag="https://www.roblox.com/users/2485612194/profile" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="axstin" Tag="https://github.com/axstin" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Mantaraix" Tag="https://github.com/Mantaraix" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="apprehensions" Tag="https://github.com/apprehensions" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="NetSoftworks" Tag="https://github.com/netsoftwork" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Naveandice" Tag="https://github.com/Naveandice" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Skylan" Tag="https://github.com/Skylan031" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="Xaurchark" Tag="https://github.com/nicolasfp1" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="c_llie" Tag="https://discord.com/users/1053052072779583488" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="axellse" Tag="https://github.com/axellse" />
+          <Button Style="{StaticResource Chip}" Click="Link_Click" Content="BlueOutside" Tag="https://github.com/BlueOutside" />
+        </WrapPanel>
       </StackPanel>
-    </ui:Card>
-    <ui:Card Margin="0,10,0,0" Padding="16,12">
+    </Border>
+
+    <TextBlock Style="{StaticResource SectionTitle}" Text="{resources:Loc Ui_About_Credits_Title}" />
+    <TextBlock Style="{StaticResource SectionSubtitle}" Text="{resources:Loc Ui_About_Credits_Intro}" />
+    <Border Style="{StaticResource Card}">
       <StackPanel>
-        <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Misc2_CommunityMods}" />
-        <TextBlock Margin="0,6,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" Text="{resources:Loc Ui_Misc2_CommunityModsListsRobloxSubmissionsFrom}" />
-        <TextBlock Margin="0,6,0,0">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://gamebanana.com/games/2879" Foreground="{DynamicResource TextFillColorTertiaryBrush}">
-            <TextBlock Text="gamebanana.com/games/2879" />
-          </Hyperlink>
-        </TextBlock>
-        <TextBlock Margin="0,2,0,0">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/klikos-modloader/marketplace" Foreground="{DynamicResource TextFillColorTertiaryBrush}">
-            <TextBlock Text="{resources:Loc Ui_Misc2_GithubComKlikosModloaderMarketplace}" />
-          </Hyperlink>
-        </TextBlock>
+        <TextBlock Style="{StaticResource GroupTitle}" Margin="0,0,0,2" Text="{resources:Loc Ui_About_Credits_Inspiration}" />
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/Froststrap"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="Froststrap" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_Froststrap}" /></StackPanel></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/fishstrap/fishstrap"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="Fishstrap" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_Fishstrap}" /></StackPanel></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/FrosSky/Chevstrap"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="Chevstrap" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_Chevstrap}" /></StackPanel></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/DawndreamerStudios/funkstrap"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="Funkstrap" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_Funkstrap}" /></StackPanel></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/Polyfrost/OneLauncher"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="OneClient" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_OneClient}" /></StackPanel></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/imputnet/helium"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="Helium" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_Helium}" /></StackPanel></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/UltimatePlayer97"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="squiredot" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_Squiredot}" /></StackPanel></Button>
+        <Border Style="{StaticResource Divider}" />
+        <TextBlock Style="{StaticResource GroupTitle}" Margin="0,0,0,2" Text="{resources:Loc Ui_About_Credits_BuiltOn}" />
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/selvoxel/corestrap"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="Corestrap" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_Corestrap}" /></StackPanel></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/fishstrap/fishstrap"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="Fishstrap" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_FishstrapBase}" /></StackPanel></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/lepoco/wpfui"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="WPF UI" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_WpfUi}" /></StackPanel></Button>
+        <Border Style="{StaticResource Divider}" />
+        <TextBlock Style="{StaticResource GroupTitle}" Margin="0,0,0,2" Text="RiShade" />
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/crosire/reshade"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="ReShade" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_ReShade}" /></StackPanel></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/clshortfuse/renodx"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="RenoDX" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_RenoDX}" /></StackPanel></Button>
+        <Border Style="{StaticResource Divider}" />
+        <TextBlock Style="{StaticResource GroupTitle}" Margin="0,0,0,2" Text="{resources:Loc Ui_About_Credits_Platforms}" />
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://sober.vinegarhq.org"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="Sober" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_Sober}" /></StackPanel></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/vinegarhq/vinegar"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="Vinegar" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_Sober}" /></StackPanel></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/ful1e5/Bibata_Cursor"><StackPanel><TextBlock Style="{StaticResource LinkName}" Text="Bibata Cursor" /><TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_About_Credits_Bibata}" /></StackPanel></Button>
       </StackPanel>
-    </ui:Card>
-    <ui:Card Margin="0,10,0,0" Padding="16,12">
+    </Border>
+
+    <TextBlock Style="{StaticResource SectionTitle}" Text="{resources:Loc Ui_Misc2_ThirdPartyNotices}" />
+    <TextBlock Style="{StaticResource SectionSubtitle}" Text="{resources:Loc Ui_Misc2_ThisSoftwareContainsSourceCodeProvided}" />
+    <Border Style="{StaticResource Card}">
       <StackPanel>
-        <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Misc2_ModGenerator}" />
-        <TextBlock Margin="0,6,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" Text="{resources:Loc Ui_Misc2_ModGeneratorDescription}" />
-        <UniformGrid Margin="0,10,0,0" Columns="2">
-          <UniformGrid.Resources>
-            <Style TargetType="{x:Type ui:Card}" BasedOn="{StaticResource {x:Type ui:Card}}">
-              <Setter Property="VerticalAlignment" Value="Stretch" />
-            </Style>
-          </UniformGrid.Resources>
-          <ui:Card Margin="0,0,4,0" Padding="0">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-              </Grid.ColumnDefinitions>
-              <Border Style="{StaticResource ContributorAvatar}">
-                <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/216225335?v=4" />
-              </Border>
-              <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-                <TextBlock FontSize="15" FontWeight="SemiBold" Text="Meddsam" />
-                <TextBlock Margin="0,1,0,0">
-                  <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/RealMeddsam" Foreground="{DynamicResource TextFillColorTertiaryBrush}">
-                    <TextBlock Text="github.com/RealMeddsam" />
-                  </Hyperlink>
-                </TextBlock>
-              </StackPanel>
-            </Grid>
-          </ui:Card>
-          <ui:Card Margin="4,0,0,0" Padding="0">
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-              </Grid.ColumnDefinitions>
-              <Border Style="{StaticResource ContributorAvatar}">
-                <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/106647446?v=4" />
-              </Border>
-              <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-                <TextBlock FontSize="15" FontWeight="SemiBold" Text="SquireDot" />
-                <TextBlock Margin="0,1,0,0">
-                  <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/UltimatePlayer97" Foreground="{DynamicResource TextFillColorTertiaryBrush}">
-                    <TextBlock Text="github.com/UltimatePlayer97" />
-                  </Hyperlink>
-                </TextBlock>
-              </StackPanel>
-            </Grid>
-          </ui:Card>
-        </UniformGrid>
+        <TextBlock Style="{StaticResource GroupTitle}" Margin="0" Text="{resources:Loc Ui_Mods_OldRobloxTopbarUi}" />
+        <TextBlock Style="{StaticResource Muted}" Margin="0,2,0,4" Text="{resources:Loc Ui_Misc2_TheClassicTopbarOptionRebuildsTwo}" />
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://gamebanana.com/mods/711267"><TextBlock Style="{StaticResource LinkName}" Text="{resources:Loc Ui_Misc2_20142015TopbarAndMenuBy}" /></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://gamebanana.com/mods/620117"><TextBlock Style="{StaticResource LinkName}" Text="NoGuiRBX, Hide TopBar! by Einshine" /></Button>
+        <Border Style="{StaticResource Divider}" />
+        <TextBlock Style="{StaticResource GroupTitle}" Margin="0" Text="{resources:Loc Ui_Misc2_CommunityMods}" />
+        <TextBlock Style="{StaticResource Muted}" Margin="0,2,0,4" Text="{resources:Loc Ui_Misc2_CommunityModsListsRobloxSubmissionsFrom}" />
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://gamebanana.com/games/2879"><TextBlock Style="{StaticResource LinkName}" Text="gamebanana.com/games/2879" /></Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/klikos-modloader/marketplace"><TextBlock Style="{StaticResource LinkName}" Text="{resources:Loc Ui_Misc2_GithubComKlikosModloaderMarketplace}" /></Button>
+        <Border Style="{StaticResource Divider}" />
+        <TextBlock Style="{StaticResource GroupTitle}" Margin="0" Text="{resources:Loc Ui_Misc2_ModGenerator}" />
+        <TextBlock Style="{StaticResource Muted}" Margin="0,2,0,4" Text="{resources:Loc Ui_Misc2_ModGeneratorDescription}" />
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/RealMeddsam">
+          <StackPanel Orientation="Horizontal">
+            <Border Style="{StaticResource Avatar}" Width="28" Height="28"><Border.Clip><RectangleGeometry RadiusX="14" RadiusY="14" Rect="0,0,28,28" /></Border.Clip><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/216225335?v=4" /></Border>
+            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Style="{StaticResource LinkName}" Text="Meddsam" /><TextBlock Style="{StaticResource Muted}" Text="github.com/RealMeddsam" /></StackPanel>
+          </StackPanel>
+        </Button>
+        <Button Style="{StaticResource LinkRow}" Click="Link_Click" Tag="https://github.com/UltimatePlayer97">
+          <StackPanel Orientation="Horizontal">
+            <Border Style="{StaticResource Avatar}" Width="28" Height="28"><Border.Clip><RectangleGeometry RadiusX="14" RadiusY="14" Rect="0,0,28,28" /></Border.Clip><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/106647446?v=4" /></Border>
+            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center"><TextBlock Style="{StaticResource LinkName}" Text="SquireDot" /><TextBlock Style="{StaticResource Muted}" Text="github.com/UltimatePlayer97" /></StackPanel>
+          </StackPanel>
+        </Button>
       </StackPanel>
-    </ui:Card>
-    <ui:Card Margin="0,10,0,0" Padding="16,12">
-      <StackPanel>
-        <TextBlock FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_About_Credits_Title}" />
-        <TextBlock Margin="0,6,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap" Text="{resources:Loc Ui_About_Credits_Intro}" />
-        <TextBlock Margin="0,12,0,2" FontSize="13" FontWeight="SemiBold" Text="{resources:Loc Ui_About_Credits_Inspiration}" />
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/Froststrap"><Run Text="Froststrap" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Froststrap}" />
-        </TextBlock>
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/fishstrap/fishstrap"><Run Text="Fishstrap" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Fishstrap}" />
-        </TextBlock>
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/FrosSky/Chevstrap"><Run Text="Chevstrap" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Chevstrap}" />
-        </TextBlock>
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/DawndreamerStudios/funkstrap"><Run Text="Funkstrap" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Funkstrap}" />
-        </TextBlock>
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/Polyfrost/OneLauncher"><Run Text="OneClient" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_OneClient}" />
-        </TextBlock>
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/imputnet/helium"><Run Text="Helium" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Helium}" />
-        </TextBlock>
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/UltimatePlayer97"><Run Text="squiredot" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Squiredot}" />
-        </TextBlock>
-        <TextBlock Margin="0,12,0,2" FontSize="13" FontWeight="SemiBold" Text="{resources:Loc Ui_About_Credits_BuiltOn}" />
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/selvoxel/corestrap"><Run Text="Corestrap" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Corestrap}" />
-        </TextBlock>
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/fishstrap/fishstrap"><Run Text="Fishstrap" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_FishstrapBase}" />
-        </TextBlock>
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/lepoco/wpfui"><Run Text="WPF UI" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_WpfUi}" />
-        </TextBlock>
-        <TextBlock Margin="0,12,0,2" FontSize="13" FontWeight="SemiBold" Text="RiShade" />
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/crosire/reshade"><Run Text="ReShade" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_ReShade}" />
-        </TextBlock>
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/clshortfuse/renodx"><Run Text="RenoDX" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_RenoDX}" />
-        </TextBlock>
-        <TextBlock Margin="0,12,0,2" FontSize="13" FontWeight="SemiBold" Text="{resources:Loc Ui_About_Credits_Platforms}" />
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://sober.vinegarhq.org"><Run Text="Sober" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Sober}" />
-        </TextBlock>
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/vinegarhq/vinegar"><Run Text="Vinegar" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Sober}" />
-        </TextBlock>
-        <TextBlock Margin="0,4,0,0" TextWrapping="Wrap">
-          <Hyperlink Command="models:GlobalViewModel.OpenWebpageCommand" CommandParameter="https://github.com/ful1e5/Bibata_Cursor"><Run Text="Bibata Cursor" /></Hyperlink>
-          <LineBreak />
-          <Run Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_About_Credits_Bibata}" />
-        </TextBlock>
-      </StackPanel>
-    </ui:Card>
+    </Border>
   </StackPanel>
 </ui:UiPage>

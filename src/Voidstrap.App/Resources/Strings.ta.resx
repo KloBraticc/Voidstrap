@@ -10620,4 +10620,19 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>நீங்கள் கேமில் இல்லாதபோதும் இசைக் குறுக்குவழிகள் வேலை செய்யட்டும்.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>கூறுகளின் பட்டியல்</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>சேர்க்கப்பட்ட ஒவ்வொரு கூறும் அதன் விதிமுறைகள் மற்றும் மூலத்துடன்</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>உரிம அறிவிப்புகளை ஏற்ற முடியவில்லை.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>கோரிக்கையின் நேரம் முடிந்தது.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>ஆதரவாளர் பட்டியலைப் பதிவிறக்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</value>
+  </data>
 </root>

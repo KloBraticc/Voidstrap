@@ -10621,4 +10621,19 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>جڏهن توهان راند ۾ نه هجو ته به موسيقي جا شارٽ ڪٽ ڪم ڪن.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>حصن جي فهرست</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>هر شامل ٿيل حصو پنهنجن شرطن ۽ ذريعي سان</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>لائسنس جا نوٽيس لوڊ نه ٿي سگهيا.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>درخواست جو وقت ختم ٿي ويو.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>حمايتين جي فهرست ڊائون لوڊ نه ٿي سگهي. پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.</value>
+  </data>
 </root>

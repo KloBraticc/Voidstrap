@@ -10620,4 +10620,19 @@ RiShade ይንቃ?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>በጨዋታ ውስጥ በማይሆኑበት ጊዜ የሙዚቃ አቋራጮች እንዲሰሩ ያድርጉ።</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>የክፍሎች ዝርዝር</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>እያንዳንዱ የተካተተ ክፍል ከውሎቹ እና ምንጩ ጋር</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>የፈቃድ ማሳወቂያዎቹ ሊጫኑ አልቻሉም።</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>ጥያቄው ጊዜው አልፎበታል።</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>የደጋፊዎች ዝርዝር ሊወርድ አልቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</value>
+  </data>
 </root>

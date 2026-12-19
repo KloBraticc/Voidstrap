@@ -10621,4 +10621,19 @@ Gufungura RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Reka utubuto tw'umuziki dukore igihe utari mu mukino.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Urutonde rw'ibice</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Buri gice cyashyizwemo n'amategeko yacyo n'aho cyaturutse</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Amatangazo y'uruhushya ntiyashoboye gufungurwa.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Igihe cy'icyifuzo cyarangiye.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Urutonde rw'abashyigikiye ntirwashoboye kumanurwa. Genzura umuyoboro wawe wongere ugerageze.</value>
+  </data>
 </root>

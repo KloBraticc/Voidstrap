@@ -10621,4 +10621,19 @@ RiShade चालू करें?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>जब आप गेम में न हों तो संगीत शॉर्टकट को काम करने दें।</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>घटकों की सूची</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>हर शामिल घटक उसकी शर्तों और स्रोत के साथ</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>लाइसेंस सूचनाएँ लोड नहीं हो सकीं।</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>अनुरोध का समय समाप्त हो गया।</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>समर्थकों की सूची डाउनलोड नहीं हो सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</value>
+  </data>
 </root>

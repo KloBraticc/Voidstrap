@@ -10621,4 +10621,19 @@ Zapnúť RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Hudobné skratky budú fungovať, aj keď nie ste v hre.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Zoznam komponentov</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Každý pribalený komponent s podmienkami a zdrojom</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Licenčné upozornenia sa nepodarilo načítať.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Vypršal časový limit požiadavky.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Zoznam podporovateľov sa nepodarilo stiahnuť. Skontrolujte pripojenie a skúste to znova.</value>
+  </data>
 </root>

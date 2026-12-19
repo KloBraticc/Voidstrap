@@ -10620,4 +10620,19 @@ Kas lubada RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Laske muusika otseteedel töötada, kui te ei mängi mängus.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Komponentide loend</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Iga kaasatud komponent koos tingimuste ja allikaga</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Litsentsiteateid ei õnnestunud laadida.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Päringu aeg sai otsa.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Toetajate loendit ei õnnestunud alla laadida. Kontrolli ühendust ja proovi uuesti.</value>
+  </data>
 </root>

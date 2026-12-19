@@ -10623,4 +10623,19 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Оюнда жок болгонуңузда музыканын жарлыктарын иштетиңиз.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Курамдык бөлүктөрдүн тизмеси</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Ар бир кошулган курамдык бөлүк өз шарттары жана булагы менен</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Лицензия билдирүүлөрүн жүктөө мүмкүн болбоду.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Сурамдын убактысы бүттү.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Колдоочулардын тизмесин жүктөп алуу мүмкүн болбоду. Байланышты текшерип, кайра аракет кылыңыз.</value>
+  </data>
 </root>

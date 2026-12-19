@@ -10621,4 +10621,19 @@ Iespējot RiShade?</value>
   <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
     <value>Ļaujiet mūzikas saīsnēm darboties, kamēr neesat spēlē.</value>
   </data>
+  <data name="About.Licenses.Inventory.Title" xml:space="preserve">
+    <value>Komponentu saraksts</value>
+  </data>
+  <data name="About.Licenses.Inventory.Description" xml:space="preserve">
+    <value>Katrs iekļautais komponents ar tā noteikumiem un avotu</value>
+  </data>
+  <data name="About.Licenses.NoticesFailed" xml:space="preserve">
+    <value>Licenču paziņojumus neizdevās ielādēt.</value>
+  </data>
+  <data name="About.Supporters.TimedOut" xml:space="preserve">
+    <value>Pieprasījuma laiks beidzās.</value>
+  </data>
+  <data name="About.Supporters.LoadFailed" xml:space="preserve">
+    <value>Atbalstītāju sarakstu neizdevās lejupielādēt. Pārbaudi savienojumu un mēģini vēlreiz.</value>
+  </data>
 </root>
