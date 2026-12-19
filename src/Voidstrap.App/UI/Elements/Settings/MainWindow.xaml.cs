@@ -296,6 +296,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
         public string Detail { get; init; } = "";
 
+        public string Subtitle { get; init; } = "";
+
+        public bool HasSubtitle => Subtitle.Length > 0;
+
         public SymbolRegular Icon { get; init; } = SymbolRegular.Document24;
 
         public string? ImageUrl { get; init; }
@@ -1959,6 +1963,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                         containers,
                         option.HiddenByDefault
                     )
+                    {
+                        Description = description,
+                    }
                 );
             }
             _topSearchEntriesList.Clear();
@@ -1980,7 +1987,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                             originalEntry.TargetTerms,
                             originalEntry.ContainerTerms,
                             originalEntry.HiddenByDefault
-                        );
+                        )
+                        {
+                            Description = originalEntry.Description,
+                        };
                 _topSearchEntriesList.Add(entry);
                 _topSearchEntries.Add(entry.DisplayText, entry);
             }
@@ -3366,6 +3376,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void ApplyCommandPaletteMode()
     {
         CommandPalettePlaceholder.Text = _commandPaletteGames ? Strings.Ui_Main_SearchRobloxGames : Strings.Ui_Main_SearchTitle;
+        ShowCommandPaletteSuggestion(null);
         CommandPaletteModeSettings.Tag = _commandPaletteGames ? null : "Active";
         CommandPaletteModeGames.Tag = _commandPaletteGames ? "Active" : null;
         CommandPaletteEmptyHint.Visibility = _commandPaletteGames ? Visibility.Collapsed : Visibility.Visible;
@@ -3648,39 +3659,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             .ToList();
     }
 
-    private static List<TopSearchEntry> RankCommandPaletteSettings(CommandPaletteSnapshot snapshot, CancellationToken token)
-    {
-        string normalizedQuery = NormalizeSearchText(snapshot.Query);
-        List<(TopSearchEntry Entry, int Score)> scored = new List<(TopSearchEntry, int)>();
-        for (int index = 0; index < snapshot.Entries.Length; index++)
-        {
-            if ((index & 63) == 0)
-            {
-                token.ThrowIfCancellationRequested();
-            }
-            TopSearchEntry entry = snapshot.Entries[index];
-            if (
-                !snapshot.PageNames.TryGetValue(entry.PageType, out string? pageName)
-                || string.Equals(entry.NormalizedTargetText, NormalizeSearchText(pageName), StringComparison.Ordinal)
-            )
-            {
-                continue;
-            }
-            int score = ScoreTopSearchEntry(entry, normalizedQuery);
-            if (score < int.MaxValue)
-            {
-                scored.Add((entry, score));
-            }
-        }
-        token.ThrowIfCancellationRequested();
-        return scored
-            .OrderBy(item => item.Score)
-            .ThenBy(item => item.Entry.DisplayText.Length)
-            .Select(item => item.Entry)
-            .Take(CommandPaletteMaxSettings * 4)
-            .ToList();
-    }
-
     private async Task RankCommandPaletteSettingsAsync(
         int generation,
         CommandPaletteSnapshot snapshot,
@@ -3688,10 +3666,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         CancellationToken token
     )
     {
-        List<TopSearchEntry> ranked;
+        FeatureSearchResult ranked;
         try
         {
-            ranked = await Task.Run(() => RankCommandPaletteSettings(snapshot, token), token);
+            ranked = await Task.Run(() => RankFeatureSearch(snapshot, token), token);
         }
         catch (OperationCanceledException)
         {
@@ -3711,16 +3689,19 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             return;
         }
-        ApplyCommandPaletteResults(generation, snapshot, pages, ranked);
+        ApplyCommandPaletteResults(generation, snapshot, pages, ranked.Entries, ranked.Suggestion);
     }
 
     private void ApplyCommandPaletteResults(
         int generation,
         CommandPaletteSnapshot snapshot,
         List<CommandPalettePage> pages,
-        List<TopSearchEntry>? rankedSettings
+        List<TopSearchEntry>? rankedSettings,
+        string? suggestion = null
     )
     {
+        if (rankedSettings != null || snapshot.Query.Length == 0)
+            ShowCommandPaletteSuggestion(suggestion);
         CommandPaletteRow? previous =
             _commandPaletteSelected >= 0 && _commandPaletteSelected < _commandPaletteRows.Count
                 ? _commandPaletteRows[_commandPaletteSelected]
@@ -3780,16 +3761,16 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 {
                     TopSearchEntry captured = entry;
                     string pageName = snapshot.PageNames.GetValueOrDefault(entry.PageType, "");
-                    _commandPaletteRows.Add(
-                        CreateCommandPaletteRow(
-                            entry.TargetText ?? pageName,
-                            pageName,
-                            snapshot.PageIcons.GetValueOrDefault(entry.PageType, SymbolRegular.Document24),
-                            snapshot.Query,
-                            () => QueueTopSearchNavigation(captured),
-                            true
-                        )
+                    CommandPaletteRow row = CreateCommandPaletteRow(
+                        entry.TargetText ?? pageName,
+                        FeatureSearchLocation(entry, pageName),
+                        snapshot.PageIcons.GetValueOrDefault(entry.PageType, SymbolRegular.Document24),
+                        snapshot.Query,
+                        () => QueueTopSearchNavigation(captured),
+                        true,
+                        subtitle: FeatureSearchSubtitle(entry, snapshot.Query)
                     );
+                    _commandPaletteRows.Add(row);
                     results++;
                 }
             }
@@ -3833,7 +3814,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         bool isSetting = false,
         string? imageUrl = null,
         bool detailIsKey = false,
-        bool isGame = false
+        bool isGame = false,
+        string subtitle = ""
     )
     {
         (string before, string match, string after) = SplitCommandPaletteMatch(title, query);
@@ -3850,6 +3832,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             IsSetting = isSetting,
             DetailIsKey = detailIsKey,
             IsGame = isGame,
+            Subtitle = subtitle,
         };
     }
 
@@ -3955,6 +3938,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 break;
             case Key.Up:
                 MoveCommandPaletteSelection(-1);
+                e.Handled = true;
+                break;
+            case Key.Tab when !Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) && AcceptCommandPaletteSuggestion():
                 e.Handled = true;
                 break;
             case Key.Tab:
@@ -4072,12 +4058,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             CancelCommandPaletteSearch();
             int generation = Volatile.Read(ref _commandPaletteSearchGeneration);
             CommandPaletteSnapshot snapshot = CaptureCommandPaletteSnapshot();
-            ApplyCommandPaletteResults(
-                generation,
-                snapshot,
-                MatchCommandPalettePages(snapshot),
-                RankCommandPaletteSettings(snapshot, CancellationToken.None)
-            );
+            FeatureSearchResult ranked = RankFeatureSearch(snapshot, CancellationToken.None);
+            ApplyCommandPaletteResults(generation, snapshot, MatchCommandPalettePages(snapshot), ranked.Entries, ranked.Suggestion);
         }
         if (_commandPaletteSelected < 0 || _commandPaletteSelected >= _commandPaletteRows.Count)
         {
@@ -4669,34 +4651,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         timer.Tick += onTick;
         _searchScrollTimers.AddOrUpdate(scrollViewer, timer);
         timer.Start();
-    }
-
-    private static int ScoreTopSearchEntry(TopSearchEntry entry, string normalizedQuery)
-    {
-        if (normalizedQuery.Length == 0)
-        {
-            return 0;
-        }
-        if (string.Equals(entry.NormalizedTargetText, normalizedQuery, StringComparison.Ordinal))
-        {
-            return 0;
-        }
-        if (entry.NormalizedTargetText.StartsWith(normalizedQuery, StringComparison.Ordinal))
-        {
-            return 5;
-        }
-        if (entry.NormalizedSearchText.StartsWith(normalizedQuery, StringComparison.Ordinal))
-        {
-            return 10;
-        }
-        int position = entry.NormalizedSearchText.IndexOf(normalizedQuery, StringComparison.Ordinal);
-        if (position >= 0)
-        {
-            return 20 + Math.Min(position, 20);
-        }
-        return IsFuzzyMatch(entry.SearchText, normalizedQuery)
-            ? 100 + Math.Abs(entry.NormalizedTargetText.Length - normalizedQuery.Length)
-            : int.MaxValue;
     }
 
     private static string NormalizeSearchText(string value)
