@@ -23,10 +23,8 @@ public partial class OverlaysPage : UiPage
 
     private void OpenKeybindings_Click(object sender, RoutedEventArgs e)
     {
-        SessionKeybindingsWindow window = new();
-        if (Application.Current.MainWindow is { } owner && !ReferenceEquals(owner, window))
-            window.Owner = owner;
-        window.Show();
+        if (Application.Current.MainWindow is MainWindow main)
+            main.NavigateTo(typeof(KeybindingsPage));
     }
 
     public OverlaysPage()
