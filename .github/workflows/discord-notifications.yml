@@ -109,9 +109,27 @@ jobs:
               except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
                   return None
 
+          def plain_markdown(value):
+              text = str(value or "")
+              text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+              text = re.sub(r"(?m)^\s*[-*]\s+\[[ xX]\]\s+.*$", " ", text)
+              text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
+              text = re.sub(r"(?m)^\s*#{1,6}\s*", "", text)
+              text = re.sub(r"(?m)^\s*```.*$", " ", text)
+              text = re.sub(r"(\*\*|__)(.+?)\1", r"\2", text)
+              return text
+
           def excerpt(value, limit=300):
-              text = compact(value)
+              text = compact(plain_markdown(value))
               return text if len(text) <= limit else text[:limit].rstrip() + "..."
+
+          def form_sections(body):
+              sections = {}
+              for match in re.finditer(r"(?ms)^###\s+(.+?)\s*$\n(.*?)(?=^###\s|\Z)", str(body or "")):
+                  value = match.group(2).strip()
+                  if value and value != "_No response_":
+                      sections[match.group(1).strip().lower()] = value
+              return sections
 
           def plural(count, word):
               return f"{count:,} {word}{'' if count == 1 else 's'}"
@@ -212,10 +230,22 @@ jobs:
               number = issue.get("number")
               title = f"Issue #{number} {action}: {summary or '(no title)'}"
               if action != "closed":
-                  description = excerpt(issue.get("body"))
+                  sections = form_sections(issue.get("body"))
+                  if sections:
+                      skipped = ("before you start", "code of conduct", "log file", "screenshots or videos")
+                      problem = sections.get("problem details") or sections.get("what should voidstrap do?") or sections.get("problem to solve") or next((value for key, value in sections.items() if key not in skipped), "")
+                      problem = re.split(r"(?m)^\s+at\s|\r?\n\s*---\s*End of", problem)[0]
+                      description = excerpt(problem, 350)
+                      for key, name in (("voidstrap version", "Version"), ("platform", "Platform"), ("operating system version", "System")):
+                          if key in sections:
+                              fields.append({"name": name, "value": excerpt(sections[key], 60), "inline": True})
+                      if "steps to reproduce" in sections:
+                          fields.append({"name": "Steps to reproduce", "value": excerpt(sections["steps to reproduce"], 200), "inline": False})
+                  else:
+                      description = excerpt(issue.get("body"))
               labels = [compact(label.get("name"))[:40] for label in (issue.get("labels") or []) if isinstance(label, dict) and label.get("name")]
               if labels:
-                  fields.append({"name": "Labels", "value": ", ".join(labels[:8]), "inline": False})
+                  fields.append({"name": "Labels", "value": ", ".join(labels[:8]), "inline": True})
               link = issue.get("html_url")
               timestamp = issue.get("closed_at") or issue.get("updated_at")
           elif event_name == "fork":
