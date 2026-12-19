@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -339,6 +340,7 @@ public partial class SpotifyLibraryView : UserControl
         }
         if (state == null)
             return;
+        ApplyCurrentTrackImage(state.Title, state.Image);
         DateTime now = DateTime.UtcNow;
         if (state.Position != _lastPosition)
         {
@@ -381,6 +383,31 @@ public partial class SpotifyLibraryView : UserControl
                 NowImage.Source = Uri.TryCreate(imageUrl, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps ? new BitmapImage(uri) : null;
             }
         }
+    }
+
+    private void ApplyCurrentTrackImage(string title, string? imageUrl)
+    {
+        if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(imageUrl))
+            return;
+        if (ItemsList.ItemsSource is not IEnumerable<SpotifyItem> source)
+            return;
+        List<SpotifyItem> items = source.ToList();
+        bool changed = false;
+        for (int index = 0; index < items.Count; index++)
+        {
+            SpotifyItem item = items[index];
+            if (string.Equals(item.Name, title, StringComparison.OrdinalIgnoreCase) && !string.Equals(item.Image, imageUrl, StringComparison.Ordinal))
+            {
+                items[index] = item with { Image = imageUrl };
+                changed = true;
+            }
+        }
+        if (!changed)
+            return;
+        bool isLibrary = ReferenceEquals(ItemsList.ItemsSource, _library);
+        ItemsList.ItemsSource = items;
+        if (isLibrary)
+            _library = items;
     }
 
     private void SetTransportControlsEnabled(bool enabled)
@@ -496,7 +523,8 @@ public partial class SpotifyLibraryView : UserControl
         Loading.Visibility = Visibility.Visible;
         _inTrackList = false;
         OpenHeader.Visibility = Visibility.Collapsed;
-        ItemsList.ItemsSource = await _engine.SearchAsync(SearchBox.Text.Trim());
+        List<SpotifyItem> results = await _engine.SearchAsync(SearchBox.Text.Trim());
+        ItemsList.ItemsSource = await SpotifyEngine.FillImagesAsync(results);
         Loading.Visibility = Visibility.Collapsed;
     }
 
@@ -547,7 +575,8 @@ public partial class SpotifyLibraryView : UserControl
         PlayAllButton.Visibility = canPlayAll ? Visibility.Visible : Visibility.Collapsed;
         ItemsList.ItemsSource = null;
         Loading.Visibility = Visibility.Visible;
-        ItemsList.ItemsSource = await loading;
+        List<SpotifyItem> tracks = await loading;
+        ItemsList.ItemsSource = await SpotifyEngine.FillImagesAsync(tracks);
         Loading.Visibility = Visibility.Collapsed;
         _inTrackList = true;
     }
