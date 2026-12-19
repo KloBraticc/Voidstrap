@@ -39,7 +39,7 @@ internal static class SafeImaging
         }
         if (TryDecodePortableIcon(bytes, decodeWidth, out BitmapSource? icon))
             return icon;
-        if (!HasSafeDimensions(bytes, decodeWidth))
+        if (!HasSafeDimensions(bytes, decodeWidth, out long sourceWidth))
             return DecodeMacOS(bytes, decodeWidth);
         try
         {
@@ -51,7 +51,7 @@ internal static class SafeImaging
             image.BeginInit();
             image.CacheOption = BitmapCacheOption.OnLoad;
             image.CreateOptions = BitmapCreateOptions.IgnoreColorProfile;
-            if (decodeWidth > 0)
+            if (decodeWidth > 0 && sourceWidth > decodeWidth)
             {
                 image.DecodePixelWidth = decodeWidth;
             }
@@ -582,8 +582,9 @@ internal static class SafeImaging
         return copy;
     }
 
-    private static bool HasSafeDimensions(byte[] bytes, int decodeWidth)
+    private static bool HasSafeDimensions(byte[] bytes, int decodeWidth, out long sourceWidth)
     {
+        sourceWidth = 0;
         try
         {
             long width;
@@ -597,6 +598,7 @@ internal static class SafeImaging
             {
                 return false;
             }
+            sourceWidth = width;
             if (decodeWidth > 0 && width > decodeWidth)
             {
                 height = Math.Max(1, (height * decodeWidth + width - 1) / width);

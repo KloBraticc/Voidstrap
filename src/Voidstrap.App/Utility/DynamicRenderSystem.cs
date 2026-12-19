@@ -21,13 +21,15 @@ namespace Voidstrap.Utility
         private const double PreloadMarginPx = 400.0;
         private const double FarReleaseMarginPx = 3000.0;
         private const int MaxDecodeWidth = 1024;
+        private const int FallbackDecodeWidth = 512;
+        private const double WideImageAspect = 16.0 / 9.0;
         private static readonly int MaxCacheEntries = Platform.IsLinux ? 96 : 192;
         private static readonly long MaxCacheBytes = Platform.IsLinux ? 8L * 1024 * 1024 : 40L * 1024 * 1024;
         private const long MaxDownloadBytes = 8L * 1024 * 1024;
         private static readonly long MaxByteCacheBytes = Platform.IsLinux ? 1L * 1024 * 1024 : 4L * 1024 * 1024;
         private static readonly int DecodeConcurrency = Platform.UsesPortableUi
             ? Math.Clamp(Environment.ProcessorCount / 2, 2, 4)
-            : Math.Max(4, Environment.ProcessorCount);
+            : Math.Clamp(Environment.ProcessorCount / 2, 2, 6);
 
         private static readonly Duration FadeDuration = TimeSpan.FromMilliseconds(200);
         private static readonly QuadraticEase FadeEase = CreateFadeEase();
@@ -452,7 +454,7 @@ namespace Voidstrap.Utility
             if (string.IsNullOrWhiteSpace(uri))
                 return;
             state.Cancellation = new CancellationTokenSource();
-            _ = LoadLinuxImageSourceAsync(image, state, uri, DecodeWidthFor(image), generation, state.Cancellation.Token);
+            _ = LoadLinuxImageSourceAsync(image, state, uri, LinuxDecodeWidthFor(image), generation, state.Cancellation.Token);
         }
 
         private static async Task LoadLinuxImageSourceAsync(
@@ -516,7 +518,7 @@ namespace Voidstrap.Utility
             CancelLinuxImageLoad(state);
             state.Cancellation = new CancellationTokenSource();
             int generation = ++state.Generation;
-            int decodeWidth = DecodeWidthFor(image);
+            int decodeWidth = LinuxDecodeWidthFor(image);
             _ = LoadLinuxImageBytesAsync(image, state, bytes, decodeWidth, generation, state.Cancellation.Token);
         }
 
@@ -695,7 +697,7 @@ namespace Voidstrap.Utility
         {
             try
             {
-                BitmapSource? decoded = await AppImage.LoadAsync(uri.OriginalString, DecodeWidthFor(image), token).ConfigureAwait(false);
+                BitmapSource? decoded = await AppImage.LoadAsync(uri.OriginalString, LinuxDecodeWidthFor(image), token).ConfigureAwait(false);
                 if (
                     decoded == null
                     || token.IsCancellationRequested
@@ -783,6 +785,8 @@ namespace Voidstrap.Utility
 
         private static readonly Dictionary<ScrollViewer, Watcher> _watchers = new();
 
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Image, Entry> _entries = new();
+
         private static void Register(Image img, string uri)
         {
             try
@@ -809,15 +813,17 @@ namespace Voidstrap.Utility
                 }
                 img.IsVisibleChanged -= OnLazyImageIsVisibleChanged;
                 img.IsVisibleChanged += OnLazyImageIsVisibleChanged;
-                w.Items.Add(
-                    new Entry
-                    {
-                        Img = new WeakReference<Image>(img),
-                        Uri = uri,
-                        Loaded = false,
-                        DecodeWidth = DecodeWidthFor(img),
-                    }
-                );
+                img.SizeChanged -= OnLazyImageSizeChanged;
+                img.SizeChanged += OnLazyImageSizeChanged;
+                Entry entry = new Entry
+                {
+                    Img = new WeakReference<Image>(img),
+                    Uri = uri,
+                    Loaded = false,
+                    DecodeWidth = DecodeWidthFor(img),
+                };
+                w.Items.Add(entry);
+                _entries.AddOrUpdate(img, entry);
                 QueueEval(sv, w);
             }
             catch
@@ -836,12 +842,25 @@ namespace Voidstrap.Utility
                 QueueEval(sv, w);
         }
 
+        private static void OnLazyImageSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (sender is not Image img || !_entries.TryGetValue(img, out Entry? entry) || !entry.Loaded)
+                return;
+            int wanted = DecodeWidthFor(img);
+            if (wanted <= entry.DecodeWidth)
+                return;
+            entry.DecodeWidth = wanted;
+            entry.Loaded = false;
+            if (FindScrollViewer(img) is ScrollViewer sv && _watchers.TryGetValue(sv, out Watcher? w))
+                QueueEval(sv, w);
+        }
+
         private static void OnScrollChanged(object sender, ScrollChangedEventArgs e)
         {
             if (sender is ScrollViewer sv && _watchers.TryGetValue(sv, out Watcher? w))
             {
                 long now = Environment.TickCount64;
-                if (Platform.UsesPortableUi && now - w.LastEvaluationTicks < 80)
+                if (now - w.LastEvaluationTicks < (Platform.UsesPortableUi ? 80 : 40))
                 {
                     ScheduleTrailingEval(sv, w);
                     return;
@@ -1008,6 +1027,13 @@ namespace Voidstrap.Utility
             if (img == null || string.IsNullOrEmpty(uri))
                 return;
             int decodeWidth = DecodeWidthFor(img);
+            if (decodeWidth <= 0)
+            {
+                await img.Dispatcher.InvokeAsync(static () => { }, DispatcherPriority.Loaded);
+                decodeWidth = DecodeWidthFor(img);
+            }
+            if (decodeWidth <= 0)
+                decodeWidth = FallbackDecodeWidth;
             BitmapSource? bmp = await GetOrDecodeAsync(uri, decodeWidth).ConfigureAwait(false);
             EnqueueAssign(img, uri, bmp);
         }
@@ -1016,19 +1042,26 @@ namespace Voidstrap.Utility
         {
             if (entry.Loading || Environment.TickCount64 < entry.RetryAfter)
                 return;
+            int wanted = DecodeWidthFor(img);
+            if (wanted > 0)
+                entry.DecodeWidth = Math.Max(entry.DecodeWidth, wanted);
+            else if (entry.DecodeWidth <= 0)
+                entry.DecodeWidth = FallbackDecodeWidth;
             entry.Loading = true;
-            _ = LoadEntryAsync(sv, watcher, entry, img);
+            _ = LoadEntryAsync(sv, watcher, entry, img, entry.DecodeWidth);
         }
 
-        private static async Task LoadEntryAsync(ScrollViewer sv, Watcher watcher, Entry entry, Image img)
+        private static async Task LoadEntryAsync(ScrollViewer sv, Watcher watcher, Entry entry, Image img, int decodeWidth)
         {
-            BitmapSource? bmp = await GetOrDecodeAsync(entry.Uri, entry.DecodeWidth).ConfigureAwait(false);
+            BitmapSource? bmp = await GetOrDecodeAsync(entry.Uri, decodeWidth).ConfigureAwait(false);
             EnqueueAssign(img, entry.Uri, bmp);
             await img.Dispatcher.InvokeAsync(
                 () =>
                 {
                     entry.Loading = false;
-                    entry.Loaded = bmp != null;
+                    entry.Loaded = bmp != null && decodeWidth >= entry.DecodeWidth;
+                    if (bmp != null && !entry.Loaded)
+                        QueueEval(sv, watcher);
                     entry.Attempts = bmp == null ? entry.Attempts + 1 : 0;
                     entry.RetryAfter = bmp == null ? Environment.TickCount64 + RetryDelayMs(entry.Attempts) : 0;
                 },
@@ -1157,21 +1190,30 @@ namespace Voidstrap.Utility
             }
         }
 
+        private static int LinuxDecodeWidthFor(Image img) => DecodeWidthFor(img) is int width and > 0 ? width : 256;
+
         private static int DecodeWidthFor(Image img)
         {
             double w = 0;
             try
             {
                 w = img.ActualWidth;
-                if (w <= 0)
+                if (w <= 0 || double.IsNaN(w))
                     w = img.Width;
+                double h = img.ActualHeight;
+                if (h <= 0 || double.IsNaN(h))
+                    h = img.Height;
+                if (double.IsNaN(w))
+                    w = 0;
+                if (img.Stretch == Stretch.UniformToFill && h > 0 && !double.IsNaN(h))
+                    w = Math.Max(w, h * WideImageAspect);
                 PresentationSource src = PresentationSource.FromVisual(img);
                 double dpi = src?.CompositionTarget?.TransformToDevice.M11 ?? 1.0;
                 w *= dpi;
             }
             catch { }
             if (double.IsNaN(w) || w <= 0)
-                return 256;
+                return 0;
             int px = (int)Math.Ceiling(w);
             if (px <= 64)
                 return 64;
