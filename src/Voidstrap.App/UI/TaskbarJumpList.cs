@@ -69,6 +69,14 @@ internal static partial class TaskbarJumpList
         string? executable = ResolveExecutable();
         if (executable == null)
             return;
+        Application? application = Application.Current;
+        if (application == null || application.Dispatcher.HasShutdownStarted)
+            return;
+        application.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, () => ApplyTasks(executable));
+    }
+
+    private static void ApplyTasks(string executable)
+    {
         SetTasks(executable, null, null);
         if (Interlocked.Exchange(ref _iconRefreshActive, 1) != 0)
             return;
