@@ -143,78 +143,37 @@ Output: `PublishedBuilds\Windows\Voidstrap.exe`. Requires the [.NET 10 Desktop R
 <details>
   <summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/build-linux-dark.svg"><img src="assets/readme/build-linux-light.svg" alt="Linux build" width="82%" height="40" align="left"></picture><picture><img src="assets/readme/spacer.svg" alt="" width="1" height="40" align="middle"></picture></summary>
 
-**You need:** the .NET SDK, Bash, a C compiler and [Rust](https://rustup.rs) with Cargo. On Ubuntu or Debian:
+**You need:** the .NET SDK, a C compiler and [Rust](https://rustup.rs). On Ubuntu or Debian:
 
 ```bash
-sudo apt-get update
 sudo apt-get install build-essential python3-venv wl-clipboard
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-On Wayland, install `wl-clipboard` to enable copy and paste. X11 sessions can use `xclip` or `xsel`.
-
-Rust builds `libvoidimage.so`, the image library Voidstrap needs to show any picture on Linux. A Linux build stops with an error if it cannot build it.
-
-To publish an x64 executable on an x64 Linux host:
+**Build:**
 
 ```bash
-dotnet publish src/Voidstrap.Cross/Voidstrap.Cross.csproj \
-  -c Release -r linux-x64 --self-contained true \
-  -o PublishedBuilds/Linux-x64 \
-  -p:EnableWindowsTargeting=true \
-  -p:DebugType=none -p:DebugSymbols=false
+dotnet publish src/Voidstrap.Cross/Voidstrap.Cross.csproj -c Release -r linux-x64 --self-contained true -o PublishedBuilds/Linux-x64 -p:EnableWindowsTargeting=true
 ```
 
-Output: `PublishedBuilds/Linux-x64/Voidstrap`. The app includes .NET but needs compatible graphics and system libraries. Keep the published files together. On Linux or macOS, build this project only. The full solution requires Windows.
+Run `PublishedBuilds/Linux-x64/Voidstrap`. Swap `linux-x64` for `linux-arm64`, `linux-musl-x64` or `linux-musl-arm64` to target other systems.
 
-For other systems, change `linux-x64` (and the output folder) to:
-
-* `linux-arm64` for ARM64
-* `linux-musl-x64` or `linux-musl-arm64` for distros using musl, such as Alpine
-
-Cross compiling on Linux needs a C compiler for the target architecture. On Ubuntu or Debian, use `gcc-aarch64-linux-gnu` for ARM64 or `gcc-x86-64-linux-gnu` for x64. Set `VOIDSTRAP_EDITOR_COMPILER` to use another compiler.
-
-The image library uses `cargo-zigbuild` for musl targets, cross compiling and older glibc versions. The build installs it into `~/.cache/voidstrap/zigbuild` by itself when Python 3 with `venv` is available.
-
-**Release packages (optional)**
-
-To make `.tar.gz`, `.deb`, `.rpm`, `.pkg.tar.zst`, `.AppImage` and `.flatpak` files, install [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/linux-overview) and the packaging tools. On Ubuntu or Debian:
+**Packages** (`.deb`, `.rpm`, `.pkg.tar.zst`, `.AppImage`, `.flatpak`, `.tar.gz`) need [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/linux-overview) and:
 
 ```bash
-sudo apt-get install build-essential curl ca-certificates binutils dpkg rpm flatpak flatpak-builder libarchive-tools zstd
-```
-
-Then run:
-
-```bash
+sudo apt-get install curl ca-certificates binutils dpkg rpm flatpak flatpak-builder libarchive-tools zstd
 pwsh -NoProfile -File ./publish-all.ps1 -Only linux-x64 -LinuxPackages -NoPause
 ```
 
-Output: `PublishedBuilds/Linux`. The first run downloads AppImage tools, supporting libraries, and the Flatpak runtime and SDK. Flatpak packaging needs a working Flatpak environment. ARM64 packaging on x64 may need emulation or an ARM64 host.
+Use `-AppImage` instead of `-LinuxPackages` for just an AppImage. Output goes to `PublishedBuilds/Linux`.
 
-* To build only an AppImage, replace `-LinuxPackages` with `-AppImage`. Keep `curl`, `ca-certificates`, `binutils` and `dpkg`. RPM and Flatpak tools are unnecessary.
-* Add `-SkipAppImage` to build the other packages without AppImage.
-* The `Voidstrap_<version>_<architecture>.pkg.tar.zst` files are Arch Linux packages. Install one with `sudo pacman -U`, and the app updates itself from the same package afterwards.
-* Select `linux-arm64`, `linux-musl-x64` or `linux-musl-arm64` with `-Only` for those targets. Musl targets produce only a `.tar.gz`.
-* Full packaging is attempted by default. `-LinuxPackages` fails if tools are missing. Otherwise, the script may fall back to a plain executable. Check the final notes.
-
-**Building Linux releases from Windows**
-
-Install WSL and the packaging tools above inside its Linux distribution, along with Rust, which builds the image library there. The build uses the WSL distribution named `Ubuntu`. Add `-p:VoidstrapWslDistro=<name>` to use another one. Install .NET on Windows, then run in Windows PowerShell:
+**From Windows:** install WSL (Ubuntu) with Rust and the package tools above, then:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\publish-all.ps1 -Only linux-x64 -LinuxPackages -NoPause
 ```
 
-The script publishes with Windows .NET, builds the Rust libraries in WSL and packages through WSL. WSL with Rust is always required, because the build stops without `libvoidimage.so`. Without the packaging tools in WSL, omit `-LinuxPackages` to allow a plain executable in `PublishedBuilds\Linux`. Git Bash alone cannot create the full glibc Linux package set.
-
-To build only an AppImage from Windows:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\publish-all.ps1 -Only linux-x64 -AppImage -NoPause
-```
-
-Use `-Only linux-arm64` for an ARM64 AppImage. The AppImage is saved in `PublishedBuilds\Linux`.
+Use `-AppImage` instead of `-LinuxPackages` for just an AppImage.
 
 **Building with Nix**
 
