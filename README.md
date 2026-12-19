@@ -234,45 +234,22 @@ Optional, for RiShade, the Clipper, notifications and audio: `pkg install onnxru
 <details>
   <summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/build-android-dark.svg"><img src="assets/readme/build-android-light.svg" alt="Android build" width="82%" height="40" align="left"></picture><picture><img src="assets/readme/spacer.svg" alt="" width="1" height="40" align="middle"></picture></summary>
 
-**You need:**
-
-* [JDK 17](https://adoptium.net/temurin/releases/?version=17)
-* The [Android SDK](https://developer.android.com/studio) with SDK Platform 37, Build Tools, Platform Tools and **NDK 29.0.14206865**, plus accepted SDK licenses. Install these from the SDK Manager. The project compiles against API 37, targets API 36 and supports devices running API 24 or newer.
-* A current stable [Rust toolchain](https://rustup.rs/) with Cargo and support for the Rust 2024 edition. The Gradle build compiles the Rust code automatically.
-
-Use the included Gradle wrapper. Only `publish-all.ps1` requires .NET for Android builds, even with `-Only android`.
-
-Set `JAVA_HOME` to your JDK 17 folder and `ANDROID_HOME` to your Android SDK folder. Gradle can also locate the SDK through `sdk.dir` in your local `android/local.properties`. For the publish script, set `ANDROID_HOME` explicitly, especially on macOS where the usual SDK folder is `~/Library/Android/sdk`. Then add the Rust targets (only needed once):
+**You need:** [JDK 17](https://adoptium.net/temurin/releases/?version=17), the [Android SDK](https://developer.android.com/studio) with Platform 37 and NDK 29.0.14206865, and [Rust](https://rustup.rs). Set `JAVA_HOME` and `ANDROID_HOME`, then add the Rust targets once:
 
 ```bash
 rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
 ```
 
-Build the debug APKs:
+**Debug build** (use `.\gradlew.bat` on Windows):
 
 ```bash
 cd android
 ./gradlew assembleDebug
 ```
 
-On Windows, use `.\gradlew.bat assembleDebug` instead. If the wrapper is not executable on Linux or macOS, use `bash ./gradlew assembleDebug`. This produces:
+APKs land in `android/app/build/outputs/apk/`. `play` is the Google Play build, `direct` adds the updater and server matchmaker.
 
-| Flavor | Debug APK, relative to the repository root | Behavior |
-| --- | --- | --- |
-| `play` | `android/app/build/outputs/apk/play/debug/app-play-debug.apk` | Google Play channel, without the direct updater or server matchmaker |
-| `direct` | `android/app/build/outputs/apk/direct/debug/app-direct-debug.apk` | GitHub channel, with the direct updater and server matchmaker |
-
-Each APK includes ARM64, ARMv7 and x64 libraries. Debug APKs cannot replace releases signed with a different certificate.
-
-**Signed release APKs**
-
-Release APKs need a keystore. Create one with `keytool`, using your own path and passwords:
-
-```bash
-keytool -genkeypair -keystore /path/to/voidstrap-release.jks -alias voidstrap -keyalg RSA -keysize 2048 -validity 10000
-```
-
-Keep the keystore outside the repository. Add these properties to your user Gradle file, `~/.gradle/gradle.properties` (`%USERPROFILE%\.gradle\gradle.properties` on Windows), or `$GRADLE_USER_HOME/gradle.properties` if you override that directory:
+**Signed release:** create a keystore and add its details to `~/.gradle/gradle.properties`:
 
 ```properties
 voidstrap.storeFile=/path/to/your.keystore
@@ -281,23 +258,13 @@ voidstrap.keyAlias=your_key_alias
 voidstrap.keyPassword=your_key_password
 ```
 
-Use an absolute keystore path. On Windows, use forward slashes, as in `C:/keys/voidstrap-release.jks`. Keep the same signing key for future APK updates.
-
-From the `android` directory, build both signed releases directly:
-
-```bash
-./gradlew assemblePlayRelease assembleDirectRelease
-```
-
-On Windows, use `.\gradlew.bat assemblePlayRelease assembleDirectRelease`. Signed APKs are written to `android/app/build/outputs/apk/play/release/app-play-release.apk` and `android/app/build/outputs/apk/direct/release/app-direct-release.apk`. Without all four signing properties, Gradle produces unsigned release APKs.
-
-To build, verify and copy both release APKs, install the .NET SDK and run from the repository root:
+Then run from the repository root:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\publish-all.ps1 -Only android -NoPause
 ```
 
-On Linux or macOS, use `pwsh -NoProfile -File ./publish-all.ps1 -Only android -NoPause`. The signed APKs are saved as `PublishedBuilds/Android/Voidstrap-Android-play-<version>.apk` and `Voidstrap-Android-direct-<version>.apk`, using the version in `Directory.Build.props`. The script rejects unsigned APKs and APKs signed with the debug certificate.
+Signed APKs go to `PublishedBuilds/Android`. Keep the same keystore for future updates.
 
 </details>
 
