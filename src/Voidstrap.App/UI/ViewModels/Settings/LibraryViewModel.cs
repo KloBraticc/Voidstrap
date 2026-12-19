@@ -622,6 +622,14 @@ public class LibraryViewModel : INotifyPropertyChanged
             if (ReferenceEquals(_subplaceLoadCts, current))
                 SubplaceStatus = Strings.Shortcuts_SubplaceFailed;
         }
+        catch (Http.RateLimitedException)
+        {
+            if (ReferenceEquals(_subplaceLoadCts, current))
+            {
+                SubplaceStatus = Strings.Shortcuts_SubplaceFailed;
+                App.Logger.WriteLine("LibraryViewModel::LoadSubplaces", "Roblox is rate limiting subplace requests, they load again when the game is reopened");
+            }
+        }
         catch (Exception ex)
         {
             if (ReferenceEquals(_subplaceLoadCts, current))

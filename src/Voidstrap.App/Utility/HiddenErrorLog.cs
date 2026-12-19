@@ -578,7 +578,7 @@ internal static partial class HiddenErrorLog
     {
         if (Integrations.Plugins.ModTranspiler.IsProbingJavaScript && ex is Acornima.ParseErrorException)
             return true;
-        if (ex is RobloxBadges.RateLimitedException)
+        if (ex is RobloxBadges.RateLimitedException or Http.RateLimitedException)
             return true;
         if (
             ex.GetType().Name == "PathAtlasCapacityExceededException"
