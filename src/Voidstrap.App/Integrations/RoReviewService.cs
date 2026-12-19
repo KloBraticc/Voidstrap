@@ -1033,10 +1033,14 @@ public static class RoReviewService
         }
     }
 
+    private const int AuthOutageCooldownMs = 60000;
+
+    private static long _authUnavailableUntil;
+
     public static Task<bool> AuthenticateAsync(MutationContext? context = null)
     {
         MutationContext expectedContext = context ?? CaptureMutationContext();
-        if (!IsMutationContextCurrent(expectedContext))
+        if (!IsMutationContextCurrent(expectedContext) || Environment.TickCount64 < Interlocked.Read(ref _authUnavailableUntil))
             return Task.FromResult(false);
 
         Task<bool> authenticationTask;
@@ -1180,6 +1184,12 @@ public static class RoReviewService
                 .ConfigureAwait(false);
             if (!challengeRes.IsSuccessStatusCode || !IsSessionGenerationCurrent(generation) || !IsMutationContextCurrent(context))
             {
+                if ((int)challengeRes.StatusCode >= 500)
+                {
+                    Interlocked.Exchange(ref _authUnavailableUntil, Environment.TickCount64 + AuthOutageCooldownMs);
+                    App.Logger.WriteLine("RoReviewService", "Verify challenge returned " + (int)challengeRes.StatusCode + ", sign in pauses for a minute");
+                    return false;
+                }
                 App.Logger.WriteLine("RoReviewService", "Verify challenge returned " + (int)challengeRes.StatusCode);
                 return false;
             }
