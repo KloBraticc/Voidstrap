@@ -319,6 +319,8 @@ internal static class LiveLanguageRefresher
     private static void WalkDetachedRoots()
     {
         bool on = IsActive;
+        if (!on && !_touched && Voidstrap.Utility.Platform.IsWindows)
+            return;
         string lang = App.Settings?.Prop?.AutoTranslateLanguage ?? "";
         if (on && string.IsNullOrEmpty(lang))
         {
@@ -359,6 +361,8 @@ internal static class LiveLanguageRefresher
     private static void TranslateWindow(Window window)
     {
         bool on = IsActive;
+        if (!on && !_touched && Voidstrap.Utility.Platform.IsWindows)
+            return;
         string lang = App.Settings?.Prop?.AutoTranslateLanguage ?? "";
         if (on && string.IsNullOrEmpty(lang))
         {
