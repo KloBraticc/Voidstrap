@@ -358,6 +358,8 @@ public static partial class LinuxWindowInterop
 			{
 				best = preferred;
 				bestScore = ScoreRuntimeWindow(display, preferred);
+				if (bestScore >= KnownRuntimeScore)
+					return best;
 			}
 			foreach (nint window in EnumerateClientWindows(display))
 			{
@@ -398,6 +400,8 @@ public static partial class LinuxWindowInterop
 			focused != 0 && focused == window);
 		return true;
 	}
+
+	private const long KnownRuntimeScore = 3_000_000_000_000L;
 
 	private static long ScoreRuntimeWindow(nint display, LinuxWindowGeometry geometry)
 	{
