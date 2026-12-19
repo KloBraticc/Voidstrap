@@ -8,6 +8,7 @@
   <ui:UiPage.Resources>
     <Style x:Key="GroupCard" TargetType="Border">
       <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="4" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
@@ -15,6 +16,7 @@
     </Style>
     <Style x:Key="Divider" TargetType="Border">
       <Setter Property="Height" Value="1" />
+      <Setter Property="Margin" Value="10,2" />
       <Setter Property="Background" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
       <Style.Triggers>
         <DataTrigger Binding="{Binding RelativeSource={RelativeSource PreviousData}}" Value="{x:Null}">
