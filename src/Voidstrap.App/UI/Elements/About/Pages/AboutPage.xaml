@@ -111,20 +111,16 @@
       <Setter Property="FontSize" Value="13" />
       <Setter Property="FontWeight" Value="Medium" />
     </Style>
-    <Style x:Key="InfoKey" TargetType="{x:Type TextBlock}">
-      <Setter Property="Margin" Value="0,5,24,5" />
-      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
-    </Style>
-    <Style x:Key="InfoValue" TargetType="{x:Type TextBlock}">
-      <Setter Property="Margin" Value="0,5" />
-      <Setter Property="FontWeight" Value="Medium" />
-      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-    </Style>
-    <Style x:Key="InfoRowLine" TargetType="{x:Type Border}">
-      <Setter Property="Grid.ColumnSpan" Value="2" />
-      <Setter Property="VerticalAlignment" Value="Bottom" />
-      <Setter Property="Height" Value="1" />
-      <Setter Property="Background" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
+    <Style x:Key="ContributorAvatar" TargetType="{x:Type Border}">
+      <Setter Property="Width" Value="44" />
+      <Setter Property="Height" Value="44" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+      <Setter Property="Clip">
+        <Setter.Value>
+          <RectangleGeometry RadiusX="22" RadiusY="22" Rect="0,0,44,44" />
+        </Setter.Value>
+      </Setter>
     </Style>
   </ui:UiPage.Resources>
   <StackPanel Margin="0,0,18,18">
@@ -151,114 +147,131 @@
       </Grid>
     </Border>
 
-    <Grid Margin="0,22,0,0">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="Auto" />
-      </Grid.ColumnDefinitions>
-      <TextBlock VerticalAlignment="Bottom" FontSize="16" FontWeight="SemiBold" Text="{resources:Loc Ui_Misc2_BuildInformation}" />
-      <ui:Button x:Name="CopyBuildButton" Grid.Column="1" Icon="Copy24" Content="{resources:Loc Common_CopyText}" Click="CopyBuild_Click" />
-    </Grid>
-    <Border Style="{StaticResource Card}" Padding="16,6">
-      <Grid>
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <Border Grid.Row="0" Style="{StaticResource InfoRowLine}" />
-        <TextBlock Grid.Row="0" Style="{StaticResource InfoKey}" Text="{resources:Loc Common_Version}" />
-        <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource InfoValue}" Text="{x:Static voidstrap:App.Version}" />
-        <Border Grid.Row="1" Style="{StaticResource InfoRowLine}" />
-        <TextBlock Grid.Row="1" Style="{StaticResource InfoKey}" Text="{resources:Loc Ui_Pages_Updated}" />
-        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource InfoValue}" Text="{Binding BuildTimestamp, Mode=OneTime}" />
-        <Border Grid.Row="2" Style="{StaticResource InfoRowLine}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}" />
-        <TextBlock Grid.Row="2" Style="{StaticResource InfoKey}" Text="{resources:Loc Ui_Misc2_CommitHash}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}" />
-        <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource InfoValue}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}">
-          <Hyperlink Click="Hyperlink_Click" Tag="{Binding BuildCommitHashUrl, Mode=OneTime}"><Run Text="{Binding CommitHash, Mode=OneTime}" /></Hyperlink>
-        </TextBlock>
-        <TextBlock Grid.Row="3" Style="{StaticResource InfoKey}" Text="{resources:Loc Menu_DotNetRuntime_Title}" />
-        <TextBlock x:Name="RuntimeValue" Grid.Row="3" Grid.Column="1" Style="{StaticResource InfoValue}" />
-      </Grid>
-    </Border>
-
     <TextBlock Style="{StaticResource SectionTitle}" Text="{resources:Loc Ui_Misc2_MainContributors}" />
     <TextBlock Style="{StaticResource SectionSubtitle}" Text="{resources:Loc Ui_Misc2_ThePeopleWhoMadeVoidstrapPossible}" />
-    <Border Style="{StaticResource Card}" Padding="8">
-      <UniformGrid Columns="2">
-        <Grid Margin="8">
+    <UniformGrid Margin="-4,6,-4,0" Columns="2">
+      <UniformGrid.Resources>
+        <Style TargetType="{x:Type ui:Card}" BasedOn="{StaticResource {x:Type ui:Card}}">
+          <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+      </UniformGrid.Resources>
+      <ui:Card Margin="4" Padding="12">
+        <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource Avatar}"><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/195697851?v=4" /></Border>
+          <Border Style="{StaticResource ContributorAvatar}">
+            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/195697851?v=4" />
+          </Border>
           <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-            <TextBlock Style="{StaticResource LinkName}" Text="Bratic" />
-            <TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_Misc2_LoveEveryoneWithAPurpose}" />
+            <TextBlock FontSize="15" FontWeight="SemiBold" Text="Bratic" />
+            <TextBlock Margin="0,1,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_LoveEveryoneWithAPurpose}" TextWrapping="Wrap" />
           </StackPanel>
         </Grid>
-        <Grid Margin="8">
+      </ui:Card>
+      <ui:Card Margin="4" Padding="12">
+        <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource Avatar}"><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/216225335?v=4" /></Border>
+          <Border Style="{StaticResource ContributorAvatar}">
+                        <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/216225335?v=4" />
+          </Border>
           <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-            <TextBlock Style="{StaticResource LinkName}" Text="Meddsam" />
-            <TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_Misc2_FroststrapOwner}" />
+            <TextBlock FontSize="15" FontWeight="SemiBold" Text="Meddsam" />
+            <TextBlock Margin="0,1,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_FroststrapOwner}" TextWrapping="Wrap" />
           </StackPanel>
         </Grid>
-        <Grid Margin="8">
+      </ui:Card>
+      <ui:Card Margin="4" Padding="12">
+        <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource Avatar}"><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/193777251?v=4" /></Border>
+          <Border Style="{StaticResource ContributorAvatar}">
+            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/193777251?v=4" />
+          </Border>
           <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-            <TextBlock Style="{StaticResource LinkName}" Text="Midaskira" />
-            <TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_Misc2_RetiredCoOwnerWasLikeA}" />
+            <TextBlock FontSize="15" FontWeight="SemiBold" Text="Midaskira" />
+            <TextBlock Margin="0,1,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_RetiredCoOwnerWasLikeA}" TextWrapping="Wrap" />
           </StackPanel>
         </Grid>
-        <Grid Margin="8">
+      </ui:Card>
+      <ui:Card Margin="4" Padding="12">
+        <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource Avatar}"><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/213444273?v=4" /></Border>
+          <Border Style="{StaticResource ContributorAvatar}">
+            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/213444273?v=4" />
+          </Border>
           <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-            <TextBlock Style="{StaticResource LinkName}" Text="NoRam" />
-            <TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_Misc2_AKindSoulThatHelpedOn}" />
+            <TextBlock FontSize="15" FontWeight="SemiBold" Text="NoRam" />
+            <TextBlock Margin="0,1,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_AKindSoulThatHelpedOn}" TextWrapping="Wrap" />
           </StackPanel>
         </Grid>
-        <Grid Margin="8">
+      </ui:Card>
+      <ui:Card Margin="4" Padding="12">
+        <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource Avatar}"><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/105540464?v=4" /></Border>
+          <Border Style="{StaticResource ContributorAvatar}">
+            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/105540464?v=4" />
+          </Border>
           <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-            <TextBlock Style="{StaticResource LinkName}" Text="Levent" />
-            <TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_Misc2_AKindSoulThatHelpedOn}" />
+            <TextBlock FontSize="15" FontWeight="SemiBold" Text="Levent" />
+            <TextBlock Margin="0,1,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_AKindSoulThatHelpedOn}" TextWrapping="Wrap" />
           </StackPanel>
         </Grid>
-        <Grid Margin="8">
+      </ui:Card>
+      <ui:Card Margin="4" Padding="12">
+        <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
-          <Border Style="{StaticResource Avatar}"><Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/194078013?v=4" /></Border>
+          <Border Style="{StaticResource ContributorAvatar}">
+            <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="https://avatars.githubusercontent.com/u/194078013?v=4" />
+          </Border>
           <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-            <TextBlock Style="{StaticResource LinkName}" Text="7bt" />
-            <TextBlock Style="{StaticResource Muted}" Text="{resources:Loc Ui_Misc2_AKindSoulThatHelpedOn}" />
+            <TextBlock FontSize="15" FontWeight="SemiBold" Text="7bt" />
+            <TextBlock Margin="0,1,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Misc2_AKindSoulThatHelpedOn}" TextWrapping="Wrap" />
           </StackPanel>
         </Grid>
-      </UniformGrid>
-    </Border>
+      </ui:Card>
+    </UniformGrid>
+    <StackPanel>
+      <TextBlock Style="{StaticResource SectionTitle}" Text="{resources:Loc Ui_Misc2_BuildInformation}" />
+      <ui:Card Margin="0,10,0,0" Padding="16,10">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,4,20,4" FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Pages_Updated}" />
+          <TextBlock Grid.Row="0" Grid.Column="1" Margin="0,4,0,4" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding BuildTimestamp, Mode=OneTime}" />
+          <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,4,20,4" FontSize="14" FontWeight="Medium" Text="{resources:Loc Common_Version}" />
+          <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,4,0,4" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{x:Static voidstrap:App.Version}" />
+          <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,4,20,4" FontSize="14" FontWeight="Medium" Text="{resources:Loc Ui_Misc2_CommitHash}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}" />
+          <TextBlock Grid.Row="2" Grid.Column="1" Margin="0,4,0,4" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="{Binding BuildCommitVisibility, Mode=OneTime}">
+            <Hyperlink Click="Hyperlink_Click" Tag="{Binding BuildCommitHashUrl, Mode=OneTime}" Foreground="{DynamicResource TextFillColorTertiaryBrush}">
+              <TextBlock Text="{Binding CommitHash, Mode=OneTime}" />
+            </Hyperlink>
+          </TextBlock>
+        </Grid>
+      </ui:Card>
+    </StackPanel>
 
     <TextBlock Style="{StaticResource SectionTitle}" Text="{resources:Loc Menu_About_Contributors}" />
     <TextBlock Style="{StaticResource SectionSubtitle}" Text="{resources:Loc Menu_About_Contributors_Description}" />

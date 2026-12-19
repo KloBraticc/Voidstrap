@@ -59,9 +59,25 @@ public partial class TranslatorsPage : UiPage
     {
         string text = query?.Trim() ?? string.Empty;
         List<TranslatorGroup> visible = text.Length == 0 ? [.. Groups] : [.. Groups.Select(group => Match(group, text)).OfType<TranslatorGroup>()];
-        GroupList.ItemsSource = visible;
+        ItemsControl[] columns = [Column0, Column1, Column2, Column3];
+        List<TranslatorGroup>[] buckets = [[], [], [], []];
+        double total = visible.Sum(Weight);
+        double target = total / columns.Length;
+        double filled = 0;
+        int index = 0;
+        foreach (TranslatorGroup group in visible)
+        {
+            if (index < columns.Length - 1 && buckets[index].Count > 0 && filled + Weight(group) / 2 > target * (index + 1))
+                index++;
+            buckets[index].Add(group);
+            filled += Weight(group);
+        }
+        for (int i = 0; i < columns.Length; i++)
+            columns[i].ItemsSource = buckets[i];
         EmptyText.Visibility = visible.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
+
+    private static double Weight(TranslatorGroup group) => group.Count + 2.5;
 
     private static TranslatorGroup? Match(TranslatorGroup group, string text)
     {

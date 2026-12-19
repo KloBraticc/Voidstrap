@@ -31,6 +31,24 @@
       <Setter Property="FontSize" Value="16" />
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
+    <Style x:Key="AboutNavigation" TargetType="{x:Type ui:NavigationFluent}" BasedOn="{StaticResource {x:Type ui:NavigationFluent}}">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type ui:NavigationFluent}">
+            <Grid Width="188">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <ItemsControl Grid.Row="0" Focusable="False" ItemsSource="{TemplateBinding Items}" KeyboardNavigation.DirectionalNavigation="Contained" />
+              <Border Grid.Row="1" Padding="0,6,0,0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+                <ItemsControl Focusable="False" ItemsSource="{TemplateBinding Footer}" KeyboardNavigation.DirectionalNavigation="Contained" />
+              </Border>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
   </base:WpfUiWindow.Resources>
   <Grid>
     <Grid.RowDefinitions>
@@ -38,24 +56,22 @@
       <RowDefinition Height="*" />
     </Grid.RowDefinitions>
     <ui:TitleBar x:Name="RootTitleBar" Grid.Row="0" Padding="8" Title="{resources:Loc About_Title}" Icon="pack://application:,,,/Voidstrap.png" ForceShutdown="False" MinimizeToTray="False" UseSnapLayout="True" />
-    <Grid Grid.Row="1" Margin="12,8,0,0">
+    <Grid Grid.Row="1" Margin="8,4,0,0">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
-      <ui:NavigationStore x:Name="RootNavigation" Grid.Column="0" Margin="0,0,12,12" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0">
-        <ui:NavigationStore.Items>
-          <ui:NavigationItem Margin="0,0,0,8" Content="{resources:Loc Menu_About_Title}" Icon="Info24" PageTag="about" PageType="{x:Type pages:AboutPage}" />
-          <ui:NavigationItem Margin="0,0,0,8" Content="{resources:Loc Ui_Misc3_Supporters}" Icon="Heart24" PageTag="supporters" PageType="{x:Type pages:SupportersPage}" />
-          <ui:NavigationItem Margin="0,0,0,8" Icon="Translate24" PageTag="translators" PageType="{x:Type pages:TranslatorsPage}">
-            <TextBlock x:Name="TranslatorsText" FontSize="10" Text="{resources:Loc About_Translators_Title}" />
-          </ui:NavigationItem>
-          <ui:NavigationItem Margin="0,0,0,8" Content="{resources:Loc About_Licenses_Title}" Icon="Code24" PageTag="licenses" PageType="{x:Type pages:LicensesPage}" />
-        </ui:NavigationStore.Items>
-        <ui:NavigationStore.Footer>
+      <ui:NavigationFluent x:Name="RootNavigation" Grid.Column="0" Margin="0,0,12,12" Style="{StaticResource AboutNavigation}" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0" Navigated="RootNavigation_Navigated">
+        <ui:NavigationFluent.Items>
+          <ui:NavigationItem Content="{resources:Loc Menu_About_Title}" Icon="Info24" PageTag="about" PageType="{x:Type pages:AboutPage}" />
+          <ui:NavigationItem Content="{resources:Loc Ui_Misc3_Supporters}" Icon="Heart24" PageTag="supporters" PageType="{x:Type pages:SupportersPage}" />
+          <ui:NavigationItem Content="{resources:Loc About_Translators_Title}" Icon="Translate24" PageTag="translators" PageType="{x:Type pages:TranslatorsPage}" />
+          <ui:NavigationItem Content="{resources:Loc About_Licenses_Title}" Icon="Code24" PageTag="licenses" PageType="{x:Type pages:LicensesPage}" />
+        </ui:NavigationFluent.Items>
+        <ui:NavigationFluent.Footer>
           <ui:NavigationItem x:Name="LinksNavItem" Margin="0" Content="{resources:Loc Common_Help}" Icon="Link24" PageTag="aboutlinks" Click="LinksNavItem_Click" />
-        </ui:NavigationStore.Footer>
-      </ui:NavigationStore>
+        </ui:NavigationFluent.Footer>
+      </ui:NavigationFluent>
       <vscontrols:AnimatedPopup x:Name="LinksPopup" PlacementTarget="{Binding ElementName=LinksNavItem}" Placement="Right" LightDismiss="True" AllowsTransparency="True" HorizontalOffset="8">
         <Border Margin="12" MinWidth="230" Padding="4" Background="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8">
           <StackPanel>
@@ -74,7 +90,26 @@
           </StackPanel>
         </Border>
       </vscontrols:AnimatedPopup>
-      <Frame x:Name="RootFrame" Grid.Column="1" BorderThickness="0" NavigationUIVisibility="Hidden" />
+      <Grid Grid.Column="1">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,10" Orientation="Horizontal">
+          <ui:SymbolIcon x:Name="PageIcon" Margin="2,0,8,0" VerticalAlignment="Center" FontSize="20" Symbol="Info24" />
+          <ui:DropDownTitleButton x:Name="PageTitleButton" IsFlat="True" Padding="2" FontSize="17" FontWeight="SemiBold" ChevronSize="14" ChevronThickness="2.5">
+            <ui:DropDownTitleButton.DropDownMenu>
+              <ContextMenu x:Name="PageMenu">
+                <MenuItem Header="{resources:Loc Menu_About_Title}" Tag="0" Click="PageMenu_Click"><MenuItem.Icon><ui:SymbolIcon Symbol="Info24" /></MenuItem.Icon></MenuItem>
+                <MenuItem Header="{resources:Loc Ui_Misc3_Supporters}" Tag="1" Click="PageMenu_Click"><MenuItem.Icon><ui:SymbolIcon Symbol="Heart24" /></MenuItem.Icon></MenuItem>
+                <MenuItem Header="{resources:Loc About_Translators_Title}" Tag="2" Click="PageMenu_Click"><MenuItem.Icon><ui:SymbolIcon Symbol="Translate24" /></MenuItem.Icon></MenuItem>
+                <MenuItem Header="{resources:Loc About_Licenses_Title}" Tag="3" Click="PageMenu_Click"><MenuItem.Icon><ui:SymbolIcon Symbol="Code24" /></MenuItem.Icon></MenuItem>
+              </ContextMenu>
+            </ui:DropDownTitleButton.DropDownMenu>
+          </ui:DropDownTitleButton>
+        </StackPanel>
+        <Frame x:Name="RootFrame" Grid.Row="1" BorderThickness="0" NavigationUIVisibility="Hidden" />
+      </Grid>
     </Grid>
   </Grid>
 </base:WpfUiWindow>

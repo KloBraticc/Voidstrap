@@ -1,5 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
+using Wpf.Ui.Common;
 using Voidstrap.UI.Elements.Base;
 using Wpf.Ui.Controls.Interfaces;
 using Wpf.Ui.Mvvm.Contracts;
@@ -14,8 +16,6 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         InitializeComponent();
         NavigationSoundSuppressor.Attach(RootFrame);
         App.Logger.WriteLine(LOG_IDENT, "Initializing about window");
-        if (Locale.CurrentCulture.Name.StartsWith("tr", StringComparison.Ordinal))
-            TranslatorsText.FontSize = 9.0;
     }
 
     protected override void OnClosed(EventArgs e)
@@ -36,6 +36,21 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     public void ShowWindow() => Show();
 
     public void CloseWindow() => Close();
+
+    private void RootNavigation_Navigated(INavigation sender, RoutedNavigationEventArgs e)
+    {
+        if (e.CurrentPage is not Wpf.Ui.Controls.NavigationItem item)
+            return;
+        PageIcon.Symbol = item.Icon;
+        PageTitleButton.SetBinding(Wpf.Ui.Controls.DropDownTitleButton.TextProperty, new Binding(nameof(item.Content)) { Source = item, Mode = BindingMode.OneWay });
+    }
+
+    private void PageMenu_Click(object sender, RoutedEventArgs e)
+    {
+        PageTitleButton.IsDropDownOpen = false;
+        if (sender is FrameworkElement { Tag: string tag } && int.TryParse(tag, out int index) && index < RootNavigation.Items.Count && RootNavigation.Items[index] is Wpf.Ui.Controls.NavigationItem item && item.PageType is not null)
+            RootNavigation.Navigate(item.PageType);
+    }
 
     private void LinksNavItem_Click(object sender, RoutedEventArgs e)
     {

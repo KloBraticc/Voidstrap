@@ -6,6 +6,29 @@
             xmlns:resources="clr-namespace:Voidstrap.Resources"
             Title="TranslatorsPage"
             Scrollable="True">
+  <ui:UiPage.Resources>
+    <DataTemplate x:Key="GroupTemplate">
+      <StackPanel Margin="0,0,12,18">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock VerticalAlignment="Center" FontSize="16" FontWeight="Medium" Text="{Binding Language}" TextTrimming="CharacterEllipsis">
+            <TextBlock.Foreground>
+              <SolidColorBrush Color="{DynamicResource SystemAccentColorSecondary}" />
+            </TextBlock.Foreground>
+          </TextBlock>
+          <Border Margin="8,0,0,0" Padding="7,0" VerticalAlignment="Center" CornerRadius="9" Background="{DynamicResource ControlFillColorSecondaryBrush}">
+            <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Count}" />
+          </Border>
+        </StackPanel>
+        <ItemsControl Margin="0,4,0,0" ItemsSource="{Binding Names}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Margin="0,1" Text="{Binding}" TextTrimming="CharacterEllipsis" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </DataTemplate>
+  </ui:UiPage.Resources>
   <StackPanel Margin="0,0,14,14">
     <TextBlock FontSize="24" FontWeight="Medium" Text="{resources:Loc About_Translators_Title}" />
     <controls:MarkdownTextBlock Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" MarkdownText="{resources:Loc About_Translators_Description}" />
@@ -14,36 +37,17 @@
 
     <TextBlock x:Name="EmptyText" Margin="0,12,0,0" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Main_NoResults}" Visibility="Collapsed" />
 
-    <ItemsControl x:Name="GroupList">
-      <ItemsControl.ItemTemplate>
-        <DataTemplate>
-          <Border Margin="0,0,0,8" Padding="14,12" CornerRadius="8" BorderThickness="1" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" SnapsToDevicePixels="True">
-            <StackPanel>
-              <DockPanel>
-                <Border DockPanel.Dock="Right" Padding="8,1" VerticalAlignment="Center" CornerRadius="10" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                  <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Count}" />
-                </Border>
-                <TextBlock VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Text="{Binding Language}" TextTrimming="CharacterEllipsis" />
-              </DockPanel>
-              <Border Height="1" Margin="0,10,0,8" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
-              <ItemsControl ItemsSource="{Binding Names}">
-                <ItemsControl.ItemsPanel>
-                  <ItemsPanelTemplate>
-                    <WrapPanel />
-                  </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate>
-                    <Border Margin="0,2,6,4" Padding="8,3" CornerRadius="6" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                      <TextBlock FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding}" />
-                    </Border>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
-            </StackPanel>
-          </Border>
-        </DataTemplate>
-      </ItemsControl.ItemTemplate>
-    </ItemsControl>
+    <Grid x:Name="Columns">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <ItemsControl x:Name="Column0" Grid.Column="0" ItemTemplate="{StaticResource GroupTemplate}" />
+      <ItemsControl x:Name="Column1" Grid.Column="1" ItemTemplate="{StaticResource GroupTemplate}" />
+      <ItemsControl x:Name="Column2" Grid.Column="2" ItemTemplate="{StaticResource GroupTemplate}" />
+      <ItemsControl x:Name="Column3" Grid.Column="3" ItemTemplate="{StaticResource GroupTemplate}" />
+    </Grid>
   </StackPanel>
 </ui:UiPage>
