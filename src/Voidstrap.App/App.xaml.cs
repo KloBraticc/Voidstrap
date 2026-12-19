@@ -98,6 +98,11 @@ public partial class App : Application
     public const string ProjectFallbackIssuesLink = ProjectFallbackRepository + "/issues";
 
     public const string RobloxPlayerAppName = "RobloxPlayerBeta";
+#if SELF_CONTAINED
+    public const string WindowsReleaseAssetName = "Voidstrap-SelfContained.exe";
+#else
+    public const string WindowsReleaseAssetName = "Voidstrap.exe";
+#endif
 
     internal const string ClassicVisualCppDownloadUrl =
         "https://download.microsoft.com/download/8/b/4/8b42259f-5d70-43f4-ac2e-4b208fd8d66a/vcredist_x86.EXE";

@@ -113,7 +113,7 @@ jobs:
             '',
             'This PR adds Voidstrap ' + $version + ', a fast and customizable bootstrapper for Roblox on Windows.',
             '',
-            'Voidstrap installs per user. Both silent modes use the quiet switch. WinGet installs the required .NET Desktop Runtime 10 dependency, which may require elevation.',
+            'Voidstrap installs per user. Both silent modes use the quiet switch. The installer is self contained and needs no separate .NET runtime.',
             '',
             '## Checks',
             '',

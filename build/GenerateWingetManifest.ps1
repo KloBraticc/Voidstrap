@@ -19,7 +19,7 @@ $identifier = 'KloBraticc.Voidstrap'
 $packageFolder = Join-Path $OutputDirectory ("KloBraticc\Voidstrap\" + $Version)
 [System.IO.Directory]::CreateDirectory($packageFolder) | Out-Null
 
-$assetName = 'Voidstrap.exe'
+$assetName = 'Voidstrap-SelfContained.exe'
 $tag = 'v' + $Version
 $installerUrl = "https://github.com/$Repository/releases/download/$tag/$assetName"
 $releaseUrl = "https://github.com/$Repository/releases/tag/$tag"
@@ -52,10 +52,6 @@ $installerManifest = @"
 # yaml-language-server: `$schema=https://aka.ms/winget-manifest.installer.$ManifestVersion.schema.json
 PackageIdentifier: $identifier
 PackageVersion: $Version
-Dependencies:
-  PackageDependencies:
-    - PackageIdentifier: Microsoft.DotNet.DesktopRuntime.10
-      MinimumVersion: 10.0.0
 Installers:
   - Architecture: x64
     InstallerType: exe
@@ -104,7 +100,6 @@ Tags:
   - fastflags
   - game-launcher
 ReleaseNotesUrl: $releaseUrl
-InstallationNotes: Requires .NET Desktop Runtime 10. WinGet installs this dependency automatically.
 ManifestType: defaultLocale
 ManifestVersion: $ManifestVersion
 "@

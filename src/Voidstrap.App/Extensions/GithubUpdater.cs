@@ -239,7 +239,7 @@ public static class GithubUpdater
     private static GithubReleaseAsset? FindWindowsAsset(Voidstrap.Models.APIs.GitHub.GithubRelease release)
     {
         return release.Assets?.FirstOrDefault(asset =>
-            asset != null && string.Equals(asset.Name, "Voidstrap.exe", StringComparison.OrdinalIgnoreCase) && IsInstallableAsset(asset)
+            asset != null && string.Equals(asset.Name, App.WindowsReleaseAssetName, StringComparison.OrdinalIgnoreCase) && IsInstallableAsset(asset)
         );
     }
 

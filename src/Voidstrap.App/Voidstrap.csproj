@@ -80,6 +80,10 @@
 		<CsWinRTWindowsMetadata>10.0.26100.0</CsWinRTWindowsMetadata>
 		<WindowsProjectionMetadataVersion>10.0.26100.57</WindowsProjectionMetadataVersion>
 	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(SelfContained)' == 'true'">
+		<DefineConstants>$(DefineConstants);SELF_CONTAINED</DefineConstants>
+	</PropertyGroup>
 	<ItemGroup>
 		<RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
 	</ItemGroup>
