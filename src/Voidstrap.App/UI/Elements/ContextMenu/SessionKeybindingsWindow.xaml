@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         xmlns:resources="clr-namespace:Voidstrap.Resources"
-        Title="{resources:Loc Ui.Keybindings.Title}" Width="920" Height="620" MinWidth="760" MinHeight="420"
+        Title="{resources:Loc Ui_Keybindings_Title}" Width="920" Height="620" MinWidth="760" MinHeight="420"
         WindowStyle="None" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
         ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False" Topmost="True"
         WindowStartupLocation="Manual" FontFamily="Segoe UI">
@@ -65,7 +65,7 @@
           <TextBox x:Name="SearchBox" Grid.Column="1" BorderThickness="0" Background="Transparent"
                    VerticalContentAlignment="Center" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                    TextChanged="SearchBox_TextChanged" />
-          <TextBlock x:Name="SearchPlaceholder" Grid.Column="1" Text="{resources:Loc Ui.Keybindings.Search}" Margin="3,0,0,0"
+          <TextBlock x:Name="SearchPlaceholder" Grid.Column="1" Text="{resources:Loc Ui_Keybindings_Search}" Margin="3,0,0,0"
                      VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                      IsHitTestVisible="False" />
         </Grid>
@@ -93,10 +93,10 @@
         </Grid.ColumnDefinitions>
         <Button Grid.Column="0" HorizontalContentAlignment="Left" Padding="12,0" BorderThickness="0"
                 Background="Transparent" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                Content="{resources:Loc Ui.Keybindings.Command}" Click="Sort_Click" />
-        <TextBlock Grid.Column="1" Text="{resources:Loc Ui.Keybindings.Keybinding}" Padding="12,0" VerticalAlignment="Center"
+                Content="{resources:Loc Ui_Keybindings_Command}" Click="Sort_Click" />
+        <TextBlock Grid.Column="1" Text="{resources:Loc Ui_Keybindings_Keybinding}" Padding="12,0" VerticalAlignment="Center"
                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        <TextBlock Grid.Column="2" Text="{resources:Loc Ui.Keybindings.Source}" Padding="12,0" VerticalAlignment="Center"
+        <TextBlock Grid.Column="2" Text="{resources:Loc Ui_Keybindings_Source}" Padding="12,0" VerticalAlignment="Center"
                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
         <TextBlock Grid.Column="3" Text="" />
       </Grid>
@@ -154,7 +154,7 @@
                           </DataTemplate>
                         </ItemsControl.ItemTemplate>
                       </ItemsControl>
-                      <TextBlock Text="{resources:Loc Ui.Keybindings.None}" VerticalAlignment="Center"
+                      <TextBlock Text="{resources:Loc Ui_Keybindings_None}" VerticalAlignment="Center"
                                  Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                  Visibility="{Binding EmptyBindingVisibility}" />
                     </Grid>
@@ -164,26 +164,26 @@
                   <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,8,0">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
                                 Visibility="{Binding NotConfigurableVisibility}"
-                                ToolTip="{resources:Loc Ui.Keybindings.NotConfigurableHint}"
+                                ToolTip="{resources:Loc Ui_Keybindings_NotConfigurableHint}"
                                 Margin="0,0,4,0">
                       <ui:SymbolIcon Symbol="LockClosed16" FontSize="13"
                                      Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                      <TextBlock Text="{resources:Loc Ui.Keybindings.NotConfigurable}" Margin="5,0,0,0" FontSize="11"
+                      <TextBlock Text="{resources:Loc Ui_Keybindings_NotConfigurable}" Margin="5,0,0,0" FontSize="11"
                                  Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
                     </StackPanel>
-                    <Button Style="{StaticResource ActionButton}" ToolTip="{resources:Loc Ui.Keybindings.Edit}" Tag="{Binding}" Click="Edit_Click"
+                    <Button Style="{StaticResource ActionButton}" ToolTip="{resources:Loc Ui_Keybindings_Edit}" Tag="{Binding}" Click="Edit_Click"
                                Visibility="{Binding EditVisibility}">
                       <ui:SymbolIcon Symbol="Rename24" FontSize="16" />
                     </Button>
-                    <Button Style="{StaticResource ActionButton}" ToolTip="{resources:Loc Ui.Keybindings.Add}" Tag="{Binding}" Click="Add_Click"
+                    <Button Style="{StaticResource ActionButton}" ToolTip="{resources:Loc Ui_Keybindings_Add}" Tag="{Binding}" Click="Add_Click"
                                Visibility="{Binding AddVisibility}">
                       <ui:SymbolIcon Symbol="Add24" FontSize="16" />
                     </Button>
-                    <Button Style="{StaticResource ActionButton}" ToolTip="{resources:Loc Ui.Keybindings.Reset}" Tag="{Binding}" Click="Reset_Click"
+                    <Button Style="{StaticResource ActionButton}" ToolTip="{resources:Loc Ui_Keybindings_Reset}" Tag="{Binding}" Click="Reset_Click"
                                IsEnabled="{Binding CanReset}" Visibility="{Binding ResetVisibility}">
                       <ui:SymbolIcon Symbol="ArrowReset24" FontSize="16" />
                     </Button>
-                    <Button Style="{StaticResource ActionButton}" ToolTip="{resources:Loc Ui.Keybindings.Delete}" Tag="{Binding}" Click="Delete_Click"
+                    <Button Style="{StaticResource ActionButton}" ToolTip="{resources:Loc Ui_Keybindings_Delete}" Tag="{Binding}" Click="Delete_Click"
                                Visibility="{Binding DeleteVisibility}">
                       <ui:SymbolIcon Symbol="Delete24" FontSize="16" />
                     </Button>
@@ -199,7 +199,7 @@
             BorderThickness="0" Background="Transparent" Foreground="#FFFF7777" Click="ResetAll_Click">
       <StackPanel Orientation="Horizontal">
         <TextBlock Text="&#xE72C;" Style="{StaticResource Glyph}" Margin="0,0,8,0" />
-        <TextBlock Text="{resources:Loc Ui.Keybindings.ResetAll}" FontWeight="SemiBold" />
+        <TextBlock Text="{resources:Loc Ui_Keybindings_ResetAll}" FontWeight="SemiBold" />
       </StackPanel>
     </Button>
   </Grid>
