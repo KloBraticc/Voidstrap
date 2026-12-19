@@ -1,8 +1,8 @@
 {
   "sdk": {
-    "version": "11.0.100",
+    "version": "11.0.100-rc.1",
     "rollForward": "latestFeature",
-    "allowPrerelease": false
+    "allowPrerelease": true
   },
   "msbuild-sdks": {
     "LibreWPF.Sdk": "0.1.0-preview.42"

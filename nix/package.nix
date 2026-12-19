@@ -6,6 +6,7 @@
   fetchFromGitHub,
   rustPlatform,
   autoPatchelfHook,
+  jq,
   nix-update-script,
   alsa-lib,
   dbus,
@@ -89,10 +90,19 @@ buildDotnetModule (finalAttrs: {
 
   executables = [ "Voidstrap" ];
 
-  nativeBuildInputs = [ autoPatchelfHook ];
+  nativeBuildInputs = [
+    autoPatchelfHook
+    jq
+  ];
   buildInputs = [ (lib.getLib stdenv.cc.cc) ] ++ runtimeLibraries;
   runtimeDeps = runtimeLibraries;
   autoPatchelfIgnoreMissingDeps = [ "*" ];
+
+  postPatch = ''
+    jq '.sdk.version = "${finalAttrs.dotnet-sdk.version}" | .sdk.rollForward = "latestFeature" | .sdk.allowPrerelease = true' \
+      global.json > global.json.nix
+    mv global.json.nix global.json
+  '';
 
   preConfigure = ''
     dotnetFlags+=("-p:VoidstrapLinuxPackagingRoot=$PWD/.nix-artifacts/")
