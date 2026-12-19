@@ -173,6 +173,8 @@ internal static partial class SearchCatalog
         if (match.Success)
         {
             string name = match.Groups[1].Value;
+            if (Voidstrap.Utility.Platform.IsWindows && Strings.ResourceManager.GetString(name.Replace('_', '.'), Strings.Culture) is string direct)
+                return direct;
             return typeof(Strings)
                     .GetProperty(name, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
                     ?.GetValue(null) as string
