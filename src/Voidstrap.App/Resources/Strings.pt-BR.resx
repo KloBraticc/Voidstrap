@@ -3467,7 +3467,7 @@ Digite exatamente a frase mostrada abaixo para aceitar essas restrições e cont
     <value>Reduzir recursos quando o Roblox estiver fora de foco</value>
   </data>
   <data name="Ui.Bootstrapper.VoidstrapMatchmaker" xml:space="preserve">
-    <value>Casamenteiro Voidstrap</value>
+    <value>Voidstrap Matchmaker</value>
   </data>
   <data name="Ui.Bootstrapper.Enable" xml:space="preserve">
     <value>Ativar</value>
@@ -4706,7 +4706,7 @@ Digite exatamente a frase mostrada abaixo para aceitar essas restrições e cont
     <value>O backend gráfico que o Wine usa para o Studio. DXVK serve para a maioria dos sistemas.</value>
   </data>
   <data name="Ui.Misc.FeralGameMode" xml:space="preserve">
-    <value>Modo de jogo feroz</value>
+    <value>Feral GameMode</value>
   </data>
   <data name="Ui.Misc.AsksGameModeToTuneTheSystem" xml:space="preserve">
     <value>Pede ao GameMode para ajustar o sistema enquanto o Studio roda.</value>
@@ -9461,7 +9461,7 @@ Instalar o SteamVR agora?</value>
     <value>Limite de RAM rígido para Roblox. Desligado significa que não há limite.</value>
   </data>
   <data name="Menu.Mocktail.GameMode.Title" xml:space="preserve">
-    <value>Modo de jogo feroz</value>
+    <value>Feral GameMode</value>
   </data>
   <data name="Menu.Mocktail.GameMode.Description" xml:space="preserve">
     <value>Peça ao GameMode para aumentar o desempenho enquanto o Roblox é executado.</value>
@@ -9560,7 +9560,7 @@ Instalar o SteamVR agora?</value>
     <value>Integrações</value>
   </data>
   <data name="Menu.Mocktail.Fleasion.Title" xml:space="preserve">
-    <value>Suporte de Fleasão</value>
+    <value>Suporte de Fleasion</value>
   </data>
   <data name="Menu.Mocktail.Fleasion.Description" xml:space="preserve">
     <value>Confie na autoridade certificadora do Fleasion para que ele possa modificar os ativos do Roblox.</value>
