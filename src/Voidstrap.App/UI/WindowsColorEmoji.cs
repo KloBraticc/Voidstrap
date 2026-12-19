@@ -161,13 +161,7 @@ internal static partial class WindowsColorEmoji
             return;
         string text = block.Text;
         tracker.Snapshot = text;
-        if (!MayContainEmoji(text) || !EnsureFont())
-        {
-            Clear(block, tracker);
-            return;
-        }
-        List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> found = FindEmoji(block);
-        if (found.Count == 0)
+        if (!MayContainEmoji(text) || !EnsureFont() || !HasEmoji(block, text))
         {
             Clear(block, tracker);
             return;
@@ -179,7 +173,7 @@ internal static partial class WindowsColorEmoji
             tracker.Snapshot = null;
             return;
         }
-        found = Hide(block, tracker);
+        List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> found = Hide(block, tracker);
         if (found.Count == 0)
         {
             Clear(block, tracker);
@@ -321,6 +315,16 @@ internal static partial class WindowsColorEmoji
                 return true;
         }
         return false;
+    }
+
+    private static bool HasEmoji(TextBlock block, string text)
+    {
+        foreach (object child in LogicalTreeHelper.GetChildren(block))
+        {
+            if (child is TextElement)
+                return FindEmoji(block).Count > 0;
+        }
+        return Scan(text).Any();
     }
 
     private static List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> FindEmoji(TextBlock block)
