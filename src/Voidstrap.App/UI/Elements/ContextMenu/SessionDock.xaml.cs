@@ -1357,6 +1357,69 @@ public partial class SessionDock : Window
         Open(activatePanels: false, restorePopout: popout);
     }
 
+    private readonly Dictionary<FrameworkElement, string> _actionTooltipText = [];
+
+    private void RefreshActionTooltips()
+    {
+        foreach (FrameworkElement element in ActionButtons.Children.OfType<FrameworkElement>()
+                     .Concat(TrailingButtons.Children.OfType<FrameworkElement>()))
+        {
+            if (element.Tag is not string action)
+                continue;
+            if (!_actionTooltipText.TryGetValue(element, out string? baseText))
+            {
+                baseText = element.ToolTip as string;
+                if (baseText == null)
+                    continue;
+                _actionTooltipText[element] = baseText;
+            }
+
+            string? shortcut = null;
+            if (action == "close")
+            {
+                shortcut = Voidstrap.UI.Elements.ContextMenu.MenuContainer.ShortcutText;
+            }
+            else if (App.Settings.Prop.SessionKeybindings is { } bindings)
+            {
+                string? command = action switch
+                {
+                    "chat" => "Chat with friends",
+                    "browser" => "Server browser",
+                    "games" => "Games",
+                    "history" => "Game history",
+                    "music" => "Music",
+                    "details" => "Server details",
+                    "reviews" => "Community reviews",
+                    "web" => "Browser",
+                    "invite" => "Copy invite",
+                    "quick:location" => "Server location",
+                    "quick:clock" => "Clock",
+                    "quick:crosshair" => "Crosshair",
+                    "quick:keystrokes" => "Keystrokes",
+                    "quick:music" => "Music island",
+                    _ => null,
+                };
+                if (command != null && bindings.TryGetValue(command, out OverlayShortcut? catalogShortcut) && catalogShortcut.IsSet)
+                    shortcut = catalogShortcut.Describe();
+            }
+
+            if (action == "clips" && App.Settings.Prop.ClipperEnabled)
+            {
+                OverlayShortcut? clipper = App.Settings.Prop.ClipperShortcut;
+                if (clipper?.IsSet == true)
+                    shortcut = clipper.Describe();
+            }
+            else if (action == "quick:crosshair" && App.Settings.Prop.CrosshairShortcutEnabled)
+            {
+                OverlayShortcut? crosshair = App.Settings.Prop.CrosshairShortcut;
+                if (crosshair?.IsSet == true)
+                    shortcut = crosshair.Describe();
+            }
+
+            element.ToolTip = shortcut == null ? baseText : baseText + ", " + shortcut;
+        }
+    }
+
     private void Toggle()
     {
         if (_closed || !App.Settings.Prop.SessionDockEnabled)
@@ -1379,8 +1442,7 @@ public partial class SessionDock : Window
         _resumeOnFocus = false;
         _resumePopout = false;
         _focusLoss?.Stop();
-        string shortcut = Voidstrap.UI.Elements.ContextMenu.MenuContainer.ShortcutText;
-        CloseButton.ToolTip = shortcut.Length > 0 ? "Close, " + shortcut : "Close";
+        RefreshActionTooltips();
         RobloxWindowTracker.Refresh();
         bool fresh = !IsVisible;
         DetachDockTransition();
