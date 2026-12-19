@@ -1858,14 +1858,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private bool CanRestoreNavigationHistoryEntry(NavigationHistoryEntry entry)
     {
-        if (IsSameAsCurrent(entry))
-            return false;
         return (entry.Content.TryGetTarget(out object? target) && !IsDiscardedPage(target)) || GetSidebarPageNames().ContainsKey(entry.PageType);
     }
 
     private bool RestoreNavigationHistoryEntry(NavigationHistoryEntry entry, List<NavigationHistoryEntry> oppositeHistory)
     {
-        if (!CanRestoreNavigationHistoryEntry(entry))
+        if (IsSameAsCurrent(entry) || !CanRestoreNavigationHistoryEntry(entry))
             return false;
         object? current = _navHistoryCurrent;
         bool hasTarget = entry.Content.TryGetTarget(out object? target) && !IsDiscardedPage(target);
