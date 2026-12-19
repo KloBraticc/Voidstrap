@@ -228,6 +228,12 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
         if (!await TrySaveSettingsAsync(false))
             return;
         RequestSaveLaunchNoticeEvent?.Invoke(this, EventArgs.Empty);
+        if (!IsSteamVrSelection(SelectedLaunchClient))
+        {
+            LaunchMode mode = SelectedLaunchModeIndex == 1 ? LaunchMode.Studio : LaunchMode.Player;
+            await Voidstrap.Utility.LaunchTargetUpdates.UpdateFlatpakIfNeededAsync(mode);
+            Voidstrap.Utility.LaunchTargetUpdates.Clear(mode);
+        }
         LaunchSelectedTarget();
     }
 

@@ -361,6 +361,24 @@ public static partial class LinuxRosemary
 	public static bool IsApplicationInstalled(RosemaryApplication application) =>
 		IsApplicationBundle(ApplicationPath(application), application);
 
+	public static async Task<bool> HasUpdateAsync(RosemaryApplication application, string? channel, CancellationToken cancellationToken = default)
+	{
+		if (!IsApplicationInstalled(application))
+			return false;
+		if (!HostSystem.IsFreeBSD && FindInstalledRuntime().Version is string runtimeVersion)
+		{
+			RuntimeRelease runtime = await GetLatestReleaseAsync(cancellationToken).ConfigureAwait(false);
+			if (!string.Equals(runtimeVersion, runtime.Version, StringComparison.Ordinal))
+				return true;
+		}
+		(string version, string upload, _) = await GetLatestRobloxAsync(
+			application == RosemaryApplication.Player ? "MacPlayer" : "MacStudio",
+			channel,
+			cancellationToken
+		).ConfigureAwait(false);
+		return !string.Equals(ReadRobloxStamp(ApplicationPath(application)), version + "|" + upload, StringComparison.Ordinal);
+	}
+
 	public static string? InstalledRobloxVersion(RosemaryApplication application) =>
 		ReadRobloxStamp(ApplicationPath(application))?.Split('|')[0];
 

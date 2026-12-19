@@ -778,6 +778,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         InitializeViewModel();
         InitializeWindowState();
         UpdateButtonContent();
+        Voidstrap.Utility.LaunchTargetUpdates.Changed += OnLaunchTargetUpdatesChanged;
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(RefreshLaunchTargetUpdates));
         RefreshManageModsStatus();
         InitializeDiscordRPC();
         _backgroundSettings = AppearanceViewModel.LoadSettings();
@@ -5241,6 +5243,19 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void MainWindow_ActivatedRpc(object? sender, EventArgs e)
     {
         UpdateDiscordPresence();
+        RefreshLaunchTargetUpdates();
+    }
+
+    private void RefreshLaunchTargetUpdates()
+    {
+        if (!_isClosed)
+            _ = Voidstrap.Utility.LaunchTargetUpdates.RefreshAsync();
+    }
+
+    private void OnLaunchTargetUpdatesChanged()
+    {
+        if (!_isClosed)
+            Dispatcher.BeginInvoke(new Action(UpdateButtonContent));
     }
 
     private void MainWindow_ClosedRpc(object? sender, EventArgs e)
@@ -5252,6 +5267,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             new System.Windows.Controls.SelectionChangedEventHandler(OnRpcTabSelectionChanged)
         );
         Closed -= MainWindow_ClosedRpc;
+        Voidstrap.Utility.LaunchTargetUpdates.Changed -= OnLaunchTargetUpdatesChanged;
         Voidstrap.Utility.SavedAccounts.Changed -= OnSavedAccountsChanged;
         _settingsIconMotion?.Dispose();
         StopTitlePillTimer();
@@ -7197,6 +7213,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             content = (
                 studio ? (installed ? Strings.Menu_SaveAndLaunchStudio : Strings.Menu_InstallStudio) : (installed ? Strings.Menu_SaveAndLaunch : Strings.Common_Navigation_Install)
             );
+        }
+        if (installed && Voidstrap.Utility.LaunchTargetUpdates.IsAvailable(studio ? Voidstrap.Enums.LaunchMode.Studio : Voidstrap.Enums.LaunchMode.Player))
+        {
+            content = Strings.Ui_Pages_Update;
         }
         if (!object.Equals(LaunchActionText.Text, content))
         {
