@@ -8825,7 +8825,7 @@ Install SteamVR now?</value>
   <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve"><value>Toggle crosshair visibility</value></data>
   <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve"><value>Toggle keystroke overlay</value></data>
   <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve"><value>Toggle Music Island visibility</value></data>
-  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve"><value>Toggle clipper</value></data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve"><value>Start or stop recording, or save the replay buffer</value></data>
   <data name="SessionKeybindings.PreviousTrack" xml:space="preserve"><value>Previous track</value></data>
   <data name="SessionKeybindings.PlayPause" xml:space="preserve"><value>Play or pause</value></data>
   <data name="SessionKeybindings.NextTrack" xml:space="preserve"><value>Next track</value></data>
