@@ -10481,7 +10481,7 @@ RiShade ચાલુ કરીએ?</value>
     <value>ઇફેક્ટ્સ કાર્ડ અને કંટ્રોલ ઉપર નહીં પણ તેમની પાછળ દોરો</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>પેટા પેજ પર પેજ બટનો છુપાઈ જાય છે. તેમને પાછા લાવવા શીર્ષકની બાજુના તીર પર હોવર કરો.</value>
+    <value>પેટા પેજ પર પેજ બટનો છુપાઈ જાય છે. તેમને પાછા લાવવા શીર્ષકની બાજુના તીર પર ક્લિક કરો.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>વ્યક્તિગત કરો</value>

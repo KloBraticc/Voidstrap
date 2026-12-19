@@ -10786,7 +10786,7 @@ Otetaanko RiShade käyttöön?</value>
     <value>Piirrä tehosteet korttien ja säätimien taakse niiden päälle piirtämisen sijaan</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Alasivulla sivupainikkeet piilotetaan. Vie hiiri otsikon vieressä olevan nuolen päälle, niin ne palaavat.</value>
+    <value>Alasivulla sivupainikkeet piilotetaan. Napsauta otsikon vieressä olevaa nuolta, niin ne palaavat.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Mukauta</value>

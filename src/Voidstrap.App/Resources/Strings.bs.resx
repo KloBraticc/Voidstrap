@@ -10480,7 +10480,7 @@ Omogućiti RiShade?</value>
     <value>Crtaj efekte iza kartica i kontrola umjesto preko njih</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Na podstranici se dugmad stranica sakriju. Pređite mišem preko strelice pored naslova da ih vratite.</value>
+    <value>Na podstranici se dugmad stranica sakriju. Kliknite na strelicu pored naslova da ih vratite.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Personalizacija</value>

@@ -10481,7 +10481,7 @@ Aktivere RiShade?</value>
     <value>Tegn effektene bak kort og kontroller i stedet for over dem</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>På en underside skjules sideknappene. Hold pekeren over pilen ved siden av tittelen for å få dem tilbake.</value>
+    <value>På en underside skjules sideknappene. Klikk på pilen ved siden av tittelen for å få dem tilbake.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Tilpass</value>

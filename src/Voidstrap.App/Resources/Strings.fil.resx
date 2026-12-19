@@ -10785,7 +10785,7 @@ I-enable ang RiShade?</value>
     <value>Iguhit ang mga epekto sa likod ng mga card at kontrol sa halip na sa ibabaw</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Sa sub page, nakatago ang mga button ng page. I-hover ang arrow sa tabi ng pamagat para ibalik ang mga ito.</value>
+    <value>Sa sub page, nakatago ang mga button ng page. I-click ang arrow sa tabi ng pamagat para ibalik ang mga ito.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>I-personalize</value>

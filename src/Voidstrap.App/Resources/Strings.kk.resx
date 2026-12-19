@@ -10483,7 +10483,7 @@ RiShade қосылсын ба?</value>
     <value>Әсерлерді карточкалар мен басқару элементтерінің үстіне емес, артына салу</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Ішкі бетте бет түймелері жасырылады. Оларды қайтару үшін тақырып жанындағы көрсеткіге меңзерді апарыңыз.</value>
+    <value>Ішкі бетте бет түймелері жасырылады. Оларды қайтару үшін тақырып жанындағы көрсеткіні басыңыз.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Жекелендіру</value>

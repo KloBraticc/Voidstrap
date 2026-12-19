@@ -10480,7 +10480,7 @@ Ekzemplo:
     <value>Desegni la efektojn malantaŭ kartoj kaj regiloj anstataŭ super ili</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>En subpaĝo la paĝbutonoj kaŝiĝas. Ŝvebigu super la sago apud la titolo por revenigi ilin.</value>
+    <value>En subpaĝo la paĝbutonoj kaŝiĝas. Alklaku la sagon apud la titolo por revenigi ilin.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Personigo</value>

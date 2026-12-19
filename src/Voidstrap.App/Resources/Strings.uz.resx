@@ -10482,7 +10482,7 @@ RiShade yoqilsinmi?</value>
     <value>Effektlarni kartalar va boshqaruv elementlari ustida emas, orqasida chizish</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Ichki sahifada sahifa tugmalari yashiriladi. Ularni qaytarish uchun sarlavha yonidagi strelkaga kursorni olib boring.</value>
+    <value>Ichki sahifada sahifa tugmalari yashiriladi. Ularni qaytarish uchun sarlavha yonidagi strelkani bosing.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Shaxsiylashtirish</value>

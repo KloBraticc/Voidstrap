@@ -10786,7 +10786,7 @@ RiShade etkinleştirilsin mi?</value>
     <value>Efektleri kartların ve denetimlerin üstüne değil arkasına çizin</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Alt sayfada sayfa düğmeleri gizlenir. Geri getirmek için başlığın yanındaki okun üzerine gelin.</value>
+    <value>Alt sayfada sayfa düğmeleri gizlenir. Geri getirmek için başlığın yanındaki oka tıklayın.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Kişiselleştir</value>

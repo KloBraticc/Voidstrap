@@ -10786,7 +10786,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
     <value>将特效绘制在卡片和控件后面，而不是覆盖在上面</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>在子页面中，页面按钮会收起。将鼠标悬停在标题旁的箭头上即可重新显示。</value>
+    <value>在子页面中，页面按钮会收起。点击标题旁的箭头即可重新显示。</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>个性化</value>

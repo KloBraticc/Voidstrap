@@ -10480,7 +10480,7 @@ RiShade ይንቃ?</value>
     <value>ተፅዕኖዎቹን ከካርዶች እና መቆጣጠሪያዎች በላይ ሳይሆን ከኋላቸው ይሳሉ</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>በንዑስ ገጽ ላይ የገጽ አዝራሮቹ ይደበቃሉ። እንዲመለሱ ከርዕሱ አጠገብ ያለውን ቀስት ላይ ያንዣብቡ።</value>
+    <value>በንዑስ ገጽ ላይ የገጽ አዝራሮቹ ይደበቃሉ። እንዲመለሱ ከርዕሱ አጠገብ ያለውን ቀስት ጠቅ ያድርጉ።</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>ያብጁ</value>

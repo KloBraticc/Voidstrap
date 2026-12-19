@@ -10480,7 +10480,7 @@ RiShade gaitu?</value>
     <value>Marraztu efektuak txartelen eta kontrolen atzean, gainean beharrean</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Azpiorri batean orri botoiak ezkutatu egiten dira. Pasatu sagua izenburuaren ondoko geziaren gainetik berriro agertzeko.</value>
+    <value>Azpiorri batean orri botoiak ezkutatu egiten dira. Egin klik izenburuaren ondoko gezian berriro agertzeko.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Pertsonalizatu</value>

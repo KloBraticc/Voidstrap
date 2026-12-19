@@ -10480,7 +10480,7 @@ Aktivér RiShade?</value>
     <value>Tegn effekterne bag kort og kontroller i stedet for oven på dem</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>På en underside gemmes sideknapperne væk. Hold musen over pilen ved siden af titlen for at få dem frem igen.</value>
+    <value>På en underside gemmes sideknapperne væk. Klik på pilen ved siden af titlen for at få dem frem igen.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Tilpas</value>

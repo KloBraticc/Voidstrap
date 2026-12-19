@@ -10481,7 +10481,7 @@ RiShade සබල කරන්නද?</value>
     <value>බලපෑම් කාඩ්පත් සහ පාලන මත නොව ඒවාට පිටුපසින් අඳින්න</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>උප පිටුවක පිටු බොත්තම් සැඟවේ. ඒවා නැවත ගෙන ඒමට මාතෘකාව අසල ඊතලය මත කර්සරය තබන්න.</value>
+    <value>උප පිටුවක පිටු බොත්තම් සැඟවේ. ඒවා නැවත ගෙන ඒමට මාතෘකාව අසල ඊතලය ක්ලික් කරන්න.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>පුද්ගලීකරණය</value>

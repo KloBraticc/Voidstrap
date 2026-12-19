@@ -10483,7 +10483,7 @@ RiShade күйгүзүлсүнбү?</value>
     <value>Эффекттерди карточкалар менен башкаруу элементтеринин үстүнө эмес, артына тартуу</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Ички бетте бет баскычтары жашырылат. Аларды кайтаруу үчүн аталыштын жанындагы жебеге курсорду алып барыңыз.</value>
+    <value>Ички бетте бет баскычтары жашырылат. Аларды кайтаруу үчүн аталыштын жанындагы жебени басыңыз.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Жекелештирүү</value>

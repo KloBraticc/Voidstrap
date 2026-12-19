@@ -10787,7 +10787,7 @@ RiShade inschakelen?</value>
     <value>Teken de effecten achter kaarten en bedieningselementen in plaats van erover</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Op een subpagina worden de paginaknoppen weggeklapt. Beweeg over de pijl naast de titel om ze terug te halen.</value>
+    <value>Op een subpagina worden de paginaknoppen weggeklapt. Klik op de pijl naast de titel om ze terug te halen.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Personaliseren</value>

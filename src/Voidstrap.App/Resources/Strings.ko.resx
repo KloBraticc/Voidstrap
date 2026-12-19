@@ -10787,7 +10787,7 @@ RiShade를 사용하시겠습니까?</value>
     <value>효과를 카드와 컨트롤 위가 아닌 뒤에 그립니다</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>하위 페이지에서는 페이지 버튼이 숨겨집니다. 제목 옆의 화살표에 마우스를 올리면 다시 표시됩니다.</value>
+    <value>하위 페이지에서는 페이지 버튼이 숨겨집니다. 제목 옆의 화살표를 클릭하면 다시 표시됩니다.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>개인 설정</value>

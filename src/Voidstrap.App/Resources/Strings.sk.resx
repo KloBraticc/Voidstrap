@@ -10481,7 +10481,7 @@ Zapnúť RiShade?</value>
     <value>Vykresľovať efekty za kartami a ovládacími prvkami namiesto nad nimi</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Na podstránke sa tlačidlá stránok schovajú. Prejdite myšou na šípku vedľa nadpisu a znova sa zobrazia.</value>
+    <value>Na podstránke sa tlačidlá stránok schovajú. Kliknite na šípku vedľa nadpisu a znova sa zobrazia.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Prispôsobenie</value>

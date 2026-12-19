@@ -10480,7 +10480,7 @@ Galluogi RiShade?</value>
     <value>Lluniwch yr effeithiau y tu ôl i gardiau a rheolyddion yn lle drostynt</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Ar is-dudalen mae botymau'r tudalennau'n cuddio. Hofranwch dros y saeth wrth ymyl y teitl i ddod â nhw'n ôl.</value>
+    <value>Ar is-dudalen mae botymau'r tudalennau'n cuddio. Cliciwch y saeth wrth ymyl y teitl i ddod â nhw'n ôl.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Personoli</value>

@@ -10788,7 +10788,7 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
     <value>將特效繪製在卡片和控制項後面，而不是覆蓋在上面</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>在子頁面中，頁面按鈕會收合起來。將滑鼠停在標題旁的箭頭上即可再次顯示。</value>
+    <value>在子頁面中，頁面按鈕會收合起來。點一下標題旁的箭頭即可再次顯示。</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>個人化</value>

@@ -10481,7 +10481,7 @@ Uptime: {1}
     <value>ეფექტების დახატვა ბარათებისა და მართვის ელემენტების უკან და არა ზემოდან</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>ქვეგვერდზე გვერდის ღილაკები იმალება. მათ დასაბრუნებლად მიიტანეთ კურსორი სათაურის გვერდით მდებარე ისარზე.</value>
+    <value>ქვეგვერდზე გვერდის ღილაკები იმალება. მათ დასაბრუნებლად დააწკაპუნეთ სათაურის გვერდით მდებარე ისარს.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>პერსონალიზაცია</value>

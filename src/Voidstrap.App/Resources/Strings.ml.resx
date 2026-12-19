@@ -10481,7 +10481,7 @@ RiShade ഓണാക്കണോ?</value>
     <value>ഇഫക്റ്റുകൾ കാർഡുകൾക്കും നിയന്ത്രണങ്ങൾക്കും മുകളിലല്ല, പിന്നിൽ വരയ്ക്കുക</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>ഉപ പേജിൽ പേജ് ബട്ടണുകൾ മറയും. അവ തിരികെ കൊണ്ടുവരാൻ ശീർഷകത്തിനടുത്തുള്ള അമ്പടയാളത്തിൽ ഹോവർ ചെയ്യുക.</value>
+    <value>ഉപ പേജിൽ പേജ് ബട്ടണുകൾ മറയും. അവ തിരികെ കൊണ്ടുവരാൻ ശീർഷകത്തിനടുത്തുള്ള അമ്പടയാളത്തിൽ ക്ലിക്ക് ചെയ്യുക.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>വ്യക്തിഗതമാക്കുക</value>

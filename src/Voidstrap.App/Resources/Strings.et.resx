@@ -10480,7 +10480,7 @@ Kas lubada RiShade?</value>
     <value>Joonista efektid kaartide ja juhtelementide taha, mitte nende peale</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Alamlehel peidetakse lehenupud. Liigu hiirega pealkirja kõrval oleva noole kohale, et need tagasi tuua.</value>
+    <value>Alamlehel peidetakse lehenupud. Klõpsa pealkirja kõrval olevat noolt, et need tagasi tuua.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Isikupärastamine</value>

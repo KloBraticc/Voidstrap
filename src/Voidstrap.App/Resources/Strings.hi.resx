@@ -10481,7 +10481,7 @@ RiShade चालू करें?</value>
     <value>इफ़ेक्ट को कार्ड और कंट्रोल के ऊपर नहीं, उनके पीछे दिखाएँ</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>सब पेज पर पेज बटन छिप जाते हैं। उन्हें वापस लाने के लिए शीर्षक के पास वाले तीर पर होवर करें।</value>
+    <value>सब पेज पर पेज बटन छिप जाते हैं। उन्हें वापस लाने के लिए शीर्षक के पास वाले तीर पर क्लिक करें।</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>वैयक्तिकृत करें</value>

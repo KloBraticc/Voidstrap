@@ -10787,7 +10787,7 @@ Pavyzdys:
     <value>Piešti efektus už kortelių ir valdiklių, o ne virš jų</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Papuslapyje puslapių mygtukai paslepiami. Užveskite pelę ant rodyklės šalia pavadinimo, kad jie vėl atsirastų.</value>
+    <value>Papuslapyje puslapių mygtukai paslepiami. Spustelėkite rodyklę šalia pavadinimo, kad jie vėl atsirastų.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Suasmeninimas</value>

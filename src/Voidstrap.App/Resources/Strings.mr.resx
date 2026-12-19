@@ -10481,7 +10481,7 @@ RiShade सुरू करायचे?</value>
     <value>इफेक्ट्स कार्ड आणि कंट्रोल्सच्या वर नव्हे तर मागे दाखवा</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>उप पेजवर पेज बटणे लपतात. ती परत आणण्यासाठी शीर्षकाजवळील बाणावर होव्हर करा.</value>
+    <value>उप पेजवर पेज बटणे लपतात. ती परत आणण्यासाठी शीर्षकाजवळील बाणावर क्लिक करा.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>वैयक्तिकृत करा</value>

@@ -10787,7 +10787,7 @@ Omogućiti RiShade?</value>
     <value>Crtaj efekte iza kartica i kontrola umjesto preko njih</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>Na podstranici se gumbi stranica sakriju. Prijeđi mišem preko strelice pokraj naslova da ih vratiš.</value>
+    <value>Na podstranici se gumbi stranica sakriju. Klikni strelicu pokraj naslova da ih vratiš.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Prilagodba</value>

@@ -10792,7 +10792,7 @@ Enable RiShade?</value>
     <value>Draw the effects behind cards and controls instead of over them</value>
   </data>
   <data name="Tutorial.PageLinks" xml:space="preserve">
-    <value>On a sub page the page buttons tuck away. Hover the arrow next to the title to bring them back.</value>
+    <value>On a sub page the page buttons tuck away. Click the arrow next to the title to bring them back.</value>
   </data>
   <data name="Installer.Personalize.Title" xml:space="preserve">
     <value>Personalize</value>
