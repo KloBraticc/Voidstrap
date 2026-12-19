@@ -13,6 +13,10 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private readonly SavedAccount _account;
 
+        private static readonly TimeSpan SummaryCacheLifetime = TimeSpan.FromMinutes(2);
+
+        private readonly Dictionary<string, (RobloxTransactionSummary Summary, DateTime FetchedUtc)> _summaryCache = new();
+
         private CancellationTokenSource? _loadCts;
 
         public TransactionsPage(SavedAccount account)
@@ -43,7 +47,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             _loadCts = null;
         }
 
-        private async Task LoadAsync()
+        private async Task LoadAsync(bool force = false)
         {
             const string LOG_IDENT = "TransactionsPage::LoadAsync";
             CancelLoad();
@@ -61,20 +65,27 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             };
 
             ShowStatus(null);
-            ShowSummary(null);
+            ShowSummary(null, true);
             ShowHistory([], false);
             EmptyText.Visibility = Visibility.Collapsed;
             SetBusy(true);
             try
             {
                 string? cookie = _account.UserId > 0 ? SavedAccounts.ReadCurrentCookie(_account) : null;
-                Task<RobloxTransactionResult<RobloxTransactionSummary>> summaryTask = RobloxTransactions.GetSummaryAsync(_account.UserId, cookie, range, token);
+                if (force)
+                    _summaryCache.Clear();
+                Task<RobloxTransactionResult<RobloxTransactionSummary>> summaryTask =
+                    _summaryCache.TryGetValue(range, out var cached) && DateTime.UtcNow - cached.FetchedUtc < SummaryCacheLifetime
+                        ? Task.FromResult(new RobloxTransactionResult<RobloxTransactionSummary>(RobloxTransactionStatus.Ok, cached.Summary))
+                        : RobloxTransactions.GetSummaryAsync(_account.UserId, cookie, range, token);
                 Task<(List<RobloxTransactionEntry> Entries, bool Capped, RobloxTransactionStatus Status)> feedTask = LoadFeedAsync(cookie, type, cutoff, token);
                 RobloxTransactionResult<RobloxTransactionSummary> summary = await summaryTask;
                 (List<RobloxTransactionEntry> entries, bool capped, RobloxTransactionStatus feedStatus) = await feedTask;
                 if (token.IsCancellationRequested)
                     return;
-                ShowSummary(summary.Value);
+                if (summary.Ok)
+                    _summaryCache[range] = (summary.Value!, DateTime.UtcNow);
+                ShowSummary(summary.Value, summary.Ok);
                 ShowHistory(entries, capped);
                 RobloxTransactionStatus failure = feedStatus != RobloxTransactionStatus.Ok ? feedStatus : summary.Status;
                 if (failure != RobloxTransactionStatus.Ok)
@@ -123,11 +134,12 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             return (entries, false, RobloxTransactionStatus.Ok);
         }
 
-        private void ShowSummary(RobloxTransactionSummary? summary)
+        private void ShowSummary(RobloxTransactionSummary? summary, bool available)
         {
-            IncomingText.Text = summary == null ? "0" : FormatRobux(summary.Incoming);
-            OutgoingText.Text = summary == null ? "0" : FormatRobux(-summary.Outgoing);
-            PendingText.Text = summary == null ? "0" : summary.Pending.ToString("N0", CultureInfo.CurrentCulture);
+            string empty = available ? "0" : Strings.Common_NotAvailable;
+            IncomingText.Text = summary == null ? empty : FormatRobux(summary.Incoming);
+            OutgoingText.Text = summary == null ? empty : FormatRobux(-summary.Outgoing);
+            PendingText.Text = summary == null ? empty : summary.Pending.ToString("N0", CultureInfo.CurrentCulture);
             IncomingText.SetResourceReference(TextBlock.ForegroundProperty, summary is { Incoming: > 0 } ? "SystemFillColorSuccessBrush" : "TextFillColorPrimaryBrush");
             OutgoingText.SetResourceReference(TextBlock.ForegroundProperty, summary is { Outgoing: > 0 } ? "SystemFillColorCriticalBrush" : "TextFillColorPrimaryBrush");
         }
@@ -218,7 +230,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {
-            _ = LoadAsync();
+            _ = LoadAsync(true);
         }
 
         private void OpenWeb_Click(object sender, RoutedEventArgs e)

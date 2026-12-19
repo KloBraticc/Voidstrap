@@ -26,6 +26,8 @@ public static class RobloxTransactions
 
     private const int FeedPageLimit = 100;
 
+    private const int MaxRateLimitRetries = 2;
+
     public static Task<RobloxTransactionResult<RobloxTransactionSummary>> GetSummaryAsync(long userId, string? cookie, string timeFrame, CancellationToken token)
     {
         string url = BaseUrl + userId.ToString(CultureInfo.InvariantCulture) + "/transaction-totals?transactionType=summary&timeFrame=" + Uri.EscapeDataString(timeFrame);
@@ -46,18 +48,30 @@ public static class RobloxTransactions
         if (userId <= 0 || string.IsNullOrEmpty(cookie))
             return new(RobloxTransactionStatus.NoLogin, null);
         RobloxApiResponse response;
-        try
+        int attempt = 0;
+        while (true)
         {
-            response = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException)
-        {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            App.Logger?.WriteLine(logIdent, "The request failed: " + ex.Message);
-            return new(RobloxTransactionStatus.Failed, null);
+            try
+            {
+                response = await RobloxCookie.SendGetWithCookieAsync(url, cookie, token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                App.Logger?.WriteLine(logIdent, "The request failed: " + ex.Message);
+                return new(RobloxTransactionStatus.Failed, null);
+            }
+            if (response.StatusCode != 429 || attempt >= MaxRateLimitRetries)
+                break;
+            attempt++;
+            TimeSpan wait = response.RetryAfter is TimeSpan retryAfter && retryAfter > TimeSpan.Zero
+                ? TimeSpan.FromSeconds(Math.Min(retryAfter.TotalSeconds, 10))
+                : TimeSpan.FromSeconds(2 * attempt);
+            App.Logger?.WriteLine(logIdent, "Roblox is limiting requests, retrying in " + wait.TotalSeconds.ToString("0.#", CultureInfo.InvariantCulture) + " seconds");
+            await Task.Delay(wait, token).ConfigureAwait(false);
         }
         if (response.StatusCode != 200 || string.IsNullOrEmpty(response.Body))
         {
