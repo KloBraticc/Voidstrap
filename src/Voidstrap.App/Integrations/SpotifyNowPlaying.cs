@@ -19,6 +19,8 @@ public static class SpotifyNowPlaying
 
     private static bool? _loggedSource;
 
+    private static double _knownVolume = 1;
+
     public static async Task<SpotifyDesktopTrack?> ReadAsync(string? knownTitle)
     {
         if (Voidstrap.Utility.Platform.IsMacOS)
@@ -72,6 +74,7 @@ public static class SpotifyNowPlaying
         _lastReadAt = DateTime.UtcNow;
         if (chosen == null)
             return null;
+        _knownVolume = Math.Clamp(chosen.Volume, 0, 1);
         _fromApp = ReferenceEquals(chosen, app);
         if (_loggedSource != _fromApp)
         {
@@ -125,6 +128,7 @@ public static class SpotifyNowPlaying
         if (Voidstrap.Utility.Platform.IsMacOS)
             return;
         volume = Math.Clamp(volume, 0, 1);
+        _knownVolume = volume;
         if (_fromApp)
         {
             Dispatcher? dispatcher = Application.Current?.Dispatcher;
@@ -152,16 +156,15 @@ public static class SpotifyNowPlaying
             _muted = false;
             return;
         }
-        SpotifyDesktopTrack? track = await ReadAsync(null).ConfigureAwait(false);
-        _volumeBeforeMute = track?.Volume ?? 1;
+        await ReadAsync(null).ConfigureAwait(false);
+        _volumeBeforeMute = _knownVolume;
         await SetVolumeAsync(0).ConfigureAwait(false);
         _muted = true;
     }
 
     public static async Task ChangeVolumeAsync(double delta)
     {
-        SpotifyDesktopTrack? track = await ReadAsync(null).ConfigureAwait(false);
-        await SetVolumeAsync((track?.Volume ?? 1) + delta).ConfigureAwait(false);
+        await SetVolumeAsync(_knownVolume + delta).ConfigureAwait(false);
         _muted = false;
     }
 
@@ -194,7 +197,7 @@ public static class SpotifyNowPlaying
         if (position < TimeSpan.Zero)
             position = TimeSpan.Zero;
         byte[]? cover = await SpotifyCovers.ReadAsync(state.Image);
-        return new SpotifyDesktopTrack(state.Title, state.Artist, state.Playing, cover, position, duration);
+        return new SpotifyDesktopTrack(state.Title, state.Artist, state.Playing, cover, position, duration, state.Volume);
     }
 
     private static TimeSpan ParseClock(string? text)
