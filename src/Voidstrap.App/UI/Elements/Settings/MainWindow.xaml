@@ -1148,7 +1148,7 @@
             <ui:Button HorizontalAlignment="Right" Width="32" Height="32" Padding="0" Appearance="Transparent" Icon="Dismiss24" FontSize="14" ToolTip="{resources:Loc Common_Close}" AutomationProperties.Name="{resources:Loc Common_Close}" Click="SpotifyClose_Click" />
           </Grid>
           <Border Grid.Row="1" Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
-          <vscontrols:SpotifyLibraryView x:Name="SpotifyPlayer" Grid.Row="2" Margin="12,10,12,0" />
+          <vscontrols:SpotifyLibraryView x:Name="SpotifyPlayer" Grid.Row="2" Margin="16,12,16,14" />
           <Border Grid.Row="3" Style="{StaticResource RinDialogFooterStyle}" CornerRadius="0" Height="40" Padding="18,0">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" TextElement.FontSize="11.5" TextElement.Foreground="{StaticResource LauncherTextTertiaryBrush}">
               <Border Style="{StaticResource PaletteKeyCapStyle}"><TextBlock VerticalAlignment="Center" FontSize="11" Text="Esc" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>

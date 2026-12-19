@@ -125,16 +125,10 @@ public partial class SpotifyLibraryView : UserControl
             _timer.Interval = TimeSpan.FromSeconds(1);
             MiniToggle.IsChecked = App.Settings.Prop.SpotifyMiniPlayer;
             MiniToggle.Visibility = _showTopBarOption ? Visibility.Visible : Visibility.Collapsed;
-            Grid.SetRow(MiniToggle, 0);
-            MiniToggle.HorizontalAlignment = HorizontalAlignment.Right;
-            MiniToggle.VerticalAlignment = VerticalAlignment.Center;
-            MiniToggle.Margin = new Thickness(0);
             SignInButton.Content = Voidstrap.Resources.Strings.Ui_Mods_View;
             SignInButton.Visibility = Visibility.Visible;
-            SignInButton.HorizontalAlignment = HorizontalAlignment.Left;
-            SignInButton.Width = 110;
-            SignInButton.Margin = new Thickness(0, 0, 0, 10);
             SearchBox.Visibility = Visibility.Visible;
+            PlayerCard.Visibility = Visibility.Visible;
             ItemsList.Visibility = Visibility.Collapsed;
             OpenHeader.Visibility = Visibility.Collapsed;
             Loading.Visibility = Visibility.Collapsed;
@@ -215,6 +209,8 @@ public partial class SpotifyLibraryView : UserControl
     {
         SignInButton.Content = Voidstrap.Resources.Strings.Accounts_SignInBrowser.Replace("Roblox", "Spotify");
         SignInButton.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        SearchBox.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
+        PlayerCard.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private async Task LoadLibraryAsync()

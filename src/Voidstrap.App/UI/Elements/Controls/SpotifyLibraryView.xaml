@@ -6,11 +6,9 @@
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
-    <ui:Button x:Name="SignInButton" Grid.Row="0" Margin="0,0,0,44" HorizontalAlignment="Stretch" Appearance="Primary" Icon="Person24" Visibility="Collapsed" Click="SignIn_Click" />
-    <ui:TextBox x:Name="SearchBox" Grid.Row="1" Margin="0,0,0,10" Icon="Search24" ClearButtonEnabled="True" PlaceholderText="{resources:Loc Ui_AppCode_Search}" KeyDown="SearchBox_KeyDown" TextChanged="SearchBox_TextChanged" />
- <ui:ToggleSwitch x:Name="MiniToggle" Grid.Row="0" Margin="0,0,0,10" VerticalAlignment="Bottom" Content="{resources:Loc Ui_Spotify_ShowInTopBar}" Click="MiniToggle_Click" />
-    <ProgressBar x:Name="Loading" Grid.Row="1" Height="2" VerticalAlignment="Bottom" IsIndeterminate="True" Visibility="Collapsed" />
-    <ui:DynamicScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+    <ui:TextBox x:Name="SearchBox" Grid.Row="0" Margin="0,0,0,10" Icon="Search24" ClearButtonEnabled="True" PlaceholderText="{resources:Loc Ui_AppCode_Search}" KeyDown="SearchBox_KeyDown" TextChanged="SearchBox_TextChanged" />
+    <ProgressBar x:Name="Loading" Grid.Row="0" Height="2" VerticalAlignment="Bottom" IsIndeterminate="True" Visibility="Collapsed" />
+    <ui:DynamicScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
       <StackPanel>
       <Grid x:Name="OpenHeader" Margin="0,0,6,8" Visibility="Collapsed">
         <Grid.ColumnDefinitions>
@@ -45,7 +43,7 @@
       </ItemsControl>
       </StackPanel>
     </ui:DynamicScrollViewer>
-    <Border Grid.Row="3" Margin="0,10,0,0" Padding="8" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}">
+    <Border x:Name="PlayerCard" Grid.Row="2" Margin="0,10,0,0" Padding="10" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
       <Grid>
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
@@ -58,7 +56,10 @@
           <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <Border Width="44" Height="44" util:RoundedClip.Radius="6" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-          <Image x:Name="NowImage" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
+          <Grid>
+            <ui:SymbolIcon Symbol="MusicNote224" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <Image x:Name="NowImage" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
+          </Grid>
         </Border>
         <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
           <TextBlock x:Name="NowTitle" FontSize="13" FontWeight="SemiBold" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
@@ -97,5 +98,9 @@
         </StackPanel>
       </Grid>
     </Border>
+    <StackPanel Grid.Row="3">
+      <ui:Button x:Name="SignInButton" Margin="0,10,0,0" HorizontalAlignment="Stretch" Appearance="Primary" Icon="Person24" Visibility="Collapsed" Click="SignIn_Click" />
+      <ui:ToggleSwitch x:Name="MiniToggle" Margin="0,10,0,0" Content="{resources:Loc Ui_Spotify_ShowInTopBar}" Click="MiniToggle_Click" />
+    </StackPanel>
   </Grid>
 </UserControl>
