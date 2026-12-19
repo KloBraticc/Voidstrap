@@ -2959,7 +2959,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private FrameworkElement? _titlePillTarget;
 
-    private FrameworkElement? _titlePillOpen;
+    private readonly HashSet<FrameworkElement> _titlePillsOpen = new();
 
     private void TitlePillButton_MouseEnter(object sender, MouseEventArgs e)
     {
@@ -2990,14 +2990,22 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _titlePillTimer?.Stop();
         if (_titlePillTarget != null && !_titlePillTarget.IsMouseOver)
             _titlePillTarget = null;
-        if (ReferenceEquals(_titlePillOpen, _titlePillTarget))
-            return;
-        if (_titlePillOpen != null)
-            AnimateTitlePillLabel(_titlePillOpen, false);
-        _titlePillOpen = _titlePillTarget;
-        if (_titlePillOpen != null)
-            AnimateTitlePillLabel(_titlePillOpen, true);
+        foreach (FrameworkElement pill in new FrameworkElement[] { ExtensionsTitleButton, ModPacksTitleButton })
+        {
+            bool open =
+                ReferenceEquals(pill, _titlePillTarget)
+                || (_titlePillTarget != null && _titlePillsOpen.Contains(pill) && TitlePillIndex(pill) < TitlePillIndex(_titlePillTarget));
+            if (open == _titlePillsOpen.Contains(pill))
+                continue;
+            if (open)
+                _titlePillsOpen.Add(pill);
+            else
+                _titlePillsOpen.Remove(pill);
+            AnimateTitlePillLabel(pill, open);
+        }
     }
+
+    private int TitlePillIndex(FrameworkElement pill) => TopNavIconsContent.Children.IndexOf(pill);
 
     private void StopTitlePillTimer()
     {
