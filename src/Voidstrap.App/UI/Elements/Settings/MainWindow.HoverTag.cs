@@ -43,6 +43,17 @@ public partial class MainWindow
 
     private static readonly IEasingFunction HoverTagEase = CreateHoverTagEase();
 
+    public static readonly DependencyProperty HoverTagZoneProperty = DependencyProperty.RegisterAttached(
+        "HoverTagZone",
+        typeof(bool),
+        typeof(MainWindow),
+        new PropertyMetadata(false)
+    );
+
+    public static void SetHoverTagZone(DependencyObject element, bool value) => element.SetValue(HoverTagZoneProperty, value);
+
+    public static bool GetHoverTagZone(DependencyObject element) => (bool)element.GetValue(HoverTagZoneProperty);
+
     private static bool _hoverTagClassHandlerInstalled;
 
     private DispatcherTimer? _hoverTagTimer;
@@ -193,7 +204,7 @@ public partial class MainWindow
     private bool TryGetHoverTagZone(DependencyObject element, out HoverTagSide side)
     {
         side = HoverTagSide.Below;
-        if (ReferenceEquals(element, RootNavigation))
+        if (ReferenceEquals(element, RootNavigation) || (element is FrameworkElement && GetHoverTagZone(element)))
         {
             side = HoverTagSide.Right;
             return true;
@@ -349,7 +360,7 @@ public partial class MainWindow
         );
         if (side == HoverTagSide.Right)
         {
-            x = bounds.Right + HoverTagSideGap;
+            x = (HoverTagZoneRight(target) ?? bounds.Right) + HoverTagSideGap;
             y = bounds.Top + (bounds.Height - size.Height) / 2.0;
         }
         else
@@ -360,6 +371,18 @@ public partial class MainWindow
         x = Math.Round(Math.Clamp(x, HoverTagEdge, Math.Max(HoverTagEdge, HoverTagLayer.ActualWidth - size.Width - HoverTagEdge)));
         y = Math.Round(Math.Clamp(y, HoverTagEdge, Math.Max(HoverTagEdge, HoverTagLayer.ActualHeight - size.Height - HoverTagEdge)));
         return true;
+    }
+
+    private double? HoverTagZoneRight(FrameworkElement target)
+    {
+        for (DependencyObject? current = target; current != null; current = GetParent(current))
+        {
+            if (ReferenceEquals(current, RootNavigation))
+                return null;
+            if (current is FrameworkElement zone && GetHoverTagZone(zone))
+                return zone.TransformToVisual(HoverTagLayer).TransformBounds(new Rect(zone.RenderSize)).Right;
+        }
+        return null;
     }
 
     private void OpenHoverTag(FrameworkElement target, HoverTagSide side)
