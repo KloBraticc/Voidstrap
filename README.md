@@ -183,15 +183,13 @@ For just an AppImage:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\publish-all.ps1 -Only linux-x64 -AppImage -NoPause
 ```
 
-**Building with Nix**
-
-With [Nix](https://nixos.org/download) and flakes enabled, build from the repository root:
+**With Nix** (flakes enabled):
 
 ```bash
 nix build .#voidstrap-git
 ```
 
-This builds the current checkout, while `.#voidstrap` builds the latest release. Output: `result/bin/voidstrap`. Run `nix develop` for a shell with the .NET SDK, Rust and every library the build needs. The NuGet packages are locked in `nix/deps.json`. After changing package references, update the lock with `nix build .#voidstrap.fetch-deps && ./result nix/deps.json`.
+Run `result/bin/voidstrap`. Use `.#voidstrap` for the latest release, or `nix develop` for a build shell. After changing NuGet packages, run `nix build .#voidstrap.fetch-deps && ./result nix/deps.json`.
 
 </details>
 
