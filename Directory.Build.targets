@@ -43,6 +43,7 @@
 			<_PortableExpanderMotion>$(_PortableMotionOutputDir)ExpanderReveal.cs</_PortableExpanderMotion>
 			<_PortablePopupRevealSource>$(MSBuildProjectDirectory)/Controls/PopupReveal.cs</_PortablePopupRevealSource>
 			<_PortablePopupRevealMotion>$(_PortableMotionOutputDir)PopupReveal.cs</_PortablePopupRevealMotion>
+			<_PortablePopupRevealStage>$(_PortableMotionOutputDir)PopupReveal.stage</_PortablePopupRevealStage>
 		</PropertyGroup>
 		<EnablePortableControlMotion
 			Source="$(_PortableComboBoxSource)"
@@ -61,7 +62,7 @@
 			ReplaceWith="if (!ExpanderMotion.GetUseLinuxAnimationClock(element))" />
 		<EnablePortableControlMotion
 			Source="$(_PortablePopupRevealSource)"
-			Destination="$(_PortablePopupRevealMotion)"
+			Destination="$(_PortablePopupRevealStage)"
 			Find="                if (_popup.IsOpen &amp;&amp; GetEffectiveIsOpen(_popup) &amp;&amp; presented)
                 {
                     RestoreChild(child);
@@ -80,8 +81,8 @@
                     return;
                 }" />
 		<EnablePortableControlMotion
-			Source="$(_PortablePopupRevealMotion)"
-			Destination="$(_PortablePopupRevealMotion)"
+			Source="$(_PortablePopupRevealStage)"
+			Destination="$(_PortablePopupRevealStage)"
 			Find="                RestoreChild(_popup.Child as FrameworkElement);
                 Schedule(OpenWatchdogDuration, VerifyOpen);"
 			ReplaceWith="                if (_popup.Child is FrameworkElement openChild)
@@ -90,16 +91,16 @@
                 }
                 Schedule(OpenWatchdogDuration, VerifyOpen);" />
 		<EnablePortableControlMotion
-			Source="$(_PortablePopupRevealMotion)"
-			Destination="$(_PortablePopupRevealMotion)"
+			Source="$(_PortablePopupRevealStage)"
+			Destination="$(_PortablePopupRevealStage)"
 			Find="                _desiredOpen = true;
                 RestoreChild(child);
                 EnsureOpen();"
 			ReplaceWith="                _desiredOpen = true;
                 EnsureOpen();" />
 		<EnablePortableControlMotion
-			Source="$(_PortablePopupRevealMotion)"
-			Destination="$(_PortablePopupRevealMotion)"
+			Source="$(_PortablePopupRevealStage)"
+			Destination="$(_PortablePopupRevealStage)"
 			Find="                FrameworkElement? child = _popup.Child as FrameworkElement;
                 RestoreChild(child);
                 if (!GetEffectiveIsOpen(_popup))"
@@ -114,8 +115,8 @@
                 }
                 if (!GetEffectiveIsOpen(_popup))" />
 		<EnablePortableControlMotion
-			Source="$(_PortablePopupRevealMotion)"
-			Destination="$(_PortablePopupRevealMotion)"
+			Source="$(_PortablePopupRevealStage)"
+			Destination="$(_PortablePopupRevealStage)"
 			Find="            if (!OperatingSystem.IsWindows())
             {
                 StartReveal(element, revealClip, fadeIn, animation, expanded);
@@ -126,7 +127,7 @@
                 Wpf.Ui.Animations.RenderReady.Hold(element, TimeSpan.FromMilliseconds(250));
             }" />
 		<EnablePortableControlMotion
-			Source="$(_PortablePopupRevealMotion)"
+			Source="$(_PortablePopupRevealStage)"
 			Destination="$(_PortablePopupRevealMotion)"
 			Find="        private static void StartReveal(FrameworkElement element, RectangleGeometry revealClip, DoubleAnimation fadeIn, RectAnimation? animation, Rect expanded)
         {
