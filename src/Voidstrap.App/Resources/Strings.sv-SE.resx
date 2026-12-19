@@ -10808,4 +10808,121 @@ Aktivera RiShade?</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>för att välja</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Visa eller dölj Session Dock</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>Öppna chatten</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>Öppna serverlistan</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>Öppna spel</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>Öppna spelhistorik</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>Öppna musik</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>Öppna serverinformation</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>Öppna communityrecensioner</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>Öppna webbläsaren</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>Kopiera inbjudningslänk</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>Visa eller dölj serverplats</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>Visa eller dölj klocka</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>Visa eller dölj sikte</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>Visa eller dölj tangenttryckningar</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Visa eller dölj Music Island</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>Starta eller stoppa inspelning, eller spara ett klipp</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>Spela upp eller pausa</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>Föregående spår</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>Nästa spår</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>Spola tillbaka 10 sekunder</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>Spola framåt 10 sekunder</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>Sänk volymen</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>Höj volymen</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>Stäng av eller slå på ljudet</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Expandera eller fäll ihop Music Island</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Dölj Music Island</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>Kortkommandon</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Ställ in kortkommandon för Session Dock, överlägg och musik.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>Öppna kortkommandon</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>Sök kortkommandon</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>Återställ alla</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>Rensa</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>Tryck på ett kortkommando</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>Använd högst två modifieringstangenter.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Håll ned Ctrl eller Alt tillsammans med en annan tangent.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} används redan av en annan app.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} används redan av {1}.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>Musikkortkommandon utanför spel</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>Låt musikkortkommandon fungera när du inte är i ett spel.</value>
+  </data>
 </root>

@@ -10504,4 +10504,121 @@ Activar RiShade?</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>para escoller</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Mostrar ou ocultar o Session Dock</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>Abre o chat</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>Abre o navegador do servidor</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>Xogos abertos</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>Abrir o historial do xogo</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>Música aberta</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>Abre os detalles do servidor</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>Abrir comentarios da comunidade</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>Abre o navegador</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>Copiar a ligazón de invitación</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>Mostrar ou ocultar a localización do servidor</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>Mostrar ou ocultar o reloxo</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>Mostrar ou ocultar o punto de mira</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>Mostrar ou ocultar as pulsacións de teclas</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Mostrar ou ocultar Music Island</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>Inicia ou detén a gravación ou garda un clip</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>Xoga ou fai unha pausa</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>Pista anterior</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>Próxima pista</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>Rebobina 10 segundos</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>Salta 10 segundos</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>Baixa o volume</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>Subir o volume</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>Silenciar ou activar o silencio</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Expande ou contrae Music Island</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Ocultar Music Island</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>Atallos de teclado</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Establece atallos para o Session Dock, superposicións e música.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>Abrir atallos de teclado</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>Buscar atallos de teclado</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>Restablecer todo</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>Preme un atallo</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>Use como máximo dúas teclas modificadoras.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Mantén presionado Ctrl ou Alt xunto con outra tecla.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} xa o usa outra aplicación.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} xa o utiliza {1}.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>Atallos de música fóra dos xogos</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>Permite que os atallos de música funcionen mentres non esteas nun xogo.</value>
+  </data>
 </root>

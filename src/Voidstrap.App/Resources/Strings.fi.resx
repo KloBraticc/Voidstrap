@@ -10809,4 +10809,121 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>valitaksesi</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Näytä tai piilota Session Dock</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>Avaa chat</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>Avaa palvelimen selain</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>Avoimet pelit</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>Avaa pelihistoria</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>Avoin musiikki</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>Avaa palvelimen tiedot</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>Avaa yhteisön arvostelut</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>Avaa selain</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>Kopioi kutsulinkki</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>Näytä tai piilota palvelimen sijainti</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>Näytä tai piilota kello</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>Näytä tai piilota hiusristikko</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>Näytä tai piilota näppäinpainallukset</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Näytä tai piilota Music Island</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>Aloita tai lopeta tallennus tai tallenna leike</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>Toista tai keskeytä</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>Edellinen kappale</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>Seuraava kappale</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>Kelaa taaksepäin 10 sekuntia</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>Hyppää 10 sekuntia eteenpäin</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>Vähennä äänenvoimakkuutta</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>Lisää äänenvoimakkuutta</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>Mykistä tai poista mykistys</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Laajenna tai tiivistä Music Island</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Piilota Music Island</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>Pikanäppäimet</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Aseta pikakuvakkeet Session Dock:lle, peittokuville ja musiikille.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>Avaa pikanäppäimet</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>Hae pikanäppäimiä</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>Nollaa kaikki</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>Tyhjennä</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>Paina pikanäppäintä</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>Käytä enintään kahta muokkausnäppäintä.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Pidä Ctrl:ta tai Alt:ta yhdessä toisen avaimen kanssa.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} on jo toisen sovelluksen käytössä.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{1} käyttää jo kohdetta {0}.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>Musiikin pikakuvakkeet pelien ulkopuolella</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>Anna musiikin pikanäppäimet toimia, kun et ole pelissä.</value>
+  </data>
 </root>

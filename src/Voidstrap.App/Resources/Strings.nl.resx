@@ -10810,4 +10810,121 @@ RiShade inschakelen?</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>om te kiezen</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Session Dock tonen of verbergen</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>Chat openen</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>Serverbrowser openen</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>Games openen</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>Gamegeschiedenis openen</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>Muziek openen</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>Serverdetails openen</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>Communityrecensies openen</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>Browser openen</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>Uitnodigingslink kopiëren</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>Serverlocatie tonen of verbergen</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>Klok tonen of verbergen</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>Richtkruis tonen of verbergen</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>Toetsaanslagen tonen of verbergen</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Music Island tonen of verbergen</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>Opname starten of stoppen, of een clip opslaan</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>Afspelen of pauzeren</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>Vorig nummer</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>Volgend nummer</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>10 seconden terugspoelen</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>10 seconden vooruitspoelen</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>Volume omlaag</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>Volume omhoog</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>Dempen of dempen opheffen</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Music Island uit- of samenvouwen</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Music Island verbergen</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>Sneltoetsen</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Stel sneltoetsen in voor de Session Dock, overlays en muziek.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>Sneltoetsen openen</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>Sneltoetsen zoeken</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>Alles herstellen</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>Wissen</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>Druk op een sneltoets</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>Gebruik maximaal twee modificatietoetsen.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Houd Ctrl of Alt ingedrukt samen met een andere toets.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} wordt al gebruikt door een andere app.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} wordt al gebruikt door {1}.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>Muzieksneltoetsen buiten games</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>Laat muzieksneltoetsen werken terwijl je niet in een game zit.</value>
+  </data>
 </root>

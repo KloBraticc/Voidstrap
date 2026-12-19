@@ -10498,4 +10498,121 @@ Alefa ve ny RiShade?</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>hifidianana</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Asehoy na afeno ny Session Dock</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>Sokafy ny chat</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>Sokafy ny mpizara mpizara</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>Lalao misokatra</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>Sokafy ny tantaran'ny lalao</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>Mozika misokatra</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>Sokafy ny antsipirian'ny mpizara</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>Sokafy ny hevitra momba ny fiaraha-monina</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>Sokafy ny navigateur</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>Adikao ny rohy fanasana</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>Asehoy na afeno ny toerana misy ny mpizara</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>Asehoy na afeno ny famantaranandro</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>Asehoy na afeno ny crosshair</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>Asehoy na afeno ny fanendry bokotra</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Asehoy na afeno ny Music Island</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>Atombohy na atsaharo ny firaketana, na tehirizo clip</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>Milalao na miato</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>Lalana teo aloha</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>Lalana manaraka</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>Avereno 10 segondra</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>Mandrosoa 10 segondra</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>Mihena ny feo</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>Mihabetsaka ny feo</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>Mangina na atsaharo</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Ampitomboy na atsaharo ny Music Island</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Afeno ny Music Island</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>Fanalavirana amin'ny fitendry</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Mametraha hitsin-dàlana ho an'ny Session Dock, overlay ary mozika.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>Sokafy ny fanalavirana amin'ny fitendry</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>Hitady fanalavirana amin'ny fitendry</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>Avereno daholo</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>Fafana</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>Tsindrio ny fanalavirana</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>Mampiasà fanalahidy roa farafahakeliny.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Tazony miaraka amin'ny fanalahidy hafa ny Ctrl na Alt.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>Efa ampiasain'ny rindranasa hafa ny {0}.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} dia efa ampiasain'ny {1}.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>Hitsikilo mozika ivelan'ny lalao</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>Avelao hiasa ny hitsin-dàlana mozika raha tsy ao anaty lalao ianao.</value>
+  </data>
 </root>

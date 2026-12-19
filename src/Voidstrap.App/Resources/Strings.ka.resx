@@ -10504,4 +10504,121 @@ Uptime: {1}
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>ასარჩევად</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>აჩვენეთ ან დამალეთ Session Dock</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>გახსენით ჩატი</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>გახსენით სერვერის ბრაუზერი</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>გახსენით თამაშები</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>გახსენით თამაშის ისტორია</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>გახსენით მუსიკა</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>გახსენით სერვერის დეტალები</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>გახსენით საზოგადოების მიმოხილვები</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>გახსენით ბრაუზერი</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>დააკოპირეთ მოწვევის ბმული</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>სერვერის მდებარეობის ჩვენება ან დამალვა</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>საათის ჩვენება ან დამალვა</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>ჯვრისწერის ჩვენება ან დამალვა</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>კლავიშების ჩვენება ან დამალვა</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Music Island ჩვენება ან დამალვა</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>დაიწყეთ ან შეაჩერეთ ჩაწერა, ან შეინახეთ კლიპი</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>დაკვრა ან პაუზა</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>წინა სიმღერა</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>შემდეგი სიმღერა</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>გადახვევა 10 წამით</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>გადადით წინ 10 წამით</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>ხმის დაწევა</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>მოცულობის გაზრდა</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>დადუმება ან დადუმება</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>გააფართოვეთ ან ჩაკეცეთ Music Island</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Music Island დამალვა</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>კლავიატურის მალსახმობები</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>დააყენეთ მალსახმობები Session Dock, გადაფარვები და მუსიკა.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>კლავიატურის მალსახმობების გახსნა</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>კლავიატურის მალსახმობების ძიება</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>გადატვირთეთ ყველა</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>გასუფთავება</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>დააჭირეთ მალსახმობს</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>გამოიყენეთ მაქსიმუმ ორი მოდიფიკატორი კლავიში.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>დაიჭირეთ Ctrl ან Alt სხვა გასაღებთან ერთად.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} უკვე გამოიყენება სხვა აპის მიერ.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} უკვე გამოიყენება {1}-ის მიერ.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>მუსიკის მალსახმობები თამაშების გარეთ</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>ნება მიეცით მუსიკის მალსახმობებს იმუშაოს, სანამ თამაშში არ ხართ.</value>
+  </data>
 </root>

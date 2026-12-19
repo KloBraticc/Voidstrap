@@ -10503,4 +10503,121 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>για επιλογή</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Εμφάνιση ή απόκρυψη του Session Dock</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>Ανοίξτε τη συνομιλία</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>Ανοίξτε το πρόγραμμα περιήγησης διακομιστή</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>Ανοιχτά παιχνίδια</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>Ανοίξτε το ιστορικό παιχνιδιών</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>Ανοιχτή μουσική</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>Ανοίξτε τα στοιχεία διακομιστή</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>Ανοίξτε τις κριτικές της κοινότητας</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>Ανοίξτε το πρόγραμμα περιήγησης</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>Αντιγραφή συνδέσμου πρόσκλησης</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>Εμφάνιση ή απόκρυψη τοποθεσίας διακομιστή</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>Εμφάνιση ή απόκρυψη ρολογιού</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>Εμφάνιση ή απόκρυψη σταυρόνημα</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>Εμφάνιση ή απόκρυψη πλήκτρων</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Εμφάνιση ή απόκρυψη Music Island</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>Έναρξη ή διακοπή εγγραφής ή αποθήκευση ενός κλιπ</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>Αναπαραγωγή ή παύση</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>Προηγούμενο κομμάτι</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>Επόμενο κομμάτι</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>Επαναφορά 10 δευτερόλεπτα</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>Μετάβαση 10 δευτερόλεπτα μπροστά</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>Μείωση έντασης</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>Αύξηση έντασης</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>Σίγαση ή κατάργηση σίγασης</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Ανάπτυξη ή σύμπτυξη Music Island</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Απόκρυψη Music Island</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>Συντομεύσεις πληκτρολογίου</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Ορίστε συντομεύσεις για το Session Dock, επικαλύψεις και μουσική.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>Άνοιγμα συντομεύσεων πληκτρολογίου</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>Αναζήτηση συντομεύσεων πληκτρολογίου</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>Επαναφορά όλων</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>Απαλοιφή</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>Πατήστε μια συντόμευση</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>Χρησιμοποιήστε το πολύ δύο πλήκτρα τροποποίησης.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Κρατήστε το Ctrl ή το Alt μαζί με ένα άλλο κλειδί.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>Το {0} χρησιμοποιείται ήδη από άλλη εφαρμογή.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>Το {0} χρησιμοποιείται ήδη από τον χρήστη {1}.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>Συντομεύσεις μουσικής εκτός παιχνιδιών</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>Αφήστε τις συντομεύσεις μουσικής να λειτουργούν ενώ δεν είστε σε παιχνίδι.</value>
+  </data>
 </root>

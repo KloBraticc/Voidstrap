@@ -10503,4 +10503,121 @@ RiShade فعال کریں؟</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>منتخب کرنے کے لیے</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Session Dock دکھائیں یا چھپائیں</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>چیٹ کھولیں</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>سرور براؤزر کھولیں</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>گیمز کھولیں</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>گیم کی تاریخ کھولیں</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>موسیقی کھولیں</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>سرور کی تفصیلات کھولیں</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>کمیونٹی کے جائزے کھولیں</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>براؤزر کھولیں</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>دعوت کا لنک کاپی کریں</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>سرور کا مقام دکھائیں یا چھپائیں</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>گھڑی دکھائیں یا چھپائیں</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>کراس ہیئر دکھائیں یا چھپائیں</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>دبائی گئی کیز دکھائیں یا چھپائیں</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Music Island دکھائیں یا چھپائیں</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>ریکارڈنگ شروع یا بند کریں، یا کلپ محفوظ کریں</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>چلائیں یا روکیں</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>پچھلا ٹریک</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>اگلا ٹریک</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>10 سیکنڈ پیچھے</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>10 سیکنڈ آگے</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>آواز کم کریں</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>آواز بڑھائیں</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>آواز بند یا چالو کریں</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Music Island پھیلائیں یا سمیٹیں</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Music Island چھپائیں</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>کی بائنڈنگز</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Session Dock، اوورلیز اور موسیقی کے لیے شارٹ کٹ مقرر کریں۔</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>کی بائنڈنگز کھولیں</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>کی بائنڈنگز تلاش کریں</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>سب ری سیٹ کریں</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>صاف کریں</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>کوئی شارٹ کٹ دبائیں</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>زیادہ سے زیادہ دو موڈیفائر کیز استعمال کریں۔</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Ctrl یا Alt کو کسی دوسری کی کے ساتھ دبائے رکھیں۔</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} پہلے سے کسی دوسری ایپ کے زیر استعمال ہے۔</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} پہلے سے {1} کے لیے استعمال ہو رہا ہے۔</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>گیمز سے باہر موسیقی کے شارٹ کٹ</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>جب آپ گیم میں نہ ہوں تب بھی موسیقی کے شارٹ کٹ کام کریں۔</value>
+  </data>
 </root>

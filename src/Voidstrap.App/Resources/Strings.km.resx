@@ -10504,4 +10504,121 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>ដើម្បីជ្រើសរើស</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>បង្ហាញ ឬលាក់ Session Dock</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>បើកការជជែក</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>បើកកម្មវិធីរុករកតាមអ៊ីនធឺណិត</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>បើកហ្គេម</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>បើកប្រវត្តិហ្គេម</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>បើកតន្ត្រី</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>បើកព័ត៌មានលម្អិតអំពីម៉ាស៊ីនមេ</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>បើកការវាយតម្លៃសហគមន៍</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>បើកកម្មវិធីរុករក</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>ចម្លងតំណអញ្ជើញ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>បង្ហាញ ឬលាក់ទីតាំងម៉ាស៊ីនមេ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>បង្ហាញឬលាក់នាឡិកា</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>បង្ហាញឬលាក់សក់វែង</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>បង្ហាញ ឬលាក់ការចុចគ្រាប់ចុច</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>បង្ហាញ ឬលាក់ Music Island</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>ចាប់ផ្តើម ឬបញ្ឈប់ការថត ឬរក្សាទុកឃ្លីប</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>លេងឬផ្អាក</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>បទមុន។</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>បទបន្ទាប់</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>ត្រឡប់ 10 វិនាទី</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>រំលងទៅមុខ 10 វិនាទី</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>កម្រិតសំឡេងចុះក្រោម</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>បង្កើនកម្រិតសំឡេង</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>បិទ​សំឡេង ឬ​បិទ​សំឡេង</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>ពង្រីក ឬបង្រួម Music Island</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>លាក់ Music Island</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>ផ្លូវកាត់ក្ដារចុច</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>កំណត់ផ្លូវកាត់សម្រាប់ Session Dock ការត្រួតលើគ្នា និងតន្ត្រី។</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>បើកផ្លូវកាត់ក្ដារចុច</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>ស្វែងរកផ្លូវកាត់ក្ដារចុច</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>កំណត់ឡើងវិញទាំងអស់។</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>សម្អាត</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>ចុចផ្លូវកាត់</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>ប្រើសោកែប្រែច្រើនបំផុតពីរ។</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>សង្កត់ Ctrl ឬ Alt រួមគ្នាជាមួយសោផ្សេងទៀត។</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} កំពុងប្រើដោយកម្មវិធីផ្សេងរួចហើយ។</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} ត្រូវ​បាន​ប្រើ​រួច​ហើយ​ដោយ {1} ។</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>ផ្លូវកាត់តន្ត្រីនៅខាងក្រៅហ្គេម</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>អនុញ្ញាតឱ្យផ្លូវកាត់តន្ត្រីដំណើរការខណៈពេលដែលអ្នកមិននៅក្នុងហ្គេម។</value>
+  </data>
 </root>

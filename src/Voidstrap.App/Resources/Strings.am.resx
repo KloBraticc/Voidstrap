@@ -10503,4 +10503,121 @@ RiShade ይንቃ?</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>ለመምረጥ</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Session Dock አሳይ ወይም ደብቅ</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>ውይይት ክፈት</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>የአገልጋይ አሳሽ ይክፈቱ</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>ጨዋታዎችን ክፈት</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>የጨዋታ ታሪክን ክፈት</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>ሙዚቃ ክፈት</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>የአገልጋይ ዝርዝሮችን ይክፈቱ</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>የማህበረሰብ ግምገማዎችን ይክፈቱ</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>አሳሽ ክፈት</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>የግብዣ አገናኝ ቅዳ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>የአገልጋይ ቦታን አሳይ ወይም ደብቅ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>ሰዓት አሳይ ወይም ደብቅ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>የፀጉር መቆራረጥን አሳይ ወይም ደብቅ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>የቁልፍ ጭነቶችን አሳይ ወይም ደብቅ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Music Island አሳይ ወይም ደብቅ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>መቅዳት ይጀምሩ ወይም ያቁሙ፣ ወይም ቅንጥብ ያስቀምጡ</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>ይጫወቱ ወይም ለአፍታ ያቁሙ</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>የቀድሞ ትራክ</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>ቀጣይ ትራክ</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>10 ሰከንድ ወደኋላ መመለስ</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>10 ሰከንድ ወደፊት ይዝለሉ</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>የድምጽ መጠን ይቀንሳል</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>ድምጽ ጨምር</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>ድምጸ-ከል አንሳ ወይም አንሳ</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Music Island ዘርጋ ወይም ሰብስብ</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Music Island ደብቅ</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>የቁልፍ አቋራጮች</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>ለSession Dock፣ ተደራቢዎች እና ሙዚቃ አቋራጮችን ያዘጋጁ።</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>የቁልፍ አቋራጮችን ክፈት</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>የቁልፍ አቋራጮችን ፈልግ</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>ሁሉንም ዳግም አስጀምር</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>አጽዳ</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>አቋራጭ ይጫኑ</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>ቢበዛ ሁለት መቀየሪያ ቁልፎችን ተጠቀም።</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Ctrl ወይም Alt ከሌላ ቁልፍ ጋር አብረው ይያዙ።</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} አስቀድሞ በሌላ መተግበሪያ ጥቅም ላይ ውሏል።</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} አስቀድሞ በ{1} ጥቅም ላይ ውሏል።</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>ከጨዋታዎች ውጭ የሙዚቃ አቋራጮች</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>በጨዋታ ውስጥ በማይሆኑበት ጊዜ የሙዚቃ አቋራጮች እንዲሰሩ ያድርጉ።</value>
+  </data>
 </root>

@@ -10503,4 +10503,121 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>ఎంచుకోవడానికి</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Session Dockను చూపించు లేదా దాచు</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>చాట్ తెరువు</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>సర్వర్ బ్రౌజర్ తెరువు</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>గేమ్‌లు తెరువు</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>గేమ్ చరిత్ర తెరువు</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>సంగీతం తెరువు</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>సర్వర్ వివరాలు తెరువు</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>కమ్యూనిటీ సమీక్షలు తెరువు</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>బ్రౌజర్ తెరువు</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>ఆహ్వాన లింక్‌ను కాపీ చేయి</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>సర్వర్ స్థానాన్ని చూపించు లేదా దాచు</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>గడియారాన్ని చూపించు లేదా దాచు</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>క్రాస్‌హెయిర్‌ను చూపించు లేదా దాచు</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>నొక్కిన కీలను చూపించు లేదా దాచు</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Music Islandను చూపించు లేదా దాచు</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>రికార్డింగ్ ప్రారంభించు లేదా ఆపు, లేదా క్లిప్ సేవ్ చేయి</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>ప్లే చేయి లేదా పాజ్ చేయి</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>మునుపటి పాట</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>తదుపరి పాట</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>10 సెకన్లు వెనక్కి</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>10 సెకన్లు ముందుకు</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>వాల్యూమ్ తగ్గించు</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>వాల్యూమ్ పెంచు</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>మ్యూట్ లేదా అన్‌మ్యూట్ చేయి</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Music Islandను విస్తరించు లేదా కుదించు</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Music Islandను దాచు</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>కీ షార్ట్‌కట్‌లు</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Session Dock, ఓవర్‌లేలు మరియు సంగీతం కోసం షార్ట్‌కట్‌లను సెట్ చేయండి.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>కీ షార్ట్‌కట్‌లను తెరువు</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>కీ షార్ట్‌కట్‌లను వెతుకు</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>అన్నీ రీసెట్ చేయి</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>క్లియర్ చేయి</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>ఒక షార్ట్‌కట్ నొక్కండి</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>గరిష్ఠంగా రెండు మాడిఫైయర్ కీలను ఉపయోగించండి.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Ctrl లేదా Altను మరొక కీతో కలిపి పట్టుకోండి.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0}ను ఇప్పటికే మరొక యాప్ ఉపయోగిస్తోంది.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} ఇప్పటికే {1} కోసం ఉపయోగించబడుతోంది.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>గేమ్‌ల బయట సంగీత షార్ట్‌కట్‌లు</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>మీరు గేమ్‌లో లేనప్పుడు కూడా సంగీత షార్ట్‌కట్‌లు పని చేయనివ్వండి.</value>
+  </data>
 </root>

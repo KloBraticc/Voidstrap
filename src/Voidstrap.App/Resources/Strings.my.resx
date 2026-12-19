@@ -10503,4 +10503,121 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>ရွေးချယ်ရန်</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Session Dock ကို ပြရန် သို့မဟုတ် ဖျောက်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>ချတ်ဖွင့်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>ဆာဗာ ဘရောက်ဇာ ဖွင့်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>ဂိမ်းများ ဖွင့်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>ဂိမ်းမှတ်တမ်း ဖွင့်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>ဂီတ ဖွင့်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>ဆာဗာအသေးစိတ် ဖွင့်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>အသိုင်းအဝိုင်း သုံးသပ်ချက်များ ဖွင့်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>ဘရောက်ဇာ ဖွင့်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>ဖိတ်ကြားချက်လင့်ခ် ကူးယူရန်</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>ဆာဗာတည်နေရာကို ပြရန် သို့မဟုတ် ဖျောက်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>နာရီကို ပြရန် သို့မဟုတ် ဖျောက်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>ချိန်ရွယ်အမှတ်ကို ပြရန် သို့မဟုတ် ဖျောက်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>နှိပ်ထားသော ကီးများကို ပြရန် သို့မဟုတ် ဖျောက်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Music Island ကို ပြရန် သို့မဟုတ် ဖျောက်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>ရိုက်ကူးမှု စတင်ရန် သို့မဟုတ် ရပ်ရန်၊ သို့မဟုတ် ကလစ် သိမ်းရန်</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>ဖွင့်ရန် သို့မဟုတ် ခဏရပ်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>ယခင်သီချင်း</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>နောက်သီချင်း</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>၁၀ စက္ကန့် နောက်ပြန်</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>၁၀ စက္ကန့် ရှေ့သို့</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>အသံ လျှော့ရန်</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>အသံ မြှင့်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>အသံပိတ်ရန် သို့မဟုတ် ပြန်ဖွင့်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Music Island ကို ချဲ့ရန် သို့မဟုတ် ခေါက်ရန်</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Music Island ကို ဖျောက်ရန်</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>ကီးဖြတ်လမ်းများ</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Session Dock၊ အပေါ်ထပ်များနှင့် ဂီတအတွက် ဖြတ်လမ်းများ သတ်မှတ်ပါ။</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>ကီးဖြတ်လမ်းများ ဖွင့်ရန်</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>ကီးဖြတ်လမ်းများ ရှာရန်</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>အားလုံး ပြန်လည်သတ်မှတ်ရန်</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>ရှင်းလင်းရန်</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>ဖြတ်လမ်းတစ်ခု နှိပ်ပါ</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>ပြုပြင်ကီး နှစ်ခုထက် မပိုစေဘဲ သုံးပါ။</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Ctrl သို့မဟုတ် Alt ကို အခြားကီးတစ်ခုနှင့်အတူ ဖိထားပါ။</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} ကို အခြားအက်ပ်က အသုံးပြုနေပြီ။</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} ကို {1} အတွက် အသုံးပြုထားပြီး ဖြစ်သည်။</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>ဂိမ်းပြင်ပ ဂီတဖြတ်လမ်းများ</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>ဂိမ်းထဲမရှိချိန်တွင်လည်း ဂီတဖြတ်လမ်းများ အလုပ်လုပ်ပါစေ။</value>
+  </data>
 </root>

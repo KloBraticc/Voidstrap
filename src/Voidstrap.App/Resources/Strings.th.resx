@@ -10809,4 +10809,121 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>เพื่อเลือก</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>แสดงหรือซ่อน Session Dock</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>เปิดแชท</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>เปิดตัวเลือกเซิร์ฟเวอร์</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>เปิดเกม</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>เปิดประวัติเกม</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>เปิดเพลง</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>เปิดรายละเอียดเซิร์ฟเวอร์</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>เปิดรีวิวจากชุมชน</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>เปิดเบราว์เซอร์</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>คัดลอกลิงก์คำเชิญ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>แสดงหรือซ่อนตำแหน่งเซิร์ฟเวอร์</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>แสดงหรือซ่อนนาฬิกา</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>แสดงหรือซ่อนเป้าเล็ง</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>แสดงหรือซ่อนปุ่มที่กด</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>แสดงหรือซ่อน Music Island</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>เริ่มหรือหยุดบันทึก หรือบันทึกคลิป</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>เล่นหรือหยุดชั่วคราว</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>เพลงก่อนหน้า</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>เพลงถัดไป</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>ย้อนกลับ 10 วินาที</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>ข้ามไปข้างหน้า 10 วินาที</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>ลดเสียง</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>เพิ่มเสียง</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>ปิดเสียงหรือเปิดเสียง</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>ขยายหรือย่อ Music Island</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>ซ่อน Music Island</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>ปุ่มลัด</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>ตั้งค่าปุ่มลัดสำหรับ Session Dock โอเวอร์เลย์ และเพลง</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>เปิดปุ่มลัด</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>ค้นหาปุ่มลัด</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>รีเซ็ตทั้งหมด</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>ล้าง</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>กดปุ่มลัด</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>ใช้ปุ่มปรับแต่งได้ไม่เกินสองปุ่ม</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>กด Ctrl หรือ Alt ค้างไว้พร้อมกับปุ่มอื่น</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} ถูกใช้โดยแอปอื่นแล้ว</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} ถูกใช้สำหรับ {1} แล้ว</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>ปุ่มลัดเพลงนอกเกม</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>ให้ปุ่มลัดเพลงทำงานแม้คุณไม่ได้อยู่ในเกม</value>
+  </data>
 </root>

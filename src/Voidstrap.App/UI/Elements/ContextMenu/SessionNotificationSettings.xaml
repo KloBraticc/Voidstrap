@@ -169,14 +169,14 @@
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-              <TextBlock Text="Keybindings" Style="{StaticResource Label}" />
-              <TextBlock Text="View and manage Session Dock, overlay, and Music Island shortcuts." Style="{StaticResource Hint}" />
+              <TextBlock Text="{resources:Loc Ui_Keybindings_Title}" Style="{StaticResource Label}" />
+              <TextBlock Text="{resources:Loc Ui_Keybindings_SettingsDescription}" Style="{StaticResource Hint}" />
             </StackPanel>
             <ui:Button Grid.Column="1" Appearance="Secondary" Padding="14,7" VerticalAlignment="Center"
                        Focusable="False" Click="OpenKeybindings_Click">
               <StackPanel Orientation="Horizontal">
                 <TextBlock Text="&#xE765;" Style="{StaticResource Glyph}" Margin="0,0,7,0" />
-                <TextBlock Text="Open Keybindings" FontSize="13" FontWeight="SemiBold" />
+                <TextBlock Text="{resources:Loc Ui_Keybindings_Open}" FontSize="13" FontWeight="SemiBold" />
               </StackPanel>
             </ui:Button>
           </Grid>

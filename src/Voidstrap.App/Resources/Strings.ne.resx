@@ -10504,4 +10504,121 @@ RiShade सक्षम गर्ने?</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>छान्न</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Session Dock देखाउनुहोस् वा लुकाउनुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>च्याट खोल्नुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>सर्भर ब्राउजर खोल्नुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>खेलहरू खोल्नुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>खेल इतिहास खोल्नुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>सङ्गीत खोल्नुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>सर्भर विवरण खोल्नुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>समुदाय समीक्षाहरू खोल्नुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>ब्राउजर खोल्नुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>निमन्त्रणा लिङ्क प्रतिलिपि गर्नुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>सर्भरको स्थान देखाउनुहोस् वा लुकाउनुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>घडी देखाउनुहोस् वा लुकाउनुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>क्रसहेयर देखाउनुहोस् वा लुकाउनुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>थिचिएका कुञ्जीहरू देखाउनुहोस् वा लुकाउनुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Music Island देखाउनुहोस् वा लुकाउनुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>रेकर्डिङ सुरु वा बन्द गर्नुहोस्, वा क्लिप सुरक्षित गर्नुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>बजाउनुहोस् वा रोक्नुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>अघिल्लो ट्र्याक</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>अर्को ट्र्याक</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>१० सेकेन्ड पछाडि</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>१० सेकेन्ड अगाडि</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>आवाज घटाउनुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>आवाज बढाउनुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>म्युट वा अनम्युट गर्नुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Music Island फैलाउनुहोस् वा खुम्च्याउनुहोस्</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Music Island लुकाउनुहोस्</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>किबाइन्डिङहरू</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Session Dock, ओभरले र सङ्गीतका लागि सर्टकटहरू सेट गर्नुहोस्।</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>किबाइन्डिङहरू खोल्नुहोस्</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>किबाइन्डिङहरू खोज्नुहोस्</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>सबै रिसेट गर्नुहोस्</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>खाली गर्नुहोस्</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>एउटा सर्टकट थिच्नुहोस्</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>बढीमा दुईवटा मोडिफायर कुञ्जी प्रयोग गर्नुहोस्।</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Ctrl वा Alt लाई अर्को कुञ्जीसँगै थिचिराख्नुहोस्।</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} पहिले नै अर्को एपले प्रयोग गरिरहेको छ।</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} पहिले नै {1} का लागि प्रयोग भइसकेको छ।</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>खेलबाहिर सङ्गीत सर्टकटहरू</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>तपाईं खेलमा नहुँदा पनि सङ्गीत सर्टकटहरू काम गरून्।</value>
+  </data>
 </root>

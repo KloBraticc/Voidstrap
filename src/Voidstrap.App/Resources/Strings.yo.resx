@@ -10499,4 +10499,121 @@ Apeere:
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>lati yan</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Ṣàfihàn tàbí fi Session Dock pamọ́</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>Ṣí ìjíròrò</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>Ṣí aṣàwákiri olupin</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>Ṣí àwọn eré</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>Ṣí ìtàn eré</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>Ṣí orin</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>Ṣí àlàyé olupin</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>Ṣí àwọn àtúnyẹ̀wò àwùjọ</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>Ṣí aṣàwákiri</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>Daakọ ọ̀nà ìfiwépè</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>Ṣàfihàn tàbí fi ibi olupin pamọ́</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>Ṣàfihàn tàbí fi aago pamọ́</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>Ṣàfihàn tàbí fi àmì ìfojúsùn pamọ́</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>Ṣàfihàn tàbí fi àwọn bọ́tìnì tí a tẹ̀ pamọ́</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Ṣàfihàn tàbí fi Music Island pamọ́</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>Bẹ̀rẹ̀ tàbí dá gbígbàsílẹ̀ dúró, tàbí fi agekuru pamọ́</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>Ṣeré tàbí dánu dúró</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>Orin tó ṣáájú</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>Orin tó kàn</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>Padà sẹ́yìn ìṣẹ́jú-àáyá 10</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>Lọ síwájú ìṣẹ́jú-àáyá 10</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>Dín ohùn kù</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>Gbé ohùn sókè</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>Pa ohùn tàbí ṣí ohùn</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Fẹ̀ tàbí ká Music Island</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Fi Music Island pamọ́</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>Àwọn ọ̀nà àbùjá bọ́tìnì</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Ṣètò àwọn ọ̀nà àbùjá fún Session Dock, àwọn ìbòjú àti orin.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>Ṣí àwọn ọ̀nà àbùjá bọ́tìnì</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>Wá àwọn ọ̀nà àbùjá bọ́tìnì</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>Tún gbogbo rẹ̀ ṣètò</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>Pa rẹ́</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>Tẹ ọ̀nà àbùjá kan</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>Lo bọ́tìnì àyípadà méjì ní púpọ̀ jùlọ.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Di Ctrl tàbí Alt mú pẹ̀lú bọ́tìnì mìíràn.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>Ohun èlò mìíràn ti ń lo {0} tẹ́lẹ̀.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>A ti ń lo {0} fún {1} tẹ́lẹ̀.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>Àwọn ọ̀nà àbùjá orin ní òde eré</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>Jẹ́ kí àwọn ọ̀nà àbùjá orin ṣiṣẹ́ nígbà tí o kò sí nínú eré.</value>
+  </data>
 </root>

@@ -10504,4 +10504,121 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>තෝරා ගැනීමට</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Session Dock පෙන්වන්න හෝ සඟවන්න</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>චැට් විවෘත කරන්න</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>සේවාදායක බ්‍රවුසරය විවෘත කරන්න</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>ක්‍රීඩා විවෘත කරන්න</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>ක්‍රීඩා ඉතිහාසය විවෘත කරන්න</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>සංගීතය විවෘත කරන්න</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>සේවාදායක විස්තර විවෘත කරන්න</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>ප්‍රජා සමාලෝචන විවෘත කරන්න</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>බ්‍රවුසරය විවෘත කරන්න</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>ආරාධනා සබැඳිය පිටපත් කරන්න</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>සේවාදායක ස්ථානය පෙන්වන්න හෝ සඟවන්න</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>ඔරලෝසුව පෙන්වන්න හෝ සඟවන්න</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>ඉලක්ක සලකුණ පෙන්වන්න හෝ සඟවන්න</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>එබූ යතුරු පෙන්වන්න හෝ සඟවන්න</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Music Island පෙන්වන්න හෝ සඟවන්න</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>පටිගත කිරීම අරඹන්න හෝ නවත්වන්න, නැතහොත් ක්ලිපයක් සුරකින්න</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>වාදනය කරන්න හෝ විරාම කරන්න</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>පෙර ගීතය</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>ඊළඟ ගීතය</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>තත්පර 10ක් පසුපසට</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>තත්පර 10ක් ඉදිරියට</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>හඬ අඩු කරන්න</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>හඬ වැඩි කරන්න</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>නිහඬ කරන්න හෝ හඬ නැවත දමන්න</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Music Island විහිදන්න හෝ හකුළන්න</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Music Island සඟවන්න</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>යතුරු කෙටිමං</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Session Dock, ආවරණ සහ සංගීතය සඳහා කෙටිමං සකසන්න.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>යතුරු කෙටිමං විවෘත කරන්න</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>යතුරු කෙටිමං සොයන්න</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>සියල්ල යළි සකසන්න</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>හිස් කරන්න</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>කෙටිමඟක් ඔබන්න</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>උපරිම විකරණ යතුරු දෙකක් භාවිත කරන්න.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Ctrl හෝ Alt වෙනත් යතුරක් සමඟ අල්ලාගෙන සිටින්න.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} දැනටමත් වෙනත් යෙදුමක් භාවිත කරයි.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} දැනටමත් {1} සඳහා භාවිත වේ.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>ක්‍රීඩාවලින් පිටත සංගීත කෙටිමං</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>ඔබ ක්‍රීඩාවක නොසිටින විටත් සංගීත කෙටිමං ක්‍රියා කිරීමට ඉඩ දෙන්න.</value>
+  </data>
 </root>

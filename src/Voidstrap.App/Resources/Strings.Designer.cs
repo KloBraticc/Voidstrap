@@ -834,21 +834,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_MusicIsland_Description => ResourceManager.GetString("Ui.MusicIsland.Description", resourceCulture);
 
-        public static string Ui_Keybindings_Title => ResourceManager.GetString("Ui.Keybindings.Title", resourceCulture);
-        public static string Ui_Keybindings_SettingsDescription => ResourceManager.GetString("Ui.Keybindings.SettingsDescription", resourceCulture);
-        public static string Ui_Keybindings_Open => ResourceManager.GetString("Ui.Keybindings.Open", resourceCulture);
-        public static string Ui_Keybindings_Search => ResourceManager.GetString("Ui.Keybindings.Search", resourceCulture);
-        public static string Ui_Keybindings_Command => ResourceManager.GetString("Ui.Keybindings.Command", resourceCulture);
-        public static string Ui_Keybindings_Keybinding => ResourceManager.GetString("Ui.Keybindings.Keybinding", resourceCulture);
-        public static string Ui_Keybindings_Source => ResourceManager.GetString("Ui.Keybindings.Source", resourceCulture);
-        public static string Ui_Keybindings_None => ResourceManager.GetString("Ui.Keybindings.None", resourceCulture);
-        public static string Ui_Keybindings_NotConfigurable => ResourceManager.GetString("Ui.Keybindings.NotConfigurable", resourceCulture);
-        public static string Ui_Keybindings_NotConfigurableHint => ResourceManager.GetString("Ui.Keybindings.NotConfigurableHint", resourceCulture);
-        public static string Ui_Keybindings_Edit => ResourceManager.GetString("Ui.Keybindings.Edit", resourceCulture);
-        public static string Ui_Keybindings_Add => ResourceManager.GetString("Ui.Keybindings.Add", resourceCulture);
-        public static string Ui_Keybindings_Reset => ResourceManager.GetString("Ui.Keybindings.Reset", resourceCulture);
-        public static string Ui_Keybindings_Delete => ResourceManager.GetString("Ui.Keybindings.Delete", resourceCulture);
-        public static string Ui_Keybindings_ResetAll => ResourceManager.GetString("Ui.Keybindings.ResetAll", resourceCulture);
 
         public static string Ui_MusicIsland_Position => ResourceManager.GetString("Ui.MusicIsland.Position", resourceCulture);
 
@@ -868,8 +853,6 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_SessionDockSpotify_Title => ResourceManager.GetString("Ui.Mods.SessionDockSpotify.Title", resourceCulture);
 
-        public static string Ui_Mods_SessionDockMusicOutsideGame_Title => ResourceManager.GetString("Ui.Mods.SessionDockMusicOutsideGame.Title", resourceCulture);
-        public static string Ui_Mods_SessionDockMusicOutsideGame_Description => ResourceManager.GetString("Ui.Mods.SessionDockMusicOutsideGame.Description", resourceCulture);
 
         public static string Ui_Mods_SessionDockSounds => ResourceManager.GetString("Ui.Mods.SessionDockSounds", resourceCulture);
 
@@ -2341,6 +2324,19 @@ namespace Voidstrap.Resources {
         public static string Ui_Misc_CommandPlacedInFrontOfSober => ResourceManager.GetString("Ui.Misc.CommandPlacedInFrontOfSober", resourceCulture);
 
         public static string Ui_Misc_None => ResourceManager.GetString("Ui.Misc.None", resourceCulture);
+        public static string Ui_Keybindings_Title => ResourceManager.GetString("Ui.Keybindings.Title", resourceCulture);
+        public static string Ui_Keybindings_SettingsDescription => ResourceManager.GetString("Ui.Keybindings.SettingsDescription", resourceCulture);
+        public static string Ui_Keybindings_Open => ResourceManager.GetString("Ui.Keybindings.Open", resourceCulture);
+        public static string Ui_Keybindings_Search => ResourceManager.GetString("Ui.Keybindings.Search", resourceCulture);
+        public static string Ui_Keybindings_ResetAll => ResourceManager.GetString("Ui.Keybindings.ResetAll", resourceCulture);
+        public static string Ui_Keybindings_Clear => ResourceManager.GetString("Ui.Keybindings.Clear", resourceCulture);
+        public static string Ui_Keybindings_RecordHint => ResourceManager.GetString("Ui.Keybindings.RecordHint", resourceCulture);
+        public static string Ui_Keybindings_MaxKeysHint => ResourceManager.GetString("Ui.Keybindings.MaxKeysHint", resourceCulture);
+        public static string Ui_Keybindings_ModifierHint => ResourceManager.GetString("Ui.Keybindings.ModifierHint", resourceCulture);
+        public static string Ui_Keybindings_UnavailableHint => ResourceManager.GetString("Ui.Keybindings.UnavailableHint", resourceCulture);
+        public static string Ui_Keybindings_AssignedHint => ResourceManager.GetString("Ui.Keybindings.AssignedHint", resourceCulture);
+        public static string Ui_Mods_SessionDockMusicOutsideGame_Title => ResourceManager.GetString("Ui.Mods.SessionDockMusicOutsideGame.Title", resourceCulture);
+        public static string Ui_Mods_SessionDockMusicOutsideGame_Description => ResourceManager.GetString("Ui.Mods.SessionDockMusicOutsideGame.Description", resourceCulture);
 
         public static string Ui_Misc_RunRobloxThroughXWayland => ResourceManager.GetString("Ui.Misc.RunRobloxThroughXWayland", resourceCulture);
 

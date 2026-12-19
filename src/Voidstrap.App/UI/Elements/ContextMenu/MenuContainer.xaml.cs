@@ -849,7 +849,7 @@ public partial class MenuContainer : WpfUiWindow
                 );
                 break;
             case "keybindings":
-                _sessionDock?.ShowTool("keybindings", "Keybindings", () => new SessionKeybindingsWindow());
+                _sessionDock?.ShowTool("keybindings", Strings.Ui_Keybindings_Title, () => new SessionKeybindingsWindow());
                 break;
             case "clips":
                 if (App.Settings.Prop.ClipperEnabled)

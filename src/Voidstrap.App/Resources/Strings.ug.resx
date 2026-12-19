@@ -10503,4 +10503,121 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>تاللاش</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Session Dock نى كۆرسەت ياكى يوشۇر</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>پاراڭنى ئاچ</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>مۇلازىمېتىر كۆرگۈچنى ئاچ</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>ئويۇنلارنى ئاچ</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>ئويۇن تارىخىنى ئاچ</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>مۇزىكىنى ئاچ</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>مۇلازىمېتىر تەپسىلاتىنى ئاچ</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>جامائەت باھالىرىنى ئاچ</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>توركۆرگۈنى ئاچ</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>تەكلىپ ئۇلانمىسىنى كۆچۈر</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>مۇلازىمېتىر ئورنىنى كۆرسەت ياكى يوشۇر</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>سائەتنى كۆرسەت ياكى يوشۇر</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>نىشان بەلگىسىنى كۆرسەت ياكى يوشۇر</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>بېسىلغان كۇنۇپكىلارنى كۆرسەت ياكى يوشۇر</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Music Island نى كۆرسەت ياكى يوشۇر</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>خاتىرىلەشنى باشلا ياكى توختات، ياكى بىر پارچە ساقلا</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>قوي ياكى ۋاقىتلىق توختات</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>ئالدىنقى ناخشا</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>كېيىنكى ناخشا</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>10 سېكۇنت كەينىگە</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>10 سېكۇنت ئالدىغا</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>ئاۋازنى پەسەيت</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>ئاۋازنى ئۆستۈر</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>ئاۋازنى ئۆچۈر ياكى ئاچ</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Music Island نى يېيىش ياكى يىغىش</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Music Island نى يوشۇر</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>تېزلەتمە كۇنۇپكىلار</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Session Dock، قاپلاق ۋە مۇزىكا ئۈچۈن تېزلەتمە كۇنۇپكا بەلگىلەڭ.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>تېزلەتمە كۇنۇپكىلارنى ئاچ</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>تېزلەتمە كۇنۇپكىلارنى ئىزدە</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>ھەممىنى ئەسلىگە قايتۇر</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>تازىلا</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>بىر تېزلەتمە كۇنۇپكا بېسىڭ</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>ئەڭ كۆپ ئىككى ئۆزگەرتكۈچ كۇنۇپكا ئىشلىتىڭ.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Ctrl ياكى Alt نى باشقا كۇنۇپكا بىلەن بىللە بېسىپ تۇرۇڭ.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} نى باشقا ئەپ ئىشلىتىۋاتىدۇ.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} ئاللىبۇرۇن {1} ئۈچۈن ئىشلىتىلگەن.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>ئويۇندىن سىرت مۇزىكا تېزلەتمىلىرى</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>ئويۇندا بولمىغان ۋاقتىڭىزدىمۇ مۇزىكا تېزلەتمىلىرى ئىشلىسۇن.</value>
+  </data>
 </root>

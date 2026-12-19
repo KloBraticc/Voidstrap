@@ -10503,4 +10503,121 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>צו קלייַבן</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>ווײַזן אָדער באַהאַלטן Session Dock</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>עפֿענען שמועס</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>עפֿענען סערווער־בלעטערער</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>עפֿענען שפּילן</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>עפֿענען שפּיל־געשיכטע</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>עפֿענען מוזיק</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>עפֿענען סערווער־פּרטים</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>עפֿענען קהילה־רעצענזיעס</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>עפֿענען בלעטערער</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>קאָפּירן פֿאַרבעטונג־לינק</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>ווײַזן אָדער באַהאַלטן סערווער־אָרט</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>ווײַזן אָדער באַהאַלטן זייגער</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>ווײַזן אָדער באַהאַלטן צילצייכן</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>ווײַזן אָדער באַהאַלטן געדריקטע קלאַווישן</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>ווײַזן אָדער באַהאַלטן Music Island</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>אָנהייבן אָדער אָפּשטעלן רעקאָרדירן, אָדער אָפּהיטן אַ קליפּ</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>שפּילן אָדער פּויזע</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>פֿריִערדיקער טראַק</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>ווײַטערדיקער טראַק</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>10 סעקונדעס צוריק</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>10 סעקונדעס פֿאָרויס</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>שטילער</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>העכער</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>פֿאַרשטילן אָדער אָפּשטילן</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>פֿאַרברייטערן אָדער צונויפֿלייגן Music Island</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>באַהאַלטן Music Island</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>קלאַוויש־קיצורים</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>שטעלט אײַן קיצורים פֿאַר Session Dock, איבערשיכטן און מוזיק.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>עפֿענען קלאַוויש־קיצורים</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>זוכן קלאַוויש־קיצורים</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>צוריקשטעלן אַלץ</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>אויסמעקן</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>דריקט אַ קיצור</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>ניצט ניט מער ווי צוויי מאָדיפֿיצירער־קלאַווישן.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>האַלט Ctrl אָדער Alt צוזאַמען מיט אַן אַנדער קלאַוויש.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} ווערט שוין גענוצט פֿון אַן אַנדער אַפּ.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} ווערט שוין גענוצט פֿאַר {1}.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>מוזיק־קיצורים אַרויס פֿון שפּילן</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>לאָזט מוזיק־קיצורים אַרבעטן ווען איר זענט ניט אין אַ שפּיל.</value>
+  </data>
 </root>

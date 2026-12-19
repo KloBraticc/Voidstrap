@@ -10504,4 +10504,121 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>چونڊڻ</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Session Dock ڏيکاريو يا لڪايو</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>چيٽ کوليو</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>سرور براؤزر کوليو</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>رانديون کوليو</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>راندين جي تاريخ کوليو</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>موسيقي کوليو</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>سرور جا تفصيل کوليو</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>ڪميونٽي جا جائزا کوليو</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>براؤزر کوليو</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>دعوت جي لنڪ ڪاپي ڪريو</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>سرور جي جاءِ ڏيکاريو يا لڪايو</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>گھڙي ڏيکاريو يا لڪايو</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>ڪراس هيئر ڏيکاريو يا لڪايو</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>دٻايل ڪيز ڏيکاريو يا لڪايو</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Music Island ڏيکاريو يا لڪايو</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>رڪارڊنگ شروع يا بند ڪريو، يا ڪلپ محفوظ ڪريو</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>هلايو يا روڪيو</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>پويون ٽريڪ</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>ايندڙ ٽريڪ</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>10 سيڪنڊ پوئتي</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>10 سيڪنڊ اڳتي</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>آواز گھٽ</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>آواز وڌ</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>آواز بند يا چالو ڪريو</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Music Island وڌايو يا سميٽيو</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Music Island لڪايو</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>ڪي بائنڊنگز</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Session Dock، اوورليز ۽ موسيقي لاءِ شارٽ ڪٽ مقرر ڪريو.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>ڪي بائنڊنگز کوليو</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>ڪي بائنڊنگز ڳوليو</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>سڀ ري سيٽ ڪريو</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>صاف ڪريو</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>ڪو شارٽ ڪٽ دٻايو</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>وڌ ۾ وڌ ٻه موڊيفائر ڪيز استعمال ڪريو.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Ctrl يا Alt کي ٻي ڪيءِ سان گڏ دٻائي رکو.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} اڳ ۾ ئي ٻي ايپ استعمال ڪري رهي آهي.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} اڳ ۾ ئي {1} لاءِ استعمال ٿيل آهي.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>راندين کان ٻاهر موسيقي جا شارٽ ڪٽ</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>جڏهن توهان راند ۾ نه هجو ته به موسيقي جا شارٽ ڪٽ ڪم ڪن.</value>
+  </data>
 </root>

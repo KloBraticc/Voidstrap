@@ -10504,4 +10504,121 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>ਚੁਣਨ ਲਈ</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Session Dock ਦਿਖਾਓ ਜਾਂ ਲੁਕਾਓ</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>ਚੈਟ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>ਸਰਵਰ ਬ੍ਰਾਊਜ਼ਰ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>ਗੇਮਾਂ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>ਗੇਮ ਇਤਿਹਾਸ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>ਸੰਗੀਤ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>ਸਰਵਰ ਵੇਰਵੇ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>ਭਾਈਚਾਰੇ ਦੀਆਂ ਸਮੀਖਿਆਵਾਂ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>ਬ੍ਰਾਊਜ਼ਰ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>ਸੱਦਾ ਲਿੰਕ ਕਾਪੀ ਕਰੋ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>ਸਰਵਰ ਦੀ ਥਾਂ ਦਿਖਾਓ ਜਾਂ ਲੁਕਾਓ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>ਘੜੀ ਦਿਖਾਓ ਜਾਂ ਲੁਕਾਓ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>ਕਰਾਸਹੇਅਰ ਦਿਖਾਓ ਜਾਂ ਲੁਕਾਓ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>ਦੱਬੀਆਂ ਕੁੰਜੀਆਂ ਦਿਖਾਓ ਜਾਂ ਲੁਕਾਓ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Music Island ਦਿਖਾਓ ਜਾਂ ਲੁਕਾਓ</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਜਾਂ ਬੰਦ ਕਰੋ, ਜਾਂ ਕਲਿੱਪ ਸੇਵ ਕਰੋ</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>ਚਲਾਓ ਜਾਂ ਰੋਕੋ</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>ਪਿਛਲਾ ਟ੍ਰੈਕ</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>ਅਗਲਾ ਟ੍ਰੈਕ</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>10 ਸਕਿੰਟ ਪਿੱਛੇ</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>10 ਸਕਿੰਟ ਅੱਗੇ</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>ਆਵਾਜ਼ ਘਟਾਓ</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>ਆਵਾਜ਼ ਵਧਾਓ</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>ਮਿਊਟ ਜਾਂ ਅਨਮਿਊਟ ਕਰੋ</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Music Island ਫੈਲਾਓ ਜਾਂ ਸਮੇਟੋ</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Music Island ਲੁਕਾਓ</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>ਕੀਬਾਈਂਡਿੰਗ</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Session Dock, ਓਵਰਲੇ ਅਤੇ ਸੰਗੀਤ ਲਈ ਸ਼ਾਰਟਕੱਟ ਸੈੱਟ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>ਕੀਬਾਈਂਡਿੰਗ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>ਕੀਬਾਈਂਡਿੰਗ ਖੋਜੋ</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>ਸਭ ਰੀਸੈੱਟ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>ਸਾਫ਼ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>ਕੋਈ ਸ਼ਾਰਟਕੱਟ ਦਬਾਓ</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>ਵੱਧ ਤੋਂ ਵੱਧ ਦੋ ਮੋਡੀਫਾਇਰ ਕੁੰਜੀਆਂ ਵਰਤੋ।</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Ctrl ਜਾਂ Alt ਨੂੰ ਕਿਸੇ ਹੋਰ ਕੁੰਜੀ ਨਾਲ ਦਬਾ ਕੇ ਰੱਖੋ।</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} ਪਹਿਲਾਂ ਹੀ ਕੋਈ ਹੋਰ ਐਪ ਵਰਤ ਰਹੀ ਹੈ।</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} ਪਹਿਲਾਂ ਹੀ {1} ਲਈ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ।</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>ਗੇਮਾਂ ਤੋਂ ਬਾਹਰ ਸੰਗੀਤ ਸ਼ਾਰਟਕੱਟ</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>ਜਦੋਂ ਤੁਸੀਂ ਗੇਮ ਵਿੱਚ ਨਾ ਹੋਵੋ ਤਾਂ ਵੀ ਸੰਗੀਤ ਸ਼ਾਰਟਕੱਟ ਕੰਮ ਕਰਨ ਦਿਓ।</value>
+  </data>
 </root>

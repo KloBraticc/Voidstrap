@@ -10503,4 +10503,121 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Main.ToChoose" xml:space="preserve">
     <value>தேர்ந்தெடுக்க</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve">
+    <value>Session Dock-ஐக் காட்டு அல்லது மறை</value>
+  </data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve">
+    <value>அரட்டையைத் திற</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve">
+    <value>சேவையக உலாவியைத் திற</value>
+  </data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve">
+    <value>கேம்களைத் திற</value>
+  </data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve">
+    <value>கேம் வரலாற்றைத் திற</value>
+  </data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve">
+    <value>இசையைத் திற</value>
+  </data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve">
+    <value>சேவையக விவரங்களைத் திற</value>
+  </data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve">
+    <value>சமூக மதிப்புரைகளைத் திற</value>
+  </data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve">
+    <value>உலாவியைத் திற</value>
+  </data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve">
+    <value>அழைப்பு இணைப்பை நகலெடு</value>
+  </data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve">
+    <value>சேவையக இருப்பிடத்தைக் காட்டு அல்லது மறை</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve">
+    <value>கடிகாரத்தைக் காட்டு அல்லது மறை</value>
+  </data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve">
+    <value>குறிக்குறியைக் காட்டு அல்லது மறை</value>
+  </data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve">
+    <value>அழுத்திய விசைகளைக் காட்டு அல்லது மறை</value>
+  </data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve">
+    <value>Music Island-ஐக் காட்டு அல்லது மறை</value>
+  </data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve">
+    <value>பதிவைத் தொடங்கு அல்லது நிறுத்து, அல்லது கிளிப்பைச் சேமி</value>
+  </data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve">
+    <value>இயக்கு அல்லது இடைநிறுத்து</value>
+  </data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve">
+    <value>முந்தைய பாடல்</value>
+  </data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve">
+    <value>அடுத்த பாடல்</value>
+  </data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve">
+    <value>10 விநாடிகள் பின்னால்</value>
+  </data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve">
+    <value>10 விநாடிகள் முன்னால்</value>
+  </data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve">
+    <value>ஒலியைக் குறை</value>
+  </data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve">
+    <value>ஒலியைக் கூட்டு</value>
+  </data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve">
+    <value>ஒலியடக்கு அல்லது ஒலியை இயக்கு</value>
+  </data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve">
+    <value>Music Island-ஐ விரி அல்லது சுருக்கு</value>
+  </data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve">
+    <value>Music Island-ஐ மறை</value>
+  </data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve">
+    <value>விசைக் குறுக்குவழிகள்</value>
+  </data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve">
+    <value>Session Dock, மேலடுக்குகள் மற்றும் இசைக்கான குறுக்குவழிகளை அமை.</value>
+  </data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve">
+    <value>விசைக் குறுக்குவழிகளைத் திற</value>
+  </data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve">
+    <value>விசைக் குறுக்குவழிகளைத் தேடு</value>
+  </data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve">
+    <value>அனைத்தையும் மீட்டமை</value>
+  </data>
+  <data name="Ui.Keybindings.Clear" xml:space="preserve">
+    <value>அழி</value>
+  </data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve">
+    <value>ஒரு குறுக்குவழியை அழுத்து</value>
+  </data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve">
+    <value>அதிகபட்சம் இரண்டு மாற்றி விசைகளைப் பயன்படுத்து.</value>
+  </data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve">
+    <value>Ctrl அல்லது Alt-ஐ மற்றொரு விசையுடன் சேர்த்துப் பிடி.</value>
+  </data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve">
+    <value>{0} ஏற்கனவே வேறொரு ஆப்பால் பயன்படுத்தப்படுகிறது.</value>
+  </data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve">
+    <value>{0} ஏற்கனவே {1}க்குப் பயன்படுத்தப்படுகிறது.</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve">
+    <value>கேம்களுக்கு வெளியே இசைக் குறுக்குவழிகள்</value>
+  </data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve">
+    <value>நீங்கள் கேமில் இல்லாதபோதும் இசைக் குறுக்குவழிகள் வேலை செய்யட்டும்.</value>
+  </data>
 </root>
