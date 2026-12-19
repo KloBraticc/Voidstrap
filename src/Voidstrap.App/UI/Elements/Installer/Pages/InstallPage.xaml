@@ -26,7 +26,7 @@
         <ui:ToggleSwitch IsChecked="{Binding CreateStartMenuShortcuts, Mode=TwoWay}" />
       </controls:OptionControl>
     </StackPanel>
-    <ui:CardExpander Margin="0,20,0,0" IsExpanded="False" Header="{resources:Loc Ui_ModGen_MoreOptions}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
+    <ui:CardExpander Margin="0,4,0,0" IsExpanded="False" Header="{resources:Loc Ui_ModGen_MoreOptions}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsIntegration}">
       <StackPanel>
         <controls:OptionControl Margin="0,-8,0,0" Header="{resources:Loc Menu_Shortcuts_ExtractIcons_Title}">
           <ui:ToggleSwitch IsChecked="{Binding ExtractRobloxIcons, Mode=TwoWay}" />
