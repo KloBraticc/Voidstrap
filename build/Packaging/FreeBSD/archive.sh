@@ -31,7 +31,7 @@ cp "$ROOT/build/Packaging/FreeBSD/$APPLICATION_ID.metainfo.xml" "$BUNDLE/share/m
 cp "$ROOT/LICENSE" "$BUNDLE/share/licenses/voidstrap/LICENSE"
 cp "$ROOT/THIRD-PARTY-NOTICES.txt" "$ROOT/legal/sources/Bibata-Cursor-v2.0.7.tar.gz" "$BUNDLE/share/licenses/voidstrap/"
 [ ! -f "$NATIVE/GLFW-LICENSE.txt" ] || cp "$NATIVE/GLFW-LICENSE.txt" "$BUNDLE/share/licenses/voidstrap/GLFW-LICENSE.txt"
-[ ! -d "$PUBLISH/licenses" ] || find "$PUBLISH/licenses" -maxdepth 1 -type f -exec cp {} "$BUNDLE/share/licenses/voidstrap/" +
+[ ! -d "$PUBLISH/licenses" ] || find "$PUBLISH/licenses" -maxdepth 1 -type f -exec cp {} "$BUNDLE/share/licenses/voidstrap/" \;
 cat > "$BUNDLE/README.txt" <<EOF
 Voidstrap for FreeBSD
 
