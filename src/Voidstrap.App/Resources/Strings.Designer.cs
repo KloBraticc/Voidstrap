@@ -835,6 +835,8 @@ namespace Voidstrap.Resources {
         public static string Ui_MusicIsland_Description => ResourceManager.GetString("Ui.MusicIsland.Description", resourceCulture);
 
         public static string Ui_Keybindings_Title => ResourceManager.GetString("Ui.Keybindings.Title", resourceCulture);
+        public static string Ui_Keybindings_SettingsDescription => ResourceManager.GetString("Ui.Keybindings.SettingsDescription", resourceCulture);
+        public static string Ui_Keybindings_Open => ResourceManager.GetString("Ui.Keybindings.Open", resourceCulture);
         public static string Ui_Keybindings_Search => ResourceManager.GetString("Ui.Keybindings.Search", resourceCulture);
         public static string Ui_Keybindings_Command => ResourceManager.GetString("Ui.Keybindings.Command", resourceCulture);
         public static string Ui_Keybindings_Keybinding => ResourceManager.GetString("Ui.Keybindings.Keybinding", resourceCulture);

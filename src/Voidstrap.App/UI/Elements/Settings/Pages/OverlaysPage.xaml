@@ -27,13 +27,12 @@
           </Grid>
         </HeaderedContentControl.Header>
         <StackPanel>
-          <controls:OptionControl Header="Keybindings" Description="View and manage Session Dock, overlay, and Music Island shortcuts."
+          <controls:OptionControl Margin="0,-8,0,8" Header="{resources:Loc Ui_Keybindings_Title}" Description="{resources:Loc Ui_Keybindings_SettingsDescription}"
                                IsEnabled="{Binding SessionDockEnabled}">
-        <Button Padding="14,7" VerticalAlignment="Center" Click="OpenKeybindings_Click">
-          Open Keybindings
-        </Button>
+            <Button Padding="14,7" VerticalAlignment="Center" Click="OpenKeybindings_Click"
+                    Content="{resources:Loc Ui_Keybindings_Open}" />
           </controls:OptionControl>
-          <controls:OptionControl Margin="0,-8,0,0" Header="{resources:Loc Ui_Mods_SessionDockSpotify_Title}" Description="{resources:Loc Ui_Mods_SessionDockSpotify_Description}" IsEnabled="{Binding SessionDockEnabled}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
+          <controls:OptionControl Header="{resources:Loc Ui_Mods_SessionDockSpotify_Title}" Description="{resources:Loc Ui_Mods_SessionDockSpotify_Description}" IsEnabled="{Binding SessionDockEnabled}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">
             <ui:ToggleSwitch IsChecked="{Binding SessionDockSpotify, Mode=TwoWay}" />
           </controls:OptionControl>
           <controls:OptionControl Header="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Title}" Description="{resources:Loc Ui_Mods_SessionDockMusicOutsideGame_Description}" IsEnabled="{Binding SessionDockEnabled}" Visibility="{x:Static platform:PlatformFeatureVisibility.WindowsAndLinuxIntegration}">

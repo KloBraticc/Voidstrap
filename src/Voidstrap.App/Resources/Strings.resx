@@ -8837,6 +8837,8 @@ Install SteamVR now?</value>
   <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve"><value>Expand or collapse Music Island</value></data>
   <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve"><value>Hide Music Island</value></data>
   <data name="Ui.Keybindings.Title" xml:space="preserve"><value>Keybindings</value></data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve"><value>View and manage Session Dock, overlay, and Music Island shortcuts.</value></data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve"><value>Open Keybindings</value></data>
   <data name="Ui.Keybindings.Search" xml:space="preserve"><value>Search keybindings</value></data>
   <data name="Ui.Keybindings.Command" xml:space="preserve"><value>Command</value></data>
   <data name="Ui.Keybindings.Keybinding" xml:space="preserve"><value>Keybinding</value></data>
