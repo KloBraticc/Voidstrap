@@ -152,6 +152,10 @@
           <controls:MarkdownTextBlock MarkdownText="[srthMD](https://github.com/srthMD)" />
           <controls:MarkdownTextBlock MarkdownText="[axellse](https://github.com/axellse)" />
           <controls:MarkdownTextBlock MarkdownText="[BlueOutside](https://github.com/BlueOutside)" />
+          <controls:MarkdownTextBlock MarkdownText="[Cedri4](https://github.com/Cedri4)" />
+          <controls:MarkdownTextBlock MarkdownText="[Pedrodroks34](https://github.com/Pedrodroks34)" />
+          <controls:MarkdownTextBlock MarkdownText="[heronkil777-debug](https://github.com/heronkil777-debug)" />
+          <controls:MarkdownTextBlock MarkdownText="[obaba-samich](https://github.com/obaba-samich)" />
         </StackPanel>
       </controls:Expander>
       <controls:Expander Grid.Column="1" Margin="4,0,4,0" HeaderIcon="AppsAddIn28" HeaderText="{resources:Loc Menu_About_Contributors_FeatureIdeas}" IsExpanded="False">
