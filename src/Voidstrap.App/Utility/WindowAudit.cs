@@ -9257,8 +9257,10 @@ internal static class WindowAudit
             || !string.Equals(heading.Text, Voidstrap.Resources.Strings.Installer_Install_Title, StringComparison.Ordinal)
             || BoundsInWindow(heading, window).Top < -1.0
             || heading.ActualWidth + 1.0 < Voidstrap.UI.LinuxInlineText.MeasureCached(heading, heading.Text)
-            || window.FindName("StepDots") is not System.Windows.Controls.Panel dots
-            || dots.Children.Count == 0
+            || window.FindName("StepProgress") is not FrameworkElement progress
+            || progress.ActualWidth <= 0.0
+            || window.FindName("ArtStage") is not System.Windows.Controls.Panel art
+            || art.Children.Count == 0
             || window.FindName("RootFrame") is not FrameworkElement frame
             || frame.ActualWidth <= 0.0
             || frame.ActualHeight <= 0.0

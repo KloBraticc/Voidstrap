@@ -9,6 +9,7 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
     public MainWindowViewModel()
     {
         NextPageCommand = new RelayCommand(NextPage);
+        BackPageCommand = new RelayCommand(BackPage);
         CloseWindowCommand = new RelayCommand(CloseWindow);
     }
 
@@ -20,22 +21,30 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
 
     public Visibility CloseButtonVisibility { get; private set; } = Visibility.Visible;
 
+    public Visibility BackButtonVisibility { get; private set; } = Visibility.Collapsed;
+
     public int ButtonWidth { get; } = Locale.CurrentCulture.Name.StartsWith("bg", StringComparison.Ordinal) ? 112 : 96;
 
     public ICommand NextPageCommand { get; }
+
+    public ICommand BackPageCommand { get; }
 
     public ICommand CloseWindowCommand { get; }
 
     public event EventHandler? NextPageRequest;
 
+    public event EventHandler? BackPageRequest;
+
     public event EventHandler? CloseWindowRequest;
 
-    public void SetStep(string heading, bool lastStep)
+    public void SetStep(string heading, bool canGoBack, bool lastStep)
     {
         StepHeading = heading;
         CloseButtonVisibility = lastStep ? Visibility.Collapsed : Visibility.Visible;
+        BackButtonVisibility = canGoBack ? Visibility.Visible : Visibility.Collapsed;
         OnPropertyChanged(nameof(StepHeading));
         OnPropertyChanged(nameof(CloseButtonVisibility));
+        OnPropertyChanged(nameof(BackButtonVisibility));
     }
 
     public void SetButtonEnabled(string type, bool state)
@@ -50,6 +59,11 @@ public class MainWindowViewModel : NotifyPropertyChangedViewModel
     {
         NextButtonText = text;
         OnPropertyChanged(nameof(NextButtonText));
+    }
+
+    private void BackPage()
+    {
+        BackPageRequest?.Invoke(this, EventArgs.Empty);
     }
 
     private void NextPage()

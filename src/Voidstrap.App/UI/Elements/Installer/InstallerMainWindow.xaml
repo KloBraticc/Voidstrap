@@ -14,13 +14,20 @@
       </ui:NavigationBase.Items>
     </ui:NavigationStore>
     <ui:TitleBar Name="RootTitleBar" Grid.Row="0" Padding="8" Title="{resources:Loc Installer_Title}" Icon="pack://application:,,,/Voidstrap.png" ForceShutdown="False" MinimizeToTray="False" ShowMaximize="False" UseSnapLayout="True" />
-    <Grid Grid.Row="1" Margin="28,4,28,16">
+    <Grid Grid.Row="1" Margin="28,0,28,14">
       <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
-      <TextBlock Name="StepHeadingText" Grid.Column="0" VerticalAlignment="Center" FontSize="24" FontWeight="SemiBold" Text="{Binding StepHeading, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
-      <StackPanel Name="StepDots" Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center" Orientation="Horizontal" />
+      <Viewbox Grid.Column="0" Width="56" Height="56" Margin="0,0,14,0" VerticalAlignment="Center" IsHitTestVisible="False">
+        <Grid Name="ArtStage" Width="220" Height="220" />
+      </Viewbox>
+      <TextBlock Name="StepHeadingText" Grid.Column="1" VerticalAlignment="Center" FontSize="24" FontWeight="SemiBold" Text="{Binding StepHeading, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+      <Grid Name="StepProgress" Grid.Column="2" Width="96" Height="4" Margin="16,0,0,0" VerticalAlignment="Center">
+        <Border CornerRadius="2" Opacity="0.5" Background="{DynamicResource TextFillColorDisabledBrush}" />
+        <Border Name="StepProgressFill" Width="0" HorizontalAlignment="Left" CornerRadius="2" Background="{DynamicResource SystemAccentBrush}" />
+      </Grid>
     </Grid>
     <Frame Name="RootFrame" Grid.Row="2" Margin="28,0,28,0" NavigationUIVisibility="Hidden" Navigated="RootFrame_Navigated" />
     <Border Grid.Row="3" Padding="28,14,28,18" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
@@ -29,9 +36,11 @@
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="*" />
           <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <ui:Button Grid.Column="0" MinWidth="{Binding ButtonWidth, Mode=OneTime}" Height="34" HorizontalContentAlignment="Center" Content="{resources:Loc Common_Close}" Command="{Binding CloseWindowCommand, Mode=OneTime}" Visibility="{Binding CloseButtonVisibility, Mode=OneWay}" />
-        <ui:Button Name="NextButton" Grid.Column="2" MinWidth="120" Height="34" HorizontalContentAlignment="Center" Appearance="Primary" Command="{Binding NextPageCommand, Mode=OneTime}" Content="{Binding NextButtonText, Mode=OneWay}" IsEnabled="{Binding NextButtonEnabled, Mode=OneWay}" />
+        <ui:Button Grid.Column="2" MinWidth="{Binding ButtonWidth, Mode=OneTime}" Height="34" Margin="0,0,8,0" HorizontalContentAlignment="Center" Content="{resources:Loc Common_Navigation_Back}" Command="{Binding BackPageCommand, Mode=OneTime}" Visibility="{Binding BackButtonVisibility, Mode=OneWay}" />
+        <ui:Button Name="NextButton" Grid.Column="3" MinWidth="120" Height="34" HorizontalContentAlignment="Center" Appearance="Primary" Command="{Binding NextPageCommand, Mode=OneTime}" Content="{Binding NextButtonText, Mode=OneWay}" IsEnabled="{Binding NextButtonEnabled, Mode=OneWay}" />
       </Grid>
     </Border>
     <Grid Name="ImportOverlay" Grid.Row="1" Grid.RowSpan="3" Visibility="Collapsed" Background="#80000000" MouseLeftButtonDown="ImportOverlay_MouseLeftButtonDown">

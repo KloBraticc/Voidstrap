@@ -5,7 +5,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
 using Voidstrap.UI.Elements.Base;
 using Voidstrap.UI.Elements.Dialogs;
 using Voidstrap.UI.Elements.Installer.Pages;
@@ -17,10 +16,6 @@ namespace Voidstrap.UI.Elements.Installer;
 
 public partial class MainWindow : WpfUiWindow, INavigationWindow
 {
-    private const string CurrentStepBrushKey = "SystemAccentBrush";
-
-    private const string OtherStepBrushKey = "TextFillColorDisabledBrush";
-
     internal readonly MainWindowViewModel _viewModel = new MainWindowViewModel();
 
     private readonly List<Type> _pages = CreatePages();
@@ -62,16 +57,23 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _viewModel.SetButtonEnabled("next", true);
         _viewModel.CloseWindowRequest += OnCloseWindowRequest;
         _viewModel.NextPageRequest += OnNextPageRequest;
+        _viewModel.BackPageRequest += OnBackPageRequest;
         DataContext = _viewModel;
         InitializeComponent();
         NavigationSoundSuppressor.Attach(RootFrame);
         _importFadeOut.Completed += ImportFadeOut_Completed;
+        Loaded += MainWindow_Loaded;
         Closing += MainWindow_Closing;
         Closed += MainWindow_Closed;
         if (Voidstrap.Utility.Platform.UsesPortableUi)
             RootFrame.SizeChanged += RootFrame_SizeChanged;
-        BuildStepDots();
         ShowStep(_currentPage);
+    }
+
+    private void MainWindow_Loaded(object sender, RoutedEventArgs e)
+    {
+        Loaded -= MainWindow_Loaded;
+        PaintStep(_currentPage);
     }
 
     private static List<Type> CreatePages()
@@ -92,30 +94,129 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         return Strings.Installer_Install_Title;
     }
 
-    private void BuildStepDots()
-    {
-        StepDots.Children.Clear();
-        for (int i = 0; i < _pages.Count; i++)
-        {
-            StepDots.Children.Add(new Ellipse
-            {
-                Width = 8,
-                Height = 8,
-                Margin = new Thickness(i == 0 ? 0 : 6, 0, 0, 0),
-            });
-        }
-    }
-
     private void ShowStep(Type pageType)
     {
         int index = Math.Max(0, _pages.IndexOf(pageType));
         bool lastStep = index == _pages.Count - 1;
-        _viewModel.SetStep(HeadingFor(pageType), lastStep);
+        _viewModel.SetStep(HeadingFor(pageType), index > 0 && !lastStep, lastStep);
         _viewModel.SetNextButtonText(lastStep ? Strings.Common_Close : Strings.Common_Navigation_Next);
-        for (int i = 0; i < StepDots.Children.Count; i++)
+        if (IsLoaded)
+            PaintStep(pageType);
+    }
+
+    private void PaintStep(Type pageType)
+    {
+        int index = Math.Max(0, _pages.IndexOf(pageType));
+        double target = StepProgress.Width * (index + 1) / _pages.Count;
+        if (MotionReduced)
         {
-            if (StepDots.Children[i] is Ellipse dot)
-                dot.SetResourceReference(Shape.FillProperty, i == index ? CurrentStepBrushKey : OtherStepBrushKey);
+            StepProgressFill.BeginAnimation(WidthProperty, null);
+            StepProgressFill.Width = target;
+        }
+        else
+        {
+            StepProgressFill.BeginAnimation(WidthProperty, new DoubleAnimation(target, TimeSpan.FromMilliseconds(420))
+            {
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            });
+        }
+        ApplyArt(pageType);
+    }
+
+    private void ApplyArt(Type pageType)
+    {
+        bool animate = !MotionReduced;
+        foreach (UIElement old in ArtStage.Children.Cast<UIElement>().ToList())
+        {
+            if (!animate || old is not Grid oldLayer || oldLayer.Tag is not InstallerArt oldArt)
+            {
+                ArtStage.Children.Remove(old);
+                continue;
+            }
+            Leave(oldArt);
+            DoubleAnimation fade = new(0, TimeSpan.FromMilliseconds(120)) { BeginTime = TimeSpan.FromMilliseconds(300) };
+            fade.Completed += (_, _) => ArtStage.Children.Remove(oldLayer);
+            oldLayer.BeginAnimation(OpacityProperty, fade);
+        }
+        InstallerArt art = InstallerArt.For(pageType);
+        Grid layer = new() { Tag = art };
+        layer.Children.Add(art.Back);
+        layer.Children.Add(art.Badge);
+        if (art.Front != null)
+            layer.Children.Add(art.Front);
+        foreach (FrameworkElement part in ArtParts(art))
+            Rig(part);
+        if (!animate)
+            art.Motion?.Invoke(-180);
+        Rig(art.Badge).Rotate.Angle = art.BadgeAngle;
+        ArtStage.Children.Add(layer);
+        if (animate)
+            Enter(art, TimeSpan.FromMilliseconds(ArtStage.Children.Count > 1 ? 260 : 60));
+    }
+
+    private static IEnumerable<FrameworkElement> ArtParts(InstallerArt art) =>
+        art.Front == null ? [art.Back] : [art.Back, art.Front];
+
+    private static (ScaleTransform Scale, RotateTransform Rotate, TranslateTransform Move) Rig(FrameworkElement element)
+    {
+        if (element.RenderTransform is TransformGroup { Children.Count: 3 } existing)
+            return ((ScaleTransform)existing.Children[0], (RotateTransform)existing.Children[1], (TranslateTransform)existing.Children[2]);
+        ScaleTransform scale = new();
+        RotateTransform rotate = new();
+        TranslateTransform move = new();
+        element.RenderTransformOrigin = new Point(0.5, 0.5);
+        element.RenderTransform = new TransformGroup { Children = { scale, rotate, move } };
+        return (scale, rotate, move);
+    }
+
+    private static void Animate(DependencyObject target, DependencyProperty property, double from, double to, double ms, double delay, IEasingFunction? ease = null)
+    {
+        DoubleAnimation animation = new(from, to, TimeSpan.FromMilliseconds(ms))
+        {
+            BeginTime = TimeSpan.FromMilliseconds(delay),
+            EasingFunction = ease ?? new CubicEase { EasingMode = EasingMode.EaseOut },
+            FillBehavior = FillBehavior.HoldEnd,
+        };
+        target.SetValue(property, from);
+        ((IAnimatable)target).BeginAnimation(property, animation);
+    }
+
+    private static void Enter(InstallerArt art, TimeSpan delay)
+    {
+        double d = delay.TotalMilliseconds;
+        CubicEase pop = new() { EasingMode = EasingMode.EaseOut };
+        foreach (FrameworkElement part in ArtParts(art))
+        {
+            var rig = Rig(part);
+            Animate(rig.Scale, ScaleTransform.ScaleXProperty, 0.82, 1, 460, d, pop);
+            Animate(rig.Scale, ScaleTransform.ScaleYProperty, 0.82, 1, 460, d, pop);
+            Animate(rig.Move, TranslateTransform.YProperty, 14, 0, 460, d, pop);
+            Animate(part, OpacityProperty, 0, 1, 300, d);
+        }
+        art.Motion?.Invoke(d);
+        var badge = Rig(art.Badge);
+        double bd = d + 220;
+        BackEase spring = new() { Amplitude = 0.45, EasingMode = EasingMode.EaseOut };
+        Animate(art.Badge, OpacityProperty, 0, 1, 180, bd);
+        Animate(badge.Move, TranslateTransform.YProperty, art.BadgeRise, 0, 620, bd, spring);
+        Animate(badge.Rotate, RotateTransform.AngleProperty, art.BadgeAngle + 28, art.BadgeAngle, 720, bd, spring);
+        Animate(badge.Scale, ScaleTransform.ScaleXProperty, 0.6, 1, 620, bd, spring);
+        Animate(badge.Scale, ScaleTransform.ScaleYProperty, 0.6, 1, 620, bd, spring);
+    }
+
+    private static void Leave(InstallerArt art)
+    {
+        CubicEase ease = new() { EasingMode = EasingMode.EaseIn };
+        var badge = Rig(art.Badge);
+        Animate(badge.Move, TranslateTransform.YProperty, 0, art.BadgeRise, 220, 0, ease);
+        Animate(badge.Rotate, RotateTransform.AngleProperty, art.BadgeAngle, art.BadgeAngle + 18, 220, 0, ease);
+        Animate(art.Badge, OpacityProperty, 1, 0, 200, 0, ease);
+        foreach (FrameworkElement part in ArtParts(art))
+        {
+            var rig = Rig(part);
+            Animate(rig.Scale, ScaleTransform.ScaleXProperty, 1, 0.88, 260, 100, ease);
+            Animate(rig.Scale, ScaleTransform.ScaleYProperty, 1, 0.88, 260, 100, ease);
+            Animate(part, OpacityProperty, 1, 0, 220, 120, ease);
         }
     }
 
@@ -141,6 +242,15 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             App.Logger.WriteException(LOG_IDENT, ex);
         }
+    }
+
+    private void OnBackPageRequest(object? sender, EventArgs e)
+    {
+        int index = _pages.IndexOf(_currentPage);
+        if (_navigating || index <= 0 || index >= _pages.Count - 1)
+            return;
+        _viewModel.SetButtonEnabled("next", true);
+        Navigate(_pages[index - 1]);
     }
 
     private async Task NextPageAsync()
@@ -191,12 +301,16 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         NavigationSoundSuppressor.Detach(RootFrame);
         _fadePending = false;
         RootFrame.BeginAnimation(OpacityProperty, null);
+        StepProgressFill.BeginAnimation(WidthProperty, null);
+        ArtStage.Children.Clear();
         _importFadeOut.Completed -= ImportFadeOut_Completed;
         ReleaseImport();
+        Loaded -= MainWindow_Loaded;
         Closing -= MainWindow_Closing;
         Closed -= MainWindow_Closed;
         _viewModel.CloseWindowRequest -= OnCloseWindowRequest;
         _viewModel.NextPageRequest -= OnNextPageRequest;
+        _viewModel.BackPageRequest -= OnBackPageRequest;
         RootFrame.Navigated -= RootFrame_Navigated;
         RootFrame.SizeChanged -= RootFrame_SizeChanged;
         ImportOverlay.MouseLeftButtonDown -= ImportOverlay_MouseLeftButtonDown;

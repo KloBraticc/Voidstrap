@@ -17,8 +17,6 @@ public partial class PersonalizePage : UiPage
         InitializeComponent();
         ThemePanel.DataContext = _appearanceViewModel;
         ModsPanel.DataContext = _modsViewModel;
-        Loaded += OnPageLoaded;
-        Unloaded += OnPageUnloaded;
     }
 
     private void OnPageLoaded(object sender, RoutedEventArgs e)
@@ -32,8 +30,6 @@ public partial class PersonalizePage : UiPage
 
     private void OnPageUnloaded(object sender, RoutedEventArgs e)
     {
-        Loaded -= OnPageLoaded;
-        Unloaded -= OnPageUnloaded;
         _modsViewModel.Apply();
     }
 

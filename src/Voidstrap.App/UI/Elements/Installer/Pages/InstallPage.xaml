@@ -2,7 +2,7 @@
   <ui:UiPage.Resources>
     <controls:NullOrEmptyToVisibilityConverter x:Key="NullOrEmptyToVisibilityConverter" />
   </ui:UiPage.Resources>
-  <StackPanel Margin="0,0,4,16">
+  <StackPanel Margin="0,0,0,16">
     <TextBlock FontSize="14" FontWeight="SemiBold" Text="{Binding InstallLocationTitle}" TextWrapping="Wrap" />
     <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding InstallLocationDescription}" TextWrapping="Wrap" />
     <Grid Margin="0,8,0,0">
