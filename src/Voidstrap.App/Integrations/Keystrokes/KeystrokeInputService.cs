@@ -44,6 +44,7 @@ public static partial class KeystrokeInputService
     private static int _lastMouseY;
     private static int _generation;
     private static Dispatcher? _dispatcher;
+    private static IDisposable? _trackerLease;
 
     private static nint _keyboardHook;
     private static nint _mouseHook;
@@ -76,6 +77,7 @@ public static partial class KeystrokeInputService
             _active = true;
             _generation++;
             _dispatcher = System.Windows.Application.Current?.Dispatcher ?? Dispatcher.CurrentDispatcher;
+            _trackerLease ??= RobloxWindowTracker.Acquire();
 
             if (Voidstrap.Utility.Platform.IsWindows)
             {
@@ -114,6 +116,8 @@ public static partial class KeystrokeInputService
 
             _active = false;
             _generation++;
+            _trackerLease?.Dispose();
+            _trackerLease = null;
 
             if (Voidstrap.Utility.Platform.IsWindows)
             {
@@ -241,32 +245,73 @@ public static partial class KeystrokeInputService
 
         if (string.IsNullOrEmpty(name))
         {
-            KeystrokeAudioService.PlayKeySound();
+            PlaySound(false);
             return;
         }
 
-        if (isDown)
+        if (isDown && name is "LMB" or "RMB")
+            RecordClick(name == "LMB");
+
+        if (target.HasValue)
+            Raise(StateChanged, new KeystrokeInputState(target.Value, isDown));
+
+        if (KeyNamedChanged is { } named)
         {
-            if (name is "LMB" or "RMB")
-                RecordClick(name == "LMB");
-            if (name is "LMB" or "RMB" or "MMB")
+            foreach (Action<string, bool> handler in named.GetInvocationList().Cast<Action<string, bool>>())
+            {
+                try
+                {
+                    handler(name, isDown);
+                }
+                catch (Exception ex)
+                {
+                    App.Logger?.WriteException("KeystrokeInputService::ProcessInput", ex);
+                }
+            }
+        }
+
+        if (isDown)
+            PlaySound(name is "LMB" or "RMB" or "MMB");
+    }
+
+    private static void Raise(Action<KeystrokeInputState>? handlers, KeystrokeInputState state)
+    {
+        if (handlers == null)
+            return;
+        foreach (Action<KeystrokeInputState> handler in handlers.GetInvocationList().Cast<Action<KeystrokeInputState>>())
+        {
+            try
+            {
+                handler(state);
+            }
+            catch (Exception ex)
+            {
+                App.Logger?.WriteException("KeystrokeInputService::Raise", ex);
+            }
+        }
+    }
+
+    private static void PlaySound(bool mouse)
+    {
+        try
+        {
+            if (mouse)
                 KeystrokeAudioService.PlayMouseSound();
             else
                 KeystrokeAudioService.PlayKeySound();
         }
-
-        if (target.HasValue)
+        catch (Exception ex)
         {
-            StateChanged?.Invoke(new KeystrokeInputState(target.Value, isDown));
+            App.Logger?.WriteException("KeystrokeInputService::PlaySound", ex);
         }
-
-        KeyNamedChanged?.Invoke(name, isDown);
     }
 
     private static bool IsRobloxFocused()
     {
+        if (Voidstrap.Utility.Platform.IsWindows)
+            return RobloxWindowTracker.IsRobloxForeground();
         var rect = RobloxWindowTracker.Current;
-        return rect.Valid && rect.Foreground;
+        return rect.Valid ? rect.Foreground : OverlayHub.InGame;
     }
 
     private static void StartWindowsHooks()
