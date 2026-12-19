@@ -215,6 +215,13 @@ internal static class PluginAnchors
         (Panel? panel, UIElement? child) = AttachablePanel(target);
         if (panel == null || child == null)
             return item.Anchor + " is inside a layout that cannot hold extra items, pick a neighbour whose attachable flag is true";
+        bool topBarEnd = false;
+        if (TrailsTopNav(window, panel, child, item.Placement))
+        {
+            panel = window.TopNavIconsContent;
+            child = panel;
+            topBarEnd = true;
+        }
         if (item.Host != null && ReferenceEquals(item.Host.Parent, panel) && panel.Children.Contains(item.Host))
         {
             Render(item);
@@ -242,6 +249,8 @@ internal static class PluginAnchors
         };
         if (ReferenceEquals(panel, target) && item.Placement is "before" or "after")
             at = item.Placement == "before" ? 0 : panel.Children.Count;
+        if (topBarEnd)
+            at = panel.Children.Count;
         item.Host = host;
         panel.Children.Insert(Math.Clamp(at, 0, panel.Children.Count), host);
         Render(item);
@@ -449,6 +458,19 @@ internal static class PluginAnchors
         if (LogicalTreeHelper.FindLogicalNode(window, name) is FrameworkElement logical)
             return logical;
         return Descendants(window).OfType<FrameworkElement>().FirstOrDefault(e => e.Name == name);
+    }
+
+    private static bool TrailsTopNav(Voidstrap.UI.Elements.Settings.MainWindow window, Panel panel, UIElement child, string placement)
+    {
+        if (ReferenceEquals(panel, window.TopNavMovable))
+            return true;
+        if (!ReferenceEquals(panel, window.TopNavPanel))
+            return false;
+        int movable = panel.Children.IndexOf(window.TopNavMovable);
+        if (ReferenceEquals(child, panel))
+            return placement is "end" or "after";
+        int index = panel.Children.IndexOf(child);
+        return placement == "end" || index > movable || (index == movable && placement == "after");
     }
 
     private static (Panel? Panel, UIElement? Child) AttachablePanel(FrameworkElement target)
