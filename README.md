@@ -208,6 +208,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\publish-all.ps1 -Only linu
 
 The script publishes with Windows .NET, builds the Rust libraries in WSL and packages through WSL. WSL with Rust is always required, because the build stops without `libvoidimage.so`. Without the packaging tools in WSL, omit `-LinuxPackages` to allow a plain executable in `PublishedBuilds\Linux`. Git Bash alone cannot create the full glibc Linux package set.
 
+To build only an AppImage from Windows:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\publish-all.ps1 -Only linux-x64 -AppImage -NoPause
+```
+
+Use `-Only linux-arm64` for an ARM64 AppImage. The AppImage is saved in `PublishedBuilds\Linux`.
+
 **Building with Nix**
 
 With [Nix](https://nixos.org/download) and flakes enabled, build from the repository root:
