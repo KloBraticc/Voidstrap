@@ -93,6 +93,8 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
             if (!ReferenceEquals(resourceDictionary, _activeThemeDict) || !Application.Current.Resources.MergedDictionaries.Contains(resourceDictionary))
                 ReplaceThemeDictionary(resourceDictionary);
             _activeTheme = final;
+            if (Voidstrap.Utility.Platform.IsWindows)
+                InflateThemeValues(Application.Current.Resources);
         }
         catch (Exception ex)
         {
@@ -241,6 +243,60 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
             }
             return;
         }
+    }
+
+    private static readonly HashSet<string> StyleOnlyDictionaries = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        "Default.xaml",
+        "FastFlags.xaml",
+        "AnimationsDisabled.xaml"
+    };
+
+    private static void InflateThemeValues(ResourceDictionary resources)
+    {
+        const string LOG_IDENT = "WpfUiWindow::InflateThemeValues";
+        int failed = 0;
+        foreach (ResourceDictionary dictionary in resources.MergedDictionaries)
+            failed += InflateThemeValuesIn(dictionary);
+        if (failed > 0)
+            App.Logger?.WriteLine(LOG_IDENT, failed + " theme resources could not be created ahead of use");
+    }
+
+    private static int InflateThemeValuesIn(ResourceDictionary dictionary)
+    {
+        int failed = 0;
+        if (HoldsThemeValues(dictionary))
+        {
+            object[] keys = new object[dictionary.Count];
+            dictionary.Keys.CopyTo(keys, 0);
+            foreach (object key in keys)
+            {
+                if (key is Type)
+                    continue;
+                try
+                {
+                    _ = dictionary[key];
+                }
+                catch (Exception)
+                {
+                    failed++;
+                }
+            }
+        }
+        foreach (ResourceDictionary merged in dictionary.MergedDictionaries)
+            failed += InflateThemeValuesIn(merged);
+        return failed;
+    }
+
+    private static bool HoldsThemeValues(ResourceDictionary dictionary)
+    {
+        string? source = dictionary.Source?.OriginalString;
+        if (source == null)
+            return false;
+        if (source.Contains("/Styles/Theme/", StringComparison.OrdinalIgnoreCase) || source.Contains("/Styles/Assets/", StringComparison.OrdinalIgnoreCase))
+            return true;
+        int marker = source.IndexOf("/UI/Style/", StringComparison.OrdinalIgnoreCase);
+        return marker >= 0 && !StyleOnlyDictionaries.Contains(source.Substring(marker + "/UI/Style/".Length));
     }
 
     [LibraryImport("gdi32.dll")]
