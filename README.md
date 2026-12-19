@@ -190,19 +190,15 @@ This builds the current checkout, while `.#voidstrap` builds the latest release.
 <details>
   <summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/build-macos-dark.svg"><img src="assets/readme/build-macos-light.svg" alt="macOS build" width="82%" height="40" align="left"></picture><picture><img src="assets/readme/spacer.svg" alt="" width="1" height="40" align="middle"></picture></summary>
 
-**You need:** the .NET SDK described above, PowerShell 7 and Bash. On macOS, install Rust with [rustup](https://rustup.rs) and the Xcode Command Line Tools with `xcode-select --install`. Packaging also builds and signs the Rust virtual display helper.
-
-To build both macOS architectures on a Mac:
+**You need:** the .NET SDK, [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-macos), [Rust](https://rustup.rs) and the Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
 pwsh -NoProfile -File ./publish-all.ps1 -Only osx-arm64,osx-x64 -NoPause
 ```
 
-This creates a `.dmg` and `.zip` for each architecture in `PublishedBuilds/macOS`: `Voidstrap-osx-arm64` for Apple silicon and `Voidstrap-osx-x64` for Intel. Each package contains `Voidstrap.app` with .NET included.
+Output: a `.dmg` and `.zip` per architecture in `PublishedBuilds/macOS` (`osx-arm64` for Apple silicon, `osx-x64` for Intel). Set `MACOS_SIGN_IDENTITY` to sign and `MACOS_NOTARY_PROFILE` to notarize.
 
-Local packages use ad hoc signing without notarization. For Developer ID signing, set `MACOS_SIGN_IDENTITY`. To notarize, also set `MACOS_NOTARY_PROFILE` to your notarytool keychain profile.
-
-Windows can create macOS `.dmg` files through WSL 2. Install `genisoimage` in your WSL distribution, then run the PowerShell command with `-Only osx-arm64,osx-x64`. It produces a `.dmg` and `.tar.gz` for each architecture in `PublishedBuilds/macOS`. Linux can use the same command with `genisoimage` installed. These are uncompressed ISO 9660 disk images. Native macOS builds create compressed UDIF images. Git Bash alone can create the `.tar.gz` app bundles, but not `.dmg` files.
+**From Windows or Linux:** install `genisoimage` (in WSL on Windows) and run the same command.
 
 </details>
 
