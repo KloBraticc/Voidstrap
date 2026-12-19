@@ -194,7 +194,8 @@ public sealed class SpotifyEngine
               if (!a || seen[a.getAttribute('href')]) continue;
               seen[a.getAttribute('href')] = 1;
               var img = rows[i].querySelector('img');
-              out.push({ href: a.getAttribute('href'), name: this.text(a), detail: this.text(rows[i].querySelector('a[href^="/artist/"]')), image: img ? img.src : null });
+              var image = img ? (img.currentSrc || img.src || img.getAttribute('src') || null) : null;
+              out.push({ href: a.getAttribute('href'), name: this.text(a), detail: this.text(rows[i].querySelector('a[href^="/artist/"]')), image: image });
             }
             return out;
           },
@@ -832,7 +833,8 @@ public sealed class SpotifyEngine
         await gate.WaitAsync().ConfigureAwait(false);
         try
         {
-            string url = "https://open.spotify.com/oembed?url=" + Uri.EscapeDataString(PlayerUrl.TrimEnd('/') + item.Href);
+            string itemUrl = PlayerUrl.TrimEnd('/') + "/" + item.Href.TrimStart('/');
+            string url = "https://open.spotify.com/oembed?url=" + Uri.EscapeDataString(itemUrl);
             using JsonDocument document = JsonDocument.Parse(await Http.GetStringBoundedAsync(HttpClient, url).ConfigureAwait(false));
             return item with { Image = Text(document.RootElement, "thumbnail_url") };
         }

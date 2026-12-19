@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -350,6 +351,7 @@ public partial class SpotifyLibraryView : UserControl
         TimeSpan moveWindow = _shown ? TimeSpan.FromSeconds(2.5) : TimeSpan.FromSeconds(11);
         _isPlaying = now < _overrideUntil ? _overrideValue : state.Playing || now - _lastMoved < moveWindow;
         state = state with { Playing = _isPlaying };
+        ApplyCurrentTrackState(state.Title, state.Image, state.Playing);
         StateChanged?.Invoke(this, state);
         NowTitle.Text = IsPlaceholderTitle(state.Title) ? string.Empty : state.Title;
         NowArtist.Text = state.Artist;
@@ -383,6 +385,33 @@ public partial class SpotifyLibraryView : UserControl
         }
     }
 
+    private void ApplyCurrentTrackState(string title, string? imageUrl, bool isPlaying)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+            return;
+        if (ItemsList.ItemsSource is not IEnumerable<SpotifyItem> source)
+            return;
+        List<SpotifyItem> items = source.ToList();
+        bool changed = false;
+        for (int index = 0; index < items.Count; index++)
+        {
+            SpotifyItem item = items[index];
+            bool isCurrent = string.Equals(item.Name, title, StringComparison.OrdinalIgnoreCase);
+            string? nextImage = isCurrent && !string.IsNullOrWhiteSpace(imageUrl) ? imageUrl : item.Image;
+            if (isCurrent != item.IsCurrent || (isCurrent && isPlaying != item.IsPlaying) || !string.Equals(nextImage, item.Image, StringComparison.Ordinal))
+            {
+                items[index] = item with { Image = nextImage, IsCurrent = isCurrent, IsPlaying = isCurrent && isPlaying };
+                changed = true;
+            }
+        }
+        if (!changed)
+            return;
+        bool isLibrary = ReferenceEquals(ItemsList.ItemsSource, _library);
+        ItemsList.ItemsSource = items;
+        if (isLibrary)
+            _library = items;
+    }
+
     private void SetTransportControlsEnabled(bool enabled)
     {
         PlayPause.IsEnabled = enabled;
@@ -398,6 +427,7 @@ public partial class SpotifyLibraryView : UserControl
     {
         _lastTitle = IsPlaceholderTitle(track.Title) ? null : track.Title;
         _isPlaying = track.Playing;
+        ApplyCurrentTrackState(track.Title, null, track.Playing);
         NowTitle.Text = _lastTitle ?? string.Empty;
         NowArtist.Text = track.Artist;
         PositionText.Text = FormatTime(track.Position);
@@ -496,7 +526,8 @@ public partial class SpotifyLibraryView : UserControl
         Loading.Visibility = Visibility.Visible;
         _inTrackList = false;
         OpenHeader.Visibility = Visibility.Collapsed;
-        ItemsList.ItemsSource = await _engine.SearchAsync(SearchBox.Text.Trim());
+        List<SpotifyItem> results = await _engine.SearchAsync(SearchBox.Text.Trim());
+        ItemsList.ItemsSource = await SpotifyEngine.FillImagesAsync(results);
         Loading.Visibility = Visibility.Collapsed;
     }
 
@@ -547,7 +578,8 @@ public partial class SpotifyLibraryView : UserControl
         PlayAllButton.Visibility = canPlayAll ? Visibility.Visible : Visibility.Collapsed;
         ItemsList.ItemsSource = null;
         Loading.Visibility = Visibility.Visible;
-        ItemsList.ItemsSource = await loading;
+        List<SpotifyItem> tracks = await loading;
+        ItemsList.ItemsSource = await SpotifyEngine.FillImagesAsync(tracks);
         Loading.Visibility = Visibility.Collapsed;
         _inTrackList = true;
     }
