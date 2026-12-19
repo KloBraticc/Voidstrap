@@ -6,6 +6,9 @@ param(
 	[ValidatePattern('\A[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\z')]
 	[string]$Repository = 'KloBraticc/Voidstrap',
 
+	[ValidatePattern('\A[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\z')]
+	[string]$AssetRepository = 'KloBraticc/Voidstrap-Winget',
+
 	[Parameter(Mandatory = $true)]
 	[string]$OutputDirectory,
 
@@ -21,7 +24,7 @@ $packageFolder = Join-Path $OutputDirectory ("KloBraticc\Voidstrap\" + $Version)
 
 $assetName = 'Voidstrap-SelfContained.exe'
 $tag = 'v' + $Version
-$installerUrl = "https://github.com/$Repository/releases/download/$tag/$assetName"
+$installerUrl = "https://github.com/$AssetRepository/releases/download/$tag/$assetName"
 $releaseUrl = "https://github.com/$Repository/releases/tag/$tag"
 
 $downloads = Join-Path ([IO.Path]::GetTempPath()) ('VoidstrapWinget/' + [Guid]::NewGuid().ToString('N'))

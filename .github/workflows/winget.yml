@@ -21,7 +21,7 @@ jobs:
   submit:
     if: github.repository == 'KloBraticc/Voidstrap' && (github.event_name == 'workflow_dispatch' || !github.event.release.prerelease)
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -46,6 +46,50 @@ jobs:
             exit 1
           }
           "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Checkout release source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: v${{ steps.version.outputs.version }}
+          path: source
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: |
+            10.0.403
+            11.0.100
+
+      - name: Build self contained executable
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $out = Join-Path $env:RUNNER_TEMP 'selfcontained'
+          dotnet publish source/src/Voidstrap.App/Voidstrap.csproj -c Release -r win-x64 --self-contained true `
+            -p:PublishProfile=FolderProfile -p:PublishReadyToRun=false `
+            -p:IncludeAllContentForSelfExtract=true -p:EnableCompressionInSingleFile=true `
+            -p:ContinuousIntegrationBuild=true -p:IncludeSourceRevisionInInformationalVersion=false `
+            -o $out
+          Copy-Item (Join-Path $out 'Voidstrap.exe') (Join-Path $env:RUNNER_TEMP 'Voidstrap-SelfContained.exe')
+
+      - name: Upload to the WinGet release repository
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.WINGET_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:GH_TOKEN)) { throw 'WINGET_TOKEN is not configured' }
+          $tag = 'v' + $env:VERSION
+          $asset = Join-Path $env:RUNNER_TEMP 'Voidstrap-SelfContained.exe'
+          $repo = 'KloBraticc/Voidstrap-Winget'
+          gh release view $tag --repo $repo *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $asset --repo $repo --clobber
+          } else {
+            gh release create $tag $asset --repo $repo --title "Voidstrap $env:VERSION" --notes "Self contained build of https://github.com/KloBraticc/Voidstrap/releases/tag/$tag"
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'Uploading the self contained build failed' }
 
       - name: Set up WinGet
         shell: pwsh

@@ -1231,38 +1231,6 @@ function Invoke-WindowsLauncherBuild {
     Get-ChildItem -LiteralPath $Job.Target.OutDir -Filter '*.lib' -File -ErrorAction SilentlyContinue | Remove-Item -Force
 }
 
-function Invoke-WindowsSelfContainedBuild {
-    param([Parameter(Mandatory)] $Job)
-
-    $scArtifacts = Join-Path $ArtifactDir 'windows-selfcontained'
-    $scOut = Join-Path $scArtifacts 'out'
-    if (Test-Path -LiteralPath $scOut) { Remove-Item -LiteralPath $scOut -Recurse -Force }
-    $argList = @(
-        'publish', $WinProj,
-        '-c', $Configuration,
-        '-r', $Job.Target.Rid,
-        '-o', $scOut,
-        '--artifacts-path', $scArtifacts,
-        '--self-contained', 'true',
-        '-p:PublishProfile=FolderProfile',
-        '-p:PublishReadyToRun=false',
-        '-p:IncludeAllContentForSelfExtract=true',
-        '-p:EnableCompressionInSingleFile=true',
-        '-p:EnableWindowsTargeting=true'
-    ) + $PubOpts
-    $started = Start-DotNetProcess -Arguments $argList -WorkingDirectory $Root
-    $started.Process.WaitForExit()
-    $stdErr = [string]$started.StdErrTask.GetAwaiter().GetResult()
-    $stdOut = [string]$started.StdOutTask.GetAwaiter().GetResult()
-    $code = $started.Process.ExitCode
-    $started.Process.Dispose()
-    if ($code -ne 0) { throw "dotnet exited with code $code`n$stdOut`n$stdErr" }
-
-    $built = Join-Path $scOut 'Voidstrap.exe'
-    if (-not (Test-Path -LiteralPath $built -PathType Leaf)) { throw 'The self contained publish did not produce Voidstrap.exe' }
-    Copy-Item -LiteralPath $built -Destination (Join-Path $Job.Target.OutDir 'Voidstrap-SelfContained.exe') -Force
-}
-
 function Finish-PublishJob {
     param([Parameter(Mandatory)] $Job)
 
@@ -1298,14 +1266,6 @@ function Finish-PublishJob {
             } catch {
                 $Job.Failure = "The Windows launcher could not be built: $($_.Exception.Message)"
                 $Job.Status = 'Failed'
-            }
-            if ($Job.Status -eq 'Done') {
-                try {
-                    Invoke-WindowsSelfContainedBuild $Job
-                } catch {
-                    $Job.Failure = "The self contained Windows build could not be created: $($_.Exception.Message)"
-                    $Job.Status = 'Failed'
-                }
             }
         }
     }
@@ -2187,7 +2147,7 @@ if ($UseParallel) {
     Write-Host "Building $($buildNames -join ', ')" -ForegroundColor Cyan
 }
 $plannedPackages = [System.Collections.Generic.List[string]]::new()
-if (@($Targets | Where-Object { $_.Kind -eq 'windows' }).Count -gt 0) { $plannedPackages.Add('Windows: Voidstrap.exe, Voidstrap-SelfContained.exe') }
+if (@($Targets | Where-Object { $_.Kind -eq 'windows' }).Count -gt 0) { $plannedPackages.Add('Windows: Voidstrap.exe') }
 if ($selectedLinuxTargets.Count -gt 0) {
     if ($wantLinuxPackages) {
         $plannedFormats = @('tar.gz')

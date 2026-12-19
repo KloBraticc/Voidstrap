@@ -67,7 +67,7 @@ public partial class App : Application
             string.IsNullOrWhiteSpace(repository)
             || !System.Text.RegularExpressions.Regex.IsMatch(repository, "^KloBraticc/[A-Za-z0-9._-]+$")
         )
-            repository = "KloBraticc/Voidstrap";
+            repository = DefaultUpdateRepository;
         return "https://api.github.com/repos/" + repository + "/" + path;
     }
 
@@ -100,8 +100,10 @@ public partial class App : Application
     public const string RobloxPlayerAppName = "RobloxPlayerBeta";
 #if SELF_CONTAINED
     public const string WindowsReleaseAssetName = "Voidstrap-SelfContained.exe";
+    private const string DefaultUpdateRepository = "KloBraticc/Voidstrap-Winget";
 #else
     public const string WindowsReleaseAssetName = "Voidstrap.exe";
+    private const string DefaultUpdateRepository = "KloBraticc/Voidstrap";
 #endif
 
     internal const string ClassicVisualCppDownloadUrl =
