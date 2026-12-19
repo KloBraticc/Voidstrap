@@ -10276,9 +10276,6 @@ RiShade فعال شي؟</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>د نیټې حد</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>مجموعه د نیټې حد تعقیبوي، لیست ډول تعقیبوي.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>پیرودونه</value>
   </data>
@@ -10345,23 +10342,14 @@ RiShade فعال شي؟</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>فعالیت</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>په دې حساب کې د دې ډول لپاره هیڅ معامله نشته.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>د {0} راکړې ورکړې ښودل</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>ټولې {0} راکړې ورکړې</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>د نوي {0} راکړې ورکړې ښودل. د لیست محدودولو لپاره یو ډول غوره کړئ.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>پاتې</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>نور ښکاره کړئ</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>دا حساب هیڅ خوندي شوی ننوت ندی. دا بیا د حساب مدیر کې اضافه کړئ.</value>
@@ -10377,48 +10365,6 @@ RiShade فعال شي؟</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>پریمیم وظیفې</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>د توکو پلور</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>د روبوکس پیرود</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>پریمیم وظیفې</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>پریمیم تادیات</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>د ګروپ پریمیم تادیات</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>د ګروپ تادیات</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>د سوداګرۍ عاید</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>وابسته خرڅلاو</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>د اعلاناتو عاید</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>پیرودونه</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>د سوداګرۍ لګښتونه</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>د اعلان لګښت</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>د پراختیا کونکي تبادله</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>د ګروپ اعلاناتو عاید</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>د ښکیلتیا تادیات</value>

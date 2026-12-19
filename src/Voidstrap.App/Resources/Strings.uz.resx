@@ -10277,9 +10277,6 @@ RiShade yoqilsinmi?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Sana oralig'i</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Jami sanalar oralig'iga, ro'yxat esa turga mos keladi.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Xaridlar</value>
   </data>
@@ -10346,23 +10343,14 @@ RiShade yoqilsinmi?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Faoliyat</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Bu hisobda bunday turdagi tranzaksiya yo‘q.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} ta tranzaksiya koʻrsatilmoqda</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Barcha {0} ta tranzaksiya</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Eng yangi {0} ta tranzaksiya koʻrsatilmoqda. Roʻyxatni toraytirish uchun turni tanlang.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Kutilmoqda</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Ko'proq ko'rsatish</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Bu hisob qaydnomasida saqlangan login yo‘q. Hisob menejerida yana qo'shing.</value>
@@ -10378,48 +10366,6 @@ RiShade yoqilsinmi?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Premium stipendiyalar</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Tovarlarni sotish</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux xaridlari</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Premium stipendiyalar</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Premium to'lovlar</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Guruh premium to'lovlari</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Guruh to'lovlari</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Savdo daromadlari</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Hamkorlik savdosi</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Reklama daromadi</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Xaridlar</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Savdo xarajatlari</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Reklama sarfi</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Dasturchilar almashinuvi</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Guruhdagi reklama daromadi</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Ishtirokchilar uchun to'lovlar</value>

@@ -10275,9 +10275,6 @@ RiShade فعال کریں؟</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>تاریخ کی حد</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>کل تاریخ کی حد کی پیروی کرتے ہیں، فہرست قسم کی پیروی کرتی ہے۔</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>خریداریاں</value>
   </data>
@@ -10344,23 +10341,14 @@ RiShade فعال کریں؟</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>سرگرمی</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>اس اکاؤنٹ پر اس قسم کے لیے کوئی لین دین نہیں ہے۔</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} لین دین دکھا رہا ہے۔</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>تمام {0} لین دین</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>تازہ ترین {0} لین دین دکھا رہا ہے۔ فہرست کو تنگ کرنے کے لیے ایک قسم کا انتخاب کریں۔</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>زیر التواء</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>مزید دکھائیں</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>اس اکاؤنٹ میں کوئی محفوظ لاگ ان نہیں ہے۔ اسے اکاؤنٹ مینیجر میں دوبارہ شامل کریں۔</value>
@@ -10376,48 +10364,6 @@ RiShade فعال کریں؟</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>پریمیم وظیفہ</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>سامان کی فروخت</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>روبوکس کی خریداری</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>پریمیم وظیفہ</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>پریمیم ادائیگیاں</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>گروپ پریمیم ادائیگی</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>گروپ ادائیگی</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>تجارت کی کمائی</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>ملحقہ فروخت</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>اشتہار کی آمدنی</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>خریداریاں</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>تجارتی اخراجات</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>اشتہاری خرچ</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>ڈویلپر ایکسچینج</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>گروپ اشتہار کی آمدنی</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>منگنی کی ادائیگی</value>

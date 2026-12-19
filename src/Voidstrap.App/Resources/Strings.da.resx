@@ -10275,9 +10275,6 @@ Aktivér RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Datointerval</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Totalerne følger datointervallet, listen følger typen.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Indkøb</value>
   </data>
@@ -10344,23 +10341,14 @@ Aktivér RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Aktivitet</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Ingen transaktioner for denne type på denne konto.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Viser {0} transaktioner</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Alle {0} transaktioner</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Viser de nyeste {0} transaktioner. Vælg en type for at indsnævre listen.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Indtil</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Vis mere</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Denne konto har intet gemt login. Tilføj det igen i Account Manager.</value>
@@ -10376,48 +10364,6 @@ Aktivér RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Præmiestipendier</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Salg af varer</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux køb</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Præmiestipendier</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Premium udbetalinger</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Gruppepræmieudbetalinger</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Gruppeudbetalinger</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Handelsindtjening</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Affiliate salg</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Annonceindtægter</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Indkøb</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Handelsomkostninger</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Annonceudgifter</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Udviklerudveksling</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Gruppeannonceomsætning</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Forlovelsesudbetalinger</value>

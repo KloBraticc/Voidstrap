@@ -10580,9 +10580,6 @@ I-enable ang RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Saklaw ng petsa</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Ang mga kabuuan ay sumusunod sa hanay ng petsa, ang listahan ay sumusunod sa uri.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Mga pagbili</value>
   </data>
@@ -10646,23 +10643,14 @@ I-enable ang RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Aktibidad</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Walang mga transaksyon para sa ganitong uri sa account na ito.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Ipinapakita ang {0} (na) transaksyon</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Lahat ng {0} na transaksyon</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Ipinapakita ang pinakabagong {0} mga transaksyon. Pumili ng uri upang paliitin ang listahan.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Nakabinbin</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Magpakita ng higit pa</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Walang naka-save na login ang account na ito. Idagdag itong muli sa Account Manager.</value>
@@ -10678,48 +10666,6 @@ I-enable ang RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Mga premium na stipend</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Pagbebenta ng mga kalakal</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Mga pagbili ng Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Mga premium na stipend</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Mga premium na payout</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Mga premium na payout ng pangkat</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Mga pagbabayad ng pangkat</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Mga kita sa kalakalan</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Mga benta ng kaakibat</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Kita sa ad</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Mga pagbili</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Mga gastos sa kalakalan</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Gastos sa ad</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Palitan ng Developer</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Kita sa ad ng pangkat</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Mga pagbabayad sa pakikipag-ugnayan</value>

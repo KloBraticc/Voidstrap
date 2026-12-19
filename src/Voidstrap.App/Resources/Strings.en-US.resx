@@ -10587,9 +10587,6 @@ Enable RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Date range</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Totals follow the date range, the list follows the type.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Purchases</value>
   </data>
@@ -10656,23 +10653,14 @@ Enable RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Activity</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>No transactions for this type on this account.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Showing {0} transactions</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>All {0} transactions</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Showing the newest {0} transactions. Pick a type to narrow the list.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Pending</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Show more</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>This account has no saved login. Add it again in Account Manager.</value>
@@ -10688,48 +10676,6 @@ Enable RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Premium stipends</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Sales of goods</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux purchases</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Premium stipends</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Premium payouts</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Group premium payouts</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Group payouts</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Trade earnings</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Affiliate sales</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Ad revenue</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Purchases</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Trade costs</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Ad spend</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Developer Exchange</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Group ad revenue</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Engagement payouts</value>

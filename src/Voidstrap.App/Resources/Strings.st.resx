@@ -10271,9 +10271,6 @@ Bulela RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Nako ea matsatsi</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Lipalopalo li latela mofuta oa matsatsi, lenane le latela mofuta.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Theko</value>
   </data>
@@ -10337,23 +10334,14 @@ Bulela RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Ketsahalo</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Ha ho na transactions bakeng sa mofuta ona akhaonteng ena.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>E hlahisa {0} litšebetso</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Lits'ebetso {0} tsohle</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>E hlahisa {0} mekhoa e mecha. Khetha mofuta ho fokotsa lenane.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>E emetse</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Hlahisa ho feta</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Ak'haonte ena ha e na ho kena ho bolokiloeng. E kenye hape ho Taolo ea Akhaonto.</value>
@@ -10370,45 +10358,6 @@ Bulela RiShade?</value>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Litefiso tsa Premium</value>
   </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Thekiso ea thepa</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Litheko tsa Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Litefiso tsa Premium</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Litefiso tsa Premium</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Litefiso tsa sehlopha sa premium</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Litefiso tsa sehlopha</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Meputso ea khoebo</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Thekiso e kopanetsoeng</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Lekeno la lipapatso</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Theko</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Litšenyehelo tsa khoebo</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Chelete ea lipapatso</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Lekeno la lipapatso tsa sehlopha</value>
-  </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Litefiso tsa boikopanyo</value>
   </data>
@@ -10416,9 +10365,6 @@ Bulela RiShade?</value>
     <value>Litefiso tsa boitlamo ba sehlopha</value>
   </data>
   <data name="Transactions.Type.Devex" xml:space="preserve">
-    <value>Developer Exchange</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">

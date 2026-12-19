@@ -10581,9 +10581,6 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>日期范围</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>总计遵循日期范围，列表遵循类型。</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>购买</value>
   </data>
@@ -10650,23 +10647,14 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Transactions.History" xml:space="preserve">
     <value>活动</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>该账户没有该类型的交易。</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>显示 {0} 笔交易</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>所有 {0} 笔交易</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>显示最新的 {0} 笔交易。选择一种类型来缩小列表范围。</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>待办的</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>显示更多</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>该帐户没有保存的登录信息。在帐户管理器中再次添加。</value>
@@ -10682,48 +10670,6 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>优质津贴</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>商品销售</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux 购买</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>优质津贴</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>保费支出</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>团体保费支付</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>团体支出</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>贸易收入</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>联营销售</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>广告收入</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>购买</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>贸易成本</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>广告支出</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>开发者交流</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>群组广告收入</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>参与支出</value>

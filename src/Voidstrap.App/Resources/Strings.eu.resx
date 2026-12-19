@@ -10275,9 +10275,6 @@ RiShade gaitu?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Data tartea</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Totalek data-tarteari jarraitzen diote, zerrendak motari jarraitzen dio.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Erosketak</value>
   </data>
@@ -10344,23 +10341,14 @@ RiShade gaitu?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Jarduera</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Ez dago mota honetako transakziorik kontu honetan.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} transakzio erakusten</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>{0} transakzio guztiak</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>{0} transakzio berrienak erakusten. Aukeratu mota bat zerrenda murrizteko.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Zain</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Erakutsi gehiago</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Kontu honek ez du gordetako saio-saiorik. Gehitu berriro kontu-kudeatzailean.</value>
@@ -10376,48 +10364,6 @@ RiShade gaitu?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Premium bekak</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Salgaien salmenta</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux erosketak</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Premium bekak</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Premium ordainketak</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Taldeko prima-ordainketak</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Taldeko ordainketak</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Merkataritza irabaziak</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Afiliatuen salmenta</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Iragarkien diru-sarrerak</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Erosketak</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Merkataritza kostuak</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Iragarki-gastua</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Garatzaileen trukea</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Taldeko iragarkien diru-sarrerak</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Konpromisoaren ordainketak</value>

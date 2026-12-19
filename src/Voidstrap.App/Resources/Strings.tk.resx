@@ -10275,9 +10275,6 @@ RiShade açylsynmy?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Sene aralygy</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Jemi senäniň aralygy, sanaw görnüşi boýunça.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Satyn almalar</value>
   </data>
@@ -10344,23 +10341,14 @@ RiShade açylsynmy?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Işjeňlik</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Bu hasapda bu görnüş üçin amallar ýok.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} amallary görkezmek</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>{Hli {0} amallar</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Iň täze {0} amallary görkezmek. Sanawy daraltmak üçin bir görnüşi saýlaň.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Garaşylýar</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Has köp görkez</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Bu hasapda giriş ýok. Hasap dolandyryjysyna ýene goşuň.</value>
@@ -10376,48 +10364,6 @@ RiShade açylsynmy?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Premium stipendiýasy</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Harytlaryň satuwy</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux satyn almak</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Premium stipendiýasy</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Premium tölegler</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Topar premium tölegleri</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Topar tölegleri</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Söwda girdejileri</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Şahamça satuwlary</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Mahabat girdejisi</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Satyn almalar</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Söwda çykdajylary</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Mahabat çykdajylary</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Ösüşçi alyş-çalyş</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Topar mahabat girdejileri</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Gatnaşyk tölegleri</value>

@@ -10276,9 +10276,6 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>തീയതി ശ്രേണി</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>മൊത്തം തീയതി ശ്രേണി പിന്തുടരുന്നു, ലിസ്റ്റ് തരം പിന്തുടരുന്നു.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>വാങ്ങലുകൾ</value>
   </data>
@@ -10345,23 +10342,14 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>പ്രവർത്തനം</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>ഈ അക്കൗണ്ടിൽ ഇത്തരത്തിലുള്ള ഇടപാടുകളൊന്നുമില്ല.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} ഇടപാടുകൾ കാണിക്കുന്നു</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>എല്ലാ {0} ഇടപാടുകളും</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>ഏറ്റവും പുതിയ {0} ഇടപാടുകൾ കാണിക്കുന്നു. ലിസ്റ്റ് ചുരുക്കാൻ ഒരു തരം തിരഞ്ഞെടുക്കുക.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>തീർപ്പാക്കാത്തത്</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>കൂടുതൽ കാണിക്കുക</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>ഈ അക്കൗണ്ടിന് സംരക്ഷിച്ച ലോഗിൻ ഇല്ല. അക്കൗണ്ട് മാനേജറിൽ ഇത് വീണ്ടും ചേർക്കുക.</value>
@@ -10377,48 +10365,6 @@ RiShade ഓണാക്കണോ?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>പ്രീമിയം സ്റ്റൈപ്പൻഡുകൾ</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>സാധനങ്ങളുടെ വിൽപ്പന</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>റോബക്സ് വാങ്ങലുകൾ</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>പ്രീമിയം സ്റ്റൈപ്പൻഡുകൾ</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>പ്രീമിയം പേഔട്ടുകൾ</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>ഗ്രൂപ്പ് പ്രീമിയം പേഔട്ടുകൾ</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>ഗ്രൂപ്പ് പേഔട്ടുകൾ</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>വ്യാപാര വരുമാനം</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>അനുബന്ധ വിൽപ്പന</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>പരസ്യ വരുമാനം</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>വാങ്ങലുകൾ</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>വ്യാപാര ചെലവുകൾ</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>പരസ്യ ചെലവ്</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>ഡെവലപ്പർ എക്സ്ചേഞ്ച്</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>ഗ്രൂപ്പ് പരസ്യ വരുമാനം</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>എൻഗേജ്മെൻ്റ് പേഔട്ടുകൾ</value>

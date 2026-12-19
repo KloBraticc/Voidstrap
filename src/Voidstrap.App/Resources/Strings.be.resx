@@ -10275,9 +10275,6 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Дыяпазон дат</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Вынікі ідуць за дыяпазонам дат, спіс - за тыпам.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Пакупкі</value>
   </data>
@@ -10344,23 +10341,14 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Transactions.History" xml:space="preserve">
     <value>актыўнасць</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>На гэтым рахунку няма транзакцый гэтага тыпу.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Паказаны транзакцыі: {0}</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Усе транзакцыі: {0}</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Паказ апошніх транзакцый {0}. Выберыце тып, каб звузіць спіс.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>У чаканні</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Паказаць больш</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Гэты ўліковы запіс не мае захаванага лагіна. Дадайце яго зноў у менеджэр уліковых запісаў.</value>
@@ -10376,48 +10364,6 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Прэміяльныя стыпендыі</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Продаж тавараў</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Пакупкі Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Прэміяльныя стыпендыі</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Прэміум выплаты</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Групавыя прэміяльныя выплаты</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Групавыя выплаты</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Гандлёвы прыбытак</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Партнёрскія продажу</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Прыбытак ад рэкламы</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Пакупкі</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Гандлёвыя выдаткі</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Выдаткі на рэкламу</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Біржа распрацоўшчыкаў</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Даход групы ад рэкламы</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Выплаты за ўдзел</value>

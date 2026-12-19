@@ -10582,9 +10582,6 @@ Activezi RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Interval de date</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Totalurile urmează intervalul de date, lista urmează tipul.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Achizitii</value>
   </data>
@@ -10651,23 +10648,14 @@ Activezi RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Activitate</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Nu există tranzacții pentru acest tip în acest cont.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Se afișează {0} tranzacții</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Toate cele {0} tranzacții</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Se afișează cele mai noi {0} tranzacții. Alegeți un tip pentru a restrânge lista.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>În așteptare</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Arată mai multe</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Acest cont nu are date de conectare salvate. Adăugați-l din nou în Account Manager.</value>
@@ -10683,48 +10671,6 @@ Activezi RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Stipendii premium</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Vânzări de mărfuri</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Achiziții Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Stipendii premium</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Plăți premium</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Plăți premium de grup</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Plăți de grup</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Câștiguri comerciale</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Vânzări afiliate</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Venituri din reclame</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Achizitii</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Costurile comerciale</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Cheltuieli publicitare</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Schimb pentru dezvoltatori</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Venituri din anunțuri de grup</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Plăți de implicare</value>

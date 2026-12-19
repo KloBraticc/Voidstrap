@@ -10270,9 +10270,6 @@ Alefa ve ny RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Daty isan-karazany</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Ny fitambarana dia manaraka ny isan'ny daty, ny lisitra dia manaraka ny karazana.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Fividianana</value>
   </data>
@@ -10336,23 +10333,14 @@ Alefa ve ny RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>asa</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Tsy misy fifampiraharahana amin'ity karazana ity amin'ity kaonty ity.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Mampiseho ny fifanakalozana {0}.</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Ny fifanakalozana {0} rehetra</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Mampiseho ny fifampiraharahana {0} vaovao indrindra. Mifidiana karazana hanaterana ny lisitra.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>mbola miandry</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Asehoy bebe kokoa</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Tsy misy fidirana voatahiry ity kaonty ity. Ampidiro ao amin'ny Account Manager indray izany.</value>
@@ -10366,42 +10354,6 @@ Alefa ve ny RiShade?</value>
   <data name="Transactions.Error.Failed" xml:space="preserve">
     <value>Tsy azo nampidirina ny fifampiraharahana. Andramo indray afaka fotoana fohy.</value>
   </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Varotra entana</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux mividy</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Premium fandoavam-bola</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Fandoavam-bola premium vondrona</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Vondrona karama</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Vola amin'ny varotra</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Affiliate varotra</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Ny vola miditra amin'ny doka</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Fividianana</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Vidin'ny varotra</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>fandaniana doka</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Ny fidiram-bolan'ny vondrona</value>
-  </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Fandoavana ny fandraisana anjara</value>
   </data>
@@ -10413,12 +10365,6 @@ Alefa ve ny RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Premium stipends</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Premium stipends</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Developer Exchange</value>
   </data>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">
     <value>Miverina any amin'ny menu fandefasana rehefa mikatona</value>

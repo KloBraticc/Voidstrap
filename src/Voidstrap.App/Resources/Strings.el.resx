@@ -10275,9 +10275,6 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Εύρος ημερομηνιών</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Τα σύνολα ακολουθούν το εύρος ημερομηνιών, η λίστα ακολουθεί τον τύπο.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Ψώνια</value>
   </data>
@@ -10344,23 +10341,14 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Transactions.History" xml:space="preserve">
     <value>Δραστηριότητα</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Δεν υπάρχουν συναλλαγές για αυτόν τον τύπο σε αυτόν τον λογαριασμό.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Εμφάνιση {0} συναλλαγών</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Όλες οι {0} συναλλαγές</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Εμφάνιση των πιο πρόσφατων {0} συναλλαγών. Επιλέξτε έναν τύπο για να περιορίσετε τη λίστα.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Εκκρεμής</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Εμφάνιση περισσότερων</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Αυτός ο λογαριασμός δεν έχει αποθηκευμένα στοιχεία σύνδεσης. Προσθέστε το ξανά στη Διαχείριση λογαριασμού.</value>
@@ -10376,48 +10364,6 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Υποτροφίες Premium</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Πωλήσεις αγαθών</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Αγορές Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Υποτροφίες Premium</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Πληρωμές πριμοδότησης</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Ομαδικές πληρωμές πριμ</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Ομαδικές πληρωμές</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Εμπορικά κέρδη</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Πωλήσεις θυγατρικών</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Έσοδα από διαφημίσεις</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Ψώνια</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Εμπορικές δαπάνες</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Δαπάνες διαφήμισης</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Ανταλλαγή προγραμματιστών</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Έσοδα από διαφημίσεις ομάδας</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Πληρωμές αρραβώνων</value>

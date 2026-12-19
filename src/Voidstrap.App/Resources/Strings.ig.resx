@@ -10270,9 +10270,6 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Oke ụbọchị</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Mkpokọta na-eso nso ụbọchị, ndepụta na-eso ụdị.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Nzụta</value>
   </data>
@@ -10339,23 +10336,14 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Ihe omume</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Enweghị azụmahịa maka ụdị a na akaụntụ a.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Na-egosi azụmahịa {0}</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Azụmahịa {0} niile</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Na-egosi azụmahịa {0} kacha ọhụrụ. Họrọ ụdị iji warara ndepụta ahụ.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Na-echere</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Gosikwuo</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Akaụntụ a enweghị nbanye echekwara. Tinye ya ọzọ na Akaụntụ Manager.</value>
@@ -10371,48 +10359,6 @@ Mee ka RiShade rụọ ọrụ?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Nkwụ ụgwọ adịchaghị</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Ahịa nke ngwaahịa</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux ịzụrụ</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Nkwụ ụgwọ adịchaghị</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Ịkwụ ụgwọ adịchaghị</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Ịkwụ ụgwọ adịchaghị otu</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Ịkwụ ụgwọ otu</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Ego enwetara azụmaahịa</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Mgbakwunye ahịa</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Ego ntinye ego mgbasa ozi</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Nzụta</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Ọnụ ahịa azụmaahịa</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>mmefu mgbasa ozi</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Mgbanwe Onye Mmepụta</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Ego mgbasa ozi otu</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Ọnụ ego ntinye aka</value>

@@ -10581,9 +10581,6 @@ Bật RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Phạm vi ngày</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Tổng số theo phạm vi ngày, danh sách theo loại.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Mua hàng</value>
   </data>
@@ -10650,23 +10647,14 @@ Bật RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Hoạt động</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Không có giao dịch cho loại này trên tài khoản này.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Hiển thị {0} giao dịch</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Tất cả {0} giao dịch</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Hiển thị các giao dịch {0} mới nhất. Chọn một loại để thu hẹp danh sách.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Chưa giải quyết</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Hiển thị thêm</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Tài khoản này không có thông tin đăng nhập được lưu. Thêm lại nó trong Trình quản lý tài khoản.</value>
@@ -10682,48 +10670,6 @@ Bật RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>tiền trợ cấp cao cấp</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Bán hàng hóa</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Mua Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>tiền trợ cấp cao cấp</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Các khoản thanh toán cao cấp</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Thanh toán phí bảo hiểm nhóm</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Xuất chi nhóm</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Thu nhập giao dịch</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Bán hàng liên kết</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Doanh thu quảng cáo</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Mua hàng</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Chi phí thương mại</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Chi tiêu quảng cáo</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Trao đổi nhà phát triển</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Doanh thu quảng cáo nhóm</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Thanh toán tương tác</value>

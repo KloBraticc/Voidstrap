@@ -10275,9 +10275,6 @@ Vols activar RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Interval de dates</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Els totals segueixen l'interval de dates, la llista segueix el tipus.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Compres</value>
   </data>
@@ -10344,23 +10341,14 @@ Vols activar RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Activitat</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>No hi ha transaccions d'aquest tipus en aquest compte.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Es mostren {0} transaccions</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Totes les {0} transaccions</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Es mostren les {0} transaccions més recents. Trieu un tipus per restringir la llista.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Pendent</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Mostra'n més</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Aquest compte no té cap inici de sessió desat. Torna-ho a afegir al Gestor de comptes.</value>
@@ -10376,48 +10364,6 @@ Vols activar RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Beques premium</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Vendes de mercaderies</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Compres Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Beques premium</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Pagaments premium</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Pagaments de primes de grup</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Pagaments de grup</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Guanys comercials</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Vendes d'afiliats</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Ingressos publicitaris</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Compres</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Costos comercials</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Despesa publicitària</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Intercanvi de desenvolupadors</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Ingressos publicitaris del grup</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Pagaments per compromís</value>

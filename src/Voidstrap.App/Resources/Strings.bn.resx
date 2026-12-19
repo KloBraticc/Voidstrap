@@ -10275,9 +10275,6 @@ RiShade চালু করবেন?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>তারিখ পরিসীমা</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>মোট তারিখের ব্যাপ্তি অনুসরণ করে, তালিকা প্রকার অনুসরণ করে।</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>ক্রয়</value>
   </data>
@@ -10344,23 +10341,14 @@ RiShade চালু করবেন?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>কার্যকলাপ</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>এই অ্যাকাউন্টে এই ধরনের কোনো লেনদেন নেই।</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0}টি লেনদেন দেখানো হচ্ছে</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>সমস্ত {0} লেনদেন</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>নতুন {0}টি লেনদেন দেখানো হচ্ছে। তালিকাটি সংকীর্ণ করতে একটি ধরন বেছে নিন।</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>মুলতুবি</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>আরও দেখান</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>এই অ্যাকাউন্টে কোন সংরক্ষিত লগইন নেই. অ্যাকাউন্ট ম্যানেজারে আবার যোগ করুন।</value>
@@ -10376,48 +10364,6 @@ RiShade চালু করবেন?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>প্রিমিয়াম উপবৃত্তি</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>পণ্য বিক্রয়</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux ক্রয়</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>প্রিমিয়াম উপবৃত্তি</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>প্রিমিয়াম পেআউট</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>গ্রুপ প্রিমিয়াম পেআউট</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>গ্রুপ পেআউট</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>বাণিজ্য আয়</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>অধিভুক্ত বিক্রয়</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>বিজ্ঞাপন আয়</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>ক্রয়</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>বাণিজ্য খরচ</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>বিজ্ঞাপন খরচ</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>ডেভেলপার এক্সচেঞ্জ</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>গ্রুপ বিজ্ঞাপন আয়</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>এনগেজমেন্ট পেআউট</value>

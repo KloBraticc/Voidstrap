@@ -10270,9 +10270,6 @@ A kunna RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Kwanan kwanan wata</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Jimlar suna bin kewayon kwanan wata, jerin suna bin nau'in.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Sayayya</value>
   </data>
@@ -10339,23 +10336,14 @@ A kunna RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Ayyuka</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Babu ma'amaloli don wannan nau'in akan wannan asusun.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Nuna {0} ma'amaloli</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Duk {0} ma'amaloli</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Nuna sabbin ma'amaloli {0}. Zaɓi nau'in don taƙaita lissafin.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Ana jiran</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Nuna ƙarin</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Wannan asusun bashi da ajiyar shiga. Ƙara shi a cikin Mai sarrafa Asusu.</value>
@@ -10371,48 +10359,6 @@ A kunna RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Premium alawus</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Tallace-tallacen kaya</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux sayayya</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Premium alawus</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Biyan kuɗi na ƙima</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Ƙididdigar kuɗi na rukuni</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Biyan kuɗi na rukuni</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Rikicin ciniki</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Tallace-tallacen alaƙa</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Tallace-tallacen shiga</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Sayayya</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Farashin ciniki</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Ad ciyarwa</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Musanya Mai Haɓakawa</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Kudaden talla na rukuni</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Biyan haɗin kai</value>

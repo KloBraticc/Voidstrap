@@ -10276,9 +10276,6 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>ତାରିଖ ପରିସର</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>ସମୁଦାୟ ତାରିଖ ସୀମା ଅନୁସରଣ କରେ, ତାଲିକା ପ୍ରକାର ଅନୁସରଣ କରେ |</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>କ୍ରୟ</value>
   </data>
@@ -10345,23 +10342,14 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>କାର୍ଯ୍ୟକଳାପ</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>ଏହି ଆକାଉଣ୍ଟରେ ଏହି ପ୍ରକାର ପାଇଁ କୌଣସି କାରବାର ନାହିଁ |</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} କାରବାର ଦେଖାଉଛି |</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>ସମସ୍ତ {0} କାରବାର |</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>ନୂତନ {0} କାରବାର ଦେଖାଉଛି | ତାଲିକା ସଂକୀର୍ଣ୍ଣ କରିବାକୁ ଏକ ପ୍ରକାର ବାଛନ୍ତୁ |</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>ବିଚାରାଧୀନ ଅଛି</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>ଅଧିକ ଦେଖାନ୍ତୁ |</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>ଏହି ଆକାଉଣ୍ଟରେ କୌଣସି ସେଭ୍ ଲଗଇନ୍ ନାହିଁ | ଏହାକୁ ପୁନର୍ବାର ଆକାଉଣ୍ଟ୍ ମ୍ୟାନେଜର୍ ରେ ଯୋଡନ୍ତୁ |</value>
@@ -10377,48 +10365,6 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>ପ୍ରିମିୟମ୍ ଷ୍ଟାଇପେଣ୍ଡ୍ |</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>ଦ୍ରବ୍ୟର ବିକ୍ରୟ |</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>ରୋବକ୍ସ କ୍ରୟ |</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>ପ୍ରିମିୟମ୍ ଷ୍ଟାଇପେଣ୍ଡ୍ |</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>ପ୍ରିମିୟମ୍ ଦେୟ</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>ଗ୍ରୁପ୍ ପ୍ରିମିୟମ୍ ଦେୟ |</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>ଗୋଷ୍ଠୀ ଦେୟ |</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>ବାଣିଜ୍ୟ ରୋଜଗାର |</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>ଅନୁବନ୍ଧିତ ବିକ୍ରୟ |</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>ବିଜ୍ଞାପନ ରାଜସ୍ୱ</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>କ୍ରୟ</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>ବାଣିଜ୍ୟ ଖର୍ଚ୍ଚ</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>ବିଜ୍ଞାପନ ଖର୍ଚ୍ଚ</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>ବିକାଶକାରୀ ବିନିମୟ</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>ଗୋଷ୍ଠୀ ବିଜ୍ଞାପନ ରାଜସ୍ୱ |</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>ଯୋଗଦାନ ଦେୟ |</value>

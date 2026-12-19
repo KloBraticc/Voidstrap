@@ -10277,9 +10277,6 @@ RiShade aktiv edilsin?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Tarix aralığı</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Cəmi tarix aralığına, siyahı isə növə uyğun gəlir.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Satınalmalar</value>
   </data>
@@ -10343,23 +10340,14 @@ RiShade aktiv edilsin?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Fəaliyyət</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Bu hesabda bu növ üçün əməliyyat yoxdur.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} tranzaksiya göstərilir</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Bütün {0} tranzaksiya</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Ən yeni {0} tranzaksiya göstərilir. Siyahını daraltmaq üçün növ seçin.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Gözlənir</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Daha çox göstər</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Bu hesabda yadda saxlanmış giriş yoxdur. Hesab menecerində yenidən əlavə edin.</value>
@@ -10376,45 +10364,6 @@ RiShade aktiv edilsin?</value>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Premium təqaüdlər</value>
   </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Malların satışı</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux alışları</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Premium təqaüdlər</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Premium ödənişlər</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Qrup mükafat ödənişləri</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Qrup ödənişləri</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Ticarət qazancı</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Ortaq satış</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Reklam gəliri</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Satınalmalar</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Ticarət xərcləri</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Reklam xərcləri</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Qrup reklam gəliri</value>
-  </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Nişan ödənişləri</value>
   </data>
@@ -10422,9 +10371,6 @@ RiShade aktiv edilsin?</value>
     <value>Qrup nişan ödənişləri</value>
   </data>
   <data name="Transactions.Type.Devex" xml:space="preserve">
-    <value>Developer Exchange</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">

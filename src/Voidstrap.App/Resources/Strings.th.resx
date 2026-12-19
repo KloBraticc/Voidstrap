@@ -10581,9 +10581,6 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>ช่วงวันที่</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>ผลรวมเป็นไปตามช่วงวันที่ รายการเป็นไปตามประเภท</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>การซื้อ</value>
   </data>
@@ -10650,23 +10647,14 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Transactions.History" xml:space="preserve">
     <value>กิจกรรม</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>ไม่มีธุรกรรมสำหรับประเภทนี้ในบัญชีนี้</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>กำลังแสดงธุรกรรม {0} รายการ</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>ธุรกรรมทั้งหมด {0} รายการ</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>กำลังแสดงธุรกรรม {0} ล่าสุด เลือกประเภทเพื่อจำกัดรายการให้แคบลง</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>รอดำเนินการ</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>แสดงเพิ่มเติม</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>บัญชีนี้ไม่มีการเข้าสู่ระบบที่บันทึกไว้ เพิ่มอีกครั้งในตัวจัดการบัญชี</value>
@@ -10682,48 +10670,6 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>เบี้ยประกันภัย</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>ขายสินค้า</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>การซื้อโรบัค</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>เบี้ยประกันภัย</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>การจ่ายเงินพรีเมี่ยม</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>การจ่ายเบี้ยประกันภัยแบบกลุ่ม</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>การจ่ายเงินแบบกลุ่ม</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>รายได้จากการค้า</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>การขายในเครือ</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>รายได้จากโฆษณา</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>การซื้อ</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>ต้นทุนการค้า</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>ค่าโฆษณา</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>การแลกเปลี่ยนนักพัฒนา</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>รายได้จากโฆษณาแบบกลุ่ม</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>การจ่ายเงินหมั้น</value>

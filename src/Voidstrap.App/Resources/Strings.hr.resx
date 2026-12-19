@@ -10582,9 +10582,6 @@ Omogućiti RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Razdoblje</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Ukupni iznosi slijede datumski raspon, popis slijedi vrstu.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Kupnja</value>
   </data>
@@ -10651,23 +10648,14 @@ Omogućiti RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Aktivnost</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Nema transakcija za ovu vrstu na ovom računu.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Prikazuje se {0} transakcija</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Sve {0} transakcije</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Prikazuju se najnovije {0} transakcije. Odaberite vrstu da suzite popis.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Na čekanju</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Prikaži više</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Ovaj račun nema spremljenu prijavu. Ponovno ga dodajte u Upravitelju računa.</value>
@@ -10683,48 +10671,6 @@ Omogućiti RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Premijske stipendije</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Prodaja robe</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux kupnje</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Premijske stipendije</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Premium isplate</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Grupne premijske isplate</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Grupne isplate</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Zarada od trgovine</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Affiliate prodaja</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Prihod od oglasa</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Kupnja</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Troškovi trgovine</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Potrošnja na oglase</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Razmjena programera</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Grupni prihod od oglasa</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Isplate za angažman</value>

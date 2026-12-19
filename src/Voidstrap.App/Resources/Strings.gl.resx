@@ -10276,9 +10276,6 @@ Activar RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Intervalo de datas</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Os totais seguen o intervalo de datas, a lista segue o tipo.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Compras</value>
   </data>
@@ -10345,23 +10342,14 @@ Activar RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Actividade</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Non hai transaccións para este tipo nesta conta.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Mostrando {0} transaccións</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Todas as {0} transaccións</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Mostrando as transaccións máis recentes de {0}. Escolle un tipo para restrinxir a lista.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Pendente</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Mostrar máis</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Esta conta non ten acceso gardado. Engádeo de novo no xestor de contas.</value>
@@ -10377,48 +10365,6 @@ Activar RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Estipendios premium</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Vendas de mercadorías</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Compras Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Estipendios premium</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Pagos premium</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Pagos de primas grupais</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Pagos grupais</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Ganancias comerciais</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Vendas de afiliados</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Ingresos publicitarios</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Compras</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Custos comerciais</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Gasto publicitario</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Intercambio de programadores</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Ingresos publicitarios do grupo</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Pagos de compromiso</value>

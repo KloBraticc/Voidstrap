@@ -10581,9 +10581,6 @@ RiShade فعال شود؟</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>محدوده تاریخ</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>مجموع ها از محدوده تاریخ پیروی می کنند، لیست از نوع پیروی می کند.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>خریدها</value>
   </data>
@@ -10650,23 +10647,14 @@ RiShade فعال شود؟</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>فعالیت</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>هیچ تراکنشی برای این نوع در این حساب وجود ندارد.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>نمایش {0} تراکنش</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>همه {0} تراکنش ها</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>نمایش جدیدترین تراکنش های {0}. یک نوع را برای محدود کردن لیست انتخاب کنید.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>در انتظار</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>نمایش بیشتر</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>این حساب هیچ ورود ذخیره شده ای ندارد. دوباره آن را در Account Manager اضافه کنید.</value>
@@ -10682,48 +10670,6 @@ RiShade فعال شود؟</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>کمک هزینه های حق بیمه</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>فروش کالا</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>خرید Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>کمک هزینه های حق بیمه</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>پرداخت های حق بیمه</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>پرداخت های حق بیمه گروهی</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>پرداخت های گروهی</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>درآمدهای تجاری</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>فروش وابسته</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>درآمد تبلیغات</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>خریدها</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>هزینه های تجارت</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>هزینه تبلیغات</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>تبادل توسعه دهندگان</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>درآمد تبلیغات گروهی</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>پرداخت های نامزدی</value>

@@ -10271,9 +10271,6 @@ Washa RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Muda wa tarehe</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Jumla hufuata kipindi, orodha hufuata aina.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Ununuzi</value>
   </data>
@@ -10337,23 +10334,14 @@ Washa RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Shughuli</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Hakuna shughuli za aina hii kwenye akaunti hii.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Inaonyesha {0} miamala</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Shughuli zote {0}</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Inaonyesha miamala mipya zaidi ya {0}. Chagua aina ili kupunguza orodha.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Inasubiri</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Onyesha zaidi</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Akaunti hii haina kuingia kuhifadhiwa. Iongeze tena katika Kidhibiti cha Akaunti.</value>
@@ -10370,45 +10358,6 @@ Washa RiShade?</value>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Malipo ya malipo</value>
   </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Uuzaji wa bidhaa</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Ununuzi wa Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Malipo ya malipo</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Malipo ya kwanza</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Malipo ya malipo ya kikundi</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Malipo ya kikundi</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Mapato ya biashara</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Uuzaji wa washirika</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Mapato ya matangazo</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Ununuzi</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Gharama za biashara</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Matumizi ya matangazo</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Mapato ya matangazo ya kikundi</value>
-  </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Malipo ya uchumba</value>
   </data>
@@ -10416,9 +10365,6 @@ Washa RiShade?</value>
     <value>Malipo ya ushiriki wa kikundi</value>
   </data>
   <data name="Transactions.Type.Devex" xml:space="preserve">
-    <value>Developer Exchange</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">

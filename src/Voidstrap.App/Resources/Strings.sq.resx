@@ -10276,9 +10276,6 @@ Të aktivizohet RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Gama e datave</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Totalet ndjekin intervalin e datave, lista ndjek llojin.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Blerjet</value>
   </data>
@@ -10345,23 +10342,14 @@ Të aktivizohet RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Aktiviteti</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Nuk ka transaksione për këtë lloj në këtë llogari.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Po shfaqen {0} transaksione</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Të gjitha {0} transaksionet</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Duke shfaqur transaksionet më të reja të {0}. Zgjidh një lloj për të ngushtuar listën.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Në pritje</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Trego më shumë</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Kjo llogari nuk ka hyrje të ruajtur. Shtojeni sërish te Menaxheri i Llogarisë.</value>
@@ -10377,48 +10365,6 @@ Të aktivizohet RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Bursat premium</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Shitjet e mallrave</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Blerjet Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Bursat premium</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Pagesat premium</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Pagesat e primit në grup</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Pagesat në grup</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Fitimet nga tregtia</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Shitjet e filialeve</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Të ardhurat nga reklamat</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Blerjet</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Kostot e tregtisë</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Shpenzimet e reklamave</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Shkëmbimi i Zhvilluesve</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Të ardhurat nga reklamat në grup</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Pagesat e fejesës</value>

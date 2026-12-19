@@ -10271,9 +10271,6 @@ Apeere:
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Iwọn ọjọ</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Lapapọ tẹle iwọn ọjọ, atokọ naa tẹle iru.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Awọn rira</value>
   </data>
@@ -10340,23 +10337,14 @@ Apeere:
   <data name="Transactions.History" xml:space="preserve">
     <value>Iṣẹ-ṣiṣe</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Ko si awọn iṣowo fun iru yii lori akọọlẹ yii.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Nfihan awọn iṣowo {0}</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Gbogbo awọn iṣowo {0}</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Ṣe afihan awọn iṣowo {0} tuntun. Yan iru kan lati dín atokọ naa.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Ni isunmọtosi</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Ṣe afihan diẹ sii</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Iwe akọọlẹ yii ko ni iwọle ti o fipamọ. Fi sii lẹẹkansi ni Oluṣeto owo ifipamọ.</value>
@@ -10372,48 +10360,6 @@ Apeere:
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Ere stipends</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Tita ti awọn ọja</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux rira</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Ere stipends</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Ere payouts</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Ẹgbẹ Ere payouts</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Awọn sisanwo ẹgbẹ</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Awọn owo-owo iṣowo</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Awọn tita alafaramo</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Ad wiwọle</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Awọn rira</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Awọn idiyele iṣowo</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Ipolowo inawo</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Olùgbéejáde Exchange</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Ẹgbẹ ad wiwọle</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Ibaṣepọ payouts</value>

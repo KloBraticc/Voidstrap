@@ -10276,9 +10276,6 @@ Zapnúť RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Rozsah dátumov</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Súčty sa riadia rozsahom dátumov, zoznam sa riadi typom.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Nákupy</value>
   </data>
@@ -10342,23 +10339,14 @@ Zapnúť RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Aktivita</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Na tomto účte nie sú žiadne transakcie pre tento typ.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Zobrazuje sa {0} transakcií</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Všetky transakcie typu {0}</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Zobrazujú sa najnovšie transakcie {0}. Výberom typu zúžite zoznam.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Čaká na spracovanie</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Ukáž viac</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Tento účet nemá uložené žiadne prihlasovacie údaje. Pridajte ho znova v Správcovi účtov.</value>
@@ -10375,45 +10363,6 @@ Zapnúť RiShade?</value>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Prémiové štipendiá</value>
   </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Predaj tovaru</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux nákupy</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Prémiové štipendiá</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Prémiové výplaty</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Skupinové výplaty poistného</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Skupinové výplaty</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Obchodný zisk</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Affiliate predaj</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Príjem z reklamy</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Nákupy</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Obchodné náklady</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Výdavky na reklamu</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Skupinové výnosy z reklamy</value>
-  </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Výplaty za zapojenie</value>
   </data>
@@ -10421,9 +10370,6 @@ Zapnúť RiShade?</value>
     <value>Skupinové platby za zapojenie</value>
   </data>
   <data name="Transactions.Type.Devex" xml:space="preserve">
-    <value>Developer Exchange</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">

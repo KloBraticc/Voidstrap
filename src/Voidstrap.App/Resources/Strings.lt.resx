@@ -10582,9 +10582,6 @@ Pavyzdys:
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Datų diapazonas</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Sumos pateikiamos pagal dienų seką, sąrašas – pagal tipą.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Pirkiniai</value>
   </data>
@@ -10651,23 +10648,14 @@ Pavyzdys:
   <data name="Transactions.History" xml:space="preserve">
     <value>Veikla</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Šioje paskyroje nėra šio tipo operacijų.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Rodomos {0} operacijos</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Visos {0} operacijos</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Rodomos naujausios {0} operacijos. Norėdami susiaurinti sąrašą, pasirinkite tipą.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Laukiama</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Rodyti daugiau</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Šioje paskyroje nėra išsaugotų prisijungimo duomenų. Dar kartą pridėkite jį paskyros tvarkytuvėje.</value>
@@ -10683,48 +10671,6 @@ Pavyzdys:
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Premium stipendijos</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Prekių pardavimas</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux pirkiniai</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Premium stipendijos</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Premium išmokos</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Grupinės premijos išmokos</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Grupiniai išmokėjimai</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Prekybos pajamos</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Partnerių pardavimas</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Pajamos iš reklamos</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Pirkiniai</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Prekybos išlaidos</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Reklamos išlaidos</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Kūrėjų birža</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Grupės reklamos pajamos</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Sužadėtuvių išmokos</value>

@@ -10276,9 +10276,6 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>ຊ່ວງວັນທີ</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>ຈໍານວນທັງຫມົດປະຕິບັດຕາມຊ່ວງວັນທີ, ບັນຊີລາຍຊື່ປະຕິບັດຕາມປະເພດ.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>ການຊື້</value>
   </data>
@@ -10345,23 +10342,14 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Transactions.History" xml:space="preserve">
     <value>ກິດຈະກໍາ</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>ບໍ່ມີທຸລະກໍາສໍາລັບປະເພດນີ້ຢູ່ໃນບັນຊີນີ້.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>ກຳລັງສະແດງທຸລະກຳ {0}</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>ທຸລະກຳທັງໝົດ {0} ລາຍການ</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>ກຳລັງສະແດງທຸລະກຳ {0} ໃໝ່ຫຼ້າສຸດ. ເລືອກປະເພດເພື່ອຈຳກັດລາຍຊື່.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>ລໍຖ້າຢູ່</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>ສະແດງເພີ່ມເຕີມ</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>ບັນຊີນີ້ບໍ່ມີການເຂົ້າສູ່ລະບົບທີ່ບັນທຶກໄວ້. ເພີ່ມມັນອີກຄັ້ງໃນຕົວຈັດການບັນຊີ.</value>
@@ -10377,48 +10365,6 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>ເງິນອຸດໜູນພຣີມຽມ</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>ການຂາຍສິນຄ້າ</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>ການຊື້ Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>ເງິນອຸດໜູນພຣີມຽມ</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>ການຈ່າຍເງິນພຣີມຽມ</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>ການຈ່າຍເງິນຄ່ານິຍົມກຸ່ມ</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>ການຈ່າຍເງິນກຸ່ມ</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>ລາຍໄດ້ຈາກການຄ້າ</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>ສາຂາການຂາຍ</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>ລາຍໄດ້ໂຄສະນາ</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>ການຊື້</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>ຄ່າໃຊ້ຈ່າຍໃນການຄ້າ</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>ໂຄສະນາ</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>ການແລກປ່ຽນນັກພັດທະນາ</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>ລາຍໄດ້ໂຄສະນາກຸ່ມ</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>ການ​ຈ່າຍ​ເງິນ​ການ​ພົວ​ພັນ​</value>

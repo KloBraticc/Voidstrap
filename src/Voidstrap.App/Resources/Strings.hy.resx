@@ -10276,9 +10276,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Ամսաթվերի միջակայք</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Գումարները հետևում են ամսաթվերի միջակայքին, ցուցակը հետևում է տեսակին:</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Գնումներ</value>
   </data>
@@ -10345,23 +10342,14 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Transactions.History" xml:space="preserve">
     <value>Գործունեություն</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Այս հաշվում այս տեսակի գործարքներ չկան:</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Ցուցադրվում է {0} գործարք</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Բոլոր {0} գործարքները</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Ցուցադրվում են ամենաթարմ {0} գործարքները: Ընտրեք տեսակ՝ ցանկը նեղացնելու համար:</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Սպասվում է</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Ցույց տալ ավելին</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Այս հաշիվը չունի պահպանված մուտք: Կրկին ավելացրեք այն Հաշվի կառավարիչում:</value>
@@ -10377,48 +10365,6 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Պրեմիում կրթաթոշակներ</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Ապրանքների վաճառք</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux գնումներ</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Պրեմիում կրթաթոշակներ</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Պրեմիում վճարումներ</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Խմբային պրեմիում վճարումներ</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Խմբային վճարումներ</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Առևտրային եկամուտներ</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Գործընկերային վաճառք</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Գովազդային եկամուտ</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Գնումներ</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Առևտրի ծախսեր</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Գովազդային ծախսեր</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Մշակողների փոխանակում</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Խմբային գովազդից եկամուտ</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Ներգրավման վճարումներ</value>

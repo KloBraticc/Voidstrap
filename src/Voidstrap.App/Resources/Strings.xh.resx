@@ -10275,9 +10275,6 @@ Vula i-RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Uluhlu lomhla</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Amanani alandela uluhlu lomhla, uluhlu lulandela uhlobo.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Ukuthenga</value>
   </data>
@@ -10344,23 +10341,14 @@ Vula i-RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Umsebenzi</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Akukho ntengiselwano kolu hlobo kule akhawunti.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Ibonisa {0} intengiselwano</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Zonke {0} iintengiselwano</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Ibonisa eyona {0} intengiselwano entsha. Khetha uhlobo ukunciphisa uluhlu.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Ilindile</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Bonisa ngakumbi</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Le akhawunti ayinagama eligciniweyo. Yifake kwakhona kuMphathi weAkhawunti.</value>
@@ -10376,48 +10364,6 @@ Vula i-RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Imivuzo yanyanga zonke</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Ukuthengiswa kwempahla</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Ukuthengwa kweRobux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Imivuzo yanyanga zonke</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Iintlawulo eziphambili</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Intlawulo yentlawulo yeqela</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Iintlawulo zeqela</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Ingeniso yorhwebo</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Iintengiso ezihambelanayo</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Ingeniso yentengiso</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Ukuthenga</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Iindleko zorhwebo</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Inkcitho yentengiso</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Utshintshiselwano ngabaphuhlisi</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Ingeniso yentengiso yeqela</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Iintlawulo zothethathethwano</value>

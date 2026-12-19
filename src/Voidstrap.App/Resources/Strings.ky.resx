@@ -10278,9 +10278,6 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Дата диапазону</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Бардыгы даталар диапазонуна ылайык, тизме түрү боюнча.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Сатып алуулар</value>
   </data>
@@ -10344,23 +10341,14 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Активдүүлүк</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Бул эсеп боюнча бул түрү боюнча транзакциялар жок.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} транзакция көрсөтүлүүдө</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Бардык {0} транзакциялар</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Эң жаңы {0} транзакция көрсөтүлүүдө. Тизмени тарытуу үчүн түрүн тандаңыз.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Күтүүдө</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Көбүрөөк көрсөтүү</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Бул каттоо эсебинде сакталган логин жок. Аны кайра Каттоо эсеби башкаргычына кошуңуз.</value>
@@ -10377,45 +10365,6 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Премиум стипендиялар</value>
   </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Товарларды сатуу</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux сатып алуулары</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Премиум стипендиялар</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Премиум төлөмдөр</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Топтун премиум төлөмдөрү</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Топтук төлөмдөр</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Соодадан түшкөн киреше</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Affiliate сатуу</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Жарнамадан түшкөн киреше</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Сатып алуулар</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Соода чыгымдары</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Жарнама коротуу</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Топтук жарнамадан түшкөн киреше</value>
-  </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Кызматтык төлөмдөр</value>
   </data>
@@ -10423,9 +10372,6 @@ RiShade күйгүзүлсүнбү?</value>
     <value>Топтук катышуу үчүн төлөмдөр</value>
   </data>
   <data name="Transactions.Type.Devex" xml:space="preserve">
-    <value>Developer Exchange</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">

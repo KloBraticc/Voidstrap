@@ -10275,9 +10275,6 @@ Ekzemplo:
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Datintervalo</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Totaloj sekvas la datintervalon, la listo sekvas la tipon.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Aĉetoj</value>
   </data>
@@ -10344,23 +10341,14 @@ Ekzemplo:
   <data name="Transactions.History" xml:space="preserve">
     <value>Aktiveco</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Neniuj transakcioj por ĉi tiu tipo en ĉi tiu konto.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Montrante {0} transakciojn</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Ĉiuj {0} transakcioj</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Montrante la plej novajn {0}-transakciojn. Elektu tipon por malvastigi la liston.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Pritraktata</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Montri pli</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Ĉi tiu konto ne havas konservitan ensaluton. Aldonu ĝin denove en Konta Administranto.</value>
@@ -10376,48 +10364,6 @@ Ekzemplo:
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Superaj stipendioj</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Vendo de varoj</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux-aĉetoj</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Superaj stipendioj</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Premioj elpagoj</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Grupaj superpagoj</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Grupaj elpagoj</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Komercaj gajnoj</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Filiaj vendoj</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Enspezo de reklamoj</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Aĉetoj</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Komercaj kostoj</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Reklama elspezo</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Interŝanĝo por programistoj</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Enspezo de grupaj reklamoj</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Engaĝiĝpagoj</value>

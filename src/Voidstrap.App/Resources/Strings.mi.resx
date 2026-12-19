@@ -10275,9 +10275,6 @@ Whakahohe i a RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Awhe ra</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Ka whai nga tapeke i te awhe ra, ka whai te rarangi i te momo.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Nga hokonga</value>
   </data>
@@ -10344,23 +10341,14 @@ Whakahohe i a RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Mahi</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Kaore he whakawhitinga mo tenei momo i runga i tenei kaute.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Whakaatu ana i te {0} whakawhitinga</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Katoa {0} tauwhitinga</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>E whakaatu ana i nga tauwhitinga {0} hou. Tīpakohia he momo hei whakawhāiti i te rārangi.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Tarewa ana</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Whakaaturia mai ano</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Ko tenei kaute kaore he takiuru kua tiakina. Tāpirihia ano ki te Kaiwhakahaere Pūkete.</value>
@@ -10376,48 +10364,6 @@ Whakahohe i a RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Nga utu utu nui</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Te hoko taonga</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Nga hoko Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Nga utu utu nui</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Nga utu utu nui</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Nga utu moni a te roopu</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Nga utu a te roopu</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Nga moni hokohoko</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Te hoko hononga</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Nga moni hokohoko</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Nga hokonga</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Nga utu hokohoko</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Nga whakapaunga panui</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Whakawhiti Kaihanga</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Nga whiwhinga panui a te roopu</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Nga utu whakauru</value>

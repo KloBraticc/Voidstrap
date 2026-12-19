@@ -10581,9 +10581,6 @@ Ejemplo:
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Rango de fechas</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Los totales siguen el rango de fechas, la lista sigue el tipo.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Compras</value>
   </data>
@@ -10650,23 +10647,14 @@ Ejemplo:
   <data name="Transactions.History" xml:space="preserve">
     <value>Actividad</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>No hay transacciones de este tipo en esta cuenta.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Mostrando {0} transacciones</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Todas las {0} transacciones</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Mostrando las {0} transacciones más recientes. Elija un tipo para limitar la lista.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Pendiente</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Mostrar más</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Esta cuenta no tiene ningún inicio de sesión guardado. Agréguelo nuevamente en el Administrador de cuentas.</value>
@@ -10682,48 +10670,6 @@ Ejemplo:
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Estipendios premium</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Ventas de bienes</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Compras de Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Estipendios premium</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Pagos de primas</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Pagos de primas grupales</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Pagos grupales</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Ganancias comerciales</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Ventas de afiliados</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Ingresos publicitarios</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Compras</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Costos comerciales</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Inversión publicitaria</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Intercambio de desarrolladores</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Ingresos por publicidad grupal</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Pagos por compromiso</value>

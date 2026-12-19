@@ -10276,9 +10276,6 @@ Uptime: {1}
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>თარიღის დიაპაზონი</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>ჯამები მიჰყვება თარიღის დიაპაზონს, სია მიჰყვება ტიპს.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>შესყიდვები</value>
   </data>
@@ -10345,23 +10342,14 @@ Uptime: {1}
   <data name="Transactions.History" xml:space="preserve">
     <value>აქტივობა</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>ამ ტიპის ტრანზაქციები ამ ანგარიშზე არ არის.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>ნაჩვენებია {0} ტრანზაქცია</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>ყველა {0} ტრანზაქცია</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>ნაჩვენებია უახლესი {0} ტრანზაქცია. აირჩიეთ ტიპი სიის შესამცირებლად.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>მომლოდინე</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>მეტის ჩვენება</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>ამ ანგარიშს არ აქვს შენახული შესვლა. კვლავ დაამატეთ იგი ანგარიშის მენეჯერში.</value>
@@ -10377,48 +10365,6 @@ Uptime: {1}
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>პრემიუმ სტიპენდიები</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>საქონლის გაყიდვები</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux შესყიდვები</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>პრემიუმ სტიპენდიები</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>პრემიუმ გადახდები</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>ჯგუფური პრემიის გადახდა</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>ჯგუფური გადახდები</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>სავაჭრო მოგება</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>შვილობილი გაყიდვები</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>სარეკლამო შემოსავალი</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>შესყიდვები</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>სავაჭრო ხარჯები</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>რეკლამის დახარჯვა</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>დეველოპერის გაცვლა</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>ჯგუფური რეკლამის შემოსავალი</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>ჩართულობის გადახდა</value>

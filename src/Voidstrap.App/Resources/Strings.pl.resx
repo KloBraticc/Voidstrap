@@ -10582,9 +10582,6 @@ Włączyć RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Zakres dat</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Sumy są zgodne z zakresem dat, lista jest zgodna z typem.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Zakupy</value>
   </data>
@@ -10651,23 +10648,14 @@ Włączyć RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Działalność</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Brak transakcji tego typu na tym rachunku.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Wyświetlanie transakcji: {0}</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Wszystkie {0} transakcje</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Wyświetlanie najnowszych transakcji ({0}). Wybierz typ, aby zawęzić listę.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Aż do</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Pokaż więcej</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>To konto nie ma zapisanego loginu. Dodaj go ponownie w Menedżerze kont.</value>
@@ -10683,48 +10671,6 @@ Włączyć RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Stypendia premium</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Sprzedaż towarów</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Zakupy Robuxów</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Stypendia premium</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Wypłaty premii</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Wypłata składek grupowych</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Wypłaty grupowe</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Zarobki z handlu</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Sprzedaż partnerska</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Przychody z reklam</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Zakupy</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Koszty handlowe</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Wydatki na reklamę</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Wymiana programistów</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Przychody z reklam grupowych</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Wypłaty za zaangażowanie</value>

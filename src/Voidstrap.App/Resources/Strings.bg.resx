@@ -10581,9 +10581,6 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Период от време</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Общите стойности следват периода от време, списъкът следва типа.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>покупки</value>
   </data>
@@ -10650,23 +10647,14 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Transactions.History" xml:space="preserve">
     <value>активност</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Няма транзакции за този тип в тази сметка.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Показани са {0} транзакции</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Всички {0} транзакции</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Показани са най-новите {0} транзакции. Изберете тип, за да стесните списъка.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>В очакване</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Покажи повече</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Този акаунт няма запазени данни за вход. Добавете го отново в управлението на акаунти.</value>
@@ -10682,48 +10670,6 @@ Voidstrap блокира програми, други папки и Вашия �
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Премиум стипендии</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Продажба на стоки</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux покупки</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Премиум стипендии</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Премиум изплащания</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Групови премиум изплащания</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Групови изплащания</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Печалби от търговия</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Партньорски продажби</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Приходи от реклами</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>покупки</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Търговски разходи</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Рекламни разходи</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Борса за разработчици</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Групови приходи от реклами</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Изплащания за ангажираност</value>

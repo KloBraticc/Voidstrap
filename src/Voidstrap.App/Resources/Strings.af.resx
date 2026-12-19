@@ -10275,9 +10275,6 @@ Aktiveer RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Datumreeks</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Totale volg die datumreeks, die lys volg die tipe.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Aankope</value>
   </data>
@@ -10344,23 +10341,14 @@ Aktiveer RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Aktiwiteit</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Geen transaksies vir hierdie tipe op hierdie rekening nie.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Wys tans {0} transaksies</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Alle {0} transaksies</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Wys tans die nuutste {0} transaksies. Kies 'n tipe om die lys te verklein.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Hangende</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Wys meer</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Hierdie rekening het geen gestoorde aanmelding nie. Voeg dit weer by Rekeningbestuurder.</value>
@@ -10376,48 +10364,6 @@ Aktiveer RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Premie toelaes</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Verkope van goedere</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux aankope</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Premie toelaes</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Premium uitbetalings</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Groeppremie-uitbetalings</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Groep uitbetalings</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Handel verdienste</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Geaffilieerde verkope</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Advertensie-inkomste</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Aankope</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Handelskoste</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Advertensiebesteding</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Ontwikkelaaruitruil</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Groepadvertensie-inkomste</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Verlowingsuitbetalings</value>

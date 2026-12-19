@@ -10275,9 +10275,6 @@ RiShade ይንቃ?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>የቀን ክልል</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>ጠቅላላ የቀን ክልልን ይከተላሉ, ዝርዝሩ በአይነቱ ይከተላል.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>ግዢዎች</value>
   </data>
@@ -10344,23 +10341,14 @@ RiShade ይንቃ?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>እንቅስቃሴ</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>በዚህ መለያ ላይ የዚህ አይነት ግብይቶች የሉም።</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} ግብይቶችን በማሳየት ላይ</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>ሁሉም {0} ግብይቶች</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>አዲሶቹን {0} ግብይቶች በማሳየት ላይ። ዝርዝሩን ለማጥበብ አይነት ይምረጡ።</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>በመጠባበቅ ላይ</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>ተጨማሪ አሳይ</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>ይህ መለያ ምንም የተቀመጠ መግቢያ የለውም። እንደገና ወደ መለያ አስተዳዳሪ ያክሉት።</value>
@@ -10376,48 +10364,6 @@ RiShade ይንቃ?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>የፕሪሚየም ክፍያዎች</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>የሸቀጦች ሽያጭ</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>የ Robux ግዢዎች</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>የፕሪሚየም ክፍያዎች</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>የፕሪሚየም ክፍያዎች</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>የቡድን ፕሪሚየም ክፍያዎች</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>የቡድን ክፍያዎች</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>የንግድ ገቢዎች</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>የተቆራኘ ሽያጭ</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>የማስታወቂያ ገቢ</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>ግዢዎች</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>የንግድ ወጪዎች</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>የማስታወቂያ ወጪ</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>የገንቢ ልውውጥ</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>የቡድን ማስታወቂያ ገቢ</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>የተሳትፎ ክፍያዎች</value>

@@ -10582,9 +10582,6 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>기간</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>총계는 날짜 범위를 따르고 목록은 유형을 따릅니다.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>구매</value>
   </data>
@@ -10651,23 +10648,14 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>활동</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>이 계정에는 이 유형의 거래가 없습니다.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} 거래 표시 중</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>모든 {0} 거래</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>최신 {0} 거래를 표시합니다. 목록 범위를 좁히려면 유형을 선택하세요.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>보류 중</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>더 보기</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>이 계정에는 저장된 로그인이 없습니다. 계정 관리자에서 다시 추가하세요.</value>
@@ -10683,48 +10671,6 @@ RiShade를 사용하시겠습니까?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>보험료</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>상품 판매</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux 구매</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>보험료</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>프리미엄 지불금</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>그룹 보험료 지급</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>그룹 지급</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>무역 수익</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>제휴판매</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>광고 수익</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>구매</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>무역비용</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>광고비</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>개발자 교류</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>단체광고 수익</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>약혼금 지급</value>

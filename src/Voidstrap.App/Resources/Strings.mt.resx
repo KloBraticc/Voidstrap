@@ -10276,9 +10276,6 @@ Tixgħel RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Firxa tad-data</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>It-totali jsegwu l-firxa tad-data, il-lista ssegwi t-tip.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Xiri</value>
   </data>
@@ -10345,23 +10342,14 @@ Tixgħel RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Attività</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>L-ebda transazzjoni għal dan it-tip fuq dan il-kont.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Li juru {0} tranżazzjonijiet</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>It-tranżazzjonijiet kollha {0}</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Li juru l-aktar {0} transazzjonijiet ġodda. Agħżel tip biex tnaqqas il-lista.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Pendenti</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Uri aktar</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Dan il-kont m'għandux login salvat. Żidha mill-ġdid fil Account Manager.</value>
@@ -10377,48 +10365,6 @@ Tixgħel RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Stipendji premium</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Bejgħ ta' oġġetti</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Xiri Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Stipendji premium</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Ħlasijiet tal-premium</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Ħlasijiet tal-primjum tal-grupp</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Ħlasijiet tal-grupp</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Qligħ tal-kummerċ</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Bejgħ affiljat</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Dħul mill-reklami</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Xiri</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Spejjeż tal-kummerċ</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Ad tonfoq</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Skambju tal-Iżviluppaturi</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Dħul mill-reklami tal-grupp</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Ħlasijiet ta' ingaġġ</value>

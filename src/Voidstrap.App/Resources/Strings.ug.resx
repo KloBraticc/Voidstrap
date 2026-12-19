@@ -10275,9 +10275,6 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>چېسلا دائىرىسى</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>ئومۇمىي سان چېسلا دائىرىسىگە ئەگىشىدۇ ، تىزىملىك ​​تىپقا ئەگىشىدۇ.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>سېتىۋېلىش</value>
   </data>
@@ -10344,23 +10341,14 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>پائالىيەت</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>بۇ ھېساباتتا بۇ تۈردىكى سودا يوق.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} سودىسىنى كۆرسىتىدۇ</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>بارلىق {0} سودا</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>ئەڭ يېڭى {0} سودىسىنى كۆرسىتىش. تىزىملىكنى كىچىكلىتىش ئۈچۈن بىر تۈر تاللاڭ.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>ساقلىنىۋاتىدۇ</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>تېخىمۇ كۆپ كۆرسەت</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>بۇ ھېساباتتا ساقلانما يوق. ئۇنى ھېسابات باشقۇرغۇچىغا قايتا قوشۇڭ.</value>
@@ -10376,48 +10364,6 @@ RiShade نى قوزغىتامسىز؟</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>سۇغۇرتا ھەققى</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>تاۋار سېتىش</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>ماشىنا سېتىۋېلىش</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>سۇغۇرتا ھەققى</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>سۇغۇرتا ھەققى</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>گۇرۇپپا سۇغۇرتا ھەققى</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>گۇرۇپپا چىقىملىرى</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>سودا كىرىمى</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>شاخلىتىپ سېتىش</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>ئېلان كىرىمى</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>سېتىۋېلىش</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>سودا تەننەرخى</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>ئېلان چىقىمى</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>ئاچقۇچىلار ئالماشتۇرۇش</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>گۇرۇپپا ئېلان كىرىمى</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>قاتنىشىش ھەققى</value>

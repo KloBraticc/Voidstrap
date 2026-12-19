@@ -10581,9 +10581,6 @@
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>النطاق الزمني</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>تتبع الإجماليات النطاق الزمني، وتتبع القائمة النوع.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>المشتريات</value>
   </data>
@@ -10650,23 +10647,14 @@
   <data name="Transactions.History" xml:space="preserve">
     <value>نشاط</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>لا توجد معاملات لهذا النوع على هذا الحساب.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>جارٍ عرض {0} معاملة</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>جميع المعاملات الـ {0}.</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>عرض أحدث المعاملات {0}. اختر نوعًا لتضييق القائمة.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>قيد الانتظار</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>عرض المزيد</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>لا يحتوي هذا الحساب على تسجيل دخول محفوظ. قم بإضافته مرة أخرى في مدير الحساب.</value>
@@ -10682,48 +10670,6 @@
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>رواتب متميزة</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>مبيعات البضائع</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>مشتريات روبوكس</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>رواتب متميزة</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>دفعات قسط</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>دفعات قسط المجموعة</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>دفعات المجموعة</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>أرباح التجارة</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>المبيعات التابعة</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>إيرادات الإعلانات</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>المشتريات</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>تكاليف التجارة</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>الإنفاق الإعلاني</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>تبادل المطور</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>إيرادات الإعلانات الجماعية</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>مدفوعات المشاركة</value>

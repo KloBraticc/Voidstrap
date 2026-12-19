@@ -7,150 +7,156 @@
     Title="{resources:Loc Transactions_Title}"
     ui:Breadcrumb.Header="{resources:Loc Transactions_Title}"
     Scrollable="False">
-  <FrameworkElement.Resources>
-    <ResourceDictionary>
-      <Style x:Key="Card" TargetType="{x:Type Border}">
-        <Setter Property="Margin" Value="0,0,10,10" />
-        <Setter Property="Padding" Value="14,12" />
-        <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
-        <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
-      </Style>
-      <Style x:Key="CardTitle" TargetType="{x:Type TextBlock}">
-        <Setter Property="FontSize" Value="15" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-      </Style>
-      <Style x:Key="CardSubtitle" TargetType="{x:Type TextBlock}">
-        <Setter Property="Margin" Value="0,2,0,0" />
-        <Setter Property="FontSize" Value="12" />
-        <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
-        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-      </Style>
-      <Style x:Key="FieldLabel" TargetType="{x:Type TextBlock}">
-        <Setter Property="FontSize" Value="12" />
-        <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
-      </Style>
-      <Style x:Key="FilterBox" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
-        <Setter Property="Margin" Value="0,6,0,0" />
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
-      </Style>
-      <Style x:Key="SummaryCard" TargetType="{x:Type Border}" BasedOn="{StaticResource Card}">
-        <Setter Property="Padding" Value="14,12,14,14" />
-      </Style>
-    </ResourceDictionary>
-  </FrameworkElement.Resources>
+  <ui:UiPage.Resources>
+    <Style x:Key="Card" TargetType="{x:Type Border}">
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+      <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+      <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+    <Style x:Key="StatLabel" TargetType="{x:Type TextBlock}">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Style>
+    <Style x:Key="StatValue" TargetType="{x:Type TextBlock}">
+      <Setter Property="Margin" Value="0,2,0,0" />
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+    </Style>
+    <Style x:Key="StatDivider" TargetType="{x:Type Border}">
+      <Setter Property="Width" Value="1" />
+      <Setter Property="Margin" Value="0,14" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Background" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
+    </Style>
+  </ui:UiPage.Resources>
 
-  <Grid Margin="0,0,0,14">
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-      <StackPanel Margin="0,0,16,0">
-        <Grid Margin="0,2,0,12">
+  <Grid Margin="0,0,16,14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <Grid Grid.Row="0" Margin="0,2,0,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock x:Name="AccountText" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+        <TextBlock x:Name="HandleText" Margin="0,1,0,0" FontSize="13" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal">
+        <ui:ProgressRing x:Name="LoadingRing" Width="16" Height="16" Margin="0,0,10,0" IsIndeterminate="True" Visibility="Collapsed" />
+        <ui:Button Margin="0,0,6,0" Icon="Open24" Content="{resources:Loc Transactions_OpenWeb}" Click="OpenWeb_Click" />
+        <ui:Button x:Name="RefreshButton" Icon="ArrowSync24" Content="{resources:Loc Common_Refresh}" Click="Refresh_Click" />
+      </StackPanel>
+    </Grid>
+
+    <ui:InfoBar x:Name="StatusBar" Grid.Row="1" Margin="0,0,0,10" IsClosable="False" IsOpen="False" Visibility="Collapsed" />
+
+    <Border Grid.Row="2" Margin="0,0,0,10" Style="{StaticResource Card}">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Margin="16,12">
+          <TextBlock Style="{StaticResource StatLabel}" Text="{resources:Loc Transactions_Incoming}" />
+          <TextBlock x:Name="IncomingText" Style="{StaticResource StatValue}" Text="0" />
+        </StackPanel>
+        <Border Grid.Column="1" Style="{StaticResource StatDivider}" />
+        <StackPanel Grid.Column="1" Margin="16,12">
+          <TextBlock Style="{StaticResource StatLabel}" Text="{resources:Loc Transactions_Outgoing}" />
+          <TextBlock x:Name="OutgoingText" Style="{StaticResource StatValue}" Text="0" />
+        </StackPanel>
+        <Border Grid.Column="2" Style="{StaticResource StatDivider}" />
+        <StackPanel Grid.Column="2" Margin="16,12" Background="Transparent" ToolTip="{resources:Loc Transactions_PendingHint}">
+          <TextBlock Style="{StaticResource StatLabel}" Text="{resources:Loc Transactions_Pending}" />
+          <TextBlock x:Name="PendingText" Style="{StaticResource StatValue}" Text="0" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="3" Style="{StaticResource Card}">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Margin="16,12,12,8">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
           <StackPanel VerticalAlignment="Center">
-            <TextBlock x:Name="AccountText" FontSize="20" FontWeight="Bold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-            <WrapPanel Margin="0,2,0,0">
-              <TextBlock x:Name="HandleText" Margin="0,0,8,0" FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-              <TextBlock FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Transactions_Subtitle}" />
-            </WrapPanel>
+            <TextBlock FontSize="15" FontWeight="SemiBold" Text="{resources:Loc Transactions_History}" />
+            <TextBlock x:Name="HistorySubtitle" Margin="0,1,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
           </StackPanel>
-          <WrapPanel Grid.Column="1" Margin="8,0,0,0" HorizontalAlignment="Right" VerticalAlignment="Center">
-            <ui:ProgressRing x:Name="LoadingRing" Width="16" Height="16" Margin="0,0,10,0" VerticalAlignment="Center" IsIndeterminate="True" Visibility="Collapsed" />
-            <ui:Button x:Name="OpenWebButton" Margin="0,0,6,4" Padding="10,6" Appearance="Secondary" Icon="Open24" Content="{resources:Loc Transactions_OpenWeb}" Click="OpenWeb_Click" />
-            <ui:Button x:Name="RefreshButton" Margin="0,0,0,4" Padding="10,6" Appearance="Primary" Icon="ArrowSync24" Content="{resources:Loc Common_Refresh}" Click="Refresh_Click" />
-          </WrapPanel>
+          <ComboBox x:Name="TypeBox" Grid.Column="1" MinWidth="170" Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="{resources:Loc Transactions_Filter_Type}" SelectionChanged="Filter_SelectionChanged">
+            <ComboBoxItem Content="{resources:Loc Transactions_Type_Purchase}" Tag="Purchase" IsSelected="True" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Type_Sale}" Tag="Sale" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Type_CurrencyPurchase}" Tag="CurrencyPurchase" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Type_GroupPayout}" Tag="GroupPayout" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Type_PremiumStipend}" Tag="PremiumStipend" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Type_Trade}" Tag="TradeRobux" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Type_Devex}" Tag="DevEx" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Type_AdSpend}" Tag="AdSpend" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Type_AffiliateSale}" Tag="AffiliateSale" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Type_EngagementPayout}" Tag="EngagementPayout" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Type_GroupEngagementPayout}" Tag="GroupEngagementPayout" />
+          </ComboBox>
+          <ComboBox x:Name="RangeBox" Grid.Column="2" MinWidth="140" Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="{resources:Loc Transactions_Filter_Range}" SelectionChanged="Filter_SelectionChanged">
+            <ComboBoxItem Content="{resources:Loc Transactions_Range_Day}" Tag="Day" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Range_Week}" Tag="Week" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Range_Month}" Tag="Month" IsSelected="True" />
+            <ComboBoxItem Content="{resources:Loc Transactions_Range_Year}" Tag="Year" />
+          </ComboBox>
         </Grid>
-
-        <ui:InfoBar x:Name="StatusBar" Margin="0,0,0,10" Padding="8" IsClosable="False" IsOpen="False" Severity="Warning" Visibility="Collapsed" />
-
-        <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="14,12,14,14">
+        <ScrollViewer Grid.Row="1" Padding="4,0,4,4" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
           <StackPanel>
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-              </Grid.ColumnDefinitions>
-              <StackPanel Margin="0,0,6,0">
-                <TextBlock Style="{StaticResource FieldLabel}" Text="{resources:Loc Transactions_Filter_Type}" />
-                <ComboBox x:Name="TypeBox" Style="{StaticResource FilterBox}" SelectionChanged="TypeBox_SelectionChanged">
-                  <ComboBoxItem Content="{resources:Loc Transactions_Type_Purchase}" Tag="Purchase" IsSelected="True" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Type_Sale}" Tag="Sale" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Type_CurrencyPurchase}" Tag="CurrencyPurchase" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Type_GroupPayout}" Tag="GroupPayout" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Type_PremiumStipend}" Tag="PremiumStipend" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Type_Trade}" Tag="TradeRobux" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Type_Devex}" Tag="DevEx" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Type_AdSpend}" Tag="AdSpend" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Type_AffiliateSale}" Tag="AffiliateSale" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Type_EngagementPayout}" Tag="EngagementPayout" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Type_GroupEngagementPayout}" Tag="GroupEngagementPayout" />
-                </ComboBox>
-              </StackPanel>
-              <StackPanel Grid.Column="1" Margin="6,0,0,0">
-                <TextBlock Style="{StaticResource FieldLabel}" Text="{resources:Loc Transactions_Filter_Range}" />
-                <ComboBox x:Name="RangeBox" Style="{StaticResource FilterBox}" SelectionChanged="RangeBox_SelectionChanged">
-                  <ComboBoxItem Content="{resources:Loc Transactions_Range_Day}" Tag="Day" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Range_Week}" Tag="Week" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Range_Month}" Tag="Month" IsSelected="True" />
-                  <ComboBoxItem Content="{resources:Loc Transactions_Range_Year}" Tag="Year" />
-                </ComboBox>
-              </StackPanel>
-            </Grid>
-            <TextBlock Margin="0,10,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Transactions_Filter_Hint}" />
+            <ItemsControl x:Name="HistoryList">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border x:Name="Row" Padding="12,8" CornerRadius="5" Background="Transparent" ToolTip="{Binding Tooltip}">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Margin="0,0,12,0">
+                        <TextBlock FontSize="13.5" FontWeight="Medium" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding Meta}" TextTrimming="CharacterEllipsis" />
+                      </StackPanel>
+                      <TextBlock x:Name="AmountText" Grid.Column="1" VerticalAlignment="Center" FontSize="13.5" FontWeight="SemiBold" Text="{Binding AmountText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+                  </Border>
+                  <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Sign}" Value="-1">
+                      <Setter TargetName="AmountText" Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Sign}" Value="1">
+                      <Setter TargetName="AmountText" Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                    </DataTrigger>
+                    <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
+                      <Setter TargetName="Row" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                    </Trigger>
+                  </DataTemplate.Triggers>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock x:Name="EmptyText" Margin="12,8,12,12" FontSize="12.5" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Transactions_Summary_Empty}" Visibility="Collapsed" />
+            <TextBlock x:Name="CappedText" Margin="12,8,12,12" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="Collapsed" />
           </StackPanel>
-        </Border>
-
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="*" />
-          </Grid.ColumnDefinitions>
-          <Border Grid.Column="0" Style="{StaticResource SummaryCard}">
-            <StackPanel>
-              <TextBlock Style="{StaticResource CardTitle}" Text="{resources:Loc Transactions_Incoming}" />
-              <TextBlock x:Name="IncomingTotalText" Margin="0,2,0,8" FontSize="22" FontWeight="Bold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource SystemFillColorSuccessBrush}" />
-              <StackPanel x:Name="IncomingPanel" />
-            </StackPanel>
-          </Border>
-          <Border Grid.Column="1" Style="{StaticResource SummaryCard}">
-            <StackPanel>
-              <TextBlock Style="{StaticResource CardTitle}" Text="{resources:Loc Transactions_Outgoing}" />
-              <TextBlock x:Name="OutgoingTotalText" Margin="0,2,0,8" FontSize="22" FontWeight="Bold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
-              <StackPanel x:Name="OutgoingPanel" />
-            </StackPanel>
-          </Border>
-          <Border Grid.Column="2" Style="{StaticResource SummaryCard}" Margin="0,0,0,10">
-            <StackPanel>
-              <TextBlock Style="{StaticResource CardTitle}" Text="{resources:Loc Transactions_Pending}" />
-              <TextBlock x:Name="PendingTotalText" Margin="0,2,0,8" FontSize="22" FontWeight="Bold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-              <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Transactions_PendingHint}" />
-            </StackPanel>
-          </Border>
-        </Grid>
-
-        <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="14,12,14,10">
-          <StackPanel>
-            <Grid Margin="0,0,0,4">
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <StackPanel VerticalAlignment="Center">
-                <TextBlock Style="{StaticResource CardTitle}" Text="{resources:Loc Transactions_History}" />
-                <TextBlock x:Name="HistorySubtitle" Style="{StaticResource CardSubtitle}" />
-              </StackPanel>
-              <ui:Button x:Name="ShowMoreButton" Grid.Column="1" VerticalAlignment="Center" Padding="12,5" Appearance="Secondary" Icon="ChevronDown24" Content="{resources:Loc Transactions_ShowMore}" Visibility="Collapsed" Click="ShowMore_Click" />
-            </Grid>
-            <StackPanel x:Name="HistoryList" Margin="0,4,0,0" />
-            <TextBlock x:Name="HistoryEmptyText" Margin="0,8,0,4" FontSize="12.5" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Transactions_History_Empty}" Visibility="Collapsed" />
-            <TextBlock x:Name="HistoryCappedText" Margin="0,8,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="Collapsed" />
-          </StackPanel>
-        </Border>
-      </StackPanel>
-    </ScrollViewer>
+        </ScrollViewer>
+      </Grid>
+    </Border>
   </Grid>
 </ui:UiPage>

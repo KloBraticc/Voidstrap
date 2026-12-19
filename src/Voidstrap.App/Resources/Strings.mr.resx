@@ -10276,9 +10276,6 @@ RiShade सुरू करायचे?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>तारीख श्रेणी</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>एकूण तारीख श्रेणी फॉलो करते, यादी प्रकार फॉलो करते.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>खरेदी</value>
   </data>
@@ -10345,23 +10342,14 @@ RiShade सुरू करायचे?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>क्रियाकलाप</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>या खात्यावर या प्रकारासाठी कोणतेही व्यवहार नाहीत.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} व्यवहार दाखवत आहे</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>सर्व {0} व्यवहार</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>नवीनतम {0} व्यवहार दाखवत आहे. सूची अरुंद करण्यासाठी एक प्रकार निवडा.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>प्रलंबित</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>अधिक दाखवा</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>या खात्यात कोणतेही सेव्ह केलेले लॉगिन नाही. खाते व्यवस्थापकामध्ये ते पुन्हा जोडा.</value>
@@ -10377,48 +10365,6 @@ RiShade सुरू करायचे?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>प्रीमियम स्टायपेंड्स</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>वस्तूंची विक्री</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>रोबक्स खरेदी</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>प्रीमियम स्टायपेंड्स</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>प्रीमियम पेआउट</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>समूह प्रीमियम पेआउट</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>गट पेआउट</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>व्यापार कमाई</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>संलग्न विक्री</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>जाहिरात महसूल</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>खरेदी</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>व्यापार खर्च</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>जाहिरात खर्च</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>विकसक एक्सचेंज</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>गट जाहिरात महसूल</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>प्रतिबद्धता पेआउट</value>

@@ -10278,9 +10278,6 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Огнооны хүрээ</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Нийт дүн нь огнооны мужийг дагаж, жагсаалт нь төрлийг дагадаг.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Худалдан авалт</value>
   </data>
@@ -10347,23 +10344,14 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Үйл ажиллагаа</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Энэ дансанд ийм төрлийн гүйлгээ байхгүй.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} гүйлгээг харуулж байна</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Бүх {0} гүйлгээ</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Хамгийн сүүлийн {0} гүйлгээг харуулж байна. Жагсаалтыг нарийсгахын тулд төрлийг сонгоно уу.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Хүлээгдэж байна</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Илүү ихийг харуулах</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Энэ бүртгэлд хадгалагдсан нэвтрэлт байхгүй байна. Бүртгэлийн менежерт дахин нэмнэ үү.</value>
@@ -10379,48 +10367,6 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Дээд зэрэглэлийн тэтгэлэг</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Барааны борлуулалт</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux худалдан авалт</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Дээд зэрэглэлийн тэтгэлэг</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Дээд зэрэглэлийн төлбөр</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Бүлгийн хураамжийн төлбөр</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Бүлгийн төлбөр</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Худалдааны орлого</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Түнш борлуулалт</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Зар сурталчилгааны орлого</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Худалдан авалт</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Худалдааны зардал</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Зар сурталчилгааны зарцуулалт</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Хөгжүүлэгчийн солилцоо</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Бүлгийн зар сурталчилгааны орлого</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Оролцооны төлбөр</value>

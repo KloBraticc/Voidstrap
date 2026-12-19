@@ -10278,9 +10278,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Период</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Укупне вредности прате период, листа прати тип.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Куповине</value>
   </data>
@@ -10347,23 +10344,14 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Transactions.History" xml:space="preserve">
     <value>Активност</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Нема трансакција за овај тип на овом рачуну.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Приказује се {0} трансакција</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Све {0} трансакције</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Приказ најновијих {0} трансакција. Изаберите тип да бисте сузили листу.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>На чекању</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Покажи више</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Овај налог нема сачувану пријаву. Додајте га поново у Аццоунт Манагер.</value>
@@ -10379,48 +10367,6 @@ Voidstrap блокира програме, друге фасцикле и ваш
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Премиум стипендије</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Продаја робе</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Робук куповине</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Премиум стипендије</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Премијске исплате</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Групне премијске исплате</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Групне исплате</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Зарада од трговине</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Придружена продаја</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Приходи од огласа</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Куповине</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Трошкови трговине</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Потрошња на огласе</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Девелопер Екцханге</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Приход од групних огласа</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Исплате ангажовања</value>

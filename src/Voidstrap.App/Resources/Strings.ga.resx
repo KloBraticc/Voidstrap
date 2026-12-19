@@ -10276,9 +10276,6 @@ Cumasaigh RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Raon dáta</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Leanann iomláin an raon dáta, leanann an liosta an cineál.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Ceannacháin</value>
   </data>
@@ -10345,23 +10342,14 @@ Cumasaigh RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Gníomhaíocht</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Níl aon idirbhearta don chineál seo ar an gcuntas seo.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} idirbheart á dtaispeáint</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Gach {0} idirbheart</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Na {0} idirbheart is nuaí á dtaispeáint. Roghnaigh cineál chun an liosta a chaolú.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Ar feitheamh</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Taispeáin níos mó</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Níl aon logáil isteach sábháilte ag an gcuntas seo. Cuir leis arís é sa Bhainisteoir Cuntas.</value>
@@ -10377,48 +10365,6 @@ Cumasaigh RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Páirteanna préimhe</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Díolachán earraí</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Ceannaíonn Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Páirteanna préimhe</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Íocaíochtaí préimhe</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Íocaíochtaí préimhe grúpa</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Íocaíochtaí grúpa</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Tuilleamh trádála</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Díolacháin chleamhnaithe</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Ioncam ó fhógraíocht</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Ceannacháin</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Costais trádála</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Caitheamh fógraí</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Malartú Forbróirí</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Ioncam fógraíochta grúpa</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Íocaíochtaí rannpháirtíochta</value>

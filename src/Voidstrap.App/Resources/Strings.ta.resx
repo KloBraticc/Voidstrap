@@ -10275,9 +10275,6 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>தேதி வரம்பு</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>மொத்தம் தேதி வரம்பைப் பின்பற்றுகிறது, பட்டியல் வகையைப் பின்பற்றுகிறது.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>கொள்முதல்</value>
   </data>
@@ -10344,23 +10341,14 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>செயல்பாடு</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>இந்தக் கணக்கில் இந்த வகைக்கான பரிவர்த்தனைகள் இல்லை.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} பரிவர்த்தனைகளைக் காட்டுகிறது</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>அனைத்து {0} பரிவர்த்தனைகளும்</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>புதிய {0} பரிவர்த்தனைகளைக் காட்டுகிறது. பட்டியலைக் குறைக்க ஒரு வகையைத் தேர்ந்தெடுக்கவும்.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>நிலுவையில் உள்ளது</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>மேலும் காட்டு</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>இந்தக் கணக்கில் சேமிக்கப்பட்ட உள்நுழைவு இல்லை. கணக்கு மேலாளரில் அதை மீண்டும் சேர்க்கவும்.</value>
@@ -10376,48 +10364,6 @@ RiShade-ஐ இயக்கவா?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>பிரீமியம் உதவித்தொகை</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>பொருட்களின் விற்பனை</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>ரோபக்ஸ் கொள்முதல்</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>பிரீமியம் உதவித்தொகை</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>பிரீமியம் செலுத்துதல்கள்</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>குழு பிரீமியம் செலுத்துதல்</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>குழு செலுத்துதல்கள்</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>வர்த்தக வருவாய்</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>இணை விற்பனை</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>விளம்பர வருவாய்</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>கொள்முதல்</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>வர்த்தக செலவுகள்</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>விளம்பர செலவு</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>டெவலப்பர் பரிமாற்றம்</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>குழு விளம்பர வருவாய்</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>நிச்சயதார்த்த பணம்</value>

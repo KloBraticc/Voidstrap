@@ -10275,9 +10275,6 @@ Kas lubada RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Kuupäevavahemik</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Kogusummad järgivad kuupäevavahemikku, loend järgib tüüpi.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Ostud</value>
   </data>
@@ -10344,23 +10341,14 @@ Kas lubada RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Tegevus</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Sellel kontol pole seda tüüpi tehinguid.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Kuvatakse {0} tehingut</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Kõik {0} tehingut</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Kuvatakse uusimad {0} tehingut. Valige loendi kitsendamiseks tüüp.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Ootel</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Näita rohkem</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Sellel kontol pole salvestatud sisselogimisandmeid. Lisage see uuesti kontohaldurisse.</value>
@@ -10376,48 +10364,6 @@ Kas lubada RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Premium stipendiumid</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Kaupade müük</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robuxi ostud</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Premium stipendiumid</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Lisatasu väljamaksed</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Grupi lisatasu väljamaksed</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Grupi väljamaksed</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Kaubanduse tulud</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Sidusettevõtete müük</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Reklaamitulu</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Ostud</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Kaubanduskulud</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Reklaamikulu</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Arendajate vahetus</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Grupi reklaamitulu</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Kaasamise väljamaksed</value>

@@ -10276,9 +10276,6 @@ RiShade فعال ڪجي؟</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>تاريخ جي حد</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>مجموعا تاريخ جي حد جي تابعداري ڪريو، فهرست قسم جي پٺيان.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>خريداريون</value>
   </data>
@@ -10345,23 +10342,14 @@ RiShade فعال ڪجي؟</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>سرگرمي</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>هن اڪائونٽ تي هن قسم جي ڪا به ٽرانزيڪشن ناهي.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>ڏيکاريندي {0} ٽرانزيڪشن</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>سڀ {0} ٽرانزيڪشن</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>ڏيکاريندي جديد ترين {0} ٽرانزيڪشن. فهرست کي تنگ ڪرڻ لاءِ هڪ قسم چونڊيو.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>باقي رهيو</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>وڌيڪ ڏيکاريو</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>هن اڪائونٽ ۾ ڪو به محفوظ ٿيل لاگ ان ناهي. ان کي ٻيهر شامل ڪريو اڪائونٽ مئنيجر ۾.</value>
@@ -10377,48 +10365,6 @@ RiShade فعال ڪجي؟</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>پريميئم وظيفو</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>سامان جو وڪرو</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux خريداري</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>پريميئم وظيفو</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>پريميئم ادائگيون</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>گروپ پريميئم ادائيگيون</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>گروپ جي ادائيگين</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>واپار جي آمدني</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>ملندڙ وڪرو</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>اشتهار آمدني</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>خريداريون</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>واپار جي قيمت</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>اشتهار خرچ</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>ڊولپر ايڪسچينج</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>گروپ اشتهار آمدني</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>مصروفيت جي ادائيگي</value>

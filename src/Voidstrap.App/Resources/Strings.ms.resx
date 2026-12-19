@@ -10582,9 +10582,6 @@ Dayakan RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Julat tarikh</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Jumlah mengikut julat tarikh, senarai mengikut jenis.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Pembelian</value>
   </data>
@@ -10651,23 +10648,14 @@ Dayakan RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Aktiviti</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Tiada urus niaga untuk jenis ini pada akaun ini.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Menunjukkan {0} transaksi</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Semua {0} urus niaga</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Menunjukkan urus niaga {0} terbaharu. Pilih jenis untuk mengecilkan senarai.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Belum selesai</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Tunjukkan lagi</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Akaun ini tidak mempunyai log masuk yang disimpan. Tambahkan sekali lagi dalam Pengurus Akaun.</value>
@@ -10683,48 +10671,6 @@ Dayakan RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Wang gaji premium</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Jualan barang</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Pembelian Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Wang gaji premium</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Bayaran premium</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Pembayaran premium kumpulan</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Pembayaran kumpulan</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Pendapatan perdagangan</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Jualan ahli gabungan</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Hasil iklan</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Pembelian</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Kos perdagangan</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Perbelanjaan iklan</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Pertukaran Pembangun</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Hasil iklan kumpulan</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Bayaran pertunangan</value>

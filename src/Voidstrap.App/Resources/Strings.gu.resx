@@ -10276,9 +10276,6 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>તારીખ શ્રેણી</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>કુલ તારીખ શ્રેણીને અનુસરે છે, સૂચિ પ્રકારને અનુસરે છે.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>ખરીદીઓ</value>
   </data>
@@ -10345,23 +10342,14 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>પ્રવૃત્તિ</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>આ ખાતા પર આ પ્રકારના કોઈ વ્યવહારો નથી.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} વ્યવહારો બતાવી રહ્યું છે</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>તમામ {0} વ્યવહારો</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>નવીનતમ {0} વ્યવહારો બતાવી રહ્યું છે. સૂચિને સાંકડી કરવા માટે એક પ્રકાર પસંદ કરો.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>બાકી છે</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>વધુ બતાવો</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>આ એકાઉન્ટમાં કોઈ સાચવેલ લૉગિન નથી. તેને એકાઉન્ટ મેનેજરમાં ફરીથી ઉમેરો.</value>
@@ -10377,48 +10365,6 @@ RiShade ચાલુ કરીએ?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>પ્રીમિયમ સ્ટાઈપેન્ડ્સ</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>માલનું વેચાણ</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>રોબક્સ ખરીદી</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>પ્રીમિયમ સ્ટાઈપેન્ડ્સ</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>પ્રીમિયમ ચૂકવણી</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>જૂથ પ્રીમિયમ ચૂકવણી</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>જૂથ ચૂકવણી</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>વેપારની કમાણી</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>સંલગ્ન વેચાણ</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>જાહેરાતની આવક</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>ખરીદીઓ</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>વેપાર ખર્ચ</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>જાહેરાત ખર્ચ</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>ડેવલપર એક્સચેન્જ</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>જૂથ જાહેરાત આવક</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>સગાઈ ચૂકવણી</value>

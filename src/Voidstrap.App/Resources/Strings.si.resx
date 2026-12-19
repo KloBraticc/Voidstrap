@@ -10276,9 +10276,6 @@ RiShade සබල කරන්නද?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>දින පරාසය</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>එකතුව දින පරාසය අනුගමනය කරයි, ලැයිස්තුව වර්ගය අනුගමනය කරයි.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>මිලදී ගැනීම්</value>
   </data>
@@ -10345,23 +10342,14 @@ RiShade සබල කරන්නද?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>ක්රියාකාරිත්වය</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>මෙම ගිණුමේ මෙම වර්ගය සඳහා ගනුදෙනු නොමැත.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>ගනුදෙනු {0}ක් පෙන්වමින්</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>සියලුම {0} ගනුදෙනු</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>නවතම {0} ගනුදෙනු පෙන්වමින්. ලැයිස්තුව පටු කිරීමට වර්ගයක් තෝරන්න.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>පොරොත්තුවෙන්</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>තවත් පෙන්වන්න</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>මෙම ගිණුමට සුරකින ලද පිවිසුමක් නොමැත. ගිණුම් කළමනාකරු තුළ එය නැවත එක් කරන්න.</value>
@@ -10377,48 +10365,6 @@ RiShade සබල කරන්නද?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>වාරික දීමනා</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>භාණ්ඩ විකිණීම</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robux මිලදී ගැනීම්</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>වාරික දීමනා</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>වාරික ගෙවීම්</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>කණ්ඩායම් වාරික ගෙවීම්</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>කණ්ඩායම් ගෙවීම්</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>වෙළඳ ඉපැයීම්</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>අනුබද්ධ විකුණුම්</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>දැන්වීම් ආදායම</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>මිලදී ගැනීම්</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>වෙළඳ වියදම්</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>දැන්වීම් වියදම්</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>සංවර්ධක හුවමාරුව</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>කණ්ඩායම් දැන්වීම් ආදායම</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>නියැලීමේ ගෙවීම්</value>

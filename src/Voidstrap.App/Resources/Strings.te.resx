@@ -10275,9 +10275,6 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>తేదీ పరిధి</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>మొత్తాలు తేదీ పరిధిని అనుసరిస్తాయి, జాబితా రకాన్ని అనుసరిస్తుంది.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>కొనుగోళ్లు</value>
   </data>
@@ -10344,23 +10341,14 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>కార్యాచరణ</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>ఈ ఖాతాలో ఈ రకమైన లావాదేవీలు లేవు.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} లావాదేవీలను చూపుతోంది</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>అన్ని {0} లావాదేవీలు</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>సరికొత్త {0} లావాదేవీలను చూపుతోంది. జాబితాను తగ్గించడానికి ఒక రకాన్ని ఎంచుకోండి.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>పెండింగ్‌లో ఉంది</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>మరింత చూపించు</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>ఈ ఖాతాలో సేవ్ చేయబడిన లాగిన్ లేదు. ఖాతా మేనేజర్‌లో దీన్ని మళ్లీ జోడించండి.</value>
@@ -10376,48 +10364,6 @@ RiShade‌ను ప్రారంభించాలా?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>ప్రీమియం స్టైపెండ్‌లు</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>వస్తువుల అమ్మకాలు</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>రోబక్స్ కొనుగోళ్లు</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>ప్రీమియం స్టైపెండ్‌లు</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>ప్రీమియం చెల్లింపులు</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>గ్రూప్ ప్రీమియం చెల్లింపులు</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>సమూహ చెల్లింపులు</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>వాణిజ్య ఆదాయాలు</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>అనుబంధ విక్రయాలు</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>ప్రకటన రాబడి</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>కొనుగోళ్లు</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>వాణిజ్య ఖర్చులు</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>ప్రకటన ఖర్చు</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>డెవలపర్ ఎక్స్ఛేంజ్</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>సమూహం ప్రకటన ఆదాయం</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>ఎంగేజ్‌మెంట్ చెల్లింపులు</value>

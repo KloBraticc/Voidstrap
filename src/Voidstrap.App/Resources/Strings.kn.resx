@@ -10276,9 +10276,6 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>ದಿನಾಂಕ ವ್ಯಾಪ್ತಿ</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>ಮೊತ್ತವು ದಿನಾಂಕ ಶ್ರೇಣಿಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ, ಪಟ್ಟಿಯು ಪ್ರಕಾರವನ್ನು ಅನುಸರಿಸುತ್ತದೆ.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>ಖರೀದಿಗಳು</value>
   </data>
@@ -10345,23 +10342,14 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>ಚಟುವಟಿಕೆ</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>ಈ ಖಾತೆಯಲ್ಲಿ ಈ ಪ್ರಕಾರದ ಯಾವುದೇ ವಹಿವಾಟುಗಳಿಲ್ಲ.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>{0} ವಹಿವಾಟುಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>ಎಲ್ಲಾ {0} ವಹಿವಾಟುಗಳು</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>ಹೊಸ {0} ವಹಿವಾಟುಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ. ಪಟ್ಟಿಯನ್ನು ಕಿರಿದಾಗಿಸಲು ಒಂದು ಪ್ರಕಾರವನ್ನು ಆರಿಸಿ.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>ಬಾಕಿಯಿದೆ</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>ಹೆಚ್ಚು ತೋರಿಸು</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>ಈ ಖಾತೆಯು ಯಾವುದೇ ಉಳಿಸಿದ ಲಾಗಿನ್ ಅನ್ನು ಹೊಂದಿಲ್ಲ. ಖಾತೆ ನಿರ್ವಾಹಕದಲ್ಲಿ ಅದನ್ನು ಮತ್ತೆ ಸೇರಿಸಿ.</value>
@@ -10377,48 +10365,6 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>ಪ್ರೀಮಿಯಂ ಸ್ಟೈಪೆಂಡ್‌ಗಳು</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>ಸರಕುಗಳ ಮಾರಾಟ</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>ರೋಬಕ್ಸ್ ಖರೀದಿಗಳು</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>ಪ್ರೀಮಿಯಂ ಸ್ಟೈಪೆಂಡ್‌ಗಳು</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>ಪ್ರೀಮಿಯಂ ಪಾವತಿಗಳು</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>ಗುಂಪು ಪ್ರೀಮಿಯಂ ಪಾವತಿಗಳು</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>ಗುಂಪು ಪಾವತಿಗಳು</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>ವ್ಯಾಪಾರ ಆದಾಯ</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>ಅಂಗಸಂಸ್ಥೆ ಮಾರಾಟ</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>ಜಾಹೀರಾತು ಆದಾಯ</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>ಖರೀದಿಗಳು</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>ವ್ಯಾಪಾರ ವೆಚ್ಚಗಳು</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>ಜಾಹೀರಾತು ಖರ್ಚು</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>ಡೆವಲಪರ್ ವಿನಿಮಯ</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>ಗುಂಪು ಜಾಹೀರಾತು ಆದಾಯ</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>ನಿಶ್ಚಿತಾರ್ಥದ ಪಾವತಿಗಳು</value>

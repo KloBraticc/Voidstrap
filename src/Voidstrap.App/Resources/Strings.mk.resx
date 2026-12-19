@@ -10276,9 +10276,6 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Опсег на датуми</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Збирките го следат опсегот на датуми, списокот го следи типот.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Набавки</value>
   </data>
@@ -10345,23 +10342,14 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Transactions.History" xml:space="preserve">
     <value>Активност</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Нема трансакции за овој тип на оваа сметка.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Се прикажуваат {0} трансакции</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Сите трансакции на {0}</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Се прикажуваат најновите трансакции со {0}. Изберете тип за да ја стесните листата.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Во очекување</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Прикажи повеќе</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Оваа сметка нема зачувано најавување. Додајте го повторно во Управувач со сметки.</value>
@@ -10377,48 +10365,6 @@ Voidstrap ја проверува секоја датотека во библи�
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Премиум стипендии</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Продажба на стоки</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Купувања на Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Премиум стипендии</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Премиум исплати</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Групни премиум исплати</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Групни исплати</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Заработка од трговија</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Филијалата на продажба</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Приходи од реклами</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Набавки</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Трошоци за трговија</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Трошење за реклами</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Размена на програмери</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Групни приходи од реклами</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Исплати за ангажман</value>

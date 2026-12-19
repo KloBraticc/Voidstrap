@@ -10276,9 +10276,6 @@ Gufungura RiShade?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Itariki</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Igiteranyo gikurikiza itariki, urutonde rukurikira ubwoko.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Kugura</value>
   </data>
@@ -10345,23 +10342,14 @@ Gufungura RiShade?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Igikorwa</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Nta bicuruzwa kuri ubu bwoko kuri iyi konti.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Kwerekana {0} ibikorwa</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Byose {0} ibikorwa</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Kwerekana ibikorwa bishya {0}. Toranya ubwoko bwo kugabanya urutonde.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Bitegereje</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Erekana byinshi</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Iyi konte ntabwo yinjiye. Ongera wongere muri Manager wa konti.</value>
@@ -10377,48 +10365,6 @@ Gufungura RiShade?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Amafaranga atangwa</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Kugurisha ibicuruzwa</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Kugura</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Amafaranga atangwa</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Amafaranga yishyuwe</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Amatsinda yo kwishyura</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Amatsinda yo kwishyura</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Amafaranga yinjira mu bucuruzi</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Igurisha rishamikiyeho</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Amafaranga yinjira</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Kugura</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Ibiciro byubucuruzi</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Koresha amafaranga</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Kungurana ibitekerezo</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Amatsinda yinjira</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Kwishyura</value>

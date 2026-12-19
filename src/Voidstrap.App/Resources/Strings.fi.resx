@@ -10581,9 +10581,6 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Ajanjakso</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Summat seuraavat ajanjaksoa, luettelo seuraa tyyppiä.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Ostokset</value>
   </data>
@@ -10647,23 +10644,14 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Toiminta</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Tällä tilillä ei ole tämäntyyppisiä tapahtumia.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Näytetään {0} tapahtumaa</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Kaikki {0} tapahtumaa</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Näytetään uusimmat {0} tapahtumaa. Rajaa luetteloa valitsemalla tyyppi.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Odottaa</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Näytä lisää</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Tällä tilillä ei ole tallennettua kirjautumistunnusta. Lisää se uudelleen tilihallinnassa.</value>
@@ -10680,45 +10668,6 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Premium-stipendit</value>
   </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Tavaroiden myynti</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Robuxin ostot</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Premium-stipendit</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Premium-maksut</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Ryhmäpalkkiot</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Ryhmämaksut</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Kaupan tulot</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Affiliate myynti</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Mainostulot</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Ostokset</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Kaupan kustannukset</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Mainoskulut</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Ryhmän mainostulot</value>
-  </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Sitoutumismaksut</value>
   </data>
@@ -10726,9 +10675,6 @@ Otetaanko RiShade käyttöön?</value>
     <value>Ryhmän sitouttamismaksut</value>
   </data>
   <data name="Transactions.Type.Devex" xml:space="preserve">
-    <value>Developer Exchange</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
     <value>Developer Exchange</value>
   </data>
   <data name="Ui.Channel.CloseSettingsToLauncherMenu" xml:space="preserve">

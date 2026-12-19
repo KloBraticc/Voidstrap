@@ -10277,9 +10277,6 @@ RiShade фаъол карда шавад?</value>
   <data name="Transactions.Filter.Range" xml:space="preserve">
     <value>Диапазони сана</value>
   </data>
-  <data name="Transactions.Filter.Hint" xml:space="preserve">
-    <value>Ҳамагӣ ба диапазони санаҳо, рӯйхат аз рӯи намуд пайравӣ мекунанд.</value>
-  </data>
   <data name="Transactions.Type.Purchase" xml:space="preserve">
     <value>Харидхо</value>
   </data>
@@ -10346,23 +10343,14 @@ RiShade фаъол карда шавад?</value>
   <data name="Transactions.History" xml:space="preserve">
     <value>Фаъолият</value>
   </data>
-  <data name="Transactions.History.Empty" xml:space="preserve">
-    <value>Дар ин ҳисоб транзаксия барои ин намуд вуҷуд надорад.</value>
-  </data>
   <data name="Transactions.History.Count" xml:space="preserve">
     <value>Намоиши {0} транзаксия</value>
-  </data>
-  <data name="Transactions.History.All" xml:space="preserve">
-    <value>Ҳама {0} транзаксия</value>
   </data>
   <data name="Transactions.History.Capped" xml:space="preserve">
     <value>Намоиши {0} амалиёти навтарин. Барои танг кардани рӯйхат навъеро интихоб кунед.</value>
   </data>
   <data name="Transactions.History.Pending" xml:space="preserve">
     <value>Дар интизорӣ</value>
-  </data>
-  <data name="Transactions.ShowMore" xml:space="preserve">
-    <value>Бештар нишон диҳед</value>
   </data>
   <data name="Transactions.Error.Login" xml:space="preserve">
     <value>Ин ҳисоб логини захирашуда надорад. Онро боз дар менеҷери ҳисоб илова кунед.</value>
@@ -10378,48 +10366,6 @@ RiShade фаъол карда шавад?</value>
   </data>
   <data name="Transactions.Type.PremiumStipend" xml:space="preserve">
     <value>Стипендияҳои мукофотӣ</value>
-  </data>
-  <data name="Transactions.Summary.Sales" xml:space="preserve">
-    <value>Фурӯши молҳо</value>
-  </data>
-  <data name="Transactions.Summary.CurrencyPurchases" xml:space="preserve">
-    <value>Хариди Robux</value>
-  </data>
-  <data name="Transactions.Summary.PremiumStipends" xml:space="preserve">
-    <value>Стипендияҳои мукофотӣ</value>
-  </data>
-  <data name="Transactions.Summary.PremiumPayouts" xml:space="preserve">
-    <value>Пардохтҳои мукофотӣ</value>
-  </data>
-  <data name="Transactions.Summary.GroupPremiumPayouts" xml:space="preserve">
-    <value>Пардохтҳои мукофоти гурӯҳӣ</value>
-  </data>
-  <data name="Transactions.Summary.GroupPayouts" xml:space="preserve">
-    <value>Пардохтҳои гурӯҳӣ</value>
-  </data>
-  <data name="Transactions.Summary.TradeEarnings" xml:space="preserve">
-    <value>Даромади тиҷоратӣ</value>
-  </data>
-  <data name="Transactions.Summary.AffiliateSales" xml:space="preserve">
-    <value>Фурӯши шарикӣ</value>
-  </data>
-  <data name="Transactions.Summary.AdRevenue" xml:space="preserve">
-    <value>Даромад аз реклама</value>
-  </data>
-  <data name="Transactions.Summary.Purchases" xml:space="preserve">
-    <value>Харидхо</value>
-  </data>
-  <data name="Transactions.Summary.TradeCosts" xml:space="preserve">
-    <value>Хароҷоти тиҷорат</value>
-  </data>
-  <data name="Transactions.Summary.AdSpend" xml:space="preserve">
-    <value>Харҷ кардани таблиғ</value>
-  </data>
-  <data name="Transactions.Summary.DeveloperExchange" xml:space="preserve">
-    <value>Мубодилаи таҳиягарон</value>
-  </data>
-  <data name="Transactions.Summary.GroupAdRevenue" xml:space="preserve">
-    <value>Даромад аз рекламаи гурӯҳӣ</value>
   </data>
   <data name="Transactions.Type.EngagementPayout" xml:space="preserve">
     <value>Пардохтҳои ҷалб</value>
