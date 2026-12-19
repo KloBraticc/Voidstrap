@@ -47,6 +47,7 @@
       </Setter>
     </Style>
     <Style x:Key="LinkRow" TargetType="{x:Type Button}">
+      <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
       <Setter Property="Margin" Value="-8,0" />
       <Setter Property="Padding" Value="8,6" />
       <Setter Property="Cursor" Value="Hand" />
@@ -69,9 +70,6 @@
               <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="Row" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
                 <Setter TargetName="Arrow" Property="Opacity" Value="1" />
-              </Trigger>
-              <Trigger Property="IsKeyboardFocused" Value="True">
-                <Setter TargetName="Row" Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
