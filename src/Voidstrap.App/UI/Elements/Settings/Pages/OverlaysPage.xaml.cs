@@ -5,6 +5,7 @@ using System.Windows.Input;
 using Voidstrap.Models.Persistable;
 using Voidstrap.Resources;
 using Voidstrap.UI.Elements.ContextMenu;
+using Voidstrap.UI.Elements.Overlay;
 using Wpf.Ui.Controls;
 using Voidstrap.UI.ViewModels.Settings;
 
@@ -19,6 +20,11 @@ public partial class OverlaysPage : UiPage
     private Wpf.Ui.Controls.Button? _crosshairKeyBox;
 
     private System.Windows.Controls.TextBlock? _crosshairKeyStatus;
+
+    private void OpenKeybindings_Click(object sender, RoutedEventArgs e)
+    {
+        NavigationService?.Navigate(new KeybindingsPage());
+    }
 
     public OverlaysPage()
     {

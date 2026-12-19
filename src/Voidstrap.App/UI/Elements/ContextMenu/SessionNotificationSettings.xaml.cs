@@ -317,6 +317,11 @@ public partial class SessionNotificationSettings : Window
         SessionDock.ActiveInstance?.OpenAction("clips");
     }
 
+    private void OpenKeybindings_Click(object sender, RoutedEventArgs e)
+    {
+        SessionDock.ActiveInstance?.OpenAction("keybindings");
+    }
+
     private void ClipperInlineToggle_Click(object sender, RoutedEventArgs e)
     {
         if (!_ready || _loading)

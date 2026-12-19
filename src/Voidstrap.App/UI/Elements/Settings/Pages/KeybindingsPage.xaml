@@ -1,0 +1,190 @@
+<ui:UiPage x:Class="Voidstrap.UI.Elements.Settings.Pages.KeybindingsPage"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+           xmlns:resources="clr-namespace:Voidstrap.Resources"
+           xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+           Title="KeybindingsPage" ui:Breadcrumb.Header="{resources:Loc Ui_Keybindings_Title}" Scrollable="True">
+  <FrameworkElement.Resources>
+    <Style x:Key="Glyph" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="ActionButton" TargetType="Button">
+      <Setter Property="Width" Value="30" />
+      <Setter Property="Height" Value="30" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Root" CornerRadius="4" Background="Transparent" BorderBrush="Transparent" BorderThickness="0">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Root" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Root" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </FrameworkElement.Resources>
+  <Grid Margin="0,0,14,14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Margin="0,0,0,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Border Height="38" CornerRadius="6" Background="{DynamicResource ControlFillColorDefaultBrush}"
+              BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="38" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="&#xE721;" Style="{StaticResource Glyph}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+          <TextBox x:Name="SearchBox" Grid.Column="1" BorderThickness="0" Background="Transparent"
+                   VerticalContentAlignment="Center" FontSize="13" TextChanged="SearchBox_TextChanged" />
+          <TextBlock x:Name="SearchPlaceholder" Grid.Column="1" Text="{resources:Loc Ui_Keybindings_Search}" Margin="3,0,0,0"
+                     VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" IsHitTestVisible="False" />
+        </Grid>
+      </Border>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center">
+        <TextBlock x:Name="RecordingHint" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <Button x:Name="CancelRecordingButton" Margin="8,0,0,0" Padding="8,3" BorderThickness="0"
+                Background="Transparent" Content="{resources:Loc Common_Cancel}" Visibility="Collapsed" Click="CancelRecording_Click" />
+      </StackPanel>
+    </Grid>
+    <Grid Grid.Row="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="34" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2.2*" />
+          <ColumnDefinition Width="1.8*" />
+          <ColumnDefinition Width="1*" />
+          <ColumnDefinition Width="150" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="{resources:Loc Ui_Keybindings_Command}" Padding="12,0" VerticalAlignment="Center"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <TextBlock Grid.Column="1" Text="{resources:Loc Ui_Keybindings_Keybinding}" Padding="12,0" VerticalAlignment="Center"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <TextBlock Grid.Column="2" Text="{resources:Loc Ui_Keybindings_Source}" Padding="12,0" VerticalAlignment="Center"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+      </Grid>
+      <ListBox x:Name="Rows" Grid.Row="1" AlternationCount="2" BorderThickness="0" Background="Transparent"
+               HorizontalContentAlignment="Stretch" ScrollViewer.VerticalScrollBarVisibility="Auto"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.ItemContainerStyle>
+          <Style TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                  <Border x:Name="Container" Background="#FF15171A">
+                    <ContentPresenter />
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                      <Setter TargetName="Container" Property="Background" Value="#FF1B1D21" />
+                    </Trigger>
+                    <Trigger Property="IsMouseOver" Value="True">
+                      <Setter TargetName="Container" Property="Background" Value="#FF24262B" />
+                    </Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+          </Style>
+        </ListBox.ItemContainerStyle>
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Border MinHeight="46" BorderThickness="0">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="2.2*" />
+                  <ColumnDefinition Width="1.8*" />
+                  <ColumnDefinition Width="1*" />
+                  <ColumnDefinition Width="150" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Command}" Margin="12,0" VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                <Border Grid.Column="1" Margin="12,0" VerticalAlignment="Center" Background="Transparent"
+                        Cursor="Hand" Tag="{Binding}" MouseLeftButtonUp="Keybinding_Click">
+                  <Grid>
+                    <ItemsControl ItemsSource="{Binding KeyParts}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Border Margin="0,0,2,0" Padding="7,3" CornerRadius="5"
+                                  Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                            <TextBlock Text="{Binding}" FontSize="12" Foreground="White" />
+                          </Border>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{resources:Loc Ui_Keybindings_None}" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                               Visibility="{Binding EmptyBindingVisibility}" />
+                  </Grid>
+                </Border>
+                <TextBlock Grid.Column="2" Text="{Binding Source}" Margin="12,0" VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,8,0">
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding NotConfigurableVisibility}"
+                              ToolTip="{resources:Loc Ui_Keybindings_NotConfigurableHint}" Margin="0,0,4,0">
+                    <ui:SymbolIcon Symbol="LockClosed16" FontSize="13" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <TextBlock Text="{resources:Loc Ui_Keybindings_NotConfigurable}" Margin="5,0,0,0" FontSize="11"
+                               Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                  </StackPanel>
+                  <Button Style="{StaticResource ActionButton}" ToolTip="{resources:Loc Ui_Keybindings_Edit}" Tag="{Binding}" Click="Edit_Click"
+                          Visibility="{Binding EditVisibility}">
+                    <ui:SymbolIcon Symbol="Rename24" FontSize="16" />
+                  </Button>
+                  <Button Style="{StaticResource ActionButton}" ToolTip="{resources:Loc Ui_Keybindings_Add}" Tag="{Binding}" Click="Add_Click"
+                          Visibility="{Binding AddVisibility}">
+                    <ui:SymbolIcon Symbol="Add24" FontSize="16" />
+                  </Button>
+                  <Button Style="{StaticResource ActionButton}" ToolTip="{resources:Loc Ui_Keybindings_Reset}" Tag="{Binding}" Click="Reset_Click"
+                          IsEnabled="{Binding CanReset}" Visibility="{Binding ResetVisibility}">
+                    <ui:SymbolIcon Symbol="ArrowReset24" FontSize="16" />
+                  </Button>
+                  <Button Style="{StaticResource ActionButton}" ToolTip="{resources:Loc Ui_Keybindings_Delete}" Tag="{Binding}" Click="Delete_Click"
+                          Visibility="{Binding DeleteVisibility}">
+                    <ui:SymbolIcon Symbol="Delete24" FontSize="16" />
+                  </Button>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Grid>
+    <Button Grid.Row="2" HorizontalAlignment="Center" Margin="0,10,0,0" Padding="14,7"
+            BorderThickness="0" Background="Transparent" Foreground="#FFFF7777" Click="ResetAll_Click">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="&#xE72C;" Style="{StaticResource Glyph}" Margin="0,0,8,0" />
+        <TextBlock Text="{resources:Loc Ui_Keybindings_ResetAll}" FontWeight="SemiBold" />
+      </StackPanel>
+    </Button>
+  </Grid>
+</ui:UiPage>

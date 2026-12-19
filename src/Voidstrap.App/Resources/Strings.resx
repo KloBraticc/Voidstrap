@@ -8700,6 +8700,56 @@ Install SteamVR now?</value>
   <data name="Ui.MusicIsland.Description" xml:space="preserve">
     <value>Shows the song playing in Spotify as a small island over Roblox.</value>
   </data>
+  <data name="SessionKeybindings.ToggleSessionDock" xml:space="preserve"><value>Toggle Session Dock visibility</value></data>
+  <data name="SessionKeybindings.CloseDock" xml:space="preserve"><value>Close Session Dock or active panel</value></data>
+  <data name="SessionKeybindings.OpenChat" xml:space="preserve"><value>Open chat with friends</value></data>
+  <data name="SessionKeybindings.OpenServerBrowser" xml:space="preserve"><value>Open server browser</value></data>
+  <data name="SessionKeybindings.OpenGames" xml:space="preserve"><value>Open games</value></data>
+  <data name="SessionKeybindings.OpenGameHistory" xml:space="preserve"><value>Open game history</value></data>
+  <data name="SessionKeybindings.OpenMusic" xml:space="preserve"><value>Open music</value></data>
+  <data name="SessionKeybindings.OpenServerDetails" xml:space="preserve"><value>Open server details</value></data>
+  <data name="SessionKeybindings.OpenCommunityReviews" xml:space="preserve"><value>Open community reviews</value></data>
+  <data name="SessionKeybindings.OpenBrowser" xml:space="preserve"><value>Open browser</value></data>
+  <data name="SessionKeybindings.CopyInvite" xml:space="preserve"><value>Copy invite</value></data>
+  <data name="SessionKeybindings.ToggleServerLocation" xml:space="preserve"><value>Toggle server location visibility</value></data>
+  <data name="SessionKeybindings.ToggleClock" xml:space="preserve"><value>Toggle clock visibility</value></data>
+  <data name="SessionKeybindings.ToggleCrosshair" xml:space="preserve"><value>Toggle crosshair visibility</value></data>
+  <data name="SessionKeybindings.ToggleKeystrokes" xml:space="preserve"><value>Toggle keystroke overlay</value></data>
+  <data name="SessionKeybindings.ToggleMusicIsland" xml:space="preserve"><value>Toggle Music Island visibility</value></data>
+  <data name="SessionKeybindings.ToggleClipper" xml:space="preserve"><value>Start or stop recording, or save the replay buffer</value></data>
+  <data name="SessionKeybindings.PreviousTrack" xml:space="preserve"><value>Previous track</value></data>
+  <data name="SessionKeybindings.PlayPause" xml:space="preserve"><value>Play or pause</value></data>
+  <data name="SessionKeybindings.NextTrack" xml:space="preserve"><value>Next track</value></data>
+  <data name="SessionKeybindings.SeekBackward" xml:space="preserve"><value>Seek backward 10 seconds</value></data>
+  <data name="SessionKeybindings.SeekForward" xml:space="preserve"><value>Seek forward 10 seconds</value></data>
+  <data name="SessionKeybindings.VolumeDown" xml:space="preserve"><value>Decrease Music Island volume</value></data>
+  <data name="SessionKeybindings.VolumeUp" xml:space="preserve"><value>Increase Music Island volume</value></data>
+  <data name="SessionKeybindings.Mute" xml:space="preserve"><value>Mute or unmute Music Island</value></data>
+  <data name="SessionKeybindings.ExpandCollapseIsland" xml:space="preserve"><value>Expand or collapse Music Island</value></data>
+  <data name="SessionKeybindings.CloseHideIsland" xml:space="preserve"><value>Hide Music Island</value></data>
+  <data name="Ui.Keybindings.Title" xml:space="preserve"><value>Keybindings</value></data>
+  <data name="Ui.Keybindings.SettingsDescription" xml:space="preserve"><value>View and manage Session Dock, overlay, and Music Island shortcuts.</value></data>
+  <data name="Ui.Keybindings.Open" xml:space="preserve"><value>Open Keybindings</value></data>
+  <data name="Ui.Keybindings.Search" xml:space="preserve"><value>Search keybindings</value></data>
+  <data name="Ui.Keybindings.Command" xml:space="preserve"><value>Command</value></data>
+  <data name="Ui.Keybindings.Keybinding" xml:space="preserve"><value>Keybinding</value></data>
+  <data name="Ui.Keybindings.Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Ui.Keybindings.None" xml:space="preserve"><value>None</value></data>
+  <data name="Ui.Keybindings.NotConfigurable" xml:space="preserve"><value>Not configurable</value></data>
+  <data name="Ui.Keybindings.NotConfigurableHint" xml:space="preserve"><value>This shortcut is reference only because no working backend binding exists yet.</value></data>
+  <data name="Ui.Keybindings.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Ui.Keybindings.Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Ui.Keybindings.Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Ui.Keybindings.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Ui.Keybindings.ResetAll" xml:space="preserve"><value>Reset All</value></data>
+  <data name="Ui.Keybindings.RecordHint" xml:space="preserve"><value>Press a combination. Escape cancels.</value></data>
+  <data name="Ui.Keybindings.MaxKeysHint" xml:space="preserve"><value>Maximum three keys: two modifiers and one key.</value></data>
+  <data name="Ui.Keybindings.ModifierHint" xml:space="preserve"><value>Use Control, Alt, or Windows with another key.</value></data>
+  <data name="Ui.Keybindings.UnavailableHint" xml:space="preserve"><value>{0} is unavailable.</value></data>
+  <data name="Ui.Keybindings.AssignedHint" xml:space="preserve"><value>{0} is already assigned.</value></data>
+  <data name="Ui.Keybindings.Saved" xml:space="preserve"><value>Saved.</value></data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Title" xml:space="preserve"><value>Music shortcuts outside sessions</value></data>
+  <data name="Ui.Mods.SessionDockMusicOutsideGame.Description" xml:space="preserve"><value>Allow Music Island shortcuts while Roblox is not in an active game session.</value></data>
   <data name="Ui.MusicIsland.Position" xml:space="preserve">
     <value>Island position</value>
   </data>
