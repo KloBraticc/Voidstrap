@@ -173,23 +173,8 @@ public partial class RobloxVersionList : UserControl
         play.IsHitTestVisible = hovered;
         if (play.Opacity == (hovered ? 1 : 0) && play.IsHitTestVisible == hovered)
             return;
-        if (FindNamed(container, "VersionSubtitle") is UIElement subtitle)
-            subtitle.BeginAnimation(OpacityProperty, new DoubleAnimation(hovered ? 0 : 1, duration) { EasingFunction = ease }, HandoffBehavior.SnapshotAndReplace);
         play.BeginAnimation(OpacityProperty, new DoubleAnimation(hovered ? 1 : 0, duration) { EasingFunction = ease }, HandoffBehavior.SnapshotAndReplace);
         shift.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(hovered ? 0 : 10, duration) { EasingFunction = ease }, HandoffBehavior.SnapshotAndReplace);
-    }
-
-    private static FrameworkElement? FindNamed(DependencyObject parent, string name)
-    {
-        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
-        {
-            DependencyObject child = VisualTreeHelper.GetChild(parent, i);
-            if (child is FrameworkElement element && element.Name == name)
-                return element;
-            if (FindNamed(child, name) is FrameworkElement found)
-                return found;
-        }
-        return null;
     }
 
     private void PlayButton_Click(object sender, RoutedEventArgs e)

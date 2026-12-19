@@ -38,6 +38,7 @@
               <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
                   <Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource LauncherControlBrush}" />
+                  <Setter TargetName="RowBorder" Property="Padding" Value="12,9,98,9" />
                 </Trigger>
                 <Trigger Property="IsSelected" Value="True">
                   <Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource LauncherControlBrush}" />
@@ -82,7 +83,7 @@
           </Border>
           <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
             <TextBlock FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource LauncherTextPrimaryBrush}" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
-            <TextBlock x:Name="VersionSubtitle" Margin="0,1,0,0" FontSize="12" Foreground="{DynamicResource LauncherTextSecondaryBrush}" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Subtitle}" />
+            <TextBlock Margin="0,1,0,0" FontSize="12" Foreground="{DynamicResource LauncherTextSecondaryBrush}" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Subtitle}" />
             <Grid Margin="0,3,0,0" ToolTip="{Binding LocationText}">
               <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
