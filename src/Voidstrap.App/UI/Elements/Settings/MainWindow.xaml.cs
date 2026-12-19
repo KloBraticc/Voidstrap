@@ -46,17 +46,6 @@ namespace Voidstrap.UI.Elements.Settings;
 
 public partial class MainWindow : WpfUiWindow, INavigationWindow
 {
-    public void NavigateTo(Type pageType)
-    {
-        if (pageType == typeof(KeybindingsPage))
-        {
-            KeybindingsNavItem.IsActive = true;
-            RootNavigation.NavigateExternal(new KeybindingsPage());
-            return;
-        }
-        RootNavigation.Navigate(pageType);
-    }
-
     public sealed record SidebarItemDefinition(
         string Key,
         string DefaultName,
