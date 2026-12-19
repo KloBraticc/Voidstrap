@@ -35,6 +35,7 @@
   vulkan-loader,
   wayland,
   zlib,
+  nugetDeps ? ./deps-release.json,
 }:
 
 let
@@ -82,7 +83,7 @@ buildDotnetModule (finalAttrs: {
   };
 
   projectFile = "src/Voidstrap.Cross/Voidstrap.Cross.csproj";
-  nugetDeps = ./deps.json;
+  inherit nugetDeps;
 
   dotnet-sdk = dotnetCorePackages.sdk_11_0;
   dotnet-runtime = null;

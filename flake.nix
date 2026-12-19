@@ -19,7 +19,7 @@
     {
       packages = forAllSystems (pkgs: rec {
         voidstrap = pkgs.callPackage ./nix/package.nix { };
-        voidstrap-git = voidstrap.overrideAttrs {
+        voidstrap-git = (voidstrap.override { nugetDeps = ./nix/deps.json; }).overrideAttrs {
           inherit version;
           src = self;
         };
