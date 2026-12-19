@@ -270,10 +270,12 @@ public partial class KeybindingsPage : UiPage
         public bool CanAdd => Configurable && Binding?.IsSet != true;
         public bool CanReset => Configurable && Binding?.SameAs(Default) != true;
         public bool CanDelete => Configurable && Binding?.IsSet == true;
+        public Visibility EmptyBindingVisibility => KeyParts.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         public Visibility EditVisibility => CanEdit ? Visibility.Visible : Visibility.Collapsed;
         public Visibility AddVisibility => CanAdd ? Visibility.Visible : Visibility.Collapsed;
         public Visibility ResetVisibility => Configurable ? Visibility.Visible : Visibility.Collapsed;
         public Visibility DeleteVisibility => CanDelete ? Visibility.Visible : Visibility.Collapsed;
+        public Visibility NotConfigurableVisibility => Configurable ? Visibility.Collapsed : Visibility.Visible;
 
         public void Refresh()
         {
@@ -289,6 +291,8 @@ public partial class KeybindingsPage : UiPage
             Raise(nameof(AddVisibility));
             Raise(nameof(ResetVisibility));
             Raise(nameof(DeleteVisibility));
+            Raise(nameof(EmptyBindingVisibility));
+            Raise(nameof(NotConfigurableVisibility));
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

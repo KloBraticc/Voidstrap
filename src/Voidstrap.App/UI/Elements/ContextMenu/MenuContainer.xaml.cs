@@ -299,6 +299,15 @@ public partial class MenuContainer : WpfUiWindow
                     SessionDock.TryRunGlobalCatalogKeybinding(command);
                 return;
             }
+            if (command == "Music" && App.Settings.Prop.AllowMusicIslandShortcutsOutsideGame)
+            {
+                if (_activityWatcher != null)
+                {
+                    SessionDock activeDock = EnsureSessionDock(_activityWatcher);
+                    activeDock.RunCatalogKeybinding(command);
+                }
+                return;
+            }
             if (_activityWatcher is not { InGame: true })
                 return;
             if (_activityWatcher == null)
