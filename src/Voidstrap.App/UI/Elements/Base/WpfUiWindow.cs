@@ -256,17 +256,6 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
     [LibraryImport("user32.dll")]
     private static partial IntPtr MonitorFromWindow(IntPtr hwnd, uint dwFlags);
 
-    [LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
-    private static partial IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
-
-    private const int WmGetIcon = 0x007F;
-
-    private const int WmSetIcon = 0x0080;
-
-    private static readonly IntPtr IconSmall = IntPtr.Zero;
-
-    private static readonly IntPtr IconBig = new(1);
-
     [LibraryImport("user32.dll", EntryPoint = "GetMonitorInfoA")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool GetMonitorInfo(IntPtr hMonitor, ref NativeMonitorInfo lpmi);
@@ -352,6 +341,8 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
 
     private HwndSource? _hwndSource;
 
+    private IntPtr _taskbarHandle;
+
     private static readonly bool IsWindows11OrNewer = Voidstrap.Utility.Platform.IsWindows && OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000);
 
     protected override void OnSourceInitialized(EventArgs e)
@@ -375,6 +366,8 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
         Voidstrap.UI.LiveLanguageRefresher.ApplyBrandImage(this, IconProperty);
         if (PresentationSource.FromVisual(this) is HwndSource hwndSource)
         {
+            _taskbarHandle = hwndSource.Handle;
+            TaskbarIdentity.Apply(_taskbarHandle);
             if (ResizeMode == ResizeMode.CanResize || ResizeMode == ResizeMode.CanResizeWithGrip)
             {
                 _hwndSource = hwndSource;
@@ -384,28 +377,6 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
         FitMinimumSizeToScreen();
         ApplyRoundedCorners();
         Voidstrap.UI.WindowBackdrop.Apply(this);
-    }
-
-    protected override void OnContentRendered(EventArgs e)
-    {
-        base.OnContentRendered(e);
-        if (Voidstrap.Utility.Platform.IsWindows && ShowInTaskbar)
-            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(RefreshTaskbarIcon));
-    }
-
-    private void RefreshTaskbarIcon()
-    {
-        if (PresentationSource.FromVisual(this) is not HwndSource { IsDisposed: false } source)
-            return;
-        IntPtr handle = source.Handle;
-        IntPtr large = SendMessage(handle, WmGetIcon, IconBig, IntPtr.Zero);
-        IntPtr small = SendMessage(handle, WmGetIcon, IconSmall, IntPtr.Zero);
-        if (large == IntPtr.Zero && small == IntPtr.Zero)
-            return;
-        SendMessage(handle, WmSetIcon, IconBig, IntPtr.Zero);
-        SendMessage(handle, WmSetIcon, IconSmall, IntPtr.Zero);
-        SendMessage(handle, WmSetIcon, IconBig, large);
-        SendMessage(handle, WmSetIcon, IconSmall, small);
     }
 
     private void FitMinimumSizeToScreen()
@@ -649,6 +620,8 @@ public abstract partial class WpfUiWindow : UiWindow, IDisposable
             _hwndSource.RemoveHook(WindowProc);
             _hwndSource = null;
         }
+        TaskbarIdentity.Clear(_taskbarHandle);
+        _taskbarHandle = IntPtr.Zero;
         Dispose();
         base.OnClosed(e);
     }

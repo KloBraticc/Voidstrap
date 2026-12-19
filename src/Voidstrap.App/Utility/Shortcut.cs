@@ -18,7 +18,7 @@ internal static class Shortcut
 
     public const string AppUserModelId = "KloBraticc.Voidstrap";
 
-    private static readonly Guid AppUserModelFormat = new("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3");
+    internal static readonly Guid AppUserModelFormat = new("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3");
 
     public static void Create(string exePath, string exeArgs, string lnkPath)
     {
