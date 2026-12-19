@@ -6005,6 +6005,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             e.Handled = true;
             return;
         }
+        if (e.Key == Key.Escape && SpotifyOverlay.IsHitTestVisible && SpotifyOverlay.Visibility == Visibility.Visible)
+        {
+            AnimateSpotifyPanel(false);
+            e.Handled = true;
+            return;
+        }
         if (e.Key == Key.Escape && ModalOpen)
         {
             CloseActiveModal();

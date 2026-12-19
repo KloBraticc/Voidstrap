@@ -87,7 +87,7 @@ public sealed class SpotifyEngine
             var session = navigator.mediaSession || {}, meta = session.metadata || null;
             var art = meta && meta.artwork && meta.artwork.length ? meta.artwork[meta.artwork.length - 1].src : null;
             return {
-              signedIn: !document.querySelector('[data-testid="login-button"]'),
+              signedIn: !document.querySelector('[data-testid="login-button"],[data-testid="signup-button"]') && !!document.querySelector('[data-testid="user-widget-link"],[data-testid="user-widget-avatar"]'),
               title: meta && meta.title ? meta.title : (w ? this.text(w.querySelector('[data-testid="context-item-link"]')) : ''),
               artist: meta && meta.artist ? meta.artist : (w ? this.text(w.querySelector('[data-testid="context-item-info-artist"]')) : ''),
               image: art || (img ? img.src : null),
