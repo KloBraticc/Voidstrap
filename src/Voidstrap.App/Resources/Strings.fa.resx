@@ -10809,4 +10809,7 @@ RiShade فعال شود؟</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap تنظیمات و مادهای خود را اینجا نگه می‌دارد.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>برای انتخاب</value>
+  </data>
 </root>

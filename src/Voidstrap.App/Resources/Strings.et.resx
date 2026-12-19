@@ -10503,4 +10503,7 @@ Kas lubada RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap hoiab siin oma seadeid ja modifikatsioone.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>valimiseks</value>
+  </data>
 </root>

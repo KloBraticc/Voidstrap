@@ -10810,4 +10810,7 @@ Aktifkan RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap menyimpan setelan dan modnya di sini.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>untuk memilih</value>
+  </data>
 </root>

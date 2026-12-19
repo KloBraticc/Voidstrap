@@ -10810,4 +10810,7 @@ Activezi RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap își păstrează aici setările și modurile.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>pentru alegere</value>
+  </data>
 </root>

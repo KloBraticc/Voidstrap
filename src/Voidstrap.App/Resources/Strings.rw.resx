@@ -10504,4 +10504,7 @@ Gufungura RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap ibika igenamiterere ryayo na mods hano.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>guhitamo</value>
+  </data>
 </root>

@@ -10810,4 +10810,7 @@ Omogućiti RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap ovdje sprema svoje postavke i modove.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>za odabir</value>
+  </data>
 </root>

@@ -10810,4 +10810,7 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>A Voidstrap itt tárolja a beállításait és a modjait.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>a kiválasztáshoz</value>
+  </data>
 </root>

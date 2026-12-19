@@ -10504,4 +10504,7 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap ತನ್ನ ಸೆಟ್ಟಿಂಗ್ಗಳು ಮತ್ತು ಮೋಡ್ಗಳನ್ನು ಇಲ್ಲಿ ಇರಿಸುತ್ತದೆ.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>ಆಯ್ಕೆ ಮಾಡಲು</value>
+  </data>
 </root>

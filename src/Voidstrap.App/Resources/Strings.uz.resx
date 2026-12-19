@@ -10505,4 +10505,7 @@ RiShade yoqilsinmi?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap sozlamalari va modlarini shu yerda saqlaydi.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>tanlash</value>
+  </data>
 </root>

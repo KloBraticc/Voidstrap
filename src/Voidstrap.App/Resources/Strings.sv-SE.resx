@@ -10808,4 +10808,7 @@ Aktivera RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap sparar sina inställningar och moddar här.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>för att välja</value>
+  </data>
 </root>

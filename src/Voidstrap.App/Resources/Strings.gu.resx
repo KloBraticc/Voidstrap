@@ -10504,4 +10504,7 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap તેની સેટિંગ્સ અને મોડ્સ અહીં રાખે છે.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>પસંદ કરવા માટે</value>
+  </data>
 </root>

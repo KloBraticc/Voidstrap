@@ -10809,4 +10809,7 @@ Bật RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap lưu cài đặt và mod tại đây.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>để chọn</value>
+  </data>
 </root>

@@ -10809,4 +10809,7 @@ Ejemplo:
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap guarda aquí sus ajustes y mods.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>para elegir</value>
+  </data>
 </root>

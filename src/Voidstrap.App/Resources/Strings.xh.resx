@@ -10503,4 +10503,7 @@ Vula i-RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>I-Voidstrap igcina iisetingi zayo kunye neemod apha.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>ukukhetha</value>
+  </data>
 </root>

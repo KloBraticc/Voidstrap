@@ -10504,4 +10504,7 @@ Uptime: {1}
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap აქ ინახავს თავის პარამეტრებსა და მოდებს.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>ასარჩევად</value>
+  </data>
 </root>

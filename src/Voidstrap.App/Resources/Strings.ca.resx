@@ -10503,4 +10503,7 @@ Vols activar RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap desa aquí la seva configuració i els mods.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>per triar</value>
+  </data>
 </root>

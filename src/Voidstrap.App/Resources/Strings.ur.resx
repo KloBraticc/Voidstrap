@@ -10503,4 +10503,7 @@ RiShade فعال کریں؟</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap اپنی ترتیبات اور موڈز یہیں رکھتا ہے۔</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>منتخب کرنے کے لیے</value>
+  </data>
 </root>

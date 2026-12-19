@@ -10504,4 +10504,7 @@ Të aktivizohet RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap i ruan këtu cilësimet dhe modet e tij.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>për të zgjedhur</value>
+  </data>
 </root>

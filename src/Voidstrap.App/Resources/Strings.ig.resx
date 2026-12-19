@@ -10498,4 +10498,7 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap na-echekwa ntọala na mods ya ebe a.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>ịhọrọ</value>
+  </data>
 </root>

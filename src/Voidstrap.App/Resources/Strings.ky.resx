@@ -10506,4 +10506,7 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap өзүнүн жөндөөлөрүн жана моддорун ушул жерде сактайт.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>тандоо</value>
+  </data>
 </root>

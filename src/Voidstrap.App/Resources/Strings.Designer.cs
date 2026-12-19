@@ -459,6 +459,7 @@ namespace Voidstrap.Resources {
         public static string Ui_Main_ToMove => ResourceManager.GetString("Ui.Main.ToMove", resourceCulture);
 
         public static string Ui_Main_ToOpen => ResourceManager.GetString("Ui.Main.ToOpen", resourceCulture);
+        public static string Ui_Main_ToChoose => ResourceManager.GetString("Ui.Main.ToChoose", resourceCulture);
 
         public static string Ui_Main_ToClose => ResourceManager.GetString("Ui.Main.ToClose", resourceCulture);
         public static string Ui_Main_SearchRobloxGames => ResourceManager.GetString("Ui.Main.SearchRobloxGames", resourceCulture);

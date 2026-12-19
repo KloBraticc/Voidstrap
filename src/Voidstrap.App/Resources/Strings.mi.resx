@@ -10503,4 +10503,7 @@ Whakahohe i a RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Ka puritia e Voidstrap ōna tautuhinga me ōna mod ki konei.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>ki te kōwhiri</value>
+  </data>
 </root>

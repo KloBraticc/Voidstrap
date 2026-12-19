@@ -10505,4 +10505,7 @@ RiShade фаъол карда шавад?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap танзимот ва модҳои худро дар ин ҷо нигоҳ медорад.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>интихоб кардан</value>
+  </data>
 </root>

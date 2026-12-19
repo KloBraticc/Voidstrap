@@ -10503,4 +10503,7 @@ Ekzemplo:
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap konservas siajn agordojn kaj modojn ĉi tie.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>elekti</value>
+  </data>
 </root>

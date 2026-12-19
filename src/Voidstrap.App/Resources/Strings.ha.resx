@@ -10498,4 +10498,7 @@ A kunna RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap yana adana saitunansa da mods a nan.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>zaɓa</value>
+  </data>
 </root>

@@ -10499,4 +10499,7 @@ Washa RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap huhifadhi mipangilio na mods zake hapa.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>kuchagua</value>
+  </data>
 </root>

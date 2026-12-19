@@ -10500,4 +10500,7 @@ Ma la shidaa RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap halkan ayuu ku kaydiyaa dejintiisa iyo modadka.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>in la doorto</value>
+  </data>
 </root>

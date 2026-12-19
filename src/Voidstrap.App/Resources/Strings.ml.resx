@@ -10504,4 +10504,7 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap അതിന്റെ ക്രമീകരണങ്ങളും മോഡുകളും ഇവിടെ സൂക്ഷിക്കുന്നു.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>തിരഞ്ഞെടുക്കാൻ</value>
+  </data>
 </root>

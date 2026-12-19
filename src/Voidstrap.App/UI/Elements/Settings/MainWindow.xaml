@@ -252,6 +252,16 @@
         <Setter Property="CornerRadius" Value="0,0,7,7" />
         <Setter Property="Padding" Value="24" />
       </Style>
+      <Style x:Key="PaletteKeyCapStyle" TargetType="{x:Type Border}">
+        <Setter Property="Height" Value="20" />
+        <Setter Property="MinWidth" Value="20" />
+        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Background" Value="{StaticResource LauncherControlBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource LauncherMenuBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+      </Style>
       <Style x:Key="RinDialogTitleStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="FontSize" Value="20" />
         <Setter Property="FontWeight" Value="SemiBold" />
@@ -1122,26 +1132,35 @@
     </Border>
     <Grid x:Name="SpotifyOverlay" Grid.RowSpan="3" Panel.ZIndex="1100" Visibility="Hidden" Opacity="0" IsHitTestVisible="False" ClipToBounds="True">
       <Border Background="#4D000000" MouseLeftButtonDown="SpotifyScrim_MouseLeftButtonDown" />
-      <Border x:Name="SpotifyPanel" Style="{StaticResource RinDialogPanelStyle}" Width="460" Margin="0" Padding="12,12,12,12" HorizontalAlignment="Right" VerticalAlignment="Stretch" CornerRadius="0" BorderThickness="1,0,0,0" BorderBrush="{StaticResource LauncherMenuBorderBrush}" Visibility="Visible">
+      <Border x:Name="SpotifyPanel" Style="{StaticResource RinDialogPanelStyle}" Width="460" Margin="0" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Stretch" CornerRadius="0" BorderThickness="1,0,0,0" BorderBrush="{StaticResource LauncherMenuBorderBrush}" Visibility="Visible">
         <Border.RenderTransform>
           <TranslateTransform x:Name="SpotifyPanelSlide" />
         </Border.RenderTransform>
         <Grid>
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
           </Grid.RowDefinitions>
-          <Grid Margin="6,0,0,10">
+          <Grid Margin="20,14,12,12">
             <TextBlock Style="{StaticResource RinDialogTitleStyle}" Text="Spotify" />
-            <ui:Button HorizontalAlignment="Right" Width="34" Height="34" Padding="0" Appearance="Transparent" Icon="Dismiss24" ToolTip="{resources:Loc Common_Close}" Click="SpotifyClose_Click" />
+            <ui:Button HorizontalAlignment="Right" Width="32" Height="32" Padding="0" Appearance="Transparent" Icon="Dismiss24" FontSize="14" ToolTip="{resources:Loc Common_Close}" AutomationProperties.Name="{resources:Loc Common_Close}" Click="SpotifyClose_Click" />
           </Grid>
-          <vscontrols:SpotifyLibraryView x:Name="SpotifyPlayer" Grid.Row="1" />
+          <Border Grid.Row="1" Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
+          <vscontrols:SpotifyLibraryView x:Name="SpotifyPlayer" Grid.Row="2" Margin="12,10,12,0" />
+          <Border Grid.Row="3" Style="{StaticResource RinDialogFooterStyle}" CornerRadius="0" Height="40" Padding="18,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" TextElement.FontSize="11.5" TextElement.Foreground="{StaticResource LauncherTextTertiaryBrush}">
+              <Border Style="{StaticResource PaletteKeyCapStyle}"><TextBlock VerticalAlignment="Center" FontSize="11" Text="Esc" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
+              <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToClose}" />
+            </StackPanel>
+          </Border>
         </Grid>
       </Border>
     </Grid>
     <Grid x:Name="LaunchTargetOverlay" Grid.RowSpan="3" Panel.ZIndex="1100" Visibility="Hidden" Opacity="0" IsHitTestVisible="False" ClipToBounds="True">
       <Border x:Name="LaunchTargetScrim" Background="#4D000000" MouseLeftButtonDown="LaunchTargetScrim_MouseLeftButtonDown" />
-      <Border x:Name="LaunchTargetPanel" Style="{StaticResource RinDialogPanelStyle}" Width="400" Margin="0" Padding="18,16,10,16" HorizontalAlignment="Right" VerticalAlignment="Stretch" CornerRadius="0" BorderThickness="1,0,0,0" BorderBrush="{StaticResource LauncherMenuBorderBrush}" Visibility="Visible">
+      <Border x:Name="LaunchTargetPanel" Style="{StaticResource RinDialogPanelStyle}" Width="400" Margin="0" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Stretch" CornerRadius="0" BorderThickness="1,0,0,0" BorderBrush="{StaticResource LauncherMenuBorderBrush}" Visibility="Visible">
         <Border.RenderTransform>
           <TransformGroup>
             <ScaleTransform x:Name="LaunchTargetPanelScale" ScaleX="1" ScaleY="1" />
@@ -1155,18 +1174,33 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
           </Grid.RowDefinitions>
-          <Grid>
+          <Grid Margin="20,14,12,12">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*" />
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock x:Name="LaunchTargetHeading" HorizontalAlignment="Left" Style="{StaticResource RinDialogTitleStyle}" Text="{resources:Loc Ui_Main_ChooseRobloxVersion}" />
-            <ui:Button Grid.Column="1" Width="34" Height="34" Padding="0" Appearance="Transparent" Icon="Dismiss24" ToolTip="{resources:Loc Common_Close}" Click="LaunchTargetClose_Click" />
+            <StackPanel>
+              <TextBlock x:Name="LaunchTargetHeading" HorizontalAlignment="Left" Style="{StaticResource RinDialogTitleStyle}" Text="{resources:Loc Ui_Main_ChooseRobloxVersion}" />
+              <TextBlock Margin="0,3,0,0" FontSize="12.5" Foreground="{StaticResource LauncherTextTertiaryBrush}" Text="{resources:Loc Ui_Main_ChooseRobloxVersionHint}" TextWrapping="Wrap" />
+            </StackPanel>
+            <ui:Button Grid.Column="1" Width="32" Height="32" Padding="0" VerticalAlignment="Top" Appearance="Transparent" Icon="Dismiss24" FontSize="14" ToolTip="{resources:Loc Common_Close}" AutomationProperties.Name="{resources:Loc Common_Close}" Click="LaunchTargetClose_Click" />
           </Grid>
-          <TextBlock Grid.Row="1" Margin="0,6,0,16" FontSize="13" Foreground="{StaticResource LauncherTextSecondaryBrush}" Text="{resources:Loc Ui_Main_ChooseRobloxVersionHint}" TextWrapping="Wrap" />
-          <vscontrols:RobloxVersionList x:Name="LaunchTargetList" Grid.Row="2" ItemChosen="LaunchTargetList_ItemChosen" ItemPlayed="LaunchTargetList_ItemPlayed" ItemScrolled="LaunchTargetList_ItemScrolled" InstallRequested="LaunchTargetList_InstallRequested" ItemManagementCompleted="LaunchTargetList_ItemManagementCompleted" />
-          <ui:ToggleSwitch Grid.Row="3" Margin="0,14,0,0" Content="{resources:Loc Menu_LaunchDropdownOnRight}"
-                           IsChecked="{Binding LaunchDropdownOnRight, Mode=TwoWay}" />
+          <Border Grid.Row="1" Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" SnapsToDevicePixels="True" />
+          <vscontrols:RobloxVersionList x:Name="LaunchTargetList" Grid.Row="2" Margin="10,8,0,8" ItemChosen="LaunchTargetList_ItemChosen" ItemPlayed="LaunchTargetList_ItemPlayed" ItemScrolled="LaunchTargetList_ItemScrolled" InstallRequested="LaunchTargetList_InstallRequested" ItemManagementCompleted="LaunchTargetList_ItemManagementCompleted" />
+          <Border Grid.Row="3" Style="{StaticResource RinDialogFooterStyle}" CornerRadius="0" Padding="18,10,18,0">
+            <StackPanel>
+              <ui:ToggleSwitch FontSize="12.5" Content="{resources:Loc Menu_LaunchDropdownOnRight}" IsChecked="{Binding LaunchDropdownOnRight, Mode=TwoWay}" />
+              <StackPanel Height="40" Orientation="Horizontal" VerticalAlignment="Center" TextElement.FontSize="11.5" TextElement.Foreground="{StaticResource LauncherTextTertiaryBrush}">
+                <Border Style="{StaticResource PaletteKeyCapStyle}" Padding="0"><ui:SymbolIcon Symbol="ChevronUp24" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
+              <Border Style="{StaticResource PaletteKeyCapStyle}" Margin="3,0,0,0" Padding="0"><ui:SymbolIcon Symbol="ChevronDown24" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
+              <TextBlock Margin="6,0,16,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToMove}" />
+                <Border Style="{StaticResource PaletteKeyCapStyle}"><TextBlock VerticalAlignment="Center" FontSize="11" Text="{Binding Source='Enter', Converter={x:Static wpfconv:ShortcutTextConverter.Instance}}" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
+              <TextBlock Margin="6,0,16,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToChoose}" />
+                <Border Style="{StaticResource PaletteKeyCapStyle}"><TextBlock VerticalAlignment="Center" FontSize="11" Text="Esc" Foreground="{StaticResource LauncherTextSecondaryBrush}" /></Border>
+              <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" Text="{resources:Loc Ui_Main_ToClose}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
         </Grid>
       </Border>
       <Border x:Name="TutorialHighlight" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False"
@@ -1210,16 +1244,6 @@
                 <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
               </Trigger>
             </Style.Triggers>
-          </Style>
-          <Style x:Key="PaletteKeyCapStyle" TargetType="{x:Type Border}">
-            <Setter Property="Height" Value="20" />
-            <Setter Property="MinWidth" Value="20" />
-            <Setter Property="Padding" Value="6,0" />
-            <Setter Property="CornerRadius" Value="4" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Background" Value="{StaticResource LauncherControlBrush}" />
-            <Setter Property="BorderBrush" Value="{StaticResource LauncherMenuBorderBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
           </Style>
         </Border.Resources>
         <StackPanel>

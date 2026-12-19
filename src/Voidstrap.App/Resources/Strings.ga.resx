@@ -10504,4 +10504,7 @@ Cumasaigh RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Coinníonn Voidstrap a shocruithe agus a mhodanna anseo.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>a roghnú</value>
+  </data>
 </root>

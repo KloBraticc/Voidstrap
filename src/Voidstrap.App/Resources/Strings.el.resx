@@ -10503,4 +10503,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Το Voidstrap αποθηκεύει εδώ τις ρυθμίσεις και τα mods του.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>για επιλογή</value>
+  </data>
 </root>

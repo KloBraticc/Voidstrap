@@ -10503,4 +10503,7 @@ RiShade gaitu?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap ezarpenak eta modak hemen gordetzen dira.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>aukeratzeko</value>
+  </data>
 </root>

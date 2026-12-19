@@ -10504,4 +10504,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap រក្សាទុកការកំណត់ និង mod របស់វានៅទីនេះ។</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>ដើម្បីជ្រើសរើស</value>
+  </data>
 </root>

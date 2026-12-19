@@ -10504,4 +10504,7 @@ RiShade සබල කරන්නද?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap එහි සැකසුම් සහ මොඩ් මෙහි තබා ගනී.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>තෝරා ගැනීමට</value>
+  </data>
 </root>

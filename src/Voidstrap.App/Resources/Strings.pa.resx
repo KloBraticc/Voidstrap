@@ -10504,4 +10504,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap ਆਪਣੀਆਂ ਸੈਟਿੰਗਾਂ ਅਤੇ ਮੋਡ ਇੱਥੇ ਰੱਖਦਾ ਹੈ।</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>ਚੁਣਨ ਲਈ</value>
+  </data>
 </root>

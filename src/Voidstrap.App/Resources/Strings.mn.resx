@@ -10506,4 +10506,7 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap тохиргоо болон модоо энд хадгалдаг.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>сонгох</value>
+  </data>
 </root>

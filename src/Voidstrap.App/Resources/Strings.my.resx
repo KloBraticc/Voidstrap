@@ -10503,4 +10503,7 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap သည် ၎င်း၏ ဆက်တင်များနှင့် mod များကို ဤနေရာတွင် သိမ်းဆည်းထားပါသည်။</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>ရွေးချယ်ရန်</value>
+  </data>
 </root>

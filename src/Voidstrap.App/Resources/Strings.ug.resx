@@ -10503,4 +10503,7 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap تەڭشەك ۋە مودلىرىنى مۇشۇ يەردە ساقلايدۇ.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>تاللاش</value>
+  </data>
 </root>

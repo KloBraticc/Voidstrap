@@ -10504,4 +10504,7 @@ RiShade चालू करें?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap अपनी सेटिंग्स और मॉड यहीं रखता है।</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>चुनने के लिए</value>
+  </data>
 </root>

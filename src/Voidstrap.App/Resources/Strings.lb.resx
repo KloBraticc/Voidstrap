@@ -10504,4 +10504,7 @@ RiShade aktivéieren?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap späichert hei seng Astellungen a Mods.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>auszewielen</value>
+  </data>
 </root>

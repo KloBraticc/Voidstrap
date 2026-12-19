@@ -10506,4 +10506,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap овде чува своја подешавања и модове.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>изабрати</value>
+  </data>
 </root>

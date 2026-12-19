@@ -10503,4 +10503,7 @@ Galluogi RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Mae Voidstrap yn cadw ei osodiadau a'i mods yma.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>i ddewis</value>
+  </data>
 </root>

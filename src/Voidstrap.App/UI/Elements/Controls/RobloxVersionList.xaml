@@ -7,7 +7,7 @@
     <ListBox.ItemContainerStyle>
       <Style TargetType="{x:Type ListBoxItem}">
         <Setter Property="OverridesDefaultStyle" Value="True" />
-        <Setter Property="Margin" Value="0,0,22,8" />
+        <Setter Property="Margin" Value="0,1,10,1" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -25,10 +25,11 @@
           <Setter.Value>
             <ControlTemplate TargetType="{x:Type ListBoxItem}">
               <Grid x:Name="CardRoot">
-                <Border x:Name="RowBorder" Padding="12" CornerRadius="8" BorderThickness="1" BorderBrush="Transparent" Background="{DynamicResource LauncherMenuHoverBrush}" SnapsToDevicePixels="True">
+                <Border x:Name="RowBorder" Padding="12,9,10,9" CornerRadius="6" Background="Transparent" SnapsToDevicePixels="True">
                   <ContentPresenter />
                 </Border>
-                <ui:Button x:Name="PlayButton" Appearance="Primary" Icon="Play20" Content="{resources:Loc Ui_Home_Play}" Height="32" Padding="14,0" Margin="0,18,12,0" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0" IsHitTestVisible="False" Focusable="False" Click="PlayButton_Click" RenderTransformOrigin="0.5,0.5">
+                <Border x:Name="SelectedAccent" Width="3" Height="18" CornerRadius="1.5" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{DynamicResource SystemAccentBrush}" Visibility="Hidden" />
+                <ui:Button x:Name="PlayButton" Appearance="Primary" Icon="Play20" Content="{resources:Loc Ui_Home_Play}" Height="30" Padding="12,0" Margin="0,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center" Opacity="0" IsHitTestVisible="False" Focusable="False" Click="PlayButton_Click" RenderTransformOrigin="0.5,0.5">
                   <ui:Button.RenderTransform>
                     <TranslateTransform x:Name="PlayShift" X="10" />
                   </ui:Button.RenderTransform>
@@ -36,10 +37,11 @@
               </Grid>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                  <Setter TargetName="RowBorder" Property="Background" Value="#1FFFFFFF" />
+                  <Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource LauncherControlBrush}" />
                 </Trigger>
                 <Trigger Property="IsSelected" Value="True">
-                  <Setter TargetName="RowBorder" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                  <Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource LauncherControlBrush}" />
+                  <Setter TargetName="SelectedAccent" Property="Visibility" Value="Visible" />
                 </Trigger>
                 <DataTrigger Value="False">
                   <DataTrigger.Binding>
@@ -60,16 +62,12 @@
     <ListBox.ItemTemplate>
       <DataTemplate>
         <Grid>
-          <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-          </Grid.RowDefinitions>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
-          <Border Width="44" Height="44" VerticalAlignment="Center" CornerRadius="6" SnapsToDevicePixels="True">
+          <Border Width="36" Height="36" VerticalAlignment="Center" CornerRadius="6" SnapsToDevicePixels="True">
             <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear">
               <Image.Source>
                 <PriorityBinding>
@@ -78,29 +76,25 @@
                 </PriorityBinding>
               </Image.Source>
               <Image.Clip>
-                <RectangleGeometry Rect="0,0,44,44" RadiusX="6" RadiusY="6" />
+                <RectangleGeometry Rect="0,0,36,36" RadiusX="6" RadiusY="6" />
               </Image.Clip>
             </Image>
           </Border>
-          <StackPanel Grid.Column="1" Margin="12,0,10,0" VerticalAlignment="Center">
-            <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource LauncherTextPrimaryBrush}" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
-            <TextBlock x:Name="VersionSubtitle" Margin="0,2,0,0" FontSize="12" Foreground="{DynamicResource LauncherTextSecondaryBrush}" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Subtitle}" />
-          </StackPanel>
-          <Border Grid.Column="2" Width="22" Height="22" VerticalAlignment="Center" CornerRadius="11" Background="{DynamicResource AccentFillColorPrimaryBrush}" Visibility="{Binding IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}, Converter={StaticResource BoolToVisibility}}">
-            <ui:SymbolIcon Symbol="Checkmark16" FontSize="13" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-          </Border>
-          <Border Grid.Row="1" Grid.ColumnSpan="3" Margin="0,10,0,0" Padding="10,6" CornerRadius="6" Background="{DynamicResource ControlFillColorSecondaryBrush}" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="1" ToolTip="{Binding LocationText}">
-            <Grid>
+          <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+            <TextBlock FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource LauncherTextPrimaryBrush}" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="VersionSubtitle" Margin="0,1,0,0" FontSize="12" Foreground="{DynamicResource LauncherTextSecondaryBrush}" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Subtitle}" />
+            <Grid Margin="0,3,0,0" ToolTip="{Binding LocationText}">
               <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
-              <ui:SymbolIcon Grid.Column="0" Symbol="Folder24" FontSize="15" Foreground="{DynamicResource AccentFillColorDefaultBrush}" VerticalAlignment="Center" />
-              <TextBlock Grid.Column="1" Text="{Binding LocationText}" FontSize="12" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-              <ui:Button Grid.Column="2" Width="26" Height="26" Padding="0" Appearance="Transparent" Icon="ArrowSwap20" FontSize="14" ToolTip="{resources:Loc Ui_Pages_ChangeInstallLocation}" Command="{Binding ChangeLocationCommand}" Visibility="{Binding CanChangeLocation, Converter={StaticResource BoolToVisibility}}" />
+              <ui:SymbolIcon Symbol="Folder24" FontSize="12" Foreground="{DynamicResource LauncherTextTertiaryBrush}" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Margin="5,0,4,0" FontSize="11.5" Foreground="{DynamicResource LauncherTextTertiaryBrush}" Text="{Binding LocationText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+              <ui:Button Grid.Column="2" Width="22" Height="22" Padding="0" Appearance="Transparent" Icon="ArrowSwap20" FontSize="12" ToolTip="{resources:Loc Ui_Pages_ChangeInstallLocation}" AutomationProperties.Name="{resources:Loc Ui_Pages_ChangeInstallLocation}" Command="{Binding ChangeLocationCommand}" Visibility="{Binding CanChangeLocation, Converter={StaticResource BoolToVisibility}}" />
             </Grid>
-          </Border>
+          </StackPanel>
+          <ui:SymbolIcon Grid.Column="2" Symbol="Checkmark16" FontSize="15" VerticalAlignment="Center" Foreground="{DynamicResource SystemAccentBrush}" Visibility="{Binding IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}, Converter={StaticResource BoolToVisibility}}" />
         </Grid>
       </DataTemplate>
     </ListBox.ItemTemplate>

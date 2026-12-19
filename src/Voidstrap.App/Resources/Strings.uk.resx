@@ -10809,4 +10809,7 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap зберігає тут свої налаштування та моди.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>щоб вибрати</value>
+  </data>
 </root>

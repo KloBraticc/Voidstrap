@@ -10809,4 +10809,7 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap ayarlarını ve modlarını burada saklar.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>ile seçin</value>
+  </data>
 </root>

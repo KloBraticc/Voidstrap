@@ -10503,4 +10503,7 @@ RiShade açylsynmy?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap sazlamalaryny we modlaryny şu ýerde saklaýar.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>saýlamak üçin</value>
+  </data>
 </root>

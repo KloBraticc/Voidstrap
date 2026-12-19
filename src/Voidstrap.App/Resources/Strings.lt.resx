@@ -10810,4 +10810,7 @@ Pavyzdys:
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>„Voidstrap“ čia laiko savo nustatymus ir modifikacijas.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>pasirinkti</value>
+  </data>
 </root>

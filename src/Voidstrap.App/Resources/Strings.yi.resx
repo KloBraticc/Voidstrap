@@ -10503,4 +10503,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap האַלט דאָ זיינע סעטטינגס און מאָדס.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>צו קלייַבן</value>
+  </data>
 </root>

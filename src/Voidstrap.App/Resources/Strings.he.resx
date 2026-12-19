@@ -10498,4 +10498,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap שומר כאן את ההגדרות והמודים שלו.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>לבחור</value>
+  </data>
 </root>

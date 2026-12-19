@@ -10504,4 +10504,7 @@ Virkja RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap geymir stillingar sínar og mods hér.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>að velja</value>
+  </data>
 </root>

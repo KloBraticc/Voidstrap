@@ -10504,4 +10504,7 @@ Iespējot RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap šeit glabā savus iestatījumus un modus.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>lai izvēlētos</value>
+  </data>
 </root>

@@ -10504,4 +10504,7 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap ଏହାର ସେଟିଂସ ଓ ମୋଡ୍ ଏଠାରେ ରଖେ।</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>ବାଛିବାକୁ</value>
+  </data>
 </root>

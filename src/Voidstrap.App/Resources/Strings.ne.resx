@@ -10504,4 +10504,7 @@ RiShade सक्षम गर्ने?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap ले आफ्ना सेटिङहरू र मोडहरू यहीँ राख्छ।</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>छान्न</value>
+  </data>
 </root>

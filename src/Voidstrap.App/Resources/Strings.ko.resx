@@ -10810,4 +10810,7 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap은 설정과 모드를 여기에 저장합니다.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>선택</value>
+  </data>
 </root>

@@ -10499,4 +10499,7 @@ Apeere:
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap ń tọ́jú àwọn ètò àti mod rẹ̀ sí ibí.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>lati yan</value>
+  </data>
 </root>

@@ -10504,4 +10504,7 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap ເກັບການຕັ້ງຄ່າ ແລະ mod ຂອງມັນໄວ້ຢູ່ນີ້.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>ເລືອກ</value>
+  </data>
 </root>

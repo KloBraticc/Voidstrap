@@ -10506,4 +10506,7 @@ RiShade қосылсын ба?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap параметрлері мен модтарын осында сақтайды.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>таңдау</value>
+  </data>
 </root>

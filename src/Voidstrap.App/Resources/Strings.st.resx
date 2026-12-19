@@ -10499,4 +10499,7 @@ Bulela RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap e boloka litlhophiso tsa eona le li-mod mona.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>ho kgetha</value>
+  </data>
 </root>

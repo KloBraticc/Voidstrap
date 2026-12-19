@@ -10504,4 +10504,7 @@ Zapnúť RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap tu uchováva svoje nastavenia a módy.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>vybrať</value>
+  </data>
 </root>

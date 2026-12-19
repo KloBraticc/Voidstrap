@@ -10503,4 +10503,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap захоўвае тут свае налады і моды.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>выбраць</value>
+  </data>
 </root>

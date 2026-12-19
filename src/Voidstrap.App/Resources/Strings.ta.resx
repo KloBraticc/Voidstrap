@@ -10503,4 +10503,7 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap அதன் அமைப்புகளையும் மோட்களையும் இங்கே வைத்திருக்கும்.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>தேர்ந்தெடுக்க</value>
+  </data>
 </root>

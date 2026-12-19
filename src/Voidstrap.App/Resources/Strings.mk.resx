@@ -10504,4 +10504,7 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap ги чува своите поставки и модови тука.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>да се избере</value>
+  </data>
 </root>

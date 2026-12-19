@@ -10809,4 +10809,7 @@
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>يحتفظ Voidstrap بإعداداته وتعديلاته هنا.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>للاختيار</value>
+  </data>
 </root>

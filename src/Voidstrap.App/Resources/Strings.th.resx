@@ -10809,4 +10809,7 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap เก็บการตั้งค่าและม็อดไว้ที่นี่</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>เพื่อเลือก</value>
+  </data>
 </root>

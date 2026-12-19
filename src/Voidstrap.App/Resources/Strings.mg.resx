@@ -10498,4 +10498,7 @@ Alefa ve ny RiShade?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Eto no itahirizan'ny Voidstrap ny fikirany sy ny mods.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>hifidianana</value>
+  </data>
 </root>

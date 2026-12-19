@@ -10505,4 +10505,7 @@ RiShade aktiv edilsin?</value>
   <data name="Installer.Install.DataLocation.Caption" xml:space="preserve">
     <value>Voidstrap parametrlərini və modlarını burada saxlayır.</value>
   </data>
+  <data name="Ui.Main.ToChoose" xml:space="preserve">
+    <value>seçmək</value>
+  </data>
 </root>
