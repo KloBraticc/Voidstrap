@@ -13,6 +13,8 @@ namespace Voidstrap.Utility;
 
 public static class VpnHttpClient
 {
+    private static readonly object SubscriptionLock = new();
+    private static bool _subscribed;
     private static int _networkVersion;
     private static int _initialized;
 
@@ -22,17 +24,38 @@ public static class VpnHttpClient
     {
         if (Interlocked.Exchange(ref _initialized, 1) != 0)
             return;
-        NetworkChange.NetworkAddressChanged += OnNetworkAddressChanged;
-        NetworkChange.NetworkAvailabilityChanged += OnNetworkAvailabilityChanged;
+        if (Platform.IsWindows)
+            ThreadPool.UnsafeQueueUserWorkItem(static _ => Subscribe(), null);
+        else
+            Subscribe();
     }
 
     public static void Shutdown()
     {
         if (Interlocked.Exchange(ref _initialized, 0) == 0)
             return;
-        NetworkChange.NetworkAddressChanged -= OnNetworkAddressChanged;
-        NetworkChange.NetworkAvailabilityChanged -= OnNetworkAvailabilityChanged;
+        lock (SubscriptionLock)
+        {
+            if (_subscribed)
+            {
+                NetworkChange.NetworkAddressChanged -= OnNetworkAddressChanged;
+                NetworkChange.NetworkAvailabilityChanged -= OnNetworkAvailabilityChanged;
+                _subscribed = false;
+            }
+        }
         Interlocked.Increment(ref _networkVersion);
+    }
+
+    private static void Subscribe()
+    {
+        lock (SubscriptionLock)
+        {
+            if (_subscribed || Volatile.Read(ref _initialized) == 0)
+                return;
+            NetworkChange.NetworkAddressChanged += OnNetworkAddressChanged;
+            NetworkChange.NetworkAvailabilityChanged += OnNetworkAvailabilityChanged;
+            _subscribed = true;
+        }
     }
 
     public static HttpClient Create(TimeSpan? timeout = null, Action<SocketsHttpHandler>? configure = null, bool log = false)
