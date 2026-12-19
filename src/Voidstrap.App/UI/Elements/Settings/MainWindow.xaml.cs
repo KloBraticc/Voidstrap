@@ -501,6 +501,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private bool _navHistorySuppressPush;
 
+    private NavigationMode _pendingNavigationMode = NavigationMode.New;
+
     private double _gradientLayerOpacity;
 
     private bool _introPlayed;
@@ -941,6 +943,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void RootFrame_Navigating(object sender, NavigatingCancelEventArgs e)
     {
+        _pendingNavigationMode = e.NavigationMode;
         if (_navigationStartedTicks == 0)
         {
             _navigationStartedTicks = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -1085,7 +1088,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
         _pageSearchTargets.Clear();
         _lastPage = null;
-        TrackNavigationHistory(e.Content);
+        TrackNavigationHistory(e.Content, _pendingNavigationMode);
+        _pendingNavigationMode = NavigationMode.New;
         object readyContent = e.Content;
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(() => LogPageReady(readyContent)));
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(DetachDiscardedPage));
@@ -1806,22 +1810,28 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
     }
 
-    private void TrackNavigationHistory(object? content)
+    private void TrackNavigationHistory(object? content, NavigationMode mode)
     {
+        bool restoring = _navHistorySuppressPush;
+        _navHistorySuppressPush = false;
         if (content == null || ReferenceEquals(content, _navHistoryCurrent))
         {
+            UpdateTopNavArrows();
             return;
         }
-        if (_navHistorySuppressPush)
+        if (!restoring && mode is NavigationMode.Back or NavigationMode.Forward)
         {
-            _navHistorySuppressPush = false;
+            List<NavigationHistoryEntry> source = mode == NavigationMode.Back ? _navHistoryBack : _navHistoryForward;
+            List<NavigationHistoryEntry> opposite = mode == NavigationMode.Back ? _navHistoryForward : _navHistoryBack;
+            if (source.Count > 0 && source[^1].Content.TryGetTarget(out object? top) && ReferenceEquals(top, content))
+                source.RemoveAt(source.Count - 1);
+            if (_navHistoryCurrent != null)
+                AddNavigationHistoryEntry(opposite, _navHistoryCurrent);
         }
-        else
+        else if (!restoring)
         {
             if (_navHistoryCurrent != null)
-            {
                 AddNavigationHistoryEntry(_navHistoryBack, _navHistoryCurrent);
-            }
             _navHistoryForward.Clear();
         }
         _navHistoryCurrent = content;
@@ -1830,39 +1840,44 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private static void AddNavigationHistoryEntry(List<NavigationHistoryEntry> history, object content)
     {
+        if (history.Count > 0 && history[^1].Content.TryGetTarget(out object? last) && ReferenceEquals(last, content))
+            return;
         history.Add(new NavigationHistoryEntry(content));
         if (history.Count > MaxNavigationHistoryEntries)
-        {
             history.RemoveRange(0, history.Count - MaxNavigationHistoryEntries);
-        }
+    }
+
+    private bool IsSameAsCurrent(NavigationHistoryEntry entry)
+    {
+        if (_navHistoryCurrent == null)
+            return false;
+        if (entry.Content.TryGetTarget(out object? target) && !IsDiscardedPage(target))
+            return ReferenceEquals(target, _navHistoryCurrent);
+        return entry.PageType == _navHistoryCurrent.GetType();
     }
 
     private bool CanRestoreNavigationHistoryEntry(NavigationHistoryEntry entry)
     {
-        return entry.Content.TryGetTarget(out _) || GetSidebarPageNames().ContainsKey(entry.PageType);
+        if (IsSameAsCurrent(entry))
+            return false;
+        return (entry.Content.TryGetTarget(out object? target) && !IsDiscardedPage(target)) || GetSidebarPageNames().ContainsKey(entry.PageType);
     }
 
     private bool RestoreNavigationHistoryEntry(NavigationHistoryEntry entry, List<NavigationHistoryEntry> oppositeHistory)
     {
-        object? target = null;
-        bool hasTarget = entry.Content.TryGetTarget(out target) && !IsDiscardedPage(target);
-        if (!hasTarget && !GetSidebarPageNames().ContainsKey(entry.PageType))
+        if (!CanRestoreNavigationHistoryEntry(entry))
+            return false;
+        object? current = _navHistoryCurrent;
+        bool hasTarget = entry.Content.TryGetTarget(out object? target) && !IsDiscardedPage(target);
+        _navHistorySuppressPush = true;
+        bool navigated = hasTarget ? RootNavigation.NavigateExternal(target!) : RootNavigation.Navigate(entry.PageType);
+        if (!navigated)
         {
+            _navHistorySuppressPush = false;
             return false;
         }
-        if (_navHistoryCurrent != null)
-        {
-            AddNavigationHistoryEntry(oppositeHistory, _navHistoryCurrent);
-        }
-        _navHistorySuppressPush = true;
-        if (hasTarget)
-        {
-            RootNavigation.NavigateExternal(target!);
-        }
-        else
-        {
-            RootNavigation.Navigate(entry.PageType);
-        }
+        if (current != null)
+            AddNavigationHistoryEntry(oppositeHistory, current);
         return true;
     }
 
@@ -1878,41 +1893,41 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _navHistoryBack.RemoveAll(entry => !CanRestoreNavigationHistoryEntry(entry));
         _navHistoryForward.RemoveAll(entry => !CanRestoreNavigationHistoryEntry(entry));
         if (TopNavBack != null)
-        {
             TopNavBack.IsEnabled = _navHistoryBack.Count > 0;
-        }
         if (TopNavForward != null)
-        {
             TopNavForward.IsEnabled = _navHistoryForward.Count > 0;
+    }
+
+    private void NavigateHistory(bool back)
+    {
+        List<NavigationHistoryEntry> source = back ? _navHistoryBack : _navHistoryForward;
+        List<NavigationHistoryEntry> opposite = back ? _navHistoryForward : _navHistoryBack;
+        while (source.Count != 0)
+        {
+            NavigationHistoryEntry target = source[^1];
+            source.RemoveAt(source.Count - 1);
+            if (RestoreNavigationHistoryEntry(target, opposite))
+                break;
         }
+        UpdateTopNavArrows();
     }
 
     private void TopNavBack_Click(object sender, RoutedEventArgs e)
     {
-        while (_navHistoryBack.Count != 0)
-        {
-            NavigationHistoryEntry target = _navHistoryBack[_navHistoryBack.Count - 1];
-            _navHistoryBack.RemoveAt(_navHistoryBack.Count - 1);
-            if (RestoreNavigationHistoryEntry(target, _navHistoryForward))
-            {
-                break;
-            }
-        }
-        UpdateTopNavArrows();
+        NavigateHistory(true);
     }
 
     private void TopNavForward_Click(object sender, RoutedEventArgs e)
     {
-        while (_navHistoryForward.Count != 0)
-        {
-            NavigationHistoryEntry target = _navHistoryForward[_navHistoryForward.Count - 1];
-            _navHistoryForward.RemoveAt(_navHistoryForward.Count - 1);
-            if (RestoreNavigationHistoryEntry(target, _navHistoryBack))
-            {
-                break;
-            }
-        }
-        UpdateTopNavArrows();
+        NavigateHistory(false);
+    }
+
+    private void MainWindow_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ChangedButton is not (MouseButton.XButton1 or MouseButton.XButton2))
+            return;
+        NavigateHistory(e.ChangedButton == MouseButton.XButton1);
+        e.Handled = true;
     }
 
     private void PopulateTopSearch()
@@ -5963,6 +5978,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ApplyNavAcceleratorKeys(RootNavigation.Footer);
         SetupHoverTag();
         PreviewKeyDown += MainWindow_PreviewKeyDown;
+        PreviewMouseDown += MainWindow_PreviewMouseDown;
     }
 
     private static void ApplyNavAcceleratorKeys(System.Collections.IEnumerable items)
@@ -5990,6 +6006,14 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void MainWindow_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        Key pressed = e.Key == Key.System ? e.SystemKey : e.Key;
+        if (pressed is Key.BrowserBack or Key.BrowserForward
+            || (Keyboard.Modifiers == ModifierKeys.Alt && pressed is Key.Left or Key.Right && Keyboard.FocusedElement is not System.Windows.Controls.Primitives.TextBoxBase))
+        {
+            NavigateHistory(pressed is Key.BrowserBack or Key.Left);
+            e.Handled = true;
+            return;
+        }
         if (
             (e.Key == Key.System ? e.SystemKey : e.Key) == Key.M
             && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Shift)
@@ -7833,6 +7857,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         CompositionTarget.Rendering -= CompositionTarget_Rendering;
         StopLinuxGradientAnimation(reset: false);
         PreviewKeyDown -= MainWindow_PreviewKeyDown;
+        PreviewMouseDown -= MainWindow_PreviewMouseDown;
         base.SizeChanged -= MainWindow_SizeChanged;
         base.LocationChanged -= MainWindow_LocationChanged;
         base.StateChanged -= MainWindow_StateChanged;
