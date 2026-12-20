@@ -21,6 +21,8 @@ public sealed class RobloxPrivateServer
 
     public string OwnerName { get; init; } = string.Empty;
 
+    public long OwnerId { get; init; }
+
     public int Playing { get; init; }
 
     public int MaxPlayers { get; init; }
@@ -516,6 +518,7 @@ public static partial class RobloxServers
             JobId = ReadString(item, "id"),
             AccessCode = accessCode,
             OwnerName = owner,
+            OwnerId = item.TryGetProperty("owner", out JsonElement ownerId) && ownerId.ValueKind == JsonValueKind.Object ? ReadLong(ownerId, "id") : 0,
             Playing =
                 item.TryGetProperty("playing", out JsonElement playing)
                 && playing.ValueKind == JsonValueKind.Number

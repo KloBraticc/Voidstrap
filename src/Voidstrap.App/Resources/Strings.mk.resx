@@ -10651,4 +10651,31 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Приватниот сервер не можеше да се создаде. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Поставки на серверот</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Серверот е вклучен</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Пријателите можат да се приклучат</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Обновувај секој месец</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Линк за покана</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Нов линк</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Дозволени играчи</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Поставките на серверот не можеа да се вчитаат.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Некои промени не можеа да се зачуваат. {0}</value>
+  </data>
 </root>

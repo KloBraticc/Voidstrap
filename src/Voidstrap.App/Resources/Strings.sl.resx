@@ -10651,4 +10651,31 @@ Omogočim RiShade?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Zasebnega strežnika ni bilo mogoče ustvariti. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Nastavitve strežnika</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Strežnik je vklopljen</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Prijatelji se lahko pridružijo</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Podaljšaj vsak mesec</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Povezava za povabilo</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Nova povezava</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Dovoljeni igralci</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Nastavitev strežnika ni bilo mogoče naložiti.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Nekaterih sprememb ni bilo mogoče shraniti. {0}</value>
+  </data>
 </root>

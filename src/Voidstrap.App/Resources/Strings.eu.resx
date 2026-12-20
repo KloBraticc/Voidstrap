@@ -10650,4 +10650,31 @@ RiShade gaitu?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Ezin izan da zerbitzari pribatua sortu. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Zerbitzariaren ezarpenak</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Zerbitzaria piztuta dago</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Lagunak sar daitezke</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Berritu hilero</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Gonbidapen-esteka</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Esteka berria</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Baimendutako jokalariak</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Ezin izan dira zerbitzariaren ezarpenak kargatu.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Ezin izan dira aldaketa batzuk gorde. {0}</value>
+  </data>
 </root>

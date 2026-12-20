@@ -10957,4 +10957,31 @@ RiShade を有効にしますか?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>プライベートサーバーを作成できませんでした。{0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>サーバー設定</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>サーバーはオンです</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>フレンドが参加できます</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>毎月更新する</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>招待リンク</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>新しいリンク</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>許可されたプレイヤー</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>サーバー設定を読み込めませんでした。</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>一部の変更を保存できませんでした。{0}</value>
+  </data>
 </root>

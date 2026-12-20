@@ -206,6 +206,7 @@
           <DataTemplate>
             <controls:OptionControl Margin="0,0,16,0" Opacity="{Binding RowOpacity}" Header="{Binding Title}" Description="{Binding Detail}">
               <StackPanel Orientation="Horizontal">
+                <ui:Button Icon="Settings24" Appearance="Secondary" Margin="0,0,8,0" ToolTip="{resources:Loc Library_PrivateServers_Settings}" AutomationProperties.Name="{resources:Loc Library_PrivateServers_Settings}" IsEnabled="{Binding CanAct}" Visibility="{Binding ManageVisibility}" Command="{Binding DataContext.ManageCommand, RelativeSource={RelativeSource AncestorType=ui:UiPage}}" CommandParameter="{Binding}" />
                 <ui:Button Content="{Binding ToggleText}" Appearance="Secondary" Margin="0,0,8,0" IsEnabled="{Binding CanAct}" Visibility="{Binding ToggleVisibility}" Command="{Binding DataContext.ToggleCommand, RelativeSource={RelativeSource AncestorType=ui:UiPage}}" CommandParameter="{Binding}" />
                 <ui:Button Content="{resources:Loc PrivateServers_Join}" Icon="Play24" Appearance="Primary" IsEnabled="{Binding CanJoin}" Command="{Binding DataContext.JoinCommand, RelativeSource={RelativeSource AncestorType=ui:UiPage}}" CommandParameter="{Binding}" />
               </StackPanel>

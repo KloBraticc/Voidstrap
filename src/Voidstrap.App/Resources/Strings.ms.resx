@@ -10957,4 +10957,31 @@ Dayakan RiShade?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Pelayan peribadi tidak dapat dicipta. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Tetapan pelayan</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Pelayan dihidupkan</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Rakan boleh menyertai</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Perbaharui setiap bulan</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Pautan jemputan</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Pautan baharu</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Pemain yang dibenarkan</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Tetapan pelayan tidak dapat dimuatkan.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Sesetengah perubahan tidak dapat disimpan. {0}</value>
+  </data>
 </root>

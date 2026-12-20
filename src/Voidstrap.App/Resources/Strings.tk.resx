@@ -10650,4 +10650,31 @@ RiShade açylsynmy?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Hususy serwer döredilmedi. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Serwer sazlamalary</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Serwer işleýär</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Dostlar goşulyp biler</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Her aý täzele</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Çakylyk baglanyşygy</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Täze baglanyşyk</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Rugsat berlen oýunçylar</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Serwer sazlamalaryny ýükläp bolmady.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Käbir üýtgeşmeleri ýatda saklap bolmady. {0}</value>
+  </data>
 </root>

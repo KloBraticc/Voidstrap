@@ -10650,4 +10650,31 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>தனியார் சேவையகத்தை உருவாக்க முடியவில்லை. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>சேவையக அமைப்புகள்</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>சேவையகம் இயக்கத்தில் உள்ளது</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>நண்பர்கள் சேரலாம்</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>ஒவ்வொரு மாதமும் புதுப்பி</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>அழைப்பு இணைப்பு</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>புதிய இணைப்பு</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>அனுமதிக்கப்பட்ட வீரர்கள்</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>சேவையக அமைப்புகளை ஏற்ற முடியவில்லை.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>சில மாற்றங்களைச் சேமிக்க முடியவில்லை. {0}</value>
+  </data>
 </root>

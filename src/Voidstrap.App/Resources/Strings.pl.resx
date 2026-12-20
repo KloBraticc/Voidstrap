@@ -10957,4 +10957,31 @@ Włączyć RiShade?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Nie udało się utworzyć serwera prywatnego. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Ustawienia serwera</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Serwer jest włączony</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Znajomi mogą dołączać</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Odnawiaj co miesiąc</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Link z zaproszeniem</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Nowy link</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Dozwoleni gracze</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Nie udało się wczytać ustawień serwera.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Nie udało się zapisać niektórych zmian. {0}</value>
+  </data>
 </root>

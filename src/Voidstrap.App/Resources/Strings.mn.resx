@@ -10653,4 +10653,31 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Хувийн сервер үүсгэж чадсангүй. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Серверийн тохиргоо</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Сервер асаалттай</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Найзууд нэгдэж болно</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Сар бүр сунгах</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Урилгын холбоос</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Шинэ холбоос</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Зөвшөөрөгдсөн тоглогчид</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Серверийн тохиргоог ачаалж чадсангүй.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Зарим өөрчлөлтийг хадгалж чадсангүй. {0}</value>
+  </data>
 </root>

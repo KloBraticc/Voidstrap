@@ -10956,4 +10956,31 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>ไม่สามารถสร้างเซิร์ฟเวอร์ส่วนตัวได้ {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>การตั้งค่าเซิร์ฟเวอร์</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>เซิร์ฟเวอร์เปิดอยู่</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>เพื่อนเข้าร่วมได้</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>ต่ออายุทุกเดือน</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>ลิงก์คำเชิญ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>ลิงก์ใหม่</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>ผู้เล่นที่ได้รับอนุญาต</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>ไม่สามารถโหลดการตั้งค่าเซิร์ฟเวอร์ได้</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>ไม่สามารถบันทึกการเปลี่ยนแปลงบางอย่างได้ {0}</value>
+  </data>
 </root>

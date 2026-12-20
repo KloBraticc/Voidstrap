@@ -58,6 +58,8 @@ namespace Voidstrap.UI.ViewModels.Settings
                 ? Visibility.Visible
                 : Visibility.Collapsed;
 
+        public Visibility ManageVisibility => Server.IsMine ? Visibility.Visible : Visibility.Collapsed;
+
         public string ToggleText => Server.Active ? Strings.PrivateServers_TurnOff : Strings.PrivateServers_TurnOn;
 
         public bool Busy
@@ -146,6 +148,7 @@ namespace Voidstrap.UI.ViewModels.Settings
             RefreshCommand = new AsyncRelayCommand(() => LoadAsync(true));
             JoinCommand = new AsyncRelayCommand<PrivateServerRow>(JoinAsync);
             ToggleCommand = new AsyncRelayCommand<PrivateServerRow>(ToggleAsync);
+            ManageCommand = new RelayCommand<PrivateServerRow>(Manage);
             ShowMineCommand = new RelayCommand(() => SetShowFriends(false));
             ShowFriendsCommand = new RelayCommand(() => SetShowFriends(true));
         }
@@ -157,6 +160,8 @@ namespace Voidstrap.UI.ViewModels.Settings
         public ICommand JoinCommand { get; }
 
         public ICommand ToggleCommand { get; }
+
+        public ICommand ManageCommand { get; }
 
         public ICommand ShowMineCommand { get; }
 
@@ -487,6 +492,16 @@ namespace Voidstrap.UI.ViewModels.Settings
                 row.Busy = false;
                 row.Refresh();
             }
+        }
+
+        private void Manage(PrivateServerRow? row)
+        {
+            if (row == null || !row.Server.IsMine || row.Busy)
+                return;
+            Voidstrap.UI.Elements.Dialogs.PrivateServerSettingsDialog dialog = new(row.Server.Id, row.Title);
+            dialog.ShowOwnedDialog();
+            if (dialog.Changed)
+                _ = LoadAsync(true);
         }
 
         private async Task ToggleAsync(PrivateServerRow? row)

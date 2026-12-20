@@ -10957,4 +10957,31 @@ Pavyzdys:
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Nepavyko sukurti privataus serverio. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Serverio nustatymai</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Serveris įjungtas</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Draugai gali prisijungti</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Atnaujinti kas mėnesį</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Pakvietimo nuoroda</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Nauja nuoroda</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Leidžiami žaidėjai</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Nepavyko įkelti serverio nustatymų.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Kai kurių pakeitimų nepavyko išsaugoti. {0}</value>
+  </data>
 </root>

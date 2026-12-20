@@ -10651,4 +10651,31 @@ RiShade සබල කරන්නද?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>පුද්ගලික සේවාදායකය සෑදිය නොහැකි විය. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>සේවාදායක සැකසීම්</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>සේවාදායකය ක්‍රියාත්මකයි</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>මිතුරන්ට එක්විය හැක</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>සෑම මසකම අලුත් කරන්න</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>ආරාධනා සබැඳිය</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>නව සබැඳිය</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>අවසර ලත් ක්‍රීඩකයින්</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>සේවාදායක සැකසීම් පූරණය කළ නොහැකි විය.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>සමහර වෙනස්කම් සුරැකිය නොහැකි විය. {0}</value>
+  </data>
 </root>

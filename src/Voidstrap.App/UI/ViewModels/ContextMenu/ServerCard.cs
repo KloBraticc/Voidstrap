@@ -87,6 +87,9 @@ public sealed class ServerCard
     public bool IsFull { get; init; }
     public bool IsBlocked { get; init; }
     public string AccessCode { get; init; } = string.Empty;
+    public long VipServerId { get; init; }
+    public bool CanManage { get; init; }
+    public System.Windows.Visibility ManageVisibility => CanManage ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
     public MatchmakerCandidate? Server { get; init; }
     public bool AvatarsRequested { get; set; }
     public int AvatarAttempts { get; set; }
@@ -137,7 +140,7 @@ public sealed class ServerCard
         };
     }
 
-    public static ServerCard ForPrivate(RobloxPrivateServer server)
+    public static ServerCard ForPrivate(RobloxPrivateServer server, long currentUserId = 0)
     {
         List<ServerCardLine> lines = new();
         if (server.OwnerName.Length > 0)
@@ -160,6 +163,8 @@ public sealed class ServerCard
             Fill = server.MaxPlayers > 0 ? Math.Clamp((double)server.Playing / server.MaxPlayers, 0, 1) : 0,
             AccessCode = server.AccessCode,
             Playing = server.Playing,
+            VipServerId = server.VipServerId,
+            CanManage = currentUserId > 0 && server.OwnerId == currentUserId && server.VipServerId > 0,
         };
     }
 

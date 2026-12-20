@@ -10650,4 +10650,31 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Δεν ήταν δυνατή η δημιουργία του ιδιωτικού διακομιστή. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Ρυθμίσεις διακομιστή</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Ο διακομιστής είναι ενεργός</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Οι φίλοι μπορούν να συμμετέχουν</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Ανανέωση κάθε μήνα</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Σύνδεσμος πρόσκλησης</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Νέος σύνδεσμος</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Επιτρεπόμενοι παίκτες</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων του διακομιστή.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αποθήκευση ορισμένων αλλαγών. {0}</value>
+  </data>
 </root>

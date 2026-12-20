@@ -3071,6 +3071,15 @@ namespace Voidstrap.Resources {
         public static string Library_PrivateServers_Create_Buy => ResourceManager.GetString("Library.PrivateServers.Create.Buy", resourceCulture);
         public static string Library_PrivateServers_Create_Confirm => ResourceManager.GetString("Library.PrivateServers.Create.Confirm", resourceCulture);
         public static string Library_PrivateServers_Create_Failed => ResourceManager.GetString("Library.PrivateServers.Create.Failed", resourceCulture);
+        public static string Library_PrivateServers_Settings => ResourceManager.GetString("Library.PrivateServers.Settings", resourceCulture);
+        public static string Library_PrivateServers_Settings_Active => ResourceManager.GetString("Library.PrivateServers.Settings.Active", resourceCulture);
+        public static string Library_PrivateServers_Settings_FriendsAllowed => ResourceManager.GetString("Library.PrivateServers.Settings.FriendsAllowed", resourceCulture);
+        public static string Library_PrivateServers_Settings_AutoRenew => ResourceManager.GetString("Library.PrivateServers.Settings.AutoRenew", resourceCulture);
+        public static string Library_PrivateServers_Settings_Link => ResourceManager.GetString("Library.PrivateServers.Settings.Link", resourceCulture);
+        public static string Library_PrivateServers_Settings_NewLink => ResourceManager.GetString("Library.PrivateServers.Settings.NewLink", resourceCulture);
+        public static string Library_PrivateServers_Settings_Players => ResourceManager.GetString("Library.PrivateServers.Settings.Players", resourceCulture);
+        public static string Library_PrivateServers_Settings_LoadFailed => ResourceManager.GetString("Library.PrivateServers.Settings.LoadFailed", resourceCulture);
+        public static string Library_PrivateServers_Settings_SaveFailed => ResourceManager.GetString("Library.PrivateServers.Settings.SaveFailed", resourceCulture);
         public static string Library_Servers_PrivateUnavailable => ResourceManager.GetString("Library.Servers.PrivateUnavailable", resourceCulture);
 
         public static string Library_Servers_PrivateEmpty => ResourceManager.GetString("Library.Servers.PrivateEmpty", resourceCulture);

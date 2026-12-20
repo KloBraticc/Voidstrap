@@ -10650,4 +10650,31 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>מע האָט נישט געקענט שאַפֿן דעם פּריוואַטן סערווער. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>סערווער באַשטימונגען</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>דער סערווער איז אָן</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>פֿרײַנד קענען זיך אָנשליסן</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>באַנײַען יעדן חודש</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>פֿאַרבעטונג לינק</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>נײַער לינק</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>דערלויבטע שפּילער</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>מע האָט נישט געקענט לאָדן די סערווער באַשטימונגען.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>עטלעכע ענדערונגען האָט מען נישט געקענט אויפֿהיטן. {0}</value>
+  </data>
 </root>

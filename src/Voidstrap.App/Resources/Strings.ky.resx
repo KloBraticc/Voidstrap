@@ -10653,4 +10653,31 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Жеке сервер түзүлгөн жок. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Сервер жөндөөлөрү</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Сервер күйүк</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Достор кошула алат</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Ар ай сайын жаңыртуу</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Чакыруу шилтемеси</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Жаңы шилтеме</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Уруксат берилген оюнчулар</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Сервер жөндөөлөрүн жүктөө мүмкүн болгон жок.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Айрым өзгөртүүлөрдү сактоо мүмкүн болгон жок. {0}</value>
+  </data>
 </root>

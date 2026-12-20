@@ -15,6 +15,18 @@ public partial class TextInputDialog : WpfUiWindow
 
     public string SecondValue => SecondValueBox.Text;
 
+    public string AcceptText
+    {
+        get => OkButton.Content?.ToString() ?? string.Empty;
+        set => OkButton.Content = value;
+    }
+
+    public int MaxLength
+    {
+        get => ValueBox.MaxLength;
+        set => ValueBox.MaxLength = value;
+    }
+
     public TextInputDialog(string prompt, string initial, string? requiredValue = null)
     {
         _requiredValue = requiredValue;

@@ -10651,4 +10651,31 @@ RiShade सक्षम गर्ने?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>निजी सर्भर बनाउन सकिएन। {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>सर्भर सेटिङहरू</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>सर्भर सक्रिय छ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>साथीहरू सामेल हुन सक्छन्</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>हरेक महिना नवीकरण गर्नुहोस्</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>निमन्त्रणा लिङ्क</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>नयाँ लिङ्क</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>अनुमति प्राप्त खेलाडीहरू</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>सर्भर सेटिङहरू लोड गर्न सकिएन।</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>केही परिवर्तनहरू सुरक्षित गर्न सकिएन। {0}</value>
+  </data>
 </root>

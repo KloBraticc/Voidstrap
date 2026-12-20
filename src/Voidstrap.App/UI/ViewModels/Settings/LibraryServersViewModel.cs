@@ -11,6 +11,7 @@ using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Integrations;
 using Voidstrap.Resources;
+using Voidstrap.UI.Elements.Dialogs;
 using Voidstrap.UI.ViewModels.ContextMenu;
 
 namespace Voidstrap.UI.ViewModels.Settings;
@@ -97,32 +98,15 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
 
     private bool _updatingRegions;
 
-    private CancellationTokenSource? _createCts;
-
-    private PrivateServerOffer? _createOffer;
-
-    private long? _createRobux;
-
-    private int _createGeneration;
-
-    private bool _createOpen;
-
-    private bool _createLoading;
-
-    private bool _createPurchasing;
-
-    private string _createName = "";
-
-    private string _createStatus = "";
+    private long _currentUserId;
 
     public LibraryServersViewModel()
     {
         JoinCommand = new AsyncRelayCommand<ServerCard>(JoinAsync);
         RefreshCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(() => _ = LoadPublicAsync());
         RefreshPrivateCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(() => _ = LoadPrivateAsync(true));
-        OpenCreateCommand = new AsyncRelayCommand(OpenCreateAsync);
-        ConfirmCreateCommand = new AsyncRelayCommand(ConfirmCreateAsync);
-        CancelCreateCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(CloseCreate);
+        OpenCreateCommand = new AsyncRelayCommand(CreateAsync);
+        ManageCommand = new CommunityToolkit.Mvvm.Input.RelayCommand<ServerCard>(Manage);
         Servers.CollectionChanged += OnServersChanged;
     }
 
@@ -145,65 +129,9 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
 
     public ICommand OpenCreateCommand { get; }
 
-    public ICommand ConfirmCreateCommand { get; }
+    public ICommand ManageCommand { get; }
 
-    public ICommand CancelCreateCommand { get; }
-
-    public Visibility CreateButtonVisibility => _lastCookie.Length > 0 && !_createOpen ? Visibility.Visible : Visibility.Collapsed;
-
-    public Visibility CreatePanelVisibility => _createOpen ? Visibility.Visible : Visibility.Collapsed;
-
-    public Visibility CreateBusyVisibility => _createLoading || _createPurchasing ? Visibility.Visible : Visibility.Collapsed;
-
-    public string CreateName
-    {
-        get => _createName;
-        set
-        {
-            if (SetProperty(ref _createName, value ?? ""))
-                OnPropertyChanged(nameof(CanConfirmCreate));
-        }
-    }
-
-    public bool CreateInputEnabled => !_createPurchasing;
-
-    public bool CanCancelCreate => !_createPurchasing;
-
-    public string CreatePriceText =>
-        _createOffer is { CanCreate: true, Price: > 0 } offer ? string.Format(Strings.Library_PrivateServers_Create_Price, offer.Price) : "";
-
-    public Visibility CreatePriceVisibility => CreatePriceText.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-
-    public string CreateBalanceText =>
-        _createOffer is { CanCreate: true, Price: > 0 } && _createRobux is long robux
-            ? string.Format(Strings.Library_PrivateServers_Create_Balance, robux)
-            : "";
-
-    public Visibility CreateBalanceVisibility => CreateBalanceText.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-
-    public string CreateStatus
-    {
-        get => _createStatus;
-        private set
-        {
-            if (SetProperty(ref _createStatus, value))
-                OnPropertyChanged(nameof(CreateStatusVisibility));
-        }
-    }
-
-    public Visibility CreateStatusVisibility => string.IsNullOrEmpty(_createStatus) ? Visibility.Collapsed : Visibility.Visible;
-
-    public string CreateConfirmText =>
-        _createOffer is { Price: > 0 } offer
-            ? string.Format(Strings.Library_PrivateServers_Create_Buy, offer.Price)
-            : Strings.Library_PrivateServers_Create;
-
-    public bool CanConfirmCreate =>
-        !_createLoading
-        && !_createPurchasing
-        && _createOffer is { CanCreate: true } offer
-        && _createName.Trim().Length > 0
-        && (offer.Price == 0 || _createRobux is not long robux || robux >= offer.Price);
+    public Visibility CreateButtonVisibility => _lastCookie.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
     public bool PublicLoading
     {
@@ -343,7 +271,6 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         }
 
         _game = game;
-        CloseCreate();
         Interlocked.Increment(ref _publicGeneration);
         Interlocked.Increment(ref _privateGeneration);
         Interlocked.Exchange(ref _placeId, 0);
@@ -388,8 +315,6 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
             return;
         }
 
-        if (!_createPurchasing)
-            CloseCreate();
         bool wasPublicLoading = _publicLoading;
         bool wasPrivateLoading = _privateLoading;
         int generation = Volatile.Read(ref _publicGeneration);
@@ -524,12 +449,14 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
                 PrivateStatus = Strings.Library_Servers_PrivateUnavailable;
                 return;
             }
+            Task<RobloxAccount?> accountTask = RobloxCookie.GetAccountAsync(request.Token);
             (PrivateServersStatus status, List<RobloxPrivateServer> servers) = await RobloxServers.GetPrivateServersAsync(placeId, request.Token);
+            _currentUserId = (await accountTask)?.UserId ?? 0;
             if (generation != Volatile.Read(ref _privateGeneration))
                 return;
             foreach (RobloxPrivateServer server in servers)
             {
-                ServerCard card = ServerCard.ForPrivate(server);
+                ServerCard card = ServerCard.ForPrivate(server, _currentUserId);
                 PrivateServers.Add(card);
                 QueueAvatars(card);
             }
@@ -610,24 +537,16 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         return Task.CompletedTask;
     }
 
-    private async Task OpenCreateAsync()
+    private async Task CreateAsync()
     {
         LibraryGameEntry? game = _game;
-        if (game == null || _createOpen)
+        if (game == null)
             return;
-        CloseCreate();
-        int generation = Volatile.Read(ref _createGeneration);
-        _createOpen = true;
-        _createLoading = true;
-        _createName = "";
-        OnPropertyChanged(nameof(CreateName));
-        RaiseCreateState();
-        using CancellationTokenSource request = new(ScanTimeout);
-        _createCts = request;
         PrivateServerOffer? offer = null;
         long? robux = null;
         try
         {
+            using CancellationTokenSource request = new(ScanTimeout);
             long placeId = await ResolvePlaceAsync(game, request.Token);
             if (placeId > 0)
             {
@@ -642,56 +561,52 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         {
             App.Logger.WriteLine(LogIdent, "The private server price could not be loaded: " + ex.Message);
         }
-        finally
+        if (_game == null || !IsSameGame(_game, game))
+            return;
+        if (offer == null)
         {
-            if (ReferenceEquals(_createCts, request))
-                _createCts = null;
+            Frontend.ShowMessageBox(Strings.Library_Servers_PrivateUnavailable, MessageBoxImage.Warning);
+            return;
         }
-        if (generation != Volatile.Read(ref _createGeneration))
-            return;
-        _createLoading = false;
-        _createOffer = offer;
-        _createRobux = robux;
-        CreateStatus = offer switch
+        if (!offer.CanCreate)
         {
-            null => Strings.Library_Servers_PrivateUnavailable,
-            { CanCreate: false } => Strings.Library_PrivateServers_Create_NotAllowed,
-            { Price: > 0 } when robux is long balance && balance < offer.Price
-                => string.Format(Strings.Library_PrivateServers_Create_NotEnough, offer.Price - balance),
-            _ => "",
-        };
-        RaiseCreateState();
-    }
-
-    private static async Task<long?> LoadRobuxAsync(CancellationToken token)
-    {
-        RobloxAccount? account = await RobloxCookie.GetAccountAsync(token);
-        return account == null ? null : await RobloxEconomy.GetRobuxAsync(account.UserId, token);
-    }
-
-    private async Task ConfirmCreateAsync()
-    {
-        LibraryGameEntry? game = _game;
-        PrivateServerOffer? offer = _createOffer;
-        string name = _createName.Trim();
-        if (game == null || offer == null || !CanConfirmCreate)
+            Frontend.ShowMessageBox(Strings.Library_PrivateServers_Create_NotAllowed, MessageBoxImage.Information);
             return;
+        }
+        if (offer.Price > 0 && robux is long balance && balance < offer.Price)
+        {
+            Frontend.ShowMessageBox(string.Format(Strings.Library_PrivateServers_Create_NotEnough, offer.Price - balance), MessageBoxImage.Warning);
+            return;
+        }
+        string prompt = Strings.Library_PrivateServers_Create_Name;
         if (offer.Price > 0)
         {
-            MessageBoxResult answer = Frontend.ShowMessageBox(
+            prompt = string.Format(Strings.Library_PrivateServers_Create_Price, offer.Price)
+                + (robux is long have ? "\n" + string.Format(Strings.Library_PrivateServers_Create_Balance, have) : "")
+                + "\n\n"
+                + prompt;
+        }
+        TextInputDialog dialog = new(prompt, string.Empty)
+        {
+            Title = Strings.Library_PrivateServers_Create,
+            AcceptText = offer.Price > 0 ? string.Format(Strings.Library_PrivateServers_Create_Buy, offer.Price) : Strings.Library_PrivateServers_Create,
+            MaxLength = 50,
+        };
+        dialog.ShowOwnedDialog();
+        string name = dialog.Value.Trim();
+        if (!dialog.Confirmed || name.Length == 0)
+            return;
+        if (
+            offer.Price > 0
+            && Frontend.ShowMessageBox(
                 string.Format(Strings.Library_PrivateServers_Create_Confirm, name, offer.Price),
                 MessageBoxImage.Question,
                 MessageBoxButton.YesNo,
                 MessageBoxResult.No
-            );
-            if (answer != MessageBoxResult.Yes || !ReferenceEquals(offer, _createOffer))
-                return;
-        }
-        int generation = Volatile.Read(ref _createGeneration);
+            ) != MessageBoxResult.Yes
+        )
+            return;
         long universeId = offer.UniverseId > 0 ? offer.UniverseId : game.UniverseId;
-        _createPurchasing = true;
-        CreateStatus = "";
-        RaiseCreateState();
         RobloxPrivateServer? server = null;
         string error = "";
         try
@@ -704,51 +619,26 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         {
             App.Logger.WriteLine(LogIdent, "The private server could not be created: " + ex.Message);
         }
-        _createPurchasing = false;
-        if (generation != Volatile.Read(ref _createGeneration) || _game == null || !IsSameGame(_game, game))
-        {
-            CloseCreate();
-            return;
-        }
-        if (server != null)
-            CloseCreate();
-        else
-        {
-            CreateStatus = string.Format(Strings.Library_PrivateServers_Create_Failed, error).Trim();
-            RaiseCreateState();
-        }
-        _ = LoadPrivateAsync(true);
+        if (server == null)
+            Frontend.ShowMessageBox(string.Format(Strings.Library_PrivateServers_Create_Failed, error).Trim(), MessageBoxImage.Error);
+        if (_game != null && IsSameGame(_game, game))
+            _ = LoadPrivateAsync(true);
     }
 
-    private void CloseCreate()
+    private static async Task<long?> LoadRobuxAsync(CancellationToken token)
     {
-        if (_createPurchasing)
-            return;
-        Interlocked.Increment(ref _createGeneration);
-        CancellationTokenSource? previous = _createCts;
-        _createCts = null;
-        previous?.Cancel();
-        _createOpen = false;
-        _createLoading = false;
-        _createOffer = null;
-        _createRobux = null;
-        CreateStatus = "";
-        RaiseCreateState();
+        RobloxAccount? account = await RobloxCookie.GetAccountAsync(token);
+        return account == null ? null : await RobloxEconomy.GetRobuxAsync(account.UserId, token);
     }
 
-    private void RaiseCreateState()
+    private void Manage(ServerCard? card)
     {
-        OnPropertyChanged(nameof(CreateButtonVisibility));
-        OnPropertyChanged(nameof(CreatePanelVisibility));
-        OnPropertyChanged(nameof(CreateBusyVisibility));
-        OnPropertyChanged(nameof(CreateInputEnabled));
-        OnPropertyChanged(nameof(CanCancelCreate));
-        OnPropertyChanged(nameof(CreatePriceText));
-        OnPropertyChanged(nameof(CreatePriceVisibility));
-        OnPropertyChanged(nameof(CreateBalanceText));
-        OnPropertyChanged(nameof(CreateBalanceVisibility));
-        OnPropertyChanged(nameof(CreateConfirmText));
-        OnPropertyChanged(nameof(CanConfirmCreate));
+        if (card is not { CanManage: true, VipServerId: > 0 })
+            return;
+        PrivateServerSettingsDialog dialog = new(card.VipServerId, card.Title);
+        dialog.ShowOwnedDialog();
+        if (dialog.Changed)
+            _ = LoadPrivateAsync(true);
     }
 
     private void SetJoinFailed(bool privateServer)

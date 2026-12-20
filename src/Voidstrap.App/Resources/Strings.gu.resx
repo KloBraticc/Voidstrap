@@ -10651,4 +10651,31 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>ખાનગી સર્વર બનાવી શકાયું નહીં. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>સર્વર સેટિંગ્સ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>સર્વર ચાલુ છે</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>મિત્રો જોડાઈ શકે છે</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>દર મહિને રિન્યૂ કરો</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>આમંત્રણ લિંક</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>નવી લિંક</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>મંજૂર ખેલાડીઓ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>સર્વર સેટિંગ્સ લોડ થઈ શકી નથી.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>કેટલાક ફેરફારો સાચવી શકાયા નથી. {0}</value>
+  </data>
 </root>

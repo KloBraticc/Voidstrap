@@ -10645,4 +10645,31 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Enweghị ike ịmepụta sava nkeonwe. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Ntọala sava</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Sava gbanyere</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Ndị enyi nwere ike isonye</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Megharịa kwa ọnwa</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Njikọ ọkpụkpọ oku</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Njikọ ọhụrụ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Ndị egwuregwu enyere ikike</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Enweghị ike ibunye ntọala sava.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Enweghị ike ichekwa ụfọdụ mgbanwe. {0}</value>
+  </data>
 </root>

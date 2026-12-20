@@ -10956,4 +10956,31 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Özel sunucu oluşturulamadı. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Sunucu ayarları</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Sunucu açık</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Arkadaşlar katılabilir</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Her ay yenile</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Davet bağlantısı</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Yeni bağlantı</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>İzin verilen oyuncular</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Sunucu ayarları yüklenemedi.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Bazı değişiklikler kaydedilemedi. {0}</value>
+  </data>
 </root>

@@ -10651,4 +10651,31 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>ບໍ່ສາມາດສ້າງເຊີບເວີສ່ວນຕົວໄດ້. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>ການຕັ້ງຄ່າເຊີບເວີ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>ເຊີບເວີເປີດຢູ່</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>ໝູ່ສາມາດເຂົ້າຮ່ວມໄດ້</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>ຕໍ່ອາຍຸທຸກເດືອນ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>ລິ້ງເຊີນ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>ລິ້ງໃໝ່</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>ຜູ້ຫຼິ້ນທີ່ອະນຸຍາດ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>ບໍ່ສາມາດໂຫຼດການຕັ້ງຄ່າເຊີບເວີໄດ້.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>ບໍ່ສາມາດບັນທຶກການປ່ຽນແປງບາງຢ່າງໄດ້. {0}</value>
+  </data>
 </root>

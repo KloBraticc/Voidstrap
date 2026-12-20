@@ -10651,4 +10651,31 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>സ്വകാര്യ സെർവർ സൃഷ്ടിക്കാനായില്ല. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>സെർവർ ക്രമീകരണങ്ങൾ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>സെർവർ ഓണാണ്</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>സുഹൃത്തുക്കൾക്ക് ചേരാം</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>എല്ലാ മാസവും പുതുക്കുക</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>ക്ഷണ ലിങ്ക്</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>പുതിയ ലിങ്ക്</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>അനുവദിച്ച കളിക്കാർ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>സെർവർ ക്രമീകരണങ്ങൾ ലോഡ് ചെയ്യാനായില്ല.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>ചില മാറ്റങ്ങൾ സംരക്ഷിക്കാനായില്ല. {0}</value>
+  </data>
 </root>

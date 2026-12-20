@@ -10957,4 +10957,31 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>비공개 서버를 만들 수 없습니다. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>서버 설정</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>서버 켜짐</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>친구가 참여할 수 있음</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>매월 갱신</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>초대 링크</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>새 링크</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>허용된 플레이어</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>서버 설정을 불러오지 못했습니다.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>일부 변경 사항을 저장하지 못했습니다. {0}</value>
+  </data>
 </root>

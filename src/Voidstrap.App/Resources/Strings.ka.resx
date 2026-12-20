@@ -10651,4 +10651,31 @@ Uptime: {1}
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>პირადი სერვერის შექმნა ვერ მოხერხდა. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>სერვერის პარამეტრები</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>სერვერი ჩართულია</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>მეგობრებს შეუძლიათ შემოერთება</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>ყოველთვიური განახლება</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>მოწვევის ბმული</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>ახალი ბმული</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>ნებადართული მოთამაშეები</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>სერვერის პარამეტრების ჩატვირთვა ვერ მოხერხდა.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>ზოგიერთი ცვლილების შენახვა ვერ მოხერხდა. {0}</value>
+  </data>
 </root>

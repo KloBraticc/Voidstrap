@@ -10651,4 +10651,31 @@ RiShade فعال ڪجي؟</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>پرائيويٽ سرور ٺاهي نه سگهيو. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>سرور سيٽنگون</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>سرور هلي رهيو آهي</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>دوست شامل ٿي سگهن ٿا</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>هر مهيني تجديد ڪريو</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>دعوت جي لنڪ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>نئين لنڪ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>اجازت ڏنل رانديگر</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>سرور سيٽنگون لوڊ نه ٿي سگهيون.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>ڪجهه تبديليون محفوظ نه ٿي سگهيون. {0}</value>
+  </data>
 </root>

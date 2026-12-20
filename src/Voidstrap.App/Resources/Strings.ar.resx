@@ -10956,4 +10956,31 @@
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>تعذر إنشاء الخادم الخاص. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>إعدادات الخادم</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>الخادم يعمل</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>يمكن للأصدقاء الانضمام</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>التجديد كل شهر</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>رابط الدعوة</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>رابط جديد</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>اللاعبون المسموح لهم</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>تعذّر تحميل إعدادات الخادم.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>تعذّر حفظ بعض التغييرات. {0}</value>
+  </data>
 </root>

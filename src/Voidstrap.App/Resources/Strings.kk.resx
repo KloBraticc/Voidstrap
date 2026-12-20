@@ -10653,4 +10653,31 @@ RiShade қосылсын ба?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Жеке сервер жасалмады. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Сервер параметрлері</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Сервер қосулы</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Достар қосыла алады</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Ай сайын жаңарту</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Шақыру сілтемесі</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Жаңа сілтеме</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Рұқсат етілген ойыншылар</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Сервер параметрлерін жүктеу мүмкін болмады.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Кейбір өзгерістерді сақтау мүмкін болмады. {0}</value>
+  </data>
 </root>

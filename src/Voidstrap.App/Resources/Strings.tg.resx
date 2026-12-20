@@ -10652,4 +10652,31 @@ RiShade фаъол карда шавад?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Сервери хусусӣ эҷод нашуд. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Танзимоти сервер</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Сервер фаъол аст</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Дӯстон метавонанд ҳамроҳ шаванд</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Ҳар моҳ тамдид кардан</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Пайванди даъват</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Пайванди нав</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Бозингарони иҷозатдошта</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Танзимоти серверро бор кардан ғайриимкон шуд.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Баъзе тағйиротро нигоҳ доштан ғайриимкон шуд. {0}</value>
+  </data>
 </root>

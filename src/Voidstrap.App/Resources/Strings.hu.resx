@@ -10957,4 +10957,31 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>A privát szervert nem sikerült létrehozni. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Szerverbeállítások</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>A szerver be van kapcsolva</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>A barátok csatlakozhatnak</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Megújítás minden hónapban</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Meghívó link</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Új link</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Engedélyezett játékosok</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>A szerverbeállításokat nem sikerült betölteni.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Néhány módosítást nem sikerült menteni. {0}</value>
+  </data>
 </root>

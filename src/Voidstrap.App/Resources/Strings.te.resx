@@ -10650,4 +10650,31 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>ప్రైవేట్ సర్వర్ సృష్టించడం సాధ్యం కాలేదు. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>సర్వర్ సెట్టింగ్‌లు</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>సర్వర్ ఆన్‌లో ఉంది</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>స్నేహితులు చేరవచ్చు</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>ప్రతి నెలా పునరుద్ధరించు</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>ఆహ్వాన లింక్</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>కొత్త లింక్</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>అనుమతించబడిన ఆటగాళ్లు</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>సర్వర్ సెట్టింగ్‌లను లోడ్ చేయలేకపోయాం.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>కొన్ని మార్పులను సేవ్ చేయలేకపోయాం. {0}</value>
+  </data>
 </root>

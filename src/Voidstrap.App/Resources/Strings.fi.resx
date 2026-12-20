@@ -10956,4 +10956,31 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Yksityistä palvelinta ei voitu luoda. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Palvelimen asetukset</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Palvelin on päällä</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Kaverit voivat liittyä</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Uusi joka kuukausi</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Kutsulinkki</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Uusi linkki</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Sallitut pelaajat</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Palvelimen asetuksia ei voitu ladata.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Joitakin muutoksia ei voitu tallentaa. {0}</value>
+  </data>
 </root>

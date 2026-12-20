@@ -10651,4 +10651,31 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Չհաջողվեց ստեղծել մասնավոր սերվերը։ {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Սերվերի կարգավորումներ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Սերվերը միացված է</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Ընկերները կարող են միանալ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Թարմացնել ամեն ամիս</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Հրավերի հղում</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Նոր հղում</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Թույլատրված խաղացողներ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Չհաջողվեց բեռնել սերվերի կարգավորումները։</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Որոշ փոփոխություններ չհաջողվեց պահել։ {0}</value>
+  </data>
 </root>

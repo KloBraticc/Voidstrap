@@ -10956,4 +10956,31 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Частният сървър не можа да бъде създаден. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Настройки на сървъра</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Сървърът е включен</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Приятелите могат да се присъединяват</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Подновяване всеки месец</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Връзка за покана</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Нова връзка</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Разрешени играчи</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Настройките на сървъра не можаха да бъдат заредени.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Някои промени не можаха да бъдат запазени. {0}</value>
+  </data>
 </root>

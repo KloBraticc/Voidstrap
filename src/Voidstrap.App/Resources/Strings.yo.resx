@@ -10646,4 +10646,31 @@ Apeere:
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>A kò lè ṣẹ̀dá sáfà ikọkọ náà. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Àwọn ètò sáfà</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Sáfà wà ní títàn</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Àwọn ọ̀rẹ́ lè darapọ̀</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Ṣe àtúnṣe lóṣooṣù</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Ìjápọ̀ ìpè</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Ìjápọ̀ tuntun</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Àwọn òṣèré tí a gbà láàyè</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Kò ṣeé ṣe láti gbé àwọn ètò sáfà wọlé.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Kò ṣeé ṣe láti fi àwọn àyípadà kan pamọ́. {0}</value>
+  </data>
 </root>

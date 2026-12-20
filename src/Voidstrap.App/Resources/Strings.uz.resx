@@ -10652,4 +10652,31 @@ RiShade yoqilsinmi?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>Shaxsiy server yaratilmadi. {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>Server sozlamalari</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>Server yoqilgan</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>Doʻstlar qoʻshilishi mumkin</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>Har oy yangilash</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>Taklif havolasi</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>Yangi havola</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>Ruxsat etilgan oʻyinchilar</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>Server sozlamalarini yuklab boʻlmadi.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>Baʼzi oʻzgarishlarni saqlab boʻlmadi. {0}</value>
+  </data>
 </root>

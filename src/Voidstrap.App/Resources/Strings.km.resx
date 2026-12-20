@@ -10651,4 +10651,31 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>មិនអាចបង្កើតម៉ាស៊ីនមេឯកជនបានទេ។ {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>ការកំណត់ម៉ាស៊ីនមេ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>ម៉ាស៊ីនមេកំពុងបើក</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>មិត្តភក្តិអាចចូលរួមបាន</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>បន្តរៀងរាល់ខែ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>តំណអញ្ជើញ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>តំណថ្មី</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>អ្នកលេងដែលបានអនុញ្ញាត</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>មិនអាចផ្ទុកការកំណត់ម៉ាស៊ីនមេបានទេ។</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>មិនអាចរក្សាទុកការផ្លាស់ប្តូរមួយចំនួនបានទេ។ {0}</value>
+  </data>
 </root>

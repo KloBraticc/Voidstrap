@@ -10650,4 +10650,31 @@ RiShade ይንቃ?</value>
   <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
     <value>የግል አገልጋዩን መፍጠር አልተቻለም። {0}</value>
   </data>
+  <data name="Library.PrivateServers.Settings" xml:space="preserve">
+    <value>የአገልጋይ ቅንብሮች</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Active" xml:space="preserve">
+    <value>አገልጋዩ በርቷል</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.FriendsAllowed" xml:space="preserve">
+    <value>ጓደኞች መቀላቀል ይችላሉ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.AutoRenew" xml:space="preserve">
+    <value>በየወሩ አድስ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Link" xml:space="preserve">
+    <value>የግብዣ አገናኝ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink" xml:space="preserve">
+    <value>አዲስ አገናኝ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.Players" xml:space="preserve">
+    <value>የተፈቀዱ ተጫዋቾች</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.LoadFailed" xml:space="preserve">
+    <value>የአገልጋዩ ቅንብሮች ሊጫኑ አልቻሉም።</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
+    <value>አንዳንድ ለውጦች ሊቀመጡ አልቻሉም። {0}</value>
+  </data>
 </root>
