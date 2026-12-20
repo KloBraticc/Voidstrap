@@ -96,6 +96,40 @@ internal static class LinuxDesktopEntry
         Install(executablePath, false, false);
     }
 
+    private static readonly Lazy<bool> HiddenForAppImageManager = new(IsIntegratedByAppImageManager);
+
+    private static bool IsIntegratedByAppImageManager()
+    {
+        string? appImage = Environment.GetEnvironmentVariable("APPIMAGE");
+        if (string.IsNullOrEmpty(appImage) || !Directory.Exists(ApplicationsDirectory))
+            return false;
+
+        try
+        {
+            string fullAppImage = Path.GetFullPath(appImage);
+            foreach (string file in Directory.EnumerateFiles(ApplicationsDirectory, "*.desktop"))
+            {
+                if (string.Equals(Path.GetFileName(file), EntryFileName, StringComparison.Ordinal))
+                    continue;
+                string name = Path.GetFileName(file);
+                bool managedName = name.StartsWith("appimagekit_", StringComparison.OrdinalIgnoreCase);
+                foreach (string line in File.ReadLines(file))
+                {
+                    if (!line.StartsWith("Exec=", StringComparison.Ordinal))
+                        continue;
+                    if (line.Contains(fullAppImage, StringComparison.Ordinal) || (managedName && line.Contains("Voidstrap", StringComparison.OrdinalIgnoreCase)))
+                        return true;
+                    break;
+                }
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+        return false;
+    }
+
     public static void Install(string executablePath, bool createDesktopShortcut = false, bool replaceInstalledLauncher = true)
     {
         if (!Platform.UsesLinuxHost || string.IsNullOrEmpty(executablePath))
@@ -218,6 +252,7 @@ internal static class LinuxDesktopEntry
             "Categories=Game;",
             "Keywords=roblox;voidstrap;bootstrapper;sober;mocktail;rosemary;",
             "StartupNotify=true",
+            "NoDisplay=" + (HiddenForAppImageManager.Value ? "true" : "false"),
             "StartupWMClass=" + (Voidstrap.Platform.HostSystem.IsFreeBSD ? "Voidstrap" : "voidstrap"),
             "X-GNOME-WMClass=" + (Voidstrap.Platform.HostSystem.IsFreeBSD ? "Voidstrap" : "voidstrap"),
             "MimeType=x-scheme-handler/roblox;x-scheme-handler/roblox-player;x-scheme-handler/roblox-studio;x-scheme-handler/roblox-studio-auth;x-scheme-handler/voidstrap;",
