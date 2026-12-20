@@ -35,6 +35,17 @@ public static partial class LaunchInterceptor
         !string.IsNullOrWhiteSpace(args)
         && (args.Contains("RequestFollowUser", StringComparison.OrdinalIgnoreCase) || FollowUserDeeplinkPattern.IsMatch(args.Trim()));
 
+    public static bool IsPrivateServerJoin(string? args) =>
+        !string.IsNullOrWhiteSpace(args)
+        && (
+            PrivateServerCodePattern.IsMatch(args)
+            || args.Contains("RequestPrivateGame", StringComparison.OrdinalIgnoreCase)
+            || PrivateShareLinkPattern.IsMatch(args)
+        );
+
+    [GeneratedRegex("(?:linkCode(?:=|%3D)[^&+%\\s]+)|(?:share_links?(?:\\?|%3F)[^#\\s]*type(?:=|%3D)Server)", RegexOptions.IgnoreCase, "en-US")]
+    private static partial Regex PrivateShareLinkPattern { get; }
+
     private const string LOG_IDENT = "LaunchInterceptor";
 
     public static async Task<string?> MaybeRewriteForClosestAsync(

@@ -2022,6 +2022,7 @@ public partial class Bootstrapper
             LogFile = logFileName,
             AutoclosePids = [.. _integrationAutoclosePids],
             JoiningFriend = ServerMatchmaker.StaysWithFriend(App.LaunchSettings.RobloxLaunchArgs),
+            JoiningPrivateServer = LaunchInterceptor.IsPrivateServerJoin(App.LaunchSettings.RobloxLaunchArgs),
             ControllerFeedbackSupported = controllerFeedbackSupported,
         };
         string text = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(watcherData)));

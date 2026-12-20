@@ -12,5 +12,7 @@ internal sealed class WatcherData
 
     public bool JoiningFriend { get; set; }
 
+    public bool JoiningPrivateServer { get; set; }
+
     public bool ControllerFeedbackSupported { get; set; }
 }

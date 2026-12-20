@@ -121,6 +121,8 @@ public partial class ActivityWatcher : IDisposable
 
     private bool _teleportMarker;
 
+    public bool ExpectPrivateJoin { get; set; }
+
     private bool _reservedTeleportMarker;
 
     private bool _teleportDisconnectPending;
@@ -1383,6 +1385,11 @@ public partial class ActivityWatcher : IDisposable
                     Data.ServerType = ServerType.Reserved;
                     _reservedTeleportMarker = false;
                 }
+                else if (ExpectPrivateJoin && !Data.IsTeleport)
+                {
+                    Data.ServerType = ServerType.Private;
+                }
+                ExpectPrivateJoin = false;
                 string message = "Joining Game (" + Data.JobId + ")";
                 App.Logger.WriteLine("ActivityWatcher::ReadLogEntry", message);
                 PublishLaunchStatus(message);

@@ -137,7 +137,7 @@ public partial class Watcher : IDisposable
         bool inGameHotkeys = NeedsInGameHotkeys;
         if (enableActivityTracking || flag || _overlayGameStateEnabled || FullscreenModeActive || inGameHotkeys)
         {
-            ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId);
+            ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId) { ExpectPrivateJoin = _watcherData.JoiningPrivateServer };
             ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
             ActivityWatcher.OnGameLeave += OnRuntimeGameLeave;
             if (enableActivityTracking && App.Settings.Prop.UseDisableAppPatch)
@@ -441,7 +441,7 @@ public partial class Watcher : IDisposable
         }
         if (ActivityWatcher == null)
         {
-            ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId);
+            ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId) { ExpectPrivateJoin = _watcherData.JoiningPrivateServer };
             ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
             ActivityWatcher.OnGameLeave += OnRuntimeGameLeave;
             ActivityWatcher.Start();
@@ -526,7 +526,7 @@ public partial class Watcher : IDisposable
         {
             if (ActivityWatcher == null)
             {
-                ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId);
+                ActivityWatcher = new ActivityWatcher(_watcherData.LogFile, _watcherData.ProcessId) { ExpectPrivateJoin = _watcherData.JoiningPrivateServer };
                 ActivityWatcher.OnGameJoin += OnRuntimeGameJoin;
                 ActivityWatcher.OnGameLeave += OnRuntimeGameLeave;
                 ActivityWatcher.Start();
