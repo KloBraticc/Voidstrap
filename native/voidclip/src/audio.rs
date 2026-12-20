@@ -13,7 +13,7 @@ const TICK_MS: u64 = 10;
 const TICK_FRAMES: usize = (SAMPLE_RATE as usize * TICK_MS as usize) / 1000;
 const TICK_SAMPLES: usize = TICK_FRAMES * CHANNELS;
 #[cfg(windows)]
-const MAX_QUEUE_SAMPLES: usize = (SAMPLE_RATE as usize * CHANNELS) * 3 / 10;
+const MAX_QUEUE_SAMPLES: usize = SAMPLE_RATE as usize * CHANNELS;
 #[cfg(windows)]
 const TARGET_FRAMES: usize = SAMPLE_RATE as usize * 60 / 1000;
 #[cfg(windows)]
@@ -91,15 +91,16 @@ fn run_pump(mut stdin: ChildStdin, game_audio: bool, microphone: bool, stop: Arc
         }
 
         while frames_written + TICK_FRAMES as u64 <= target_frames && !stop.load(Ordering::Relaxed) {
+            let backlog = (target_frames - frames_written) as usize - TICK_FRAMES;
             mix.fill(0.0);
             if game_audio {
                 if let Ok(mut q) = game_buf.lock() {
-                    take_elastic(&mut q, &mut game_primed, &mut mix, 1.0);
+                    take_elastic(&mut q, &mut game_primed, &mut mix, 1.0, backlog);
                 }
             }
             if microphone {
                 if let Ok(mut q) = mic_buf.lock() {
-                    take_elastic(&mut q, &mut mic_primed, &mut mix, 0.9);
+                    take_elastic(&mut q, &mut mic_primed, &mut mix, 0.9, backlog);
                 }
             }
             for (i, sample) in mix.iter().enumerate() {
@@ -117,7 +118,7 @@ fn run_pump(mut stdin: ChildStdin, game_audio: bool, microphone: bool, stop: Arc
 }
 
 #[cfg(windows)]
-fn take_elastic(q: &mut std::collections::VecDeque<f32>, primed: &mut bool, mix: &mut [f32], gain: f32) {
+fn take_elastic(q: &mut std::collections::VecDeque<f32>, primed: &mut bool, mix: &mut [f32], gain: f32, backlog: usize) {
     let frames = q.len() / CHANNELS;
     if !*primed {
         if frames < TARGET_FRAMES {
@@ -132,14 +133,16 @@ fn take_elastic(q: &mut std::collections::VecDeque<f32>, primed: &mut bool, mix:
         *primed = false;
         return;
     }
-    if frames > TARGET_FRAMES * 3 {
+    let target = TARGET_FRAMES + backlog;
+    let ceiling = (target + TARGET_FRAMES * 3).min(MAX_QUEUE_SAMPLES / CHANNELS - TICK_FRAMES);
+    if backlog == 0 && frames > ceiling {
         let excess = frames - TARGET_FRAMES;
         q.drain(..excess * CHANNELS);
     }
     let frames = q.len() / CHANNELS;
-    let want = if frames > TARGET_FRAMES + SLACK_FRAMES {
+    let want = if frames > target + SLACK_FRAMES {
         TICK_FRAMES + 1
-    } else if frames + SLACK_FRAMES < TARGET_FRAMES {
+    } else if frames + SLACK_FRAMES < target && backlog == 0 {
         TICK_FRAMES - 1
     } else {
         TICK_FRAMES
