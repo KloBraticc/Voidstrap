@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -949,6 +949,8 @@ public partial class App : Application
         if (Voidstrap.Utility.Platform.IsWindows)
             DisableProcessWindowsGhosting();
         RegisterExceptionHandlers();
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            SynchronizationContext.SetSynchronizationContext(new System.Windows.Threading.DispatcherSynchronizationContext(Dispatcher));
         if (!Cli.IsCliInvocation(e.Args) && !Voidstrap.Utility.LinuxRuntimePreflight.Verify())
         {
             Shutdown(NativeRuntimeMissingExitCode);
