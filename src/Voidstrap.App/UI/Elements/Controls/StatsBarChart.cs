@@ -342,7 +342,8 @@ namespace Voidstrap.UI.Elements.Controls
                 var mutedBrush = _owner.TryFindResource("TextFillColorTertiaryBrush") as Brush ?? Brushes.Gray;
 
                 var gridPen = new Pen(gridBrush, 1) { DashStyle = new DashStyle(new double[] { 2, 4 }, 0) };
-                gridPen.Freeze();
+                if (gridPen.CanFreeze)
+                    gridPen.Freeze();
                 dc.PushOpacity(0.12);
                 for (int i = 0; i < 3; i++)
                 {
@@ -351,7 +352,8 @@ namespace Voidstrap.UI.Elements.Controls
                 }
                 dc.Pop();
                 var basePen = new Pen(gridBrush, 1);
-                basePen.Freeze();
+                if (basePen.CanFreeze)
+                    basePen.Freeze();
                 dc.PushOpacity(0.22);
                 double baseY = Math.Round(plot.Bottom) + 0.5;
                 dc.DrawLine(basePen, new Point(plot.Left, baseY), new Point(plot.Right, baseY));
