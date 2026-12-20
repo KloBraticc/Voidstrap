@@ -2,7 +2,7 @@
 agp = "9.5.3"
 appcompat = "1.8.0"
 material = "1.14.0"
-core = "1.19.1"
+core = "1.20.0"
 constraintlayout = "2.2.2"
 exifinterface = "1.4.2"
 desugar = "2.1.5"
