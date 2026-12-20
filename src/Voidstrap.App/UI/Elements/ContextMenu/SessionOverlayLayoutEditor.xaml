@@ -1,7 +1,6 @@
 <Window xmlns:resources="clr-namespace:Voidstrap.Resources"
         x:Class="Voidstrap.UI.Elements.Overlay.SessionOverlayLayoutEditor"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:editor="clr-namespace:Voidstrap.UI.Elements.Editor"
         xmlns:settings="clr-namespace:Voidstrap.UI.ViewModels.Settings"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
@@ -157,7 +156,6 @@
               </Grid.ColumnDefinitions>
               <TextBlock Text="{resources:Loc Ui_OverlayStudio_QuickPresets}" Style="{StaticResource Label}" Margin="0,0,14,0" />
               <WrapPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <editor:EditorSettingsButton Margin="0,2,6,2" />
                 <ComboBox x:Name="PresetPicker" MinWidth="180" Padding="8,4" Margin="0,2,8,2" VerticalAlignment="Center" SelectionChanged="Preset_SelectionChanged" />
                 <ui:Button Content="{resources:Loc Common_Save}" Margin="0,2,10,2" Padding="10,5" Appearance="Secondary" Focusable="False" Click="SavePreset_Click" />
                 <ui:Button x:Name="RemovePresetButton" Content="{resources:Loc Ui_Mods_Remove}" Margin="0,2,6,2" Padding="10,5" Appearance="Secondary" Focusable="False" IsEnabled="False" Click="RemovePreset_Click" />

@@ -178,22 +178,6 @@ internal static class EditorFileIcons
     public static readonly Color Project = Color.FromRgb(0x7F, 0xC8, 0x7F);
 }
 
-public sealed class EditorSettingsButton : Wpf.Ui.Controls.Button
-{
-    public EditorSettingsButton()
-    {
-        SetResourceReference(StyleProperty, typeof(Wpf.Ui.Controls.Button));
-        Icon = SymbolRegular.Settings24;
-        ToolTip = Strings.Ui_EditorSettings_Title;
-        Click += OnClick;
-    }
-
-    private static void OnClick(object sender, RoutedEventArgs e)
-    {
-        new EditorSettingsWindow().ShowOwnedDialog();
-    }
-}
-
 internal sealed class EditorSettingsWindow : WpfUiWindow
 {
     private readonly StackPanel _fields = new();
