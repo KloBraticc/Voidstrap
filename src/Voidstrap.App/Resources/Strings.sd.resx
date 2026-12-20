@@ -10582,4 +10582,19 @@ RiShade فعال ڪجي؟</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>حمايتين جي فهرست ڊائون لوڊ نه ٿي سگهي. پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>چوٽي ڪلاڪ</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>پسنديده ڏينهن</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>سڀ کان سرگرم ڏينهن</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>آخري ڀيرو کيڏيو</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>سراسري / شموليت</value>
+  </data>
 </root>

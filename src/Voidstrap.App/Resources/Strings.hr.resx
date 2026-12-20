@@ -10888,4 +10888,19 @@ Omogućiti RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Popis podržavatelja nije bilo moguće preuzeti. Provjeri vezu i pokušaj ponovno.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Vršni sat</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Omiljeni dan</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Najaktivniji dan</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Zadnje igrano</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Prosjek / ulazak</value>
+  </data>
 </root>

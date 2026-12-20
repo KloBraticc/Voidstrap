@@ -10886,4 +10886,19 @@ I-enable ang RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Hindi ma-download ang listahan ng mga tagasuporta. Tingnan ang iyong koneksyon at subukan ulit.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Pinakaabalang oras</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Paboritong araw</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Pinakaaktibong araw</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Huling nilaro</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Avg / pagsali</value>
+  </data>
 </root>

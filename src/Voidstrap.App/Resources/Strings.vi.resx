@@ -10887,4 +10887,19 @@ Bật RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Không thể tải xuống danh sách người ủng hộ. Hãy kiểm tra kết nối của bạn rồi thử lại.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Giờ cao điểm</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Ngày yêu thích</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Ngày hoạt động nhiều nhất</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Chơi lần cuối</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>TB / lượt tham gia</value>
+  </data>
 </root>

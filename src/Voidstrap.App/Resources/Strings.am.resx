@@ -10581,4 +10581,19 @@ RiShade ይንቃ?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>የደጋፊዎች ዝርዝር ሊወርድ አልቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>ከፍተኛ ሰዓት</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>ተወዳጅ ቀን</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>በጣም ንቁ ቀን</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>ለመጨረሻ ጊዜ የተጫወተው</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>አማካይ / መቀላቀል</value>
+  </data>
 </root>

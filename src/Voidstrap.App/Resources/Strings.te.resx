@@ -10581,4 +10581,19 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>మద్దతుదారుల జాబితాను డౌన్‌లోడ్ చేయలేకపోయాము. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>గరిష్ఠ గంట</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>ఇష్టమైన రోజు</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>అత్యంత చురుకైన రోజు</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>చివరిగా ఆడినది</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>సగటు / చేరిక</value>
+  </data>
 </root>

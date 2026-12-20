@@ -10576,4 +10576,19 @@ Alefa ve ny RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Tsy azo nalaina ny lisitry ny mpanohana. Hamarino ny fifandraisanao ary andramo indray.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Ora fara</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Andro tianao</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Andro mavitrika indrindra</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Nilalao farany</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Salanisa / fidirana</value>
+  </data>
 </root>

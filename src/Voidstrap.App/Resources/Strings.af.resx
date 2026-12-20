@@ -10581,4 +10581,19 @@ Aktiveer RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Die ondersteunerlys kon nie afgelaai word nie. Gaan jou verbinding na en probeer weer.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Spitsuur</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Gunstelingdag</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Mees aktiewe dag</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Laas gespeel</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Gem. / aansluiting</value>
+  </data>
 </root>

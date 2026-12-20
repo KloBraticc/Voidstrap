@@ -10577,4 +10577,19 @@ Apeere:
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Kò ṣeé ṣe láti gba àkójọ àwọn olùtìlẹ́yìn sílẹ̀. Ṣàyẹ̀wò ìsopọ̀ rẹ kí o sì gbìyànjú lẹ́ẹ̀kan sí i.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Wákàtí tó ga jùlọ</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Ọjọ́ àyànfẹ́</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Ọjọ́ tó ṣiṣẹ́ jùlọ</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Ìgbà tí a ṣe kẹ́yìn</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Àròpọ̀ / dídarapọ̀</value>
+  </data>
 </root>

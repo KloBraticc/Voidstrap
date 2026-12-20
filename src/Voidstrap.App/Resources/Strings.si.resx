@@ -10582,4 +10582,19 @@ RiShade සබල කරන්නද?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>ආධාරකරුවන්ගේ ලැයිස්තුව බාගත කළ නොහැකි විය. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>උපරිම පැය</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>ප්‍රියතම දිනය</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>වඩාත්ම සක්‍රිය දිනය</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>අවසන් වරට ක්‍රීඩා කළේ</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>සාමාන්‍ය / සම්බන්ධ වීම</value>
+  </data>
 </root>

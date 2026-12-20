@@ -10887,4 +10887,19 @@ Zapnout RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Seznam podporovatelů se nepodařilo stáhnout. Zkontrolujte připojení a zkuste to znovu.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Hlavní hodina</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Oblíbený den</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Nejaktivnější den</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Naposledy hráno</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Průměr / připojení</value>
+  </data>
 </root>

@@ -10888,4 +10888,19 @@ Bekapcsolod a RiShade-et?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>A támogatók listáját nem sikerült letölteni. Ellenőrizd a kapcsolatot, és próbáld újra.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Csúcsóra</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Kedvenc nap</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Legaktívabb nap</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Utoljára játszva</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Átlag / csatlakozás</value>
+  </data>
 </root>

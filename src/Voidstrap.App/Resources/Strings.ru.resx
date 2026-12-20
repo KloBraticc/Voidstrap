@@ -10888,4 +10888,19 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Не удалось скачать список поддержавших. Проверьте подключение и повторите попытку.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Пиковый час</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Любимый день</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Самый активный день</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Последняя игра</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Сред. / вход</value>
+  </data>
 </root>

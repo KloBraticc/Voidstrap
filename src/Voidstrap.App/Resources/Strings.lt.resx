@@ -10888,4 +10888,19 @@ Pavyzdys:
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Nepavyko atsisiųsti rėmėjų sąrašo. Patikrinkite ryšį ir bandykite dar kartą.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Piko valanda</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Mėgstamiausia diena</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Aktyviausia diena</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Paskutinį kartą žaista</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Vid. / prisijungimas</value>
+  </data>
 </root>

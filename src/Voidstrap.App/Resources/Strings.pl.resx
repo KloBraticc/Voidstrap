@@ -10888,4 +10888,19 @@ Włączyć RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Nie udało się pobrać listy wspierających. Sprawdź połączenie i spróbuj ponownie.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Godzina szczytu</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Ulubiony dzień</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Najbardziej aktywny dzień</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Ostatnio grane</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Śr. / dołączenie</value>
+  </data>
 </root>

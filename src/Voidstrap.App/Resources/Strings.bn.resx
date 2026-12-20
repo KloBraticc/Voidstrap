@@ -10581,4 +10581,19 @@ RiShade চালু করবেন?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>সমর্থকদের তালিকা ডাউনলোড করা যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>সর্বোচ্চ সময়</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>প্রিয় দিন</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>সবচেয়ে সক্রিয় দিন</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>শেষ খেলা</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>গড় / যোগদান</value>
+  </data>
 </root>

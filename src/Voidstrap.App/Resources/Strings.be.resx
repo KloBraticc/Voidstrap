@@ -10581,4 +10581,19 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Не ўдалося спампаваць спіс падтрымшчыкаў. Праверце падключэнне і паспрабуйце зноў.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Пікавая гадзіна</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Любімы дзень</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Самы актыўны дзень</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Апошняя гульня</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Сяр. / уваход</value>
+  </data>
 </root>

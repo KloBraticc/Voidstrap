@@ -10581,4 +10581,19 @@ Whakahohe i a RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Kāore i taea te tikiake i te rārangi kaitautoko. Tirohia tō hononga ka ngana anō.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Hāora matua</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Rā makau</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Rā tino ngangahau</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Tākaro whakamutunga</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Toharite / hono</value>
+  </data>
 </root>

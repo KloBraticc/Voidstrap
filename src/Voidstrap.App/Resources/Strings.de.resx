@@ -10886,4 +10886,19 @@ RiShade aktivieren?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Die Unterstützerliste konnte nicht heruntergeladen werden. Prüfe deine Verbindung und versuche es erneut.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Spitzenstunde</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Lieblingstag</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Aktivster Tag</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Zuletzt gespielt</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Ø / Beitritt</value>
+  </data>
 </root>

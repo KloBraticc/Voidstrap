@@ -10581,4 +10581,19 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>قوللىغۇچىلار تىزىملىكىنى چۈشۈرگىلى بولمىدى. ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>يۇقىرى پەللە ۋاقتى</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>ياقتۇرىدىغان كۈن</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>ئەڭ ئاكتىپ كۈن</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>ئاخىرقى قېتىم ئوينالغان</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>ئوتتۇرىچە / قوشۇلۇش</value>
+  </data>
 </root>

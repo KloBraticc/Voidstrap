@@ -10581,4 +10581,19 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Δεν ήταν δυνατή η λήψη της λίστας υποστηρικτών. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Ώρα αιχμής</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Αγαπημένη ημέρα</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Πιο ενεργή ημέρα</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Τελευταίο παιχνίδι</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Μ.Ο. / σύνδεση</value>
+  </data>
 </root>

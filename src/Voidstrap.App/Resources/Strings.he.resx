@@ -10576,4 +10576,19 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>לא ניתן היה להוריד את רשימת התומכים. בדוק את החיבור ונסה שוב.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>שעת שיא</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>יום מועדף</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>היום הפעיל ביותר</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>שוחק לאחרונה</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>ממוצע / הצטרפות</value>
+  </data>
 </root>

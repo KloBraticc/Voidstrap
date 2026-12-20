@@ -10888,4 +10888,19 @@ Activezi RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Lista susținătorilor nu a putut fi descărcată. Verifică conexiunea și încearcă din nou.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Ora de vârf</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Ziua preferată</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Cea mai activă zi</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Jucat ultima dată</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Medie / intrare</value>
+  </data>
 </root>

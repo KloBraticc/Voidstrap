@@ -10582,4 +10582,19 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>ບໍ່ສາມາດດາວໂຫຼດລາຍຊື່ຜູ້ສະໜັບສະໜູນໄດ້. ກວດເບິ່ງການເຊື່ອມຕໍ່ຂອງທ່ານ ແລ້ວລອງໃໝ່.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>ຊົ່ວໂມງສູງສຸດ</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>ມື້ທີ່ມັກ</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>ມື້ທີ່ເຄື່ອນໄຫວທີ່ສຸດ</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>ຫຼິ້ນຄັ້ງລ່າສຸດ</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>ສະເລ່ຍ / ການເຂົ້າຮ່ວມ</value>
+  </data>
 </root>

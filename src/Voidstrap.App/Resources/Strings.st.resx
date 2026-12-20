@@ -10577,4 +10577,19 @@ Bulela RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Lethathamo la batshehetsi ha le a kgona ho jarollwa. Hlahloba kgokahano ya hao mme o leke hape.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Hora e phahameng</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Letsatsi le ratoang</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Letsatsi le mafolofolo ka ho fetisisa</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>E bapetsoe la ho qetela</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Karolelano / ho kena</value>
+  </data>
 </root>

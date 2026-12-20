@@ -10583,4 +10583,19 @@ RiShade aktiv edilsin?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Dəstəkçilər siyahısı endirilə bilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Pik saat</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Sevimli gün</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Ən aktiv gün</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Son oynanma</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Orta / qoşulma</value>
+  </data>
 </root>

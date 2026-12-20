@@ -10584,4 +10584,19 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Колдоочулардын тизмесин жүктөп алуу мүмкүн болбоду. Байланышты текшерип, кайра аракет кылыңыз.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Чокусу саат</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Сүйүктүү күн</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Эң активдүү күн</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Акыркы оюн</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Орточо / кошулуу</value>
+  </data>
 </root>

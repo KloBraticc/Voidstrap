@@ -10581,4 +10581,19 @@ Omogućiti RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Spisak podržavalaca nije mogao biti preuzet. Provjeri vezu i pokušaj ponovo.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Vršni sat</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Omiljeni dan</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Najaktivniji dan</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Zadnji put igrano</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Prosjek / ulazak</value>
+  </data>
 </root>

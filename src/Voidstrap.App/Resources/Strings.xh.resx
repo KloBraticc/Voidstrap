@@ -10581,4 +10581,19 @@ Vula i-RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Uluhlu lwabaxhasi alukwazanga ukukhutshelwa. Jonga uqhagamshelo lwakho uze uzame kwakhona.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Iyure ephezulu</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Usuku oluthandayo</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Usuku olusebenza kakhulu</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Idlalwe okokugqibela</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Umyinge / ukujoyina</value>
+  </data>
 </root>

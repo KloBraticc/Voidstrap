@@ -10581,4 +10581,19 @@ RiShade فعال کریں؟</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>حامیوں کی فہرست ڈاؤن لوڈ نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>عروج کا گھنٹہ</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>پسندیدہ دن</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>سب سے فعال دن</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>آخری بار کھیلا</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>اوسط / شمولیت</value>
+  </data>
 </root>

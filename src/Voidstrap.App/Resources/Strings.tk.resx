@@ -10581,4 +10581,19 @@ RiShade açylsynmy?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Goldaýjylaryň sanawyny ýükläp bolmady. Baglanyşygyňyzy barlaň we gaýtadan synanyşyň.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Iň işjeň sagat</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Halanýan gün</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Iň işjeň gün</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Soňky oýnalan</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Ortaça / goşulma</value>
+  </data>
 </root>

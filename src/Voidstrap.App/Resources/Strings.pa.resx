@@ -10582,4 +10582,19 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>ਸਮਰਥਕਾਂ ਦੀ ਸੂਚੀ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>ਸਿਖਰ ਘੰਟਾ</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>ਮਨਪਸੰਦ ਦਿਨ</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>ਸਭ ਤੋਂ ਸਰਗਰਮ ਦਿਨ</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>ਆਖਰੀ ਵਾਰ ਖੇਡਿਆ</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>ਔਸਤ / ਸ਼ਾਮਲ</value>
+  </data>
 </root>

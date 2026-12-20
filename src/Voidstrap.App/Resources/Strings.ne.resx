@@ -10582,4 +10582,19 @@ RiShade सक्षम गर्ने?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>समर्थकहरूको सूची डाउनलोड गर्न सकिएन। आफ्नो जडान जाँच गरी फेरि प्रयास गर्नुहोस्।</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>शिखर घण्टा</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>मनपर्ने दिन</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>सबैभन्दा सक्रिय दिन</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>अन्तिम पटक खेलेको</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>औसत / सहभागिता</value>
+  </data>
 </root>

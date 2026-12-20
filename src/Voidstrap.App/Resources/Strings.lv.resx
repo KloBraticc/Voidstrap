@@ -10582,4 +10582,19 @@ Iespējot RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Atbalstītāju sarakstu neizdevās lejupielādēt. Pārbaudi savienojumu un mēģini vēlreiz.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Maksimuma stunda</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Mīļākā diena</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Aktīvākā diena</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Pēdējo reizi spēlēts</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Vid. / pievienošanās</value>
+  </data>
 </root>

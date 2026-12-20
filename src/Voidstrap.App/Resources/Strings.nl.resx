@@ -10888,4 +10888,19 @@ RiShade inschakelen?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>De lijst met supporters kon niet worden gedownload. Controleer je verbinding en probeer het opnieuw.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Piekuur</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Favoriete dag</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Meest actieve dag</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Laatst gespeeld</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Gem. / deelname</value>
+  </data>
 </root>

@@ -10887,4 +10887,19 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>ไม่สามารถดาวน์โหลดรายชื่อผู้สนับสนุนได้ โปรดตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>ชั่วโมงที่เล่นมากที่สุด</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>วันโปรด</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>วันที่ใช้งานมากที่สุด</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>เล่นล่าสุด</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>เฉลี่ย / การเข้าร่วม</value>
+  </data>
 </root>

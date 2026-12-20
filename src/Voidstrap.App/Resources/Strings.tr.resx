@@ -10887,4 +10887,19 @@ RiShade etkinleştirilsin mi?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Destekçi listesi indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Yoğun saat</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Favori gün</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>En aktif gün</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Son oynama</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Ort. / katılım</value>
+  </data>
 </root>

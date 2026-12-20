@@ -10581,4 +10581,19 @@ Kas lubada RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Toetajate loendit ei õnnestunud alla laadida. Kontrolli ühendust ja proovi uuesti.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Tipptund</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Lemmikpäev</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Kõige aktiivsem päev</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Viimati mängitud</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Keskm. / liitumine</value>
+  </data>
 </root>

@@ -10582,4 +10582,19 @@ RiShade aktivéieren?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>D'Lëscht vun den Ënnerstëtzer konnt net erofgeluede ginn. Kuck deng Verbindung no a probéier nach eng Kéier.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Spëtzestonn</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Liblingsdag</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Aktivsten Dag</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Lescht gespillt</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Ø / Bäitrëtt</value>
+  </data>
 </root>

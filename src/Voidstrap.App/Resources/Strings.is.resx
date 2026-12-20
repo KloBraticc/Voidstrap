@@ -10582,4 +10582,19 @@ Virkja RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Ekki tókst að sækja lista yfir stuðningsaðila. Athugaðu tenginguna og reyndu aftur.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Háannatími</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Uppáhaldsdagur</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Virkasti dagurinn</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Síðast spilað</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Meðaltal / tenging</value>
+  </data>
 </root>

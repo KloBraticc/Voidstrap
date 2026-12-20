@@ -357,6 +357,11 @@ namespace Voidstrap.Resources {
         public static string Stats_Length_Between => ResourceManager.GetString("Stats.Length.Between", resourceCulture);
         public static string Stats_Length_MoreThan => ResourceManager.GetString("Stats.Length.MoreThan", resourceCulture);
         public static string Stats_UnknownGame => ResourceManager.GetString("Stats.UnknownGame", resourceCulture);
+        public static string Stats_PeakHour => ResourceManager.GetString("Stats.PeakHour", resourceCulture);
+        public static string Stats_FavoriteDay => ResourceManager.GetString("Stats.FavoriteDay", resourceCulture);
+        public static string Stats_MostActiveDay => ResourceManager.GetString("Stats.MostActiveDay", resourceCulture);
+        public static string Stats_LastPlayed => ResourceManager.GetString("Stats.LastPlayed", resourceCulture);
+        public static string Stats_AvgPerJoin => ResourceManager.GetString("Stats.AvgPerJoin", resourceCulture);
         public static string Ui_Restarting => ResourceManager.GetString("Ui.Restarting", resourceCulture);
         public static string Ui_RestartFailed => ResourceManager.GetString("Ui.RestartFailed", resourceCulture);
         public static string Ui_ChooseSidebarImage => ResourceManager.GetString("Ui.ChooseSidebarImage", resourceCulture);

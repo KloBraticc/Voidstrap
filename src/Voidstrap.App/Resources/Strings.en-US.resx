@@ -10893,4 +10893,19 @@ Enable RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>The supporter list could not be downloaded. Check your connection and try again.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Peak hour</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Favorite day</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Most active day</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Last played</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Avg / join</value>
+  </data>
 </root>

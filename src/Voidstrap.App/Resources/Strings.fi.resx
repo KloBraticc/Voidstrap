@@ -10887,4 +10887,19 @@ Otetaanko RiShade käyttöön?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Tukijaluetteloa ei voitu ladata. Tarkista yhteytesi ja yritä uudelleen.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Huipputunti</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Suosikkipäivä</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Aktiivisin päivä</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Viimeksi pelattu</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Keskim. / liittyminen</value>
+  </data>
 </root>

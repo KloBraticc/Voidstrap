@@ -10582,4 +10582,19 @@ Tixgħel RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Il-lista tal-partitarji ma setgħetx titniżżel. Iċċekkja l-konnessjoni tiegħek u erġa' pprova.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Siegħa ta' quċċata</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Jum favorit</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>L-iktar jum attiv</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>L-aħħar lagħab</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Medja / dħul</value>
+  </data>
 </root>

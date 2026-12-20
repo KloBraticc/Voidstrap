@@ -10582,4 +10582,19 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Списокот со поддржувачи не можеше да се преземе. Провери ја врската и обиди се повторно.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Врвен час</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Омилен ден</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Најактивен ден</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Последно играно</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Просек / влез</value>
+  </data>
 </root>

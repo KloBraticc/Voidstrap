@@ -10582,4 +10582,19 @@ Cumasaigh RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Níorbh fhéidir liosta na dtacadóirí a íoslódáil. Seiceáil do nasc agus bain triail eile as.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Buaicuair</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>An lá is fearr leat</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>An lá is gníomhaí</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Imeartha go deireanach</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Meán / ceangal</value>
+  </data>
 </root>

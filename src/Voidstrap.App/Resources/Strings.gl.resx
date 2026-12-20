@@ -10582,4 +10582,19 @@ Activar RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Non se puido descargar a lista de colaboradores. Comproba a conexión e téntao de novo.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Hora punta</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Día favorito</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Día máis activo</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Última partida</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Media / entrada</value>
+  </data>
 </root>

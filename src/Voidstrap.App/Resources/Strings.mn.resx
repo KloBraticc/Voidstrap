@@ -10584,4 +10584,19 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Дэмжигчдийн жагсаалтыг татаж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Оргил цаг</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Дуртай өдөр</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Хамгийн идэвхтэй өдөр</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Сүүлд тоглосон</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Дундаж / нэгдэл</value>
+  </data>
 </root>

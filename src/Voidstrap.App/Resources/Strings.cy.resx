@@ -10581,4 +10581,19 @@ Galluogi RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Doedd dim modd lawrlwytho'r rhestr cefnogwyr. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Awr brysuraf</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Hoff ddiwrnod</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Diwrnod mwyaf gweithgar</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Chwaraewyd ddiwethaf</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Cyfartaledd / ymuno</value>
+  </data>
 </root>

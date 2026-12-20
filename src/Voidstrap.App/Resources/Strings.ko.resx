@@ -10888,4 +10888,19 @@ RiShade를 사용하시겠습니까?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>후원자 목록을 다운로드할 수 없습니다. 연결을 확인하고 다시 시도하십시오.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>최다 플레이 시간대</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>선호 요일</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>가장 활발한 날</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>마지막 플레이</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>평균 / 참가</value>
+  </data>
 </root>

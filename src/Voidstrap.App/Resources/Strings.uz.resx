@@ -10583,4 +10583,19 @@ RiShade yoqilsinmi?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Qo‘llab quvvatlovchilar ro‘yxatini yuklab bo‘lmadi. Ulanishni tekshiring va qayta urinib ko‘ring.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Eng faol soat</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Sevimli kun</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Eng faol kun</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Oxirgi marta o'ynalgan</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>O'rtacha / qo'shilish</value>
+  </data>
 </root>

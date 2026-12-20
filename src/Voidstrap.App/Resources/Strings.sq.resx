@@ -10582,4 +10582,19 @@ Të aktivizohet RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Lista e mbështetësve nuk mund të shkarkohej. Kontrollo lidhjen dhe provo përsëri.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Ora kulmore</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Dita e preferuar</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Dita më aktive</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Luajtur së fundi</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Mesatare / hyrje</value>
+  </data>
 </root>

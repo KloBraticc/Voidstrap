@@ -10576,4 +10576,19 @@ A kunna RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Ba a iya sauke jerin masu tallafawa ba. Duba haɗin ka ka sake gwadawa.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Lokacin kololuwa</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Ranar da aka fi so</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Ranar da ta fi aiki</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Wasa na ƙarshe</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Matsakaici / shiga</value>
+  </data>
 </root>

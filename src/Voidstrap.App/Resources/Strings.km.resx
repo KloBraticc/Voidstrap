@@ -10582,4 +10582,19 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>មិនអាចទាញយកបញ្ជីអ្នកគាំទ្របានទេ។ សូមពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្ដងទៀត។</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>ម៉ោងកំពូល</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>ថ្ងៃដែលចូលចិត្ត</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>ថ្ងៃសកម្មបំផុត</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>លេងចុងក្រោយ</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>មធ្យម / ការចូលរួម</value>
+  </data>
 </root>

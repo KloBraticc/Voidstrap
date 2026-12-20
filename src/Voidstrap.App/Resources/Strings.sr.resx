@@ -10584,4 +10584,19 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Списак подржавалаца није могуће преузети. Провери везу и покушај поново.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Вршни сат</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Омиљени дан</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Најактивнији дан</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Последње играно</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Просек / улазак</value>
+  </data>
 </root>

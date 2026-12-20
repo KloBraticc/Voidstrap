@@ -10887,4 +10887,19 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>无法下载支持者列表。请检查您的网络连接后重试。</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>高峰时段</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>最常玩的日子</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>最活跃的一天</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>上次游玩</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>平均 / 每次加入</value>
+  </data>
 </root>

@@ -10582,4 +10582,19 @@ Uptime: {1}
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>მხარდამჭერების სიის ჩამოტვირთვა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>პიკის საათი</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>საყვარელი დღე</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>ყველაზე აქტიური დღე</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>ბოლოს ნათამაშები</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>საშუალო / შესვლა</value>
+  </data>
 </root>

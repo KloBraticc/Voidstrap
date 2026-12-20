@@ -10581,4 +10581,19 @@ RiShade gaitu?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Ezin izan da babesleen zerrenda deskargatu. Egiaztatu konexioa eta saiatu berriro.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Ordu nagusia</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Egun gogokoena</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Egun aktiboena</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Azkenekoz jokatua</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Batez bestekoa / sarrera</value>
+  </data>
 </root>

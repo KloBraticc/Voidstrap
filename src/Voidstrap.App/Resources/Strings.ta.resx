@@ -10581,4 +10581,19 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>ஆதரவாளர் பட்டியலைப் பதிவிறக்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>உச்ச நேரம்</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>பிடித்த நாள்</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>மிகவும் செயலில் உள்ள நாள்</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>கடைசியாக விளையாடியது</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>சராசரி / இணைவு</value>
+  </data>
 </root>

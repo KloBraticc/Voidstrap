@@ -10582,4 +10582,19 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>ಬೆಂಬಲಿಗರ ಪಟ್ಟಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>ಗರಿಷ್ಠ ಗಂಟೆ</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>ಮೆಚ್ಚಿನ ದಿನ</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>ಅತ್ಯಂತ ಸಕ್ರಿಯ ದಿನ</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>ಕೊನೆಯದಾಗಿ ಆಡಿದ್ದು</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>ಸರಾಸರಿ / ಸೇರ್ಪಡೆ</value>
+  </data>
 </root>

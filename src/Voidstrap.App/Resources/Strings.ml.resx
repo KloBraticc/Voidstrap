@@ -10582,4 +10582,19 @@ RiShade ഓണാക്കണോ?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>പിന്തുണയ്ക്കുന്നവരുടെ പട്ടിക ഡൗൺലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>ഏറ്റവും തിരക്കുള്ള മണിക്കൂർ</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>പ്രിയപ്പെട്ട ദിവസം</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>ഏറ്റവും സജീവമായ ദിവസം</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>അവസാനം കളിച്ചത്</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>ശരാശരി / ചേരൽ</value>
+  </data>
 </root>

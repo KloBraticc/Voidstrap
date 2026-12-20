@@ -10582,4 +10582,19 @@ Gufungura RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Urutonde rw'abashyigikiye ntirwashoboye kumanurwa. Genzura umuyoboro wawe wongere ugerageze.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Isaha yo hejuru</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Umunsi ukunda</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Umunsi ukora cyane</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Byakinwe bwa nyuma</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Impuzandengo / kwinjira</value>
+  </data>
 </root>

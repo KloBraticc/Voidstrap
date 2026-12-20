@@ -10582,4 +10582,19 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Չհաջողվեց ներբեռնել աջակիցների ցանկը։ Ստուգեք կապը և նորից փորձեք։</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Գագաթնակետային ժամ</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Սիրելի օր</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Ամենաակտիվ օր</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Վերջին խաղը</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Միջին / միացում</value>
+  </data>
 </root>

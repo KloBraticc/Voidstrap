@@ -10576,4 +10576,19 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Enweghị ike ibudata ndepụta ndị na-akwado. Lelee njikọ gị wee nwaa ọzọ.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Elekere kacha elu</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Ụbọchị kacha amasị</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Ụbọchị kacha arụ ọrụ</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Egwuru ikpeazụ</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Nkezi / isonye</value>
+  </data>
 </root>

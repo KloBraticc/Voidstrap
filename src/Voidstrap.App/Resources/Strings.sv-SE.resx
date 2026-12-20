@@ -10886,4 +10886,19 @@ Aktivera RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Listan över supportrar kunde inte laddas ner. Kontrollera din anslutning och försök igen.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Topptimme</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Favoritdag</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Mest aktiva dag</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Senast spelat</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Snitt / anslutning</value>
+  </data>
 </root>

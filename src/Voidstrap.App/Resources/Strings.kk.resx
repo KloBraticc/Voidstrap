@@ -10584,4 +10584,19 @@ RiShade қосылсын ба?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Қолдаушылар тізімін жүктеп алу мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Шың сағаты</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Сүйікті күн</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Ең белсенді күн</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Соңғы ойын</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Орташа / кіру</value>
+  </data>
 </root>

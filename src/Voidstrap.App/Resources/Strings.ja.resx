@@ -10888,4 +10888,19 @@ RiShade を有効にしますか?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>サポーター一覧をダウンロードできませんでした。接続を確認してもう一度お試しください。</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>ピーク時間帯</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>よく遊ぶ曜日</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>最もアクティブな日</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>最終プレイ</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>平均 / 参加</value>
+  </data>
 </root>

@@ -10582,4 +10582,19 @@ RiShade فعال شي؟</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>د ملاتړو لړلیک نه شو ښکته کېدای. خپل اتصال وګورئ او بیا هڅه وکړئ.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>د اوج ساعت</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>غوره ورځ</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>تر ټولو فعاله ورځ</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>وروستی ځل لوبه</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>اوسط / ګډون</value>
+  </data>
 </root>

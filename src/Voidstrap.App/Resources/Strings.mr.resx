@@ -10582,4 +10582,19 @@ RiShade सुरू करायचे?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>समर्थकांची यादी डाउनलोड करता आली नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>सर्वाधिक तास</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>आवडता दिवस</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>सर्वात सक्रिय दिवस</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>शेवटचे खेळले</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>सरासरी / सामील</value>
+  </data>
 </root>

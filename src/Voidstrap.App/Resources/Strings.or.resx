@@ -10582,4 +10582,19 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>ସମର୍ଥକଙ୍କ ତାଲିକା ଡାଉନଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>ଶିଖର ଘଣ୍ଟା</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>ପ୍ରିୟ ଦିନ</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>ସବୁଠାରୁ ସକ୍ରିୟ ଦିନ</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>ଶେଷ ଥର ଖେଳିଥିଲେ</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>ହାରାହାରି / ଯୋଗଦାନ</value>
+  </data>
 </root>

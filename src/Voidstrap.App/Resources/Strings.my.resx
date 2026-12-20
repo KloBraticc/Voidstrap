@@ -10581,4 +10581,19 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>ထောက်ခံသူစာရင်းကို ဒေါင်းလုဒ်လုပ်၍မရပါ။ သင့်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>အမြင့်ဆုံးနာရီ</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>အကြိုက်ဆုံးနေ့</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>အတက်ကြွဆုံးနေ့</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>နောက်ဆုံးကစားခဲ့သည်</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>ပျမ်းမျှ / ဝင်ရောက်မှု</value>
+  </data>
 </root>

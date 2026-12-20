@@ -10581,4 +10581,19 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>מע האָט ניט געקענט אַראָפּלאָדן די רשימה פֿון שטיצער. קאָנטראָלירט אײַער פֿאַרבינדונג און פּרוּווט נאָך אַ מאָל.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>שפּיץ שעה</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>באַליבטער טאָג</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>מערסט אַקטיווער טאָג</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>לעצט געשפּילט</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>דורכשניט / אַרייַנטרעטן</value>
+  </data>
 </root>

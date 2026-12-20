@@ -10888,4 +10888,19 @@ Aktifkan RiShade?</value>
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Daftar pendukung tidak dapat diunduh. Periksa koneksi Anda dan coba lagi.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Jam puncak</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Hari favorit</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Hari paling aktif</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Terakhir dimainkan</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Rata rata / bergabung</value>
+  </data>
 </root>

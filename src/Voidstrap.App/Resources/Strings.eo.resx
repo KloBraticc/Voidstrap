@@ -10581,4 +10581,19 @@ Ekzemplo:
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>Ne eblis elŝuti la liston de subtenantoj. Kontrolu vian konekton kaj reprovu.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>Pinta horo</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>Plej ŝatata tago</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>Plej aktiva tago</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>Laste ludita</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>Mezumo / aliĝo</value>
+  </data>
 </root>

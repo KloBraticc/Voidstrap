@@ -10887,4 +10887,19 @@
   <data name="About.Supporters.LoadFailed" xml:space="preserve">
     <value>تعذّر تنزيل قائمة الداعمين. تحقق من اتصالك وحاول مرة أخرى.</value>
   </data>
+  <data name="Stats.PeakHour" xml:space="preserve">
+    <value>ساعة الذروة</value>
+  </data>
+  <data name="Stats.FavoriteDay" xml:space="preserve">
+    <value>اليوم المفضل</value>
+  </data>
+  <data name="Stats.MostActiveDay" xml:space="preserve">
+    <value>اليوم الأكثر نشاطًا</value>
+  </data>
+  <data name="Stats.LastPlayed" xml:space="preserve">
+    <value>آخر لعب</value>
+  </data>
+  <data name="Stats.AvgPerJoin" xml:space="preserve">
+    <value>المتوسط / انضمام</value>
+  </data>
 </root>
