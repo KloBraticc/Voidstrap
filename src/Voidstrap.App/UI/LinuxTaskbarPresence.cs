@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -139,6 +139,13 @@ internal static class LinuxTaskbarPresence
                 nint handle = ResolveHandle(window);
                 if (handle == 0 || !known.Add(handle))
                     continue;
+
+                if (window.IsVisible && window.ShowInTaskbar)
+                {
+                    string nativeTitle = Voidstrap.Platform.Linux.LinuxWindowInterop.ReadWindowTitle(handle);
+                    if (!string.IsNullOrWhiteSpace(nativeTitle))
+                        taskbarTitles.Add(nativeTitle);
+                }
 
                 if (!window.IsVisible && !window.ShowInTaskbar)
                 {
