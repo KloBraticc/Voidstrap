@@ -375,6 +375,8 @@ namespace Microsoft.Web.WebView2.Core
 
         private bool _isPlayingAudio;
 
+        private bool _isMuted;
+
         private bool _loadCommitted;
 
         private CoreWebView2MemoryUsageTargetLevel _memoryUsageTargetLevel;
@@ -401,6 +403,17 @@ namespace Microsoft.Web.WebView2.Core
         public string Source => _source;
 
         public bool IsDocumentPlayingAudio => _isPlayingAudio;
+
+        public bool IsMuted
+        {
+            get => _isMuted;
+            set
+            {
+                _isMuted = value;
+                if (!_closed && _view != IntPtr.Zero)
+                    webkit_web_view_set_is_muted(_view, value);
+            }
+        }
 
         public CoreWebView2Settings Settings { get; } = new();
 

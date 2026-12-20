@@ -859,6 +859,12 @@ public sealed class SpotifyEngine
         (await RunAsync("seek(" + value.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")"))?.Dispose();
     }
 
+    public void SetMuted(bool muted)
+    {
+        if (_controller != null)
+            _controller.CoreWebView2.IsMuted = muted;
+    }
+
     public async Task SetVolumeAsync(double value)
     {
         (await RunAsync("volume(" + value.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")"))?.Dispose();

@@ -87,6 +87,9 @@ internal static partial class LinuxWebKitInterop
     internal static partial bool webkit_web_view_is_playing_audio(IntPtr view);
 
     [LibraryImport(WebKit)]
+    internal static partial void webkit_web_view_set_is_muted(IntPtr view, [MarshalAs(UnmanagedType.Bool)] bool muted);
+
+    [LibraryImport(WebKit)]
     internal static partial IntPtr webkit_web_view_get_uri(IntPtr view);
 
     [LibraryImport(WebKit)]

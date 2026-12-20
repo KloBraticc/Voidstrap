@@ -150,14 +150,20 @@ public static class SpotifyNowPlaying
     {
         if (Voidstrap.Utility.Platform.IsMacOS)
             return;
+        await ReadAsync(null).ConfigureAwait(false);
+        if (_fromApp)
+        {
+            _muted = !_muted;
+            await SetAppMutedAsync(_muted).ConfigureAwait(false);
+            return;
+        }
         if (_muted)
         {
             await SetVolumeAsync(_volumeBeforeMute).ConfigureAwait(false);
             _muted = false;
             return;
         }
-        await ReadAsync(null).ConfigureAwait(false);
-        _volumeBeforeMute = _knownVolume;
+        _volumeBeforeMute = _knownVolume > 0 ? _knownVolume : 1;
         await SetVolumeAsync(0).ConfigureAwait(false);
         _muted = true;
     }
@@ -165,7 +171,20 @@ public static class SpotifyNowPlaying
     public static async Task ChangeVolumeAsync(double delta)
     {
         await SetVolumeAsync(_knownVolume + delta).ConfigureAwait(false);
+        if (_muted && _fromApp)
+            await SetAppMutedAsync(false).ConfigureAwait(false);
         _muted = false;
+    }
+
+    private static async Task SetAppMutedAsync(bool muted)
+    {
+        Dispatcher? dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher == null || dispatcher.HasShutdownStarted)
+            return;
+        if (dispatcher.CheckAccess())
+            SpotifyEngine.Shared.SetMuted(muted);
+        else
+            await dispatcher.InvokeAsync(() => SpotifyEngine.Shared.SetMuted(muted));
     }
 
     private static async Task PressAsync(string control)
