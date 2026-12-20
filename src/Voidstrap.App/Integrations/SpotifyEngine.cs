@@ -45,6 +45,16 @@ public sealed class SpotifyEngine
     private const string Bridge = """
         window.__vsSpotify = {
           text: function (e) { return e ? (e.textContent || '').trim() : ''; },
+          cover: function (scope) {
+            if (!scope) return null;
+            var imgs = scope.querySelectorAll('img');
+            for (var i = 0; i < imgs.length; i++) {
+              var src = imgs[i].currentSrc || imgs[i].src || '';
+              if (!src || /^data:/i.test(src) || /\.gif(\?|#|$)/i.test(src) || /equali[sz]/i.test(src)) continue;
+              return src;
+            }
+            return null;
+          },
           items: function (root) {
             var seen = {}, out = [];
             var links = (root || document).querySelectorAll('a[href^="/playlist/"],a[href^="/album/"],a[href^="/track/"],a[href^="/collection/tracks"]');
@@ -55,9 +65,8 @@ public sealed class SpotifyEngine
               if (!name) continue;
               seen[href] = 1;
               var box = a.closest('[data-testid="tracklist-row"],[role="row"],[data-encore-id="card"],[data-testid="top-result-card"],li') || a.parentElement;
-              var img = box ? box.querySelector('img') : null;
               var artist = box ? this.text(box.querySelector('a[href^="/artist/"]')) : '';
-              out.push({ href: href, name: name, detail: artist, image: img ? img.src : null });
+              out.push({ href: href, name: name, detail: artist, image: this.cover(box) });
             }
             return out;
           },
@@ -71,9 +80,9 @@ public sealed class SpotifyEngine
               if (!href || seen[href]) continue;
               seen[href] = 1;
               var row = titles[i], img = null;
-              for (var up = 0; up < 8 && row && !img; up++) { img = row.querySelector('img'); row = row.parentElement; }
+              for (var up = 0; up < 8 && row && !img; up++) { img = this.cover(row); row = row.parentElement; }
               var sub = document.getElementById('listrow-subtitle-' + uri);
-              out.push({ href: href, name: this.text(titles[i]), detail: this.text(sub), image: img ? img.src : null });
+              out.push({ href: href, name: this.text(titles[i]), detail: this.text(sub), image: img });
             }
             return out.length ? out : this.items(document.querySelector('main') || document);
           },
@@ -83,14 +92,14 @@ public sealed class SpotifyEngine
           state: function () {
             if (!document.querySelector('[data-testid="global-nav-bar"]')) return null;
             var w = document.querySelector('[data-testid="now-playing-widget"]');
-            var img = w ? w.querySelector('img') : null;
+            var img = this.cover(w);
             var session = navigator.mediaSession || {}, meta = session.metadata || null;
             var art = meta && meta.artwork && meta.artwork.length ? meta.artwork[meta.artwork.length - 1].src : null;
             return {
               signedIn: !document.querySelector('[data-testid="login-button"],[data-testid="signup-button"]') && !!document.querySelector('[data-testid="user-widget-link"],[data-testid="user-widget-avatar"]'),
               title: meta && meta.title ? meta.title : (w ? this.text(w.querySelector('[data-testid="context-item-link"]')) : ''),
               artist: meta && meta.artist ? meta.artist : (w ? this.text(w.querySelector('[data-testid="context-item-info-artist"]')) : ''),
-              image: art || (img ? img.src : null),
+              image: art || img,
               playing: session.playbackState === 'playing',
               position: this.text(document.querySelector('[data-testid="playback-position"]')),
               duration: this.text(document.querySelector('[data-testid="playback-duration"]')),
@@ -193,8 +202,7 @@ public sealed class SpotifyEngine
               var a = rows[i].querySelector('a[href^="/track/"]');
               if (!a || seen[a.getAttribute('href')]) continue;
               seen[a.getAttribute('href')] = 1;
-              var img = rows[i].querySelector('img');
-              out.push({ href: a.getAttribute('href'), name: this.text(a), detail: this.text(rows[i].querySelector('a[href^="/artist/"]')), image: img ? img.src : null });
+              out.push({ href: a.getAttribute('href'), name: this.text(a), detail: this.text(rows[i].querySelector('a[href^="/artist/"]')), image: this.cover(rows[i]) });
             }
             return out;
           },

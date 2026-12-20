@@ -536,20 +536,29 @@ public partial class SpotifyLibraryView : UserControl
         else
         {
             _opened = item;
-            await ShowTracksAsync(item.Name, _engine.OpenAsync(item.Href), true);
+            string? albumCover = item.Href.StartsWith("/album/", StringComparison.Ordinal) ? item.Image : null;
+            await ShowTracksAsync(item.Name, _engine.OpenAsync(item.Href), true, albumCover);
         }
     }
 
-    private async Task ShowTracksAsync(string title, Task<List<SpotifyItem>> loading, bool canPlayAll)
+    private async Task ShowTracksAsync(string title, Task<List<SpotifyItem>> loading, bool canPlayAll, string? fallbackCover = null)
     {
         OpenTitle.Text = title;
         OpenHeader.Visibility = Visibility.Visible;
         PlayAllButton.Visibility = canPlayAll ? Visibility.Visible : Visibility.Collapsed;
         ItemsList.ItemsSource = null;
         Loading.Visibility = Visibility.Visible;
-        ItemsList.ItemsSource = await loading;
+        List<SpotifyItem> tracks = await loading;
+        if (!string.IsNullOrEmpty(fallbackCover))
+            tracks = tracks.Select(track => string.IsNullOrEmpty(track.Image) ? track with { Image = fallbackCover } : track).ToList();
+        ItemsList.ItemsSource = tracks;
         Loading.Visibility = Visibility.Collapsed;
         _inTrackList = true;
+        if (!tracks.Any(static track => string.IsNullOrEmpty(track.Image)))
+            return;
+        List<SpotifyItem> filled = await SpotifyEngine.FillImagesAsync(tracks);
+        if (ReferenceEquals(ItemsList.ItemsSource, tracks))
+            ItemsList.ItemsSource = filled;
     }
 
     private void Back_Click(object sender, RoutedEventArgs e)
