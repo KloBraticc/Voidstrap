@@ -934,7 +934,12 @@
                 </Border>
               </vscontrols:AnimatedPopup>
               <Button x:Name="AccountButton" Height="46" VerticalAlignment="Center" Margin="0" Padding="6,0,10,0" HorizontalAlignment="Left" Style="{StaticResource TopBarPillButtonStyle}" AutomationProperties.Name="{resources:Loc Accounts_Title}" Click="AccountButton_Click">
-                <StackPanel Orientation="Horizontal">
+                <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
                 <Border x:Name="AccountMenuChevron" Background="Transparent" Margin="-6,-8,6,-8" Padding="8,8,4,8">
                   <Viewbox Width="12" Height="12" RenderTransformOrigin="0.5,0.5">
                   <Viewbox.RenderTransform>
@@ -943,17 +948,17 @@
                   <Canvas Width="24" Height="24"><Path Style="{StaticResource TopBarArrowIcon}" Data="M6 9l6 6l6 -6" /></Canvas>
                 </Viewbox>
                 </Border>
-                  <Grid Width="24" Height="24">
+                  <Grid Grid.Column="1" Width="24" Height="24">
                     <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
                     <Image x:Name="AccountButtonAvatar" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear">
                       <Image.Clip><EllipseGeometry Center="12,12" RadiusX="12" RadiusY="12" /></Image.Clip>
                     </Image>
                   </Grid>
-                  <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
+                  <StackPanel Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center">
                     <TextBlock x:Name="AccountButtonName" MaxWidth="96" FontSize="13.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{resources:Loc Accounts_NotSignedIn}" />
                     <TextBlock MaxWidth="96" FontSize="11" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding AppVersion, Mode=OneTime}" />
                   </StackPanel>
-                </StackPanel>
+                </Grid>
               </Button>
             <Button x:Name="SidebarMoreButton" Grid.Column="1" Style="{StaticResource TopBarIconButtonStyle}" ToolTip="{resources:Loc Ui_Nav_More}" AutomationProperties.Name="{resources:Loc Ui_Nav_More}" Click="SidebarMoreButton_Click">
               <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Style="{StaticResource TopBarLineIcon}" Data="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2H5a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2z M8 8h8 M8 12h8 M8 16h8" /></Canvas></Viewbox>
