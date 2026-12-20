@@ -306,7 +306,7 @@
             </WrapPanel>
           </StackPanel>
 
-          <ui:Card x:Name="Spotlight" Grid.Row="2" Grid.Column="1" Style="{StaticResource HeroCard}" Width="300" Margin="20,0,0,0" Padding="14" VerticalAlignment="Bottom">
+          <ui:Card x:Name="Spotlight" Grid.Row="2" Grid.Column="1" Style="{StaticResource HeroCard}" Width="300" Margin="20,0,0,0" Padding="14" HorizontalAlignment="Stretch" VerticalAlignment="Bottom">
             <Grid>
               <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
