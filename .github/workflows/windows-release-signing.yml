@@ -121,7 +121,7 @@ jobs:
       RELEASE_VERSION: ${{ needs.build.outputs.version }}
     steps:
       - name: Sign executable with SignPath test certificate
-        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ed77d7e3-732a-453f-9ba9-0c25de62f363
@@ -228,7 +228,7 @@ jobs:
       RELEASE_VERSION: ${{ needs.build.outputs.version }}
     steps:
       - name: Sign launcher with SignPath test certificate
-        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ed77d7e3-732a-453f-9ba9-0c25de62f363
