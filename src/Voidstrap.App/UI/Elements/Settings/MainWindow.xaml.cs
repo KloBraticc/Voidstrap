@@ -875,10 +875,13 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private double _navigationCreateMs;
 
+    private Type? _navigationCreatedType;
+
     private void OnNavigationPageCreated(Type pageType, double milliseconds)
     {
         _navigationStartedTicks = System.Diagnostics.Stopwatch.GetTimestamp();
         _navigationCreateMs = milliseconds;
+        _navigationCreatedType = pageType;
     }
 
     private FrameworkElement? _discardedPage;
@@ -944,11 +947,13 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void RootFrame_Navigating(object sender, NavigatingCancelEventArgs e)
     {
         _pendingNavigationMode = e.NavigationMode;
-        if (_navigationStartedTicks == 0)
+        bool createdForThis = _navigationStartedTicks != 0 && _navigationCreatedType != null && e.Content?.GetType() == _navigationCreatedType;
+        if (!createdForThis)
         {
             _navigationStartedTicks = System.Diagnostics.Stopwatch.GetTimestamp();
             _navigationCreateMs = 0;
         }
+        _navigationCreatedType = null;
         if (RootFrame.Content is FrameworkElement leaving && !ReferenceEquals(leaving, e.Content) && !IsCachedPage(leaving))
         {
             _discardedPage = leaving;
