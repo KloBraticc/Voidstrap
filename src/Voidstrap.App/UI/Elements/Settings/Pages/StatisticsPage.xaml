@@ -95,74 +95,36 @@
         </Setter>
       </Style>
 
-      <Style x:Key="TileCard" TargetType="Border">
-        <Setter Property="Margin" Value="0,0,12,12" />
-        <Setter Property="Padding" Value="14,18,14,16" />
-        <Setter Property="CornerRadius" Value="12" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
-        <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
-        <Setter Property="RenderTransform">
-          <Setter.Value>
-            <TranslateTransform />
-          </Setter.Value>
-        </Setter>
+      <Style x:Key="LegendRow" TargetType="Border">
+        <Setter Property="Margin" Value="0,0,8,6" />
+        <Setter Property="Padding" Value="10,8,12,8" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Background" Value="Transparent" />
         <Style.Triggers>
           <Trigger Property="IsMouseOver" Value="True">
-            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorSecondaryBrush}" />
-            <Trigger.EnterActions>
-              <BeginStoryboard>
-                <Storyboard>
-                  <DoubleAnimation Storyboard.TargetProperty="(Border.RenderTransform).(TranslateTransform.Y)" To="-3" Duration="0:0:0.16">
-                    <DoubleAnimation.EasingFunction>
-                      <CubicEase EasingMode="EaseOut" />
-                    </DoubleAnimation.EasingFunction>
-                  </DoubleAnimation>
-                </Storyboard>
-              </BeginStoryboard>
-            </Trigger.EnterActions>
-            <Trigger.ExitActions>
-              <BeginStoryboard>
-                <Storyboard>
-                  <DoubleAnimation Storyboard.TargetProperty="(Border.RenderTransform).(TranslateTransform.Y)" To="0" Duration="0:0:0.22">
-                    <DoubleAnimation.EasingFunction>
-                      <CubicEase EasingMode="EaseOut" />
-                    </DoubleAnimation.EasingFunction>
-                  </DoubleAnimation>
-                </Storyboard>
-              </BeginStoryboard>
-            </Trigger.ExitActions>
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
           </Trigger>
         </Style.Triggers>
       </Style>
 
-      <DataTemplate x:Key="TileTemplate" DataType="{x:Type models:StatsTile}">
-        <Border Style="{StaticResource TileCard}" ToolTip="{Binding Caption}" ToolTipService.InitialShowDelay="300">
-          <StackPanel>
-            <Grid Width="104" Height="104" HorizontalAlignment="Center">
-              <ui:ProgressRing Width="104" Height="104" Maximum="100" Value="{Binding Percent, Mode=OneWay}">
-                <ui:ProgressRing.Triggers>
-                  <EventTrigger RoutedEvent="FrameworkElement.Loaded">
-                    <BeginStoryboard>
-                      <Storyboard>
-                        <DoubleAnimation Storyboard.TargetProperty="Value" From="0" Duration="0:0:0.9">
-                          <DoubleAnimation.EasingFunction>
-                            <CubicEase EasingMode="EaseOut" />
-                          </DoubleAnimation.EasingFunction>
-                        </DoubleAnimation>
-                      </Storyboard>
-                    </BeginStoryboard>
-                  </EventTrigger>
-                </ui:ProgressRing.Triggers>
-              </ui:ProgressRing>
-              <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                <ui:SymbolIcon Symbol="{Binding Symbol}" FontSize="16" HorizontalAlignment="Center" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
-                <TextBlock Text="{Binding Value}" Margin="0,2,0,0" MaxWidth="74" FontSize="18" FontWeight="SemiBold" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-              </StackPanel>
+      <DataTemplate x:Key="LegendTemplate" DataType="{x:Type models:StatsRing}">
+        <Border Style="{StaticResource LegendRow}" Tag="{Binding Index}" MouseEnter="LegendRow_MouseEnter" MouseLeave="LegendRow_MouseLeave">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid Width="34" Height="34" VerticalAlignment="Center">
+              <Ellipse Stroke="{Binding Brush}" StrokeThickness="2.5" />
+              <ui:SymbolIcon Symbol="{Binding Symbol}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Brush}" />
             </Grid>
-            <TextBlock Text="{Binding Label}" Margin="0,12,0,0" FontSize="13.5" FontWeight="SemiBold" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-            <TextBlock Text="{Binding Caption}" Margin="0,3,0,0" FontSize="12" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-          </StackPanel>
+            <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
+              <TextBlock Text="{Binding Label}" FontSize="13.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+              <TextBlock Text="{Binding Caption}" Margin="0,2,0,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" ToolTip="{Binding Caption}" />
+            </StackPanel>
+            <TextBlock Grid.Column="2" Text="{Binding Value}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+          </Grid>
         </Border>
       </DataTemplate>
 
@@ -331,13 +293,34 @@
 
       <ui:InfoBar x:Name="EmptyBar" Margin="0,0,0,14" Padding="8" IsClosable="False" IsOpen="False" Visibility="Collapsed" Severity="Informational" Message="{resources:Loc Stats_Empty}" />
 
-      <ItemsControl x:Name="TileList" Tag="4" Margin="0,0,-12,2" Focusable="False" ItemTemplate="{StaticResource TileTemplate}">
-        <ItemsControl.ItemsPanel>
-          <ItemsPanelTemplate>
-            <UniformGrid Columns="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
-          </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-      </ItemsControl>
+      <Border x:Name="OverviewCard" Style="{StaticResource Card}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="ChartColumn" Width="Auto" />
+            <ColumnDefinition x:Name="LegendColumn" Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid x:Name="RadialHost" Width="340" Height="340" Margin="4,4,32,4" VerticalAlignment="Center">
+            <controls:StatsRadialChart x:Name="RadialChart" HoverChanged="RadialChart_HoverChanged" />
+            <StackPanel MaxWidth="132" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+              <ui:SymbolIcon x:Name="CenterIcon" FontSize="18" HorizontalAlignment="Center" />
+              <TextBlock x:Name="CenterValue" Margin="0,4,0,0" FontSize="28" FontWeight="Bold" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+              <TextBlock x:Name="CenterLabel" FontSize="13" FontWeight="SemiBold" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+              <TextBlock x:Name="CenterPercent" Margin="0,2,0,0" FontSize="12" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            </StackPanel>
+          </Grid>
+          <ItemsControl x:Name="LegendList" Grid.Column="1" Tag="2" VerticalAlignment="Center" Focusable="False" ItemTemplate="{StaticResource LegendTemplate}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+          </ItemsControl>
+        </Grid>
+      </Border>
 
       <Border Style="{StaticResource Card}">
         <StackPanel>

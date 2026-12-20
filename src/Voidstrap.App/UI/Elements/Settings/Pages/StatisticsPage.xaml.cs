@@ -1,6 +1,10 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 using Voidstrap.Integrations;
+using Voidstrap.UI.Elements.Controls;
 using Wpf.Ui.Common;
 using Wpf.Ui.Controls;
 
@@ -10,7 +14,11 @@ namespace Voidstrap.UI.Elements.Settings.Pages
     {
         private const double WideLayoutWidth = 860;
 
-        private const double MediumLayoutWidth = 340;
+        private const double StackedLayoutWidth = 620;
+
+        private const double WideChartSize = 340;
+
+        private const double CompactChartSize = 290;
 
         private const double SpotlightLayoutWidth = 720;
 
@@ -20,7 +28,11 @@ namespace Voidstrap.UI.Elements.Settings.Pages
 
         private readonly SavedAccount _account;
 
+        private static readonly Duration LegendFade = new(TimeSpan.FromMilliseconds(160));
+
         private readonly Dictionary<long, string> _iconUrls = new();
+
+        private List<StatsRing> _rings = new();
 
         private PlayStatistics? _stats;
 
@@ -110,7 +122,17 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             if (width <= 0)
                 return;
             bool wide = width >= WideLayoutWidth;
-            TileList.Tag = wide ? 4 : width >= MediumLayoutWidth ? 2 : 1;
+            bool stacked = width < StackedLayoutWidth;
+            double chartSize = stacked ? Math.Clamp(width - 64, 200, WideChartSize) : wide ? WideChartSize : CompactChartSize;
+            RadialHost.Width = chartSize;
+            RadialHost.Height = chartSize;
+            RadialHost.Margin = stacked ? new Thickness(0, 4, 0, 16) : new Thickness(4, 4, 32, 4);
+            RadialHost.HorizontalAlignment = stacked ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+            ChartColumn.Width = stacked ? new GridLength(1, GridUnitType.Star) : GridLength.Auto;
+            LegendColumn.Width = stacked ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+            Grid.SetColumn(LegendList, stacked ? 0 : 1);
+            Grid.SetRow(LegendList, stacked ? 1 : 0);
+            LegendList.Tag = wide ? 2 : 1;
             ChartsGapColumn.Width = new GridLength(wide ? 14 : 0);
             ChartsSecondColumn.Width = wide ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
             Grid.SetColumn(LengthCard, wide ? 2 : 0);
@@ -175,7 +197,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 ? ShortDate(active) + " · " + Duration(TimeSpan.FromMinutes(stats.MostActiveDayMinutes))
                 : null);
 
-            DrawTiles();
+            DrawRings();
             DrawSpotlight();
             DrawDaily();
             DrawPattern();
@@ -227,7 +249,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             text.Text = value ?? string.Empty;
         }
 
-        private void DrawTiles()
+        private void DrawRings()
         {
             if (_stats == null)
                 return;
@@ -248,18 +270,51 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             double daysRatio = Ratio(stats.DaysPlayed, daysSinceStart);
             double recencyRatio = daysAgo < 0 ? 0 : Math.Clamp(1 - (double)daysAgo / RecentDays, 0, 1);
 
-            TileList.ItemsSource = new List<StatsTile>
+            (SymbolRegular Symbol, string Label, string Value, double Ratio, string Caption)[] rings =
             {
-                new(SymbolRegular.Play24, Strings.Stats_Sessions, Number(sessions), sessionsRatio * 100, string.Format(Strings.Stats_Ring_Last30Days, Number(recent))),
-                new(SymbolRegular.Timer24, Strings.Stats_AvgSession, Duration(stats.Average), averageRatio * 100, string.Format(Strings.Stats_Ring_OfLongest, Percent(averageRatio))),
-                new(SymbolRegular.Trophy24, Strings.Stats_LongestSession, Duration(stats.Longest), longestRatio * 100, string.Format(Strings.Stats_ShareOfPlaytime, Percent(longestRatio))),
-                new(SymbolRegular.Games24, Strings.Stats_Games, Number(stats.Games.Count), topShare * 100, string.Format(Strings.Stats_Ring_TopGame, Percent(topShare))),
-                new(SymbolRegular.Fire24, Strings.Stats_DayStreak, string.Format(Strings.Stats_Days, stats.CurrentStreak), streakRatio * 100, string.Format(Strings.Stats_Ring_OfBest, Percent(streakRatio))),
-                new(SymbolRegular.Star24, Strings.Stats_BestStreak, string.Format(Strings.Stats_Days, stats.BestStreak), bestRatio * 100, string.Format(Strings.Stats_Ring_OfDaysPlayed, Percent(bestRatio))),
-                new(SymbolRegular.CalendarLtr24, Strings.Stats_DaysPlayed, Number(stats.DaysPlayed), daysRatio * 100, string.Format(Strings.Stats_Ring_OfDaysSinceStart, Percent(daysRatio))),
-                new(SymbolRegular.History24, Strings.Stats_LastPlayed, daysAgo < 0 ? Duration(TimeSpan.Zero) : ShortDate(lastPlayed), recencyRatio * 100, DaysAgoText(daysAgo)),
+                (SymbolRegular.Play24, Strings.Stats_Sessions, Number(sessions), sessionsRatio, string.Format(Strings.Stats_Ring_Last30Days, Number(recent))),
+                (SymbolRegular.Timer24, Strings.Stats_AvgSession, Duration(stats.Average), averageRatio, string.Format(Strings.Stats_Ring_OfLongest, Percent(averageRatio))),
+                (SymbolRegular.Trophy24, Strings.Stats_LongestSession, Duration(stats.Longest), longestRatio, string.Format(Strings.Stats_ShareOfPlaytime, Percent(longestRatio))),
+                (SymbolRegular.Games24, Strings.Stats_Games, Number(stats.Games.Count), topShare, string.Format(Strings.Stats_Ring_TopGame, Percent(topShare))),
+                (SymbolRegular.Fire24, Strings.Stats_DayStreak, string.Format(Strings.Stats_Days, stats.CurrentStreak), streakRatio, string.Format(Strings.Stats_Ring_OfBest, Percent(streakRatio))),
+                (SymbolRegular.Star24, Strings.Stats_BestStreak, string.Format(Strings.Stats_Days, stats.BestStreak), bestRatio, string.Format(Strings.Stats_Ring_OfDaysPlayed, Percent(bestRatio))),
+                (SymbolRegular.CalendarLtr24, Strings.Stats_DaysPlayed, Number(stats.DaysPlayed), daysRatio, string.Format(Strings.Stats_Ring_OfDaysSinceStart, Percent(daysRatio))),
+                (SymbolRegular.History24, Strings.Stats_LastPlayed, daysAgo < 0 ? Duration(TimeSpan.Zero) : ShortDate(lastPlayed), recencyRatio, DaysAgoText(daysAgo)),
             };
+
+            Color accent = TryFindResource("AccentFillColorDefaultBrush") is SolidColorBrush accentBrush ? accentBrush.Color : Color.FromRgb(96, 160, 255);
+            _rings = rings
+                .Select((ring, index) => new StatsRing(index, ring.Symbol, ring.Label, ring.Value, ring.Ratio * 100, ring.Caption, StatsRadialChart.RingColor(accent, index, rings.Length)))
+                .ToList();
+            LegendList.ItemsSource = _rings;
+            RadialChart.SetRings(_rings);
         }
+
+        private void RadialChart_HoverChanged(object? sender, EventArgs e)
+        {
+            int hover = RadialChart.HoverIndex;
+            if (_rings.Count == 0)
+                return;
+            StatsRing ring = _rings[hover >= 0 && hover < _rings.Count ? hover : 0];
+            CenterIcon.Symbol = ring.Symbol;
+            CenterIcon.Foreground = ring.Brush;
+            CenterValue.Text = ring.Value;
+            CenterLabel.Text = ring.Label;
+            CenterPercent.Text = Percent(ring.Percent / 100);
+            for (int i = 0; i < _rings.Count; i++)
+            {
+                if (LegendList.ItemContainerGenerator.ContainerFromIndex(i) is UIElement row)
+                    row.BeginAnimation(OpacityProperty, new DoubleAnimation(hover < 0 || hover == i ? 1 : 0.4, LegendFade));
+            }
+        }
+
+        private void LegendRow_MouseEnter(object sender, MouseEventArgs e)
+        {
+            if (sender is FrameworkElement { Tag: int index })
+                RadialChart.Highlight(index);
+        }
+
+        private void LegendRow_MouseLeave(object sender, MouseEventArgs e) => RadialChart.Highlight(-1);
 
         private static double Ratio(double part, double whole) => whole <= 0 ? 0 : Math.Clamp(part / whole, 0, 1);
 
