@@ -752,6 +752,17 @@ public static class VoidstrapMatchmaker
         }
     }
 
+    private static MatchmakerCandidate ToUnlocatedCandidate(ServerListItem server) =>
+        new()
+        {
+            JobId = server.JobId,
+            Playing = server.Playing,
+            MaxPlayers = server.MaxPlayers,
+            Ping = server.Ping,
+            Fps = server.FPS,
+            PlayerTokens = server.PlayerTokens,
+        };
+
     public static async Task<MatchmakerServerScan> ScanServersAsync(
         long placeId,
         string? preferredOverride = null,
@@ -836,6 +847,7 @@ public static class VoidstrapMatchmaker
             return new MatchmakerServerScan
             {
                 Status = rateLimited ? MatchmakerScanStatus.RateLimited : MatchmakerScanStatus.Unresolved,
+                Servers = pool.Select(ToUnlocatedCandidate).ToList(),
                 Listed = pool.Count,
             };
 
