@@ -607,19 +607,11 @@ public partial class SessionOverlayLayoutEditor : Window
         Canvas.SetLeft(_stageNotificationWrapper, nMinX + (nMaxX - nMinX) * (notif.SafeHorizontal / 100.0));
         Canvas.SetTop(_stageNotificationWrapper, nMinY + (nMaxY - nMinY) * (notif.SafeVertical / 100.0));
 
-        SessionLiveOverlayCanvasWindow.ApplyExactDockConfiguration(
-            _stageDockRoot,
-            _stageDockProfileImage,
-            _stageDockProfileName,
-            _stageDockProfileHandle,
-            _stageDockGameImage,
-            _stageDockGameTitle,
-            _stageDockSessionClock,
-            _stageDockServerClock,
-            _gameIcon,
-            stageScale
-        );
-        _stageDockWrapper.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        ApplyStageDock(stageScale);
+        Size dockSize = _stageDockWrapper.DesiredSize;
+        double dockFit = Math.Min(1, Math.Min((stageW - 12) / Math.Max(1, dockSize.Width), (stageH - 12) / Math.Max(1, dockSize.Height)));
+        if (dockFit < 1)
+            ApplyStageDock(stageScale * dockFit);
         double dGap = Math.Max(4, layout.SafeDockEdgeSpacing * stageScale);
         double dMinX = 6;
         if (layout.DockSideways)
@@ -665,6 +657,23 @@ public partial class SessionOverlayLayoutEditor : Window
         Canvas.SetTop(_stageMusicWrapper, musicPoint.Y);
 
         UpdateStageSelectionVisuals();
+    }
+
+    private void ApplyStageDock(double scale)
+    {
+        SessionLiveOverlayCanvasWindow.ApplyExactDockConfiguration(
+            _stageDockRoot,
+            _stageDockProfileImage,
+            _stageDockProfileName,
+            _stageDockProfileHandle,
+            _stageDockGameImage,
+            _stageDockGameTitle,
+            _stageDockSessionClock,
+            _stageDockServerClock,
+            _gameIcon,
+            scale
+        );
+        _stageDockWrapper.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
     }
 
     private void UpdateStageSelectionVisuals()
