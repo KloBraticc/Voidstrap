@@ -10902,4 +10902,10 @@ Bật RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>TB / lượt tham gia</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Chơi nhiều nhất</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} tổng thời gian chơi</value>
+  </data>
 </root>

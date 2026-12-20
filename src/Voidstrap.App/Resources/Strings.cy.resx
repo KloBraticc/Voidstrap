@@ -10596,4 +10596,10 @@ Galluogi RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Cyfartaledd / ymuno</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Wedi'i chwarae fwyaf</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} o gyfanswm yr amser chwarae</value>
+  </data>
 </root>

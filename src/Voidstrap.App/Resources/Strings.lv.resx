@@ -10597,4 +10597,10 @@ Iespējot RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Vid. / pievienošanās</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Visvairāk spēlētā</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} no kopējā spēles laika</value>
+  </data>
 </root>

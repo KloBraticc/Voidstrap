@@ -9,9 +9,13 @@ public sealed partial class StatsGameRow : ObservableObject
 
     public string Rank { get; init; } = "";
 
+    public bool IsTop { get; init; }
+
     public string Name { get; init; } = "";
 
     public string TimeText { get; init; } = "";
+
+    public string ShareText { get; init; } = "";
 
     public string MetaText { get; init; } = "";
 

@@ -10597,4 +10597,10 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>ಸರಾಸರಿ / ಸೇರ್ಪಡೆ</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>ಹೆಚ್ಚು ಆಡಿದ್ದು</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>ಒಟ್ಟು ಆಟದ ಸಮಯದ {0}</value>
+  </data>
 </root>

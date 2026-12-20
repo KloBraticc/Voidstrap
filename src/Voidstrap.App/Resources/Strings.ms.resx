@@ -10903,4 +10903,10 @@ Dayakan RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Purata / sertai</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Paling banyak dimainkan</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} daripada jumlah masa bermain</value>
+  </data>
 </root>

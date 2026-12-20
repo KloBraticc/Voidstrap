@@ -10598,4 +10598,10 @@ RiShade yoqilsinmi?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>O'rtacha / qo'shilish</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Eng ko'p o'ynalgan</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>Umumiy o'yin vaqtining {0}</value>
+  </data>
 </root>

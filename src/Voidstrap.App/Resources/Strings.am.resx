@@ -10596,4 +10596,10 @@ RiShade ይንቃ?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>አማካይ / መቀላቀል</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>በብዛት የተጫወቱት</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>ከጠቅላላ የጨዋታ ጊዜ {0}</value>
+  </data>
 </root>

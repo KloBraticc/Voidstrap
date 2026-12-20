@@ -10594,4 +10594,10 @@ Vula i-RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Isilinganiso / ukujoyina</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Okudlalwe kakhulu</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} yesikhathi sokudlala esiphelele</value>
+  </data>
 </root>

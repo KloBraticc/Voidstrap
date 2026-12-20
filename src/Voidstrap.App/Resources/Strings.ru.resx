@@ -10903,4 +10903,10 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Сред. / вход</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Больше всего играли</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} общего игрового времени</value>
+  </data>
 </root>

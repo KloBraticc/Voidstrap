@@ -10596,4 +10596,10 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>ئوتتۇرىچە / قوشۇلۇش</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>ئەڭ كۆپ ئوينالغان</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>ئومۇمىي ئويۇن ۋاقتىنىڭ {0}</value>
+  </data>
 </root>

@@ -10597,4 +10597,10 @@ Tixgħel RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Medja / dħul</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>L-iktar milgħuba</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} tal-ħin totali tal-logħob</value>
+  </data>
 </root>

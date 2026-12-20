@@ -10597,4 +10597,10 @@ RiShade सक्षम गर्ने?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>औसत / सहभागिता</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>सबैभन्दा धेरै खेलिएको</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>कुल खेल समयको {0}</value>
+  </data>
 </root>

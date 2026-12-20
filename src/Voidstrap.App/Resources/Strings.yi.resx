@@ -10596,4 +10596,10 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>דורכשניט / אַרייַנטרעטן</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>מערסט געשפּילט</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} פֿון דער גאַנצער שפּילצײַט</value>
+  </data>
 </root>

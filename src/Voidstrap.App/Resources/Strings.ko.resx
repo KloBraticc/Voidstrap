@@ -10903,4 +10903,10 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>평균 / 참가</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>가장 많이 플레이한 게임</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>총 플레이 시간의 {0}</value>
+  </data>
 </root>

@@ -10902,4 +10902,10 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>เฉลี่ย / การเข้าร่วม</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>เล่นมากที่สุด</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} ของเวลาเล่นทั้งหมด</value>
+  </data>
 </root>

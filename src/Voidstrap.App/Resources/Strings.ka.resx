@@ -10597,4 +10597,10 @@ Uptime: {1}
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>საშუალო / შესვლა</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>ყველაზე ხშირად ნათამაშები</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>თამაშის საერთო დროის {0}</value>
+  </data>
 </root>

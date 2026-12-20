@@ -10596,4 +10596,10 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>சராசரி / இணைவு</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>அதிகம் விளையாடியது</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>மொத்த விளையாட்டு நேரத்தில் {0}</value>
+  </data>
 </root>

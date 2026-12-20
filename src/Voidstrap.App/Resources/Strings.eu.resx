@@ -10596,4 +10596,10 @@ RiShade gaitu?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Batez bestekoa / sarrera</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Gehien jolastua</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>Jolas-denbora osoaren {0}</value>
+  </data>
 </root>

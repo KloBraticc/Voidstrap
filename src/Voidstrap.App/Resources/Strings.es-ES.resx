@@ -10902,4 +10902,10 @@ Ejemplo:
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Media / entrada</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Lo más jugado</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} de tu tiempo de juego</value>
+  </data>
 </root>

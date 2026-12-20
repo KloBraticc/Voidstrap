@@ -10597,4 +10597,10 @@ Omogočim RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Povpr. / pridružitev</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Največkrat igrano</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} skupnega časa igranja</value>
+  </data>
 </root>

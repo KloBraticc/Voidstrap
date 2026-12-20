@@ -10902,4 +10902,10 @@ Zapnout RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Průměr / připojení</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Nejhranější</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} celkového herního času</value>
+  </data>
 </root>

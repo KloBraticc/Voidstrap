@@ -10597,4 +10597,10 @@ RiShade සබල කරන්නද?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>සාමාන්‍ය / සම්බන්ධ වීම</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>වැඩිපුරම සෙල්ලම් කළ</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>මුළු සෙල්ලම් කාලයෙන් {0}</value>
+  </data>
 </root>

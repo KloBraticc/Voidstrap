@@ -10596,4 +10596,10 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>ပျမ်းမျှ / ဝင်ရောက်မှု</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>အများဆုံး ကစားခဲ့သည်</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>စုစုပေါင်း ကစားချိန်၏ {0}</value>
+  </data>
 </root>

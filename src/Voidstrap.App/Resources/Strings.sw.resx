@@ -10592,4 +10592,10 @@ Washa RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Wastani / kujiunga</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Iliyochezwa zaidi</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} ya jumla ya muda wa kucheza</value>
+  </data>
 </root>

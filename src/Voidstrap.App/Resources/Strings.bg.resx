@@ -10902,4 +10902,10 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Средно / влизане</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Най-играна</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} от общото време за игра</value>
+  </data>
 </root>

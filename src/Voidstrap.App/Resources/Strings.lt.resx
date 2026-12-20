@@ -10903,4 +10903,10 @@ Pavyzdys:
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Vid. / prisijungimas</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Daugiausia žaista</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} viso žaidimo laiko</value>
+  </data>
 </root>

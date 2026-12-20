@@ -10598,4 +10598,10 @@ RiShade фаъол карда шавад?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Миёна / воридшавӣ</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Бештар бозидашуда</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} аз вақти умумии бозӣ</value>
+  </data>
 </root>

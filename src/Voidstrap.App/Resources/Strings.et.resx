@@ -10596,4 +10596,10 @@ Kas lubada RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Keskm. / liitumine</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Enim mängitud</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} kogu mänguajast</value>
+  </data>
 </root>

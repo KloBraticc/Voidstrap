@@ -10596,4 +10596,10 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Μ.Ο. / σύνδεση</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Παίχτηκε περισσότερο</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} του συνολικού χρόνου παιχνιδιού</value>
+  </data>
 </root>

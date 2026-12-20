@@ -10597,4 +10597,10 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>ສະເລ່ຍ / ການເຂົ້າຮ່ວມ</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>ຫຼິ້ນຫຼາຍທີ່ສຸດ</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} ຂອງເວລາຫຼິ້ນທັງໝົດ</value>
+  </data>
 </root>

@@ -10903,4 +10903,10 @@ Activezi RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Medie / intrare</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Cel mai jucat</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} din timpul tău de joc</value>
+  </data>
 </root>

@@ -10599,4 +10599,10 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Просек / улазак</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Највише играно</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} укупног времена играња</value>
+  </data>
 </root>

@@ -10591,4 +10591,10 @@ Alefa ve ny RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Salanisa / fidirana</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Be lalaovana indrindra</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} amin'ny fotoana filalaovana rehetra</value>
+  </data>
 </root>

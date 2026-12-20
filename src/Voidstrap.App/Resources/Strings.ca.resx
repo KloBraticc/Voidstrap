@@ -10596,4 +10596,10 @@ Vols activar RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Mitjana / entrada</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>El més jugat</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} del temps de joc total</value>
+  </data>
 </root>

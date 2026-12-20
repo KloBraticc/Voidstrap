@@ -10901,4 +10901,10 @@ RiShade aktivieren?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Ø / Beitritt</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Am meisten gespielt</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} deiner Spielzeit</value>
+  </data>
 </root>

@@ -10597,4 +10597,10 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Просек / влез</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Најиграна</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} од вкупното време на играње</value>
+  </data>
 </root>

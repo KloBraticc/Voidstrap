@@ -10902,4 +10902,10 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Ort. / katılım</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>En çok oynanan</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>Toplam oynama süresinin {0} kadarı</value>
+  </data>
 </root>

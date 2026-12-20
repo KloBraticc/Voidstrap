@@ -10597,4 +10597,10 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>ହାରାହାରି / ଯୋଗଦାନ</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>ସବୁଠାରୁ ଅଧିକ ଖେଳାଯାଇଥିବା</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>ମୋଟ ଖେଳ ସମୟର {0}</value>
+  </data>
 </root>

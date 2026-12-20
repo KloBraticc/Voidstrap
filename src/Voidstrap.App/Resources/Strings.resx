@@ -10598,4 +10598,10 @@ Enable RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Avg / join</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Most played</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} of your playtime</value>
+  </data>
 </root>

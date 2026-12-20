@@ -101,9 +101,9 @@ namespace Voidstrap.UI.Elements.Controls
             _tip = new Border
             {
                 Child = stack,
-                CornerRadius = new CornerRadius(8),
+                CornerRadius = new CornerRadius(10),
                 BorderThickness = new Thickness(1),
-                Padding = new Thickness(12, 8, 12, 9),
+                Padding = new Thickness(14, 10, 14, 11),
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Top,
                 IsHitTestVisible = false,
@@ -384,33 +384,26 @@ namespace Voidstrap.UI.Elements.Controls
                 int hover = _owner.HoverIndex;
 
                 Color accent = _owner.ResolveBarBrush() is SolidColorBrush scb ? scb.Color : Color.FromRgb(96, 160, 255);
-                Brush barFill = MakeGradient(accent, 1.0, 0.55);
-                Brush hoverFill = MakeGradient(Lighten(accent, 0.25), 1.0, 0.75);
-                Brush dimFill = MakeGradient(accent, 0.55, 0.3);
-                Brush highlightFill = MakeGradient(Lighten(accent, 0.12), 1.0, 0.7);
+                Brush barFill = Solid(accent, 0.82);
+                Brush hoverFill = Solid(Lighten(accent, 0.2), 1.0);
+                Brush dimFill = Solid(accent, 0.32);
+                Brush highlightFill = Solid(Lighten(accent, 0.1), 1.0);
+                Brush emptyFill = Solid(accent, 0.18);
 
                 if (hover >= 0 && hover < count)
-                {
-                    var column = new LinearGradientBrush(
-                        Color.FromArgb(0, accent.R, accent.G, accent.B),
-                        Color.FromArgb(40, accent.R, accent.G, accent.B), 90);
-                    column.Freeze();
-                    dc.DrawRoundedRectangle(column, null, new Rect(slot * hover + 1, plot.Top - TopPad + 2, Math.Max(1, slot - 2), plot.Height + TopPad - 2), 6, 6);
-                }
+                    dc.DrawRoundedRectangle(Solid(accent, 0.08), null, new Rect(slot * hover + 1, plot.Top - TopPad + 2, Math.Max(1, slot - 2), plot.Height + TopPad - 2), 8, 8);
 
                 for (int i = 0; i < count; i++)
                 {
                     var item = items[i];
                     double ratio = max > 0 ? Math.Max(0, item.Value) / max : 0;
-                    double h = Math.Max(2, ratio * plot.Height * progress);
+                    double h = item.Value <= 0 ? 3 : Math.Max(4, ratio * plot.Height * progress);
                     double x = slot * i + gap / 2;
                     var rect = new Rect(x, plot.Bottom - h, barWidth, h);
-                    Brush fill = i == hover ? hoverFill : hover >= 0 ? dimFill : item.Highlight ? highlightFill : barFill;
-                    if (item.Value <= 0)
-                        dc.PushOpacity(0.35);
+                    Brush fill = item.Value <= 0 ? emptyFill : i == hover ? hoverFill : hover >= 0 ? dimFill : item.Highlight ? highlightFill : barFill;
                     dc.DrawGeometry(fill, null, TopRounded(rect, Math.Min(radius, h / 2)));
-                    if (item.Value <= 0)
-                        dc.Pop();
+                    if (item.Highlight && item.Value > 0 && i != hover)
+                        dc.DrawEllipse(highlightFill, null, new Point(x + barWidth / 2, Math.Max(plot.Top - 6, rect.Top - 8)), 2.5, 2.5);
                 }
 
                 int step = _owner.ShowEveryNthLabel;
@@ -436,11 +429,9 @@ namespace Voidstrap.UI.Elements.Controls
                 }
             }
 
-            private static Brush MakeGradient(Color c, double topAlpha, double bottomAlpha)
+            private static Brush Solid(Color c, double alpha)
             {
-                var brush = new LinearGradientBrush(
-                    Color.FromArgb((byte)(255 * topAlpha), c.R, c.G, c.B),
-                    Color.FromArgb((byte)(255 * bottomAlpha), c.R, c.G, c.B), 90);
+                var brush = new SolidColorBrush(Color.FromArgb((byte)(255 * alpha), c.R, c.G, c.B));
                 brush.Freeze();
                 return brush;
             }

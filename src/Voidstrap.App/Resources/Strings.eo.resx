@@ -10596,4 +10596,10 @@ Ekzemplo:
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Mezumo / aliĝo</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Plej ludita</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} de la tuta ludtempo</value>
+  </data>
 </root>

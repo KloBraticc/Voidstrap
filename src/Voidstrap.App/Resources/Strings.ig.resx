@@ -10591,4 +10591,10 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Nkezi / isonye</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Nke a kacha kpọọ</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} nke mkpokọta oge egwuregwu</value>
+  </data>
 </root>

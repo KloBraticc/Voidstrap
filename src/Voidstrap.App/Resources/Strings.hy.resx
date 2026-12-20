@@ -10597,4 +10597,10 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Միջին / միացում</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Ամենաշատ խաղացված</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>Ընդհանուր խաղաժամանակի {0}</value>
+  </data>
 </root>

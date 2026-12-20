@@ -10599,4 +10599,10 @@ RiShade қосылсын ба?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Орташа / кіру</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Ең көп ойналған</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>Жалпы ойын уақытының {0}</value>
+  </data>
 </root>

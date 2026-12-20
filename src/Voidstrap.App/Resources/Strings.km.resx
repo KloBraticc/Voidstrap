@@ -10597,4 +10597,10 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>មធ្យម / ការចូលរួម</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>លេងច្រើនបំផុត</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} នៃពេលលេងសរុប</value>
+  </data>
 </root>

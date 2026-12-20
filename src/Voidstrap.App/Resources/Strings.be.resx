@@ -10596,4 +10596,10 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Сяр. / уваход</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Найчасцей гулялі</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} агульнага гульнявога часу</value>
+  </data>
 </root>

@@ -10903,4 +10903,10 @@ RiShade を有効にしますか?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>平均 / 参加</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>最もプレイしたゲーム</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>総プレイ時間の {0}</value>
+  </data>
 </root>

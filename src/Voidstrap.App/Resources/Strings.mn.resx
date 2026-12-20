@@ -10599,4 +10599,10 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Дундаж / нэгдэл</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Хамгийн их тоглосон</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>Нийт тоглосон хугацааны {0}</value>
+  </data>
 </root>

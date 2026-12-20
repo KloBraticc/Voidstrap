@@ -10597,4 +10597,10 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>ਔਸਤ / ਸ਼ਾਮਲ</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>ਸਭ ਤੋਂ ਵੱਧ ਖੇਡੀ ਗਈ</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>ਕੁੱਲ ਖੇਡ ਸਮੇਂ ਦਾ {0}</value>
+  </data>
 </root>

@@ -10592,4 +10592,10 @@ Bulela RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Karolelano / ho kena</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>E bapetsoeng haholo</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} ya kakaretso ea nako ea ho bapala</value>
+  </data>
 </root>

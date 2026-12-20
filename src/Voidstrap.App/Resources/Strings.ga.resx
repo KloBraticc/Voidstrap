@@ -10597,4 +10597,10 @@ Cumasaigh RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Meán / ceangal</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Is mó a imríodh</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} den am imeartha iomlán</value>
+  </data>
 </root>

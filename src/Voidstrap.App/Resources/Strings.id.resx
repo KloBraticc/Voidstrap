@@ -10903,4 +10903,10 @@ Aktifkan RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Rata rata / bergabung</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Paling sering dimainkan</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} dari total waktu bermain</value>
+  </data>
 </root>

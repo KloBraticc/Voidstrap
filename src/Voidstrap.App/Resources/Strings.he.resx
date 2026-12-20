@@ -10591,4 +10591,10 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>ממוצע / הצטרפות</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>המשוחק ביותר</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} מזמן המשחק הכולל</value>
+  </data>
 </root>

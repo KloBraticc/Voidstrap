@@ -10902,4 +10902,10 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Keskim. / liittyminen</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Pelatuin</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} kokonaispeliajasta</value>
+  </data>
 </root>

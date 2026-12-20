@@ -10597,4 +10597,10 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>ശരാശരി / ചേരൽ</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>ഏറ്റവും കൂടുതൽ കളിച്ചത്</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>ആകെ കളി സമയത്തിന്റെ {0}</value>
+  </data>
 </root>

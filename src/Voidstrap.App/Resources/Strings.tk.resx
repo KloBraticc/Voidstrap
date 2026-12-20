@@ -10596,4 +10596,10 @@ RiShade açylsynmy?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Ortaça / goşulma</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Iň köp oýnalan</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>Jemi oýun wagtynyň {0}</value>
+  </data>
 </root>

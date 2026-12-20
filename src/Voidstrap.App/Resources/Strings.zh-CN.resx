@@ -10902,4 +10902,10 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>平均 / 每次加入</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>最常玩</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>占总游戏时间的 {0}</value>
+  </data>
 </root>

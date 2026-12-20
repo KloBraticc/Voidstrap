@@ -10903,4 +10903,10 @@ RiShade inschakelen?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Gem. / deelname</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Meest gespeeld</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} van je speeltijd</value>
+  </data>
 </root>

@@ -10596,4 +10596,10 @@ RiShade চালু করবেন?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>গড় / যোগদান</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>সবচেয়ে বেশি খেলা</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>মোট খেলার সময়ের {0}</value>
+  </data>
 </root>

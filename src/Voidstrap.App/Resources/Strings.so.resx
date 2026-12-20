@@ -10593,4 +10593,10 @@ Ma la shidaa RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Celcelis / ku biir</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Inta ugu badan la ciyaaray</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} wadarta waqtiga ciyaarta</value>
+  </data>
 </root>

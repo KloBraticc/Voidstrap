@@ -10596,4 +10596,10 @@ Aktivér RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Gns. / tilslutning</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Mest spillet</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} af den samlede spilletid</value>
+  </data>
 </root>

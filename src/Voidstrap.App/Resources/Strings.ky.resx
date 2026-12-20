@@ -10599,4 +10599,10 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Орточо / кошулуу</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Эң көп ойнолгон</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>Жалпы оюн убактысынын {0}</value>
+  </data>
 </root>

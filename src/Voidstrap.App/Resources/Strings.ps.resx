@@ -10597,4 +10597,10 @@ RiShade فعال شي؟</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>اوسط / ګډون</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>تر ټولو ډېره لوبول شوې</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>د لوبې د ټول وخت {0}</value>
+  </data>
 </root>

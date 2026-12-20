@@ -10597,4 +10597,10 @@ Gufungura RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Impuzandengo / kwinjira</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Byakinwe cyane</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} by'igihe cyose cyo gukina</value>
+  </data>
 </root>

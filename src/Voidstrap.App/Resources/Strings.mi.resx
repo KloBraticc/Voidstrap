@@ -10596,4 +10596,10 @@ Whakahohe i a RiShade?</value>
   <data name="Stats.AvgPerJoin" xml:space="preserve">
     <value>Toharite / hono</value>
   </data>
+  <data name="Stats.MostPlayed" xml:space="preserve">
+    <value>Te mea i nui rawa te tākaro</value>
+  </data>
+  <data name="Stats.ShareOfPlaytime" xml:space="preserve">
+    <value>{0} o te wā tākaro katoa</value>
+  </data>
 </root>
