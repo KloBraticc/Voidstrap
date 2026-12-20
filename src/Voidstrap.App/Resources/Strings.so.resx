@@ -10620,4 +10620,31 @@ Ma la shidaa RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} maalmood ka hor</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Samee adeege gaar ah</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Magaca adeegaha</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Hadda uma samayn kartid adeege gaar ah ciyaartan.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux bishii, waa la cusboonaysiiyaa ilaa aad joojiso</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Waxaad haysataa {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Waxaad u baahan tahay {0:N0} Robux oo kale si aad u iibsato adeegahan gaarka ah.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Ku iibso {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Ma iibsanaysaa adeegaha gaarka ah "{0}" {1:N0} Robux? Bil kasta waa la cusboonaysiiyaa ilaa aad joojiso.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Adeegaha gaarka ah lama samayn karin. {0}</value>
+  </data>
 </root>

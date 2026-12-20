@@ -10930,4 +10930,31 @@ Dayakan RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} hari lalu</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Cipta pelayan peribadi</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Nama pelayan</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Anda tidak boleh mencipta pelayan peribadi untuk permainan ini buat masa ini.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux sebulan, diperbaharui sehingga anda membatalkannya</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Baki anda: {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Anda memerlukan {0:N0} Robux lagi untuk membeli pelayan peribadi ini.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Beli dengan {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Beli pelayan peribadi "{0}" dengan {1:N0} Robux? Ia diperbaharui setiap bulan sehingga anda membatalkannya.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Pelayan peribadi tidak dapat dicipta. {0}</value>
+  </data>
 </root>

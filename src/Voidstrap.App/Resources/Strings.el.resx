@@ -10623,4 +10623,31 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>πριν από {0} ημέρες</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Δημιουργία ιδιωτικού διακομιστή</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Όνομα διακομιστή</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Δεν μπορείτε να δημιουργήσετε ιδιωτικό διακομιστή για αυτό το παιχνίδι αυτή τη στιγμή.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux τον μήνα, ανανεώνεται μέχρι να τον ακυρώσετε</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Έχετε {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Χρειάζεστε ακόμη {0:N0} Robux για να αγοράσετε αυτόν τον ιδιωτικό διακομιστή.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Αγορά με {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Αγορά του ιδιωτικού διακομιστή «{0}» με {1:N0} Robux; Ανανεώνεται κάθε μήνα μέχρι να τον ακυρώσετε.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η δημιουργία του ιδιωτικού διακομιστή. {0}</value>
+  </data>
 </root>

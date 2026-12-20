@@ -10623,4 +10623,31 @@ Ekzemplo:
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>antaŭ {0} tagoj</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Krei privatan servilon</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Nomo de servilo</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Vi nun ne povas krei privatan servilon por ĉi tiu ludo.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux monate, renoviĝas ĝis vi nuligas ĝin</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Vi havas {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Vi bezonas ankoraŭ {0:N0} Robux por aĉeti ĉi tiun privatan servilon.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Aĉeti kontraŭ {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Ĉu aĉeti la privatan servilon "{0}" kontraŭ {1:N0} Robux? Ĝi renoviĝas ĉiumonate ĝis vi nuligas ĝin.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>La privata servilo ne povis esti kreita. {0}</value>
+  </data>
 </root>

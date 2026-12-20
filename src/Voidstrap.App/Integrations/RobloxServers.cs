@@ -61,7 +61,7 @@ public enum PrivateServersStatus
 }
 
 // Server list extras for the server browser: player headshots from server list tokens, and private servers
-public static class RobloxServers
+public static partial class RobloxServers
 {
     private const string LOG_IDENT = "RobloxServers";
     private const int MaxApiResponseBytes = 4 * 1024 * 1024;
@@ -190,49 +190,8 @@ public static class RobloxServers
                 {
                     foreach (JsonElement item in data.EnumerateArray())
                     {
-                        string accessCode = ReadString(item, "accessCode");
-                        if (accessCode.Length == 0)
-                            continue;
-                        string owner =
-                            item.TryGetProperty("owner", out JsonElement ownerElement) && ownerElement.ValueKind == JsonValueKind.Object
-                                ? (
-                                    ReadString(ownerElement, "displayName") is { Length: > 0 } display
-                                        ? display
-                                        : ReadString(ownerElement, "name")
-                                )
-                                : string.Empty;
-                        string[] tokens =
-                            item.TryGetProperty("playerTokens", out JsonElement list) && list.ValueKind == JsonValueKind.Array
-                                ? list.EnumerateArray()
-                                    .Where(t => t.ValueKind == JsonValueKind.String)
-                                    .Select(t => t.GetString() ?? string.Empty)
-                                    .Where(t => t.Length > 0)
-                                    .Take(12)
-                                    .ToArray()
-                                : [];
-                        servers.Add(
-                            new RobloxPrivateServer
-                            {
-                                Name = ReadString(item, "name"),
-                                JobId = ReadString(item, "id"),
-                                AccessCode = accessCode,
-                                OwnerName = owner,
-                                Playing =
-                                    item.TryGetProperty("playing", out JsonElement playing)
-                                    && playing.ValueKind == JsonValueKind.Number
-                                    && playing.TryGetInt32(out int count)
-                                        ? count
-                                        : tokens.Length,
-                                MaxPlayers =
-                                    item.TryGetProperty("maxPlayers", out JsonElement max)
-                                    && max.ValueKind == JsonValueKind.Number
-                                    && max.TryGetInt32(out int maximum)
-                                        ? maximum
-                                        : 0,
-                                PlayerTokens = tokens,
-                                VipServerId = ReadLong(item, "vipServerId"),
-                            }
-                        );
+                        if (ReadPrivateServer(item) is RobloxPrivateServer server)
+                            servers.Add(server);
                     }
                 }
                 cursor = ReadString(root, "nextPageCursor");
@@ -429,6 +388,183 @@ public static class RobloxServers
         }
         return false;
     }
+
+    public static async Task<PrivateServerOffer?> GetPrivateServerOfferAsync(long placeId, CancellationToken token)
+    {
+        const string LOG_IDENT = "RobloxServers::GetPrivateServerOfferAsync";
+        string? cookie = RobloxCookie.Get();
+        if (string.IsNullOrEmpty(cookie) || placeId <= 0)
+            return null;
+        Uri address = new($"https://www.roblox.com/games/{placeId}/");
+        try
+        {
+            for (int hop = 0; hop < 3; hop++)
+            {
+                using HttpRequestMessage request = new(HttpMethod.Get, address);
+                request.Headers.TryAddWithoutValidation("Cookie", ".ROBLOSECURITY=" + cookie);
+                using HttpResponseMessage response = await Client
+                    .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token)
+                    .ConfigureAwait(false);
+                if ((int)response.StatusCode is >= 300 and < 400 && response.Headers.Location is Uri location)
+                {
+                    Uri next = location.IsAbsoluteUri ? location : new Uri(address, location);
+                    if (!RobloxCookie.IsRobloxUrl(next))
+                        return null;
+                    address = next;
+                    continue;
+                }
+                if (!response.IsSuccessStatusCode)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"The game page answered {(int)response.StatusCode} {response.StatusCode}");
+                    return null;
+                }
+                string html = await Utility.Http.ReadStringBoundedAsync(response.Content, MaxApiResponseBytes, token).ConfigureAwait(false);
+                Match meta = GameMetaRegex().Match(html);
+                if (!meta.Success)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "The game page has no private server details");
+                    return null;
+                }
+                Dictionary<string, string> fields = new(StringComparer.OrdinalIgnoreCase);
+                foreach (Match field in MetaFieldRegex().Matches(meta.Value))
+                    fields[field.Groups[1].Value] = WebUtility.HtmlDecode(field.Groups[2].Value);
+                long universeId = fields.TryGetValue("universe-id", out string? universe) && long.TryParse(universe, out long parsedUniverse) ? parsedUniverse : 0;
+                long price = fields.TryGetValue("private-server-price", out string? cost) && long.TryParse(cost, out long parsedPrice) ? Math.Max(0, parsedPrice) : 0;
+                bool canCreate = fields.TryGetValue("can-create-server", out string? allowed) && string.Equals(allowed, "True", StringComparison.OrdinalIgnoreCase);
+                return new PrivateServerOffer(universeId, price, canCreate);
+            }
+            return null;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The private server price could not be loaded: " + ex.Message);
+            return null;
+        }
+    }
+
+    public static async Task<(RobloxPrivateServer? Server, string Error)> CreatePrivateServerAsync(
+        long universeId,
+        string name,
+        long expectedPrice,
+        CancellationToken token
+    )
+    {
+        const string LOG_IDENT = "RobloxServers::CreatePrivateServerAsync";
+        string? cookie = RobloxCookie.Get();
+        if (string.IsNullOrEmpty(cookie) || universeId <= 0)
+            return (null, string.Empty);
+        string payload = JsonSerializer.Serialize(
+            new
+            {
+                name,
+                expectedPrice,
+                isPurchaseConfirmed = true,
+            }
+        );
+        RobloxApiResponse response = await RobloxCookie
+            .SendPostWithCookieAsync($"https://games.roblox.com/v1/games/vip-servers/{universeId}", payload, cookie, token)
+            .ConfigureAwait(false);
+        if (response.Succeeded && !string.IsNullOrEmpty(response.Body))
+        {
+            try
+            {
+                using JsonDocument document = JsonDocument.Parse(response.Body);
+                RobloxPrivateServer? server = ReadPrivateServer(document.RootElement);
+                App.Logger.WriteLine(LOG_IDENT, $"Created private server {server?.VipServerId ?? 0} for universe {universeId} at {expectedPrice} Robux");
+                return (server ?? new RobloxPrivateServer { Name = name }, string.Empty);
+            }
+            catch (JsonException ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The new private server answer could not be read: " + ex.Message);
+                return (new RobloxPrivateServer { Name = name }, string.Empty);
+            }
+        }
+        string error = ReadApiError(response.Body);
+        App.Logger.WriteLine(LOG_IDENT, $"Creating a private server answered {response.StatusCode}: {error}");
+        return (null, error);
+    }
+
+    private static RobloxPrivateServer? ReadPrivateServer(JsonElement item)
+    {
+        string accessCode = ReadString(item, "accessCode");
+        if (accessCode.Length == 0)
+            return null;
+        string owner =
+            item.TryGetProperty("owner", out JsonElement ownerElement) && ownerElement.ValueKind == JsonValueKind.Object
+                ? (
+                    ReadString(ownerElement, "displayName") is { Length: > 0 } display
+                        ? display
+                        : ReadString(ownerElement, "name")
+                )
+                : string.Empty;
+        string[] tokens =
+            item.TryGetProperty("playerTokens", out JsonElement list) && list.ValueKind == JsonValueKind.Array
+                ? list.EnumerateArray()
+                    .Where(t => t.ValueKind == JsonValueKind.String)
+                    .Select(t => t.GetString() ?? string.Empty)
+                    .Where(t => t.Length > 0)
+                    .Take(12)
+                    .ToArray()
+                : [];
+        return new RobloxPrivateServer
+        {
+            Name = ReadString(item, "name"),
+            JobId = ReadString(item, "id"),
+            AccessCode = accessCode,
+            OwnerName = owner,
+            Playing =
+                item.TryGetProperty("playing", out JsonElement playing)
+                && playing.ValueKind == JsonValueKind.Number
+                && playing.TryGetInt32(out int count)
+                    ? count
+                    : tokens.Length,
+            MaxPlayers =
+                item.TryGetProperty("maxPlayers", out JsonElement max)
+                && max.ValueKind == JsonValueKind.Number
+                && max.TryGetInt32(out int maximum)
+                    ? maximum
+                    : 0,
+            PlayerTokens = tokens,
+            VipServerId = ReadLong(item, "vipServerId"),
+        };
+    }
+
+    private static string ReadApiError(string? body)
+    {
+        if (string.IsNullOrWhiteSpace(body))
+            return string.Empty;
+        try
+        {
+            using JsonDocument document = JsonDocument.Parse(body);
+            if (
+                document.RootElement.ValueKind == JsonValueKind.Object
+                && document.RootElement.TryGetProperty("errors", out JsonElement errors)
+                && errors.ValueKind == JsonValueKind.Array
+            )
+            {
+                foreach (JsonElement error in errors.EnumerateArray())
+                {
+                    string message = ReadString(error, "userFacingMessage");
+                    if (message.Length == 0)
+                        message = ReadString(error, "message");
+                    if (message.Length > 0)
+                        return message;
+                }
+            }
+        }
+        catch (JsonException) { }
+        return string.Empty;
+    }
+
+    [GeneratedRegex("<div[^>]*\\bid=\"game-detail-meta-data\"[^>]*>", RegexOptions.IgnoreCase)]
+    private static partial Regex GameMetaRegex();
+
+    [GeneratedRegex("data-([a-z-]+)=\"([^\"]*)\"", RegexOptions.IgnoreCase)]
+    private static partial Regex MetaFieldRegex();
 
     private static long ReadLong(JsonElement element, string name) =>
         element.TryGetProperty(name, out JsonElement value) && value.ValueKind == JsonValueKind.Number && value.TryGetInt64(out long number)

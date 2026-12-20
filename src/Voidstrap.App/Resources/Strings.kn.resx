@@ -10624,4 +10624,31 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} ದಿನಗಳ ಹಿಂದೆ</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>ಖಾಸಗಿ ಸರ್ವರ್ ರಚಿಸಿ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>ಸರ್ವರ್ ಹೆಸರು</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>ನೀವು ಈಗ ಈ ಆಟಕ್ಕೆ ಖಾಸಗಿ ಸರ್ವರ್ ರಚಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>ತಿಂಗಳಿಗೆ {0:N0} Robux, ರದ್ದುಗೊಳಿಸುವವರೆಗೆ ನವೀಕರಿಸಲಾಗುತ್ತದೆ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಬಳಿ {0:N0} Robux ಇದೆ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>ಈ ಖಾಸಗಿ ಸರ್ವರ್ ಖರೀದಿಸಲು ನಿಮಗೆ ಇನ್ನೂ {0:N0} Robux ಬೇಕು.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux ಗೆ ಖರೀದಿಸಿ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>ಖಾಸಗಿ ಸರ್ವರ್ "{0}" ಅನ್ನು {1:N0} Robux ಗೆ ಖರೀದಿಸುವುದೇ? ನೀವು ರದ್ದುಗೊಳಿಸುವವರೆಗೆ ಇದನ್ನು ಪ್ರತಿ ತಿಂಗಳು ನವೀಕರಿಸಲಾಗುತ್ತದೆ.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>ಖಾಸಗಿ ಸರ್ವರ್ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. {0}</value>
+  </data>
 </root>

@@ -10929,4 +10929,31 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} дн. тому</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Створити приватний сервер</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Назва сервера</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Зараз Ви не можете створити приватний сервер для цієї гри.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux на місяць, продовжується, доки Ви не скасуєте</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>У Вас {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Вам бракує {0:N0} Robux, щоб купити цей приватний сервер.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Купити за {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Купити приватний сервер «{0}» за {1:N0} Robux? Він продовжується щомісяця, доки Ви його не скасуєте.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Не вдалося створити приватний сервер. {0}</value>
+  </data>
 </root>

@@ -10929,4 +10929,31 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} gün önce</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Özel sunucu oluştur</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Sunucu adı</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Şu anda bu oyun için özel sunucu oluşturamazsınız.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Aylık {0:N0} Robux, iptal edene kadar yenilenir</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Bakiyeniz: {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Bu özel sunucuyu satın almak için {0:N0} Robux daha gerekiyor.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux karşılığında satın al</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>"{0}" adlı özel sunucuyu {1:N0} Robux karşılığında satın almak istiyor musunuz? İptal edene kadar her ay yenilenir.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Özel sunucu oluşturulamadı. {0}</value>
+  </data>
 </root>

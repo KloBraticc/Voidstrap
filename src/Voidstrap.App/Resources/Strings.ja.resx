@@ -10930,4 +10930,31 @@ RiShade を有効にしますか?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} 日前</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>プライベートサーバーを作成</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>サーバー名</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>現在、このゲームではプライベートサーバーを作成できません。</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>月額 {0:N0} Robux、解約するまで自動更新されます</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>所持 Robux: {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>このプライベートサーバーを購入するには、あと {0:N0} Robux 必要です。</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux で購入</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>プライベートサーバー「{0}」を {1:N0} Robux で購入しますか？解約するまで毎月自動更新されます。</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>プライベートサーバーを作成できませんでした。{0}</value>
+  </data>
 </root>

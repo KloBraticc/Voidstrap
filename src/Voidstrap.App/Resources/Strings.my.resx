@@ -10623,4 +10623,31 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} ရက်က</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>သီးသန့်ဆာဗာ ဖန်တီးရန်</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>ဆာဗာအမည်</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>ယခု ဤဂိမ်းအတွက် သီးသန့်ဆာဗာ ဖန်တီး၍မရပါ။</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>တစ်လလျှင် {0:N0} Robux၊ ပယ်ဖျက်သည်အထိ သက်တမ်းတိုးမည်</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>သင့်တွင် {0:N0} Robux ရှိသည်</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>ဤသီးသန့်ဆာဗာကို ဝယ်ရန် {0:N0} Robux ထပ်လိုအပ်သည်။</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux ဖြင့် ဝယ်ရန်</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>သီးသန့်ဆာဗာ "{0}" ကို {1:N0} Robux ဖြင့် ဝယ်မလား။ ပယ်ဖျက်သည်အထိ လစဉ် သက်တမ်းတိုးမည်။</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>သီးသန့်ဆာဗာ ဖန်တီး၍မရပါ။ {0}</value>
+  </data>
 </root>

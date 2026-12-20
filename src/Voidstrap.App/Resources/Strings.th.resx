@@ -10929,4 +10929,31 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} วันที่แล้ว</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>สร้างเซิร์ฟเวอร์ส่วนตัว</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>ชื่อเซิร์ฟเวอร์</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>ขณะนี้คุณไม่สามารถสร้างเซิร์ฟเวอร์ส่วนตัวสำหรับเกมนี้ได้</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux ต่อเดือน ต่ออายุอัตโนมัติจนกว่าคุณจะยกเลิก</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>คุณมี {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>คุณต้องมี Robux เพิ่มอีก {0:N0} เพื่อซื้อเซิร์ฟเวอร์ส่วนตัวนี้</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>ซื้อในราคา {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>ซื้อเซิร์ฟเวอร์ส่วนตัว "{0}" ในราคา {1:N0} Robux หรือไม่ เซิร์ฟเวอร์จะต่ออายุทุกเดือนจนกว่าคุณจะยกเลิก</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>ไม่สามารถสร้างเซิร์ฟเวอร์ส่วนตัวได้ {0}</value>
+  </data>
 </root>

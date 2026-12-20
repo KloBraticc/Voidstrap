@@ -10624,4 +10624,31 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>пред {0} дена</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Создај приватен сервер</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Име на серверот</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Моментално не можете да создадете приватен сервер за оваа игра.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux месечно, се обновува додека не го откажете</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Имате {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Ви недостасуваат {0:N0} Robux за да го купите овој приватен сервер.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Купи за {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Да се купи приватниот сервер „{0}“ за {1:N0} Robux? Се обновува секој месец додека не го откажете.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Приватниот сервер не можеше да се создаде. {0}</value>
+  </data>
 </root>

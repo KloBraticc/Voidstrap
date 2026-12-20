@@ -10624,4 +10624,31 @@ RiShade සබල කරන්නද?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>දින {0}කට පෙර</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>පුද්ගලික සේවාදායකයක් සාදන්න</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>සේවාදායකයේ නම</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>ඔබට දැනට මෙම ගේම් එක සඳහා පුද්ගලික සේවාදායකයක් සෑදිය නොහැක.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>මසකට {0:N0} Robux, අවලංගු කරන තුරු අලුත් වේ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>ඔබ සතුව {0:N0} Robux ඇත</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>මෙම පුද්ගලික සේවාදායකය මිලදී ගැනීමට ඔබට තවත් {0:N0} Robux ඕනෑ වේ.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux වලට මිලදී ගන්න</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>පුද්ගලික සේවාදායකය "{0}" {1:N0} Robux වලට මිලදී ගන්නද? ඔබ අවලංගු කරන තුරු එය සෑම මසකම අලුත් වේ.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>පුද්ගලික සේවාදායකය සෑදිය නොහැකි විය. {0}</value>
+  </data>
 </root>

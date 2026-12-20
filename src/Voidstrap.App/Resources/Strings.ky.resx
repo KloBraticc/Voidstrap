@@ -10626,4 +10626,31 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} күн мурун</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Жеке сервер түзүү</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Сервердин аталышы</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Азыр бул оюн үчүн жеке сервер түзө албайсыз.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Айына {0:N0} Robux, жокко чыгарганга чейин жаңыланат</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Сизде {0:N0} Robux бар</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Бул жеке серверди сатып алуу үчүн дагы {0:N0} Robux керек.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux баасында сатып алуу</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>«{0}» жеке серверин {1:N0} Robux баасында сатып аласызбы? Жокко чыгарганга чейин ал ай сайын жаңыланат.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Жеке сервер түзүлгөн жок. {0}</value>
+  </data>
 </root>

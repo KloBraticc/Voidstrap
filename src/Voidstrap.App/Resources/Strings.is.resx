@@ -10624,4 +10624,31 @@ Virkja RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>fyrir {0} dögum</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Búa til einkaþjón</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Nafn þjóns</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Þú getur ekki búið til einkaþjón fyrir þennan leik núna.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux á mánuði, endurnýjast þar til þú segir upp</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Þú átt {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Þig vantar {0:N0} Robux í viðbót til að kaupa þennan einkaþjón.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Kaupa fyrir {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Kaupa einkaþjóninn „{0}“ fyrir {1:N0} Robux? Hann endurnýjast í hverjum mánuði þar til þú segir honum upp.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Ekki tókst að búa til einkaþjóninn. {0}</value>
+  </data>
 </root>

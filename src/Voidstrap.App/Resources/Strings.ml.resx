@@ -10624,4 +10624,31 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} ദിവസം മുമ്പ്</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>സ്വകാര്യ സെർവർ സൃഷ്ടിക്കുക</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>സെർവറിന്റെ പേര്</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>ഇപ്പോൾ ഈ ഗെയിമിനായി സ്വകാര്യ സെർവർ സൃഷ്ടിക്കാൻ കഴിയില്ല.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>മാസം {0:N0} Robux, റദ്ദാക്കുന്നതുവരെ പുതുക്കും</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>നിങ്ങളുടെ പക്കൽ {0:N0} Robux ഉണ്ട്</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>ഈ സ്വകാര്യ സെർവർ വാങ്ങാൻ നിങ്ങൾക്ക് {0:N0} Robux കൂടി വേണം.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux നൽകി വാങ്ങുക</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>സ്വകാര്യ സെർവർ "{0}" {1:N0} Robux നൽകി വാങ്ങണോ? നിങ്ങൾ റദ്ദാക്കുന്നതുവരെ ഇത് എല്ലാ മാസവും പുതുക്കും.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>സ്വകാര്യ സെർവർ സൃഷ്ടിക്കാനായില്ല. {0}</value>
+  </data>
 </root>

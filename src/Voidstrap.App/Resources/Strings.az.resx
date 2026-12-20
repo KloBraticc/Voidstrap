@@ -10625,4 +10625,31 @@ RiShade aktiv edilsin?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} gün əvvəl</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Şəxsi server yarat</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Serverin adı</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Hazırda bu oyun üçün şəxsi server yarada bilməzsiniz.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Ayda {0:N0} Robux, ləğv edənə qədər yenilənir</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Balansınız: {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Bu şəxsi serveri almaq üçün daha {0:N0} Robux lazımdır.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux qarşılığında al</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>"{0}" şəxsi serverini {1:N0} Robux qarşılığında almaq istəyirsiniz? Ləğv edənə qədər hər ay yenilənir.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Şəxsi server yaradıla bilmədi. {0}</value>
+  </data>
 </root>

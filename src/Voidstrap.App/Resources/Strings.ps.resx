@@ -10624,4 +10624,31 @@ RiShade فعال شي؟</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} ورځې مخکې</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>شخصي سرور جوړ کړئ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>د سرور نوم</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>تاسو اوس د دې لوبې لپاره شخصي سرور نشئ جوړولی.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>په میاشت کې {0:N0} Robux، تر لغوه کولو پورې نوی کېږي</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>تاسو {0:N0} Robux لرئ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>د دې شخصي سرور د پېرلو لپاره تاسو نورو {0:N0} Robux ته اړتیا لرئ.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>په {0:N0} Robux یې واخلئ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>ایا غواړئ شخصي سرور "{0}" په {1:N0} Robux واخلئ؟ دا هره میاشت نوی کېږي تر هغه چې تاسو یې لغوه کړئ.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>شخصي سرور جوړ نشو. {0}</value>
+  </data>
 </root>

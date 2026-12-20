@@ -10624,4 +10624,31 @@ Tixgħel RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} jiem ilu</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Oħloq server privat</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Isem is-server</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Bħalissa ma tistax toħloq server privat għal din il-logħba.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux fix-xahar, jiġġedded sakemm tikkanċellah</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Għandek {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Għandek bżonn {0:N0} Robux oħra biex tixtri dan is-server privat.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Ixtri għal {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Tixtri s-server privat "{0}" għal {1:N0} Robux? Jiġġedded kull xahar sakemm tikkanċellah.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Is-server privat ma setax jinħoloq. {0}</value>
+  </data>
 </root>

@@ -10930,4 +10930,31 @@ Pavyzdys:
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>prieš {0} d.</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Sukurti privatų serverį</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Serverio pavadinimas</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Šiuo metu negalite sukurti privataus serverio šiam žaidimui.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux per mėnesį, atnaujinama, kol atšauksite</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Turite {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Norint įsigyti šį privatų serverį, jums trūksta {0:N0} Robux.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Pirkti už {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Pirkti privatų serverį „{0}“ už {1:N0} Robux? Jis atnaujinamas kas mėnesį, kol jį atšauksite.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Nepavyko sukurti privataus serverio. {0}</value>
+  </data>
 </root>

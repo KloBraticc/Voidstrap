@@ -10619,4 +10619,31 @@ Bulela RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>matsatsi a {0} a fetileng</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Theha seva e ikemetseng</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Lebitso la seva</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Ha o kgone ho theha seva e ikemetseng bakeng sa papadi ena hona jwale.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Robux tse {0:N0} ka kgwedi, e ntjhafatswa ho fihlela o e hlakola</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>O na le Robux tse {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>O hloka Robux tse ding tse {0:N0} ho reka seva ena e ikemetseng.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Reka ka Robux tse {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Na o batla ho reka seva e ikemetseng "{0}" ka Robux tse {1:N0}? E ntjhafatswa kgwedi le kgwedi ho fihlela o e hlakola.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Seva e ikemetseng ha e a kgona ho thehwa. {0}</value>
+  </data>
 </root>

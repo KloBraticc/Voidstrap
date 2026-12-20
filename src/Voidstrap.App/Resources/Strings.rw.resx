@@ -10624,4 +10624,31 @@ Gufungura RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>hashize iminsi {0}</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Kora seriveri yigenga</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Izina rya seriveri</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Ubu ntushobora gukora seriveri yigenga y'uyu mukino.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Robux {0:N0} ku kwezi, ivugururwa kugeza uyihagaritse</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Ufite Robux {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Ukeneye izindi Robux {0:N0} kugira ngo ugure iyi seriveri yigenga.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Gura ku Robux {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Urashaka kugura seriveri yigenga "{0}" ku Robux {1:N0}? Ivugururwa buri kwezi kugeza uyihagaritse.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Seriveri yigenga ntiyashoboye gukorwa. {0}</value>
+  </data>
 </root>

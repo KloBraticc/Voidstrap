@@ -10619,4 +10619,31 @@ Washa RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>siku {0} zilizopita</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Unda seva ya kibinafsi</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Jina la seva</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Huwezi kuunda seva ya kibinafsi kwa mchezo huu kwa sasa.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Robux {0:N0} kwa mwezi, inasasishwa hadi utakapoighairi</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Una Robux {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Unahitaji Robux {0:N0} zaidi ili kununua seva hii ya kibinafsi.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Nunua kwa Robux {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Ungependa kununua seva ya kibinafsi "{0}" kwa Robux {1:N0}? Inasasishwa kila mwezi hadi utakapoighairi.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Imeshindwa kuunda seva ya kibinafsi. {0}</value>
+  </data>
 </root>

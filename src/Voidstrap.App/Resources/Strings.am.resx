@@ -10623,4 +10623,31 @@ RiShade ይንቃ?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>ከ{0} ቀናት በፊት</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>የግል አገልጋይ ፍጠር</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>የአገልጋይ ስም</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>አሁን ለዚህ ጨዋታ የግል አገልጋይ መፍጠር አይችሉም።</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>በወር {0:N0} Robux፣ እስኪሰርዙት ድረስ ይታደሳል</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>{0:N0} Robux አለዎት</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>ይህን የግል አገልጋይ ለመግዛት ተጨማሪ {0:N0} Robux ያስፈልግዎታል።</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>በ{0:N0} Robux ይግዙ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>የግል አገልጋዩን "{0}" በ{1:N0} Robux ይግዙ? እስኪሰርዙት ድረስ በየወሩ ይታደሳል።</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>የግል አገልጋዩን መፍጠር አልተቻለም። {0}</value>
+  </data>
 </root>

@@ -10623,4 +10623,31 @@ RiShade açylsynmy?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} gün öň</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Hususy serwer döret</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Serweriň ady</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Häzir bu oýun üçin hususy serwer döredip bilmeýärsiňiz.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Aýda {0:N0} Robux, ýatyrýançaňyz täzelenýär</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Sizde {0:N0} Robux bar</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Bu hususy serweri satyn almak üçin ýene {0:N0} Robux gerek.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux bahasyna satyn al</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>"{0}" hususy serwerini {1:N0} Robux bahasyna satyn almakçymy? Ýatyrýançaňyz ol her aý täzelenýär.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Hususy serwer döredilmedi. {0}</value>
+  </data>
 </root>

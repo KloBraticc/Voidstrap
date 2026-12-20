@@ -10624,4 +10624,31 @@ Uptime: {1}
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} დღის წინ</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>პირადი სერვერის შექმნა</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>სერვერის სახელი</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>ამ თამაშისთვის ახლა პირადი სერვერის შექმნა შეუძლებელია.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>თვეში {0:N0} Robux, განახლდება გაუქმებამდე</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>თქვენ გაქვთ {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>ამ პირადი სერვერის საყიდლად კიდევ {0:N0} Robux გჭირდებათ.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>ყიდვა {0:N0} Robux ფასად</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>გსურთ პირადი სერვერის „{0}“ ყიდვა {1:N0} Robux ფასად? ის ყოველთვიურად განახლდება, სანამ არ გააუქმებთ.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>პირადი სერვერის შექმნა ვერ მოხერხდა. {0}</value>
+  </data>
 </root>

@@ -969,12 +969,34 @@
                 </StackPanel>
               </TabItem.Header>
               <StackPanel Margin="16">
-                <ui:Button HorizontalAlignment="Left" Appearance="Secondary" ToolTip="{resources:Loc ContextMenu_ServerBrowser_Refresh}" Command="{Binding Servers.RefreshPrivateCommand}">
-                  <StackPanel Orientation="Horizontal">
-                    <ui:SymbolIcon Symbol="ArrowSync24" Margin="0,0,8,0" />
-                    <TextBlock FontSize="12" VerticalAlignment="Center" Text="{resources:Loc ContextMenu_ServerBrowser_Refresh}" />
+                <StackPanel Orientation="Horizontal">
+                  <ui:Button Appearance="Secondary" ToolTip="{resources:Loc ContextMenu_ServerBrowser_Refresh}" Command="{Binding Servers.RefreshPrivateCommand}">
+                    <StackPanel Orientation="Horizontal">
+                      <ui:SymbolIcon Symbol="ArrowSync24" Margin="0,0,8,0" />
+                      <TextBlock FontSize="12" VerticalAlignment="Center" Text="{resources:Loc ContextMenu_ServerBrowser_Refresh}" />
+                    </StackPanel>
+                  </ui:Button>
+                  <ui:Button Margin="8,0,0,0" Appearance="Primary" Command="{Binding Servers.OpenCreateCommand}" Visibility="{Binding Servers.CreateButtonVisibility}">
+                    <StackPanel Orientation="Horizontal">
+                      <ui:SymbolIcon Symbol="Add24" Margin="0,0,8,0" />
+                      <TextBlock FontSize="12" VerticalAlignment="Center" Text="{resources:Loc Library_PrivateServers_Create}" />
+                    </StackPanel>
+                  </ui:Button>
+                </StackPanel>
+                <Border Margin="0,12,0,0" Padding="16" CornerRadius="8" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{Binding Servers.CreatePanelVisibility}">
+                  <StackPanel>
+                    <TextBlock FontSize="14" FontWeight="SemiBold" Text="{resources:Loc Library_PrivateServers_Create}" />
+                    <ui:TextBox Margin="0,12,0,0" MaxLength="50" PlaceholderText="{resources:Loc Library_PrivateServers_Create_Name}" IsEnabled="{Binding Servers.CreateInputEnabled}" Text="{Binding Servers.CreateName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <ProgressBar Height="4" Margin="0,12,0,0" IsIndeterminate="True" Visibility="{Binding Servers.CreateBusyVisibility}" />
+                    <TextBlock Margin="0,12,0,0" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding Servers.CreatePriceText}" Visibility="{Binding Servers.CreatePriceVisibility}" />
+                    <TextBlock Margin="0,4,0,0" FontSize="12" TextWrapping="Wrap" Text="{Binding Servers.CreateBalanceText}" Visibility="{Binding Servers.CreateBalanceVisibility}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Margin="0,10,0,0" FontSize="12" TextWrapping="Wrap" Text="{Binding Servers.CreateStatus}" Visibility="{Binding Servers.CreateStatusVisibility}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <StackPanel Margin="0,14,0,0" Orientation="Horizontal">
+                      <ui:Button Appearance="Primary" Content="{Binding Servers.CreateConfirmText}" Command="{Binding Servers.ConfirmCreateCommand}" IsEnabled="{Binding Servers.CanConfirmCreate}" />
+                      <ui:Button Margin="8,0,0,0" Appearance="Secondary" Content="{resources:Loc Common_Cancel}" Command="{Binding Servers.CancelCreateCommand}" IsEnabled="{Binding Servers.CanCancelCreate}" />
+                    </StackPanel>
                   </StackPanel>
-                </ui:Button>
+                </Border>
                 <ProgressBar Height="4" Margin="0,12,0,0" IsIndeterminate="True" Visibility="{Binding Servers.PrivateLoading, Converter={StaticResource BoolToVis}}" />
                 <TextBlock Margin="0,10,0,0" FontSize="12" TextWrapping="Wrap" Text="{Binding Servers.PrivateStatus}" Visibility="{Binding Servers.PrivateStatusVisibility}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                 <ItemsControl Margin="0,12,0,0" ItemsSource="{Binding Servers.PrivateServers}" ItemTemplate="{StaticResource ServerCardTemplate}">

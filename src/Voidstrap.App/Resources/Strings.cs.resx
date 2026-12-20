@@ -10929,4 +10929,31 @@ Zapnout RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>před {0} dny</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Vytvořit soukromý server</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Název serveru</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Pro tuto hru teď nemůžete vytvořit soukromý server.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux měsíčně, obnovuje se, dokud ho nezrušíte</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Máte {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>K nákupu tohoto soukromého serveru vám chybí {0:N0} Robux.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Koupit za {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Koupit soukromý server „{0}“ za {1:N0} Robux? Obnovuje se každý měsíc, dokud ho nezrušíte.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Soukromý server se nepodařilo vytvořit. {0}</value>
+  </data>
 </root>

@@ -10624,4 +10624,31 @@ Omogočim RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>pred {0} dnevi</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Ustvari zasebni strežnik</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Ime strežnika</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Za to igro trenutno ne morete ustvariti zasebnega strežnika.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux na mesec, podaljšuje se, dokler ga ne prekličete</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Imate {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Za nakup tega zasebnega strežnika potrebujete še {0:N0} Robux.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Kupi za {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Želite kupiti zasebni strežnik »{0}« za {1:N0} Robux? Podaljšuje se vsak mesec, dokler ga ne prekličete.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Zasebnega strežnika ni bilo mogoče ustvariti. {0}</value>
+  </data>
 </root>

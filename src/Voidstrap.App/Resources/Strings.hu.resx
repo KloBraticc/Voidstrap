@@ -10930,4 +10930,31 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} napja</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Privát szerver létrehozása</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Szerver neve</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Ehhez a játékhoz most nem hozhatsz létre privát szervert.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Havi {0:N0} Robux, addig megújul, amíg le nem mondod</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Egyenleged: {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Még {0:N0} Robux kell a privát szerver megvásárlásához.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Vásárlás: {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Megveszed a(z) „{0}” privát szervert {1:N0} Robux áron? Minden hónapban megújul, amíg le nem mondod.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>A privát szervert nem sikerült létrehozni. {0}</value>
+  </data>
 </root>

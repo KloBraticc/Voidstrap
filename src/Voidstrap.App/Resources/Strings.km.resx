@@ -10624,4 +10624,31 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} ថ្ងៃមុន</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>បង្កើតម៉ាស៊ីនមេឯកជន</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>ឈ្មោះម៉ាស៊ីនមេ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>ឥឡូវនេះ អ្នកមិនអាចបង្កើតម៉ាស៊ីនមេឯកជនសម្រាប់ហ្គេមនេះបានទេ។</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux ក្នុងមួយខែ បន្តរហូតដល់អ្នកបោះបង់</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>អ្នកមាន {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>អ្នកត្រូវការ {0:N0} Robux ទៀតដើម្បីទិញម៉ាស៊ីនមេឯកជននេះ។</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>ទិញក្នុងតម្លៃ {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>ទិញម៉ាស៊ីនមេឯកជន "{0}" ក្នុងតម្លៃ {1:N0} Robux ឬ? វានឹងបន្តរៀងរាល់ខែ រហូតដល់អ្នកបោះបង់។</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>មិនអាចបង្កើតម៉ាស៊ីនមេឯកជនបានទេ។ {0}</value>
+  </data>
 </root>

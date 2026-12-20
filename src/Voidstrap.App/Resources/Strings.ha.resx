@@ -10618,4 +10618,31 @@ A kunna RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>kwanaki {0} da suka wuce</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Ƙirƙiri sabar mai zaman kanta</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Sunan sabar</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Ba za ka iya ƙirƙirar sabar mai zaman kanta don wannan wasan ba yanzu.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Robux {0:N0} a kowane wata, ana sabuntawa har sai ka soke</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Kana da Robux {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Kana buƙatar ƙarin Robux {0:N0} don siyan wannan sabar mai zaman kanta.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Saya akan Robux {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Ka saya sabar mai zaman kanta "{0}" akan Robux {1:N0}? Ana sabunta ta kowane wata har sai ka soke ta.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Ba a iya ƙirƙirar sabar mai zaman kanta ba. {0}</value>
+  </data>
 </root>

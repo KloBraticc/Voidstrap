@@ -10625,4 +10625,31 @@ RiShade фаъол карда шавад?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} рӯз пеш</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Эҷоди сервери хусусӣ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Номи сервер</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Ҳоло шумо барои ин бозӣ сервери хусусӣ эҷод карда наметавонед.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Дар як моҳ {0:N0} Robux, то бекор кардан нав мешавад</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Шумо {0:N0} Robux доред</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Барои харидани ин сервери хусусӣ боз {0:N0} Robux лозим аст.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Харидан ба {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Сервери хусусӣ бо номи «{0}» ба {1:N0} Robux харида шавад? То бекор кардан он ҳар моҳ нав мешавад.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Сервери хусусӣ эҷод нашуд. {0}</value>
+  </data>
 </root>

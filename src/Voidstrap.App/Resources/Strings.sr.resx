@@ -10626,4 +10626,31 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>пре {0} дана</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Направи приватни сервер</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Назив сервера</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Тренутно не можете да направите приватни сервер за ову игру.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux месечно, обнавља се док га не откажете</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Имате {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Недостаје вам {0:N0} Robux за куповину овог приватног сервера.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Купи за {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Купити приватни сервер „{0}” за {1:N0} Robux? Обнавља се сваког месеца док га не откажете.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Приватни сервер није могуће направити. {0}</value>
+  </data>
 </root>

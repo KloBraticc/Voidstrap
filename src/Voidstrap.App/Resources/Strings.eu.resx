@@ -10623,4 +10623,31 @@ RiShade gaitu?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>Duela {0} egun</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Sortu zerbitzari pribatua</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Zerbitzariaren izena</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Une honetan ezin duzu zerbitzari pribaturik sortu joko honetarako.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux hilean, bertan behera utzi arte berritzen da</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>{0:N0} Robux dituzu</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Beste {0:N0} Robux behar dituzu zerbitzari pribatu hau erosteko.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Erosi: {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>"{0}" zerbitzari pribatua erosi nahi duzu {1:N0} Robux ordainduta? Hilero berritzen da bertan behera utzi arte.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Ezin izan da zerbitzari pribatua sortu. {0}</value>
+  </data>
 </root>

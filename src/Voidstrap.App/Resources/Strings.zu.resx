@@ -10621,4 +10621,31 @@ Vula i-RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>ezinsukwini ezingu-{0} ezedlule</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Dala iseva engasese</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Igama leseva</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Awukwazi ukudala iseva engasese yalo mdlalo okwamanje.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux ngenyanga, iyavuselelwa uze uyikhansele</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Ibhalansi yakho: {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Udinga amanye {0:N0} Robux ukuze uthenge le seva engasese.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Thenga: {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Ufuna ukuthenga iseva engasese "{0}" ngentengo ka {1:N0} Robux? Iyavuselelwa njalo ngenyanga uze uyikhansele.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Iseva engasese ayikwazanga ukudalwa. {0}</value>
+  </data>
 </root>

@@ -10623,4 +10623,31 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>מיט {0} טעג צוריק</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>שאַפֿן אַ פּריוואַטן סערווער</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>סערווער נאָמען</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>איר קענט איצט נישט שאַפֿן אַ פּריוואַטן סערווער פֿאַר דער שפּיל.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux אַ חודש, ווערט באַנײַט ביז איר באָטלט עס</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>איר האָט {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>איר דאַרפֿט נאָך {0:N0} Robux צו קויפֿן דעם פּריוואַטן סערווער.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>קויפֿן פֿאַר {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>קויפֿן דעם פּריוואַטן סערווער "{0}" פֿאַר {1:N0} Robux? ער ווערט באַנײַט יעדן חודש ביז איר באָטלט אים.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>מע האָט נישט געקענט שאַפֿן דעם פּריוואַטן סערווער. {0}</value>
+  </data>
 </root>

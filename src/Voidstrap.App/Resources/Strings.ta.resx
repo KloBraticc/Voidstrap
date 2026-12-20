@@ -10623,4 +10623,31 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} நாட்களுக்கு முன்</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>தனியார் சேவையகத்தை உருவாக்கு</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>சேவையகத்தின் பெயர்</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>இந்த விளையாட்டிற்கு இப்போது தனியார் சேவையகத்தை உருவாக்க முடியாது.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>மாதம் {0:N0} Robux, ரத்து செய்யும் வரை புதுப்பிக்கப்படும்</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>உங்களிடம் {0:N0} Robux உள்ளது</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>இந்த தனியார் சேவையகத்தை வாங்க உங்களுக்கு இன்னும் {0:N0} Robux தேவை.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux விலையில் வாங்கு</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>தனியார் சேவையகம் "{0}" ஐ {1:N0} Robux விலையில் வாங்கவா? நீங்கள் ரத்து செய்யும் வரை இது ஒவ்வொரு மாதமும் புதுப்பிக்கப்படும்.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>தனியார் சேவையகத்தை உருவாக்க முடியவில்லை. {0}</value>
+  </data>
 </root>

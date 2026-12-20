@@ -10929,4 +10929,31 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} 天前</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>创建私人服务器</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>服务器名称</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>您目前无法为此游戏创建私人服务器。</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>每月 {0:N0} Robux，将自动续订直至您取消</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>您有 {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>您还需要 {0:N0} Robux 才能购买此私人服务器。</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>以 {0:N0} Robux 购买</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>要以 {1:N0} Robux 购买私人服务器“{0}”吗？它将每月自动续订，直至您取消。</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>无法创建私人服务器。{0}</value>
+  </data>
 </root>

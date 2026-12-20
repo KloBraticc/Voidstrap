@@ -10929,4 +10929,31 @@ RiShade فعال شود؟</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} روز پیش</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>ساخت سرور خصوصی</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>نام سرور</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>در حال حاضر نمی‌توانید برای این بازی سرور خصوصی بسازید.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>ماهانه {0:N0} Robux، تا زمانی که لغو کنید تمدید می‌شود</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>شما {0:N0} Robux دارید</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>برای خرید این سرور خصوصی به {0:N0} Robux دیگر نیاز دارید.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>خرید با {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>سرور خصوصی «{0}» را با {1:N0} Robux می‌خرید؟ هر ماه تمدید می‌شود تا زمانی که آن را لغو کنید.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>ساخت سرور خصوصی ممکن نشد. {0}</value>
+  </data>
 </root>

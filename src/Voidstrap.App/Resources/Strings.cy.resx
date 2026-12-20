@@ -10623,4 +10623,31 @@ Galluogi RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} diwrnod yn ôl</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Creu gweinydd preifat</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Enw'r gweinydd</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Ni allwch greu gweinydd preifat ar gyfer y gêm hon ar hyn o bryd.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux y mis, yn adnewyddu nes i chi ei ganslo</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Mae gennych {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Mae angen {0:N0} Robux arall arnoch i brynu'r gweinydd preifat hwn.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Prynu am {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Prynu'r gweinydd preifat "{0}" am {1:N0} Robux? Mae'n adnewyddu bob mis nes i chi ei ganslo.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Doedd dim modd creu'r gweinydd preifat. {0}</value>
+  </data>
 </root>

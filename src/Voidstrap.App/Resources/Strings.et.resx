@@ -10623,4 +10623,31 @@ Kas lubada RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} päeva tagasi</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Loo privaatserver</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Serveri nimi</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Sa ei saa praegu selle mängu jaoks privaatserverit luua.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux kuus, uueneb, kuni selle tühistad</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Sul on {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Selle privaatserveri ostmiseks on sul puudu {0:N0} Robux.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Osta {0:N0} Robux eest</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Kas osta privaatserver „{0}“ {1:N0} Robux eest? See uueneb iga kuu, kuni selle tühistad.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Privaatserverit ei õnnestunud luua. {0}</value>
+  </data>
 </root>

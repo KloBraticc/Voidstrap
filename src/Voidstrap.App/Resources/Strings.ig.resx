@@ -10618,4 +10618,31 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>ụbọchị {0} gara aga</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Mepụta sava nkeonwe</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Aha sava</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Ị nweghị ike ịmepụta sava nkeonwe maka egwuregwu a ugbu a.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Robux {0:N0} kwa ọnwa, a na-emeghari ya ruo mgbe ị kagbuo ya</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Ị nwere Robux {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Ị chọrọ Robux {0:N0} ọzọ iji zụta sava nkeonwe a.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Zụta maka Robux {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Ịzụta sava nkeonwe "{0}" maka Robux {1:N0}? A na-emeghari ya kwa ọnwa ruo mgbe ị kagbuo ya.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Enweghị ike ịmepụta sava nkeonwe. {0}</value>
+  </data>
 </root>

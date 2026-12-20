@@ -10624,4 +10624,31 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} ມື້ກ່ອນ</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>ສ້າງເຊີບເວີສ່ວນຕົວ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>ຊື່ເຊີບເວີ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>ຕອນນີ້ທ່ານບໍ່ສາມາດສ້າງເຊີບເວີສ່ວນຕົວສຳລັບເກມນີ້ໄດ້.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux ຕໍ່ເດືອນ, ຕໍ່ອາຍຸຈົນກວ່າທ່ານຈະຍົກເລີກ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>ທ່ານມີ {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>ທ່ານຕ້ອງການອີກ {0:N0} Robux ເພື່ອຊື້ເຊີບເວີສ່ວນຕົວນີ້.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>ຊື້ໃນລາຄາ {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>ຊື້ເຊີບເວີສ່ວນຕົວ "{0}" ໃນລາຄາ {1:N0} Robux ບໍ? ມັນຈະຕໍ່ອາຍຸທຸກເດືອນຈົນກວ່າທ່ານຈະຍົກເລີກ.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>ບໍ່ສາມາດສ້າງເຊີບເວີສ່ວນຕົວໄດ້. {0}</value>
+  </data>
 </root>

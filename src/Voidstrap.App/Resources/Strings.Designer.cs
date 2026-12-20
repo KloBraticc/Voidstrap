@@ -3062,6 +3062,15 @@ namespace Voidstrap.Resources {
 
         public static string Library_Servers_PrivateSignedOut => ResourceManager.GetString("Library.Servers.PrivateSignedOut", resourceCulture);
 
+        public static string Library_PrivateServers_Create => ResourceManager.GetString("Library.PrivateServers.Create", resourceCulture);
+        public static string Library_PrivateServers_Create_Name => ResourceManager.GetString("Library.PrivateServers.Create.Name", resourceCulture);
+        public static string Library_PrivateServers_Create_NotAllowed => ResourceManager.GetString("Library.PrivateServers.Create.NotAllowed", resourceCulture);
+        public static string Library_PrivateServers_Create_Price => ResourceManager.GetString("Library.PrivateServers.Create.Price", resourceCulture);
+        public static string Library_PrivateServers_Create_Balance => ResourceManager.GetString("Library.PrivateServers.Create.Balance", resourceCulture);
+        public static string Library_PrivateServers_Create_NotEnough => ResourceManager.GetString("Library.PrivateServers.Create.NotEnough", resourceCulture);
+        public static string Library_PrivateServers_Create_Buy => ResourceManager.GetString("Library.PrivateServers.Create.Buy", resourceCulture);
+        public static string Library_PrivateServers_Create_Confirm => ResourceManager.GetString("Library.PrivateServers.Create.Confirm", resourceCulture);
+        public static string Library_PrivateServers_Create_Failed => ResourceManager.GetString("Library.PrivateServers.Create.Failed", resourceCulture);
         public static string Library_Servers_PrivateUnavailable => ResourceManager.GetString("Library.Servers.PrivateUnavailable", resourceCulture);
 
         public static string Library_Servers_PrivateEmpty => ResourceManager.GetString("Library.Servers.PrivateEmpty", resourceCulture);

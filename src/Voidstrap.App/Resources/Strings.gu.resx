@@ -10624,4 +10624,31 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} દિવસ પહેલાં</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>ખાનગી સર્વર બનાવો</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>સર્વરનું નામ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>તમે હાલમાં આ ગેમ માટે ખાનગી સર્વર બનાવી શકતા નથી.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>દર મહિને {0:N0} Robux, રદ કરો ત્યાં સુધી રિન્યૂ થાય છે</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>તમારી પાસે {0:N0} Robux છે</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>આ ખાનગી સર્વર ખરીદવા માટે તમારે {0:N0} Robux વધુ જોઈએ.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux માં ખરીદો</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>ખાનગી સર્વર "{0}" ને {1:N0} Robux માં ખરીદવું છે? તમે રદ કરો ત્યાં સુધી તે દર મહિને રિન્યૂ થશે.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>ખાનગી સર્વર બનાવી શકાયું નહીં. {0}</value>
+  </data>
 </root>

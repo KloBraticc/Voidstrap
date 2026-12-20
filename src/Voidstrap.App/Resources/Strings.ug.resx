@@ -10623,4 +10623,31 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} كۈن ئىلگىرى</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>شەخسىي مۇلازىمېتىر قۇرۇش</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>مۇلازىمېتىر نامى</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>ھازىر بۇ ئويۇن ئۈچۈن شەخسىي مۇلازىمېتىر قۇرالمايسىز.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>ئايدا {0:N0} Robux، ئەمەلدىن قالدۇرغۇچە يېڭىلىنىدۇ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>سىزدە {0:N0} Robux بار</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>بۇ شەخسىي مۇلازىمېتىرنى سېتىۋېلىش ئۈچۈن يەنە {0:N0} Robux كېرەك.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux باھادا سېتىۋېلىش</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>«{0}» شەخسىي مۇلازىمېتىرىنى {1:N0} Robux باھادا سېتىۋالامسىز؟ ئەمەلدىن قالدۇرغۇچە ئۇ ھەر ئاي يېڭىلىنىدۇ.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>شەخسىي مۇلازىمېتىر قۇرۇلمىدى. {0}</value>
+  </data>
 </root>

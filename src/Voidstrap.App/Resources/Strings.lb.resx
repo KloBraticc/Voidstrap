@@ -10624,4 +10624,31 @@ RiShade aktivéieren?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>virun {0} Deeg</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Privat Server erstellen</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Servernumm</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Du kanns de Moment kee private Server fir dëst Spill erstellen.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux de Mount, gëtt verlängert, bis du kënnegs</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Du hues {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Dir feelen nach {0:N0} Robux, fir dëse private Server ze kafen.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Fir {0:N0} Robux kafen</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>De private Server „{0}“ fir {1:N0} Robux kafen? En gëtt all Mount verlängert, bis du e kënnegs.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>De private Server konnt net erstallt ginn. {0}</value>
+  </data>
 </root>

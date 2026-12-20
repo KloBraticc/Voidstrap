@@ -10928,4 +10928,31 @@ I-enable ang RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} araw na ang nakalipas</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Gumawa ng pribadong server</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Pangalan ng server</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Hindi ka makakagawa ng pribadong server para sa larong ito sa ngayon.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux bawat buwan, nire-renew hanggang kanselahin mo</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Mayroon kang {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Kailangan mo pa ng {0:N0} Robux para mabili ang pribadong server na ito.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Bilhin sa halagang {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Bilhin ang pribadong server na "{0}" sa halagang {1:N0} Robux? Nire-renew ito bawat buwan hanggang kanselahin mo.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Hindi magawa ang pribadong server. {0}</value>
+  </data>
 </root>

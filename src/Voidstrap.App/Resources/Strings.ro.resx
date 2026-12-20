@@ -10930,4 +10930,31 @@ Activezi RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>acum {0} zile</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Creează server privat</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Numele serverului</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Momentan nu poți crea un server privat pentru acest joc.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux pe lună, se reînnoiește până îl anulezi</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Ai {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Îți mai trebuie {0:N0} Robux ca să cumperi acest server privat.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Cumpără cu {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Cumperi serverul privat „{0}” cu {1:N0} Robux? Se reînnoiește în fiecare lună până îl anulezi.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Serverul privat nu a putut fi creat. {0}</value>
+  </data>
 </root>

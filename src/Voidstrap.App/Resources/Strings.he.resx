@@ -10618,4 +10618,31 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>לפני {0} ימים</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>יצירת שרת פרטי</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>שם השרת</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>אי אפשר ליצור שרת פרטי למשחק הזה כרגע.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux לחודש, מתחדש עד שתבטל</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>יש לך {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>חסרים לך {0:N0} Robux כדי לקנות את השרת הפרטי הזה.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>קנייה תמורת {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>לקנות את השרת הפרטי "{0}" תמורת {1:N0} Robux? הוא מתחדש בכל חודש עד שתבטל אותו.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>לא ניתן היה ליצור את השרת הפרטי. {0}</value>
+  </data>
 </root>

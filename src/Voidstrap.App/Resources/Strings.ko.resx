@@ -10930,4 +10930,31 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0}일 전</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>비공개 서버 만들기</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>서버 이름</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>지금은 이 게임의 비공개 서버를 만들 수 없습니다.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>매월 {0:N0} Robux, 취소할 때까지 자동 갱신됩니다</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>보유 Robux: {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>이 비공개 서버를 구매하려면 {0:N0} Robux가 더 필요합니다.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux에 구매</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>비공개 서버 "{0}"을(를) {1:N0} Robux에 구매하시겠습니까? 취소할 때까지 매월 자동 갱신됩니다.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>비공개 서버를 만들 수 없습니다. {0}</value>
+  </data>
 </root>

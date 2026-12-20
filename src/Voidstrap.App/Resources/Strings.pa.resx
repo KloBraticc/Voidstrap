@@ -10624,4 +10624,31 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} ਦਿਨ ਪਹਿਲਾਂ</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>ਪ੍ਰਾਈਵੇਟ ਸਰਵਰ ਬਣਾਓ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>ਸਰਵਰ ਦਾ ਨਾਮ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>ਤੁਸੀਂ ਇਸ ਸਮੇਂ ਇਸ ਗੇਮ ਲਈ ਪ੍ਰਾਈਵੇਟ ਸਰਵਰ ਨਹੀਂ ਬਣਾ ਸਕਦੇ।</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>ਹਰ ਮਹੀਨੇ {0:N0} Robux, ਰੱਦ ਕਰਨ ਤੱਕ ਨਵਿਆਇਆ ਜਾਂਦਾ ਹੈ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਕੋਲ {0:N0} Robux ਹਨ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>ਇਹ ਪ੍ਰਾਈਵੇਟ ਸਰਵਰ ਖਰੀਦਣ ਲਈ ਤੁਹਾਨੂੰ {0:N0} Robux ਹੋਰ ਚਾਹੀਦੇ ਹਨ।</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux ਵਿੱਚ ਖਰੀਦੋ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>ਪ੍ਰਾਈਵੇਟ ਸਰਵਰ "{0}" ਨੂੰ {1:N0} Robux ਵਿੱਚ ਖਰੀਦਣਾ ਹੈ? ਇਹ ਰੱਦ ਕਰਨ ਤੱਕ ਹਰ ਮਹੀਨੇ ਨਵਿਆਇਆ ਜਾਵੇਗਾ।</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>ਪ੍ਰਾਈਵੇਟ ਸਰਵਰ ਨਹੀਂ ਬਣਾਇਆ ਜਾ ਸਕਿਆ। {0}</value>
+  </data>
 </root>

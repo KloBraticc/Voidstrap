@@ -10624,4 +10624,31 @@ Cumasaigh RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} lá ó shin</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Cruthaigh freastalaí príobháideach</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Ainm an fhreastalaí</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Ní féidir leat freastalaí príobháideach a chruthú don chluiche seo faoi láthair.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux sa mhí, athnuaitear é go dtí go gcuireann tú ar ceal é</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Tá {0:N0} Robux agat</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Teastaíonn {0:N0} Robux eile uait chun an freastalaí príobháideach seo a cheannach.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Ceannaigh ar {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>An bhfuil tú ag iarraidh an freastalaí príobháideach "{0}" a cheannach ar {1:N0} Robux? Athnuaitear é gach mí go dtí go gcuireann tú ar ceal é.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Níorbh fhéidir an freastalaí príobháideach a chruthú. {0}</value>
+  </data>
 </root>

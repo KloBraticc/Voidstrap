@@ -10623,4 +10623,31 @@ Vula i-RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>kwiintsuku ezi-{0} ezidlulileyo</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Yenza iseva yabucala</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Igama leseva</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Akunakwenza iseva yabucala yalo mdlalo okwangoku.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux ngenyanga, iyahlaziywa de uyirhoxise</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Ibhalansi yakho: {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Udinga ezinye {0:N0} Robux ukuze uthenge le seva yabucala.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Thenga: {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Ufuna ukuthenga iseva yabucala "{0}" ngexabiso le {1:N0} Robux? Iyahlaziywa nyanga zonke de uyirhoxise.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Iseva yabucala ayikwazanga ukwenziwa. {0}</value>
+  </data>
 </root>

@@ -10929,4 +10929,31 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} päivää sitten</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Luo yksityinen palvelin</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Palvelimen nimi</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Et voi luoda yksityistä palvelinta tähän peliin juuri nyt.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux kuukaudessa, uusiutuu kunnes peruutat sen</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Saldosi: {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Tarvitset vielä {0:N0} Robux tämän yksityisen palvelimen ostamiseen.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Osta hintaan {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Ostetaanko yksityinen palvelin ”{0}” hintaan {1:N0} Robux? Se uusiutuu joka kuukausi, kunnes peruutat sen.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Yksityistä palvelinta ei voitu luoda. {0}</value>
+  </data>
 </root>

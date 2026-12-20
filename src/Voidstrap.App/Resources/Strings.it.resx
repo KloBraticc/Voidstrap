@@ -10930,4 +10930,31 @@ Attivare RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} giorni fa</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Crea server privato</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Nome del server</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Al momento non puoi creare un server privato per questo gioco.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux al mese, si rinnova finché non lo annulli</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Hai {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Ti servono altri {0:N0} Robux per acquistare questo server privato.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Acquista per {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Acquistare il server privato "{0}" per {1:N0} Robux? Si rinnova ogni mese finché non lo annulli.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Impossibile creare il server privato. {0}</value>
+  </data>
 </root>

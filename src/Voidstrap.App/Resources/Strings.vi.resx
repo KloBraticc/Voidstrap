@@ -10929,4 +10929,31 @@ Bật RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} ngày trước</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Tạo máy chủ riêng tư</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Tên máy chủ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Hiện bạn không thể tạo máy chủ riêng tư cho trò chơi này.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux mỗi tháng, tự gia hạn cho đến khi bạn hủy</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Bạn có {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Bạn cần thêm {0:N0} Robux để mua máy chủ riêng tư này.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Mua với giá {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Mua máy chủ riêng tư "{0}" với giá {1:N0} Robux? Máy chủ tự gia hạn mỗi tháng cho đến khi bạn hủy.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Không thể tạo máy chủ riêng tư. {0}</value>
+  </data>
 </root>

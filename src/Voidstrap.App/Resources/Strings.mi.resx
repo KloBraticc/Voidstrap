@@ -10623,4 +10623,31 @@ Whakahohe i a RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} rā ki muri</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Waihanga tūmau tūmataiti</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Ingoa tūmau</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Kāore e taea e koe te waihanga tūmau tūmataiti mō tēnei kēmu ināianei.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux ia marama, ka whakahoutia kia whakakorea rā anō e koe</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Kei a koe te {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Me whai {0:N0} Robux anō koe hei hoko i tēnei tūmau tūmataiti.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Hokona mō te {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Ka hoko i te tūmau tūmataiti "{0}" mō te {1:N0} Robux? Ka whakahoutia ia marama kia whakakorea rā anō e koe.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Kāore i taea te waihanga i te tūmau tūmataiti. {0}</value>
+  </data>
 </root>

@@ -10623,4 +10623,31 @@ Aktiveer RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} dae gelede</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Skep privaat bediener</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Bedienernaam</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Jy kan nie nou 'n privaat bediener vir hierdie speletjie skep nie.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux per maand, hernu totdat jy dit kanselleer</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Jy het {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Jy het nog {0:N0} Robux nodig om hierdie privaat bediener te koop.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Koop vir {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Koop die privaat bediener "{0}" vir {1:N0} Robux? Dit hernu elke maand totdat jy dit kanselleer.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Die privaat bediener kon nie geskep word nie. {0}</value>
+  </data>
 </root>

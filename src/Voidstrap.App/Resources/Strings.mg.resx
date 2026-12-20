@@ -10618,4 +10618,31 @@ Alefa ve ny RiShade?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} andro lasa izay</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Mamorona mpizara tsy miankina</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Anaran'ny mpizara</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Tsy afaka mamorona mpizara tsy miankina ho an'ity lalao ity ianao amin'izao fotoana izao.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Robux {0:N0} isam-bolana, havaozina mandra-panafoanao azy</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Manana Robux {0:N0} ianao</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Mila Robux {0:N0} fanampiny ianao hividianana ity mpizara tsy miankina ity.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Vidio amin'ny Robux {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Hividy ny mpizara tsy miankina "{0}" amin'ny Robux {1:N0} ve ianao? Havaozina isam-bolana izy mandra-panafoanao azy.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Tsy afaka namorona ilay mpizara tsy miankina. {0}</value>
+  </data>
 </root>

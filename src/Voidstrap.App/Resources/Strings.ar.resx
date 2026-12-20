@@ -10929,4 +10929,31 @@
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>منذ {0} أيام</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>إنشاء خادم خاص</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>اسم الخادم</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>لا يمكنك إنشاء خادم خاص لهذه اللعبة الآن.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>{0:N0} Robux شهريًا، يتجدد حتى تلغيه</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>لديك {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>تحتاج إلى {0:N0} Robux إضافية لشراء هذا الخادم الخاص.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>شراء مقابل {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>هل تريد شراء الخادم الخاص "{0}" مقابل {1:N0} Robux؟ يتجدد كل شهر حتى تلغيه.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>تعذر إنشاء الخادم الخاص. {0}</value>
+  </data>
 </root>

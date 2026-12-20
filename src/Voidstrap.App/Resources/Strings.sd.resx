@@ -10624,4 +10624,31 @@ RiShade فعال ڪجي؟</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} ڏينهن اڳ</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>پرائيويٽ سرور ٺاهيو</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>سرور جو نالو</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>توهان هن وقت هن راند لاءِ پرائيويٽ سرور نٿا ٺاهي سگهو.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>هر مهيني {0:N0} Robux، منسوخ ڪرڻ تائين تجديد ٿيندو</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>توهان وٽ {0:N0} Robux آهن</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>هي پرائيويٽ سرور خريد ڪرڻ لاءِ توهان کي وڌيڪ {0:N0} Robux گهرجن.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux ۾ خريد ڪريو</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>ڇا پرائيويٽ سرور "{0}" {1:N0} Robux ۾ خريد ڪجي؟ اهو هر مهيني تجديد ٿيندو جيستائين توهان ان کي منسوخ نه ڪريو.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>پرائيويٽ سرور ٺاهي نه سگهيو. {0}</value>
+  </data>
 </root>

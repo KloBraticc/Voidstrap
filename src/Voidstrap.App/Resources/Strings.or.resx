@@ -10624,4 +10624,31 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} ଦିନ ପୂର୍ବେ</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>ବ୍ୟକ୍ତିଗତ ସର୍ଭର ତିଆରି କରନ୍ତୁ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>ସର୍ଭର ନାମ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>ଆପଣ ବର୍ତ୍ତମାନ ଏହି ଖେଳ ପାଇଁ ବ୍ୟକ୍ତିଗତ ସର୍ଭର ତିଆରି କରିପାରିବେ ନାହିଁ।</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>ମାସିକ {0:N0} Robux, ବାତିଲ ନକରିବା ପର୍ଯ୍ୟନ୍ତ ନବୀକରଣ ହୁଏ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ପାଖରେ {0:N0} Robux ଅଛି</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>ଏହି ବ୍ୟକ୍ତିଗତ ସର୍ଭର କିଣିବା ପାଇଁ ଆପଣଙ୍କୁ ଆଉ {0:N0} Robux ଦରକାର।</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux ରେ କିଣନ୍ତୁ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>ବ୍ୟକ୍ତିଗତ ସର୍ଭର "{0}" {1:N0} Robux ରେ କିଣିବେ? ଆପଣ ବାତିଲ ନକରିବା ପର୍ଯ୍ୟନ୍ତ ଏହା ପ୍ରତି ମାସ ନବୀକରଣ ହେବ।</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>ବ୍ୟକ୍ତିଗତ ସର୍ଭର ତିଆରି କରାଯାଇପାରିଲା ନାହିଁ। {0}</value>
+  </data>
 </root>

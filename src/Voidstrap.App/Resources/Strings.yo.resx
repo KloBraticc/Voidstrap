@@ -10619,4 +10619,31 @@ Apeere:
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>ọjọ́ {0} sẹ́yìn</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Ṣẹ̀dá sáfà ikọkọ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Orúkọ sáfà</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>O kò lè ṣẹ̀dá sáfà ikọkọ fún eré yìí báyìí.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Robux {0:N0} lóṣooṣù, yóò máa tún ara rẹ̀ ṣe títí o fi fagilé e</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>O ní Robux {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>O nílò Robux {0:N0} sí i láti ra sáfà ikọkọ yìí.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Rà fún Robux {0:N0}</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Ṣé o fẹ́ ra sáfà ikọkọ "{0}" fún Robux {1:N0}? Yóò máa tún ara rẹ̀ ṣe lóṣooṣù títí o fi fagilé e.</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>A kò lè ṣẹ̀dá sáfà ikọkọ náà. {0}</value>
+  </data>
 </root>

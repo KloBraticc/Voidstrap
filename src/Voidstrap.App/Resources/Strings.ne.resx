@@ -10624,4 +10624,31 @@ RiShade सक्षम गर्ने?</value>
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} दिन अघि</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>निजी सर्भर बनाउनुहोस्</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>सर्भरको नाम</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>तपाईं अहिले यो खेलका लागि निजी सर्भर बनाउन सक्नुहुन्न।</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>मासिक {0:N0} Robux, रद्द नगरेसम्म नवीकरण हुन्छ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>तपाईंसँग {0:N0} Robux छ</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>यो निजी सर्भर किन्न तपाईंलाई थप {0:N0} Robux चाहिन्छ।</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>{0:N0} Robux मा किन्नुहोस्</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>निजी सर्भर "{0}" {1:N0} Robux मा किन्ने? तपाईंले रद्द नगरेसम्म यो हरेक महिना नवीकरण हुन्छ।</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>निजी सर्भर बनाउन सकिएन। {0}</value>
+  </data>
 </root>

@@ -10624,4 +10624,31 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Stats.Ring.DaysAgo" xml:space="preserve">
     <value>{0} օր առաջ</value>
   </data>
+  <data name="Library.PrivateServers.Create" xml:space="preserve">
+    <value>Ստեղծել մասնավոր սերվեր</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Name" xml:space="preserve">
+    <value>Սերվերի անունը</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotAllowed" xml:space="preserve">
+    <value>Այս պահին չեք կարող մասնավոր սերվեր ստեղծել այս խաղի համար։</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Price" xml:space="preserve">
+    <value>Ամսական {0:N0} Robux, թարմացվում է մինչև չեղարկեք</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Balance" xml:space="preserve">
+    <value>Դուք ունեք {0:N0} Robux</value>
+  </data>
+  <data name="Library.PrivateServers.Create.NotEnough" xml:space="preserve">
+    <value>Այս մասնավոր սերվերը գնելու համար ձեզ անհրաժեշտ է ևս {0:N0} Robux։</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Buy" xml:space="preserve">
+    <value>Գնել {0:N0} Robux գնով</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Confirm" xml:space="preserve">
+    <value>Գնե՞լ «{0}» մասնավոր սերվերը {1:N0} Robux գնով։ Այն թարմացվում է ամեն ամիս, մինչև չեղարկեք։</value>
+  </data>
+  <data name="Library.PrivateServers.Create.Failed" xml:space="preserve">
+    <value>Չհաջողվեց ստեղծել մասնավոր սերվերը։ {0}</value>
+  </data>
 </root>
