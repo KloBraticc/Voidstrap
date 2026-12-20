@@ -120,8 +120,11 @@ namespace Voidstrap.UI.Elements.Crosshair
             return GetLiveWindows(application).Count;
         }
 
+        private static bool _screenDragHidden;
+
         internal static void SetScreenDragHidden(bool hidden)
         {
+            _screenDragHidden = hidden;
             Application? application = Application.Current;
             if (application == null || !application.Dispatcher.CheckAccess())
                 return;
@@ -166,6 +169,7 @@ namespace Voidstrap.UI.Elements.Crosshair
             try
             {
                 InitializeComponent();
+                CrosshairCanvas.Opacity = _screenDragHidden ? 0 : 1;
                 Voidstrap.Integrations.Overlays.LinuxOverlaySurface.ReleaseMainWindowClaim(this);
 
                 Title = "Voidstrap Crosshair";

@@ -76,8 +76,11 @@ namespace Voidstrap.UI.Elements.Overlay
             }
         }
 
+        private static bool _screenDragHidden;
+
         internal static void SetScreenDragHidden(bool hidden)
         {
+            _screenDragHidden = hidden;
             if (Application.Current?.Resources["OverlayWindow"] is OverlayWindow existing && !existing._disposed)
             {
                 existing._root.Opacity = hidden ? 0 : 1;
@@ -146,7 +149,7 @@ namespace Voidstrap.UI.Elements.Overlay
             SnapsToDevicePixels = true;
             UseLayoutRounding = true;
 
-            _root = new Grid();
+            _root = new Grid { Opacity = _screenDragHidden ? 0 : 1 };
 
             _readoutPanel = new StackPanel { Orientation = Orientation.Vertical, Margin = new Thickness(0) };
 
