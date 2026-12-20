@@ -150,8 +150,15 @@ namespace Voidstrap.Integrations.RiShade
             }
         }
 
-        private static bool IsSupported(string relativePath, HashSet<string> unsupported) =>
-            !unsupported.Contains(relativePath.Replace(Path.DirectorySeparatorChar, '/'));
+        private static readonly string[] RuntimeBrokenPacks = { "BFBFX/", "brussell/" };
+
+        private static bool IsSupported(string relativePath, HashSet<string> unsupported)
+        {
+            string normalized = relativePath.Replace(Path.DirectorySeparatorChar, '/');
+            if (RuntimeBrokenPacks.Any(pack => normalized.StartsWith(pack, StringComparison.OrdinalIgnoreCase)))
+                return false;
+            return !unsupported.Contains(normalized);
+        }
 
         // Effects the layer can run. Ones that fail to compile or need compute
         // shaders are left out once the pack has been checked.
