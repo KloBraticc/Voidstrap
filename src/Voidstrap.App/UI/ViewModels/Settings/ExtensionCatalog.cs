@@ -159,6 +159,8 @@ public static class ExtensionCatalog
                 .OrderBy(entry => Array.IndexOf(DisplayOrder, entry.Id))
                 .ToList();
         }
+        if (Voidstrap.Utility.Platform.IsWindows)
+            entries.RemoveAll(entry => entry.Id == "rishade");
         return entries.OrderBy(entry => Array.IndexOf(DisplayOrder, entry.Id) is int index && index >= 0 ? index : int.MaxValue).ToList();
     }
 }
