@@ -100,9 +100,11 @@
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
-          <Border Grid.Column="0" Width="96" Height="96" CornerRadius="14" ClipToBounds="True" Background="{DynamicResource ControlFillColorDefaultBrush}">
+          <ui:Button Grid.Column="0" Width="36" Height="36" Padding="0" Margin="0,0,12,0" VerticalAlignment="Top" Appearance="Transparent" Icon="ArrowLeft24" ToolTip="{resources:Loc Common_Navigation_Back}" AutomationProperties.Name="{resources:Loc Common_Navigation_Back}" Click="DetailBack_Click" />
+          <Border Grid.Column="1" Width="96" Height="96" CornerRadius="14" ClipToBounds="True" Background="{DynamicResource ControlFillColorDefaultBrush}">
             <Grid>
               <ui:SymbolIcon Symbol="PuzzlePiece24" FontSize="38" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.55">
                 <ui:SymbolIcon.Style>
@@ -119,7 +121,7 @@
               <Image x:Name="DetailIcon" Stretch="Uniform" Margin="10" RenderOptions.BitmapScalingMode="Linear" />
             </Grid>
           </Border>
-          <StackPanel Grid.Column="1" Margin="16,4,0,0" VerticalAlignment="Center">
+          <StackPanel Grid.Column="2" Margin="16,4,0,0" VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal">
               <TextBlock x:Name="DetailName" FontSize="24" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
               <ui:Button x:Name="DetailSourceButton" Appearance="Transparent" Icon="Open24" Padding="6" Margin="6,0,0,0" ToolTip="{resources:Loc Ui_Mods_StudioPlugins_OpenStore}" Click="OpenStore_Click" />

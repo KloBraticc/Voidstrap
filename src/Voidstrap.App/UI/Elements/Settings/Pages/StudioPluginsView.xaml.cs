@@ -330,6 +330,8 @@ public partial class StudioPluginsView : UserControl
 
     public string? DetailTitle => _detail?.Name;
 
+    private void DetailBack_Click(object sender, RoutedEventArgs e) => CloseDetail();
+
     public void CloseDetail()
     {
         if (_detail == null)
