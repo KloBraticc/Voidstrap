@@ -322,6 +322,8 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
             Margin = new Thickness(0, 1, 0, 1),
         };
 
+    internal static bool ReadoutEnabled => App.Settings.Prop.ShowServerDetailsUI || App.Settings.Prop.CurrentTimeDisplay;
+
     internal static void ApplyExactReadoutConfiguration(
         Border readoutBorder,
         StackPanel readoutPanel,
@@ -1368,6 +1370,7 @@ internal sealed partial class SessionLiveOverlayCanvasWindow : Window
         NotificationAppearance notif = NotificationStyle.Current;
 
         ApplyExactReadoutConfiguration(_readoutBorder, _readoutPanel, _readoutLocationText, _readoutSeparatorText, _readoutTimeText, 1.0);
+        _readoutWrapper.Visibility = ReadoutEnabled ? Visibility.Visible : Visibility.Collapsed;
         MeasureBox(_readoutWrapper);
         double rGap = layout.SafeReadoutEdgeSpacing;
         double rMinX = rGap;

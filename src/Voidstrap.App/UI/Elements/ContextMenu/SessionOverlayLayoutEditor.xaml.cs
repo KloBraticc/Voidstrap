@@ -577,6 +577,7 @@ public partial class SessionOverlayLayoutEditor : Window
             _stageReadoutTimeText,
             stageScale
         );
+        _stageReadoutWrapper.Visibility = SessionLiveOverlayCanvasWindow.ReadoutEnabled ? Visibility.Visible : Visibility.Collapsed;
         _stageReadoutWrapper.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         double rGap = Math.Max(4, layout.SafeReadoutEdgeSpacing * stageScale);
         double rMinX = rGap;
