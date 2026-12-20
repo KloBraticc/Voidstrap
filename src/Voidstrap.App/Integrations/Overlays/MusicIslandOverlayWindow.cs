@@ -40,7 +40,10 @@ internal sealed partial class MusicIslandOverlayWindow : Window
     {
         _screenDragHidden = hidden;
         if (_active is { _disposed: false } active)
+        {
             active.Opacity = hidden ? 0 : 1;
+            active.ApplyWindowStyle();
+        }
     }
 
     private readonly bool _interactive;
@@ -595,16 +598,16 @@ internal sealed partial class MusicIslandOverlayWindow : Window
 
     private void ApplyWindowStyle()
     {
-
         if (!Voidstrap.Utility.Platform.IsWindows)
         {
             LinuxOverlaySurface.MakeClickThrough(this);
             return;
         }
         nint hwnd = new WindowInteropHelper(this).Handle;
+        if (hwnd == 0)
+            return;
         int style = GetWindowLongW(hwnd, -20) | 0x80 | 0x08000000;
-        if (!_interactive)
-            style |= 0x20;
+        style = !_interactive || _screenDragHidden ? style | 0x20 : style & ~0x20;
         _ = SetWindowLongW(hwnd, -20, style);
     }
 
