@@ -13,15 +13,12 @@
   <FrameworkElement.Resources>
     <ResourceDictionary>
       <SolidColorBrush x:Key="HeroText" Color="#FFFFFFFF" />
-      <SolidColorBrush x:Key="HeroTextSoft" Color="#CCFFFFFF" />
-      <SolidColorBrush x:Key="HeroTextMuted" Color="#99FFFFFF" />
-      <SolidColorBrush x:Key="GlassFill" Color="#59000000" />
-      <SolidColorBrush x:Key="GlassStroke" Color="#2EFFFFFF" />
+      <SolidColorBrush x:Key="HeroTextSoft" Color="#D9FFFFFF" />
 
       <Style x:Key="Card" TargetType="Border">
         <Setter Property="Margin" Value="0,0,0,14" />
         <Setter Property="Padding" Value="22,20" />
-        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="CornerRadius" Value="12" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
         <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
@@ -41,22 +38,33 @@
         <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
       </Style>
 
-      <Style x:Key="GlassChip" TargetType="Border">
+      <Style x:Key="HeroCard" TargetType="{x:Type ui:Card}" BasedOn="{StaticResource {x:Type ui:Card}}">
         <Setter Property="Margin" Value="0,0,10,8" />
-        <Setter Property="Padding" Value="12,8,14,8" />
-        <Setter Property="CornerRadius" Value="12" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="BorderBrush" Value="{StaticResource GlassStroke}" />
-        <Setter Property="Background" Value="{StaticResource GlassFill}" />
+        <Setter Property="Padding" Value="14,10,16,10" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+      </Style>
+
+      <Style x:Key="ChipLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      </Style>
+
+      <Style x:Key="ChipValue" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
       </Style>
 
       <Style x:Key="SegmentTray" TargetType="Border">
         <Setter Property="Padding" Value="3" />
-        <Setter Property="CornerRadius" Value="9" />
+        <Setter Property="CornerRadius" Value="8" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="VerticalAlignment" Value="Top" />
-        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
-        <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
       </Style>
 
       <Style x:Key="Segment" TargetType="RadioButton">
@@ -69,7 +77,7 @@
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="RadioButton">
-              <Border x:Name="Chip" CornerRadius="6" Padding="{TemplateBinding Padding}" Background="Transparent">
+              <Border x:Name="Chip" CornerRadius="5" Padding="{TemplateBinding Padding}" Background="Transparent">
                 <TextBlock x:Name="Label" Text="{TemplateBinding Content}" FontSize="{TemplateBinding FontSize}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" />
               </Border>
               <ControlTemplate.Triggers>
@@ -78,36 +86,8 @@
                   <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
                 </Trigger>
                 <Trigger Property="IsChecked" Value="True">
-                  <Setter TargetName="Chip" Property="Background" Value="{DynamicResource SystemAccentColorPrimaryBrush}" />
+                  <Setter TargetName="Chip" Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
                   <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
-                </Trigger>
-              </ControlTemplate.Triggers>
-            </ControlTemplate>
-          </Setter.Value>
-        </Setter>
-      </Style>
-
-      <Style x:Key="NavButton" TargetType="Button">
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Focusable" Value="False" />
-        <Setter Property="Width" Value="32" />
-        <Setter Property="Height" Value="32" />
-        <Setter Property="Margin" Value="0,0,4,0" />
-        <Setter Property="VerticalAlignment" Value="Top" />
-        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
-        <Setter Property="Template">
-          <Setter.Value>
-            <ControlTemplate TargetType="Button">
-              <Border x:Name="Face" CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-              </Border>
-              <ControlTemplate.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                  <Setter TargetName="Face" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
-                  <Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource SystemAccentColorPrimaryBrush}" />
-                </Trigger>
-                <Trigger Property="IsEnabled" Value="False">
-                  <Setter TargetName="Face" Property="Opacity" Value="0.35" />
                 </Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
@@ -117,8 +97,8 @@
 
       <Style x:Key="TileCard" TargetType="Border">
         <Setter Property="Margin" Value="0,0,12,12" />
-        <Setter Property="Padding" Value="16,15" />
-        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="14,18,14,16" />
+        <Setter Property="CornerRadius" Value="12" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
         <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
@@ -129,7 +109,7 @@
         </Setter>
         <Style.Triggers>
           <Trigger Property="IsMouseOver" Value="True">
-            <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColorPrimaryBrush}" />
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorSecondaryBrush}" />
             <Trigger.EnterActions>
               <BeginStoryboard>
                 <Storyboard>
@@ -157,28 +137,39 @@
       </Style>
 
       <DataTemplate x:Key="TileTemplate" DataType="{x:Type models:StatsTile}">
-        <Border Style="{StaticResource TileCard}">
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Grid Width="42" Height="42" Margin="0,0,14,0" VerticalAlignment="Center">
-              <Border CornerRadius="12" Opacity="0.18" Background="{DynamicResource SystemAccentColorPrimaryBrush}" />
-              <ui:SymbolIcon Symbol="{Binding Symbol}" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+        <Border Style="{StaticResource TileCard}" ToolTip="{Binding Caption}" ToolTipService.InitialShowDelay="300">
+          <StackPanel>
+            <Grid Width="104" Height="104" HorizontalAlignment="Center">
+              <ui:ProgressRing Width="104" Height="104" Maximum="100" Value="{Binding Percent, Mode=OneWay}">
+                <ui:ProgressRing.Triggers>
+                  <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                    <BeginStoryboard>
+                      <Storyboard>
+                        <DoubleAnimation Storyboard.TargetProperty="Value" From="0" Duration="0:0:0.9">
+                          <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut" />
+                          </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                      </Storyboard>
+                    </BeginStoryboard>
+                  </EventTrigger>
+                </ui:ProgressRing.Triggers>
+              </ui:ProgressRing>
+              <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ui:SymbolIcon Symbol="{Binding Symbol}" FontSize="16" HorizontalAlignment="Center" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                <TextBlock Text="{Binding Value}" Margin="0,2,0,0" MaxWidth="74" FontSize="18" FontWeight="SemiBold" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+              </StackPanel>
             </Grid>
-            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-              <TextBlock Text="{Binding Value}" FontSize="24" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-              <TextBlock Text="{Binding Label}" Margin="0,1,0,0" FontSize="12.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            </StackPanel>
-          </Grid>
+            <TextBlock Text="{Binding Label}" Margin="0,12,0,0" FontSize="13.5" FontWeight="SemiBold" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <TextBlock Text="{Binding Caption}" Margin="0,3,0,0" FontSize="12" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+          </StackPanel>
         </Border>
       </DataTemplate>
 
       <Style x:Key="GameRowBorder" TargetType="Border">
         <Setter Property="Padding" Value="12,10" />
         <Setter Property="Margin" Value="0,0,0,6" />
-        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="CornerRadius" Value="8" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Background" Value="Transparent" />
@@ -200,28 +191,17 @@
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <Grid Width="24" Height="24" HorizontalAlignment="Left" VerticalAlignment="Center">
-              <Border x:Name="RankBadge" CornerRadius="12" Background="{DynamicResource ControlFillColorSecondaryBrush}" />
+              <Ellipse x:Name="RankBadge" Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
               <TextBlock x:Name="RankText" Text="{Binding Rank}" FontSize="11.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
             </Grid>
-            <Grid Grid.Column="1" Width="48" Height="48" Margin="0,0,14,0" VerticalAlignment="Center">
-              <Border CornerRadius="11" Background="{DynamicResource ControlFillColorSecondaryBrush}" />
+            <Grid Grid.Column="1" Width="48" Height="48" Margin="0,0,14,0" VerticalAlignment="Center" ClipToBounds="True" util:RoundedClip.Radius="8">
+              <Border Background="{DynamicResource ControlFillColorSecondaryBrush}" />
               <ui:SymbolIcon Symbol="Games24" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-              <Border CornerRadius="11" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.BrushDecodeWidth="150" util:DynamicRenderSystem.BrushImageSource="{Binding IconUrl}">
-                <Border.Background>
-                  <ImageBrush Stretch="UniformToFill" />
-                </Border.Background>
-              </Border>
+              <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" />
             </Grid>
             <StackPanel Grid.Column="2" VerticalAlignment="Center">
               <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-              <Grid Height="6" Margin="0,7,0,6">
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="{Binding FillWidth}" />
-                  <ColumnDefinition Width="{Binding RestWidth}" />
-                </Grid.ColumnDefinitions>
-                <Border Grid.ColumnSpan="2" CornerRadius="3" Background="{DynamicResource ControlFillColorSecondaryBrush}" />
-                <Border CornerRadius="3" Background="{DynamicResource SystemAccentColorPrimaryBrush}" />
-              </Grid>
+              <ProgressBar Height="6" Margin="0,8,0,7" Maximum="100" Value="{Binding Fill, Mode=OneWay}" />
               <TextBlock Text="{Binding MetaText}" FontSize="11.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
             </StackPanel>
             <StackPanel Grid.Column="3" Margin="18,0,2,0" MinWidth="72" VerticalAlignment="Center">
@@ -232,7 +212,7 @@
         </Border>
         <DataTemplate.Triggers>
           <DataTrigger Binding="{Binding IsTop}" Value="True">
-            <Setter TargetName="RankBadge" Property="Background" Value="{DynamicResource SystemAccentColorPrimaryBrush}" />
+            <Setter TargetName="RankBadge" Property="Fill" Value="{DynamicResource AccentFillColorDefaultBrush}" />
             <Setter TargetName="RankText" Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
           </DataTrigger>
         </DataTemplate.Triggers>
@@ -241,35 +221,35 @@
   </FrameworkElement.Resources>
 
   <ScrollViewer x:Name="PageScroll" Margin="0,0,0,14" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
-    <StackPanel x:Name="PageRoot" Margin="0,0,6,0">
+    <StackPanel x:Name="PageRoot" Margin="0,0,18,0">
 
       <Grid x:Name="HeroCard" MinHeight="300" Margin="0,0,0,14">
-        <Border CornerRadius="16" Background="#FF17171C" />
-        <Border x:Name="HeroArt" CornerRadius="16" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.BrushDecodeWidth="1280">
+        <Border CornerRadius="12" Background="#FF17171C" />
+        <Border x:Name="HeroArt" CornerRadius="12" RenderOptions.BitmapScalingMode="HighQuality" util:DynamicRenderSystem.BrushDecodeWidth="1280">
           <Border.Background>
             <ImageBrush Stretch="UniformToFill" AlignmentY="Center" />
           </Border.Background>
         </Border>
-        <Border CornerRadius="16">
+        <Border CornerRadius="12">
           <Border.Background>
             <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-              <GradientStop Offset="0" Color="#F00C0C10" />
-              <GradientStop Offset="0.42" Color="#B30C0C10" />
-              <GradientStop Offset="1" Color="#140C0C10" />
+              <GradientStop Offset="0" Color="#E60C0C10" />
+              <GradientStop Offset="0.45" Color="#990C0C10" />
+              <GradientStop Offset="1" Color="#1A0C0C10" />
             </LinearGradientBrush>
           </Border.Background>
         </Border>
-        <Border CornerRadius="16">
+        <Border CornerRadius="12">
           <Border.Background>
             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-              <GradientStop Offset="0.35" Color="#000C0C10" />
-              <GradientStop Offset="1" Color="#D90C0C10" />
+              <GradientStop Offset="0.3" Color="#000C0C10" />
+              <GradientStop Offset="1" Color="#CC0C0C10" />
             </LinearGradientBrush>
           </Border.Background>
         </Border>
-        <Border CornerRadius="16" BorderThickness="1" BorderBrush="#24FFFFFF" />
+        <Border CornerRadius="12" BorderThickness="1" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" />
 
-        <Grid Margin="28,24,24,24">
+        <Grid Margin="24,22,22,22">
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -280,87 +260,72 @@
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
 
-          <Border Style="{StaticResource GlassChip}" Margin="0" Padding="4,4,14,4" CornerRadius="18" HorizontalAlignment="Left" VerticalAlignment="Top">
+          <ui:Card Style="{StaticResource HeroCard}" Margin="0" Padding="6,6,16,6" VerticalAlignment="Top">
             <StackPanel Orientation="Horizontal">
-              <Grid Width="28" Height="28" Margin="0,0,9,0">
-                <Border CornerRadius="14" Background="#33FFFFFF" />
-                <ui:SymbolIcon Symbol="Person24" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource HeroTextSoft}" />
-                <Border x:Name="AvatarImage" CornerRadius="14" util:DynamicRenderSystem.BrushDecodeWidth="96">
-                  <Border.Background>
-                    <ImageBrush Stretch="UniformToFill" />
-                  </Border.Background>
-                </Border>
+              <Grid Width="28" Height="28" Margin="0,0,10,0" ClipToBounds="True" util:RoundedClip.Radius="14">
+                <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
+                <ui:SymbolIcon Symbol="Person24" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <Image x:Name="AvatarImage" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
               </Grid>
-              <TextBlock x:Name="AccountText" FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="260" Foreground="{StaticResource HeroText}" />
+              <TextBlock x:Name="AccountText" MaxWidth="260" FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
             </StackPanel>
-          </Border>
+          </ui:Card>
 
           <StackPanel Grid.Row="2" Margin="0,24,0,-8" VerticalAlignment="Bottom">
             <TextBlock Text="{resources:Loc Stats_TotalPlaytime}" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource HeroTextSoft}" />
-            <TextBlock x:Name="TotalText" Margin="0,0,0,0" FontSize="56" FontWeight="Bold" TextTrimming="CharacterEllipsis" Foreground="{StaticResource HeroText}" />
+            <TextBlock x:Name="TotalText" FontSize="54" FontWeight="Bold" TextTrimming="CharacterEllipsis" Foreground="{StaticResource HeroText}" />
             <TextBlock x:Name="TotalSessionsText" Margin="0,-4,0,14" FontSize="14" TextTrimming="CharacterEllipsis" Foreground="{StaticResource HeroTextSoft}" />
             <WrapPanel>
-              <Border x:Name="PeakHourChip" Style="{StaticResource GlassChip}">
+              <ui:Card x:Name="PeakHourChip" Style="{StaticResource HeroCard}">
                 <StackPanel Orientation="Horizontal">
-                  <ui:SymbolIcon Symbol="Clock24" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{StaticResource HeroText}" />
+                  <ui:SymbolIcon Symbol="Clock24" FontSize="20" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                   <StackPanel>
-                    <TextBlock Text="{resources:Loc Stats_PeakHour}" FontSize="11" Foreground="{StaticResource HeroTextMuted}" />
-                    <TextBlock x:Name="PeakHourText" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource HeroText}" />
+                    <TextBlock Text="{resources:Loc Stats_PeakHour}" Style="{StaticResource ChipLabel}" />
+                    <TextBlock x:Name="PeakHourText" Style="{StaticResource ChipValue}" />
                   </StackPanel>
                 </StackPanel>
-              </Border>
-              <Border x:Name="FavoriteDayChip" Style="{StaticResource GlassChip}">
+              </ui:Card>
+              <ui:Card x:Name="FavoriteDayChip" Style="{StaticResource HeroCard}">
                 <StackPanel Orientation="Horizontal">
-                  <ui:SymbolIcon Symbol="CalendarStar24" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{StaticResource HeroText}" />
+                  <ui:SymbolIcon Symbol="CalendarStar24" FontSize="20" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                   <StackPanel>
-                    <TextBlock Text="{resources:Loc Stats_FavoriteDay}" FontSize="11" Foreground="{StaticResource HeroTextMuted}" />
-                    <TextBlock x:Name="FavoriteDayText" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource HeroText}" />
+                    <TextBlock Text="{resources:Loc Stats_FavoriteDay}" Style="{StaticResource ChipLabel}" />
+                    <TextBlock x:Name="FavoriteDayText" Style="{StaticResource ChipValue}" />
                   </StackPanel>
                 </StackPanel>
-              </Border>
-              <Border x:Name="MostActiveChip" Style="{StaticResource GlassChip}">
+              </ui:Card>
+              <ui:Card x:Name="MostActiveChip" Style="{StaticResource HeroCard}">
                 <StackPanel Orientation="Horizontal">
-                  <ui:SymbolIcon Symbol="Trophy24" FontSize="18" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{StaticResource HeroText}" />
+                  <ui:SymbolIcon Symbol="Trophy24" FontSize="20" Margin="0,0,12,0" VerticalAlignment="Center" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                   <StackPanel>
-                    <TextBlock Text="{resources:Loc Stats_MostActiveDay}" FontSize="11" Foreground="{StaticResource HeroTextMuted}" />
-                    <TextBlock x:Name="MostActiveText" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource HeroText}" />
+                    <TextBlock Text="{resources:Loc Stats_MostActiveDay}" Style="{StaticResource ChipLabel}" />
+                    <TextBlock x:Name="MostActiveText" Style="{StaticResource ChipValue}" />
                   </StackPanel>
                 </StackPanel>
-              </Border>
+              </ui:Card>
             </WrapPanel>
           </StackPanel>
 
-          <Border x:Name="Spotlight" Grid.Row="2" Grid.Column="1" Width="300" Margin="20,0,0,0" Padding="14" VerticalAlignment="Bottom" CornerRadius="14" BorderThickness="1" BorderBrush="{StaticResource GlassStroke}" Background="#73000000">
+          <ui:Card x:Name="Spotlight" Grid.Row="2" Grid.Column="1" Style="{StaticResource HeroCard}" Width="300" Margin="20,0,0,0" Padding="14" VerticalAlignment="Bottom">
             <Grid>
               <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
               </Grid.ColumnDefinitions>
-              <Grid Width="64" Height="64" Margin="0,0,14,0" VerticalAlignment="Top">
-                <Border CornerRadius="12" Background="#33FFFFFF" />
-                <ui:SymbolIcon Symbol="Games24" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource HeroTextSoft}" />
-                <Border x:Name="SpotlightIcon" CornerRadius="12" util:DynamicRenderSystem.BrushDecodeWidth="150">
-                  <Border.Background>
-                    <ImageBrush Stretch="UniformToFill" />
-                  </Border.Background>
-                </Border>
+              <Grid Width="64" Height="64" Margin="0,0,14,0" VerticalAlignment="Top" ClipToBounds="True" util:RoundedClip.Radius="8">
+                <Border Background="{DynamicResource ControlFillColorSecondaryBrush}" />
+                <ui:SymbolIcon Symbol="Games24" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <Image x:Name="SpotlightIcon" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
               </Grid>
               <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                <TextBlock Text="{resources:Loc Stats_MostPlayed}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource HeroTextMuted}" />
-                <TextBlock x:Name="SpotlightName" Margin="0,1,0,0" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{StaticResource HeroText}" />
-                <TextBlock x:Name="SpotlightMeta" Margin="0,1,0,8" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{StaticResource HeroTextSoft}" />
-                <Grid Height="4">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition x:Name="SpotlightFill" Width="0*" />
-                    <ColumnDefinition x:Name="SpotlightRest" Width="1*" />
-                  </Grid.ColumnDefinitions>
-                  <Border Grid.ColumnSpan="2" CornerRadius="2" Background="#33FFFFFF" />
-                  <Border CornerRadius="2" Background="{DynamicResource SystemAccentColorSecondaryBrush}" />
-                </Grid>
-                <TextBlock x:Name="SpotlightShare" Margin="0,6,0,0" FontSize="11" TextTrimming="CharacterEllipsis" Foreground="{StaticResource HeroTextMuted}" />
+                <TextBlock Text="{resources:Loc Stats_MostPlayed}" Style="{StaticResource ChipLabel}" FontWeight="SemiBold" />
+                <TextBlock x:Name="SpotlightName" Margin="0,1,0,0" FontSize="15" Style="{StaticResource ChipValue}" />
+                <TextBlock x:Name="SpotlightMeta" Margin="0,1,0,8" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <ProgressBar x:Name="SpotlightBar" Height="4" Maximum="100" />
+                <TextBlock x:Name="SpotlightShare" Margin="0,6,0,0" FontSize="11.5" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
               </StackPanel>
             </Grid>
-          </Border>
+          </ui:Card>
         </Grid>
       </Grid>
 
@@ -378,13 +343,9 @@
         <StackPanel>
           <DockPanel Margin="0,0,0,18" LastChildFill="True">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
-              <Button x:Name="EarlierButton" Style="{StaticResource NavButton}" ToolTip="{resources:Loc Stats_Earlier}" Click="Earlier_Click">
-                <ui:SymbolIcon Symbol="ChevronLeft20" FontSize="15" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-              </Button>
-              <Button x:Name="LaterButton" Style="{StaticResource NavButton}" Margin="0,0,12,0" ToolTip="{resources:Loc Stats_Later}" Click="Later_Click">
-                <ui:SymbolIcon Symbol="ChevronRight20" FontSize="15" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-              </Button>
-              <Border Style="{StaticResource SegmentTray}">
+              <ui:Button x:Name="EarlierButton" Appearance="Secondary" Icon="ChevronLeft24" Padding="9,7" Margin="0,0,6,0" VerticalAlignment="Center" ToolTip="{resources:Loc Stats_Earlier}" Click="Earlier_Click" />
+              <ui:Button x:Name="LaterButton" Appearance="Secondary" Icon="ChevronRight24" Padding="9,7" Margin="0,0,12,0" VerticalAlignment="Center" ToolTip="{resources:Loc Stats_Later}" Click="Later_Click" />
+              <Border Style="{StaticResource SegmentTray}" VerticalAlignment="Center">
                 <StackPanel Orientation="Horizontal">
                   <RadioButton x:Name="TwoWeeksButton" Style="{StaticResource Segment}" GroupName="StatsRange" Content="{resources:Loc Stats_Range_TwoWeeks}" Tag="14" Click="Range_Click" />
                   <RadioButton x:Name="MonthButton" Style="{StaticResource Segment}" GroupName="StatsRange" Content="{resources:Loc Stats_Range_Month}" Tag="30" Click="Range_Click" />

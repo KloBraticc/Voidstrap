@@ -10603,4 +10603,25 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>કુલ રમવાના સમયનો {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>છેલ્લા 30 દિવસમાં {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>સૌથી લાંબા સત્રનો {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>ટોચની ગેમમાં રમવાના સમયનો {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>શ્રેષ્ઠ સિલસિલાનો {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>રમેલા દિવસોનો {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>પહેલા સત્ર પછીના દિવસોનો {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} દિવસ પહેલાં</value>
+  </data>
 </root>

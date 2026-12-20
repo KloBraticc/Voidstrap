@@ -10,11 +10,13 @@ namespace Voidstrap.UI.Elements.Settings.Pages
     {
         private const double WideLayoutWidth = 860;
 
-        private const double MediumLayoutWidth = 520;
+        private const double MediumLayoutWidth = 340;
 
         private const double SpotlightLayoutWidth = 720;
 
         private const int ArtworkCandidates = 3;
+
+        private const int RecentDays = 30;
 
         private readonly SavedAccount _account;
 
@@ -230,19 +232,44 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             if (_stats == null)
                 return;
             PlayStatistics stats = _stats;
+            DateTime today = DateTime.Today;
+            int sessions = stats.Sessions.Count;
+            int recent = stats.Sessions.Count(session => session.Start.Date > today.AddDays(-RecentDays));
+            double topShare = stats.Games.Count == 0 ? 0 : Ratio(stats.Games[0].Time.TotalMinutes, stats.Total.TotalMinutes);
+            int daysSinceStart = stats.FirstDay is DateTime first ? (today - first.Date).Days + 1 : 0;
             DateTime lastPlayed = stats.Games.Count == 0 ? DateTime.MinValue : stats.Games.Max(game => game.LastPlayed);
+            int daysAgo = lastPlayed == DateTime.MinValue ? -1 : Math.Max(0, (today - lastPlayed.Date).Days);
+
+            double sessionsRatio = Ratio(recent, sessions);
+            double averageRatio = Ratio(stats.Average.TotalMinutes, stats.Longest.TotalMinutes);
+            double longestRatio = Ratio(stats.Longest.TotalMinutes, stats.Total.TotalMinutes);
+            double streakRatio = Ratio(stats.CurrentStreak, stats.BestStreak);
+            double bestRatio = Ratio(stats.BestStreak, stats.DaysPlayed);
+            double daysRatio = Ratio(stats.DaysPlayed, daysSinceStart);
+            double recencyRatio = daysAgo < 0 ? 0 : Math.Clamp(1 - (double)daysAgo / RecentDays, 0, 1);
+
             TileList.ItemsSource = new List<StatsTile>
             {
-                new(SymbolRegular.Play24, Strings.Stats_Sessions, Number(stats.Sessions.Count)),
-                new(SymbolRegular.Timer24, Strings.Stats_AvgSession, Duration(stats.Average)),
-                new(SymbolRegular.Trophy24, Strings.Stats_LongestSession, Duration(stats.Longest)),
-                new(SymbolRegular.Games24, Strings.Stats_Games, Number(stats.Games.Count)),
-                new(SymbolRegular.Fire24, Strings.Stats_DayStreak, string.Format(Strings.Stats_Days, stats.CurrentStreak)),
-                new(SymbolRegular.Star24, Strings.Stats_BestStreak, string.Format(Strings.Stats_Days, stats.BestStreak)),
-                new(SymbolRegular.CalendarLtr24, Strings.Stats_DaysPlayed, Number(stats.DaysPlayed)),
-                new(SymbolRegular.History24, Strings.Stats_LastPlayed, lastPlayed == DateTime.MinValue ? Duration(TimeSpan.Zero) : ShortDate(lastPlayed)),
+                new(SymbolRegular.Play24, Strings.Stats_Sessions, Number(sessions), sessionsRatio * 100, string.Format(Strings.Stats_Ring_Last30Days, Number(recent))),
+                new(SymbolRegular.Timer24, Strings.Stats_AvgSession, Duration(stats.Average), averageRatio * 100, string.Format(Strings.Stats_Ring_OfLongest, Percent(averageRatio))),
+                new(SymbolRegular.Trophy24, Strings.Stats_LongestSession, Duration(stats.Longest), longestRatio * 100, string.Format(Strings.Stats_ShareOfPlaytime, Percent(longestRatio))),
+                new(SymbolRegular.Games24, Strings.Stats_Games, Number(stats.Games.Count), topShare * 100, string.Format(Strings.Stats_Ring_TopGame, Percent(topShare))),
+                new(SymbolRegular.Fire24, Strings.Stats_DayStreak, string.Format(Strings.Stats_Days, stats.CurrentStreak), streakRatio * 100, string.Format(Strings.Stats_Ring_OfBest, Percent(streakRatio))),
+                new(SymbolRegular.Star24, Strings.Stats_BestStreak, string.Format(Strings.Stats_Days, stats.BestStreak), bestRatio * 100, string.Format(Strings.Stats_Ring_OfDaysPlayed, Percent(bestRatio))),
+                new(SymbolRegular.CalendarLtr24, Strings.Stats_DaysPlayed, Number(stats.DaysPlayed), daysRatio * 100, string.Format(Strings.Stats_Ring_OfDaysSinceStart, Percent(daysRatio))),
+                new(SymbolRegular.History24, Strings.Stats_LastPlayed, daysAgo < 0 ? Duration(TimeSpan.Zero) : ShortDate(lastPlayed), recencyRatio * 100, DaysAgoText(daysAgo)),
             };
         }
+
+        private static double Ratio(double part, double whole) => whole <= 0 ? 0 : Math.Clamp(part / whole, 0, 1);
+
+        private static string DaysAgoText(int days) => days switch
+        {
+            < 0 => string.Empty,
+            0 => Strings.Library_Today,
+            1 => Strings.Library_Yesterday,
+            _ => string.Format(Strings.Stats_Ring_DaysAgo, days),
+        };
 
         private void DrawSpotlight()
         {
@@ -252,13 +279,12 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             if (_stats.Games.Count == 0)
                 return;
             PlayStatistics.GameTotal top = _stats.Games[0];
-            double share = _stats.Total.TotalMinutes <= 0 ? 0 : Math.Clamp(top.Time.TotalMinutes / _stats.Total.TotalMinutes, 0, 1);
+            double share = Ratio(top.Time.TotalMinutes, _stats.Total.TotalMinutes);
             SpotlightName.Text = GameName(top);
             SpotlightMeta.Text = Duration(top.Time) + " · " + JoinsText(top.Joins);
             SpotlightShare.Text = string.Format(Strings.Stats_ShareOfPlaytime, Percent(share));
-            SpotlightFill.Width = new GridLength(share, GridUnitType.Star);
-            SpotlightRest.Width = new GridLength(1 - share, GridUnitType.Star);
-            DynamicRenderSystem.SetBrushImageSource(SpotlightIcon, _iconUrls.TryGetValue(top.UniverseId, out string? icon) ? icon : null);
+            SpotlightBar.Value = share * 100;
+            DynamicRenderSystem.SetLazyImageSource(SpotlightIcon, _iconUrls.TryGetValue(top.UniverseId, out string? icon) ? icon : null);
         }
 
         private void DrawDaily()
@@ -395,11 +421,10 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                     IsTop = i == 0,
                     Name = name,
                     TimeText = Duration(game.Time),
-                    ShareText = Percent(Math.Clamp(game.Time.TotalMinutes / totalMinutes, 0, 1)),
+                    ShareText = Percent(Ratio(game.Time.TotalMinutes, totalMinutes)),
                     MetaText = JoinsText(game.Joins) + " · " + lastPlayed + " · " + average,
                     Details = name + "\n" + Duration(game.Time) + " · " + JoinsText(game.Joins) + "\n" + lastPlayed + "\n" + average,
-                    FillWidth = new GridLength(fill, GridUnitType.Star),
-                    RestWidth = new GridLength(1 - fill, GridUnitType.Star),
+                    Fill = fill * 100,
                     IconUrl = _iconUrls.TryGetValue(game.UniverseId, out string? icon) ? icon : null,
                 });
             }
@@ -437,7 +462,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                     row.IconUrl = url;
             }
             if (_stats is { Games.Count: > 0 } stats && _iconUrls.TryGetValue(stats.Games[0].UniverseId, out string? top))
-                DynamicRenderSystem.SetBrushImageSource(SpotlightIcon, top);
+                DynamicRenderSystem.SetLazyImageSource(SpotlightIcon, top);
         }
 
         private void LoadArtwork()
@@ -507,7 +532,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
                 return;
             }
             if (IsCurrent(generation) && avatars.TryGetValue(_account.UserId, out string? url))
-                DynamicRenderSystem.SetBrushImageSource(AvatarImage, url);
+                DynamicRenderSystem.SetLazyImageSource(AvatarImage, url);
         }
 
         private void Range_Click(object sender, RoutedEventArgs e)

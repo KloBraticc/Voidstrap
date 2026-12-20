@@ -10604,4 +10604,25 @@ RiShade фаъол карда шавад?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} аз вақти умумии бозӣ</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} дар 30 рӯзи охир</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} аз сеанси дарозтарин</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} аз вақти бозӣ дар бозии асосӣ</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} аз беҳтарин силсила</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} аз рӯзҳои бозӣ</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} аз рӯзҳо пас аз сеанси аввал</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} рӯз пеш</value>
+  </data>
 </root>

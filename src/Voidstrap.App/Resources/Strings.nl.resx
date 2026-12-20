@@ -10909,4 +10909,25 @@ RiShade inschakelen?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} van je speeltijd</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} in de afgelopen 30 dagen</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} van je langste sessie</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} van je speeltijd in je meest gespeelde game</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} van je beste reeks</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} van de dagen dat je speelde</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} van de dagen sinds je eerste sessie</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} dagen geleden</value>
+  </data>
 </root>

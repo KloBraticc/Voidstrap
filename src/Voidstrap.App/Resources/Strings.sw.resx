@@ -10598,4 +10598,25 @@ Washa RiShade?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} ya jumla ya muda wa kucheza</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} katika siku 30 zilizopita</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} ya kipindi kirefu zaidi</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} ya muda wa kucheza katika mchezo mkuu</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} ya mfululizo bora</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} ya siku za kucheza</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} ya siku tangu kipindi cha kwanza</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>siku {0} zilizopita</value>
+  </data>
 </root>

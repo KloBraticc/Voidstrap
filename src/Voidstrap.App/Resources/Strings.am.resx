@@ -10602,4 +10602,25 @@ RiShade ይንቃ?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>ከጠቅላላ የጨዋታ ጊዜ {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>ባለፉት 30 ቀናት {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>ከረጅሙ ክፍለ ጊዜ {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>በዋናው ጨዋታ ውስጥ የጨዋታ ጊዜ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>ከምርጡ ተከታታይ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>ከተጫወቱባቸው ቀናት {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>ከመጀመሪያው ክፍለ ጊዜ ጀምሮ ካሉ ቀናት {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>ከ{0} ቀናት በፊት</value>
+  </data>
 </root>

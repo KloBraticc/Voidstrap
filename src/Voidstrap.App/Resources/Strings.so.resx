@@ -10599,4 +10599,25 @@ Ma la shidaa RiShade?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} wadarta waqtiga ciyaarta</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} 30kii maalmood ee la soo dhaafay</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} fadhiga ugu dheer</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} waqtiga ciyaarta ee ciyaarta ugu sarreysa</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} taxanaha ugu fiican</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} maalmaha la ciyaaray</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} maalmaha tan iyo fadhiga koowaad</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} maalmood ka hor</value>
+  </data>
 </root>

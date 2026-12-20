@@ -10603,4 +10603,25 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} ຂອງເວລາຫຼິ້ນທັງໝົດ</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} ໃນ 30 ມື້ທີ່ຜ່ານມາ</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} ຂອງເຊສຊັນທີ່ຍາວທີ່ສຸດ</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} ຂອງເວລາຫຼິ້ນໃນເກມອັນດັບໜຶ່ງ</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} ຂອງສະຖິຕິຕໍ່ເນື່ອງດີທີ່ສຸດ</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} ຂອງມື້ທີ່ຫຼິ້ນ</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} ຂອງມື້ນັບແຕ່ເຊສຊັນທຳອິດ</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} ມື້ກ່ອນ</value>
+  </data>
 </root>

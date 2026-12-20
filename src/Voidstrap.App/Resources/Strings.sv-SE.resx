@@ -10907,4 +10907,25 @@ Aktivera RiShade?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} av din speltid</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} de senaste 30 dagarna</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} av din längsta session</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} av speltiden i ditt mest spelade spel</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} av din bästa svit</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} av dagarna du spelade</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} av dagarna sedan din första session</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>för {0} dagar sedan</value>
+  </data>
 </root>

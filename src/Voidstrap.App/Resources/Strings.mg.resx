@@ -10597,4 +10597,25 @@ Alefa ve ny RiShade?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} amin'ny fotoana filalaovana rehetra</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} tao anatin'ny 30 andro farany</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} amin'ny fotoana lava indrindra</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} amin'ny fotoana filalaovana amin'ny lalao voalohany</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} amin'ny andiany tsara indrindra</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} amin'ny andro nilalaovana</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} amin'ny andro hatramin'ny fotoana voalohany</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} andro lasa izay</value>
+  </data>
 </root>

@@ -10908,4 +10908,25 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>占总游戏时间的 {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>最近 30 天 {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>最长会话的 {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>最常玩的游戏占游戏时间的 {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>最佳连续纪录的 {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>游玩天数的 {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>自首次会话以来天数的 {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} 天前</value>
+  </data>
 </root>

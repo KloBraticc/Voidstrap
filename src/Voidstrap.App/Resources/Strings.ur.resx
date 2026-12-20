@@ -10602,4 +10602,25 @@ RiShade فعال کریں؟</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>کل کھیل کے وقت کا {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>پچھلے 30 دنوں میں {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>سب سے طویل سیشن کا {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>اہم گیم میں کھیل کے وقت کا {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>بہترین سلسلے کا {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>کھیلے گئے دنوں کا {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>پہلے سیشن کے بعد کے دنوں کا {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} دن پہلے</value>
+  </data>
 </root>

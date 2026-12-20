@@ -10603,4 +10603,25 @@ RiShade සබල කරන්නද?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>මුළු සෙල්ලම් කාලයෙන් {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>පසුගිය දින 30 තුළ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>දිගම සැසියෙන් {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>ඉහළම සෙල්ලමේ සෙල්ලම් කාලයෙන් {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>හොඳම අඛණ්ඩ වාර්තාවෙන් {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>සෙල්ලම් කළ දිනවලින් {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>පළමු සැසියේ සිට දිනවලින් {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>දින {0}කට පෙර</value>
+  </data>
 </root>

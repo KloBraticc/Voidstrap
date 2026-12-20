@@ -10598,4 +10598,25 @@ Bulela RiShade?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} ya kakaretso ea nako ea ho bapala</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} matsatsing a 30 a fetileng</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} ya nako e telele ka ho fetisisa</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} ya nako ya ho bapala papading e ka sehloohong</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} ya letoto le letle ka ho fetisisa</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} ya matsatsi a ho bapala</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} ya matsatsi ho tloha nakong ya pele</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>matsatsi a {0} a fetileng</value>
+  </data>
 </root>

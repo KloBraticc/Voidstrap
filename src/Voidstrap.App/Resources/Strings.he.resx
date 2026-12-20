@@ -10597,4 +10597,25 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} מזמן המשחק הכולל</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} ב-30 הימים האחרונים</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} מהמפגש הארוך ביותר</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} מזמן המשחק במשחק המוביל</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} מהרצף הטוב ביותר</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} מימי המשחק</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} מהימים מאז המפגש הראשון</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>לפני {0} ימים</value>
+  </data>
 </root>

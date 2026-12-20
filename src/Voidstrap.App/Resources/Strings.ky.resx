@@ -10605,4 +10605,25 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>Жалпы оюн убактысынын {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>Акыркы 30 күндө {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>Эң узак сеанстын {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>Оюн убактысынын {0} негизги оюнда</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>Эң мыкты сериянын {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>Ойногон күндөрдүн {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>Биринчи сеанстан бери күндөрдүн {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} күн мурун</value>
+  </data>
 </root>

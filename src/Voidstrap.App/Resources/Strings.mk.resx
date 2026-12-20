@@ -10603,4 +10603,25 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} од вкупното време на играње</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} во последните 30 дена</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} од најдолгата сесија</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} од времето на играње во главната игра</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} од најдобрата серија</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} од деновите со играње</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} од деновите од првата сесија</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>пред {0} дена</value>
+  </data>
 </root>

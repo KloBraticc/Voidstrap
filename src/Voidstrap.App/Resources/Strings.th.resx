@@ -10908,4 +10908,25 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} ของเวลาเล่นทั้งหมด</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} ใน 30 วันที่ผ่านมา</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} ของเซสชันที่ยาวที่สุด</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} ของเวลาเล่นในเกมอันดับหนึ่ง</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} ของสถิติต่อเนื่องที่ดีที่สุด</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} ของวันที่เล่น</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} ของวันนับตั้งแต่เซสชันแรก</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} วันที่แล้ว</value>
+  </data>
 </root>

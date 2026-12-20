@@ -10603,4 +10603,25 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} នៃពេលលេងសរុប</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} ក្នុងរយៈពេល 30 ថ្ងៃចុងក្រោយ</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} នៃវគ្គវែងបំផុត</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} នៃពេលលេងនៅក្នុងហ្គេមកំពូល</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} នៃស៊េរីល្អបំផុត</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} នៃថ្ងៃដែលបានលេង</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} នៃថ្ងៃចាប់តាំងពីវគ្គដំបូង</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} ថ្ងៃមុន</value>
+  </data>
 </root>

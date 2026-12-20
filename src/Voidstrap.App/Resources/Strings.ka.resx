@@ -10603,4 +10603,25 @@ Uptime: {1}
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>თამაშის საერთო დროის {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} ბოლო 30 დღეში</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>ყველაზე გრძელი სესიის {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>სათამაშო დროის {0} მთავარ თამაშში</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>საუკეთესო სერიის {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>სათამაშო დღეების {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>პირველი სესიიდან გასული დღეების {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} დღის წინ</value>
+  </data>
 </root>

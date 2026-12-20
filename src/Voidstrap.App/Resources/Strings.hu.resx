@@ -10909,4 +10909,25 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>Részesedés a játékidőből: {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>Az elmúlt 30 napban: {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>A leghosszabb munkamenethez képest: {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>Játékidő a fő játékban: {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>A legjobb sorozathoz képest: {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>A játéknapokhoz képest: {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>Az első munkamenet óta eltelt napokból: {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} napja</value>
+  </data>
 </root>

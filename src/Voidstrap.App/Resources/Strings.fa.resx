@@ -10908,4 +10908,25 @@ RiShade فعال شود؟</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} از کل زمان بازی</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} در 30 روز گذشته</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} از طولانی‌ترین جلسه</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} از زمان بازی در بازی برتر</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} از بهترین رکورد پیاپی</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} از روزهای بازی</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} از روزها از اولین جلسه</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} روز پیش</value>
+  </data>
 </root>

@@ -10602,4 +10602,25 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} του συνολικού χρόνου παιχνιδιού</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} τις τελευταίες 30 ημέρες</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} της μεγαλύτερης συνεδρίας</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} του χρόνου παιχνιδιού στο κορυφαίο παιχνίδι</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} του καλύτερου σερί</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} των ημερών παιχνιδιού</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} των ημερών από την πρώτη συνεδρία</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>πριν από {0} ημέρες</value>
+  </data>
 </root>

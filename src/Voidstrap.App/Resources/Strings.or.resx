@@ -10603,4 +10603,25 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>ମୋଟ ଖେଳ ସମୟର {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>ଗତ 30 ଦିନରେ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>ସବୁଠାରୁ ଲମ୍ବା ସେସନର {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>ମୁଖ୍ୟ ଖେଳରେ ଖେଳ ସମୟର {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>ସର୍ବୋତ୍ତମ କ୍ରମର {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>ଖେଳିଥିବା ଦିନଗୁଡ଼ିକର {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>ପ୍ରଥମ ସେସନଠାରୁ ଦିନଗୁଡ଼ିକର {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} ଦିନ ପୂର୍ବେ</value>
+  </data>
 </root>

@@ -10603,4 +10603,25 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>ആകെ കളി സമയത്തിന്റെ {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>കഴിഞ്ഞ 30 ദിവസത്തിൽ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>ഏറ്റവും നീണ്ട സെഷന്റെ {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>പ്രധാന ഗെയിമിൽ കളി സമയത്തിന്റെ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>മികച്ച തുടർച്ചയുടെ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>കളിച്ച ദിവസങ്ങളുടെ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>ആദ്യ സെഷൻ മുതലുള്ള ദിവസങ്ങളുടെ {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} ദിവസം മുമ്പ്</value>
+  </data>
 </root>

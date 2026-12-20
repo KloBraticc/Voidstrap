@@ -10909,4 +10909,25 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>총 플레이 시간의 {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>최근 30일 동안 {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>최장 세션의 {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>가장 많이 플레이한 게임이 플레이 시간의 {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>최고 연속 기록의 {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>플레이한 날의 {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>첫 세션 이후 일수의 {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0}일 전</value>
+  </data>
 </root>

@@ -10908,4 +10908,25 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>Toplam oynama süresinin {0} kadarı</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>Son 30 günde {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>En uzun oturumun {0} kadarı</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>Oynama süresinin {0} kadarı en çok oynanan oyunda</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>En iyi serinin {0} kadarı</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>Oynanan günlerin {0} kadarı</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>İlk oturumdan bu yana geçen günlerin {0} kadarı</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} gün önce</value>
+  </data>
 </root>

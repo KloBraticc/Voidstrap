@@ -10605,4 +10605,25 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} укупног времена играња</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} у последњих 30 дана</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} најдуже сесије</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} времена играња у главној игри</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} најбољег низа</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} дана играња</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} дана од прве сесије</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>пре {0} дана</value>
+  </data>
 </root>

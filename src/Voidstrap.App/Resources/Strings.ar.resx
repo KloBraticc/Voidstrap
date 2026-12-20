@@ -10908,4 +10908,25 @@
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} من إجمالي وقت اللعب</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} في آخر 30 يومًا</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} من أطول جلسة</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} من وقت اللعب في لعبتك الأولى</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} من أفضل سلسلة</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} من أيام اللعب</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} من الأيام منذ أول جلسة</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>منذ {0} أيام</value>
+  </data>
 </root>

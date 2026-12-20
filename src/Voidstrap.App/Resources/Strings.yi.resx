@@ -10602,4 +10602,25 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} פֿון דער גאַנצער שפּילצײַט</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} אין די לעצטע 30 טעג</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} פֿון דער לענגסטער סעסיע</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} פֿון דער שפּילצײַט אין דער הויפּט שפּיל</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} פֿון דער בעסטער סעריע</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} פֿון די שפּיל טעג</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} פֿון די טעג זינט דער ערשטער סעסיע</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>מיט {0} טעג צוריק</value>
+  </data>
 </root>

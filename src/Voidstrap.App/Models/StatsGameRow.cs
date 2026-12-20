@@ -1,4 +1,3 @@
-using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Voidstrap.Models;
@@ -21,9 +20,7 @@ public sealed partial class StatsGameRow : ObservableObject
 
     public string Details { get; init; } = "";
 
-    public GridLength FillWidth { get; init; }
-
-    public GridLength RestWidth { get; init; }
+    public double Fill { get; init; }
 
     [ObservableProperty]
     private string? _iconUrl;

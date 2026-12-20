@@ -10597,4 +10597,25 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} nke mkpokọta oge egwuregwu</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} n'ime ụbọchị 30 gara aga</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} nke nnọkọ kachasị ogologo</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} nke oge egwuregwu n'egwuregwu kachasị</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} nke usoro kacha mma</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} nke ụbọchị egwuregwu</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} nke ụbọchị kemgbe nnọkọ mbụ</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>ụbọchị {0} gara aga</value>
+  </data>
 </root>

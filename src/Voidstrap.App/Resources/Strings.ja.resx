@@ -10909,4 +10909,25 @@ RiShade を有効にしますか?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>総プレイ時間の {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>過去 30 日間で {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>最長セッションの {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>一番遊んだゲームがプレイ時間の {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>最高連続記録の {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>プレイした日数の {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>最初のセッションからの日数の {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} 日前</value>
+  </data>
 </root>

@@ -10598,4 +10598,25 @@ Apeere:
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} nínú àpapọ̀ àkókò eré</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} ní ọjọ́ 30 sẹ́yìn</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} nínú ìgbà tó gùn jù</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} nínú àkókò eré nínú eré àkọ́kọ́</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} nínú ọ̀wọ́ tó dára jù</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} nínú ọjọ́ tí a ṣeré</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} nínú ọjọ́ láti ìgbà àkọ́kọ́</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>ọjọ́ {0} sẹ́yìn</value>
+  </data>
 </root>

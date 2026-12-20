@@ -10908,4 +10908,25 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} загального ігрового часу</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} за останні 30 днів</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} від найдовшого сеансу</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} ігрового часу в головній грі</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} від найкращої серії</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} від ігрових днів</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} днів від першого сеансу</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} дн. тому</value>
+  </data>
 </root>

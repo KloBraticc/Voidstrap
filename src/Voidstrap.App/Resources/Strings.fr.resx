@@ -10907,4 +10907,25 @@ Activer RiShade ?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} de votre temps de jeu</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} au cours des 30 derniers jours</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} de votre plus longue session</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} du temps de jeu dans votre jeu principal</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} de votre meilleure série</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} de vos jours de jeu</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} des jours depuis votre première session</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>il y a {0} jours</value>
+  </data>
 </root>

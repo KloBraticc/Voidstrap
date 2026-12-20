@@ -10908,4 +10908,25 @@ Ejemplo:
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} de tu tiempo de juego</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} en los últimos 30 días</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} de tu sesión más larga</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} del tiempo de juego en tu juego principal</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} de tu mejor racha</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} de los días que jugaste</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} de los días desde tu primera sesión</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>hace {0} días</value>
+  </data>
 </root>

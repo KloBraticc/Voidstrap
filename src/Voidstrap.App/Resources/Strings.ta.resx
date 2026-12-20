@@ -10602,4 +10602,25 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>மொத்த விளையாட்டு நேரத்தில் {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>கடந்த 30 நாட்களில் {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>மிக நீண்ட அமர்வின் {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>முதன்மை விளையாட்டில் விளையாட்டு நேரத்தின் {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>சிறந்த தொடரின் {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>விளையாடிய நாட்களின் {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>முதல் அமர்விலிருந்து நாட்களின் {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} நாட்களுக்கு முன்</value>
+  </data>
 </root>

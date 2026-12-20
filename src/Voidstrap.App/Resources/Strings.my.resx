@@ -10602,4 +10602,25 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>စုစုပေါင်း ကစားချိန်၏ {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>ပြီးခဲ့သော 30 ရက်အတွင်း {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>အရှည်ဆုံး ဆက်ရှင်၏ {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>ထိပ်တန်း ဂိမ်းတွင် ကစားချိန်၏ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>အကောင်းဆုံး ဆက်တိုက်မှတ်တမ်း၏ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>ကစားခဲ့သော ရက်များ၏ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>ပထမ ဆက်ရှင်ကတည်းက ရက်များ၏ {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} ရက်က</value>
+  </data>
 </root>

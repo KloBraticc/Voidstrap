@@ -10908,4 +10908,25 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} kokonaispeliajasta</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} viimeisen 30 päivän aikana</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} pisimmästä istunnosta</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} peliajasta pelatuimmassa pelissä</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} parhaasta putkesta</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} pelipäivistä</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} päivistä ensimmäisen istunnon jälkeen</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} päivää sitten</value>
+  </data>
 </root>

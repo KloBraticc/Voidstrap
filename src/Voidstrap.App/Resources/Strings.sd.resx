@@ -10603,4 +10603,25 @@ RiShade فعال ڪجي؟</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>ڪل کيڏڻ جي وقت جو {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>گذريل 30 ڏينهن ۾ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>سڀ کان ڊگهي سيشن جو {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>مکيه راند ۾ کيڏڻ جي وقت جو {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>بهترين سلسلي جو {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>کيڏيل ڏينهن جو {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>پهرين سيشن کان وٺي ڏينهن جو {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} ڏينهن اڳ</value>
+  </data>
 </root>

@@ -10603,4 +10603,25 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>ਕੁੱਲ ਖੇਡ ਸਮੇਂ ਦਾ {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>ਸਭ ਤੋਂ ਲੰਬੇ ਸੈਸ਼ਨ ਦਾ {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>ਮੁੱਖ ਗੇਮ ਵਿੱਚ ਖੇਡ ਸਮੇਂ ਦਾ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>ਸਭ ਤੋਂ ਵਧੀਆ ਲੜੀ ਦਾ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>ਖੇਡੇ ਦਿਨਾਂ ਦਾ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>ਪਹਿਲੇ ਸੈਸ਼ਨ ਤੋਂ ਬਾਅਦ ਦੇ ਦਿਨਾਂ ਦਾ {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} ਦਿਨ ਪਹਿਲਾਂ</value>
+  </data>
 </root>

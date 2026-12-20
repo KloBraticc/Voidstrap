@@ -364,6 +364,13 @@ namespace Voidstrap.Resources {
         public static string Stats_AvgPerJoin => ResourceManager.GetString("Stats.AvgPerJoin", resourceCulture);
         public static string Stats_MostPlayed => ResourceManager.GetString("Stats.MostPlayed", resourceCulture);
         public static string Stats_ShareOfPlaytime => ResourceManager.GetString("Stats.ShareOfPlaytime", resourceCulture);
+        public static string Stats_Ring_Last30Days => ResourceManager.GetString("Stats.Ring.Last30Days", resourceCulture);
+        public static string Stats_Ring_OfLongest => ResourceManager.GetString("Stats.Ring.OfLongest", resourceCulture);
+        public static string Stats_Ring_TopGame => ResourceManager.GetString("Stats.Ring.TopGame", resourceCulture);
+        public static string Stats_Ring_OfBest => ResourceManager.GetString("Stats.Ring.OfBest", resourceCulture);
+        public static string Stats_Ring_OfDaysPlayed => ResourceManager.GetString("Stats.Ring.OfDaysPlayed", resourceCulture);
+        public static string Stats_Ring_OfDaysSinceStart => ResourceManager.GetString("Stats.Ring.OfDaysSinceStart", resourceCulture);
+        public static string Stats_Ring_DaysAgo => ResourceManager.GetString("Stats.Ring.DaysAgo", resourceCulture);
         public static string Ui_Restarting => ResourceManager.GetString("Ui.Restarting", resourceCulture);
         public static string Ui_RestartFailed => ResourceManager.GetString("Ui.RestartFailed", resourceCulture);
         public static string Ui_ChooseSidebarImage => ResourceManager.GetString("Ui.ChooseSidebarImage", resourceCulture);

@@ -10909,4 +10909,25 @@ Pavyzdys:
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>{0} viso žaidimo laiko</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>{0} per pastąsias 30 dienų</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>{0} ilgiausio seanso</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>{0} žaidimo laiko pagrindiniame žaidime</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>{0} geriausios serijos</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>{0} žaidimo dienų</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>{0} dienų nuo pirmojo seanso</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>prieš {0} d.</value>
+  </data>
 </root>

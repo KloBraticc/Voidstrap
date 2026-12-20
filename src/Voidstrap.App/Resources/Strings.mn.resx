@@ -10605,4 +10605,25 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>Нийт тоглосон хугацааны {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>Сүүлийн 30 хоногт {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>Хамгийн урт сешний {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>Тоглосон хугацааны {0} гол тоглоомд</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>Хамгийн сайн цувралын {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>Тоглосон өдрүүдийн {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>Анхны сешнээс хойших өдрүүдийн {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} хоногийн өмнө</value>
+  </data>
 </root>

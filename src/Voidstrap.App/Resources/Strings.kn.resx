@@ -10603,4 +10603,25 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Stats.ShareOfPlaytime" xml:space="preserve">
     <value>ಒಟ್ಟು ಆಟದ ಸಮಯದ {0}</value>
   </data>
+  <data name="Stats.Ring.Last30Days" xml:space="preserve">
+    <value>ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfLongest" xml:space="preserve">
+    <value>ಅತಿ ಉದ್ದದ ಅವಧಿಯ {0}</value>
+  </data>
+  <data name="Stats.Ring.TopGame" xml:space="preserve">
+    <value>ಪ್ರಮುಖ ಆಟದಲ್ಲಿ ಆಟದ ಸಮಯದ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfBest" xml:space="preserve">
+    <value>ಅತ್ಯುತ್ತಮ ಸರಣಿಯ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysPlayed" xml:space="preserve">
+    <value>ಆಡಿದ ದಿನಗಳ {0}</value>
+  </data>
+  <data name="Stats.Ring.OfDaysSinceStart" xml:space="preserve">
+    <value>ಮೊದಲ ಅವಧಿಯಿಂದ ದಿನಗಳ {0}</value>
+  </data>
+  <data name="Stats.Ring.DaysAgo" xml:space="preserve">
+    <value>{0} ದಿನಗಳ ಹಿಂದೆ</value>
+  </data>
 </root>
