@@ -4366,6 +4366,9 @@ Windows ಮುಂದಿನ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಳ�
   <data name="Ui.Session.You" xml:space="preserve">
     <value>ನೀವು</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>ಸಂಪಾದಿಸಲಾಗಿದೆ</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ಮತಗಳು</value>
   </data>

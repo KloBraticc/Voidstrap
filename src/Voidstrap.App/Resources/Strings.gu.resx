@@ -4366,6 +4366,9 @@ Windows તમને આગળ પ્રમાણપત્ર કાઢી ન�
   <data name="Ui.Session.You" xml:space="preserve">
     <value>તમે</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>સંપાદિત</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>મત</value>
   </data>

@@ -244,7 +244,7 @@
             <TextBlock Text="{resources:Loc Ui_Session_CommunityRating}" />
           </StackPanel>
         </TabItem.Header>
-        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="4,10,4,8">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="4,10,18,8">
           <controls:RoReviewControl x:Name="ReviewControl" />
         </ScrollViewer>
       </TabItem>

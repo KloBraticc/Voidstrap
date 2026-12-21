@@ -5931,6 +5931,9 @@ Voidstrap 无法写入桌面文件夹。</value>
   <data name="Ui.Session.You" xml:space="preserve">
     <value>你</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>已编辑</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>票</value>
   </data>

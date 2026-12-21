@@ -4366,6 +4366,9 @@ Nende piirangutega nõustumiseks ja jätkamiseks tippige täpselt allpool näida
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Sina</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>muudetud</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>hääli</value>
   </data>

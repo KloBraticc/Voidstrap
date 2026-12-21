@@ -4366,6 +4366,9 @@ Windows ପରବର୍ତ୍ତୀ ସାର୍ଟିଫିକେଟ୍ ବି�
   <data name="Ui.Session.You" xml:space="preserve">
     <value>ତୁମେ</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>ସମ୍ପାଦିତ</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ଭୋଟ୍</value>
   </data>

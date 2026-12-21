@@ -4366,6 +4366,9 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Þú</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>breytt</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>atkvæði</value>
   </data>

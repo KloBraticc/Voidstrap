@@ -4366,6 +4366,9 @@ Windows നിങ്ങളോട് ആവശ്യപ്പെടും. ക്
   <data name="Ui.Session.You" xml:space="preserve">
     <value>നിങ്ങൾ</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>എഡിറ്റ് ചെയ്തു</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>വോട്ടുകൾ</value>
   </data>

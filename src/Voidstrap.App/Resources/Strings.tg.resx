@@ -4366,6 +4366,9 @@ Windows аз шумо хоҳиш мекунад, ки тозакунии сер�
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Шумо</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>таҳрир шудааст</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>овозхо</value>
   </data>

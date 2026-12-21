@@ -4366,6 +4366,9 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Ui.Session.You" xml:space="preserve">
     <value>आपण</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>संपादित</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>मते</value>
   </data>

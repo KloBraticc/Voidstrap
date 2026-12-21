@@ -4366,6 +4366,9 @@ Ushbu cheklovlarni qabul qilish va davom ettirish uchun quyida ko'rsatilgan aniq
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Siz</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>tahrirlangan</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ovozlar</value>
   </data>

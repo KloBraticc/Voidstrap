@@ -5937,6 +5937,9 @@ Lỗi: {0}</value>
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Bạn</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>đã chỉnh sửa</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>phiếu</value>
   </data>

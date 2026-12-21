@@ -4366,6 +4366,9 @@ Windows ਤੁਹਾਨੂੰ ਅੱਗੇ ਸਰਟੀਫਿਕੇਟ ਮਿਟ
   <data name="Ui.Session.You" xml:space="preserve">
     <value>ਤੁਹਾਨੂੰ</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>ਸੋਧਿਆ ਗਿਆ</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ਵੋਟਾਂ</value>
   </data>

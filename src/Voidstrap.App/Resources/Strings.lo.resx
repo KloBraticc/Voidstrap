@@ -4366,6 +4366,9 @@ Windows ຈະຂໍໃຫ້ທ່ານຢືນຢັນການລຶບໃ
   <data name="Ui.Session.You" xml:space="preserve">
     <value>ເຈົ້າ</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>ແກ້ໄຂແລ້ວ</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ຄະແນນສຽງ</value>
   </data>

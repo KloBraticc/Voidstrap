@@ -1,188 +1,170 @@
-<UserControl xmlns:resources="clr-namespace:Voidstrap.Resources"
-             x:Class="Voidstrap.UI.Elements.Controls.RoReviewControl"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-             xmlns:util="clr-namespace:Voidstrap.Utility"
-             FontFamily="Segoe UI">
+<UserControl x:Class="Voidstrap.UI.Elements.Controls.RoReviewControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" xmlns:integrations="clr-namespace:Voidstrap.Integrations" xmlns:util="clr-namespace:Voidstrap.Utility" xmlns:resources="clr-namespace:Voidstrap.Resources" Loaded="OnLoaded" Unloaded="OnUnloaded" IsVisibleChanged="OnVisibilityChanged">
   <UserControl.Resources>
-    <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    <controls:NullOrEmptyToVisibilityConverter x:Key="TextToVisibility" />
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Padding" Value="16" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+      <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+    </Style>
+    <Style x:Key="WhenLoaded" TargetType="FrameworkElement">
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding HasData}" Value="False">
+          <Setter Property="Visibility" Value="Hidden" />
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="WithVotes" TargetType="FrameworkElement">
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding Rating.Total}" Value="0">
+          <Setter Property="Visibility" Value="Collapsed" />
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="WithoutVotes" TargetType="FrameworkElement">
+      <Setter Property="Visibility" Value="Collapsed" />
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding Rating.Total}" Value="0">
+          <Setter Property="Visibility" Value="Visible" />
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="VoteWord" TargetType="Run">
+      <Setter Property="Text" Value="{resources:Loc Ui_Session_Votes}" />
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding Rating.Total}" Value="1">
+          <Setter Property="Text" Value="{resources:Loc Ui_Session_Vote}" />
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="ReviewWord" TargetType="Run">
+      <Setter Property="Text" Value="{resources:Loc Ui_Session_Reviews}" />
+      <Style.Triggers>
+        <DataTrigger Binding="{Binding ReviewCount}" Value="1">
+          <Setter Property="Text" Value="{resources:Loc Ui_Session_Review}" />
+        </DataTrigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="TextAction" TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+      <Setter Property="MinWidth" Value="84" />
+      <Setter Property="Padding" Value="14,6" />
+      <Setter Property="Margin" Value="8,0,0,0" />
+    </Style>
+    <Style x:Key="ErrorText" TargetType="TextBlock">
+      <Setter Property="Margin" Value="0,8,0,0" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+      <Setter Property="AutomationProperties.LiveSetting" Value="Polite" />
+    </Style>
+    <Style x:Key="StateIcon" TargetType="ui:SymbolIcon" BasedOn="{StaticResource {x:Type ui:SymbolIcon}}">
+      <Setter Property="FontSize" Value="32" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+    </Style>
+    <Style x:Key="StateText" TargetType="TextBlock">
+      <Setter Property="Margin" Value="0,10,0,0" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="TextAlignment" Value="Center" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Style>
   </UserControl.Resources>
-
-  <Grid Margin="0,4,0,0">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="Auto" />
-    </Grid.RowDefinitions>
-
-    <StackPanel x:Name="HeaderPanel" Margin="2,0,2,4" Visibility="Collapsed">
-      <TextBlock x:Name="GameNameText" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
-                 Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-    </StackPanel>
-
-    <ui:CardControl Grid.Row="1" Margin="0,4,0,0" Padding="14,10" Focusable="False" ui:RinControlMotion.Enabled="True">
-      <ui:CardControl.Header>
+  <StackPanel x:Name="Body">
+    <Border Style="{StaticResource Card}" Visibility="{Binding ShowSummary, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <StackPanel Style="{StaticResource WhenLoaded}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource WithVotes}" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+              <Run Text="{Binding Rating.Percent, Mode=OneWay, StringFormat={}{0}%}" />
+              <Run FontSize="14" Text="{resources:Loc Ui_Session_Positive}" />
+            </TextBlock>
+            <TextBlock Style="{StaticResource WithoutVotes}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{resources:Loc Ui_Session_NoRatings}" />
+            <WrapPanel Margin="0,2,0,0">
+              <TextBlock Style="{StaticResource WithVotes}" Margin="0,0,12,0" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                <Run Text="{Binding Rating.Total, Mode=OneWay, StringFormat=N0}" />
+                <Run Style="{StaticResource VoteWord}" />
+              </TextBlock>
+              <TextBlock FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                <Run Text="{Binding ReviewCount, Mode=OneWay, StringFormat=N0}" />
+                <Run Style="{StaticResource ReviewWord}" />
+              </TextBlock>
+            </WrapPanel>
+          </StackPanel>
+          <controls:RoReviewVotes Grid.Column="1" Margin="8,0,-10,0" VerticalAlignment="Center" DataContext="{Binding Rating, Mode=OneWay}" />
+        </Grid>
+        <Grid Margin="0,12,0,0" Style="{StaticResource WithVotes}">
+          <ProgressBar Height="6" BorderThickness="0" Background="{DynamicResource ControlStrongFillColorDisabledBrush}" Minimum="0" Maximum="100" Value="{Binding Rating.Percent, Mode=OneWay}" AutomationProperties.Name="{resources:Loc Ui_Session_Positive}" />
+        </Grid>
+        <TextBlock Style="{StaticResource ErrorText}" Text="{Binding Rating.ErrorText, Mode=OneWay}" Visibility="{Binding Rating.ErrorText, Mode=OneWay, Converter={StaticResource TextToVisibility}}" />
+      </StackPanel>
+    </Border>
+    <Border Style="{StaticResource Card}" Margin="0,12,0,0" IsEnabled="{Binding HasGame, Mode=OneWay}">
+      <StackPanel>
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid Width="36" Height="36" VerticalAlignment="Top">
+            <Ellipse Fill="{DynamicResource ControlStrokeColorDefaultBrush}" />
+            <ui:SymbolIcon Symbol="Person24" FontSize="18" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <Image Source="{Binding AvatarUrl, Mode=OneWay, TargetNullValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding AvatarUrl, Mode=OneWay}" Visibility="{Binding AvatarUrl, Mode=OneWay, Converter={StaticResource TextToVisibility}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear">
+              <Image.Clip>
+                <EllipseGeometry Center="18,18" RadiusX="18" RadiusY="18" />
+              </Image.Clip>
+            </Image>
+          </Grid>
+          <ui:TextBox x:Name="DraftBox" Grid.Column="1" Margin="10,0,0,0" TextAlignment="Left" MaxHeight="160" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" ClearButtonEnabled="False" MaxLength="{x:Static integrations:RoReviewService.MaxReviewLength}" IsReadOnly="{Binding IsSubmitting, Mode=OneWay}" Text="{Binding Draft, UpdateSourceTrigger=PropertyChanged}" PreviewKeyDown="DraftBox_PreviewKeyDown" PlaceholderText="{resources:Loc Ui_Session_WriteReview}" AutomationProperties.Name="{resources:Loc Ui_Session_WriteReview}" />
+        </Grid>
+        <Grid Margin="0,10,0,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <ui:Button x:Name="VoteUpButton" Appearance="Transparent" Padding="8,4"
-                       Height="32" MinWidth="54" Focusable="False" Click="OnVoteUp">
-              <StackPanel Orientation="Horizontal">
-                <TextBlock x:Name="VoteUpIcon" Text="&#xE8E1;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
-                <TextBlock x:Name="UpCountText" Text="0" Margin="6,0,0,0" FontSize="12.5" FontWeight="SemiBold"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
-              </StackPanel>
-            </ui:Button>
-            <ui:Button x:Name="VoteDownButton" Appearance="Transparent" Padding="8,4" Margin="6,0,0,0"
-                       Height="32" MinWidth="54" Focusable="False" Click="OnVoteDown">
-              <StackPanel Orientation="Horizontal">
-                <TextBlock x:Name="VoteDownIcon" Text="&#xE8E0;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
-                <TextBlock x:Name="DownCountText" Text="0" Margin="6,0,0,0" FontSize="12.5" FontWeight="SemiBold"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
-              </StackPanel>
-            </ui:Button>
-            <TextBlock x:Name="ReviewCountText" Margin="14,0,0,0" FontSize="12.5" VerticalAlignment="Center"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-          </StackPanel>
-          <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-            <TextBlock x:Name="AuthStatus" VerticalAlignment="Center" FontSize="11.5" Visibility="Collapsed"
-                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            <ui:Button x:Name="SignInButton" Appearance="Transparent" Padding="10,4" Height="28" FontSize="12"
-                       Focusable="False" Visibility="Collapsed" Click="OnSignInClicked"
-                       Content="{resources:Loc Accounts_SignIn_LogIn}" />
+          <DockPanel HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding DraftLength, Mode=OneWay}" />
+            <TextBlock Margin="0,0,10,0" VerticalAlignment="Center" FontSize="13" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding AccountText, Mode=OneWay}" Visibility="{Binding AccountText, Mode=OneWay, Converter={StaticResource TextToVisibility}}" />
+          </DockPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal">
+            <ui:ProgressRing Width="18" Height="18" Margin="8,0,4,0" IsIndeterminate="True" Visibility="{Binding IsSubmitting, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            <ui:Button Style="{StaticResource TextAction}" Appearance="Primary" Command="{Binding SignInCommand}" Content="{resources:Loc Accounts_SignIn_LogIn}" Visibility="{Binding CanSignIn, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            <ui:Button Style="{StaticResource TextAction}" Appearance="Primary" Command="{Binding SubmitCommand}" Content="{resources:Loc Ui_Session_SubmitReview}" Visibility="{Binding CanSignIn, Mode=OneWay, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
           </StackPanel>
         </Grid>
-      </ui:CardControl.Header>
-    </ui:CardControl>
-
-    <Grid Grid.Row="2" Margin="0,10,0,0">
-      <ui:ProgressRing x:Name="LoadingRing" IsIndeterminate="True" Width="32" Height="32" Margin="20"
-                       HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
-
-      <StackPanel x:Name="EmptyPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20" Visibility="Collapsed">
-        <TextBlock Text="&#xE734;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="32"
-                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                   HorizontalAlignment="Center" Margin="0,0,0,8" />
-        <TextBlock x:Name="NoReviewsText" Text="{resources:Loc Ui_Session_NoReviews}"
-                   FontSize="13" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                   HorizontalAlignment="Center" TextAlignment="Center" />
-        <TextBlock x:Name="LoadFailedText" Text="{resources:Loc Ui_Session_RoReviewFailed}" Visibility="Collapsed"
-                   FontSize="13" Foreground="{DynamicResource TextFillColorTertiaryBrush}" TextWrapping="Wrap"
-                   HorizontalAlignment="Center" TextAlignment="Center" />
+        <TextBlock Style="{StaticResource ErrorText}" Text="{Binding ErrorText, Mode=OneWay}" Visibility="{Binding ErrorText, Mode=OneWay, Converter={StaticResource TextToVisibility}}" />
       </StackPanel>
-
-      <ScrollViewer x:Name="ReviewScroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                    Padding="0,0,16,0" MaxHeight="520" PreviewMouseWheel="OnReviewListPreviewMouseWheel">
-        <ItemsControl x:Name="ReviewList">
-          <ItemsControl.ItemTemplate>
-            <DataTemplate>
-              <ui:CardControl Margin="0,0,0,10" Padding="14,12" Focusable="False" ui:RinControlMotion.Enabled="True">
-                <ui:CardControl.Header>
-                  <StackPanel>
-                    <Grid>
-                      <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                      </Grid.ColumnDefinitions>
-
-                      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Grid Width="34" Height="34" VerticalAlignment="Center">
-                          <Ellipse Fill="{DynamicResource SubtleFillColorSecondaryBrush}" />
-                          <TextBlock Text="&#xE77B;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14"
-                                     Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                                     HorizontalAlignment="Center" VerticalAlignment="Center" />
-                          <Image Source="{Binding AvatarUrl}"
-                                 util:DynamicRenderSystem.LinuxImageSource="{Binding AvatarUrl}"
-                                 Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear">
-                            <Image.Clip>
-                              <EllipseGeometry Center="17,17" RadiusX="17" RadiusY="17" />
-                            </Image.Clip>
-                          </Image>
-                        </Grid>
-
-                        <TextBlock Text="{Binding AuthorName}" FontSize="13.5" FontWeight="Bold" Margin="10,0,0,0"
-                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" VerticalAlignment="Center" />
-                        <TextBlock Text="{Binding CreatedAt}" FontSize="12" Margin="8,0,0,0"
-                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />
-                      </StackPanel>
-
-                      <ui:Button Grid.Column="1" Appearance="Transparent" Padding="4,2" Margin="0,-2,-2,-2"
-                                 Height="24" Width="24" Focusable="False"
-                                 Visibility="{Binding CanDelete, Converter={StaticResource BoolToVis}}"
-                                 Tag="{Binding}" Click="OnDeleteReview">
-                        <TextBlock Text="&#xE74D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12"
-                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" HorizontalAlignment="Center" />
-                      </ui:Button>
-                    </Grid>
-
-                    <TextBlock Text="{Binding Content}" FontSize="13.5" TextWrapping="Wrap" Margin="0,8,0,12"
-                               LineHeight="19"
-                               Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                      <ui:Button Appearance="{Binding UpAppearance}" Padding="8,3" Height="28" MinWidth="48"
-                                 Focusable="False" Tag="{Binding}" Click="OnReviewVoteUp">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                          <TextBlock Text="&#xE8E1;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12"
-                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
-                          <TextBlock Text="{Binding UpCount}" Margin="6,0,0,0" FontSize="11.5" FontWeight="SemiBold"
-                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
-                        </StackPanel>
-                      </ui:Button>
-
-                      <ui:Button Appearance="{Binding DownAppearance}" Padding="8,3" Margin="8,0,0,0" Height="28" MinWidth="48"
-                                 Focusable="False" Tag="{Binding}" Click="OnReviewVoteDown">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                          <TextBlock Text="&#xE8E0;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12"
-                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
-                          <TextBlock Text="{Binding DownCount}" Margin="6,0,0,0" FontSize="11.5" FontWeight="SemiBold"
-                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
-                        </StackPanel>
-                      </ui:Button>
-
-                      <TextBlock Text="{Binding RatingText}" Margin="12,0,0,0" FontSize="11.5" VerticalAlignment="Center"
-                                 Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                    </StackPanel>
-                  </StackPanel>
-                </ui:CardControl.Header>
-              </ui:CardControl>
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
-      </ScrollViewer>
-    </Grid>
-
-    <Grid Grid.Row="3" Margin="0,10,0,0">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="Auto" />
-      </Grid.ColumnDefinitions>
-      <ui:TextBox x:Name="ReviewInput" FontSize="13" Padding="10,7" MaxLength="500"
-                  ClearButtonEnabled="True" VerticalAlignment="Center"
-                  KeyDown="OnInputKeyDown"
-                  PlaceholderText="{resources:Loc Ui_Session_WriteReview}" />
-      <ui:Button x:Name="SubmitButton" Grid.Column="1" Margin="8,0,0,0" Appearance="Primary"
-                 Padding="16,7" Height="34" Focusable="False" Click="OnSubmitReview"
-                 Content="{resources:Loc Ui_Session_SubmitReview}" />
-    </Grid>
-
-    <TextBlock x:Name="MessageText" Grid.Row="4" Margin="2,8,2,0" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed"
-               Foreground="{DynamicResource SystemFillColorCautionBrush}" />
-
-    <TextBlock Grid.Row="5" Margin="0,8,0,0" HorizontalAlignment="Center"
-               FontSize="11.5" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-               Background="Transparent" Cursor="Hand" MouseLeftButtonUp="OnRoReviewLinkClicked">
-      <Run Text="{resources:Loc Ui_Session_PoweredBy}" /><Run Text="RoReview" TextDecorations="Underline" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-    </TextBlock>
-  </Grid>
+    </Border>
+    <ItemsControl Focusable="False" ItemsSource="{Binding Reviews, Mode=OneWay}" Visibility="{Binding HasGame, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+            <controls:RoReviewCard />
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <ui:Button Style="{StaticResource TextAction}" Margin="0,16,0,0" HorizontalAlignment="Center" Command="{Binding LoadMoreCommand}" Content="{resources:Loc Ui_Mods_LoadMore}" Visibility="{Binding ShowMore, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}" />
+    <ui:ProgressRing Width="32" Height="32" Margin="0,32,0,16" HorizontalAlignment="Center" IsIndeterminate="True" Visibility="{Binding IsLoading, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}" />
+    <StackPanel Margin="0,32,0,16" Visibility="{Binding IsEmpty, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <ui:SymbolIcon Style="{StaticResource StateIcon}" Symbol="Comment24" />
+      <TextBlock Style="{StaticResource StateText}" Text="{resources:Loc Ui_Session_NoReviews}" />
+    </StackPanel>
+    <StackPanel Margin="0,32,0,16" Visibility="{Binding LoadFailed, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <ui:SymbolIcon Style="{StaticResource StateIcon}" Symbol="ErrorCircle24" />
+      <TextBlock Style="{StaticResource StateText}" Text="{resources:Loc Ui_Session_RoReviewFailed}" />
+      <ui:Button Style="{StaticResource TextAction}" Margin="0,12,0,0" HorizontalAlignment="Center" Command="{Binding RetryCommand}" Content="{resources:Loc Ui_Session_TryAgain}" />
+    </StackPanel>
+    <StackPanel Margin="0,16,0,0" HorizontalAlignment="Center" Orientation="Horizontal">
+      <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Ui_Session_PoweredBy}" />
+      <TextBlock Margin="4,0,0,0" FontSize="12">
+        <Hyperlink Click="RoReviewLink_Click" Foreground="{DynamicResource SystemAccentColorSecondaryBrush}">RoReview</Hyperlink>
+      </TextBlock>
+    </StackPanel>
+  </StackPanel>
 </UserControl>

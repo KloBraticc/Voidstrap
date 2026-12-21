@@ -5934,6 +5934,9 @@ Voidstrap не смог записать в папку рабочего стол
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Вы</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>изменено</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>голосов</value>
   </data>

@@ -4366,6 +4366,9 @@ Pịnye kpọmkwem akpaokwu egosiri n'okpuru iji nabata mmachi ndị a wee gaa n
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Ị</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>edeziri</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>votu</value>
   </data>

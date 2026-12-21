@@ -4366,6 +4366,9 @@ Bu çäklendirmeleri kabul etmek we dowam etmek üçin aşakda görkezilen takyk
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Sen</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>redaktirlendi</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ses berýär</value>
   </data>

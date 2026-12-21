@@ -4366,6 +4366,9 @@ Windows танаас дараагийн гэрчилгээг устгахыг б
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Та</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>засварласан</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>санал</value>
   </data>

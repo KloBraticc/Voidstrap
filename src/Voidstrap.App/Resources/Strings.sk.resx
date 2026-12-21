@@ -4366,6 +4366,9 @@ Zadajte presnú frázu zobrazenú nižšie, aby ste prijali tieto obmedzenia a p
   <data name="Ui.Session.You" xml:space="preserve">
     <value>vy</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>upravené</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>hlasov</value>
   </data>

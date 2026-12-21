@@ -47,7 +47,7 @@ namespace Voidstrap.UI.Elements.Dialogs
             Servers.IsServersTabSelected = true;
             Servers.SetViewActive(true);
             Servers.SetGame(new LibraryGameEntry { PlaceId = placeId, UniverseId = universeId, Name = TitleText.Text });
-            ReviewControl.SetGame(universeId, placeId, TitleText.Text);
+            ReviewControl.SetGame(universeId, placeId);
             _ = LoadAsync(_cts.Token);
             AccountBar.PlaceId = placeId;
             _ = RunLiveLoopAsync(_cts.Token);
@@ -132,7 +132,7 @@ namespace Voidstrap.UI.Elements.Dialogs
                 ApplyPrice(price, cachedOwned);
                 if (price is > 0)
                     _ = LoadPurchasedAsync(_cts.Token);
-                ReviewControl.SetGame(_universeId, _placeId, TitleText.Text);
+                ReviewControl.SetGame(_universeId, _placeId);
                 CreatorText.Text = creator;
                 CreatorChip.Visibility = creator.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
                 VerifiedIcon.Visibility = verified ? Visibility.Visible : Visibility.Collapsed;

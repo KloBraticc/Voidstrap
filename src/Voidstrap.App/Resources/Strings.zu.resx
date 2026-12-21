@@ -4366,6 +4366,9 @@ Thayipha umusho ngqo oboniswe ngezansi ukuze wamukele le mikhawulo futhi uqhubek
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Wena</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>kuhleliwe</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>amavoti</value>
   </data>

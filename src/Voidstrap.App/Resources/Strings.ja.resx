@@ -5940,6 +5940,9 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Session.You" xml:space="preserve">
     <value>あなた</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>編集済み</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>票</value>
   </data>

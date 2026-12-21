@@ -4366,6 +4366,9 @@ Andika kifungu halisi cha maneno kilichoonyeshwa hapa chini ili ukubali vikwazo 
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Wewe</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>imehaririwa</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>kura</value>
   </data>

@@ -5925,6 +5925,9 @@ Error: {0}</value>
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Tú</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>editado</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>votos</value>
   </data>

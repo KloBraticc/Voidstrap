@@ -4366,6 +4366,9 @@ Rubuta ainihin jumlar da aka nuna a ƙasa don karɓar waɗannan hane-hane kuma c
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Kai</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>an gyara</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>kuri'u</value>
   </data>

@@ -4366,6 +4366,9 @@ Ittajpja l-frażi eżatta murija hawn taħt biex taċċetta dawn ir-restrizzjoni
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Inti</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>editjat</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>voti</value>
   </data>

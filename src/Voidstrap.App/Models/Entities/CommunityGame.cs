@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 
 namespace Voidstrap.Models.Entities;
@@ -23,9 +22,8 @@ public sealed class CommunityGame : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public long PlaceId { get; init; }
-    public long UniverseId { get; set; }
-    public long LatestTime { get; set; }
-    public ObservableCollection<CommunityReview> Reviews { get; } = new();
+    public long UniverseId { get; private set; }
+    public Dictionary<string, CommunityCard> Cards { get; } = new();
 
     public string Name
     {
@@ -48,14 +46,8 @@ public sealed class CommunityGame : INotifyPropertyChanged
     public string CreatorName
     {
         get => _creatorName;
-        set
-        {
-            Set(ref _creatorName, value, nameof(CreatorName));
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasCreator)));
-        }
+        set => Set(ref _creatorName, value, nameof(CreatorName));
     }
-
-    public bool HasCreator => _creatorName.Length > 0;
 
     public void Apply(CommunityGameInfo info)
     {

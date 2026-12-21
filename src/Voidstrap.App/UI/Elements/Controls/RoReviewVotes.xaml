@@ -1,0 +1,40 @@
+<UserControl x:Class="Voidstrap.UI.Elements.Controls.RoReviewVotes" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:resources="clr-namespace:Voidstrap.Resources">
+  <StackPanel Orientation="Horizontal">
+    <ui:Button Padding="10,6" Appearance="Transparent" Command="{Binding VoteUpCommand}" ToolTip="{resources:Loc Library_Vote_Like}" AutomationProperties.Name="{resources:Loc Library_Vote_Like}">
+      <StackPanel Orientation="Horizontal">
+        <ui:SymbolIcon FontSize="16" VerticalAlignment="Center">
+          <ui:SymbolIcon.Style>
+            <Style TargetType="ui:SymbolIcon" BasedOn="{StaticResource {x:Type ui:SymbolIcon}}">
+              <Setter Property="Symbol" Value="ThumbLike24" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding IsUpVoted}" Value="True">
+                  <Setter Property="Filled" Value="True" />
+                  <Setter Property="Foreground" Value="{DynamicResource SystemAccentColorSecondaryBrush}" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </ui:SymbolIcon.Style>
+        </ui:SymbolIcon>
+        <TextBlock Margin="6,0,0,0" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Up, Mode=OneWay, StringFormat=N0}" />
+      </StackPanel>
+    </ui:Button>
+    <ui:Button Margin="4,0,0,0" Padding="10,6" Appearance="Transparent" Command="{Binding VoteDownCommand}" ToolTip="{resources:Loc Library_Vote_Dislike}" AutomationProperties.Name="{resources:Loc Library_Vote_Dislike}">
+      <StackPanel Orientation="Horizontal">
+        <ui:SymbolIcon FontSize="16" VerticalAlignment="Center">
+          <ui:SymbolIcon.Style>
+            <Style TargetType="ui:SymbolIcon" BasedOn="{StaticResource {x:Type ui:SymbolIcon}}">
+              <Setter Property="Symbol" Value="ThumbDislike24" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding IsDownVoted}" Value="True">
+                  <Setter Property="Filled" Value="True" />
+                  <Setter Property="Foreground" Value="{DynamicResource SystemAccentColorSecondaryBrush}" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </ui:SymbolIcon.Style>
+        </ui:SymbolIcon>
+        <TextBlock Margin="6,0,0,0" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Down, Mode=OneWay, StringFormat=N0}" />
+      </StackPanel>
+    </ui:Button>
+  </StackPanel>
+</UserControl>

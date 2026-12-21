@@ -5937,6 +5937,9 @@ Hiba: {0}</value>
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Te</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>szerkesztve</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>szavazat</value>
   </data>

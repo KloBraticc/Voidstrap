@@ -4366,6 +4366,9 @@ Vnesite točno besedno zvezo, prikazano spodaj, da sprejmete te omejitve in nada
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Ti</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>urejeno</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>glasov</value>
   </data>

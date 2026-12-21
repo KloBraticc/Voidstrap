@@ -4366,6 +4366,9 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Session.You" xml:space="preserve">
     <value>ඔබ</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>සංස්කරණය කර ඇත</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ඡන්ද</value>
   </data>

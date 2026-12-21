@@ -4366,6 +4366,9 @@ Windows آپ سے اگلا سرٹیفکیٹ حذف کرنے کی تصدیق کر
   <data name="Ui.Session.You" xml:space="preserve">
     <value>آپ</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>ترمیم شدہ</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ووٹ</value>
   </data>

@@ -2244,6 +2244,8 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Session_You => ResourceManager.GetString("Ui.Session.You", resourceCulture);
 
+        public static string Ui_Session_Edited => ResourceManager.GetString("Ui.Session.Edited", resourceCulture);
+
         public static string Ui_Misc_ClickToChangeThisColour => ResourceManager.GetString("Ui.Misc.ClickToChangeThisColour", resourceCulture);
 
         public static string Ui_Misc_UseTheDefault => ResourceManager.GetString("Ui.Misc.UseTheDefault", resourceCulture);

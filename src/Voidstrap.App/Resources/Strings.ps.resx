@@ -4366,6 +4366,9 @@ Windows به له تاسو څخه وغواړي چې د سند حذف کول تا
   <data name="Ui.Session.You" xml:space="preserve">
     <value>تاسو</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>سم شوی</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>رایې</value>
   </data>

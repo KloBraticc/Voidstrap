@@ -1,8 +1,4 @@
 using System.Collections.Concurrent;
-using System.IO;
-using System.Net;
-using System.Text.Json;
-using Voidstrap.Models.Entities;
 using Voidstrap.UI.ViewModels.Settings;
 
 namespace Voidstrap.Integrations;
@@ -29,6 +25,7 @@ public static class RoReviewCommunityFeed
     private static readonly SemaphoreSlim RunLock = new(1, 1);
     private static readonly object CacheLock = new();
     private static FeedCache? _cache;
+    private static int _changeCount;
 
     private static readonly string[] SearchSeeds =
     {
@@ -50,15 +47,57 @@ public static class RoReviewCommunityFeed
         lock (CacheLock)
         {
             FeedCache cache = GetCacheLocked();
-            cache.Reviews.RemoveAll(static r => r == null || string.IsNullOrEmpty(r.Content));
             return cache.Reviews
-                .GroupBy(static r => r.PlaceId)
-                .Select(g => (cache.Games.TryGetValue(g.Key, out CommunityGameInfo? info) ? info : new CommunityGameInfo { PlaceId = g.Key, Name = g.First().GameName }, g.OrderByDescending(static r => r.UnixTime).ToList()))
+                .GroupBy(static review => review.PlaceId)
+                .Select(place => (cache.Games.TryGetValue(place.Key, out CommunityGameInfo? game) ? game : new CommunityGameInfo { PlaceId = place.Key, Name = place.First().GameName }, place.ToList()))
                 .ToList();
         }
     }
 
-    public static async Task RunAsync(Action<CommunityGameInfo, IReadOnlyList<CommunityReview>> onReviews, Action<int, int> onProgress, CancellationToken token)
+    public static int ChangeCount => Volatile.Read(ref _changeCount);
+
+    public static void MarkStale(long placeId) => ChangeCache(cache => cache.Checked.Remove(placeId));
+
+    private static void ChangeCache(Func<FeedCache, bool> change)
+    {
+        lock (CacheLock)
+        {
+            bool loaded = _cache != null;
+            if (change(GetCacheLocked()))
+                Save();
+            if (!loaded)
+                _cache = null;
+        }
+    }
+
+    public static (CommunityGameInfo Game, List<CommunityReview> Reviews)? StoreSnapshot(RoReviewData data)
+    {
+        lock (CacheLock)
+        {
+            FeedCache cache = GetCacheLocked();
+            if (!RoReviewService.IsCurrent(data) || !cache.Games.TryGetValue(data.PlaceId, out CommunityGameInfo? game) || !cache.Reviews.Exists(review => review.PlaceId == data.PlaceId))
+                return null;
+            return (game, StoreLocked(cache, data, game.Name));
+        }
+    }
+
+    public static void StoreChange(RoReviewEntry changed, string? content)
+    {
+        ChangeCache(cache =>
+        {
+            int index = cache.Reviews.FindIndex(review => review.PlaceId == changed.PlaceId && review.Id == changed.Id);
+            if (index < 0)
+                return false;
+            if (content != null)
+                cache.Reviews[index].ApplyEdit(content, changed.Mentions);
+            else
+                cache.Reviews.RemoveAt(index);
+            return true;
+        });
+        Interlocked.Increment(ref _changeCount);
+    }
+
+    public static async Task RunAsync(Action<CommunityGameInfo, IReadOnlyList<CommunityReview>, RoReviewData> onReviews, CancellationToken token)
     {
         const string LOG_IDENT = "RoReviewCommunityFeed::RunAsync";
         try
@@ -75,37 +114,26 @@ public static class RoReviewCommunityFeed
         {
             ConcurrentDictionary<long, CommunityGameInfo> places = new();
             AddLibraryPlaces(places);
+            AddStalePlaces(places);
             Task explore = AddExplorePlacesAsync(places, token);
             Task search = AddSearchPlacesAsync(places, token);
             HashSet<long> queued = new();
-            int done = 0;
             bool sourcesDone = false;
             while (true)
             {
                 token.ThrowIfCancellationRequested();
                 foreach (KeyValuePair<long, CommunityGameInfo> place in places.ToArray())
                 {
-                    if (queued.Count >= MaxPlaces || !queued.Add(place.Key))
-                        continue;
-                    if (!NeedsCheck(place.Key))
-                    {
-                        Interlocked.Increment(ref done);
-                        continue;
-                    }
-                    work.Add(FetchPlaceCountedAsync(place.Key, place.Value, gate, onReviews, () => Interlocked.Increment(ref done), token));
+                    if (queued.Count < MaxPlaces && queued.Add(place.Key) && NeedsCheck(place.Key))
+                        work.Add(FetchPlaceAsync(place.Key, place.Value, gate, onReviews, token));
                 }
-                onProgress(Volatile.Read(ref done), queued.Count);
                 if (sourcesDone)
                     break;
                 sourcesDone = explore.IsCompleted && search.IsCompleted;
-                await Task.Delay(150, token).ConfigureAwait(false);
+                await Task.Delay(500, token).ConfigureAwait(false);
             }
-            while (work.Any(static t => !t.IsCompleted))
-            {
-                onProgress(Volatile.Read(ref done), queued.Count);
-                await Task.WhenAny(Task.WhenAll(work), Task.Delay(1000, token)).ConfigureAwait(false);
-            }
-            onProgress(Volatile.Read(ref done), queued.Count);
+            await Task.WhenAll(work).ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
             App.Logger.WriteLine(LOG_IDENT, "Community feed scanned " + queued.Count + " places");
         }
         catch (OperationCanceledException) { }
@@ -141,26 +169,20 @@ public static class RoReviewCommunityFeed
             await Task.Delay(TimeSpan.FromTicks(wait), token).ConfigureAwait(false);
     }
 
-    private static async Task FetchPlaceCountedAsync(long placeId, CommunityGameInfo source, SemaphoreSlim gate, Action<CommunityGameInfo, IReadOnlyList<CommunityReview>> onReviews, Action onDone, CancellationToken token)
-    {
-        try
-        {
-            await FetchPlaceAsync(placeId, source, gate, onReviews, token).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException) { }
-        finally
-        {
-            onDone();
-        }
-    }
-
-    private static async Task FetchPlaceAsync(long placeId, CommunityGameInfo source, SemaphoreSlim gate, Action<CommunityGameInfo, IReadOnlyList<CommunityReview>> onReviews, CancellationToken token)
+    private static async Task FetchPlaceAsync(long placeId, CommunityGameInfo source, SemaphoreSlim gate, Action<CommunityGameInfo, IReadOnlyList<CommunityReview>, RoReviewData> onReviews, CancellationToken token)
     {
         const string LOG_IDENT = "RoReviewCommunityFeed::FetchPlaceAsync";
-        await gate.WaitAsync(token).ConfigureAwait(false);
         try
         {
-            RoReviewService.ReviewData? data = null;
+            await gate.WaitAsync(token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+        try
+        {
+            RoReviewData? data = null;
             for (int attempt = 0; attempt < 4 && data == null; attempt++)
             {
                 await RoReviewService.WaitForCooldownAsync(token).ConfigureAwait(false);
@@ -171,53 +193,29 @@ public static class RoReviewCommunityFeed
             }
             if (data == null)
                 return;
-            List<CommunityReview> added = new();
             CommunityGameInfo info;
+            List<CommunityReview> reviews;
             lock (CacheLock)
             {
+                if (!RoReviewService.IsCurrent(data))
+                    return;
                 FeedCache cache = GetCacheLocked();
-                cache.Checked[placeId] = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                 info = Merge(cache.Games.TryGetValue(placeId, out CommunityGameInfo? known) ? known : null, source);
                 cache.Games[placeId] = info;
-                cache.Reviews.RemoveAll(r => r.PlaceId == placeId);
-                foreach (RoReviewService.ReviewEntry entry in data.Reviews)
-                {
-                    if (string.IsNullOrWhiteSpace(entry.Content))
-                        continue;
-                    CommunityReview review = new()
-                    {
-                        Id = entry.Id,
-                        PlaceId = placeId,
-                        GameName = info.Name,
-                        AuthorName = entry.AuthorName,
-                        AuthorId = entry.AuthorId,
-                        AvatarUrl = entry.AvatarUrl ?? string.Empty,
-                        Content = entry.Content,
-                        CreatedAt = entry.CreatedAt,
-                        UnixTime = entry.UnixTime,
-                        UpCount = entry.UpCount,
-                        DownCount = entry.DownCount,
-                    };
-                    cache.Reviews.Add(review);
-                    added.Add(review);
-                }
-                if (cache.Reviews.Count > MaxReviews)
-                    cache.Reviews = cache.Reviews.OrderByDescending(static r => r.UnixTime).Take(MaxReviews).ToList();
+                reviews = StoreLocked(cache, data, info.Name);
             }
-            if (added.Count == 0)
-                return;
-            if (info.IconUrl.Length == 0 || info.ThumbnailUrl.Length == 0 || info.CreatorName.Length == 0 || info.Name.Length == 0)
+            if (reviews.Count > 0 && (info.IconUrl.Length == 0 || info.ThumbnailUrl.Length == 0 || info.CreatorName.Length == 0 || info.Name.Length == 0))
             {
-                CommunityGameInfo enriched = await EnrichAsync(info, token).ConfigureAwait(false);
+                info = await EnrichAsync(info, token).ConfigureAwait(false);
                 lock (CacheLock)
-                    GetCacheLocked().Games[placeId] = enriched;
-                info = enriched;
+                    GetCacheLocked().Games[placeId] = info;
             }
-            onReviews(info, added);
+            onReviews(info, reviews, data);
         }
         catch (OperationCanceledException)
         {
-            throw;
+            lock (CacheLock)
+                GetCacheLocked().Checked.Remove(placeId);
         }
         catch (Exception ex)
         {
@@ -227,6 +225,33 @@ public static class RoReviewCommunityFeed
         {
             gate.Release();
         }
+    }
+
+    private static List<CommunityReview> StoreLocked(FeedCache cache, RoReviewData data, string gameName)
+    {
+        List<CommunityReview> reviews = data.Reviews.ConvertAll(entry => new CommunityReview
+        {
+            Id = entry.Id,
+            PlaceId = entry.PlaceId,
+            GameName = gameName,
+            AuthorName = entry.AuthorName,
+            AuthorId = entry.AuthorId,
+            AvatarUrl = entry.AvatarUrl ?? string.Empty,
+            Content = entry.Content,
+            IsEdited = entry.IsEdited,
+            UnixTime = entry.UnixTime,
+            UpCount = entry.Rating.Up,
+            DownCount = entry.Rating.Down,
+            ViewerId = entry.Rating.ViewerId,
+            Vote = entry.Rating.Vote,
+            Mentions = entry.Mentions,
+        });
+        cache.Checked[data.PlaceId] = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        cache.Reviews.RemoveAll(review => review.PlaceId == data.PlaceId);
+        cache.Reviews.AddRange(reviews);
+        if (cache.Reviews.Count > MaxReviews)
+            cache.Reviews = cache.Reviews.OrderByDescending(static review => review.UnixTime).Take(MaxReviews).ToList();
+        return reviews;
     }
 
     private static CommunityGameInfo Merge(CommunityGameInfo? known, CommunityGameInfo source)
@@ -284,11 +309,7 @@ public static class RoReviewCommunityFeed
                                 break;
                             }
         }
-        catch (OperationCanceledException)
-        {
-            throw;
-        }
-        catch (Exception ex)
+        catch (Exception ex) when (!token.IsCancellationRequested)
         {
             App.Logger.WriteLine(LOG_IDENT, ex.Message);
         }
@@ -323,6 +344,17 @@ public static class RoReviewCommunityFeed
         catch (Exception ex)
         {
             App.Logger.WriteLine(LOG_IDENT, ex.Message);
+        }
+    }
+
+    private static void AddStalePlaces(ConcurrentDictionary<long, CommunityGameInfo> places)
+    {
+        lock (CacheLock)
+        {
+            FeedCache cache = GetCacheLocked();
+            foreach (KeyValuePair<long, CommunityGameInfo> game in cache.Games)
+                if (!cache.Checked.ContainsKey(game.Key))
+                    places.TryAdd(game.Key, game.Value);
         }
     }
 
@@ -480,6 +512,7 @@ public static class RoReviewCommunityFeed
         _cache.Reviews ??= new();
         _cache.Games ??= new();
         _cache.Checked ??= new();
+        _cache.Reviews.RemoveAll(static review => review == null || string.IsNullOrEmpty(review.Id) || string.IsNullOrEmpty(review.Content));
         return _cache;
     }
 

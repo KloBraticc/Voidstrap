@@ -4366,6 +4366,9 @@ Windows आपसे आगे प्रमाणपत्र हटाने �
   <data name="Ui.Session.You" xml:space="preserve">
     <value>आप</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>संपादित</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>वोट</value>
   </data>

@@ -4366,6 +4366,9 @@ Soraty ny fehezanteny marina aseho etsy ambany mba hanaiky ireo fameperana ireo 
   <data name="Ui.Session.You" xml:space="preserve">
     <value>ianao</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>novaina</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>vato</value>
   </data>

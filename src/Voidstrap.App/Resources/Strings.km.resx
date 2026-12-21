@@ -4366,6 +4366,9 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Session.You" xml:space="preserve">
     <value>អ្នក</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>បានកែសម្រួល</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ការបោះឆ្នោត</value>
   </data>

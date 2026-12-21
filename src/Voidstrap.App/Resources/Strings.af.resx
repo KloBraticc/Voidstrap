@@ -4366,6 +4366,9 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Jy</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>gewysig</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>stemme</value>
   </data>

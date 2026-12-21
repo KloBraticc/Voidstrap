@@ -4366,6 +4366,9 @@ Escribe a frase exacta que se mostra a continuación para aceptar estas restrici
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Ti</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>editado</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>votos</value>
   </data>

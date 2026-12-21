@@ -5907,6 +5907,9 @@ Ralat: {0}</value>
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Anda</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>disunting</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>undian</value>
   </data>

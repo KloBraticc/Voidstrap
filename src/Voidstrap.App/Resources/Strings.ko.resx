@@ -5940,6 +5940,9 @@ Voidstrap이 바탕 화면 폴더에 쓸 수 없습니다.</value>
   <data name="Ui.Session.You" xml:space="preserve">
     <value>나</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>수정됨</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>표</value>
   </data>

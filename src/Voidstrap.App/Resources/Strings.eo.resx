@@ -4366,6 +4366,9 @@ Tajpu la precizan frazon montritan sube por akcepti ĉi tiujn limigojn kaj daŭr
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Vi</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>redaktita</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>voĉoj</value>
   </data>

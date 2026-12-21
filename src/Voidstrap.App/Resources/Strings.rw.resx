@@ -4366,6 +4366,9 @@ Andika interuro nyayo yerekanwe hepfo kugirango wemere ibyo bibuza hanyuma ukome
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Wowe</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>byahinduwe</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>amajwi</value>
   </data>

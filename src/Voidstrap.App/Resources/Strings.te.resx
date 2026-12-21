@@ -4366,6 +4366,9 @@ Windows తదుపరి ప్రమాణపత్రాన్ని తొ�
   <data name="Ui.Session.You" xml:space="preserve">
     <value>మీరు</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>సవరించబడింది</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ఓట్లు</value>
   </data>

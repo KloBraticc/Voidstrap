@@ -4673,6 +4673,9 @@ Type the exact phrase shown below to accept these restrictions and continue.</va
   <data name="Ui.Session.You" xml:space="preserve">
     <value>You</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>edited</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>votes</value>
   </data>

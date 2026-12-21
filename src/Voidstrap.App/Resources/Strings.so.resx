@@ -4366,6 +4366,9 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Adiga</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>la tafatiray</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>codadka</value>
   </data>

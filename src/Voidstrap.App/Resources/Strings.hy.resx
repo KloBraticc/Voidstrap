@@ -4366,6 +4366,9 @@ Windows-ը ձեզ կխնդրի հաջորդիվ հաստատել վկայագր�
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Դուք</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>խմբագրված</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ձայներ</value>
   </data>

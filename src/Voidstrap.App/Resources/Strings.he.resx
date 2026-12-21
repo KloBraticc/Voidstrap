@@ -4366,6 +4366,9 @@ Windows יבקש ממך לאשר את מחיקת האישור הבא. לחץ ע�
   <data name="Ui.Session.You" xml:space="preserve">
     <value>אַתָה</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>נערך</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>הצבעות</value>
   </data>

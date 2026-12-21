@@ -4366,6 +4366,9 @@ Windows আপনাকে পরবর্তী শংসাপত্র মু
   <data name="Ui.Session.You" xml:space="preserve">
     <value>আপনি</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>সম্পাদিত</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ভোট</value>
   </data>

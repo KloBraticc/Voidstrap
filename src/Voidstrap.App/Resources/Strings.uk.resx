@@ -5943,6 +5943,9 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Ви</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>відредаговано</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>голосів</value>
   </data>

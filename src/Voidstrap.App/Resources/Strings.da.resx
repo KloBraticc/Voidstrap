@@ -4366,6 +4366,9 @@ Indtast den nøjagtige sætning vist nedenfor for at acceptere disse begrænsnin
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Du</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>redigeret</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>stemmer</value>
   </data>

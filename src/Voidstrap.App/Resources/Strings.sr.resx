@@ -4366,6 +4366,9 @@ Windows ће тражити да потврдите брисање сертиф�
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Ви</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>уређено</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>гласови</value>
   </data>

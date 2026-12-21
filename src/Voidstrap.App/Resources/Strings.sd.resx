@@ -4366,6 +4366,9 @@ Windows توهان کان پڇا ڳاڇا ڪندو تصديق ڪرڻ جي تصد
   <data name="Ui.Session.You" xml:space="preserve">
     <value>توهان</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>ترميم ٿيل</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ووٽ</value>
   </data>

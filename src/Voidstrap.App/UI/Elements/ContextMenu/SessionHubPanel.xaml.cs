@@ -14,7 +14,6 @@ public partial class SessionHubPanel : Window
     private readonly ObservableCollection<LibraryEventEntry> _events = new();
     private readonly ObservableCollection<GameSocialLink> _links = new();
     private readonly ObservableCollection<LibraryBadgeEntry> _badges = new();
-    private readonly SessionReviewPanel _review;
     private readonly long _universeId;
     private readonly string _gameName;
     private volatile bool _closed;
@@ -36,8 +35,7 @@ public partial class SessionHubPanel : Window
         EventList.ItemsSource = _events;
         LinkList.ItemsSource = _links;
         BadgeList.ItemsSource = _badges;
-        _review = new SessionReviewPanel(activity);
-        ReviewHost.Content = _review.DetachContent();
+        Reviews.SetGame(_universeId, activity?.Data?.PlaceId ?? 0);
         Closed += OnHubClosed;
         _ = LoadAsync();
     }
@@ -48,8 +46,6 @@ public partial class SessionHubPanel : Window
         _closed = true;
         _lifetime.Cancel();
         _lifetime.Dispose();
-        ReviewHost.Content = null;
-        _review.ReleaseDetached();
     }
 
     private async Task LoadAsync()

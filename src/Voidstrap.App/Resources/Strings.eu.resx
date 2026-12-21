@@ -4366,6 +4366,9 @@ Idatzi behean agertzen den esaldi zehatza murrizketa hauek onartzeko eta jarrait
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Zuk</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>editatua</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>botoak</value>
   </data>

@@ -4366,6 +4366,9 @@ Shkruani frazën e saktë të treguar më poshtë për të pranuar këto kufizim
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Ju</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>redaktuar</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>vota</value>
   </data>

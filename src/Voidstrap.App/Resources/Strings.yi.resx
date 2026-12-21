@@ -4366,6 +4366,9 @@ Windows וועט פרעגן איר צו באַשטעטיקן די דיליטינ
   <data name="Ui.Session.You" xml:space="preserve">
     <value>איר</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>רעדאַגירט</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>שטימען</value>
   </data>

@@ -4366,6 +4366,9 @@ Windows მოგთხოვთ შემდეგ დაადასტურ�
   <data name="Ui.Session.You" xml:space="preserve">
     <value>შენ</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>რედაქტირებულია</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ხმები</value>
   </data>

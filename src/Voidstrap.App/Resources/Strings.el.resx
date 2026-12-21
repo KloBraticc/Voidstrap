@@ -4366,6 +4366,9 @@
   <data name="Ui.Session.You" xml:space="preserve">
     <value>Εσείς</value>
   </data>
+  <data name="Ui.Session.Edited" xml:space="preserve">
+    <value>έγινε επεξεργασία</value>
+  </data>
   <data name="Ui.Session.Votes" xml:space="preserve">
     <value>ψήφους</value>
   </data>

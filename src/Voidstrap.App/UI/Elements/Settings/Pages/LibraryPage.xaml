@@ -1016,9 +1016,7 @@
                   <TextBlock Text="{resources:Loc Ui_Session_CommunityRating}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
                 </StackPanel>
               </TabItem.Header>
-              <StackPanel Margin="16">
-                <controls:RoReviewControl PlaceId="{Binding SelectedGame.PlaceId}" UniverseId="{Binding SelectedGame.UniverseId}" GameName="{Binding SelectedGame.Name}" />
-              </StackPanel>
+              <controls:RoReviewControl Margin="16" PlaceId="{Binding SelectedGame.PlaceId}" UniverseId="{Binding SelectedGame.UniverseId}" />
             </TabItem>
           </TabControl>
         </StackPanel>
