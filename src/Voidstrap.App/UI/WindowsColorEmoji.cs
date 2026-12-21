@@ -1,11 +1,11 @@
 using System.Buffers.Binary;
 using System.ComponentModel;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
-using System.Windows.Threading;
 
 namespace Voidstrap.UI;
 
@@ -24,6 +24,16 @@ internal static partial class WindowsColorEmoji
         TextBlock.TextProperty,
         typeof(TextBlock)
     );
+
+    private static readonly Func<UIElement, DrawingContext>? OpenContent = typeof(UIElement)
+        .GetMethod("RenderOpen", BindingFlags.Instance | BindingFlags.NonPublic, Type.EmptyTypes)
+        ?.CreateDelegate<Func<UIElement, DrawingContext>>();
+
+    private static readonly Action<TextBlock, DrawingContext>? RenderText = typeof(TextBlock)
+        .GetMethod("OnRender", BindingFlags.Instance | BindingFlags.NonPublic, [typeof(DrawingContext)])
+        ?.CreateDelegate<Action<TextBlock, DrawingContext>>();
+
+    private static readonly FieldInfo? ContentField = typeof(UIElement).GetField("_drawingContent", BindingFlags.Instance | BindingFlags.NonPublic);
 
     private static readonly ConditionalWeakTable<TextBlock, Tracker> Trackers = new();
     private static readonly ConditionalWeakTable<TextBlock, object> Hooked = new();
@@ -47,12 +57,12 @@ internal static partial class WindowsColorEmoji
         public Tracker(TextBlock block) => Block = block;
 
         public readonly TextBlock Block;
-        public EmojiAdorner? Adorner;
-        public bool Watching;
         public readonly List<(Run Run, object Original)> Hidden = new();
-        public bool Pending;
+        public List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> Items = new();
+        public bool Watching;
         public bool Hiding;
         public string? Snapshot;
+        public object? Painted;
 
         public void Watch()
         {
@@ -72,8 +82,15 @@ internal static partial class WindowsColorEmoji
 
         private void OnLayoutUpdated(object? sender, EventArgs e)
         {
-            if (!Hiding && IsHiddenDetached(Block))
+            if (Hiding || !Block.IsMeasureValid || !Block.IsArrangeValid)
+                return;
+            object? content = ContentField?.GetValue(Block);
+            if (content == null || ReferenceEquals(content, Painted))
+                return;
+            if (!string.Equals(ContentText(Block), Snapshot, StringComparison.Ordinal) || IsHiddenDetached(this))
                 Apply(Block);
+            else
+                Paint(this);
         }
     }
 
@@ -82,6 +99,11 @@ internal static partial class WindowsColorEmoji
         if (_installed || !Voidstrap.Utility.Platform.IsWindows)
             return;
         _installed = true;
+        if (OpenContent == null || RenderText == null || ContentField == null)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Color emoji are off because this .NET version draws text differently");
+            return;
+        }
         EventManager.RegisterClassHandler(typeof(TextBlock), FrameworkElement.SizeChangedEvent, new SizeChangedEventHandler(OnSizeChanged));
     }
 
@@ -91,10 +113,8 @@ internal static partial class WindowsColorEmoji
             return;
         if (Trackers.TryGetValue(block, out Tracker? tracker))
         {
-            if (!string.Equals(block.Text, tracker.Snapshot, StringComparison.Ordinal) || IsHiddenDetached(block))
+            if (!string.Equals(ContentText(block), tracker.Snapshot, StringComparison.Ordinal) || IsHiddenDetached(tracker))
                 Apply(block);
-            else
-                tracker.Adorner?.InvalidateVisual();
             return;
         }
         if (!Hooked.TryGetValue(block, out _))
@@ -134,69 +154,28 @@ internal static partial class WindowsColorEmoji
             Apply(block);
     }
 
-    private static void QueueApply(TextBlock block)
-    {
-        if (!Trackers.TryGetValue(block, out Tracker? tracker) || tracker.Pending)
-            return;
-        tracker.Pending = true;
-        block.Dispatcher.BeginInvoke(DispatcherPriority.Loaded, ApplyPending, block);
-    }
-
-    private static readonly DispatcherOperationCallback ApplyPending = ApplyPendingCore;
-
-    private static object? ApplyPendingCore(object state)
-    {
-        TextBlock block = (TextBlock)state;
-        if (Trackers.TryGetValue(block, out Tracker? tracker))
-        {
-            tracker.Pending = false;
-            Apply(block);
-        }
-        return null;
-    }
-
     private static void Apply(TextBlock block)
     {
         if (!Trackers.TryGetValue(block, out Tracker? tracker))
             return;
-        string text = block.Text;
+        string text = ContentText(block);
         tracker.Snapshot = text;
         if (!MayContainEmoji(text) || !EnsureFont() || !HasEmoji(block, text))
         {
             Clear(block, tracker);
             return;
         }
-        AdornerLayer? layer = AdornerLayer.GetAdornerLayer(block);
-        if (layer == null)
-        {
+        tracker.Items = Hide(block, tracker);
+        if (tracker.Items.Count == 0)
             Clear(block, tracker);
-            tracker.Snapshot = null;
-            return;
-        }
-        List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> found = Hide(block, tracker);
-        if (found.Count == 0)
-        {
-            Clear(block, tracker);
-            return;
-        }
-        if (tracker.Adorner == null)
-        {
-            tracker.Adorner = new EmojiAdorner(block);
-            layer.Add(tracker.Adorner);
-        }
-        tracker.Adorner.SetItems(found, text);
     }
 
     private static void Clear(TextBlock block, Tracker tracker)
     {
         tracker.Unwatch();
+        tracker.Items = new();
+        tracker.Painted = null;
         Restore(block, tracker);
-        if (tracker.Adorner != null)
-        {
-            tracker.Adorner.Detach();
-            AdornerLayer.GetAdornerLayer(block)?.Remove(tracker.Adorner);
-            tracker.Adorner = null;
-        }
     }
 
     private static List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> Hide(TextBlock block, Tracker tracker)
@@ -210,10 +189,8 @@ internal static partial class WindowsColorEmoji
         {
             if (item.start.Parent is not Run run || !ReferenceEquals(item.end.Parent, run))
                 continue;
-            int position = CharacterIndex(content, item.start) + 1;
+            int position = content.GetOffsetToPosition(item.start);
             int count = item.start.GetOffsetToPosition(item.end);
-            if (position < content.GetOffsetToPosition(run.ContentStart) || position + count > content.GetOffsetToPosition(run.ContentEnd))
-                continue;
             if (!effects.TryGetValue(run, out TextEffectCollection? collection))
             {
                 collection = new TextEffectCollection();
@@ -241,24 +218,6 @@ internal static partial class WindowsColorEmoji
             Refresh(block);
         }
         return hidden;
-    }
-
-    private static int CharacterIndex(TextPointer from, TextPointer to)
-    {
-        int index = 0;
-        TextPointer? pointer = from;
-        while (pointer != null && pointer.CompareTo(to) < 0)
-        {
-            if (pointer.GetPointerContext(LogicalDirection.Forward) == TextPointerContext.Text)
-            {
-                TextPointer next = pointer.GetNextContextPosition(LogicalDirection.Forward) ?? to;
-                index += next.CompareTo(to) > 0 ? pointer.GetOffsetToPosition(to) : pointer.GetOffsetToPosition(next);
-                pointer = next;
-                continue;
-            }
-            pointer = pointer.GetNextContextPosition(LogicalDirection.Forward);
-        }
-        return index;
     }
 
     private static void Restore(TextBlock block, Tracker tracker)
@@ -293,16 +252,21 @@ internal static partial class WindowsColorEmoji
         block.InvalidateVisual();
     }
 
-    private static bool IsHiddenDetached(TextBlock block)
+    private static bool IsHiddenDetached(Tracker tracker)
     {
-        if (!Trackers.TryGetValue(block, out Tracker? tracker))
-            return false;
         foreach ((Run run, _) in tracker.Hidden)
         {
-            if (!run.ContentStart.IsInSameDocument(block.ContentStart))
+            if (!run.ContentStart.IsInSameDocument(tracker.Block.ContentStart))
                 return true;
         }
         return false;
+    }
+
+    private static string ContentText(TextBlock block)
+    {
+        if (block.Text.Length > 0 || !LogicalTreeHelper.GetChildren(block).GetEnumerator().MoveNext())
+            return block.Text;
+        return new TextRange(block.ContentStart, block.ContentEnd).Text;
     }
 
     private static bool MayContainEmoji(string? text)
@@ -610,211 +574,57 @@ internal static partial class WindowsColorEmoji
         return built;
     }
 
-    private sealed class EmojiAdorner : Adorner
+    private static void Paint(Tracker tracker)
     {
-        private readonly TextBlock _block;
-        private const int MaxRenderRetries = 3;
-        private List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> _items = new();
-        private int _retries;
-        private string? _snapshot;
-        private DrawingGroup? _last;
-        private const long FollowWindowMs = 1200;
-        private bool _following;
-        private long _followUntil;
-        private Matrix _lastTransform;
-        private double _lastOpacity = 1.0;
-        private static readonly ConditionalWeakTable<EmojiAdorner, object> Active = new();
-        private static bool _transitionsHooked;
-
-        public EmojiAdorner(TextBlock block)
-            : base(block)
+        if (OpenContent == null || RenderText == null || ContentField == null)
+            return;
+        using (DrawingContext context = OpenContent(tracker.Block))
         {
-            _block = block;
-            IsHitTestVisible = false;
-            _block.IsVisibleChanged += OnBlockVisibilityChanged;
-            Active.AddOrUpdate(this, Active);
-            if (!_transitionsHooked)
-            {
-                _transitionsHooked = true;
-                Wpf.Ui.Animations.Transitions.AnimationStarted += OnAnimationStarted;
-            }
+            RenderText(tracker.Block, context);
+            Draw(context, tracker.Block, tracker.Items);
         }
+        tracker.Painted = ContentField.GetValue(tracker.Block);
+    }
 
-        private static void OnAnimationStarted(object? sender, EventArgs e)
+    private static void Draw(DrawingContext dc, TextBlock block, List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> items)
+    {
+        Brush foreground = block.Foreground ?? Brushes.White;
+        double scale = block.FontSize / OutlineEmSize;
+        double mirror = block.FlowDirection == FlowDirection.RightToLeft ? -1.0 : 1.0;
+        dc.PushClip(new RectangleGeometry(new Rect(block.RenderSize)));
+        foreach ((TextPointer start, TextPointer end, ushort[] glyphs) in items)
         {
-            foreach (KeyValuePair<EmojiAdorner, object> entry in Active)
-            {
-                if (entry.Key._block.IsVisible)
-                    entry.Key.Follow();
-            }
-        }
-
-        public void SetItems(List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> items, string snapshot)
-        {
-            _items = items;
-            _snapshot = snapshot;
-            _retries = 0;
-            InvalidateVisual();
-            Follow();
-        }
-
-        private void Follow()
-        {
-            _followUntil = Environment.TickCount64 + FollowWindowMs;
-            if (_following)
-                return;
-            _following = true;
-            _lastTransform = CurrentTransform() ?? Matrix.Identity;
-            _lastOpacity = CumulativeOpacity();
-            CompositionTarget.Rendering += OnRendering;
-        }
-
-        private void StopFollowing()
-        {
-            if (!_following)
-                return;
-            _following = false;
-            CompositionTarget.Rendering -= OnRendering;
-        }
-
-        private Matrix? CurrentTransform()
-        {
-            if (VisualTreeHelper.GetParent(this) is not AdornerLayer layer || layer.FindCommonVisualAncestor(_block) == null)
-                return null;
-            return _block.TransformToVisual(layer) is Transform transform ? transform.Value : null;
-        }
-
-        private double CumulativeOpacity()
-        {
-            double opacity = 1.0;
-            DependencyObject? stop = VisualTreeHelper.GetParent(this) is Visual layer ? VisualTreeHelper.GetParent(layer) : null;
-            DependencyObject? current = _block;
-            while (current != null && !ReferenceEquals(current, stop))
-            {
-                if (current is UIElement element)
-                    opacity *= element.Opacity;
-                current = VisualTreeHelper.GetParent(current);
-            }
-            return opacity;
-        }
-
-        private void OnRendering(object? sender, EventArgs e)
-        {
-            Matrix? current = _block.IsVisible && _items.Count > 0 ? CurrentTransform() : null;
-            if (current == null)
-            {
-                StopFollowing();
-                return;
-            }
-            bool changed = false;
-            if (current.Value != _lastTransform)
-            {
-                _lastTransform = current.Value;
-                changed = true;
-                (VisualTreeHelper.GetParent(this) as AdornerLayer)?.Update(_block);
-            }
-            double opacity = CumulativeOpacity();
-            if (Math.Abs(opacity - _lastOpacity) > 0.001)
-            {
-                _lastOpacity = opacity;
-                changed = true;
-                InvalidateVisual();
-            }
-            if (changed)
-                _followUntil = Environment.TickCount64 + FollowWindowMs;
-            else if (Environment.TickCount64 > _followUntil)
-            {
-                StopFollowing();
-            }
-        }
-
-        private void RetryRender()
-        {
-            if (_retries >= MaxRenderRetries)
-                return;
-            _retries++;
-            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(InvalidateVisual));
-        }
-
-        public void Detach()
-        {
-            _block.IsVisibleChanged -= OnBlockVisibilityChanged;
-            Active.Remove(this);
-            StopFollowing();
-            _items = new();
-            _last = null;
-        }
-
-        private void OnBlockVisibilityChanged(object sender, DependencyPropertyChangedEventArgs e)
-        {
-            InvalidateVisual();
-            if (_block.IsVisible)
-                Follow();
-        }
-
-        protected override void OnRender(DrawingContext dc)
-        {
-            if (!_block.IsVisible || _items.Count == 0)
-                return;
-            if (!string.Equals(_block.Text, _snapshot, StringComparison.Ordinal) || IsHiddenDetached(_block))
-            {
-                if (_last != null)
-                    dc.DrawDrawing(_last);
-                QueueApply(_block);
-                return;
-            }
-            DrawingGroup drawing = new();
-            using (DrawingContext context = drawing.Open())
-                Draw(context);
-            if (drawing.CanFreeze)
-                drawing.Freeze();
-            _last = drawing;
-            dc.DrawDrawing(drawing);
-        }
-
-        private void Draw(DrawingContext dc)
-        {
-            Brush foreground = _block.Foreground ?? Brushes.White;
-            double scale = _block.FontSize / OutlineEmSize;
-            dc.PushClip(new RectangleGeometry(new Rect(_block.RenderSize)));
-            dc.PushOpacity(CumulativeOpacity());
-            foreach ((TextPointer start, TextPointer end, ushort[] glyphs) in _items)
-            {
-                if (!start.IsInSameDocument(_block.ContentStart))
-                    continue;
-                Layer[]? layers = GetLayers(glyphs);
-                if (layers == null || layers.Length == 0)
-                    continue;
-                Rect from = start.GetCharacterRect(LogicalDirection.Forward);
-                Rect to = end.GetCharacterRect(LogicalDirection.Backward);
-                if (from.IsEmpty || to.IsEmpty)
-                {
-                    RetryRender();
-                    continue;
-                }
-                double width = Math.Abs(to.Y - from.Y) < 0.5 && to.X > from.X ? to.X - from.X : _block.FontSize;
-                Rect bounds = Rect.Empty;
-                foreach (Layer layer in layers)
-                    bounds.Union(layer.Geometry.Bounds);
-                if (bounds.IsEmpty)
-                    continue;
-                double fit = Math.Min(scale, width / Math.Max(bounds.Width, 1.0));
-                double centerX = from.X + width / 2.0;
-                double centerY = from.Y + from.Height / 2.0;
-                dc.PushTransform(new MatrixTransform(
-                    fit,
-                    0,
-                    0,
-                    fit,
-                    centerX - (bounds.X + bounds.Width / 2.0) * fit,
-                    centerY - (bounds.Y + bounds.Height / 2.0) * fit
-                ));
-                foreach (Layer layer in layers)
-                    dc.DrawGeometry(layer.Fill ?? foreground, null, layer.Geometry);
-                dc.Pop();
-            }
-            dc.Pop();
+            Layer[]? layers = GetLayers(glyphs);
+            if (layers == null || layers.Length == 0)
+                continue;
+            Rect from = start.GetCharacterRect(LogicalDirection.Forward);
+            Rect to = end.GetCharacterRect(LogicalDirection.Backward);
+            if (from.IsEmpty || to.IsEmpty)
+                continue;
+            bool sameLine = Math.Abs(to.Y - from.Y) < 0.5;
+            double width = sameLine ? Math.Abs(to.X - from.X) : block.FontSize;
+            if (width < 0.5)
+                continue;
+            Rect bounds = Rect.Empty;
+            foreach (Layer layer in layers)
+                bounds.Union(layer.Geometry.Bounds);
+            if (bounds.IsEmpty)
+                continue;
+            double fit = Math.Min(scale, width / Math.Max(bounds.Width, 1.0));
+            double centerX = (sameLine ? Math.Min(from.X, to.X) : from.X) + width / 2.0;
+            double centerY = from.Y + from.Height / 2.0;
+            dc.PushTransform(new MatrixTransform(
+                fit * mirror,
+                0,
+                0,
+                fit,
+                centerX - (bounds.X + bounds.Width / 2.0) * fit * mirror,
+                centerY - (bounds.Y + bounds.Height / 2.0) * fit
+            ));
+            foreach (Layer layer in layers)
+                dc.DrawGeometry(layer.Fill ?? foreground, null, layer.Geometry);
             dc.Pop();
         }
+        dc.Pop();
     }
 }
