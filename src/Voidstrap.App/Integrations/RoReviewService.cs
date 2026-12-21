@@ -63,6 +63,8 @@ public static class RoReviewService
     private static Task<bool>? _currentAuthTask;
     private static CancellationTokenSource? _currentAuthCancellation;
     private static MutationContext? _currentAuthContext;
+    private static bool _currentAuthAllowsBrowser;
+    private static long _silentSignInFailedIdentity = -1;
     private static long _authUnavailableUntil;
 
     private sealed record SessionSnapshot(string Token, long UserId, string? Username, long Generation);
@@ -1271,7 +1273,23 @@ public static class RoReviewService
         return await AuthenticateAsync(context).ConfigureAwait(false) ? RoReviewSignIn.SignedIn : RoReviewSignIn.Failed;
     }
 
-    public static Task<bool> AuthenticateAsync(MutationContext? context = null)
+    public static async Task<bool> TrySilentSignInAsync()
+    {
+        if (IsAuthenticated)
+            return true;
+        MutationContext context = CaptureMutationContext();
+        if (Interlocked.Read(ref _silentSignInFailedIdentity) == context._identityGeneration)
+            return false;
+        string? cookie = await Task.Run(() => RobloxCookie.Get()).ConfigureAwait(false);
+        if (string.IsNullOrEmpty(cookie))
+            return false;
+        bool ok = await AuthenticateAsync(context, false).ConfigureAwait(false);
+        if (!ok && IsMutationContextCurrent(context))
+            Interlocked.Exchange(ref _silentSignInFailedIdentity, context._identityGeneration);
+        return ok;
+    }
+
+    public static Task<bool> AuthenticateAsync(MutationContext? context = null, bool allowBrowser = true)
     {
         const string LOG_IDENT = "RoReviewService::AuthenticateAsync";
 
@@ -1293,9 +1311,9 @@ public static class RoReviewService
             if (_currentAuthTask != null && !_currentAuthTask.IsCompleted)
             {
                 authenticationTask = _currentAuthTask;
-                if (_currentAuthContext != null && IsSameMutationIdentity(expectedContext, _currentAuthContext))
+                if (_currentAuthContext != null && IsSameMutationIdentity(expectedContext, _currentAuthContext) && (_currentAuthAllowsBrowser || !allowBrowser))
                     return CompleteAuthenticationAsync(authenticationTask, expectedContext);
-                return AuthenticateAfterCurrentAsync(authenticationTask, expectedContext);
+                return AuthenticateAfterCurrentAsync(authenticationTask, expectedContext, allowBrowser);
             }
 
             CancellationTokenSource cancellation = new();
@@ -1303,7 +1321,8 @@ public static class RoReviewService
             long generation = _sessionGeneration;
             _currentAuthCancellation = cancellation;
             _currentAuthContext = expectedContext;
-            _currentAuthTask = Task.Run(() => RunAuthenticationAsync(generation, expectedContext, cancellation));
+            _currentAuthAllowsBrowser = allowBrowser;
+            _currentAuthTask = Task.Run(() => RunAuthenticationAsync(generation, expectedContext, cancellation, allowBrowser));
             authenticationTask = _currentAuthTask;
         }
 
@@ -1319,15 +1338,19 @@ public static class RoReviewService
         return session != null && IsCurrentSession(session) && IsMutationContextCurrent(context, session);
     }
 
-    private static async Task<bool> AuthenticateAfterCurrentAsync(Task<bool> authenticationTask, MutationContext context)
+    private static async Task<bool> AuthenticateAfterCurrentAsync(Task<bool> authenticationTask, MutationContext context, bool allowBrowser)
     {
         await authenticationTask.ConfigureAwait(false);
         if (!IsMutationContextCurrent(context))
             return false;
-        return await AuthenticateAsync(context).ConfigureAwait(false);
+        if (IsAuthenticated)
+            return await CompleteAuthenticationAsync(Task.FromResult(true), context).ConfigureAwait(false);
+        if (allowBrowser)
+            Interlocked.Exchange(ref _authUnavailableUntil, 0);
+        return await AuthenticateAsync(context, allowBrowser).ConfigureAwait(false);
     }
 
-    private static async Task<bool> RunAuthenticationAsync(long generation, MutationContext context, CancellationTokenSource cancellation)
+    private static async Task<bool> RunAuthenticationAsync(long generation, MutationContext context, CancellationTokenSource cancellation, bool allowBrowser)
     {
         const string LOG_IDENT = "RoReviewService::RunAuthenticationAsync";
 
@@ -1343,8 +1366,8 @@ public static class RoReviewService
             if (!IsSessionGenerationCurrent(generation) || !IsMutationContextCurrent(context))
                 return false;
 
-            bool authenticated = await DoAuthenticateAsync(generation, context, ct).ConfigureAwait(false);
-            if (!authenticated && !ct.IsCancellationRequested)
+            bool authenticated = await DoAuthenticateAsync(generation, context, allowBrowser, ct).ConfigureAwait(false);
+            if (!authenticated && allowBrowser && !ct.IsCancellationRequested)
             {
                 long until = Environment.TickCount64 + AuthFailureCooldownMs;
                 if (until > Interlocked.Read(ref _authUnavailableUntil))
@@ -1380,7 +1403,7 @@ public static class RoReviewService
 
     private static void RaiseAuthStateChanged() => AuthStateChanged?.Invoke();
 
-    private static async Task<bool> DoAuthenticateAsync(long generation, MutationContext context, CancellationToken ct)
+    private static async Task<bool> DoAuthenticateAsync(long generation, MutationContext context, bool allowBrowser, CancellationToken ct)
     {
         const string LOG_IDENT = "RoReviewService::DoAuthenticateAsync";
 
@@ -1403,6 +1426,11 @@ public static class RoReviewService
             return false;
 
         bool authorized = await AuthorizeWithAccountAsync(challenge, account.UserId, ct).ConfigureAwait(false);
+        if (!authorized && !allowBrowser)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Automatic sign in could not approve RoReview for this account");
+            return false;
+        }
         if (!authorized)
         {
             App.Logger.WriteLine(LOG_IDENT, "Opening the RoReview approval page in the browser");

@@ -153,6 +153,7 @@ public partial class RoReviewControl : UserControl
         if (_observedSessionUserId != RoReviewService.SessionUserId)
             ApplyAuthChange();
         RefreshAuthStatus();
+        _ = RoReviewService.TrySilentSignInAsync();
         _ = ReloadAsync();
     }
 
@@ -295,6 +296,8 @@ public partial class RoReviewControl : UserControl
                 return;
             ApplyAuthChange();
             RefreshAuthStatus();
+            if (!RoReviewService.IsAuthenticated)
+                _ = RoReviewService.TrySilentSignInAsync();
             long placeId = _activePlaceId;
             if (placeId > 0)
                 _ = RoReviewService.FetchReviewsAsync(placeId, _lifetimeCts?.Token ?? CancellationToken.None);

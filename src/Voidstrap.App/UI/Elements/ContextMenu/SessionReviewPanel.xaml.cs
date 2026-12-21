@@ -381,6 +381,8 @@ public partial class SessionReviewPanel : Window
             if (_closed)
                 return;
             RefreshAuthStatus();
+            if (!RoReviewService.IsAuthenticated && _panelVisible)
+                _ = RoReviewService.TrySilentSignInAsync();
             long myId = RoReviewService.SessionUserId;
             bool sessionAdded = _observedSessionUserId == 0 && myId > 0;
             bool sessionChanged = _observedSessionUserId > 0 && myId != _observedSessionUserId;
@@ -455,6 +457,7 @@ public partial class SessionReviewPanel : Window
         {
             RefreshAuthStatus();
             UpdateEmptyState();
+            _ = RoReviewService.TrySilentSignInAsync();
             RoReviewService.ReviewData? result = await RoReviewService.FetchReviewsAsync(placeId, _ct);
             if (_closed || _ct.IsCancellationRequested)
                 return;
