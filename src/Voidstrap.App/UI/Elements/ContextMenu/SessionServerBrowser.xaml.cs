@@ -41,7 +41,7 @@ public partial class SessionServerBrowser : Window
     private readonly CancellationToken _lifetimeToken;
     private readonly List<ServerCard> _all = new();
     private readonly ConcurrentQueue<MatchmakerCandidate> _incoming = new();
-    private readonly HashSet<string> _seen = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, ServerCard> _byId = new(StringComparer.OrdinalIgnoreCase);
     private HashSet<string> _blocked = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, ImageSource> _avatarImages = new(StringComparer.Ordinal);
     private readonly HashSet<ServerCard> _avatarQueue = new();
@@ -177,17 +177,17 @@ public partial class SessionServerBrowser : Window
         }
     }
 
-    private ServerCard? FindClosestJoinableServer() =>
+    private ServerCard? FindClosestJoinableServer(bool locatedOnly) =>
         _all.FirstOrDefault(card =>
             card.CanJoin && card.Server != null && string.Equals(card.JobId, _bestJobId, StringComparison.OrdinalIgnoreCase)
         )
-        ?? _all.Where(card => card.CanJoin && card.Server != null && !card.IsBlocked)
-            .OrderBy(card => card.Server!.EstimatedPingMs)
+        ?? _all.Where(card => card.CanJoin && card.Server != null && !card.IsBlocked && (card.IsLocated || !locatedOnly))
+            .OrderBy(card => card.Ping)
             .FirstOrDefault();
 
     private void ClosestButton_Click(object sender, RoutedEventArgs e)
     {
-        if (FindClosestJoinableServer() is { } best)
+        if (FindClosestJoinableServer(_busy) is { } best)
         {
             _ = PortableOverlay.RunAsync(this, () => JoinAsync(best));
             return;
@@ -202,6 +202,8 @@ public partial class SessionServerBrowser : Window
     private void HopButton_Click(object sender, RoutedEventArgs e)
     {
         List<ServerCard> choices = _all.Where(card => card.CanJoin && card.Server != null && !card.IsBlocked && !card.IsFull).ToList();
+        if (choices.Any(card => card.IsLocated))
+            choices.RemoveAll(card => !card.IsLocated);
         if (choices.Count == 0)
         {
             StatusText.Text = _busy ? "Still looking for servers, try again in a moment" : "There is no other server to hop to";
@@ -310,7 +312,7 @@ public partial class SessionServerBrowser : Window
         _busy = true;
         int generation = ++_scanGeneration;
         _all.Clear();
-        _seen.Clear();
+        _byId.Clear();
         _incoming.Clear();
         _blocked = VoidstrapMatchmaker.GetBlockedDatacenters();
         _bestJobId = null;
@@ -331,30 +333,27 @@ public partial class SessionServerBrowser : Window
                 placeId,
                 ServerMatchmaker.ResolvePreferredDatacenterKey(placeId),
                 placeId == _gameData.PlaceId ? _gameData.JobId : null,
-                candidate => QueueResult(candidate, generation),
-                request.Token
+                candidate => QueueResults([candidate], generation),
+                request.Token,
+                servers => QueueResults(servers, generation)
             );
             if (_closed || _rescanPending)
                 return;
-            _incoming.Clear();
-            _all.Clear();
-            _seen.Clear();
+            DrainIncoming();
             _bestJobId = scan.Best?.JobId;
             foreach (MatchmakerCandidate server in scan.Servers)
-            {
-                if (_seen.Add(server.JobId))
-                    _all.Add(CreateCard(server));
-            }
+                _ = AddOrLocate(server);
+            StopLocating();
             UpdateRegions();
             Render();
             if (_tab == BrowserTab.Public)
                 StatusText.Text = DescribeScan(scan);
             if (scan.Listed > 0)
-                ScanSummaryText.Text = $"Found {_all.Count} of {scan.Listed} listed servers";
+                ScanSummaryText.Text = $"Found {_all.Count(card => card.IsLocated)} of {scan.Listed} listed servers";
             if (_joinBestWhenReady)
             {
                 _joinBestWhenReady = false;
-                if (FindClosestJoinableServer() is { } best)
+                if (FindClosestJoinableServer(false) is { } best)
                     _ = PortableOverlay.RunAsync(this, () => JoinAsync(best));
             }
         }
@@ -444,6 +443,7 @@ public partial class SessionServerBrowser : Window
     private void FinishPartialScan()
     {
         DrainIncoming();
+        StopLocating();
         UpdateRegions();
         Render();
         if (_tab == BrowserTab.Public)
@@ -463,17 +463,18 @@ public partial class SessionServerBrowser : Window
             _ => string.Empty,
         };
 
-    private void QueueResult(MatchmakerCandidate candidate, int generation)
+    private void QueueResults(IReadOnlyList<MatchmakerCandidate> candidates, int generation)
     {
         // Results from a scan that was replaced, for example by picking another place, are dropped
         if (_closed || generation != Volatile.Read(ref _scanGeneration))
             return;
-        _incoming.Enqueue(candidate);
+        foreach (MatchmakerCandidate candidate in candidates)
+            _incoming.Enqueue(candidate);
         if (Interlocked.Exchange(ref _renderPending, 1) != 0)
             return;
         try
         {
-            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(FlushIncoming));
+            Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(FlushIncoming));
         }
         catch (InvalidOperationException)
         {
@@ -486,32 +487,52 @@ public partial class SessionServerBrowser : Window
         Interlocked.Exchange(ref _renderPending, 0);
         if (_closed || !_busy)
             return;
-        if (!DrainIncoming())
+        (bool added, bool located) = DrainIncoming();
+        if (!added && !located)
             return;
         UpdateRegions();
-        Render();
+        if (_tab == BrowserTab.Public && (added || LocationChangesOrder()))
+            Render();
         if (_tab == BrowserTab.Public && !_joinBestWhenReady)
             StatusText.Text = string.Empty;
     }
 
-    private bool DrainIncoming()
+    private bool LocationChangesOrder() => SortBox.SelectedIndex == 2 || _blocked.Count > 0 || RegionBox.SelectedIndex > 0;
+
+    private (bool Added, bool Located) DrainIncoming()
     {
         bool added = false;
+        bool located = false;
         while (_incoming.TryDequeue(out MatchmakerCandidate? candidate))
         {
-            if (!_seen.Add(candidate.JobId))
-                continue;
-            _all.Add(CreateCard(candidate));
-            added = true;
+            if (AddOrLocate(candidate))
+                added = true;
+            else
+                located = true;
         }
-        return added;
+        return (added, located);
     }
 
-    private ServerCard CreateCard(MatchmakerCandidate server)
+    private bool AddOrLocate(MatchmakerCandidate server)
     {
-        bool blocked = _blocked.Contains(VoidstrapMatchmaker.BlockKey(server.Datacenter));
+        bool blocked = server.Datacenter != null && _blocked.Contains(VoidstrapMatchmaker.BlockKey(server.Datacenter));
+        if (_byId.TryGetValue(server.JobId, out ServerCard? card))
+        {
+            if (server.Datacenter != null && !card.IsLocated)
+                card.Locate(server, blocked);
+            return false;
+        }
         bool current = _placeId == _gameData.PlaceId && string.Equals(server.JobId, _gameData.JobId, StringComparison.OrdinalIgnoreCase);
-        return ServerCard.ForPublic(server, current, blocked);
+        card = ServerCard.ForPublic(server, current, blocked, locating: true);
+        _byId[server.JobId] = card;
+        _all.Add(card);
+        return true;
+    }
+
+    private void StopLocating()
+    {
+        foreach (ServerCard card in _all)
+            card.StopLocating();
     }
 
     private void UpdateRegions()
@@ -558,9 +579,9 @@ public partial class SessionServerBrowser : Window
                 query = query.Where(card => !card.IsFull);
             query = SortBox.SelectedIndex switch
             {
-                1 => query.OrderBy(card => card.IsBlocked).ThenBy(card => card.Playing).ThenBy(card => card.Ping),
+                1 => query.OrderBy(card => card.IsBlocked).ThenBy(card => card.Playing),
                 2 => query.OrderBy(card => card.IsBlocked).ThenBy(card => card.Ping),
-                _ => query.OrderBy(card => card.IsBlocked).ThenByDescending(card => card.Playing).ThenBy(card => card.Ping),
+                _ => query.OrderBy(card => card.IsBlocked).ThenByDescending(card => card.Playing),
             };
             cards = query.ToList();
             CountText.Text = cards.Count == 1 ? "1 server" : cards.Count.ToString(CultureInfo.CurrentCulture) + " servers";
@@ -809,7 +830,7 @@ public partial class SessionServerBrowser : Window
         _scanCts?.Cancel();
         _scanCts = null;
         _all.Clear();
-        _seen.Clear();
+        _byId.Clear();
         _incoming.Clear();
         _avatarQueue.Clear();
         _avatarImages.Clear();

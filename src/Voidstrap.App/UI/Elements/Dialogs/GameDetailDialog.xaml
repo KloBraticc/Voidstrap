@@ -180,6 +180,7 @@
                 </ItemsPanelTemplate>
               </ItemsControl.ItemsPanel>
             </ItemsControl>
+            <ui:Button Margin="0,4,0,0" HorizontalAlignment="Center" Appearance="Secondary" Command="{Binding Servers.LoadMoreCommand}" Content="{resources:Loc Ui_Mods_LoadMore}" Visibility="{Binding Servers.HasMoreServers, Converter={StaticResource BoolToVis}}" />
           </StackPanel>
         </ScrollViewer>
       </TabItem>

@@ -290,18 +290,12 @@ public partial class RoReviewControl : UserControl
 
         if (universeId <= 0)
             return (placeId, true);
-        long startPlaceId = UniverseDetails.LoadFromCache(universeId)?.Data?.RootPlaceId ?? 0;
-        if (startPlaceId > 0)
-            return (startPlaceId, true);
+        long startPlaceId;
         using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
         timeout.CancelAfter(LookupTimeout);
         try
         {
-            ApiArrayResponse<GameDetailResponse> games = await Http.GetJson<ApiArrayResponse<GameDetailResponse>>(
-                "https://games.roblox.com/v1/games?universeIds=" + universeId.ToString(CultureInfo.InvariantCulture),
-                timeout.Token
-            );
-            startPlaceId = games.Data.FirstOrDefault()?.RootPlaceId ?? 0;
+            startPlaceId = await UniverseDetails.GetRootPlaceIdAsync(universeId, timeout.Token);
         }
         catch (Exception ex) when (!token.IsCancellationRequested)
         {

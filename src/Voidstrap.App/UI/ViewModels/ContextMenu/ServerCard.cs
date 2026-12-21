@@ -69,32 +69,56 @@ public sealed class AvatarSlot : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
 }
 
-public sealed class ServerCard
+public sealed class ServerCard : INotifyPropertyChanged
 {
     private const int MaxFaces = 5;
 
     public string JobId { get; init; } = string.Empty;
     public string Title { get; init; } = string.Empty;
-    public IReadOnlyList<ServerCardLine> Lines { get; init; } = Array.Empty<ServerCardLine>();
+    public IReadOnlyList<ServerCardLine> Lines { get; private set; } = Array.Empty<ServerCardLine>();
     public IReadOnlyList<AvatarSlot> Avatars { get; init; } = Array.Empty<AvatarSlot>();
     public string[] Tokens { get; init; } = [];
     public double Fill { get; init; }
     public bool CanJoin { get; init; } = true;
     public string JoinText { get; init; } = Strings.ContextMenu_ServerBrowser_Join;
-    public string Region { get; init; } = string.Empty;
+    public string Region { get; private set; } = string.Empty;
     public int Playing { get; init; }
-    public int Ping { get; init; } = int.MaxValue;
+    public int Ping { get; private set; } = int.MaxValue;
     public bool IsFull { get; init; }
-    public bool IsBlocked { get; init; }
+    public bool IsBlocked { get; private set; }
     public string AccessCode { get; init; } = string.Empty;
     public long VipServerId { get; init; }
     public bool CanManage { get; init; }
     public System.Windows.Visibility ManageVisibility => CanManage ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
-    public MatchmakerCandidate? Server { get; init; }
+    public MatchmakerCandidate? Server { get; private set; }
+    public bool IsLocated => Server?.Datacenter != null;
     public bool AvatarsRequested { get; set; }
     public int AvatarAttempts { get; set; }
 
-    public static ServerCard ForPublic(MatchmakerCandidate server, bool current, bool blocked)
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public void Locate(MatchmakerCandidate server, bool blocked)
+    {
+        Server = server;
+        Region = DescribeRegion(server.Datacenter);
+        Ping = server.EstimatedPingMs;
+        IsBlocked = blocked;
+        ShowLines(BuildLines(server, blocked, false));
+    }
+
+    public void StopLocating()
+    {
+        if (Server != null && !IsLocated)
+            ShowLines(BuildLines(Server, IsBlocked, false));
+    }
+
+    private void ShowLines(IReadOnlyList<ServerCardLine> lines)
+    {
+        Lines = lines;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Lines)));
+    }
+
+    private static List<ServerCardLine> BuildLines(MatchmakerCandidate server, bool blocked, bool locating)
     {
         List<ServerCardLine> lines = new();
         if (server.Fps > 0)
@@ -106,18 +130,25 @@ public sealed class ServerCard
             );
         if (VoidstrapMatchmaker.KnownServerStart(server.JobId) is DateTimeOffset started)
             lines.Add(new ServerCardLine("", "~" + Compact(DateTimeOffset.UtcNow - started)));
-        string region = DescribeRegion(server.Datacenter);
-        lines.Add(
-            new ServerCardLine(
-                "",
-                (region.Length > 0 ? region : Strings.ContextMenu_ServerBrowser_UnknownLocation)
-                    + "  ·  ~"
-                    + server.EstimatedPingMs.ToString(CultureInfo.CurrentCulture)
-                    + " ms"
-            )
-        );
+        lines.Add(new ServerCardLine("", DescribeLocation(server, locating)));
         if (blocked)
             lines.Add(new ServerCardLine("", Strings.ContextMenu_ServerBrowser_RegionBlocked));
+        return lines;
+    }
+
+    private static string DescribeLocation(MatchmakerCandidate server, bool locating)
+    {
+        if (server.Datacenter == null)
+            return locating ? Strings.Ui_Misc2_Loading : Strings.ContextMenu_ServerBrowser_UnknownLocation;
+        string region = DescribeRegion(server.Datacenter);
+        return (region.Length > 0 ? region : Strings.ContextMenu_ServerBrowser_UnknownLocation)
+            + "  ·  ~"
+            + server.EstimatedPingMs.ToString(CultureInfo.CurrentCulture)
+            + " ms";
+    }
+
+    public static ServerCard ForPublic(MatchmakerCandidate server, bool current, bool blocked, bool locating = false)
+    {
         return new ServerCard
         {
             JobId = server.JobId,
@@ -126,15 +157,15 @@ public sealed class ServerCard
                 server.MaxPlayers > 0
                     ? string.Format(Strings.ContextMenu_ServerBrowser_Capacity, server.Playing, server.MaxPlayers)
                     : string.Format(Strings.ContextMenu_ServerBrowser_CapacityUnknown, server.Playing),
-            Lines = lines,
+            Lines = BuildLines(server, blocked, locating),
             Avatars = Faces(server.Playing, server.PlayerTokens.Length),
             Tokens = server.PlayerTokens,
             Fill = server.MaxPlayers > 0 ? Math.Clamp((double)server.Playing / server.MaxPlayers, 0, 1) : 0,
             CanJoin = !current,
             JoinText = current ? Strings.ContextMenu_ServerBrowser_YouAreHere : Strings.ContextMenu_ServerBrowser_Join,
-            Region = region,
+            Region = DescribeRegion(server.Datacenter),
             Playing = server.Playing,
-            Ping = server.EstimatedPingMs,
+            Ping = server.Datacenter == null ? int.MaxValue : server.EstimatedPingMs,
             IsFull = server.MaxPlayers > 0 && server.Playing >= server.MaxPlayers,
             IsBlocked = blocked,
         };

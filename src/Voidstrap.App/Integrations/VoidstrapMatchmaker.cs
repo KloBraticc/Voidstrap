@@ -74,7 +74,13 @@ public static class VoidstrapMatchmaker
 
     private static readonly TimeSpan IpLookupFailCooldown = TimeSpan.FromSeconds(20.0);
 
-    private static readonly TimeSpan ResolvedServerCacheTtl = TimeSpan.FromMinutes(2.0);
+    private static readonly TimeSpan ResolvedServerCacheTtl = TimeSpan.FromMinutes(30.0);
+
+    private static readonly TimeSpan WarmPageLifetime = TimeSpan.FromSeconds(30.0);
+
+    private const int TopServersLocatedFirst = 40;
+
+    private static readonly ConcurrentDictionary<(long PlaceId, bool PreferEmpty), WarmPage> _warmPages = new();
 
     private static readonly HttpClient _geoClient = CreateClient("Voidstrap/1.0", TimeSpan.FromSeconds(8.0), acceptJson: true);
 
@@ -139,6 +145,10 @@ public static class VoidstrapMatchmaker
     private static int _claimedTimeSet;
 
     private static readonly SemaphoreSlim _csrfLock = new SemaphoreSlim(1, 1);
+
+    private sealed record ServerListPage(List<ServerListItem> Items, string? NextCursor);
+
+    private sealed record WarmPage(Task<ServerListPage?> Page, DateTime StartedUtc);
 
     private readonly record struct ResolvedServerCacheEntry(string Ip, int Port, DateTime ResolvedUtc);
 
@@ -768,7 +778,9 @@ public static class VoidstrapMatchmaker
         string? preferredOverride = null,
         string? includeJobId = null,
         Action<MatchmakerCandidate>? onResult = null,
-        CancellationToken token = default
+        CancellationToken token = default,
+        Action<IReadOnlyList<MatchmakerCandidate>>? onListed = null,
+        bool locateFullestFirst = false
     )
     {
         if (placeId <= 0)
@@ -799,7 +811,14 @@ public static class VoidstrapMatchmaker
         int rateLimitVersion = Volatile.Read(ref _joinRateLimitVersion);
         Task latencyTask = DatacenterLatency.MeasureAllAsync(DatacenterLatency.KnownCidrs(), scanToken);
         Task<UserGeo?> geoTask = GetUserGeoAsync(scanToken);
-        Task<List<ServerListItem>> poolTask = ListPublicServersAsync(placeId, cookie, MaxServerListPages, preferEmpty, scanToken);
+        Task<List<ServerListItem>> poolTask = ListPublicServersAsync(
+            placeId,
+            cookie,
+            MaxServerListPages,
+            preferEmpty,
+            scanToken,
+            onListed == null ? null : page => onListed(page.Select(ToUnlocatedCandidate).ToList())
+        );
         Task csrfTask = PrimeCsrfAsync(placeId, cookie, rateLimitVersion, scanToken);
         await Task.WhenAll(geoTask, poolTask, csrfTask).ConfigureAwait(false);
 
@@ -813,7 +832,12 @@ public static class VoidstrapMatchmaker
             return new MatchmakerServerScan { Status = MatchmakerScanStatus.NoLocation, Listed = pool.Count };
         }
 
-        List<ServerListItem> probeList = pool.Count > probeBudget ? Stratify(pool, probeBudget) : new List<ServerListItem>(pool);
+        List<ServerListItem> ranked = locateFullestFirst ? pool.OrderByDescending(server => server.Playing).ToList() : pool;
+        int leading = locateFullestFirst ? Math.Min(TopServersLocatedFirst, probeBudget) : 0;
+        List<ServerListItem> probeList =
+            ranked.Count > probeBudget
+                ? ranked.Take(leading).Concat(Stratify(ranked.Skip(leading).ToList(), probeBudget - leading)).ToList()
+                : new List<ServerListItem>(ranked);
         if (
             !string.IsNullOrEmpty(includeJobId)
             && !probeList.Any(x => string.Equals(x.JobId, includeJobId, StringComparison.OrdinalIgnoreCase))
@@ -2097,131 +2121,172 @@ public static class VoidstrapMatchmaker
             : 0.0;
     }
 
+    public static async Task PrefetchServersAsync(long placeId)
+    {
+        const string LOG_IDENT_PREFETCH = "VoidstrapMatchmaker::PrefetchServers";
+        if (placeId <= 0 || ActivityWatcher.ServerListRateLimited)
+            return;
+        string? cookie = RobloxAuthLauncher.TryGetRobloxSecurityCookie();
+        if (string.IsNullOrEmpty(cookie))
+            return;
+        foreach (KeyValuePair<(long PlaceId, bool PreferEmpty), WarmPage> entry in _warmPages)
+        {
+            if (DateTime.UtcNow - entry.Value.StartedUtc >= WarmPageLifetime)
+                _warmPages.TryRemove(entry);
+        }
+        bool preferEmpty = App.Settings.Prop.VoidstrapMatchmakerPreferEmpty;
+        if (_warmPages.ContainsKey((placeId, preferEmpty)))
+            return;
+        WarmPage warm = new(ReadServerPageAsync(placeId, cookie, preferEmpty, null, 1, CancellationToken.None), DateTime.UtcNow);
+        _warmPages[(placeId, preferEmpty)] = warm;
+        try
+        {
+            await Task.WhenAll(warm.Page, GetUserGeoAsync()).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT_PREFETCH, "The server list could not be prepared early: " + ex.Message);
+        }
+    }
+
+    private static async Task<ServerListPage?> TakeWarmPageAsync(long placeId, bool preferEmpty, CancellationToken token)
+    {
+        if (!_warmPages.TryRemove((placeId, preferEmpty), out WarmPage? warm) || DateTime.UtcNow - warm.StartedUtc >= WarmPageLifetime)
+            return null;
+        return await warm.Page.WaitAsync(token).ConfigureAwait(false);
+    }
+
     private static async Task<List<ServerListItem>> ListPublicServersAsync(
         long placeId,
         string cookie,
         int maxPages,
         bool preferEmpty,
-        CancellationToken token
+        CancellationToken token,
+        Action<List<ServerListItem>>? onPage = null
     )
     {
         List<ServerListItem> items = new List<ServerListItem>();
         HashSet<string> seenJobIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         string? cursor = null;
-        int[] backoffMs = { 0, 750, 2000 };
 
         for (int page = 0; page < maxPages; page++)
         {
-            string sortOrder = preferEmpty ? "Asc" : "Desc";
-            string url =
-                $"https://games.roblox.com/v1/games/{placeId}/servers/Public?excludeFullGames=true&limit=100&sortOrder={sortOrder}";
-            if (!string.IsNullOrEmpty(cursor))
-                url += "&cursor=" + Uri.EscapeDataString(cursor);
-
-            string? nextCursor = null;
-            bool pageOk = false;
-
-            for (int attempt = 0; attempt < backoffMs.Length && !pageOk; attempt++)
-            {
-                if (backoffMs[attempt] > 0)
-                {
-                    App.Logger.WriteLine(LOG_IDENT, $"Server list rate limited, waiting {backoffMs[attempt]}ms");
-                    await Task.Delay(backoffMs[attempt], token).ConfigureAwait(false);
-                }
-                try
-                {
-                    using HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, url);
-                    if (!string.IsNullOrEmpty(cookie))
-                        req.Headers.TryAddWithoutValidation("Cookie", ".ROBLOSECURITY=" + cookie);
-                    using HttpResponseMessage res = await _serverListClient
-                        .SendAsync(req, HttpCompletionOption.ResponseHeadersRead, token)
-                        .ConfigureAwait(false);
-
-                    if (res.StatusCode == HttpStatusCode.TooManyRequests)
-                    {
-                        TimeSpan retryAfter = res.Headers.RetryAfter?.Delta ?? TimeSpan.Zero;
-                        if (retryAfter > TimeSpan.Zero && retryAfter <= TimeSpan.FromSeconds(5.0))
-                            await Task.Delay(retryAfter, token).ConfigureAwait(false);
-                        if (attempt == backoffMs.Length - 1)
-                        {
-                            App.Logger.WriteLine(LOG_IDENT, $"Server list page {page + 1} still HTTP {(int)res.StatusCode} after retries");
-                            return SortServers(items, preferEmpty);
-                        }
-                        continue;
-                    }
-                    if (res.StatusCode == HttpStatusCode.Forbidden)
-                    {
-                        App.Logger.WriteLine(LOG_IDENT, $"Server list page {page + 1} refused access, stopping the server scan");
-                        return SortServers(items, preferEmpty);
-                    }
-                    if (!res.IsSuccessStatusCode)
-                    {
-                        App.Logger.WriteLine(LOG_IDENT, $"Server list page {page + 1} returned HTTP {(int)res.StatusCode}");
-                        return SortServers(items, preferEmpty);
-                    }
-
-                    using JsonDocument doc = JsonDocument.Parse(
-                        await Utility.Http.ReadStringBoundedAsync(res.Content, 4 * 1024 * 1024, token).ConfigureAwait(false)
-                    );
-                    if (doc.RootElement.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array)
-                    {
-                        foreach (JsonElement el in data.EnumerateArray())
-                        {
-                            string? jobId = TryGetString(el, "id");
-                            if (string.IsNullOrEmpty(jobId) || !seenJobIds.Add(jobId))
-                                continue;
-                            int playing = TryGetInt(el, "playing") ?? 0;
-                            int maxPlayers = TryGetInt(el, "maxPlayers") ?? 0;
-                            int ping = TryGetInt(el, "ping") ?? -1;
-                            double fps = TryGetDouble(el, "fps");
-                            if (maxPlayers > 0 && playing >= maxPlayers)
-                                continue;
-                            string[] tokens = [];
-                            if (el.TryGetProperty("playerTokens", out JsonElement tokenList) && tokenList.ValueKind == JsonValueKind.Array)
-                                tokens = tokenList
-                                    .EnumerateArray()
-                                    .Where(t => t.ValueKind == JsonValueKind.String)
-                                    .Select(t => t.GetString() ?? string.Empty)
-                                    .Where(t => t.Length > 0)
-                                    .Take(12)
-                                    .ToArray();
-                            items.Add(
-                                new ServerListItem
-                                {
-                                    JobId = jobId,
-                                    Playing = playing,
-                                    MaxPlayers = maxPlayers,
-                                    Ping = ping,
-                                    FPS = fps,
-                                    PlayerTokens = tokens,
-                                }
-                            );
-                        }
-                    }
-                    nextCursor = TryGetString(doc.RootElement, "nextPageCursor");
-                    pageOk = true;
-                }
-                catch (OperationCanceledException) when (token.IsCancellationRequested)
-                {
-                    throw;
-                }
-                catch (OperationCanceledException)
-                {
-                    return SortServers(items, preferEmpty);
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteLine(LOG_IDENT, $"Server list page {page + 1} threw: {ex.Message}");
-                    if (attempt == backoffMs.Length - 1)
-                        return SortServers(items, preferEmpty);
-                }
-            }
-
-            if (string.IsNullOrEmpty(nextCursor))
+            ServerListPage? result = page == 0 ? await TakeWarmPageAsync(placeId, preferEmpty, token).ConfigureAwait(false) : null;
+            result ??= await ReadServerPageAsync(placeId, cookie, preferEmpty, cursor, page + 1, token).ConfigureAwait(false);
+            if (result == null)
                 break;
-            cursor = nextCursor;
+            List<ServerListItem> added = result.Items.Where(server => seenJobIds.Add(server.JobId)).ToList();
+            items.AddRange(added);
+            if (added.Count > 0)
+                onPage?.Invoke(added);
+            if (string.IsNullOrEmpty(result.NextCursor))
+                break;
+            cursor = result.NextCursor;
         }
         return SortServers(items, preferEmpty);
+    }
+
+    private static async Task<ServerListPage?> ReadServerPageAsync(
+        long placeId,
+        string cookie,
+        bool preferEmpty,
+        string? cursor,
+        int pageNumber,
+        CancellationToken token
+    )
+    {
+        int[] backoffMs = { 0, 750, 2000 };
+        string sortOrder = preferEmpty ? "Asc" : "Desc";
+        string url =
+            $"https://games.roblox.com/v1/games/{placeId}/servers/Public?excludeFullGames=true&limit=100&sortOrder={sortOrder}";
+        if (!string.IsNullOrEmpty(cursor))
+            url += "&cursor=" + Uri.EscapeDataString(cursor);
+
+        for (int attempt = 0; attempt < backoffMs.Length; attempt++)
+        {
+            if (backoffMs[attempt] > 0)
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"Server list is not ready, waiting {backoffMs[attempt]}ms");
+                await Task.Delay(backoffMs[attempt], token).ConfigureAwait(false);
+            }
+            try
+            {
+                using HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, url);
+                if (!string.IsNullOrEmpty(cookie))
+                    req.Headers.TryAddWithoutValidation("Cookie", ".ROBLOSECURITY=" + cookie);
+                using HttpResponseMessage res = await _serverListClient
+                    .SendAsync(req, HttpCompletionOption.ResponseHeadersRead, token)
+                    .ConfigureAwait(false);
+
+                if (res.StatusCode == HttpStatusCode.TooManyRequests)
+                {
+                    TimeSpan retryAfter = res.Headers.RetryAfter?.Delta ?? TimeSpan.Zero;
+                    if (retryAfter > TimeSpan.Zero && retryAfter <= TimeSpan.FromSeconds(5.0))
+                        await Task.Delay(retryAfter, token).ConfigureAwait(false);
+                    continue;
+                }
+                if (!res.IsSuccessStatusCode)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Server list page {pageNumber} returned HTTP {(int)res.StatusCode}");
+                    return null;
+                }
+
+                using JsonDocument doc = JsonDocument.Parse(
+                    await Utility.Http.ReadStringBoundedAsync(res.Content, 4 * 1024 * 1024, token).ConfigureAwait(false)
+                );
+                List<ServerListItem> items = new List<ServerListItem>();
+                if (doc.RootElement.TryGetProperty("data", out JsonElement data) && data.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (JsonElement el in data.EnumerateArray())
+                    {
+                        string? jobId = TryGetString(el, "id");
+                        if (string.IsNullOrEmpty(jobId))
+                            continue;
+                        int playing = TryGetInt(el, "playing") ?? 0;
+                        int maxPlayers = TryGetInt(el, "maxPlayers") ?? 0;
+                        int ping = TryGetInt(el, "ping") ?? -1;
+                        double fps = TryGetDouble(el, "fps");
+                        if (maxPlayers > 0 && playing >= maxPlayers)
+                            continue;
+                        string[] tokens = [];
+                        if (el.TryGetProperty("playerTokens", out JsonElement tokenList) && tokenList.ValueKind == JsonValueKind.Array)
+                            tokens = tokenList
+                                .EnumerateArray()
+                                .Where(t => t.ValueKind == JsonValueKind.String)
+                                .Select(t => t.GetString() ?? string.Empty)
+                                .Where(t => t.Length > 0)
+                                .Take(12)
+                                .ToArray();
+                        items.Add(
+                            new ServerListItem
+                            {
+                                JobId = jobId,
+                                Playing = playing,
+                                MaxPlayers = maxPlayers,
+                                Ping = ping,
+                                FPS = fps,
+                                PlayerTokens = tokens,
+                            }
+                        );
+                    }
+                }
+                return new ServerListPage(items, TryGetString(doc.RootElement, "nextPageCursor"));
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (OperationCanceledException)
+            {
+                return null;
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"Server list page {pageNumber} threw: {ex.Message}");
+            }
+        }
+        App.Logger.WriteLine(LOG_IDENT, $"Server list page {pageNumber} could not be read after {backoffMs.Length} tries");
+        return null;
     }
 
     private static List<ServerListItem> SortServers(List<ServerListItem> items, bool preferEmpty)

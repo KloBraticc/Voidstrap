@@ -2520,24 +2520,19 @@ public class LibraryViewModel : INotifyPropertyChanged
     {
         if (game.UniverseId <= 0)
             return game.PlaceId;
-        UniverseDetails? details = UniverseDetails.LoadFromCache(game.UniverseId);
-        if (details?.Data == null)
+        long rootPlaceId = 0;
+        try
         {
-            try
-            {
-                await UniverseDetails.FetchSingle(game.UniverseId, token);
-            }
-            catch (OperationCanceledException) when (token.IsCancellationRequested)
-            {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("LibraryViewModel::ResolveStartPlace", ex);
-            }
-            details = UniverseDetails.LoadFromCache(game.UniverseId);
+            rootPlaceId = await UniverseDetails.GetRootPlaceIdAsync(game.UniverseId, token);
         }
-        long rootPlaceId = details?.Data?.RootPlaceId ?? 0;
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException("LibraryViewModel::ResolveStartPlace", ex);
+        }
         if (rootPlaceId <= 0)
             return game.PlaceId;
         if (rootPlaceId != game.PlaceId)

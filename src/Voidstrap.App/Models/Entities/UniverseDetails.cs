@@ -20,6 +20,8 @@ public class UniverseDetails
 
     private static readonly ConcurrentDictionary<long, long> _placeToUniverse = new ConcurrentDictionary<long, long>();
 
+    private static readonly ConcurrentDictionary<long, long> _rootPlaces = new ConcurrentDictionary<long, long>();
+
     private static readonly ConcurrentQueue<long> _cacheOrder = new ConcurrentQueue<long>();
 
     private const int MaxCacheEntries = 256;
@@ -39,6 +41,25 @@ public class UniverseDetails
             return null;
         }
         return value;
+    }
+
+    public static async Task<long> GetRootPlaceIdAsync(long universeId, CancellationToken token = default(CancellationToken))
+    {
+        long known = LoadFromCache(universeId)?.Data?.RootPlaceId ?? 0;
+        if (known > 0 || _rootPlaces.TryGetValue(universeId, out known))
+            return known;
+        ApiArrayResponse<GameDetailResponse> games = await Http.GetJson<ApiArrayResponse<GameDetailResponse>>(
+            "https://games.roblox.com/v1/games?universeIds=" + universeId.ToString(CultureInfo.InvariantCulture),
+            token
+        ).ConfigureAwait(false);
+        long rootPlaceId = games?.Data?.FirstOrDefault()?.RootPlaceId ?? 0;
+        if (rootPlaceId > 0)
+        {
+            if (_rootPlaces.Count > MaxPlaceMappings)
+                _rootPlaces.Clear();
+            _rootPlaces[universeId] = rootPlaceId;
+        }
+        return rootPlaceId;
     }
 
     public static Task FetchSingle(long id, CancellationToken token = default(CancellationToken))
