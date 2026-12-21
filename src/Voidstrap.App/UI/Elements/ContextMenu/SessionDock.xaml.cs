@@ -92,6 +92,7 @@ public partial class SessionDock : Window
     private AnimationClock? _dockTransitionClock;
     private static readonly TimeSpan FocusLossGrace = TimeSpan.FromMilliseconds(160);
     private DispatcherTimer? _focusLoss;
+    private bool _pickerSuspended;
     private bool _activateOnSettle;
     private bool _popoutOnSettle;
     private bool _pinnedRestored;
@@ -1341,10 +1342,61 @@ public partial class SessionDock : Window
         _resumePopout = popout;
     }
 
+    public bool SuspendForPicker()
+    {
+        if (!Dispatcher.CheckAccess())
+        {
+            try
+            {
+                return Dispatcher.Invoke(SuspendForPicker);
+            }
+            catch (InvalidOperationException)
+            {
+                return false;
+            }
+        }
+        if (_closed || !_opened || _pickerSuspended)
+            return false;
+        _pickerSuspended = true;
+        bool popout = PopoutOpen;
+        HideDock(false, true);
+        HideDimmerNow();
+        _resumeOnFocus = true;
+        _resumePopout = popout;
+        return true;
+    }
+
+    public void ResumeAfterPicker()
+    {
+        if (!Dispatcher.CheckAccess())
+        {
+            try
+            {
+                Dispatcher.BeginInvoke(new Action(ResumeAfterPicker));
+            }
+            catch (InvalidOperationException) { }
+            return;
+        }
+        if (!_pickerSuspended)
+            return;
+        _pickerSuspended = false;
+        if (_closed || !_resumeOnFocus || !_activity.InGame || !App.Settings.Prop.SessionDockEnabled)
+            return;
+        if (Dispatcher.HasShutdownStarted || Dispatcher.HasShutdownFinished)
+            return;
+        PortableOverlay.ReturnFocus();
+        RobloxWindowTracker.Refresh();
+        if (!_opened && !_resumeQueued && RobloxWindowTracker.IsRobloxWindowActive())
+        {
+            _resumeQueued = true;
+            Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(ResumeDock));
+        }
+    }
+
     private void ResumeDock()
     {
         _resumeQueued = false;
-        if (_closed || _opened || !_resumeOnFocus)
+        if (_closed || _opened || !_resumeOnFocus || _pickerSuspended)
             return;
         bool popout = _resumePopout;
         if (!RobloxWindowTracker.IsRobloxWindowActive())
@@ -1422,7 +1474,7 @@ public partial class SessionDock : Window
 
     private void Toggle()
     {
-        if (_closed || !App.Settings.Prop.SessionDockEnabled)
+        if (_closed || _pickerSuspended || !App.Settings.Prop.SessionDockEnabled)
             return;
         if (_opened)
         {
@@ -1437,7 +1489,7 @@ public partial class SessionDock : Window
     private void Open(bool activatePanels = true, bool restorePopout = false)
     {
         const string LOG_IDENT = "SessionDock::Open";
-        if (_closed || _opened || _showingDockWindow)
+        if (_closed || _opened || _showingDockWindow || _pickerSuspended)
             return;
         _resumeOnFocus = false;
         _resumePopout = false;
@@ -2060,7 +2112,7 @@ public partial class SessionDock : Window
             return;
         }
         _focusLoss?.Stop();
-        if (!_opened && _resumeOnFocus && bounds.Valid && bounds.Foreground && !_resumeQueued && RobloxWindowTracker.IsRobloxWindowActive())
+        if (!_opened && !_pickerSuspended && _resumeOnFocus && bounds.Valid && bounds.Foreground && !_resumeQueued && RobloxWindowTracker.IsRobloxWindowActive())
         {
             _resumeQueued = true;
             Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(ResumeDock));
@@ -2238,6 +2290,23 @@ public partial class SessionDock : Window
         if (_dimmer == null || _opened)
             return;
         _dimmer.Hide();
+    }
+
+    private void HideDimmerNow()
+    {
+        if (_dimmer == null || _dimmerFade == null)
+            return;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            CompositionTarget.Rendering -= OnLinuxDimmerFrame;
+            _linuxDimmerFade.BeginAnimation(TranslateTransform.YProperty, null);
+            _linuxDimmerGeneration++;
+        }
+        UnhookDimmerFrame();
+        _dimmerFade.Stop();
+        _dimmerTarget = 0;
+        SetDimmerAlpha(0);
+        ParkDimmer();
     }
 
     private void DestroyDimmer()

@@ -156,7 +156,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
         Voidstrap.Integrations.SpotifyEngine.Shared.AudioStarted += Spotify_AudioStarted;
         _libraryView = new ListCollectionView(Tracks) { Filter = MatchesSearch };
 
-        OpenFilesCommand = new RelayCommand(OpenFiles);
+        OpenFilesCommand = new AsyncRelayCommand(OpenFilesAsync);
         ConnectRpcCommand = new RelayCommand(() => ConnectRpc());
         PlayPauseCommand = new RelayCommand(PlayPause);
         NextCommand = new RelayCommand(Next);
@@ -207,7 +207,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
         };
 
     public RelayCommand<TrackItem> RemoveTrackCommand { get; }
-    public RelayCommand OpenFilesCommand { get; }
+    public IAsyncRelayCommand OpenFilesCommand { get; }
     public RelayCommand ConnectRpcCommand { get; }
     public RelayCommand PlayPauseCommand { get; }
     public RelayCommand NextCommand { get; }
@@ -588,22 +588,36 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
         }
     }
 
-    private void OpenFiles()
+    private async Task OpenFilesAsync()
     {
-        var dialog = new OpenFileDialog
+        const string title = "Import audio or video files (audio only playback)";
+        const string filter =
+            "Audio and video files (*.mp3;*.wav;*.wma;*.aac;*.m4a;*.flac;*.mp4;*.mkv;*.mov;*.avi)|*.mp3;*.wav;*.wma;*.aac;*.m4a;*.flac;*.mp4;*.mkv;*.mov;*.avi|All files (*.*)|*.*";
+        string[] files;
+        if (Voidstrap.Utility.Platform.IsMacOS)
         {
-            Title = "Import audio or video files (audio only playback)",
-            Filter =
-                "Audio and video files (*.mp3;*.wav;*.wma;*.aac;*.m4a;*.flac;*.mp4;*.mkv;*.mov;*.avi)|*.mp3;*.wav;*.wma;*.aac;*.m4a;*.flac;*.mp4;*.mkv;*.mov;*.avi|All files (*.*)|*.*",
-            Multiselect = true,
-        };
-        if (dialog.ShowDialog() != true)
-            return;
+            string[]? picked = await MacOSFileDialog.PickOpenFilesAsync(title, filter, true);
+            if (picked == null || picked.Length == 0)
+                return;
+            files = picked;
+        }
+        else
+        {
+            var dialog = new OpenFileDialog
+            {
+                Title = title,
+                Filter = filter,
+                Multiselect = true,
+            };
+            if (dialog.ShowDialog() != true)
+                return;
+            files = dialog.FileNames;
+        }
 
         var videoTypes = new[] { "MP4", "MKV", "MOV", "AVI", "WEBM" };
         HashSet<string> known = new(Tracks.Select(t => t.FilePath), StringComparer.OrdinalIgnoreCase);
         int added = 0;
-        foreach (string path in dialog.FileNames)
+        foreach (string path in files)
         {
             if (!known.Add(path))
                 continue;
