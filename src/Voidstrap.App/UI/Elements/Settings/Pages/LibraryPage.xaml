@@ -772,148 +772,152 @@
                   </controls:GameFriendsView.Style>
                 </controls:GameFriendsView>
               </StackPanel>
-                <controls:GameFriendsView Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Top" UniverseId="{Binding SelectedGame.UniverseId, FallbackValue=0}" GameName="{Binding SelectedGame.Name, FallbackValue=''}" />
-              </Grid>
-            </TabItem>
-            <TabItem>
-              <TabItem.Header>
-                <StackPanel Orientation="Horizontal">
-                  <ui:SymbolIcon Symbol="Star24" Margin="0,0,6,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
-                  <TextBlock Text="{resources:Loc Library_Badges_Tab}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
-                </StackPanel>
-              </TabItem.Header>
-              <StackPanel Margin="12">
-                <Border Margin="0,0,0,12" Padding="14,12" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}" Visibility="{Binding BadgeSummaryVisibility}">
-                  <Grid>
-                    <Grid.ColumnDefinitions>
-                      <ColumnDefinition Width="Auto" />
-                      <ColumnDefinition Width="*" />
-                      <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <ui:SymbolIcon Grid.Column="0" Symbol="Star24" FontSize="28" Margin="0,0,14,0" VerticalAlignment="Center" Foreground="{DynamicResource SystemAccentColorSecondaryBrush}" />
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                      <Grid>
-                        <TextBlock FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding BadgeSummaryText}" />
-                        <TextBlock HorizontalAlignment="Right" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding BadgeSummaryPercentText}" />
-                      </Grid>
-                      <ProgressBar Height="8" MinHeight="8" Margin="0,8,0,0" Minimum="0" Maximum="100" Value="{Binding BadgeSummaryPercent, Mode=OneWay}" />
-                    </StackPanel>
-                    <ui:Button Grid.Column="2" Margin="14,0,0,0" VerticalAlignment="Center" Appearance="Secondary" Icon="ArrowSync24" ToolTip="{resources:Loc Library_Badges_Refresh}" Command="{Binding RefreshBadgesCommand}" />
-                  </Grid>
-                </Border>
-                <ProgressBar Height="4" Margin="0,0,0,12" IsIndeterminate="True" Visibility="{Binding BadgesLoading, Converter={StaticResource BoolToVis}}" />
-                <TextBlock Margin="0,0,0,12" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding BadgeStatus}" Visibility="{Binding BadgeStatusVisibility}" />
-                <ItemsControl VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ItemsSource="{Binding Badges}">
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                      <Button Style="{StaticResource ShelfCardButton}" Margin="0,0,0,8" AutomationProperties.Name="{Binding Name}" ToolTip="{resources:Loc Library_Badges_Open}" Command="{Binding DataContext.OpenBadgeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
-                        <Grid Margin="10" Opacity="{Binding CardOpacity}">
-                          <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                          </Grid.ColumnDefinitions>
-                          <Border Width="56" Height="56" CornerRadius="28" ClipToBounds="True" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                            <Grid>
-                              <ui:SymbolIcon Symbol="Star24" FontSize="22" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                              <Image util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" />
-                            </Grid>
-                          </Border>
-                          <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
-                            <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" />
-                            <TextBlock Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap" MaxHeight="34" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Description}" Visibility="{Binding DescriptionVisibility}" />
-                            <TextBlock Margin="0,3,0,0" FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding RarityText}" Visibility="{Binding RarityVisibility}" />
-                          </StackPanel>
-                          <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                            <ui:SymbolIcon Symbol="CheckmarkCircle24" FontSize="16" Margin="0,0,6,0" Foreground="{DynamicResource SystemFillColorSuccessBrush}" Visibility="{Binding EarnedVisibility}" />
-                            <ui:SymbolIcon Symbol="LockClosed24" FontSize="16" Margin="0,0,6,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="{Binding LockedVisibility}" />
-                            <TextBlock FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding StateText}" />
-                          </StackPanel>
-                        </Grid>
-                      </Button>
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
-              </StackPanel>
-            </TabItem>
-            <TabItem>
-              <TabItem.Header>
-                <StackPanel Orientation="Horizontal">
-                  <ui:SymbolIcon Symbol="Cart24" Margin="0,0,6,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
-                  <TextBlock Text="{resources:Loc Ui_Pages_Store}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
-                </StackPanel>
-              </TabItem.Header>
-              <StackPanel Margin="12">
-                <ProgressBar Height="10" Margin="0,0,0,10" IsIndeterminate="True" Visibility="{Binding GamePassesLoading, Converter={StaticResource BoolToVis}}" />
-                <TextBlock Margin="0,0,0,10" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding GamePassStatus}" Visibility="{Binding GamePassStatusVisibility}" />
-                <ItemsControl ItemsSource="{Binding GamePasses}" Tag="4" SizeChanged="GamePassGrid_SizeChanged">
-                  <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                      <UniformGrid VerticalAlignment="Top" Columns="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
-                    </ItemsPanelTemplate>
-                  </ItemsControl.ItemsPanel>
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                      <Button x:Name="PassCard" Style="{StaticResource ShelfCardButton}" Margin="0,0,10,10" HorizontalContentAlignment="Stretch" ToolTip="{resources:Loc Ui_Pages_OpenThisGamepassOnRobloxCom}" Command="{Binding DataContext.OpenGamePassCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
-                        <StackPanel Margin="8">
-                          <Grid>
-                            <Border CornerRadius="8" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}" Height="{Binding ActualWidth, RelativeSource={RelativeSource Self}}">
-                              <Grid>
-                                <ui:SymbolIcon Symbol="TicketDiagonal24" FontSize="34" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                                <Image util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
-                              </Grid>
-                            </Border>
-                          </Grid>
-                          <TextBlock Margin="2,8,2,0" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextTrimming="CharacterEllipsis" Text="{Binding Name}" ToolTip="{Binding Name}" />
-                          <Border x:Name="PricePill" Margin="2,6,0,0" HorizontalAlignment="Left" Padding="8,2" CornerRadius="10" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
-                            <TextBlock x:Name="PriceText" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource SystemAccentColorSecondaryBrush}" Text="{Binding PriceDisplay}" />
-                          </Border>
+                <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Top">
+                  <controls:GameFriendsView UniverseId="{Binding SelectedGame.UniverseId, FallbackValue=0}" GameName="{Binding SelectedGame.Name, FallbackValue=''}" />
+                  <TabControl Margin="0,12,0,0">
+                    <TabItem>
+                      <TabItem.Header>
+                        <StackPanel Orientation="Horizontal">
+                          <ui:SymbolIcon Symbol="Star24" FontSize="14" Margin="0,0,4,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
+                          <TextBlock FontSize="12" Text="{resources:Loc Library_Badges_Tab}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
                         </StackPanel>
-                      </Button>
-                      <DataTemplate.Triggers>
-                        <DataTrigger Binding="{Binding PriceDisplay}" Value="Off sale">
-                          <Setter TargetName="PriceText" Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
-                          <Setter TargetName="PassCard" Property="Opacity" Value="0.7" />
-                        </DataTrigger>
-                      </DataTemplate.Triggers>
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
-              </StackPanel>
-            </TabItem>
-            <TabItem IsSelected="{Binding IsSubplacesTabSelected, Mode=TwoWay}">
-              <TabItem.Header>
-                <StackPanel Orientation="Horizontal">
-                  <ui:SymbolIcon Symbol="Games24" Margin="0,0,6,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
-                  <TextBlock Text="{resources:Loc Library_SubplacesTab}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
+                      </TabItem.Header>
+                      <StackPanel Margin="10">
+                        <Border Margin="0,0,0,10" Padding="12,10" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}" Visibility="{Binding BadgeSummaryVisibility}">
+                          <Grid>
+                            <Grid.ColumnDefinitions>
+                              <ColumnDefinition Width="Auto" />
+                              <ColumnDefinition Width="*" />
+                              <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:SymbolIcon Grid.Column="0" Symbol="Star24" FontSize="22" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{DynamicResource SystemAccentColorSecondaryBrush}" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                              <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding BadgeSummaryText}" ToolTip="{Binding BadgeSummaryText}" />
+                              <ProgressBar Height="6" MinHeight="6" Margin="0,6,0,0" Minimum="0" Maximum="100" Value="{Binding BadgeSummaryPercent, Mode=OneWay}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center" Orientation="Horizontal">
+                              <TextBlock Margin="0,0,8,0" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding BadgeSummaryPercentText}" />
+                              <ui:Button Width="32" Height="32" Padding="0" Appearance="Secondary" Icon="ArrowSync24" ToolTip="{resources:Loc Library_Badges_Refresh}" AutomationProperties.Name="{resources:Loc Library_Badges_Refresh}" Command="{Binding RefreshBadgesCommand}" />
+                            </StackPanel>
+                          </Grid>
+                        </Border>
+                        <ProgressBar Height="4" Margin="0,0,0,10" IsIndeterminate="True" Visibility="{Binding BadgesLoading, Converter={StaticResource BoolToVis}}" />
+                        <TextBlock Margin="0,0,0,10" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding BadgeStatus}" Visibility="{Binding BadgeStatusVisibility}" />
+                        <ItemsControl VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ItemsSource="{Binding Badges}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                              <Button Style="{StaticResource ShelfCardButton}" Margin="0,0,0,8" AutomationProperties.Name="{Binding Name}" ToolTip="{resources:Loc Library_Badges_Open}" Command="{Binding DataContext.OpenBadgeCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                                <Grid Margin="8" Opacity="{Binding CardOpacity}">
+                                  <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                  </Grid.ColumnDefinitions>
+                                  <Border Grid.Column="0" Width="44" Height="44" CornerRadius="22" ClipToBounds="True" Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                                    <Grid>
+                                      <ui:SymbolIcon Symbol="Star24" FontSize="18" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                                      <Image util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" />
+                                    </Grid>
+                                  </Border>
+                                  <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                                    <TextBlock FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" ToolTip="{Binding Name}" />
+                                    <TextBlock Margin="0,2,0,0" FontSize="11" TextWrapping="Wrap" MaxHeight="30" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Description}" Visibility="{Binding DescriptionVisibility}" />
+                                    <TextBlock Margin="0,2,0,0" FontSize="10.5" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding RarityText}" Visibility="{Binding RarityVisibility}" />
+                                  </StackPanel>
+                                  <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ui:SymbolIcon Symbol="CheckmarkCircle24" FontSize="14" Margin="0,0,4,0" Foreground="{DynamicResource SystemFillColorSuccessBrush}" Visibility="{Binding EarnedVisibility}" />
+                                    <ui:SymbolIcon Symbol="LockClosed24" FontSize="14" Margin="0,0,4,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="{Binding LockedVisibility}" />
+                                    <TextBlock FontSize="11" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding StateText}" />
+                                  </StackPanel>
+                                </Grid>
+                              </Button>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </StackPanel>
+                    </TabItem>
+                    <TabItem>
+                      <TabItem.Header>
+                        <StackPanel Orientation="Horizontal">
+                          <ui:SymbolIcon Symbol="Cart24" FontSize="14" Margin="0,0,4,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
+                          <TextBlock FontSize="12" Text="{resources:Loc Ui_Pages_Store}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
+                        </StackPanel>
+                      </TabItem.Header>
+                      <StackPanel Margin="10">
+                        <ProgressBar Height="4" Margin="0,0,0,10" IsIndeterminate="True" Visibility="{Binding GamePassesLoading, Converter={StaticResource BoolToVis}}" />
+                        <TextBlock Margin="0,0,0,10" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding GamePassStatus}" Visibility="{Binding GamePassStatusVisibility}" />
+                        <ItemsControl ItemsSource="{Binding GamePasses}" Tag="2" SizeChanged="GamePassGrid_SizeChanged">
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                              <UniformGrid VerticalAlignment="Top" Columns="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+                            </ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                              <Button x:Name="PassCard" Style="{StaticResource ShelfCardButton}" Margin="0,0,8,8" HorizontalContentAlignment="Stretch" ToolTip="{resources:Loc Ui_Pages_OpenThisGamepassOnRobloxCom}" Command="{Binding DataContext.OpenGamePassCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                                <StackPanel Margin="8">
+                                  <Grid>
+                                    <Border CornerRadius="8" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}" Height="{Binding ActualWidth, RelativeSource={RelativeSource Self}}">
+                                      <Grid>
+                                        <ui:SymbolIcon Symbol="TicketDiagonal24" FontSize="30" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                                        <Image util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
+                                      </Grid>
+                                    </Border>
+                                  </Grid>
+                                  <TextBlock Margin="2,8,2,0" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextTrimming="CharacterEllipsis" Text="{Binding Name}" ToolTip="{Binding Name}" />
+                                  <Border x:Name="PricePill" Margin="2,6,0,0" HorizontalAlignment="Left" Padding="8,2" CornerRadius="10" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                                    <TextBlock x:Name="PriceText" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource SystemAccentColorSecondaryBrush}" Text="{Binding PriceDisplay}" />
+                                  </Border>
+                                </StackPanel>
+                              </Button>
+                              <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding PriceDisplay}" Value="Off sale">
+                                  <Setter TargetName="PriceText" Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+                                  <Setter TargetName="PassCard" Property="Opacity" Value="0.7" />
+                                </DataTrigger>
+                              </DataTemplate.Triggers>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </StackPanel>
+                    </TabItem>
+                    <TabItem IsSelected="{Binding IsSubplacesTabSelected, Mode=TwoWay}">
+                      <TabItem.Header>
+                        <StackPanel Orientation="Horizontal">
+                          <ui:SymbolIcon Symbol="Games24" FontSize="14" Margin="0,0,4,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
+                          <TextBlock FontSize="12" Text="{resources:Loc Library_SubplacesTab}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
+                        </StackPanel>
+                      </TabItem.Header>
+                      <StackPanel Margin="10">
+                        <ProgressBar Height="4" Margin="0,0,0,10" IsIndeterminate="True" Visibility="{Binding SubplacesLoading, Converter={StaticResource BoolToVis}}" />
+                        <TextBlock Margin="0,0,0,10" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SubplaceStatus}" />
+                        <ItemsControl ItemsSource="{Binding Subplaces}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                              <Button Style="{StaticResource ShelfCardButton}" Margin="0,0,0,8" AutomationProperties.Name="{Binding DisplayName}" Command="{Binding DataContext.LaunchSubplaceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
+                                <Grid Margin="10">
+                                  <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                  </Grid.ColumnDefinitions>
+                                  <Border Grid.Column="0" Width="40" Height="40" CornerRadius="6" ClipToBounds="True" Background="{DynamicResource ControlFillColorDefaultBrush}">
+                                    <Grid>
+                                      <ui:SymbolIcon Symbol="Games24" FontSize="20" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                                      <Image util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" Stretch="UniformToFill" />
+                                    </Grid>
+                                  </Border>
+                                  <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="12" Text="{Binding DisplayName}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                </Grid>
+                              </Button>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Margin="0,8,0,0" FontSize="11" Text="{resources:Loc Shortcuts_SubplaceAccess}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                      </StackPanel>
+                    </TabItem>
+                  </TabControl>
                 </StackPanel>
-              </TabItem.Header>
-              <StackPanel Margin="16">
-                <ProgressBar Height="4" Margin="0,0,0,12" IsIndeterminate="True" Visibility="{Binding SubplacesLoading, Converter={StaticResource BoolToVis}}" />
-                <TextBlock Margin="0,0,0,12" Text="{Binding SubplaceStatus}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <ItemsControl ItemsSource="{Binding Subplaces}">
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                      <Button Style="{StaticResource ShelfCardButton}" Margin="0,0,0,8" AutomationProperties.Name="{Binding DisplayName}" Command="{Binding DataContext.LaunchSubplaceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
-                        <Grid Margin="12">
-                          <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                          </Grid.ColumnDefinitions>
-                          <Border Width="48" Height="48" CornerRadius="6" ClipToBounds="True" Background="{DynamicResource ControlFillColorDefaultBrush}">
-                            <Grid>
-                              <ui:SymbolIcon Symbol="Games24" FontSize="24" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                              <Image util:DynamicRenderSystem.LazyImageSource="{Binding IconUrl}" Stretch="UniformToFill" />
-                            </Grid>
-                          </Border>
-                          <TextBlock Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Text="{Binding DisplayName}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
-                        </Grid>
-                      </Button>
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
-                <TextBlock Margin="0,8,0,0" FontSize="12" Text="{resources:Loc Shortcuts_SubplaceAccess}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-              </StackPanel>
+              </Grid>
             </TabItem>
             <TabItem IsSelected="{Binding Servers.IsServersTabSelected, Mode=TwoWay}">
               <TabItem.Header>
