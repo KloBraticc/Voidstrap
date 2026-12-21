@@ -199,6 +199,7 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
             App.Settings.SaveDeferred();
             OnPropertyChanged();
             OnPropertyChanged(nameof(PreviewSize));
+            OnPropertyChanged(nameof(PreviewBoxSize));
             ScheduleApplyCustomSize();
         }
     }
@@ -218,7 +219,24 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
 
     public bool HasCustomPreview => _customPreview != null;
 
-    public double PreviewSize => Math.Clamp(CustomCursorSize, 8, 28);
+    public double PreviewSize
+    {
+        get
+        {
+            double range = CursorManager.MaximumCustomCursorSize - CursorManager.MinimumCustomCursorSize;
+            double fraction = (CustomCursorSize - CursorManager.MinimumCustomCursorSize) / range;
+            return 8 + fraction * (28 - 8);
+        }
+    }
+
+    public double PreviewBoxSize
+    {
+        get
+        {
+            double fraction = Math.Clamp((CustomCursorSize - 16) / 112.0, 0.0, 1.0);
+            return 24 + fraction * 28;
+        }
+    }
 
     public bool IsCursorSizeEditable =>
         App.Settings.Prop.CursorType == CursorType.Custom

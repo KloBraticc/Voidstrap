@@ -176,7 +176,7 @@
                     <Slider Width="170" VerticalAlignment="Center" Minimum="16" Maximum="128" TickFrequency="4" IsSnapToTickEnabled="True" Value="{Binding CursorSettings.CustomCursorSize, Mode=TwoWay}" />
                     <TextBlock Width="52" Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding CursorSettings.CustomCursorSize, StringFormat={}{0:0} px}" />
                   </StackPanel>
-                  <Border Width="36" Height="36" Margin="10,0,0,0" CornerRadius="6" Background="#33000000" BorderThickness="1" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" ClipToBounds="True">
+                  <Border Width="{Binding CursorSettings.PreviewBoxSize}" Height="{Binding CursorSettings.PreviewBoxSize}" Margin="10,0,0,0" CornerRadius="6" Background="#33000000" BorderThickness="1" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" ClipToBounds="True">
                     <Grid>
                       <Image Margin="3" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding CursorSettings.CustomPreview}" Width="{Binding CursorSettings.PreviewSize}" Height="{Binding CursorSettings.PreviewSize}" />
                     </Grid>
