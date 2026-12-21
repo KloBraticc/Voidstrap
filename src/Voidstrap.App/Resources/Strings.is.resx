@@ -10678,4 +10678,10 @@ Virkja RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Ekki tókst að vista sumar breytingar. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Gervigreindarefni</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Þessi leikur inniheldur myndir eða líkön sem Roblox Assistant, gervigreindartól Roblox, hlóð upp.</value>
+  </data>
 </root>

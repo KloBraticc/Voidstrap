@@ -3080,6 +3080,8 @@ namespace Voidstrap.Resources {
         public static string Library_PrivateServers_Settings_Players => ResourceManager.GetString("Library.PrivateServers.Settings.Players", resourceCulture);
         public static string Library_PrivateServers_Settings_LoadFailed => ResourceManager.GetString("Library.PrivateServers.Settings.LoadFailed", resourceCulture);
         public static string Library_PrivateServers_Settings_SaveFailed => ResourceManager.GetString("Library.PrivateServers.Settings.SaveFailed", resourceCulture);
+        public static string AiContent_Tag => ResourceManager.GetString("AiContent.Tag", resourceCulture);
+        public static string AiContent_Tooltip => ResourceManager.GetString("AiContent.Tooltip", resourceCulture);
         public static string Library_Servers_PrivateUnavailable => ResourceManager.GetString("Library.Servers.PrivateUnavailable", resourceCulture);
 
         public static string Library_Servers_PrivateEmpty => ResourceManager.GetString("Library.Servers.PrivateEmpty", resourceCulture);

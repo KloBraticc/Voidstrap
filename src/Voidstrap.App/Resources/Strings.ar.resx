@@ -10983,4 +10983,10 @@
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>تعذّر حفظ بعض التغييرات. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>محتوى ذكاء اصطناعي</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>تحتوي هذه اللعبة على صور أو نماذج رفعها Roblox Assistant، أداة الذكاء الاصطناعي من Roblox.</value>
+  </data>
 </root>

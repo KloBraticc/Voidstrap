@@ -10678,4 +10678,10 @@ Iespējot RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Dažas izmaiņas neizdevās saglabāt. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>MI saturs</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Šajā spēlē ir attēli vai modeļi, ko augšupielādējis Roblox Assistant, Roblox MI rīks.</value>
+  </data>
 </root>

@@ -10677,4 +10677,10 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>အပြောင်းအလဲအချို့ကို သိမ်းဆည်း၍ မရပါ။ {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI အကြောင်းအရာ</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>ဤဂိမ်းတွင် Roblox ၏ AI ကိရိယာဖြစ်သော Roblox Assistant က တင်ထားသည့် ပုံများ သို့မဟုတ် မော်ဒယ်များ ပါဝင်သည်။</value>
+  </data>
 </root>

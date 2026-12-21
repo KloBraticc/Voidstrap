@@ -10983,4 +10983,10 @@ Ejemplo:
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>No se pudieron guardar algunos cambios. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Contenido de IA</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Este juego tiene imágenes o modelos subidos por Roblox Assistant, la herramienta de IA de Roblox.</value>
+  </data>
 </root>

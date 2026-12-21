@@ -10983,4 +10983,10 @@ Bật RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Không thể lưu một số thay đổi. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Nội dung AI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Trò chơi này có hình ảnh hoặc mô hình do Roblox Assistant, công cụ AI của Roblox, tải lên.</value>
+  </data>
 </root>

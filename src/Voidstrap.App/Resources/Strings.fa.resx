@@ -10983,4 +10983,10 @@ RiShade فعال شود؟</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>برخی تغییرات ذخیره نشد. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>محتوای هوش مصنوعی</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>این بازی تصاویر یا مدل‌هایی دارد که با Roblox Assistant، ابزار هوش مصنوعی Roblox، بارگذاری شده‌اند.</value>
+  </data>
 </root>

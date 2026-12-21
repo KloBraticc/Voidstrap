@@ -10984,4 +10984,10 @@ Pavyzdys:
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Kai kurių pakeitimų nepavyko išsaugoti. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>DI turinys</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Šiame žaidime yra vaizdų ar modelių, kuriuos įkėlė Roblox Assistant, Roblox DI įrankis.</value>
+  </data>
 </root>

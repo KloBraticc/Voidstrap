@@ -10677,4 +10677,10 @@ Vula i-RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Olunye utshintsho alukwazanga ukugcinwa. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Umxholo we AI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Lo mdlalo unemifanekiso okanye iimodeli ezifakwe nguRoblox Assistant, isixhobo se AI sikaRoblox.</value>
+  </data>
 </root>

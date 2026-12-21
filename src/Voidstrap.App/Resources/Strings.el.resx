@@ -10677,4 +10677,10 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Δεν ήταν δυνατή η αποθήκευση ορισμένων αλλαγών. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Περιεχόμενο ΤΝ</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Αυτό το παιχνίδι έχει εικόνες ή μοντέλα που ανέβηκαν από το Roblox Assistant, το εργαλείο ΤΝ του Roblox.</value>
+  </data>
 </root>

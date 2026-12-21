@@ -10677,4 +10677,10 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>עטלעכע ענדערונגען האָט מען נישט געקענט אויפֿהיטן. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI אינהאַלט</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>די שפּיל האָט בילדער אָדער מאָדעלן וואָס Roblox Assistant, די AI געצייג פֿון Roblox, האָט אַרויפֿגעלאָדן.</value>
+  </data>
 </root>

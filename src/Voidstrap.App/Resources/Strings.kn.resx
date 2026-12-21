@@ -10678,4 +10678,10 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>ಕೆಲವು ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI ವಿಷಯ</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>ಈ ಆಟದಲ್ಲಿ Roblox Assistant, ಅಂದರೆ Roblox ನ AI ಸಾಧನ ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಚಿತ್ರಗಳು ಅಥವಾ ಮಾದರಿಗಳಿವೆ.</value>
+  </data>
 </root>

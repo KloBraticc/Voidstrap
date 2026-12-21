@@ -10679,4 +10679,10 @@ RiShade yoqilsinmi?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Baʼzi oʻzgarishlarni saqlab boʻlmadi. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>SI kontenti</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Bu oʻyinda Roblox Assistant, yaʼni Roblox SI vositasi yuklagan rasmlar yoki modellar bor.</value>
+  </data>
 </root>

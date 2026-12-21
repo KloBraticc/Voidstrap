@@ -10678,4 +10678,10 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>ਕੁਝ ਤਬਦੀਲੀਆਂ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਹੋ ਸਕੀਆਂ। {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI ਸਮੱਗਰੀ</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>ਇਸ ਗੇਮ ਵਿੱਚ Roblox Assistant, ਯਾਨੀ Roblox ਦੇ AI ਟੂਲ ਵੱਲੋਂ ਅੱਪਲੋਡ ਕੀਤੀਆਂ ਤਸਵੀਰਾਂ ਜਾਂ ਮਾਡਲ ਹਨ।</value>
+  </data>
 </root>

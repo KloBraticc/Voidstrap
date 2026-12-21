@@ -10679,4 +10679,10 @@ RiShade фаъол карда шавад?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Баъзе тағйиротро нигоҳ доштан ғайриимкон шуд. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Мундариҷаи ЗС</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Дар ин бозӣ тасвирҳо ё моделҳое ҳастанд, ки Roblox Assistant, абзори ЗС-и Roblox, бор кардааст.</value>
+  </data>
 </root>

@@ -10678,4 +10678,10 @@ Omogočim RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Nekaterih sprememb ni bilo mogoče shraniti. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Vsebina UI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Ta igra ima slike ali modele, ki jih je naložil Roblox Assistant, orodje UI podjetja Roblox.</value>
+  </data>
 </root>

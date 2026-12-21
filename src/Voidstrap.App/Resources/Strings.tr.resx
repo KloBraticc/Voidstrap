@@ -10983,4 +10983,10 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Bazı değişiklikler kaydedilemedi. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Yapay zekâ içeriği</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Bu oyunda Roblox'un yapay zekâ aracı Roblox Assistant tarafından yüklenen görseller veya modeller var.</value>
+  </data>
 </root>

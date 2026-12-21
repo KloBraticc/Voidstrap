@@ -10677,4 +10677,10 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>சில மாற்றங்களைச் சேமிக்க முடியவில்லை. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI உள்ளடக்கம்</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>இந்த விளையாட்டில் Roblox இன் AI கருவியான Roblox Assistant பதிவேற்றிய படங்கள் அல்லது மாதிரிகள் உள்ளன.</value>
+  </data>
 </root>

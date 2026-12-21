@@ -10680,4 +10680,10 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Зарим өөрчлөлтийг хадгалж чадсангүй. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>ХОЮ-ны контент</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Энэ тоглоомд Roblox-ийн ХОЮ хэрэгсэл болох Roblox Assistant-ийн байршуулсан зураг эсвэл загвар байна.</value>
+  </data>
 </root>

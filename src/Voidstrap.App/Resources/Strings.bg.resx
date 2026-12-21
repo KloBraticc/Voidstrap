@@ -10983,4 +10983,10 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Някои промени не можаха да бъдат запазени. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>ИИ съдържание</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Тази игра има изображения или модели, качени от Roblox Assistant, ИИ инструмента на Roblox.</value>
+  </data>
 </root>

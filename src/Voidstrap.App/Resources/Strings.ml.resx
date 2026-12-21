@@ -10678,4 +10678,10 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>ചില മാറ്റങ്ങൾ സംരക്ഷിക്കാനായില്ല. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI ഉള്ളടക്കം</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Roblox-ന്റെ AI ഉപകരണമായ Roblox Assistant അപ്‌ലോഡ് ചെയ്ത ചിത്രങ്ങളോ മോഡലുകളോ ഈ ഗെയിമിലുണ്ട്.</value>
+  </data>
 </root>

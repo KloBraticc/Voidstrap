@@ -10678,4 +10678,10 @@ Gufungura RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Impinduka zimwe ntizashoboye kubikwa. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Ibirimo bya AI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Uyu mukino ufite amafoto cyangwa imiterere byashyizweho na Roblox Assistant, igikoresho cya AI cya Roblox.</value>
+  </data>
 </root>

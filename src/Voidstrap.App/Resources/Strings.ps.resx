@@ -10678,4 +10678,10 @@ RiShade فعال شي؟</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>ځینې بدلونونه خوندي نشول. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>د AI منځپانګه</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>په دې لوبه کې هغه انځورونه یا ماډلونه شته چې Roblox Assistant، د Roblox د AI وسیلې، پورته کړي دي.</value>
+  </data>
 </root>

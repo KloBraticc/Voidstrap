@@ -10672,4 +10672,10 @@ Alefa ve ny RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Tsy voatahiry ny fanovana sasany. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Votoaty AI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Misy sary na modely nampakarin'i Roblox Assistant, fitaovana AI an'i Roblox, ity lalao ity.</value>
+  </data>
 </root>

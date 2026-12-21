@@ -10678,4 +10678,10 @@ Tixgħel RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Xi bidliet ma setgħux jiġu ssejvjati. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Kontenut tal-IA</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Din il-logħba għandha stampi jew mudelli mtella' minn Roblox Assistant, l-għodda tal-IA ta' Roblox.</value>
+  </data>
 </root>

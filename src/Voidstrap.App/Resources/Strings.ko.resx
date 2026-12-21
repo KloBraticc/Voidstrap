@@ -10984,4 +10984,10 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>일부 변경 사항을 저장하지 못했습니다. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI 콘텐츠</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>이 게임에는 Roblox의 AI 도구인 Roblox Assistant가 업로드한 이미지나 모델이 있습니다.</value>
+  </data>
 </root>

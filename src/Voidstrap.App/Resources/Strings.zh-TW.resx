@@ -10985,4 +10985,10 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>部分變更無法儲存。{0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI 內容</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>這個遊戲有由 Roblox 的 AI 工具 Roblox Assistant 上傳的圖片或模型。</value>
+  </data>
 </root>

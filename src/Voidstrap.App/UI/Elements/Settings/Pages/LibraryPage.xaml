@@ -596,7 +596,10 @@
 
       <ui:DynamicScrollViewer x:Name="DetailScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="{Binding DetailVisibility}">
         <StackPanel Margin="2,0,4,10">
-          <TextBlock Margin="0,0,0,10" FontSize="24" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding SelectedGame.Name}" />
+          <DockPanel Margin="0,0,0,10">
+            <controls:AiContentTag DockPanel.Dock="Right" Margin="10,0,0,0" VerticalAlignment="Center" UniverseId="{Binding SelectedGame.UniverseId, FallbackValue=0}" />
+            <TextBlock FontSize="24" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding SelectedGame.Name}" />
+          </DockPanel>
           <Border Background="{DynamicResource ControlFillColorDefaultBrush}" Padding="12">
             <Grid>
               <Grid.ColumnDefinitions>

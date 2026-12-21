@@ -10982,4 +10982,10 @@ Aktivera RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Vissa ändringar kunde inte sparas. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI-innehåll</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Det här spelet har bilder eller modeller uppladdade av Roblox Assistant, Roblox AI-verktyg.</value>
+  </data>
 </root>

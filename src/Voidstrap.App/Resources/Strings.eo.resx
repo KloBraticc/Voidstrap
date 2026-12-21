@@ -10677,4 +10677,10 @@ Ekzemplo:
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Ne eblis konservi kelkajn ŝanĝojn. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI-enhavo</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Ĉi tiu ludo havas bildojn aŭ modelojn alŝutitajn de Roblox Assistant, la AI-ilo de Roblox.</value>
+  </data>
 </root>

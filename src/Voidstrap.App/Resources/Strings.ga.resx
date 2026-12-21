@@ -10678,4 +10678,10 @@ Cumasaigh RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Níorbh fhéidir roinnt athruithe a shábháil. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Ábhar IS</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Tá íomhánna nó samhlacha sa chluiche seo a d'uaslódáil Roblox Assistant, uirlis IS Roblox.</value>
+  </data>
 </root>

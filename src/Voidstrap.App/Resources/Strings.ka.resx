@@ -10678,4 +10678,10 @@ Uptime: {1}
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>ზოგიერთი ცვლილების შენახვა ვერ მოხერხდა. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI კონტენტი</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>ამ თამაშში არის სურათები ან მოდელები, რომლებიც ატვირთა Roblox Assistant-მა, Roblox-ის AI ხელსაწყომ.</value>
+  </data>
 </root>

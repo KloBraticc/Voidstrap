@@ -10983,4 +10983,10 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>部分更改无法保存。{0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI 内容</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>此游戏包含由 Roblox 的 AI 工具 Roblox Assistant 上传的图片或模型。</value>
+  </data>
 </root>

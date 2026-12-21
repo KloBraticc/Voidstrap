@@ -10677,4 +10677,10 @@ RiShade فعال کریں؟</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>کچھ تبدیلیاں محفوظ نہیں ہو سکیں۔ {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI مواد</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>اس گیم میں Roblox Assistant، یعنی Roblox کے AI ٹول کی اپ لوڈ کردہ تصاویر یا ماڈلز ہیں۔</value>
+  </data>
 </root>

@@ -10677,4 +10677,10 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>కొన్ని మార్పులను సేవ్ చేయలేకపోయాం. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI కంటెంట్</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>ఈ గేమ్‌లో Roblox AI సాధనమైన Roblox Assistant అప్‌లోడ్ చేసిన చిత్రాలు లేదా మోడల్‌లు ఉన్నాయి.</value>
+  </data>
 </root>

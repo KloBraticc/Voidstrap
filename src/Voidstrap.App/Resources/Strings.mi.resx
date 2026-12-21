@@ -10677,4 +10677,10 @@ Whakahohe i a RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Kāore i taea te tiaki i ētahi panonitanga. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Ihirangi AI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>He whakaahua, he tauira rānei kei tēnei kēmu i tukuatu e Roblox Assistant, te taputapu AI a Roblox.</value>
+  </data>
 </root>

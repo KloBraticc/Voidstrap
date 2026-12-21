@@ -10677,4 +10677,10 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Некаторыя змены не ўдалося захаваць. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Кантэнт ШІ</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>У гэтай гульні ёсць выявы або мадэлі, запампаваныя праз Roblox Assistant, інструмент ШІ ад Roblox.</value>
+  </data>
 </root>

@@ -10673,4 +10673,10 @@ Apeere:
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Kò ṣeé ṣe láti fi àwọn àyípadà kan pamọ́. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Àkóónú AI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Eré yìí ní àwọn àwòrán tàbí àwòṣe tí Roblox Assistant, irinṣẹ́ AI ti Roblox, gbé sókè.</value>
+  </data>
 </root>

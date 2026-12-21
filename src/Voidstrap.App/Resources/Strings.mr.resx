@@ -10678,4 +10678,10 @@ RiShade सुरू करायचे?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>काही बदल जतन करता आले नाहीत. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI सामग्री</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>या गेममध्ये Roblox Assistant, म्हणजेच Roblox च्या AI साधनाने अपलोड केलेल्या प्रतिमा किंवा मॉडेल आहेत.</value>
+  </data>
 </root>

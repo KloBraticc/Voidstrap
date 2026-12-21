@@ -62,6 +62,7 @@
                 <TextBlock Margin="5,0,0,0" FontSize="11.5" FontWeight="SemiBold" Foreground="White" Text="{Binding PriceBadgeText}" VerticalAlignment="Center" />
               </StackPanel>
             </Border>
+            <controls:AiContentTag HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8" UniverseId="{Binding UniverseId}" />
             <ContentControl x:Name="Overlay" Focusable="False" />
           </Grid>
         </Border>

@@ -10677,4 +10677,10 @@ Kas lubada RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Mõnda muudatust ei õnnestunud salvestada. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Tehisintellekti sisu</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Selles mängus on pilte või mudeleid, mille on üles laadinud Roblox Assistant, Robloxi tehisintellekti tööriist.</value>
+  </data>
 </root>

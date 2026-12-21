@@ -10983,4 +10983,10 @@ Zapnout RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Některé změny se nepodařilo uložit. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Obsah z AI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Tato hra obsahuje obrázky nebo modely nahrané nástrojem Roblox Assistant, AI nástrojem Robloxu.</value>
+  </data>
 </root>

@@ -10678,4 +10678,10 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Некои промени не можеа да се зачуваат. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Содржина со ВИ</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Оваа игра има слики или модели што ги прикачил Roblox Assistant, алатката за ВИ на Roblox.</value>
+  </data>
 </root>

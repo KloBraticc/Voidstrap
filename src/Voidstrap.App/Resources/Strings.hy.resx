@@ -10678,4 +10678,10 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Որոշ փոփոխություններ չհաջողվեց պահել։ {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>ԱԲ բովանդակություն</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Այս խաղն ունի պատկերներ կամ մոդելներ, որոնք վերբեռնել է Roblox Assistant-ը՝ Roblox-ի ԱԲ գործիքը։</value>
+  </data>
 </root>

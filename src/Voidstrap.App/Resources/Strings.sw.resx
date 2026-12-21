@@ -10673,4 +10673,10 @@ Washa RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Baadhi ya mabadiliko hayakuweza kuhifadhiwa. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Maudhui ya AI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Mchezo huu una picha au miundo iliyopakiwa na Roblox Assistant, zana ya AI ya Roblox.</value>
+  </data>
 </root>

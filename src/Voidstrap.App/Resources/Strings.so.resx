@@ -10674,4 +10674,10 @@ Ma la shidaa RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Isbeddellada qaarkood lama kaydin karin. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Waxyaabaha AI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Ciyaartan waxay leedahay sawirro ama moodallo uu soo geliyay Roblox Assistant, qalabka AI ee Roblox.</value>
+  </data>
 </root>

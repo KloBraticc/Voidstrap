@@ -10677,4 +10677,10 @@ Galluogi RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Nid oedd modd cadw rhai newidiadau. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Cynnwys AI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Mae gan y gêm hon ddelweddau neu fodelau a uwchlwythwyd gan Roblox Assistant, offeryn AI Roblox.</value>
+  </data>
 </root>

@@ -10680,4 +10680,10 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Айрым өзгөртүүлөрдү сактоо мүмкүн болгон жок. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>ЖИ мазмуну</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Бул оюнда Roblox Assistant, башкача айтканда Roblox ЖИ куралы жүктөгөн сүрөттөр же моделдер бар.</value>
+  </data>
 </root>

@@ -10677,4 +10677,10 @@ Vols activar RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>No s'han pogut desar alguns canvis. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Contingut d'IA</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Aquest joc té imatges o models pujats per Roblox Assistant, l'eina d'IA de Roblox.</value>
+  </data>
 </root>

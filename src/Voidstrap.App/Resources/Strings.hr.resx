@@ -10984,4 +10984,10 @@ Omogućiti RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Neke promjene nije moguće spremiti. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI sadržaj</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Ova igra ima slike ili modele koje je prenio Roblox Assistant, Robloxov AI alat.</value>
+  </data>
 </root>

@@ -10679,4 +10679,10 @@ RiShade aktiv edilsin?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Bəzi dəyişiklikləri yadda saxlamaq mümkün olmadı. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Süni intellekt məzmunu</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Bu oyunda Roblox Assistant, yəni Roblox süni intellekt aləti ilə yüklənmiş şəkillər və ya modellər var.</value>
+  </data>
 </root>

@@ -10672,4 +10672,10 @@ A kunna RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Ba a iya ajiye wasu canje-canje ba. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Abun AI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Wannan wasan yana da hotuna ko samfura da Roblox Assistant, kayan aikin AI na Roblox, ya ɗora.</value>
+  </data>
 </root>

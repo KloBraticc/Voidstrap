@@ -10673,4 +10673,10 @@ Bulela RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Liphetoho tse ling ha lia ka tsa khona ho bolokoa. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Dikahare tsa AI</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Papadi ena e na le ditshwantsho kapa dimmotlolo tse kentsweng ke Roblox Assistant, sesebediswa sa AI sa Roblox.</value>
+  </data>
 </root>

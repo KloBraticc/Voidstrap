@@ -10677,4 +10677,10 @@ RiShade চালু করবেন?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>কিছু পরিবর্তন সংরক্ষণ করা যায়নি। {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>এআই কনটেন্ট</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>এই গেমে Roblox Assistant, অর্থাৎ Roblox-এর এআই টুল দিয়ে আপলোড করা ছবি বা মডেল আছে।</value>
+  </data>
 </root>

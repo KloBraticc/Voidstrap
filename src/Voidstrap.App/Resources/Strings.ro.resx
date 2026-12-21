@@ -10984,4 +10984,10 @@ Activezi RiShade?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Unele modificări nu au putut fi salvate. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>Conținut IA</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Acest joc are imagini sau modele încărcate de Roblox Assistant, instrumentul IA al Roblox.</value>
+  </data>
 </root>

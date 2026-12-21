@@ -10984,4 +10984,10 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>Néhány módosítást nem sikerült menteni. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>MI tartalom</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>Ebben a játékban a Roblox Assistant, a Roblox MI eszköze által feltöltött képek vagy modellek vannak.</value>
+  </data>
 </root>

@@ -10678,4 +10678,10 @@ RiShade සබල කරන්නද?</value>
   <data name="Library.PrivateServers.Settings.SaveFailed" xml:space="preserve">
     <value>සමහර වෙනස්කම් සුරැකිය නොහැකි විය. {0}</value>
   </data>
+  <data name="AiContent.Tag" xml:space="preserve">
+    <value>AI අන්තර්ගතය</value>
+  </data>
+  <data name="AiContent.Tooltip" xml:space="preserve">
+    <value>මෙම ක්‍රීඩාවේ Roblox හි AI මෙවලම වන Roblox Assistant විසින් උඩුගත කළ රූප හෝ ආකෘති ඇත.</value>
+  </data>
 </root>
