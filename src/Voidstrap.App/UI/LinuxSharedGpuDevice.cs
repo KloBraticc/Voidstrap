@@ -160,6 +160,10 @@ public static class LinuxSharedGpuDevice
 		.GetType("System.Windows.Media.ProGPU.WpfPortableNativePopupHost", false)
 		?.GetField("_popupHost", InstanceMembers);
 
+	private const uint PopupAtlasSize = 4096;
+
+	private const uint PopupGlyphAtlasSize = 2048;
+
 	private static bool _imageAdapterFailed;
 
 	private static bool _opaqueReported;
@@ -192,7 +196,10 @@ public static class LinuxSharedGpuDevice
 			return;
 		}
 		if (nativePopupHost is not null && PopupHostField?.GetValue(nativePopupHost) is System.Windows.Media.ProGPU.ProGpuWpfWindowHost popupHost)
+		{
+			RaisePopupAtlasLimits(popupHost);
 			AttachRenderGuard(WithOwnImageContext(popupHost));
+		}
 #endif
     }
 
@@ -457,6 +464,30 @@ public static class LinuxSharedGpuDevice
 		catch (Exception ex)
 		{
 			App.Logger.WriteLine("LinuxSharedGpuDevice", "Could not tune the window renderer: " + ex.Message);
+		}
+	}
+
+	private static void RaisePopupAtlasLimits(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		if (HostOptionsField?.GetValue(host) is not System.Windows.Media.ProGPU.ProGpuWpfWindowOptions options || CompositorOptionsProperty is null)
+			return;
+
+		try
+		{
+			ProGPU.Scene.CompositorOptions current =
+				CompositorOptionsProperty.GetValue(options) as ProGPU.Scene.CompositorOptions ?? ProGPU.Scene.CompositorOptions.Default;
+			CompositorOptionsProperty.SetValue(
+				options,
+				current with
+				{
+					PathAtlasSize = Math.Max(current.PathAtlasSize, PopupAtlasSize),
+					GlyphAtlasSize = Math.Max(current.GlyphAtlasSize, PopupGlyphAtlasSize),
+				}
+			);
+		}
+		catch (Exception ex)
+		{
+			App.Logger.WriteLine("LinuxSharedGpuDevice", "Could not raise the popup atlas limits: " + ex.Message);
 		}
 	}
 
