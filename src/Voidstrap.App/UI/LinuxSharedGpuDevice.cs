@@ -187,6 +187,17 @@ public static class LinuxSharedGpuDevice
 #endif
     }
 
+    internal static nint NativePopupCocoaWindow(object? nativePopupHost)
+    {
+#if CROSSPLAT
+		if (nativePopupHost is not null
+			&& PopupHostField?.GetValue(nativePopupHost) is System.Windows.Media.ProGPU.ProGpuWpfWindowHost popupHost
+			&& popupHost.SilkWindow?.Native?.Cocoa is { } cocoa)
+			return cocoa;
+#endif
+        return 0;
+    }
+
     internal static void AttachPopupImageContext(object? nativePopupHost)
     {
 #if CROSSPLAT

@@ -44,6 +44,25 @@ public static partial class MacOSWindow
 			SetMask(window, sel_registerName("setStyleMask:"), mask | MiniaturizableMask);
 	}
 
+	public static void ClearBackground(nint window)
+	{
+		if (window == 0)
+			return;
+		nint pool = objc_autoreleasePoolPush();
+		try
+		{
+			SetFlag(window, sel_registerName("setOpaque:"), false);
+			SetFlag(window, sel_registerName("setHasShadow:"), false);
+			nint clear = Send(objc_getClass("NSColor"), sel_registerName("clearColor"));
+			if (clear != 0)
+				SendObject(window, sel_registerName("setBackgroundColor:"), clear);
+		}
+		finally
+		{
+			objc_autoreleasePoolPop(pool);
+		}
+	}
+
 	public static void DisableAnimation(nint window)
 	{
 		if (window != 0)
@@ -200,6 +219,9 @@ public static partial class MacOSWindow
 
 	[LibraryImport(ObjectiveC, EntryPoint = "objc_msgSend")]
 	private static partial void SetMask(nint receiver, nint selector, nuint mask);
+
+	[LibraryImport(ObjectiveC, EntryPoint = "objc_msgSend")]
+	private static partial void SetFlag(nint receiver, nint selector, [MarshalAs(UnmanagedType.I1)] bool value);
 
 	[LibraryImport(ObjectiveC, EntryPoint = "objc_msgSend")]
 	[return: MarshalAs(UnmanagedType.I1)]

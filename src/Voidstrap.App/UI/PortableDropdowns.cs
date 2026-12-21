@@ -14,7 +14,6 @@ namespace Voidstrap.UI;
 internal static class PortableDropdowns
 {
     private static readonly ConditionalWeakTable<ComboBox, object> NativePopups = new();
-    private static readonly object NativeMarker = new();
 
     internal static bool HasNativePopup(ComboBox owner) => NativePopups.TryGetValue(owner, out _);
 
@@ -76,8 +75,20 @@ internal static class PortableDropdowns
         if (box is null)
             return;
         NativePopups.Remove(box);
-        if (host is not null)
-            NativePopups.Add(box, NativeMarker);
+        if (host is null)
+            return;
+        NativePopups.Add(box, host);
+        if (OperatingSystem.IsMacOS() && box.Template?.FindName("Popup", box) is Popup popup)
+        {
+            popup.Opened -= OnNativePopupOpened;
+            popup.Opened += OnNativePopupOpened;
+        }
+    }
+
+    private static void OnNativePopupOpened(object? sender, EventArgs e)
+    {
+        if (sender is Popup { PlacementTarget: ComboBox box } && NativePopups.TryGetValue(box, out object? host))
+            MacOSWindow.ClearBackground(LinuxSharedGpuDevice.NativePopupCocoaWindow(host));
     }
 
     private static Rect GetScreenBounds(Popup popup)
