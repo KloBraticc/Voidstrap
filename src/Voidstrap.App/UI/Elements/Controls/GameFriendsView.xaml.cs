@@ -128,6 +128,7 @@ public partial class GameFriendsView : UserControl
             return;
         }
         Visibility = Visibility.Visible;
+        Card.Visibility = PlayingOnly ? Visibility.Collapsed : Visibility.Visible;
         if (PlayingOnly)
         {
             UpdatePlayingRefresh();
@@ -224,6 +225,7 @@ public partial class GameFriendsView : UserControl
             _ when friends.Count == 0 => nameof(Strings.Library_Friends_NoOnePlaying),
             _ => null,
         };
+        Card.Visibility = status == GameFriendsStatus.NotSignedIn || friends.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         StatusText.Visibility = statusKey == null ? Visibility.Collapsed : Visibility.Visible;
         if (statusKey != null)
         {
