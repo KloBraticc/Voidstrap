@@ -124,7 +124,7 @@ public partial class DownloadsPage : UiPage
         {
             foreach (DownloadsViewModel.DownloadItem item in _viewModel.Items)
             {
-                if (!item.IsSelectable)
+                if (!item.IsManagerSelectable)
                     continue;
                 _viewModel.SelectedItem = item;
                 break;

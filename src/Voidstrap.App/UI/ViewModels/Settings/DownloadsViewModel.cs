@@ -63,7 +63,8 @@ namespace Voidstrap.UI.ViewModels.Settings
             public bool IsVng => _appData is RobloxPlayerData { UseVng: true };
 
             public bool IsComingSoon { get; }
-            public bool IsSelectable => !IsComingSoon;
+            public bool IsLaunchSelectable => !IsComingSoon;
+            public bool IsManagerSelectable => true;
             public bool HasTag => IsComingSoon;
             public string TagText => IsComingSoon ? Strings.Ui_Smoothie_Unofficial : "";
             public string ComingSoonText => IsComingSoon ? Strings.Ui_Smoothie_ComingSoon : "";
@@ -107,7 +108,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             private void SelectSelf()
             {
-                if (IsComingSoon)
+                if (!IsManagerSelectable)
                     return;
                 _parent.SelectedItem = this;
             }
@@ -1654,7 +1655,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private void Select(DownloadItem? item)
         {
-            if (item != null && !item.IsComingSoon)
+            if (item != null && item.IsManagerSelectable)
                 SelectedItem = item;
         }
 

@@ -56,7 +56,7 @@ public partial class RobloxVersionList : UserControl
     {
         return item switch
         {
-            DownloadsViewModel.DownloadItem download => download.IsSelectable,
+            DownloadsViewModel.DownloadItem download => download.IsLaunchSelectable,
             DownloadsViewModel.VrItem vr => vr.IsInstalled,
             _ => false
         };

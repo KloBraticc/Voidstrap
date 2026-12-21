@@ -101,14 +101,14 @@
                     <MultiDataTrigger>
                         <MultiDataTrigger.Conditions>
                             <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
-                            <Condition Binding="{Binding IsComingSoon}" Value="False" />
+                            <Condition Binding="{Binding IsManagerSelectable}" Value="True" />
                         </MultiDataTrigger.Conditions>
                         <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
                     </MultiDataTrigger>
                     <DataTrigger Binding="{Binding IsSelected}" Value="True">
                         <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
                     </DataTrigger>
-                    <DataTrigger Binding="{Binding IsComingSoon}" Value="True">
+                    <DataTrigger Binding="{Binding IsManagerSelectable}" Value="False">
                         <Setter Property="Cursor" Value="Arrow" />
                     </DataTrigger>
                 </Style.Triggers>
@@ -187,7 +187,7 @@
                         <Style TargetType="{x:Type Border}">
                             <Setter Property="Cursor" Value="Hand" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsComingSoon}" Value="True">
+                                <DataTrigger Binding="{Binding IsManagerSelectable}" Value="False">
                                     <Setter Property="Cursor" Value="Arrow" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -234,7 +234,7 @@
                     <MultiDataTrigger>
                         <MultiDataTrigger.Conditions>
                             <Condition Binding="{Binding IsMouseOver, ElementName=Card}" Value="True" />
-                            <Condition Binding="{Binding IsComingSoon}" Value="False" />
+                            <Condition Binding="{Binding IsManagerSelectable}" Value="True" />
                         </MultiDataTrigger.Conditions>
                         <MultiDataTrigger.EnterActions>
                             <BeginStoryboard>
