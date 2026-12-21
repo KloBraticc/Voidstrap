@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media.Animation;
 using Voidstrap.Integrations;
 using Voidstrap.UI.Elements.Base;
 
@@ -17,6 +19,8 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
     private readonly ObservableCollection<PrivateServerMember> _users = new();
 
     private PrivateServerSettings? _settings;
+
+    private List<FriendSuggestion> _friends = [];
 
     private bool _busy;
 
@@ -36,6 +40,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
     private async void OnDialogLoaded(object sender, RoutedEventArgs e)
     {
         Loaded -= OnDialogLoaded;
+        _ = LoadFriendsAsync();
         PrivateServerSettings? settings = null;
         try
         {
@@ -65,6 +70,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         Loaded -= OnDialogLoaded;
         Closed -= OnDialogClosed;
         _cts.Cancel();
+        SuggestPopup.IsOpen = false;
     }
 
     private void Apply(PrivateServerSettings settings)
@@ -150,8 +156,112 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
             _users.Remove(user);
     }
 
+    private async Task LoadFriendsAsync()
+    {
+        try
+        {
+            CancellationToken token = _cts.Token;
+            RobloxChatResult<long> self = await Task.Run(() => RobloxChat.GetSelfAsync(token), token);
+            if (self.Status != RobloxChatStatus.Ready)
+                return;
+            RobloxChatResult<List<RobloxChatUser>> friends = await Task.Run(() => RobloxChat.GetFriendsAsync(self.Value, token), token);
+            if (friends.Status != RobloxChatStatus.Ready || friends.Value == null)
+                return;
+            List<RobloxChatUser> users = friends.Value;
+            _friends = users.Select(static user => new FriendSuggestion(user.Id, user.Name, user.DisplayName, null)).ToList();
+            RefreshSuggestions();
+            Dictionary<long, string> heads = await Task.Run(() => RobloxChat.GetHeadshotUrlsAsync(users.Select(static user => user.Id).ToList(), token), token);
+            _friends = _friends.Select(friend => heads.TryGetValue(friend.Id, out string? url) && url.Length > 0 ? friend with { Avatar = url } : friend).ToList();
+            RefreshSuggestions();
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The friends list could not be loaded: " + ex.Message);
+        }
+    }
+
+    private void RefreshSuggestions()
+    {
+        string query = AddUserBox.Text.Trim().TrimStart('@');
+        if (query.Length == 0 || _friends.Count == 0 || !AddUserBox.IsKeyboardFocusWithin)
+        {
+            SuggestPopup.IsOpen = false;
+            return;
+        }
+        HashSet<long> added = _users.Select(static user => user.Id).ToHashSet();
+        List<FriendSuggestion> matches = _friends
+            .Where(friend => !added.Contains(friend.Id)
+                && (friend.Name.Contains(query, StringComparison.OrdinalIgnoreCase) || friend.DisplayName.Contains(query, StringComparison.OrdinalIgnoreCase)))
+            .OrderByDescending(friend => friend.Name.StartsWith(query, StringComparison.OrdinalIgnoreCase) || friend.DisplayName.StartsWith(query, StringComparison.OrdinalIgnoreCase))
+            .ThenBy(static friend => friend.Name, StringComparer.OrdinalIgnoreCase)
+            .Take(8)
+            .ToList();
+        if (matches.Count == 0)
+        {
+            SuggestPopup.IsOpen = false;
+            return;
+        }
+        long? selected = (SuggestList.SelectedItem as FriendSuggestion)?.Id;
+        SuggestList.ItemsSource = matches;
+        SuggestList.SelectedIndex = Math.Max(0, matches.FindIndex(friend => friend.Id == selected));
+        SuggestPopup.IsOpen = true;
+    }
+
+    private void SuggestPopup_Opened(object? sender, EventArgs e)
+    {
+        Duration duration = new(TimeSpan.FromMilliseconds(160));
+        CubicEase ease = new() { EasingMode = EasingMode.EaseOut };
+        SuggestCard.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, duration) { EasingFunction = ease });
+        SuggestShift.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty, new DoubleAnimation(-6, 0, duration) { EasingFunction = ease });
+    }
+
+    private void AddUserBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        RefreshSuggestions();
+    }
+
+    private void SuggestList_Click(object sender, MouseButtonEventArgs e)
+    {
+        if (e.OriginalSource is DependencyObject source && ItemsControl.ContainerFromElement(SuggestList, source) is ListBoxItem { DataContext: FriendSuggestion friend })
+            AddFriend(friend);
+    }
+
+    private void AddFriend(FriendSuggestion friend)
+    {
+        SuggestPopup.IsOpen = false;
+        if (!_users.Any(user => user.Id == friend.Id))
+            _users.Add(new PrivateServerMember(friend.Id, friend.Name, friend.DisplayName));
+        AddUserBox.Text = string.Empty;
+        AddUserBox.Focus();
+    }
+
     private void AddUserBox_KeyDown(object sender, KeyEventArgs e)
     {
+        if (SuggestPopup.IsOpen && SuggestList.Items.Count > 0)
+        {
+            switch (e.Key)
+            {
+                case Key.Down:
+                    SuggestList.SelectedIndex = (SuggestList.SelectedIndex + 1) % SuggestList.Items.Count;
+                    SuggestList.ScrollIntoView(SuggestList.SelectedItem);
+                    e.Handled = true;
+                    return;
+                case Key.Up:
+                    SuggestList.SelectedIndex = (SuggestList.SelectedIndex - 1 + SuggestList.Items.Count) % SuggestList.Items.Count;
+                    SuggestList.ScrollIntoView(SuggestList.SelectedItem);
+                    e.Handled = true;
+                    return;
+                case Key.Escape:
+                    SuggestPopup.IsOpen = false;
+                    e.Handled = true;
+                    return;
+                case Key.Enter when SuggestList.SelectedItem is FriendSuggestion friend:
+                    e.Handled = true;
+                    AddFriend(friend);
+                    return;
+            }
+        }
         if (e.Key != Key.Enter)
             return;
         e.Handled = true;

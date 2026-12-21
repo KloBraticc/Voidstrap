@@ -58,8 +58,37 @@
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
-          <ui:TextBox x:Name="AddUserBox" Grid.Column="0" MaxLength="20" PlaceholderText="{resources:Loc Common_Username}" KeyDown="AddUserBox_KeyDown" />
+          <ui:TextBox x:Name="AddUserBox" Grid.Column="0" MaxLength="20" PlaceholderText="{resources:Loc Common_Username}" PreviewKeyDown="AddUserBox_KeyDown" TextChanged="AddUserBox_TextChanged" />
           <ui:Button x:Name="AddUserButton" Grid.Column="1" Margin="8,0,0,0" Icon="PersonAdd24" Appearance="Secondary" Content="{resources:Loc Ui_Friends_Add}" Click="AddUser_Click" />
+          <Popup x:Name="SuggestPopup" Grid.Column="0" PlacementTarget="{Binding ElementName=AddUserBox}" Placement="Bottom" VerticalOffset="4" AllowsTransparency="True" StaysOpen="False" Width="{Binding ActualWidth, ElementName=AddUserBox}" Opened="SuggestPopup_Opened">
+            <Border x:Name="SuggestCard" Margin="0,0,0,8" Padding="4" CornerRadius="8" Background="{DynamicResource ApplicationBackgroundBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" RenderTransformOrigin="0.5,0">
+              <Border.RenderTransform>
+                <TranslateTransform x:Name="SuggestShift" />
+              </Border.RenderTransform>
+              <ListBox x:Name="SuggestList" MaxHeight="260" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonUp="SuggestList_Click">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <Grid Margin="2,3">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <Ellipse Width="32" Height="32" Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
+                      <Ellipse Width="32" Height="32">
+                        <Ellipse.Fill>
+                          <ImageBrush ImageSource="{Binding Avatar, TargetNullValue={x:Null}}" Stretch="UniformToFill" />
+                        </Ellipse.Fill>
+                      </Ellipse>
+                      <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding Title}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <TextBlock FontSize="11.5" TextTrimming="CharacterEllipsis" Text="{Binding Handle}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                      </StackPanel>
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Border>
+          </Popup>
         </Grid>
       </StackPanel>
     </StackPanel>
