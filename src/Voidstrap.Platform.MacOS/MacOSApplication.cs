@@ -183,42 +183,6 @@ public static partial class MacOSApplication
 		}
 	}
 
-	public static int ApplyWindowShadows()
-	{
-		if (!OperatingSystem.IsMacOS())
-			return 0;
-		nint pool = objc_autoreleasePoolPush();
-		try
-		{
-			if (_appKit == 0)
-				_appKit = NativeLibrary.Load("/System/Library/Frameworks/AppKit.framework/AppKit");
-			nint application = Send(objc_getClass("NSApplication"), sel_registerName("sharedApplication"));
-			nint windows = application == 0 ? 0 : Send(application, sel_registerName("windows"));
-			if (windows == 0)
-				return 0;
-			int applied = 0;
-			nint count = Send(windows, sel_registerName("count"));
-			for (nint index = 0; index < count; index++)
-			{
-				nint window = SendIndex(windows, sel_registerName("objectAtIndex:"), (nuint)index);
-				if (window == 0 || !SendReturnsBool(window, sel_registerName("isVisible")))
-					continue;
-				SendBool(window, sel_registerName("setHasShadow:"), true);
-				Send(window, sel_registerName("invalidateShadow"));
-				applied++;
-			}
-			return applied;
-		}
-		catch
-		{
-			return 0;
-		}
-		finally
-		{
-			objc_autoreleasePoolPop(pool);
-		}
-	}
-
 	[LibraryImport(ObjectiveC, StringMarshalling = StringMarshalling.Utf8)]
 	private static partial nint objc_getClass(string name);
 

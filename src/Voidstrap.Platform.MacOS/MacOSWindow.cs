@@ -66,6 +66,14 @@ public static partial class MacOSWindow
 		}
 	}
 
+	public static void ApplyShadow(nint window)
+	{
+		if (window == 0)
+			return;
+		SetFlag(window, sel_registerName("setHasShadow:"), true);
+		Send(window, sel_registerName("invalidateShadow"));
+	}
+
 	public static void DisableAnimation(nint window)
 	{
 		if (window != 0)

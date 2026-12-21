@@ -168,14 +168,17 @@ public static class RoundedWindowChrome
 
     private static void QueueMacShadow(Window window)
     {
-        if (!Voidstrap.Utility.Platform.IsMacOS)
+        if (!Voidstrap.Utility.Platform.IsMacOS || IsOverlaySurface(window))
             return;
-        window.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ContextIdle, new Action(ApplyMacShadows));
+        window.Dispatcher.BeginInvoke(
+            System.Windows.Threading.DispatcherPriority.ContextIdle,
+            new Action(() => ApplyMacShadow(window))
+        );
     }
 
-    private static void ApplyMacShadows()
+    private static void ApplyMacShadow(Window window)
     {
-        Voidstrap.Platform.MacOS.MacOSApplication.ApplyWindowShadows();
+        Voidstrap.Platform.MacOS.MacOSWindow.ApplyShadow(MacWindowMode.ResolveNativeWindow(window));
     }
 
     internal static bool IsOverlaySurface(Window window)
