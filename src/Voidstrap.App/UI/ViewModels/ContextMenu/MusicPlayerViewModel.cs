@@ -84,6 +84,8 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
     private readonly DispatcherTimer _saveTimer;
     private readonly ListCollectionView _libraryView;
     private static readonly Dictionary<string, BitmapSource?> IconCache = new(StringComparer.OrdinalIgnoreCase);
+
+    private const int ArtworkPixelSize = 144;
     private static readonly SemaphoreSlim ProbeGate = new(2, 2);
     private readonly List<TrackItem> _shuffleOrder = new();
     private int _shufflePosition;
@@ -1389,6 +1391,8 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
 
     private static BitmapSource? GetFileIcon(string path)
     {
+        if (OperatingSystem.IsMacOS() && DecodeArtwork(EmbeddedArtwork.Read(path)) is BitmapSource artwork)
+            return artwork;
         string key = Path.GetExtension(path);
         if (key.Length == 0)
             key = path;
@@ -1399,8 +1403,31 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
         return icon;
     }
 
+    private static BitmapSource? DecodeArtwork(byte[]? data)
+    {
+        if (data is not { Length: > 0 })
+            return null;
+        try
+        {
+            BitmapImage image = new();
+            image.BeginInit();
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.DecodePixelWidth = ArtworkPixelSize;
+            image.StreamSource = new MemoryStream(data, false);
+            image.EndInit();
+            image.Freeze();
+            return image;
+        }
+        catch (Exception ex) when (ex is NotSupportedException or ArgumentException or InvalidOperationException or IOException or FileFormatException)
+        {
+            return null;
+        }
+    }
+
     private static BitmapSource? ExtractFileIcon(string path)
     {
+        if (OperatingSystem.IsMacOS())
+            return DecodeArtwork(Voidstrap.Platform.MacOS.MacOSShortcut.FileIconPng(path));
         if (!OperatingSystem.IsWindows())
             return null;
 

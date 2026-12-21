@@ -204,6 +204,42 @@ public static partial class MacOSShortcut
 		}
 	}
 
+	public static byte[]? FileIconPng(string path)
+	{
+		lock (Gate)
+		{
+			if (!OperatingSystem.IsMacOS() || !File.Exists(path))
+				return null;
+			nint pool = objc_autoreleasePoolPush();
+			try
+			{
+				if (_appKit == 0)
+					_appKit = NativeLibrary.Load("/System/Library/Frameworks/AppKit.framework/AppKit");
+				nint workspace = Send(objc_getClass("NSWorkspace"), sel_registerName("sharedWorkspace"));
+				nint image = SendObject(workspace, sel_registerName("iconForFile:"), NSString(path));
+				nint tiff = image == 0 ? 0 : Send(image, sel_registerName("TIFFRepresentation"));
+				nint bitmap = tiff == 0 ? 0 : SendObject(objc_getClass("NSBitmapImageRep"), sel_registerName("imageRepWithData:"), tiff);
+				nint properties = Send(objc_getClass("NSDictionary"), sel_registerName("dictionary"));
+				nint png = bitmap == 0 ? 0 : SendRepresentation(bitmap, sel_registerName("representationUsingType:properties:"), 4, properties);
+				int length = png == 0 ? 0 : (int)Send(png, sel_registerName("length"));
+				nint bytes = length <= 0 ? 0 : Send(png, sel_registerName("bytes"));
+				if (bytes == 0)
+					return null;
+				byte[] data = new byte[length];
+				Marshal.Copy(bytes, data, 0, length);
+				return data;
+			}
+			catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or MarshalDirectiveException)
+			{
+				return null;
+			}
+			finally
+			{
+				objc_autoreleasePoolPop(pool);
+			}
+		}
+	}
+
 	private static nint NSString(string value) => SendString(objc_getClass("NSString"), sel_registerName("stringWithUTF8String:"), value);
 
 	[LibraryImport(ObjectiveC, StringMarshalling = StringMarshalling.Utf8)]
@@ -226,6 +262,9 @@ public static partial class MacOSShortcut
 
 	[LibraryImport(ObjectiveC, EntryPoint = "objc_msgSend", StringMarshalling = StringMarshalling.Utf8)]
 	private static partial nint SendString(nint receiver, nint selector, string argument);
+
+	[LibraryImport(ObjectiveC, EntryPoint = "objc_msgSend")]
+	private static partial nint SendRepresentation(nint receiver, nint selector, nuint type, nint properties);
 
 	[LibraryImport(ObjectiveC, EntryPoint = "objc_msgSend")]
 	[return: MarshalAs(UnmanagedType.I1)]
