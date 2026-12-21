@@ -603,7 +603,7 @@ public partial class SessionNotificationSettings : Window
     {
         string text = string.Empty;
         if (held.HasFlag(ModifierKeys.Control))
-            text += "Ctrl + ";
+            text += Voidstrap.Utility.Platform.IsMacOS ? "Command + " : "Ctrl + ";
         if (held.HasFlag(ModifierKeys.Alt))
             text += Voidstrap.Utility.Platform.IsMacOS ? "Option + " : "Alt + ";
         if (held.HasFlag(ModifierKeys.Shift))
