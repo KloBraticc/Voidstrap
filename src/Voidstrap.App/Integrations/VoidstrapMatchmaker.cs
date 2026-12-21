@@ -809,7 +809,7 @@ public static class VoidstrapMatchmaker
         probeBudget = Math.Max(probeBudget, MaxCandidateCount);
 
         int rateLimitVersion = Volatile.Read(ref _joinRateLimitVersion);
-        Task latencyTask = DatacenterLatency.MeasureAllAsync(DatacenterLatency.KnownCidrs(), scanToken);
+        _ = DatacenterLatency.MeasureAllAsync(DatacenterLatency.KnownCidrs(), scanToken);
         Task<UserGeo?> geoTask = GetUserGeoAsync(scanToken);
         Task<List<ServerListItem>> poolTask = ListPublicServersAsync(
             placeId,
@@ -832,12 +832,16 @@ public static class VoidstrapMatchmaker
             return new MatchmakerServerScan { Status = MatchmakerScanStatus.NoLocation, Listed = pool.Count };
         }
 
-        List<ServerListItem> ranked = locateFullestFirst ? pool.OrderByDescending(server => server.Playing).ToList() : pool;
+        List<ServerListItem> known = pool.Where(server => IsResolved(placeId, server.JobId)).ToList();
+        List<ServerListItem> ranked = pool.Except(known).ToList();
+        if (locateFullestFirst)
+            ranked = ranked.OrderByDescending(server => server.Playing).ToList();
         int leading = locateFullestFirst ? Math.Min(TopServersLocatedFirst, probeBudget) : 0;
         List<ServerListItem> probeList =
             ranked.Count > probeBudget
                 ? ranked.Take(leading).Concat(Stratify(ranked.Skip(leading).ToList(), probeBudget - leading)).ToList()
-                : new List<ServerListItem>(ranked);
+                : ranked;
+        probeList.InsertRange(0, known);
         if (
             !string.IsNullOrEmpty(includeJobId)
             && !probeList.Any(x => string.Equals(x.JobId, includeJobId, StringComparison.OrdinalIgnoreCase))
@@ -847,10 +851,8 @@ public static class VoidstrapMatchmaker
             if (current != null)
                 probeList.Insert(0, current);
         }
-        App.Logger.WriteLine(LOG_IDENT, $"Server browser probing {probeList.Count} of {pool.Count} servers for place {placeId}");
+        App.Logger.WriteLine(LOG_IDENT, $"Server browser probing {probeList.Count - known.Count} of {pool.Count} servers for place {placeId}, {known.Count} already known");
 
-        await WaitForLatencyAsync(latencyTask, scanToken).ConfigureAwait(false);
-        double floorMs = ResolveFloorMs(geo);
         List<MatchmakerCandidate> probed = await ProbeAsync(
                 placeId,
                 probeList,
@@ -859,7 +861,7 @@ public static class VoidstrapMatchmaker
                 preferred,
                 blocked,
                 preferEmpty,
-                floorMs,
+                0,
                 rateLimitVersion,
                 scanToken,
                 allowEarlyExit: false,
@@ -875,6 +877,7 @@ public static class VoidstrapMatchmaker
                 Listed = pool.Count,
             };
 
+        double floorMs = ResolveFloorMs(geo);
         MatchmakerCandidate? best = SelectWinner(probed, preferred, blocked, preferEmpty);
         MatchmakerScanStatus status = MatchmakerScanStatus.Ok;
         if (rateLimited)
@@ -1453,11 +1456,17 @@ public static class VoidstrapMatchmaker
         }
     }
 
+    private static string ResolvedServerKey(long placeId, string jobId) => placeId.ToString(CultureInfo.InvariantCulture) + ":" + jobId;
+
+    private static bool IsResolved(long placeId, string jobId) =>
+        _resolvedServerCache.TryGetValue(ResolvedServerKey(placeId, jobId), out ResolvedServerCacheEntry cached)
+        && DateTime.UtcNow - cached.ResolvedUtc < ResolvedServerCacheTtl;
+
     private static async Task<(string Ip, int Port)?> ResolveServerAsync(
         long placeId, string jobId, string cookie, int rateLimitVersion, CancellationToken token
     )
     {
-        string cacheKey = placeId.ToString(CultureInfo.InvariantCulture) + ":" + jobId;
+        string cacheKey = ResolvedServerKey(placeId, jobId);
         if (_resolvedServerCache.TryGetValue(cacheKey, out ResolvedServerCacheEntry cached))
         {
             if (DateTime.UtcNow - cached.ResolvedUtc < ResolvedServerCacheTtl)
