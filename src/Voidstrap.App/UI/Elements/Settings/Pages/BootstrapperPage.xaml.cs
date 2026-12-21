@@ -38,10 +38,20 @@ public partial class BehaviourPage : UiPage
 
     private void OpenAdvancedGeneral_Click(object sender, RoutedEventArgs e) => OpenAdvancedGeneral();
 
-    internal void OpenAdvancedGeneral()
+    internal void OpenAdvancedGeneral() => OpenSubPage(typeof(AdvancedGeneralPage));
+
+    internal void OpenSubPage(Type pageType)
     {
-        if (DataContext is BehaviourViewModel viewModel)
-            NavigationService?.Navigate(new AdvancedGeneralPage(viewModel));
+        SettingsSubPages.Pending = null;
+        if (DataContext is not BehaviourViewModel viewModel)
+            return;
+        UiPage? page =
+            pageType == typeof(AdvancedGeneralPage) ? new AdvancedGeneralPage(viewModel)
+            : pageType == typeof(AdvancedMatchmakerPage) ? new AdvancedMatchmakerPage(viewModel)
+            : pageType == typeof(DeploymentControllerPage) && Voidstrap.Utility.Platform.IsWindows ? new DeploymentControllerPage(viewModel)
+            : null;
+        if (page != null)
+            NavigationService?.Navigate(page);
     }
 
     private void OnPageLoaded(object sender, RoutedEventArgs e)
@@ -59,6 +69,8 @@ public partial class BehaviourPage : UiPage
             if (behaviourViewModel.Mtu.RefreshCommand.CanExecute(null))
                 behaviourViewModel.Mtu.RefreshCommand.Execute(null);
         }
+        if (SettingsSubPages.Pending is Type pendingSubPage && SettingsSubPages.HostOf(pendingSubPage) == typeof(BehaviourPage))
+            OpenSubPage(pendingSubPage);
     }
 
     private void OnPageUnloaded(object sender, RoutedEventArgs e)
@@ -70,17 +82,7 @@ public partial class BehaviourPage : UiPage
             behaviourViewModel.Mtu.RefreshCommand.Cancel();
     }
 
-    private void OpenAdvancedMatchmaker_Click(object sender, RoutedEventArgs e)
-    {
-        if (base.DataContext is BehaviourViewModel behaviourViewModel)
-        {
-            NavigationService?.Navigate(new AdvancedMatchmakerPage(behaviourViewModel));
-        }
-    }
+    private void OpenAdvancedMatchmaker_Click(object sender, RoutedEventArgs e) => OpenSubPage(typeof(AdvancedMatchmakerPage));
 
-    private void OpenController_Click(object sender, RoutedEventArgs e)
-    {
-        if (Voidstrap.Utility.Platform.IsWindows && DataContext is BehaviourViewModel viewModel)
-            NavigationService?.Navigate(new DeploymentControllerPage(viewModel));
-    }
+    private void OpenController_Click(object sender, RoutedEventArgs e) => OpenSubPage(typeof(DeploymentControllerPage));
 }

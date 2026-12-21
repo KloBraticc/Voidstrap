@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Voidstrap.Core;
 using Voidstrap.Platform;
 using Voidstrap.Resources;
+using Voidstrap.UI.Elements.Settings.Pages;
 
 namespace Voidstrap.UI.Elements.Settings;
 
@@ -104,7 +105,9 @@ internal static partial class SearchCatalog
                         item.Entry.Description,
                         item.Entry.Aliases.ToArray(),
                         item.Entry.TargetName,
-                        item.Entry.Containers.ToArray(),
+                        item.Entry.SourcePage == NvidiaTabPage
+                            ? item.Entry.Containers.Prepend(NvidiaTabHeader).ToArray()
+                            : item.Entry.Containers.ToArray(),
                         item.Entry.VisibilityExpression.StartsWith("Collapsed", StringComparison.Ordinal)
                     ))
                     .ToArray();
@@ -132,16 +135,22 @@ internal static partial class SearchCatalog
         }
     }
 
+    private const string NvidiaTabPage = "NvidiaFastFlagsPage";
+
+    private const string NvidiaTabHeader = "{resources:Loc Ui_FastFlags_Tab_Nvidia}";
+
     private static readonly HashSet<string> WindowsOnlyPages = new(StringComparer.Ordinal)
     {
         "ShortcutsPage",
-        "NvidiaFastFlagsPage",
         "NvidaEditor",
         "DownloadsPage",
+        "DeploymentControllerPage",
     };
 
     private static bool IsPageAvailableOnThisPlatform(string sourcePage)
     {
+        if (sourcePage == NvidiaTabPage)
+            return (Voidstrap.Utility.Platform.IsWindows || Voidstrap.Utility.Platform.IsLinux) && Voidstrap.Utility.GpuInventory.HasNvidia;
         return Voidstrap.Utility.Platform.IsWindows || !WindowsOnlyPages.Contains(sourcePage);
     }
 
@@ -191,6 +200,9 @@ internal static partial class SearchCatalog
         {
             return null;
         }
+
+        if (sourcePage == NvidiaTabPage)
+            return typeof(FastFlagsPage);
 
         return typeof(SearchCatalog).Assembly.GetType("Voidstrap.UI.Elements.Settings.Pages." + sourcePage);
     }

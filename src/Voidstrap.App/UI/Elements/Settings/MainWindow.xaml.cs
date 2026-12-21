@@ -1945,17 +1945,13 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                     navigationPages.TryAdd(item.PageType, item.Content as string ?? item.PageType.Name);
                 }
             }
+            SettingsSubPages.AddNames(navigationPages);
             List<TopSearchEntry> entries = new List<TopSearchEntry>();
             foreach (SearchCatalogOption option in SearchCatalog.Options)
             {
                 if (!navigationPages.TryGetValue(option.PageType, out string? pageName))
                 {
-                    string? subPageTitle = ModsPage.SubPageTitle(option.PageType);
-                    if (subPageTitle == null || !navigationPages.TryGetValue(typeof(ModsPage), out string? hostName))
-                    {
-                        continue;
-                    }
-                    pageName = hostName + " › " + subPageTitle;
+                    continue;
                 }
                 string title = SearchCatalog.Resolve(option.TitleToken).Trim();
                 if (title.Length == 0)
@@ -2117,6 +2113,13 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         return pages;
     }
 
+    private Dictionary<Type, string> GetSearchPageNames()
+    {
+        Dictionary<Type, string> pages = GetSidebarPageNames();
+        SettingsSubPages.AddNames(pages);
+        return pages;
+    }
+
     private readonly System.Runtime.CompilerServices.ConditionalWeakTable<Page, object> _indexedSearchPages =
         new System.Runtime.CompilerServices.ConditionalWeakTable<Page, object>();
 
@@ -2140,7 +2143,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             ApplyPendingTopSearchEntry();
         }
-        else if (_pendingTopSearchEntry != null && !(page is ModsPage && ModsPage.IsSubPage(_pendingTopSearchEntry.PageType)))
+        else if (_pendingTopSearchEntry != null && SettingsSubPages.HostOf(_pendingTopSearchEntry.PageType) != page.GetType())
         {
             _pendingTopSearchEntry = null;
         }
@@ -2148,7 +2151,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void IndexDynamicPageSearchEntries(Page page)
     {
-        if (!GetSidebarPageNames().TryGetValue(page.GetType(), out string? pageName))
+        if (!GetSearchPageNames().TryGetValue(page.GetType(), out string? pageName))
         {
             return;
         }
@@ -2263,9 +2266,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void NavigateTopSearchEntry(TopSearchEntry entry)
     {
-        if (ModsPage.IsSubPage(entry.PageType))
+        if (SettingsSubPages.HostOf(entry.PageType) is Type hostPage)
         {
-            NavigateSubPageSearchEntry(entry);
+            NavigateSubPageSearchEntry(entry, hostPage);
             return;
         }
         if (!GetSidebarPageNames().ContainsKey(entry.PageType))
@@ -2285,9 +2288,9 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         NavigateTopNav(entry.PageType);
     }
 
-    private void NavigateSubPageSearchEntry(TopSearchEntry entry)
+    private void NavigateSubPageSearchEntry(TopSearchEntry entry, Type hostPage)
     {
-        if (!GetSidebarPageNames().ContainsKey(typeof(ModsPage)))
+        if (!GetSidebarPageNames().ContainsKey(hostPage))
         {
             _pendingTopSearchEntry = null;
             return;
@@ -2298,18 +2301,23 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             Dispatcher.BeginInvoke(new Action(ApplyPendingTopSearchEntry), DispatcherPriority.Loaded);
             return;
         }
-        if (RootFrame.Content is ModsPage { IsLoaded: true } modsPage)
+        if (hostPage == typeof(ModsPage) && RootFrame.Content is ModsPage { IsLoaded: true } modsPage)
         {
             modsPage.OpenSubPage(entry.PageType);
             return;
         }
-        ModsPage.PendingSubPage = entry.PageType;
-        if (ModsPage.IsSubPage(RootFrame.Content?.GetType()) && RootFrame.CanGoBack)
+        if (hostPage == typeof(BehaviourPage) && RootFrame.Content is BehaviourPage { IsLoaded: true } behaviourPage)
+        {
+            behaviourPage.OpenSubPage(entry.PageType);
+            return;
+        }
+        SettingsSubPages.Pending = entry.PageType;
+        if (SettingsSubPages.HostOf(RootFrame.Content?.GetType()) == hostPage && RootFrame.CanGoBack)
         {
             RootFrame.GoBack();
             return;
         }
-        NavigateTopNav(typeof(ModsPage));
+        NavigateTopNav(hostPage);
     }
 
     private void ApplyPendingTopSearchEntry()
@@ -3620,7 +3628,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private CommandPaletteSnapshot CaptureCommandPaletteSnapshot()
     {
         string query = CommandPaletteSearchBox.Text?.Trim() ?? "";
-        Dictionary<Type, string> pageNames = GetSidebarPageNames();
+        Dictionary<Type, string> pageNames = GetSearchPageNames();
         Dictionary<Type, SymbolRegular> pageIcons = new Dictionary<Type, SymbolRegular>();
         List<CommandPalettePage> pages = new List<CommandPalettePage>();
         foreach (NavigationItem item in GetNavigationItemsInServiceOrder())
@@ -3640,6 +3648,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             pages.Add(
                 new CommandPalettePage(pageType, pageName, icon, GetNavShortcutLabel(pageType), () => NavigateTopNav(pageType), section)
             );
+        }
+        foreach (Type subPage in SettingsSubPages.All)
+        {
+            if (SettingsSubPages.HostOf(subPage) is Type hostPage && pageIcons.TryGetValue(hostPage, out SymbolRegular hostIcon))
+                pageIcons.TryAdd(subPage, hostIcon);
         }
         pages.Add(
             new CommandPalettePage(
