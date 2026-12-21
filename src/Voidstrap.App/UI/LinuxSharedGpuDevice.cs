@@ -160,6 +160,20 @@ public static class LinuxSharedGpuDevice
 		.GetType("System.Windows.Media.ProGPU.WpfPortableNativePopupHost", false)
 		?.GetField("_popupHost", InstanceMembers);
 
+	private static readonly FieldInfo? RenderGateField = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetField(
+		"VoidstrapRenderGate",
+		StaticMembers
+	);
+
+	private static readonly MethodInfo? HostConsumeRenderMethod = typeof(System.Windows.Media.ProGPU.ProGpuWpfWindowHost).GetMethod(
+		"ConsumeScheduledRenderRequest",
+		InstanceMembers
+	);
+
+	private static readonly ConditionalWeakTable<System.Windows.Media.ProGPU.ProGpuWpfWindowHost, object> CoveredHosts = new();
+
+	private static readonly object CoveredMarker = new();
+
 	private const uint PopupAtlasSize = 4096;
 
 	private const uint PopupGlyphAtlasSize = 2048;
@@ -222,6 +236,8 @@ public static class LinuxSharedGpuDevice
 
 		_shuttingDown = false;
 		AttachDiagnostics();
+		if (OperatingSystem.IsMacOS())
+			InstallCoveredWindowGate();
 		_shareDevice =
 			Environment.GetEnvironmentVariable("VOIDSTRAP_SHARED_GPU_DEVICE") != "0"
 			&& SharedContextProperty is not null
@@ -240,6 +256,38 @@ public static class LinuxSharedGpuDevice
     }
 
 #if CROSSPLAT
+	private static void InstallCoveredWindowGate()
+	{
+		const string LOG_IDENT = "LinuxSharedGpuDevice::InstallCoveredWindowGate";
+		if (RenderGateField is null || HostConsumeRenderMethod is null || HostRequestRenderMethod is null)
+		{
+			App.Logger.WriteLine(LOG_IDENT, "The renderer has no render gate, covered windows keep drawing");
+			return;
+		}
+		RenderGateField.SetValue(null, (Func<System.Windows.Media.ProGPU.ProGpuWpfWindowHost, bool>)RenderUnlessCovered);
+	}
+
+	private static bool RenderUnlessCovered(System.Windows.Media.ProGPU.ProGpuWpfWindowHost host)
+	{
+		const string LOG_IDENT = "LinuxSharedGpuDevice::RenderUnlessCovered";
+		if (host.HasPresentedFrame && Voidstrap.Platform.MacOS.MacOSWindow.IsOccluded(host.SilkWindow?.Native?.Cocoa ?? 0))
+		{
+			if (!CoveredHosts.TryGetValue(host, out _))
+			{
+				CoveredHosts.Add(host, CoveredMarker);
+				App.Logger.WriteLine(LOG_IDENT, "Paused drawing " + host.SilkWindow?.Title + " while it is covered");
+			}
+			HostConsumeRenderMethod!.Invoke(host, null);
+			return false;
+		}
+		if (CoveredHosts.Remove(host))
+		{
+			App.Logger.WriteLine(LOG_IDENT, "Resumed drawing " + host.SilkWindow?.Title);
+			HostRequestRenderMethod!.Invoke(host, null);
+		}
+		return true;
+	}
+
 	private static System.Windows.Media.ProGPU.ProGpuWpfWindowHost CreateHost(object window)
 	{
 		if (OperatingSystem.IsMacOS() && window is System.Windows.Window macWindow)

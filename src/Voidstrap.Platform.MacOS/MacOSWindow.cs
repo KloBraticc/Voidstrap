@@ -44,6 +44,9 @@ public static partial class MacOSWindow
 			SetMask(window, sel_registerName("setStyleMask:"), mask | MiniaturizableMask);
 	}
 
+	public static bool IsOccluded(nint window) =>
+		window != 0 && (SendMask(window, sel_registerName("occlusionState")) & 2) == 0;
+
 	public static void ClearBackground(nint window)
 	{
 		if (window == 0)
