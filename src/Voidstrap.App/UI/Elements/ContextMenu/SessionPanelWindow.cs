@@ -109,6 +109,7 @@ public sealed partial class SessionPanelWindow : Window
         FrameworkElementFactory dragVisual = new(typeof(Border));
         dragVisual.SetValue(Border.BackgroundProperty, Brushes.Transparent);
         _drag.Template = new ControlTemplate(typeof(Thumb)) { VisualTree = dragVisual };
+        _drag.DragStarted += OnGestureStarted;
         _drag.DragDelta += OnDrag;
         _drag.DragCompleted += OnGeometryFinished;
         header.Children.Add(_drag);
@@ -195,6 +196,7 @@ public sealed partial class SessionPanelWindow : Window
             Cursor = Cursors.SizeNWSE,
             Template = resizeTemplate,
         };
+        _resize.DragStarted += OnGestureStarted;
         _resize.DragDelta += OnResize;
         _resize.DragCompleted += OnGeometryFinished;
         Grid.SetRow(_resize, 1);
@@ -208,6 +210,7 @@ public sealed partial class SessionPanelWindow : Window
             Cursor = Cursors.SizeWE,
             Template = resizeTemplate,
         };
+        _resizeRight.DragStarted += OnGestureStarted;
         _resizeRight.DragDelta += OnResizeRight;
         _resizeRight.DragCompleted += OnGeometryFinished;
         Grid.SetRowSpan(_resizeRight, 2);
@@ -221,6 +224,7 @@ public sealed partial class SessionPanelWindow : Window
             Cursor = Cursors.SizeNS,
             Template = resizeTemplate,
         };
+        _resizeBottom.DragStarted += OnGestureStarted;
         _resizeBottom.DragDelta += OnResizeBottom;
         _resizeBottom.DragCompleted += OnGeometryFinished;
         Grid.SetRow(_resizeBottom, 1);
@@ -234,6 +238,7 @@ public sealed partial class SessionPanelWindow : Window
             Cursor = Cursors.SizeWE,
             Template = resizeTemplate,
         };
+        _resizeLeft.DragStarted += OnGestureStarted;
         _resizeLeft.DragDelta += OnResizeLeft;
         _resizeLeft.DragCompleted += OnGeometryFinished;
         Grid.SetRowSpan(_resizeLeft, 2);
@@ -248,6 +253,7 @@ public sealed partial class SessionPanelWindow : Window
             Cursor = Cursors.SizeNESW,
             Template = resizeTemplate,
         };
+        _resizeBottomLeft.DragStarted += OnGestureStarted;
         _resizeBottomLeft.DragDelta += OnResizeBottomLeft;
         _resizeBottomLeft.DragCompleted += OnGeometryFinished;
         Grid.SetRow(_resizeBottomLeft, 1);
@@ -511,6 +517,7 @@ public sealed partial class SessionPanelWindow : Window
     private void HidePanel()
     {
         _placed = false;
+        EndGesture();
         SetHostedViewVisible(false);
         if (_closed)
             return;
@@ -530,9 +537,7 @@ public sealed partial class SessionPanelWindow : Window
 
     private void SetHostedViewVisible(bool visible)
     {
-        if (_view is SessionReviewPanel reviewPanel)
-            reviewPanel.SetPanelVisible(visible);
-        else if (_view is SessionOverlayLayoutEditor layoutEditor)
+        if (_view is SessionOverlayLayoutEditor layoutEditor)
             layoutEditor.SetPanelVisible(visible);
     }
 
@@ -631,7 +636,11 @@ public sealed partial class SessionPanelWindow : Window
             if (shown && _placed && left == _lastLeft && top == _lastTop && pixelWidth == _lastWidth && pixelHeight == _lastHeight)
                 return;
             // Moved into place while still hidden, so it never flashes up somewhere else first
-            if (PortableOverlay.Active)
+            if (shown && IsSliding)
+            {
+                PortableOverlay.Slide(this, left, top, pixelWidth, pixelHeight);
+            }
+            else if (PortableOverlay.Active)
             {
                 PortableOverlay.Place(this, left, top, pixelWidth, pixelHeight);
             }
@@ -673,7 +682,7 @@ public sealed partial class SessionPanelWindow : Window
     private void OnDrag(object sender, DragDeltaEventArgs e)
     {
         RobloxWindowRect bounds = RobloxWindowTracker.Current;
-        if (!bounds.Valid || !double.IsFinite(e.HorizontalChange) || !double.IsFinite(e.VerticalChange))
+        if (_gesture != null || !bounds.Valid || !double.IsFinite(e.HorizontalChange) || !double.IsFinite(e.VerticalChange))
             return;
         DpiScale dpi = PortableOverlay.Scale(this);
         _x = Math.Clamp(_x + e.HorizontalChange * dpi.DpiScaleX / Math.Max(1, UsableWidth(bounds, dpi) - Width * dpi.DpiScaleX), 0, 1);
@@ -683,7 +692,7 @@ public sealed partial class SessionPanelWindow : Window
 
     private void OnResize(object sender, DragDeltaEventArgs e)
     {
-        if (!double.IsFinite(e.HorizontalChange) || !double.IsFinite(e.VerticalChange))
+        if (_gesture != null || !double.IsFinite(e.HorizontalChange) || !double.IsFinite(e.VerticalChange))
             return;
         RobloxWindowRect bounds = RobloxWindowTracker.Current;
         if (!bounds.Valid)
@@ -713,7 +722,7 @@ public sealed partial class SessionPanelWindow : Window
 
     private void OnResizeRight(object sender, DragDeltaEventArgs e)
     {
-        if (!double.IsFinite(e.HorizontalChange))
+        if (_gesture != null || !double.IsFinite(e.HorizontalChange))
             return;
         RobloxWindowRect bounds = RobloxWindowTracker.Current;
         if (!bounds.Valid)
@@ -731,7 +740,7 @@ public sealed partial class SessionPanelWindow : Window
 
     private void OnResizeBottom(object sender, DragDeltaEventArgs e)
     {
-        if (!double.IsFinite(e.VerticalChange))
+        if (_gesture != null || !double.IsFinite(e.VerticalChange))
             return;
         RobloxWindowRect bounds = RobloxWindowTracker.Current;
         if (!bounds.Valid)
@@ -750,7 +759,7 @@ public sealed partial class SessionPanelWindow : Window
 
     private void OnResizeLeft(object sender, DragDeltaEventArgs e)
     {
-        if (!double.IsFinite(e.HorizontalChange))
+        if (_gesture != null || !double.IsFinite(e.HorizontalChange))
             return;
         RobloxWindowRect bounds = RobloxWindowTracker.Current;
         if (!bounds.Valid)
@@ -771,7 +780,7 @@ public sealed partial class SessionPanelWindow : Window
 
     private void OnResizeBottomLeft(object sender, DragDeltaEventArgs e)
     {
-        if (!double.IsFinite(e.HorizontalChange) || !double.IsFinite(e.VerticalChange))
+        if (_gesture != null || !double.IsFinite(e.HorizontalChange) || !double.IsFinite(e.VerticalChange))
             return;
         RobloxWindowRect bounds = RobloxWindowTracker.Current;
         if (!bounds.Valid)
@@ -802,7 +811,11 @@ public sealed partial class SessionPanelWindow : Window
         ApplyBounds(bounds);
     }
 
-    private void OnGeometryFinished(object sender, DragCompletedEventArgs e) => SaveLayout();
+    private void OnGeometryFinished(object sender, DragCompletedEventArgs e)
+    {
+        EndGesture();
+        SaveLayout();
+    }
 
     private void OnPin(object sender, RoutedEventArgs e)
     {
@@ -954,6 +967,7 @@ public sealed partial class SessionPanelWindow : Window
             return;
         SetHostedViewVisible(false);
         _closed = true;
+        EndGesture();
         if (_userClosed)
             IsPinned = false;
         SaveLayout();
@@ -965,16 +979,22 @@ public sealed partial class SessionPanelWindow : Window
         PreviewKeyDown -= OnKey;
         PreviewMouseDown -= OnPointerDown;
         RemoveHandler(ButtonBase.ClickEvent, new RoutedEventHandler(OnHostedClick));
+        _drag.DragStarted -= OnGestureStarted;
         _drag.DragDelta -= OnDrag;
         _drag.DragCompleted -= OnGeometryFinished;
+        _resize.DragStarted -= OnGestureStarted;
         _resize.DragDelta -= OnResize;
         _resize.DragCompleted -= OnGeometryFinished;
+        _resizeRight.DragStarted -= OnGestureStarted;
         _resizeRight.DragDelta -= OnResizeRight;
         _resizeRight.DragCompleted -= OnGeometryFinished;
+        _resizeBottom.DragStarted -= OnGestureStarted;
         _resizeBottom.DragDelta -= OnResizeBottom;
         _resizeBottom.DragCompleted -= OnGeometryFinished;
+        _resizeLeft.DragStarted -= OnGestureStarted;
         _resizeLeft.DragDelta -= OnResizeLeft;
         _resizeLeft.DragCompleted -= OnGeometryFinished;
+        _resizeBottomLeft.DragStarted -= OnGestureStarted;
         _resizeBottomLeft.DragDelta -= OnResizeBottomLeft;
         _resizeBottomLeft.DragCompleted -= OnGeometryFinished;
         _pin.Click -= OnPin;

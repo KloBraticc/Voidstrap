@@ -147,6 +147,38 @@ internal static class PortableOverlay
             LinuxOverlaySurface.WakePresentation(window);
     }
 
+    public static void Slide(Window window, int left, int top, int width, int height)
+    {
+        nint handle = Handle(window);
+        State state = States.GetOrCreateValue(window);
+        if (handle == 0 || state.Bounds == (left, top, width, height))
+            return;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+            LinuxWindowInterop.TryMoveResize(handle, left, top, width, height);
+        else if (Voidstrap.Utility.Platform.IsMacOS)
+            MacOSOverlayWindow.MoveTo(handle, left, top, width, height);
+        state.Bounds = (left, top, width, height);
+    }
+
+    public static bool TryGetPointer(out Point position, out bool pressed)
+    {
+        position = default;
+        pressed = false;
+        if (Voidstrap.Utility.Platform.UsesLinuxHost)
+        {
+            if (!LinuxWindowInterop.TryGetPointerPosition(out int x, out int y, out pressed))
+                return false;
+            position = new Point(x, y);
+            return true;
+        }
+        if (!Voidstrap.Utility.Platform.IsMacOS)
+            return false;
+        (double macX, double macY) = MacOSWindow.MouseLocation();
+        position = new Point(macX, MacOSWindow.PrimaryScreenHeight() - macY);
+        pressed = MacOSWindow.IsLeftMouseDown();
+        return true;
+    }
+
     public static Task RunAsync(Window window, Func<Task> action)
     {
         if (!Active)
