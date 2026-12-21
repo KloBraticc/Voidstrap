@@ -10700,4 +10700,7 @@ RiShade aktiv edilsin?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Rəyiniz silinsin? Bu əməliyyatı geri qaytarmaq mümkün deyil.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Sizin {0:N0} Robux-unuz var, bu alışdan sonra {1:N0} Robux qalacaq.</value>
+  </data>
 </root>

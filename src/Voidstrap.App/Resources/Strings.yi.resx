@@ -10698,4 +10698,7 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>אויסמעקן אייער רעצענזיע? דאָס קען מען נישט צוריקמאַכן.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>איר האָט {0:N0} Robux, נאָך דעם קויף וועט איר האָבן {1:N0} Robux איבער.</value>
+  </data>
 </root>

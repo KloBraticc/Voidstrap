@@ -10699,4 +10699,7 @@ RiShade चालू करें?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>अपनी समीक्षा हटाएं? इसे पूर्ववत नहीं किया जा सकता।</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>आपके पास {0:N0} Robux हैं, इस खरीदारी के बाद आपके पास {1:N0} Robux बचेंगे।</value>
+  </data>
 </root>

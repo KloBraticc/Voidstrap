@@ -11005,4 +11005,7 @@ Włączyć RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Usunąć twoją recenzję? Tej operacji nie można cofnąć.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Masz {0:N0} Robux, po tym zakupie zostanie ci {1:N0} Robux.</value>
+  </data>
 </root>

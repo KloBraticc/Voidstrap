@@ -10699,4 +10699,7 @@ Cumasaigh RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>An bhfuil tú ag iarraidh do léirmheas a scriosadh? Ní féidir é seo a chealú.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Tá {0:N0} Robux agat, tar éis an cheannaigh seo beidh {1:N0} Robux fágtha agat.</value>
+  </data>
 </root>

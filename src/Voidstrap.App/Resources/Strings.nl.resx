@@ -11005,4 +11005,7 @@ RiShade inschakelen?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Je review verwijderen? Dit kan niet ongedaan worden gemaakt.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Je hebt {0:N0} Robux, na deze aankoop heb je nog {1:N0} Robux over.</value>
+  </data>
 </root>

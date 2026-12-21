@@ -11005,4 +11005,7 @@ RiShade を有効にしますか?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>レビューを削除しますか？この操作は元に戻せません。</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>現在 {0:N0} Robux あります。購入後の残高は {1:N0} Robux になります。</value>
+  </data>
 </root>

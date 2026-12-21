@@ -11004,4 +11004,7 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>要删除您的评价吗？此操作无法撤销。</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>您有 {0:N0} Robux，购买后将剩余 {1:N0} Robux。</value>
+  </data>
 </root>

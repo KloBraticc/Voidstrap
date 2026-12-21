@@ -10700,4 +10700,7 @@ RiShade yoqilsinmi?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Sharhingiz o‘chirilsinmi? Buni ortga qaytarib bo‘lmaydi.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Sizda {0:N0} Robux bor, bu xariddan so‘ng {1:N0} Robux qoladi.</value>
+  </data>
 </root>

@@ -10693,4 +10693,7 @@ A kunna RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Share bitarku? Ba za a iya mayar da wannan ba.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Kuna da Robux {0:N0}, bayan wannan siyan za ku rage da Robux {1:N0}.</value>
+  </data>
 </root>

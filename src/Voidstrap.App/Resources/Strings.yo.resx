@@ -10694,4 +10694,7 @@ Apeere:
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Ṣé o fẹ́ pa àyẹ̀wò rẹ rẹ́? A kò lè dá èyí padà.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>O ní Robux {0:N0}, lẹ́yìn ìrajà yìí Robux {1:N0} ni yóò kù fún ọ.</value>
+  </data>
 </root>

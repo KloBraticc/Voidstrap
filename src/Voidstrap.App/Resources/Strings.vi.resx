@@ -11004,4 +11004,7 @@ Bật RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Xóa bài đánh giá của bạn? Thao tác này không thể hoàn tác.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Bạn có {0:N0} Robux, sau lần mua này bạn sẽ còn {1:N0} Robux.</value>
+  </data>
 </root>

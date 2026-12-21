@@ -10699,4 +10699,7 @@ Activar RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Queres eliminar a túa recensión? Isto non se pode desfacer.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Tes {0:N0} Robux, despois desta compra quedaranche {1:N0} Robux.</value>
+  </data>
 </root>

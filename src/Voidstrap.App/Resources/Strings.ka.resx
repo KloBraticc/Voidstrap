@@ -10699,4 +10699,7 @@ Uptime: {1}
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>წაიშალოს თქვენი მიმოხილვა? ამის გაუქმება შეუძლებელია.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>თქვენ გაქვთ {0:N0} Robux, ამ შეძენის შემდეგ დაგრჩებათ {1:N0} Robux.</value>
+  </data>
 </root>

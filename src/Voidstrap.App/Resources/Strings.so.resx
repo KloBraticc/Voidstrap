@@ -10695,4 +10695,7 @@ Ma la shidaa RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Ma tirtiraysaa dib u eegistaada? Tan dib looma celin karo.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Waxaad haysataa {0:N0} Robux, iibkan kadib waxaa kuu hari doona {1:N0} Robux.</value>
+  </data>
 </root>

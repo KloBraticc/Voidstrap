@@ -10698,4 +10698,7 @@ Vula i-RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Cima uphononongo lwakho? Oku akunakubuyiselwa umva.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Unee Robux eziyi {0:N0}, emva kokuthenga oku uya kusala nee Robux eziyi {1:N0}.</value>
+  </data>
 </root>

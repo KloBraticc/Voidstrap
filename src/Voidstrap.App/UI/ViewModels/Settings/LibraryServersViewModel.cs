@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -596,10 +596,13 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         string name = dialog.Value.Trim();
         if (!dialog.Confirmed || name.Length == 0)
             return;
+        string confirm = string.Format(Strings.Library_PrivateServers_Create_Confirm, name, offer.Price);
+        if (robux is long current)
+            confirm += "\n\n" + string.Format(Strings.Library_PrivateServers_Create_Remaining, current, Math.Max(0, current - offer.Price));
         if (
             offer.Price > 0
             && Frontend.ShowMessageBox(
-                string.Format(Strings.Library_PrivateServers_Create_Confirm, name, offer.Price),
+                confirm,
                 MessageBoxImage.Question,
                 MessageBoxButton.YesNo,
                 MessageBoxResult.No

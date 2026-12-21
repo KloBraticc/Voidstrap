@@ -10698,4 +10698,7 @@ Galluogi RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Dileu eich adolygiad? Does dim modd dadwneud hyn.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Mae gennych {0:N0} Robux, ar ôl y pryniant hwn bydd gennych {1:N0} Robux ar ôl.</value>
+  </data>
 </root>

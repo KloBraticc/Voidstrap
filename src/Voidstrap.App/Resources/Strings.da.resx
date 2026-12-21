@@ -10698,4 +10698,7 @@ Aktivér RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Vil du slette din anmeldelse? Det kan ikke fortrydes.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Du har {0:N0} Robux, efter dette køb har du {1:N0} Robux tilbage.</value>
+  </data>
 </root>

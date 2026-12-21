@@ -10699,4 +10699,7 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Да се избрише вашата рецензија? Ова не може да се врати.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Имате {0:N0} Robux, по ова купување ќе ви останат {1:N0} Robux.</value>
+  </data>
 </root>

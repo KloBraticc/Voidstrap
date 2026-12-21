@@ -11005,4 +11005,7 @@ Ativar o RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Excluir sua avaliação? Isso não pode ser desfeito.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Você tem {0:N0} Robux, depois desta compra vão sobrar {1:N0} Robux.</value>
+  </data>
 </root>

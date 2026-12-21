@@ -11004,4 +11004,7 @@ Zapnout RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Smazat vaši recenzi? Tuto akci nelze vrátit zpět.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Máte {0:N0} Robux, po tomto nákupu vám zůstane {1:N0} Robux.</value>
+  </data>
 </root>

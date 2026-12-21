@@ -3072,6 +3072,7 @@ namespace Voidstrap.Resources {
         public static string Library_PrivateServers_Create_Balance => ResourceManager.GetString("Library.PrivateServers.Create.Balance", resourceCulture);
         public static string Library_PrivateServers_Create_NotEnough => ResourceManager.GetString("Library.PrivateServers.Create.NotEnough", resourceCulture);
         public static string Library_PrivateServers_Create_Buy => ResourceManager.GetString("Library.PrivateServers.Create.Buy", resourceCulture);
+        public static string Library_PrivateServers_Create_Remaining => ResourceManager.GetString("Library.PrivateServers.Create.Remaining", resourceCulture);
         public static string Library_PrivateServers_Create_Confirm => ResourceManager.GetString("Library.PrivateServers.Create.Confirm", resourceCulture);
         public static string Library_PrivateServers_Create_Failed => ResourceManager.GetString("Library.PrivateServers.Create.Failed", resourceCulture);
         public static string Library_PrivateServers_Settings => ResourceManager.GetString("Library.PrivateServers.Settings", resourceCulture);

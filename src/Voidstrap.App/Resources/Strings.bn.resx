@@ -10698,4 +10698,7 @@ RiShade চালু করবেন?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>আপনার রিভিউ মুছবেন? এটি আর ফিরিয়ে আনা যাবে না।</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>আপনার কাছে {0:N0} Robux আছে, এই কেনাকাটার পরে {1:N0} Robux থাকবে।</value>
+  </data>
 </root>

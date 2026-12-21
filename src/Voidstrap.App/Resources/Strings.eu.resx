@@ -10698,4 +10698,7 @@ RiShade gaitu?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Zure iritzia ezabatu nahi duzu? Ezin da desegin.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>{0:N0} Robux dituzu, erosketa honen ondoren {1:N0} Robux geratuko zaizkizu.</value>
+  </data>
 </root>

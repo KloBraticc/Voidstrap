@@ -10698,4 +10698,7 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Διαγραφή της κριτικής σας; Αυτή η ενέργεια δεν αναιρείται.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Έχετε {0:N0} Robux, μετά από αυτή την αγορά θα σας μείνουν {1:N0} Robux.</value>
+  </data>
 </root>

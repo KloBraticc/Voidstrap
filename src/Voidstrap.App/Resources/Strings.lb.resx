@@ -10699,4 +10699,7 @@ RiShade aktivéieren?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Deng Bewäertung läschen? Dat kann net réckgängeg gemaach ginn.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Du hues {0:N0} Robux, no dësem Kaf bleiwen dir {1:N0} Robux.</value>
+  </data>
 </root>

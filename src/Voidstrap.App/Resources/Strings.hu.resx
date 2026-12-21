@@ -11005,4 +11005,7 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Törlöd az értékelésedet? Ez nem vonható vissza.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>{0:N0} Robuxod van, a vásárlás után {1:N0} Robuxod marad.</value>
+  </data>
 </root>

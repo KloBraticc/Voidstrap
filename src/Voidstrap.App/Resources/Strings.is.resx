@@ -10699,4 +10699,7 @@ Virkja RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Eyða umsögninni þinni? Ekki er hægt að afturkalla þetta.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Þú átt {0:N0} Robux, eftir þessi kaup áttu {1:N0} Robux eftir.</value>
+  </data>
 </root>

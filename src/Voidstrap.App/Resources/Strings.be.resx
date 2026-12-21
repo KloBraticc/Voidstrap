@@ -10698,4 +10698,7 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Выдаліць ваш водгук? Гэта дзеянне нельга адмяніць.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>У вас {0:N0} Robux, пасля гэтай пакупкі застанецца {1:N0} Robux.</value>
+  </data>
 </root>

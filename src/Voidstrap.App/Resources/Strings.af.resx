@@ -10698,4 +10698,7 @@ Aktiveer RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Skrap jou resensie? Dit kan nie ongedaan gemaak word nie.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Jy het {0:N0} Robux, ná hierdie aankoop sal jy {1:N0} Robux oorhê.</value>
+  </data>
 </root>

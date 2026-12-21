@@ -10698,4 +10698,7 @@ RiShade فعال کریں؟</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>اپنا جائزہ حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>آپ کے پاس {0:N0} Robux ہیں، اس خریداری کے بعد {1:N0} Robux باقی رہیں گے۔</value>
+  </data>
 </root>

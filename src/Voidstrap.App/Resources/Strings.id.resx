@@ -11005,4 +11005,7 @@ Aktifkan RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Hapus ulasan Anda? Tindakan ini tidak dapat dibatalkan.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Anda memiliki {0:N0} Robux, setelah pembelian ini sisa Robux Anda {1:N0}.</value>
+  </data>
 </root>

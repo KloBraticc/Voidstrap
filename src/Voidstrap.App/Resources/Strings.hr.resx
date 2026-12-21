@@ -11005,4 +11005,7 @@ Omogućiti RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Izbrisati svoju recenziju? Ovo se ne može poništiti.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Imaš {0:N0} Robuxa, nakon ove kupnje ostat će ti {1:N0} Robuxa.</value>
+  </data>
 </root>

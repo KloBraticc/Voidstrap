@@ -10699,4 +10699,7 @@ RiShade فعال ڪجي؟</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>پنهنجو جائزو ختم ڪريو؟ اهو واپس نه ٿو ٿي سگهي.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>توهان وٽ {0:N0} Robux آهن، هن خريداري کان پوءِ {1:N0} Robux بچندا.</value>
+  </data>
 </root>

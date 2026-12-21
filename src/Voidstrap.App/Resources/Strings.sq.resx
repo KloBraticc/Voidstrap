@@ -10699,4 +10699,7 @@ Të aktivizohet RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Të fshihet vlerësimi juaj? Ky veprim nuk mund të zhbëhet.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Keni {0:N0} Robux, pas kësaj blerjeje do t'ju mbeten {1:N0} Robux.</value>
+  </data>
 </root>

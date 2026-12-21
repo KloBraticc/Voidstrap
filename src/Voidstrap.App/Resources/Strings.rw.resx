@@ -10699,4 +10699,7 @@ Gufungura RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Usiba isuzuma ryawe? Ibi ntibishobora gusubizwa inyuma.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Ufite Robux {0:N0}, nyuma y'iki kugura uzasigarana Robux {1:N0}.</value>
+  </data>
 </root>

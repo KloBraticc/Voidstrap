@@ -10698,4 +10698,7 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>သင့်သုံးသပ်ချက်ကို ဖျက်မလား။ ဤလုပ်ဆောင်ချက်ကို ပြန်ပြင်၍ မရပါ။</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>သင့်တွင် {0:N0} Robux ရှိပြီး ဤဝယ်ယူမှုပြီးနောက် {1:N0} Robux ကျန်ပါမည်။</value>
+  </data>
 </root>

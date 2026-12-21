@@ -11005,4 +11005,7 @@ Pavyzdys:
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Ištrinti jūsų atsiliepimą? Šio veiksmo atšaukti negalima.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Turite {0:N0} Robux, po šio pirkimo jums liks {1:N0} Robux.</value>
+  </data>
 </root>

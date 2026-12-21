@@ -11003,4 +11003,7 @@ I-enable ang RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Burahin ang iyong review? Hindi na ito maibabalik.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Mayroon kang {0:N0} Robux, pagkatapos ng pagbiling ito ay matitira sa iyo ang {1:N0} Robux.</value>
+  </data>
 </root>

@@ -10699,4 +10699,7 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>លុបការវាយតម្លៃរបស់អ្នកឬ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>អ្នកមាន {0:N0} Robux បន្ទាប់ពីការទិញនេះ អ្នកនឹងនៅសល់ {1:N0} Robux។</value>
+  </data>
 </root>

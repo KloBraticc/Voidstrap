@@ -10696,4 +10696,7 @@ Vula i-RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Susa ukubuyekeza kwakho? Lokhu angeke kuhlehliswe.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Une Robux ezingu {0:N0}, ngemva kwalokhu kuthenga uzosala nama Robux angu {1:N0}.</value>
+  </data>
 </root>

@@ -10701,4 +10701,7 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Избрисати вашу рецензију? Ово се не може опозвати.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Имате {0:N0} Robux, после ове куповине остаће вам {1:N0} Robux.</value>
+  </data>
 </root>

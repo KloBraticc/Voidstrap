@@ -11003,4 +11003,7 @@ Activer RiShade ?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Supprimer votre avis ? Cette action est irréversible.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Vous avez {0:N0} Robux, après cet achat il vous restera {1:N0} Robux.</value>
+  </data>
 </root>

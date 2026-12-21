@@ -10699,4 +10699,7 @@ RiShade සබල කරන්නද?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>ඔබගේ සමාලෝචනය මකන්නද? මෙය අහෝසි කළ නොහැක.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>ඔබට Robux {0:N0} ක් ඇත, මෙම මිලදී ගැනීමෙන් පසු Robux {1:N0} ක් ඉතිරි වේ.</value>
+  </data>
 </root>

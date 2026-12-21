@@ -10693,4 +10693,7 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>למחוק את הביקורת שלך? אי אפשר לבטל את הפעולה.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>יש לך {0:N0} Robux, אחרי הרכישה הזו יישארו לך {1:N0} Robux.</value>
+  </data>
 </root>

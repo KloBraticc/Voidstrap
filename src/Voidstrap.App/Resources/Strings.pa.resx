@@ -10699,4 +10699,7 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>ਆਪਣੀ ਸਮੀਖਿਆ ਮਿਟਾਉਣੀ ਹੈ? ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਕੋਲ {0:N0} Robux ਹਨ, ਇਸ ਖਰੀਦ ਤੋਂ ਬਾਅਦ {1:N0} Robux ਬਾਕੀ ਰਹਿਣਗੇ।</value>
+  </data>
 </root>

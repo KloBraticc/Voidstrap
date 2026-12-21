@@ -10700,4 +10700,7 @@ Enable RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Delete your review? This cannot be undone.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>You have {0:N0} Robux, after this purchase you will have {1:N0} Robux left.</value>
+  </data>
 </root>

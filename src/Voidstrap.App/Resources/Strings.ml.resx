@@ -10699,4 +10699,7 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>നിങ്ങളുടെ റിവ്യൂ ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാവില്ല.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>നിങ്ങൾക്ക് {0:N0} Robux ഉണ്ട്, ഈ വാങ്ങലിന് ശേഷം {1:N0} Robux ബാക്കിയുണ്ടാകും.</value>
+  </data>
 </root>

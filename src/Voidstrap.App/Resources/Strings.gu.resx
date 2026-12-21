@@ -10699,4 +10699,7 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>તમારી સમીક્ષા કાઢી નાખવી છે? આ પૂર્વવત્ કરી શકાશે નહીં.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>તમારી પાસે {0:N0} Robux છે, આ ખરીદી પછી તમારી પાસે {1:N0} Robux બાકી રહેશે.</value>
+  </data>
 </root>

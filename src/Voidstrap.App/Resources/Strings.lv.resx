@@ -10699,4 +10699,7 @@ Iespējot RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Dzēst jūsu atsauksmi? Šo darbību nevar atsaukt.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Jums ir {0:N0} Robux, pēc šī pirkuma jums paliks {1:N0} Robux.</value>
+  </data>
 </root>

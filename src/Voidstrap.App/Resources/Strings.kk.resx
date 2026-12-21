@@ -10701,4 +10701,7 @@ RiShade қосылсын ба?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Пікіріңізді жою керек пе? Бұл әрекетті болдырмау мүмкін емес.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Сізде {0:N0} Robux бар, осы сатып алудан кейін {1:N0} Robux қалады.</value>
+  </data>
 </root>

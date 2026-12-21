@@ -11004,4 +11004,7 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Poistetaanko arvostelusi? Tätä ei voi perua.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Sinulla on {0:N0} Robuxia, tämän oston jälkeen sinulle jää {1:N0} Robuxia.</value>
+  </data>
 </root>

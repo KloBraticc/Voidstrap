@@ -10693,4 +10693,7 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Hichapụ nyocha gị? Enweghị ike imeghachi nke a.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Ị nwere Robux {0:N0}, mgbe ịzụchara nke a ị ga-enwe Robux {1:N0} fọdụrụ.</value>
+  </data>
 </root>

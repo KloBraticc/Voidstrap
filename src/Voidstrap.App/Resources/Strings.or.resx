@@ -10699,4 +10699,7 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>ଆପଣଙ୍କ ସମୀକ୍ଷା ଡିଲିଟ କରିବେ କି? ଏହାକୁ ପୂର୍ବାବସ୍ଥାକୁ ଫେରାଇହେବ ନାହିଁ।</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ପାଖରେ {0:N0} Robux ଅଛି, ଏହି କିଣିବା ପରେ {1:N0} Robux ବାକି ରହିବ।</value>
+  </data>
 </root>

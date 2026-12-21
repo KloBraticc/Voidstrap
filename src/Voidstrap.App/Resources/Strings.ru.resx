@@ -11005,4 +11005,7 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Удалить Ваш отзыв? Это действие нельзя отменить.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>У Вас {0:N0} Robux, после этой покупки останется {1:N0} Robux.</value>
+  </data>
 </root>

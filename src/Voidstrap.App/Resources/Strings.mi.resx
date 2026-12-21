@@ -10698,4 +10698,7 @@ Whakahohe i a RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Me muku tō arotake? Kāore e taea te whakakore.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>He {0:N0} ōu Robux, ā muri i tēnei hoko ka toe ko {1:N0} Robux.</value>
+  </data>
 </root>

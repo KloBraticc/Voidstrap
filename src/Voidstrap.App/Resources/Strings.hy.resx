@@ -10699,4 +10699,7 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Ջնջե՞լ ձեր կարծիքը։ Այս գործողությունը հնարավոր չէ հետարկել։</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Դուք ունեք {0:N0} Robux, այս գնումից հետո կմնա {1:N0} Robux։</value>
+  </data>
 </root>

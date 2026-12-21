@@ -10698,4 +10698,7 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>உங்கள் மதிப்பாய்வை நீக்கவா? இதைச் செயல்தவிர்க்க முடியாது.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>உங்களிடம் {0:N0} Robux உள்ளது, இந்த வாங்குதலுக்குப் பிறகு {1:N0} Robux மீதமிருக்கும்.</value>
+  </data>
 </root>

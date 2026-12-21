@@ -10699,4 +10699,7 @@ Omogočim RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Želite izbrisati svojo oceno? Tega ni mogoče razveljaviti.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Imate {0:N0} Robux, po tem nakupu vam bo ostalo {1:N0} Robux.</value>
+  </data>
 </root>

@@ -10699,4 +10699,7 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>ನಿಮ್ಮ ವಿಮರ್ಶೆಯನ್ನು ಅಳಿಸಬೇಕೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಬಳಿ {0:N0} Robux ಇದೆ, ಈ ಖರೀದಿಯ ನಂತರ {1:N0} Robux ಉಳಿಯುತ್ತದೆ.</value>
+  </data>
 </root>

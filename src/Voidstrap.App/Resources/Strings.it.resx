@@ -11005,4 +11005,7 @@ Attivare RiShade?</value>
   <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
     <value>Eliminare la tua recensione? L'operazione non può essere annullata.</value>
   </data>
+  <data name="Library.PrivateServers.Create.Remaining" xml:space="preserve">
+    <value>Hai {0:N0} Robux, dopo questo acquisto te ne resteranno {1:N0}.</value>
+  </data>
 </root>
