@@ -598,6 +598,10 @@ internal static partial class HiddenErrorLog
             && ex.StackTrace?.Contains("HomepageBackgroundMedia", StringComparison.Ordinal) == true
         )
             return true;
+        if (ex is FileNotFoundException { FileName: { } missing } && missing.StartsWith("Silk.NET.", StringComparison.Ordinal) && missing.Contains(".Sdl", StringComparison.Ordinal))
+            return true;
+        if (OperatingSystem.IsMacOS() && ex is Win32Exception && ex.TargetSite?.Name == "proc_pidpath")
+            return true;
         return ex.GetType().Name == "TypeNameParserException" && ex.TargetSite?.DeclaringType?.Namespace == "MS.Internal.Xaml.Parser";
     }
 

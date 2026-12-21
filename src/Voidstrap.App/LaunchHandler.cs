@@ -2793,6 +2793,8 @@ public static class LaunchHandler
 
     internal static void CloseOtherInstances(bool preserveSettings = false)
     {
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            return;
         try
         {
             using InterProcessLock cleanupLock = new("LaunchCleanup", TimeSpan.FromSeconds(2));
