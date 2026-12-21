@@ -6312,6 +6312,9 @@ Voidstrap ਡੈਸਕਟਾਪ ਫੋਲਡਰ ਵਿੱਚ ਨਹੀਂ ਲਿ
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux 'ਤੇ ਗਲੋਬਲ ਇਨਪੁਟ ਕੈਪਚਰ ਲਈ /dev/input/event* ਤੱਕ ਪੜ੍ਹਨ ਦੀ ਪਹੁੰਚ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ। ਜੇਕਰ ਕੁੰਜੀਆਂ ਰਜਿਸਟਰ ਨਹੀਂ ਹੁੰਦੀਆਂ, ਤਾਂ ਆਪਣੇ ਉਪਭੋਗਤਾ ਨੂੰ 'ਇਨਪੁਟ' ਸਮੂਹ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ: sudo usermod -aG ਇਨਪੁਟ $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ, ਗੋਪਨੀਯਤਾ ਅਤੇ ਸੁਰੱਖਿਆ, ਇਨਪੁਟ ਨਿਗਰਾਨੀ ਵਿੱਚ Voidstrap ਨੂੰ ਸਮਰੱਥ ਬਣਾਓ, ਫਿਰ Voidstrap ਨੂੰ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ। ਉਦੋਂ ਤੱਕ ਓਵਰਲੇ ਸਿਰਫ਼ ਮਾਊਸ ਕਲਿੱਕਾਂ 'ਤੇ ਪ੍ਰਤੀਕਿਰਿਆ ਕਰਦਾ ਹੈ।</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>ਓਵਰਲੇ ਸ਼ੈਲੀ</value>
   </data>

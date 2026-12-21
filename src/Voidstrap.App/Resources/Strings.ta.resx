@@ -6312,6 +6312,9 @@ Voidstrap டெஸ்க்டாப் கோப்புறையில் �
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux இல் உலகளாவிய உள்ளீடு பிடிப்புக்கு /dev/input/event*ஐப் படிக்க அணுகல் தேவை. விசைகள் பதிவு செய்யவில்லை என்றால், உங்கள் பயனரை 'உள்ளீடு' குழுவில் சேர்க்கவும்: sudo usermod -aG உள்ளீடு $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>கணினி அமைப்புகள், தனியுரிமை &amp; பாதுகாப்பு, உள்ளீட்டு கண்காணிப்பு ஆகியவற்றில் Voidstrap ஐ இயக்கி, பின்னர் Voidstrap ஐ மீண்டும் திறக்கவும். அதுவரை மேலடுக்கு மவுஸ் கிளிக்குகளுக்கு மட்டுமே பதிலளிக்கும்.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>மேலடுக்கு நடை</value>
   </data>

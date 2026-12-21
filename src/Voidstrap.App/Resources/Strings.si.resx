@@ -6312,6 +6312,9 @@ Voidstrap ඩෙස්ක්ටොප් ෆෝල්ඩරයට ලිවී�
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux මත ගෝලීය ආදාන ග්‍රහණයට /dev/input/event* වෙත කියවීමට ප්‍රවේශය අවශ්‍ය වේ. යතුරු ලියාපදිංචි නොවන්නේ නම්, ඔබේ පරිශීලක 'ආදාන' කණ්ඩායමට එක් කරන්න: sudo usermod -aG ආදානය $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>පද්ධති සැකසීම්, පෞද්ගලිකත්වය සහ ආරක්ෂාව, ආදාන නිරීක්ෂණය තුළ Voidstrap සබල කර, පසුව Voidstrap නැවත විවෘත කරන්න. එතෙක් උඩැතිරිය ප්‍රතිචාර දක්වන්නේ මූසික ක්ලික් කිරීම්වලට පමණි.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>උඩැතිරි විලාසය</value>
   </data>

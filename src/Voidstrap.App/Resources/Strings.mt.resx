@@ -6312,6 +6312,9 @@ Voidstrap ma setax jikteb fil-folder tad-desktop.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Il-qbid tal-input globali fuq Linux jeħtieġ aċċess għall-qari għal /dev/input/event*. Jekk iċ-ċwievet ma jirreġistrawx, żid l-utent tiegħek mal-grupp 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Attiva Voidstrap f'Settings tas-Sistema, Privatezza u Sigurtà, Monitoraġġ tal-Input, imbagħad erġa' iftaħ Voidstrap. Sa dakinhar is-saff ta' fuq jirreaġixxi biss għall-klikks tal-maws.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Stil overlay</value>
   </data>

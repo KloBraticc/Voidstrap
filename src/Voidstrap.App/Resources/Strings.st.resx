@@ -6306,6 +6306,9 @@ Voidstrap ha e khone ho ngolla foldareng ea komporo.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Ho kenya letsoho lefatšeng ka bophara ho Linux ho hloka phihlello ea ho bala ho /dev/input/event*. Haeba linotlolo li sa ngolisoe, kenya mosebelisi oa hau sehlopheng sa 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Bulela Voidstrap ho Litlhophiso tsa Sistimi, Lekunutu le Tšireletso, Tlhokomelo ea ho Kenya, ebe u bula Voidstrap hape. Ho fihlela ka nako eo, sekoahelo se arabela feela ha ho tobetsoa mouse.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Setaele se koaheletsoeng</value>
   </data>

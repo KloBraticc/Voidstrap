@@ -6618,6 +6618,9 @@ Voidstrap이 바탕 화면 폴더에 쓸 수 없습니다.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux에서 전역 입력을 캡처하려면 /dev/input/event*에 대한 읽기 권한이 필요합니다. 키가 등록되지 않는 경우 사용자를 'input' 그룹에 추가하십시오: sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>시스템 설정, 개인정보 보호 및 보안, 입력 모니터링에서 Voidstrap을 활성화한 다음 Voidstrap을 다시 여십시오. 그때까지 오버레이는 마우스 클릭에만 반응합니다.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>오버레이 스타일</value>
   </data>

@@ -6312,6 +6312,9 @@ Voidstrap డెస్క్టాప్ ఫోల్డర్కి వ్ర�
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux లో గ్లోబల్ ఇన్పుట్ క్యాప్చర్కు /dev/input/event*కి రీడ్ యాక్సెస్ అవసరం. కీలు నమోదు కాకపోతే, మీ వినియోగదారుని 'ఇన్పుట్' సమూహానికి జోడించండి: sudo usermod -aG ఇన్పుట్ $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>సిస్టమ్ సెట్టింగ్‌లు, గోప్యత &amp; భద్రత, ఇన్‌పుట్ మానిటరింగ్‌లో Voidstrapని ప్రారంభించి, ఆపై Voidstrapని మళ్లీ తెరవండి. అప్పటి వరకు ఓవర్‌లే మౌస్ క్లిక్‌లకు మాత్రమే స్పందిస్తుంది.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>అతివ్యాప్తి శైలి</value>
   </data>

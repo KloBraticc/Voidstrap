@@ -6312,6 +6312,9 @@ Errorea: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux-n sarrera globalak harrapatzeko /dev/input/event*-rako irakurtzeko sarbidea behar du. Gakoak ez badira erregistratzen, gehitu zure erabiltzailea 'sarrera' taldean: sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Gaitu Voidstrap Sistemaren ezarpenak, Pribatutasuna eta segurtasuna, Sarreraren monitorizazioa atalean, eta ireki Voidstrap berriro. Ordura arte, gainjartzeak saguaren klikei bakarrik erantzuten die.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Gainjartze estiloa</value>
   </data>

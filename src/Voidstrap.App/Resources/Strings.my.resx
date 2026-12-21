@@ -6312,6 +6312,9 @@ Voidstrap သည် ဒက်စ်တော့ဖိုင်တွဲသို
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux တွင် ကမ္ဘာလုံးဆိုင်ရာ ထည့်သွင်းရိုက်ယူမှုကို /dev/input/event* သို့ ဖတ်ရှုခွင့် လိုအပ်သည်။ သော့များစာရင်းမသွင်းပါက၊ သင်၏အသုံးပြုသူကို 'ထည့်သွင်းခြင်း' အုပ်စုသို့ ထည့်ပါ- sudo usermod -aG ထည့်သွင်းမှု $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>စနစ်ဆက်တင်များ၊ ကိုယ်ရေးကိုယ်တာနှင့် လုံခြုံရေး၊ ထည့်သွင်းမှု စောင့်ကြည့်ခြင်းတွင် Voidstrap ကို ဖွင့်ပြီး Voidstrap ကို ပြန်ဖွင့်ပါ။ ထိုအချိန်အထိ အပေါ်ထပ်အလွှာသည် မောက်စ်ကလစ်များကိုသာ တုံ့ပြန်ပါသည်။</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>ထပ်ဆင့်ပုံစံ</value>
   </data>

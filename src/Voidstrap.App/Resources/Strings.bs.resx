@@ -6312,6 +6312,9 @@ Greška: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Globalno snimanje ulaza na Linux zahtijeva pristup za čitanje /dev/input/event*. Ako se ključevi ne registruju, dodajte svog korisnika u 'input' grupu: sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Omogućite Voidstrap u Sistemskim postavkama, Privatnost i sigurnost, Nadzor unosa, a zatim ponovo otvorite Voidstrap. Do tada preklapanje reaguje samo na klikove mišem.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Overlay stil</value>
   </data>

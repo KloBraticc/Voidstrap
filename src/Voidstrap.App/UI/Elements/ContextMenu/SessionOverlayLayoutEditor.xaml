@@ -966,6 +966,19 @@
                 <ui:ToggleSwitch x:Name="KeystrokesEnableToggle" Grid.Column="1" VerticalAlignment="Center" Checked="KeystrokesControl_Changed" Unchecked="KeystrokesControl_Changed" />
               </Grid>
             </Border>
+            <Border x:Name="KeystrokesMacInputRow" Style="{StaticResource Row}" Visibility="Collapsed">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                  <TextBlock Text="{resources:Loc Ui_Integrations_KeyboardAccess}" Style="{StaticResource Label}" />
+                  <TextBlock Text="{resources:Loc Ui_Keystrokes_MacInputNotice}" Style="{StaticResource Hint}" />
+                </StackPanel>
+                <ui:Button Grid.Column="1" Content="{resources:Loc Ui_Integrations_GrantAccess}" Padding="10,5" Appearance="Secondary" VerticalAlignment="Center" Focusable="False" Click="GrantKeystrokesAccess_Click" />
+              </Grid>
+            </Border>
             <Border Style="{StaticResource Row}">
               <Grid>
                 <Grid.ColumnDefinitions>

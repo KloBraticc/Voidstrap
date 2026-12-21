@@ -6306,6 +6306,9 @@ Voidstrap haikuweza kuandika kwa folda ya eneo-kazi.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Ukamataji wa ingizo la kimataifa kwenye Linux unahitaji ufikiaji wa kusoma kwa /dev/input/event*. Ikiwa funguo hazijasajiliwa, ongeza mtumiaji wako kwenye kikundi cha 'input': sudo usermod -aG ingizo $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Washa Voidstrap katika Mipangilio ya Mfumo, Faragha na Usalama, Ufuatiliaji wa Ingizo, kisha ufungue Voidstrap tena. Hadi wakati huo, wekeleo huitikia mibofyo ya kipanya pekee.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Mtindo wa kufunika</value>
   </data>

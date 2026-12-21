@@ -6311,6 +6311,9 @@ Hapa: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Ko te hopu whakaurunga o te ao i runga i te Linux me whai urunga panui ki /dev/input/takahanga*. Ki te kore nga taviri e rehita, taapirihia to kaiwhakamahi ki te roopu 'whakauru': sudo usermod -aG whakauru $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Whakahohea a Voidstrap i Ngā Tautuhinga Pūnaha, Tūmataitinga me te Haumarutanga, Aroturuki Tāuru, kātahi ka whakatuwhera anō i a Voidstrap. Kia tae rā anō ki tērā, ka urupare noa te paparanga ki ngā pāwhiritanga kiore.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>kāhua whakakikorua</value>
   </data>

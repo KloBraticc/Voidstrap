@@ -6312,6 +6312,9 @@ Voidstrap није могао да пише у фасциклу радне по�
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Глобално снимање улаза укључено Linux захтева приступ за читање /дев/инпут/евент*. Ако се кључеви не региструју, додајте свог корисника у групу 'инпут': судо усермод -аГ инпут $УСЕР</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Омогућите Voidstrap у Системским подешавањима, Приватност и безбедност, Надгледање уноса, а затим поново отворите Voidstrap. До тада преклоп реагује само на кликове мишем.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Оверлаи стиле</value>
   </data>

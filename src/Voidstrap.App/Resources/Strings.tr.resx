@@ -6618,6 +6618,9 @@ Hata: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux'ta genel giriş yakalama /dev/input/event* için okuma erişimi gerektirir. Tuşlar algılanmıyorsa, kullanıcınızı 'input' grubuna ekleyin: sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Sistem Ayarları, Gizlilik ve Güvenlik, Giriş İzleme bölümünde Voidstrap'i etkinleştirin, ardından Voidstrap'i yeniden açın. O zamana kadar kaplama yalnızca fare tıklamalarına tepki verir.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Kaplama stili</value>
   </data>

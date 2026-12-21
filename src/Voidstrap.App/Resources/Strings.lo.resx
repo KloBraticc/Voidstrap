@@ -6312,6 +6312,9 @@ Voidstrap ບໍ່ສາມາດຂຽນໃສ່ໂຟນເດີ desktop �
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>ການບັນທຶກການປ້ອນຂໍ້ມູນທົ່ວໂລກໃນ Linux ຮຽກຮ້ອງໃຫ້ມີການເຂົ້າເຖິງການອ່ານເພື່ອ /dev/input/event*. ຖ້າຄີບໍ່ໄດ້ລົງທະບຽນ, ເພີ່ມຜູ້ໃຊ້ຂອງທ່ານເຂົ້າໃນກຸ່ມ 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>ເປີດໃຊ້ Voidstrap ໃນການຕັ້ງຄ່າລະບົບ, ຄວາມເປັນສ່ວນຕົວ ແລະ ຄວາມປອດໄພ, ການຕິດຕາມການປ້ອນຂໍ້ມູນ, ຈາກນັ້ນເປີດ Voidstrap ຄືນໃໝ່. ຈົນກວ່າຈະຮອດເວລານັ້ນ ໜ້າຊ້ອນຈະຕອບສະໜອງຕໍ່ການຄລິກເມົ້າເທົ່ານັ້ນ.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>ຮູບແບບການຊ້ອນກັນ</value>
   </data>

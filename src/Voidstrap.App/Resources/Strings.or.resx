@@ -6312,6 +6312,9 @@ Voidstrap ଡେସ୍କଟପ୍ ଫୋଲ୍ଡରକୁ ଲେଖିପା�
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux ରେ ଗ୍ଲୋବାଲ୍ ଇନପୁଟ୍ କ୍ୟାପଚର୍ / dev / ଇନପୁଟ୍ / ଇଭେଣ୍ଟ * କୁ ପଢ଼ିବା ଆବଶ୍ୟକ କରେ | ଯଦି ଚାବିଗୁଡ଼ିକ ପଞ୍ଜୀକୃତ ହୁଏ ନାହିଁ, ତେବେ ଆପଣଙ୍କର ଉପଭୋକ୍ତାଙ୍କୁ 'ଇନପୁଟ୍' ଗୋଷ୍ଠୀରେ ଯୋଡନ୍ତୁ: sudo usermod -aG ଇନପୁଟ୍ $ USER |</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>ସିଷ୍ଟମ୍ ସେଟିଂସ୍, ଗୋପନୀୟତା ଏବଂ ସୁରକ୍ଷା, ଇନପୁଟ୍ ମନିଟରିଂରେ Voidstrap ସକ୍ଷମ କରନ୍ତୁ, ତା'ପରେ Voidstrap ପୁଣି ଖୋଲନ୍ତୁ। ସେପର୍ଯ୍ୟନ୍ତ ଓଭରଲେ କେବଳ ମାଉସ୍ କ୍ଲିକ୍‌ରେ ପ୍ରତିକ୍ରିୟା କରେ।</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>ଆଚ୍ଛାଦନ ଶୈଳୀ</value>
   </data>

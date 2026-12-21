@@ -6618,6 +6618,9 @@ Voidstrap не зміг записати до теки робочого стол
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Глобальне захоплення введення в Linux вимагає доступу для читання до /dev/input/event*. Якщо клавіші не реєструються, додайте свого користувача до групи 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Увімкніть Voidstrap у розділі «Системні параметри», «Приватність і безпека», «Моніторинг вводу», а потім знову відкрийте Voidstrap. До цього оверлей реагує лише на клацання миші.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Стиль накладання</value>
   </data>

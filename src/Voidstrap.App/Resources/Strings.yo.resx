@@ -6306,6 +6306,9 @@ Voidstrap ko le kọ si folda tabili.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Gbigba titẹ sii agbaye lori Linux nilo iraye si kika si /dev/input/iṣẹlẹ*. Ti awọn bọtini ko ba forukọsilẹ, ṣafikun olumulo rẹ si ẹgbẹ 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Mu Voidstrap ṣiṣẹ ni Eto Eto, Aṣiri ati Aabo, Abojuto Ìtẹ̀wọlé, lẹhinna tun ṣii Voidstrap. Titi di igba naa, ìbòrí naa n dahun si titẹ asin nikan.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Aṣa agbekọja</value>
   </data>

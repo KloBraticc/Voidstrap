@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Threading;
+using Voidstrap.Platform.MacOS;
 
 namespace Voidstrap.Integrations.Keystrokes;
 
@@ -23,12 +24,12 @@ public static partial class KeystrokeInputService
     private const uint MacTapDisabledByUser = 0xFFFFFFFF;
     private const int MacKeycodeField = 9;
     private const int MacButtonField = 3;
+    private const int MacAccessCheckMilliseconds = 2000;
 
     private static readonly HashSet<int> MacHeldModifiers = new();
-    private static Thread? _macThread;
+    private static CancellationTokenSource? _macCts;
     private static nint _macRunLoop;
     private static nint _macTap;
-    private static volatile bool _macStopping;
 
     [LibraryImport(ApplicationServices, EntryPoint = "CGEventTapCreate")]
     private static unsafe partial nint CGEventTapCreate(
@@ -48,14 +49,6 @@ public static partial class KeystrokeInputService
 
     [LibraryImport(ApplicationServices, EntryPoint = "CGEventGetFlags")]
     private static partial ulong CGEventGetFlags(nint ev);
-
-    [LibraryImport(ApplicationServices, EntryPoint = "CGPreflightListenEventAccess")]
-    [return: MarshalAs(UnmanagedType.U1)]
-    private static partial bool CGPreflightListenEventAccess();
-
-    [LibraryImport(ApplicationServices, EntryPoint = "CGRequestListenEventAccess")]
-    [return: MarshalAs(UnmanagedType.U1)]
-    private static partial bool CGRequestListenEventAccess();
 
     [LibraryImport(CoreFoundation, EntryPoint = "CFMachPortCreateRunLoopSource")]
     private static partial nint CFMachPortCreateRunLoopSource(nint allocator, nint port, nint order);
@@ -78,16 +71,35 @@ public static partial class KeystrokeInputService
     [LibraryImport(CoreFoundation, EntryPoint = "CFRelease")]
     private static partial void CFRelease(nint value);
 
+    public static bool MacNeedsInputAccess => Voidstrap.Utility.Platform.IsMacOS && !MacOSInputAccess.CanListen;
+
+    public static async Task GrantMacInputAccessAsync()
+    {
+        const string LOG_IDENT = "KeystrokeInputService::GrantMacInputAccessAsync";
+
+        try
+        {
+            await Task.Run(MacOSInputAccess.RequestListening);
+        }
+        catch (Exception ex)
+        {
+            App.Logger?.WriteException(LOG_IDENT, ex);
+        }
+    }
+
     private static void StartMacMonitoring()
     {
-        _macStopping = false;
-        _macThread = new Thread(MacInputLoop) { Name = "KeystrokeMacInput", IsBackground = true };
-        _macThread.Start();
+        _macCts = new CancellationTokenSource();
+        CancellationToken token = _macCts.Token;
+        Thread thread = new(() => MacInputLoop(token)) { Name = "KeystrokeMacInput", IsBackground = true };
+        thread.Start();
     }
 
     private static void StopMacMonitoring()
     {
-        _macStopping = true;
+        _macCts?.Cancel();
+        _macCts?.Dispose();
+        _macCts = null;
         nint loop = Interlocked.Exchange(ref _macRunLoop, IntPtr.Zero);
         try
         {
@@ -95,76 +107,89 @@ public static partial class KeystrokeInputService
                 CFRunLoopStop(loop);
         }
         catch { }
-        _macThread = null;
         lock (MacHeldModifiers)
             MacHeldModifiers.Clear();
     }
 
-    private static unsafe void MacInputLoop()
+    private static void MacInputLoop(CancellationToken token)
     {
-        nint source = IntPtr.Zero;
+        const string LOG_IDENT = "KeystrokeInputService::MacInputLoop";
+
         try
         {
-            if (!CGPreflightListenEventAccess())
-                CGRequestListenEventAccess();
+            if (!MacOSInputAccess.CanListen)
+                MacOSInputAccess.PromptForListening();
 
-            ulong mask =
-                (1UL << (int)MacLeftDown)
-                | (1UL << (int)MacLeftUp)
-                | (1UL << (int)MacRightDown)
-                | (1UL << (int)MacRightUp)
-                | (1UL << (int)MacKeyDown)
-                | (1UL << (int)MacKeyUp)
-                | (1UL << (int)MacFlagsChanged)
-                | (1UL << (int)MacOtherDown)
-                | (1UL << (int)MacOtherUp);
-
-            while (!_macStopping)
+            bool? reported = null;
+            while (!token.IsCancellationRequested)
             {
-                _macTap = CGEventTapCreate(1, 0, 1, mask, &MacTapCallback, IntPtr.Zero);
-                if (_macTap != IntPtr.Zero)
-                    break;
-                _hasInputAccess = false;
-                Thread.Sleep(2000);
+                bool access = MacOSInputAccess.CanListen;
+                _hasInputAccess = access;
+                if (reported != access)
+                {
+                    reported = access;
+                    App.Logger?.WriteLine(
+                        LOG_IDENT,
+                        access
+                            ? "Reading keys through the macOS event tap"
+                            : "macOS hides key presses until Voidstrap is allowed under Input Monitoring"
+                    );
+                }
+                if (!RunMacTap(access, token))
+                {
+                    _hasInputAccess = false;
+                    Thread.Sleep(MacAccessCheckMilliseconds);
+                }
             }
-            if (_macTap == IntPtr.Zero)
-                return;
-
-            _hasInputAccess = true;
-            source = CFMachPortCreateRunLoopSource(IntPtr.Zero, _macTap, IntPtr.Zero);
-            nint loop = CFRunLoopGetCurrent();
-            nint commonModes = ReadCoreFoundationConstant("kCFRunLoopCommonModes");
-            nint defaultMode = ReadCoreFoundationConstant("kCFRunLoopDefaultMode");
-            CFRunLoopAddSource(loop, source, commonModes);
-            CGEventTapEnable(_macTap, true);
-            Interlocked.Exchange(ref _macRunLoop, loop);
-            App.Logger?.WriteLine("KeystrokeInputService", "Reading keys through the macOS event tap");
-
-            while (!_macStopping)
-                CFRunLoopRunInMode(defaultMode, 0.5, false);
         }
         catch (Exception ex)
         {
             _hasInputAccess = false;
-            App.Logger?.WriteLine("KeystrokeInputService", "macOS input loop stopped: " + ex.Message);
+            App.Logger?.WriteLine(LOG_IDENT, "macOS input loop stopped: " + ex.Message);
+        }
+    }
+
+    private static unsafe bool RunMacTap(bool access, CancellationToken token)
+    {
+        ulong mask =
+            (1UL << (int)MacLeftDown)
+            | (1UL << (int)MacLeftUp)
+            | (1UL << (int)MacRightDown)
+            | (1UL << (int)MacRightUp)
+            | (1UL << (int)MacKeyDown)
+            | (1UL << (int)MacKeyUp)
+            | (1UL << (int)MacFlagsChanged)
+            | (1UL << (int)MacOtherDown)
+            | (1UL << (int)MacOtherUp);
+        nint tap = CGEventTapCreate(1, 0, 1, mask, &MacTapCallback, IntPtr.Zero);
+        if (tap == IntPtr.Zero)
+            return false;
+
+        nint source = IntPtr.Zero;
+        nint loop = CFRunLoopGetCurrent();
+        try
+        {
+            source = CFMachPortCreateRunLoopSource(IntPtr.Zero, tap, IntPtr.Zero);
+            nint defaultMode = ReadCoreFoundationConstant("kCFRunLoopDefaultMode");
+            CFRunLoopAddSource(loop, source, ReadCoreFoundationConstant("kCFRunLoopCommonModes"));
+            Interlocked.Exchange(ref _macTap, tap);
+            CGEventTapEnable(tap, true);
+            Interlocked.Exchange(ref _macRunLoop, loop);
+
+            while (!token.IsCancellationRequested && (access || !MacOSInputAccess.CanListen))
+                CFRunLoopRunInMode(defaultMode, access ? 0.5 : MacAccessCheckMilliseconds / 1000.0, false);
         }
         finally
         {
-            Interlocked.Exchange(ref _macRunLoop, IntPtr.Zero);
-            nint tap = Interlocked.Exchange(ref _macTap, IntPtr.Zero);
-            try
-            {
-                if (tap != IntPtr.Zero)
-                {
-                    CGEventTapEnable(tap, false);
-                    CFMachPortInvalidate(tap);
-                    CFRelease(tap);
-                }
-                if (source != IntPtr.Zero)
-                    CFRelease(source);
-            }
-            catch { }
+            Interlocked.CompareExchange(ref _macRunLoop, IntPtr.Zero, loop);
+            Interlocked.CompareExchange(ref _macTap, IntPtr.Zero, tap);
+            CGEventTapEnable(tap, false);
+            CFMachPortInvalidate(tap);
+            CFRelease(tap);
+            if (source != IntPtr.Zero)
+                CFRelease(source);
         }
+        return true;
     }
 
     private static nint ReadCoreFoundationConstant(string name)
@@ -182,8 +207,9 @@ public static partial class KeystrokeInputService
             {
                 case MacTapDisabledByTimeout:
                 case MacTapDisabledByUser:
-                    if (_macTap != IntPtr.Zero && !_macStopping)
-                        CGEventTapEnable(_macTap, true);
+                    nint tap = Volatile.Read(ref _macTap);
+                    if (tap != IntPtr.Zero)
+                        CGEventTapEnable(tap, true);
                     break;
                 case MacKeyDown:
                 case MacKeyUp:

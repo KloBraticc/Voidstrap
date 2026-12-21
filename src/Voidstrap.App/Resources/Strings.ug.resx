@@ -6312,6 +6312,9 @@ Voidstrap ئۈستەل يۈزى قىسقۇچىغا يازالمىدى.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux دىكى يەرشارى كىرگۈزۈش / dev / input / event * نى ئوقۇشنى تەلەپ قىلىدۇ. ئەگەر كۇنۇپكىلار تىزىملاتمىسا ، ئىشلەتكۈچىڭىزنى «كىرگۈزۈش» گۇرۇپپىسىغا قوشۇڭ: sudo usermod -aG كىرگۈزۈش $ USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>سىستېما تەڭشىكى، مەخپىيەتلىك ۋە بىخەتەرلىك، كىرگۈزۈشنى كۆزىتىش بۆلىكىدە Voidstrap نى قوزغىتىڭ، ئاندىن Voidstrap نى قايتا ئېچىڭ. ئۇنىڭغىچە قاپلىما پەقەت مائۇس چېكىشلىرىگىلا ئىنكاس قايتۇرىدۇ.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>قاپلاش ئۇسلۇبى</value>
   </data>

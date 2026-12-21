@@ -6312,6 +6312,9 @@ Voidstrap рабочий папкага жаза алган жок.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux боюнча глобалдык киргизүү жазуусу /dev/input/event* окуу мүмкүнчүлүгүн талап кылат. Эгер баскычтар катталбаса, колдонуучуңузду "киргизүү" тобуна кошуңуз: sudo usermod -aG киргизүү $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Системанын жөндөөлөрү, Купуялык жана коопсуздук, Киргизүүнү көзөмөлдөө бөлүмүндө Voidstrap иштетиңиз, андан кийин Voidstrap кайра ачыңыз. Ага чейин катмар чычкандын чыкылдатууларына гана жооп берет.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Overlay стили</value>
   </data>

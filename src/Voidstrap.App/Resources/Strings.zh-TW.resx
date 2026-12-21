@@ -6618,6 +6618,9 @@ Voidstrap 無法寫入桌面資料夾。</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux 上的全域輸入擷取需要對 /dev/input/event* 的讀取權限。如果按鍵未生效，請將你的使用者新增至「input」群組：sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>請在系統設定、隱私權與安全性、輸入監控中啟用 Voidstrap，然後重新開啟 Voidstrap。在此之前，覆蓋層只會回應滑鼠點擊。</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>疊加樣式</value>
   </data>

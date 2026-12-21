@@ -6312,6 +6312,9 @@ Voidstrap ডেস্কটপ ফোল্ডারে লিখতে পা�
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux-এ গ্লোবাল ইনপুট ক্যাপচারের জন্য /dev/input/event*-এ পড়ার অ্যাক্সেস প্রয়োজন। যদি কীগুলি নিবন্ধন না করে, আপনার ব্যবহারকারীকে 'ইনপুট' গ্রুপে যোগ করুন: sudo usermod -aG ইনপুট $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>সিস্টেম সেটিংস, গোপনীয়তা এবং নিরাপত্তা, ইনপুট মনিটরিং-এ Voidstrap সক্ষম করুন, তারপর Voidstrap আবার খুলুন। ততক্ষণ পর্যন্ত ওভারলে শুধু মাউস ক্লিকে সাড়া দেয়।</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>ওভারলে শৈলী</value>
   </data>

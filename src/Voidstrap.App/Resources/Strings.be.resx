@@ -6312,6 +6312,9 @@ Voidstrap не можа запісаць у тэчку працоўнага ст
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Для глабальнага ўводу на Linux патрабуецца доступ для чытання да /dev/input/event*. Калі ключы не рэгіструюцца, дадайце свайго карыстальніка ў групу «ўвод»: sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Уключыце Voidstrap у раздзеле «Налады сістэмы», «Канфідэнцыяльнасць і бяспека», «Маніторынг уводу», а потым зноў адкрыйце Voidstrap. Да гэтага аверлэй рэагуе толькі на клікі мышы.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Стыль накладання</value>
   </data>

@@ -6618,6 +6618,9 @@ Fout: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Globale invoerdetectie op Linux vereist leestoegang tot /dev/input/event*. Als toetsen niet worden geregistreerd, voeg dan je gebruiker toe aan de 'input'-groep: sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Schakel Voidstrap in via Systeeminstellingen, Privacy en beveiliging, Invoercontrole en open Voidstrap daarna opnieuw. Tot die tijd reageert de overlay alleen op muisklikken.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Overlay-stijl</value>
   </data>

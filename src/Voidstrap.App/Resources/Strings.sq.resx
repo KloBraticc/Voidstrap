@@ -6312,6 +6312,9 @@ Voidstrap nuk mund të shkruante në dosjen e desktopit.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Kapja globale e hyrjes në Linux kërkon qasje leximi në /dev/input/event*. Nëse çelësat nuk regjistrohen, shtoni përdoruesin tuaj në grupin "input": sudo usermod -aG fut $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Aktivizo Voidstrap te Cilësimet e Sistemit, Privatësia dhe Siguria, Monitorimi i Hyrjes, pastaj hape sërish Voidstrap. Deri atëherë mbivendosja reagon vetëm ndaj klikimeve të miut.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Stili i mbivendosjes</value>
   </data>

@@ -6306,6 +6306,9 @@ Voidstrap לא הצליח לכתוב לתיקיית שולחן העבודה.</va
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>לכידת קלט גלובלית ב-Linux דורשת גישת קריאה ל-/dev/input/event*. אם המפתחות לא נרשמים, הוסף את המשתמש שלך לקבוצת 'קלט': sudo usermod -aG קלט $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>הפעל את Voidstrap בהגדרות המערכת, פרטיות ואבטחה, ניטור קלט, ואז פתח מחדש את Voidstrap. עד אז שכבת העל מגיבה רק ללחיצות עכבר.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>סגנון שכבת-על</value>
   </data>

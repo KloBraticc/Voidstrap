@@ -7457,6 +7457,7 @@ namespace Voidstrap.Resources {
         public static string Ui_Keystrokes_NoFileSelected => ResourceManager.GetString("Ui.Keystrokes.NoFileSelected", resourceCulture);
         public static string Ui_Keystrokes_ChooseFile => ResourceManager.GetString("Ui.Keystrokes.ChooseFile", resourceCulture);
         public static string Ui_Keystrokes_LinuxInputNotice => ResourceManager.GetString("Ui.Keystrokes.LinuxInputNotice", resourceCulture);
+        public static string Ui_Keystrokes_MacInputNotice => ResourceManager.GetString("Ui.Keystrokes.MacInputNotice", resourceCulture);
         public static string Ui_Keystrokes_Theme => ResourceManager.GetString("Ui.Keystrokes.Theme", resourceCulture);
         public static string Ui_Keystrokes_ThemeDescription => ResourceManager.GetString("Ui.Keystrokes.ThemeDescription", resourceCulture);
         public static string Ui_Keystrokes_Size => ResourceManager.GetString("Ui.Keystrokes.Size", resourceCulture);

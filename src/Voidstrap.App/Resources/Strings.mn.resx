@@ -6312,6 +6312,9 @@ Voidstrap ширээний хавтас руу бичиж чадсангүй.</v
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux дээрх глобал оролтыг авахын тулд /dev/input/event* руу унших хандалт шаардлагатай. Хэрэв товчлуурууд бүртгүүлээгүй бол хэрэглэгчээ "оролт" бүлэгт нэмнэ үү: sudo usermod -aG оролт $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Системийн тохиргоо, Нууцлал ба аюулгүй байдал, Оролтын хяналт хэсэгт Voidstrap-г идэвхжүүлээд Voidstrap-г дахин нээнэ үү. Тэр хүртэл давхарга зөвхөн хулганы товшилтод хариу үйлдэл үзүүлнэ.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Давхардсан хэв маяг</value>
   </data>

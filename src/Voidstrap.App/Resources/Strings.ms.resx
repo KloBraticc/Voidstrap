@@ -6618,6 +6618,9 @@ Ralat: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Tangkapan input global pada Linux memerlukan akses baca ke /dev/input/event*. Jika kekunci tidak didaftarkan, tambahkan pengguna anda ke kumpulan 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Dayakan Voidstrap dalam Tetapan Sistem, Privasi &amp; Keselamatan, Pemantauan Input, kemudian buka semula Voidstrap. Sehingga itu, tindanan hanya bertindak balas terhadap klik tetikus.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Gaya tindanan</value>
   </data>

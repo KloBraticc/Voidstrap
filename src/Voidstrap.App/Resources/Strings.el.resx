@@ -6312,6 +6312,9 @@
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Η καθολική λήψη εισόδου στο Linux απαιτεί πρόσβαση ανάγνωσης στο /dev/input/event*. Εάν τα κλειδιά δεν εγγραφούν, προσθέστε τον χρήστη σας στην ομάδα 'εισαγωγής': sudo usermod -aG είσοδος $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Ενεργοποιήστε το Voidstrap στις Ρυθμίσεις συστήματος, Απόρρητο και ασφάλεια, Παρακολούθηση εισόδου και μετά ανοίξτε ξανά το Voidstrap. Μέχρι τότε η επικάλυψη αντιδρά μόνο στα κλικ του ποντικιού.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Στυλ επικάλυψης</value>
   </data>

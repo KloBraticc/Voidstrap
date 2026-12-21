@@ -6618,6 +6618,9 @@ Błąd: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Globalne przechwytywanie danych wejściowych w systemie Linux wymaga dostępu do odczytu /dev/input/event*. Jeśli klawisze nie są rejestrowane, dodaj swojego użytkownika do grupy „input”: sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Włącz Voidstrap w Ustawieniach systemowych, Prywatność i ochrona, Monitorowanie wejścia, a potem otwórz Voidstrap ponownie. Do tego czasu nakładka reaguje tylko na kliknięcia myszą.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Styl nakładki</value>
   </data>

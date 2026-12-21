@@ -6618,6 +6618,9 @@ Lỗi: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Tính năng chụp dữ liệu nhập toàn cục trên Linux yêu cầu quyền đọc /dev/input/event*. Nếu phím không nhận, hãy thêm người dùng của bạn vào nhóm 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Bật Voidstrap trong Cài đặt hệ thống, Quyền riêng tư &amp; Bảo mật, Giám sát đầu vào, rồi mở lại Voidstrap. Cho đến lúc đó, lớp phủ chỉ phản ứng với các cú nhấp chuột.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Kiểu lớp phủ</value>
   </data>

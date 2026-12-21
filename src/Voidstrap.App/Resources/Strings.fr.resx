@@ -6617,6 +6617,9 @@ Erreur : {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>La capture globale des entrées sous Linux nécessite un accès en lecture à /dev/input/event*. Si les touches ne sont pas reconnues, ajoutez votre utilisateur au groupe 'input' : sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Activez Voidstrap dans Réglages Système, Confidentialité et sécurité, Surveillance de l’entrée, puis rouvrez Voidstrap. En attendant, la superposition ne réagit qu’aux clics de souris.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Style de superposition</value>
   </data>

@@ -6312,6 +6312,9 @@ Ikosa: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Kwinjira kwisi yose kuri Linux bisaba gusoma gusoma / dev / kwinjiza / ibyabaye *. Niba urufunguzo rutiyandikishije, ongeraho umukoresha wawe mumatsinda 'yinjiza': sudo usermod -aG kwinjiza $ USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Emeza Voidstrap mu Igenamiterere rya Sisitemu, Ibanga n'Umutekano, Kugenzura Iyinjiza, hanyuma wongere ufungure Voidstrap. Kugeza icyo gihe, igipfundikizo gisubiza gusa ku gukanda kw'imbeba.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Imiterere</value>
   </data>

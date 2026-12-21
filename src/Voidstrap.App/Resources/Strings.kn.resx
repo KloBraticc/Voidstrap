@@ -6312,6 +6312,9 @@ Voidstrap ಡೆಸ್ಕ್ಟಾಪ್ ಫೋಲ್ಡರ್ಗೆ ಬರೆ�
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux ನಲ್ಲಿ ಜಾಗತಿಕ ಇನ್ಪುಟ್ ಕ್ಯಾಪ್ಚರ್ಗೆ /dev/input/event* ಗೆ ಓದುವ ಪ್ರವೇಶದ ಅಗತ್ಯವಿದೆ. ಕೀಗಳು ನೋಂದಾಯಿಸದಿದ್ದರೆ, ನಿಮ್ಮ ಬಳಕೆದಾರರನ್ನು 'ಇನ್ಪುಟ್' ಗುಂಪಿಗೆ ಸೇರಿಸಿ: sudo usermod -aG ಇನ್ಪುಟ್ $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>ಸಿಸ್ಟಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಗೌಪ್ಯತೆ ಮತ್ತು ಭದ್ರತೆ, ಇನ್‌ಪುಟ್ ಮಾನಿಟರಿಂಗ್‌ನಲ್ಲಿ Voidstrap ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ, ನಂತರ Voidstrap ಅನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ. ಅಲ್ಲಿಯವರೆಗೆ ಓವರ್‌ಲೇ ಮೌಸ್ ಕ್ಲಿಕ್‌ಗಳಿಗೆ ಮಾತ್ರ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತದೆ.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>ಒವರ್ಲೆ ಶೈಲಿ</value>
   </data>

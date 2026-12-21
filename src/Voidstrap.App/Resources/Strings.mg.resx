@@ -6306,6 +6306,9 @@ Voidstrap dia tsy afaka nanoratra tamin'ny lahatahiry desktop.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Mitaky fidirana amin'ny famakiana / dev/input/event* ny fakan-tsary eran-tany amin'ny Linux. Raha tsy misoratra anarana ny fanalahidy, ampio ny mpampiasa anao amin'ny vondrona 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Alefaso ao amin'ny Fikirana Rafitra, Fiainana Manokana sy Fiarovana, Fanaraha-maso ny Fampidirana ny Voidstrap, dia sokafy indray ny Voidstrap. Mandra-pahatongan'izany dia ny kitika totozy ihany no valian'ny sosona.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Fomba fametahana</value>
   </data>

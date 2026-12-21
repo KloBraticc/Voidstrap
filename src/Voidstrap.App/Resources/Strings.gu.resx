@@ -6312,6 +6312,9 @@ Voidstrap ડેસ્કટોપ ફોલ્ડરમાં લખી શક�
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux પર વૈશ્વિક ઇનપુટ કેપ્ચર માટે /dev/input/event* માટે રીડ એક્સેસ જરૂરી છે. જો કીઓ નોંધણી ન કરતી હોય, તો તમારા વપરાશકર્તાને 'ઇનપુટ' જૂથમાં ઉમેરો: sudo usermod -aG ઇનપુટ $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>સિસ્ટમ સેટિંગ્સ, ગોપનીયતા અને સુરક્ષા, ઇનપુટ મોનિટરિંગમાં Voidstrap સક્ષમ કરો, પછી Voidstrap ફરી ખોલો. ત્યાં સુધી ઓવરલે ફક્ત માઉસ ક્લિક પર પ્રતિક્રિયા આપે છે.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>ઓવરલે શૈલી</value>
   </data>

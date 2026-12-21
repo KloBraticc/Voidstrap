@@ -6618,6 +6618,9 @@ Virhe: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Yleinen syötteen sieppaus Linuxissa vaatii lukuoikeuden polkuun /dev/input/event*. Jos näppäimet eivät rekisteröidy, lisää käyttäjäsi 'input'-ryhmään: sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Ota Voidstrap käyttöön kohdassa Järjestelmäasetukset, Tietosuoja ja suojaus, Syötteiden valvonta ja avaa Voidstrap sitten uudelleen. Siihen asti peittokuva reagoi vain hiiren napsautuksiin.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Päällystystyyli</value>
   </data>

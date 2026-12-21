@@ -6312,6 +6312,9 @@ Villa: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Alþjóðleg inntaksupptaka á Linux krefst lesaðgangs að /dev/input/event*. Ef lyklar skráist ekki skaltu bæta notandanum þínum við 'inntak' hópinn: sudo usermod -aG inntak $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Virkjaðu Voidstrap í Kerfisstillingar, Persónuvernd og öryggi, Eftirlit með innslætti og opnaðu svo Voidstrap aftur. Þangað til bregst yfirlagið aðeins við músarsmellum.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Yfirborðsstíll</value>
   </data>

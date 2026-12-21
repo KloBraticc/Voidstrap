@@ -6312,6 +6312,9 @@ Fejl: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Global input capture på Linux kræver læseadgang til /dev/input/event*. Hvis nøgler ikke registreres, tilføj din bruger til 'input'-gruppen: sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Aktivér Voidstrap i Systemindstillinger, Anonymitet &amp; sikkerhed, Inputovervågning, og åbn derefter Voidstrap igen. Indtil da reagerer overlejringen kun på museklik.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Overlay stil</value>
   </data>

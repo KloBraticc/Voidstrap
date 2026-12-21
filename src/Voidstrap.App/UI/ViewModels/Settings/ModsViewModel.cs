@@ -1626,6 +1626,12 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
 
     public bool KeystrokesLinuxInputNoticeVisible => Voidstrap.Utility.Platform.UsesLinuxHost && !KeystrokeInputService.HasInputAccess;
 
+    public bool KeystrokesMacInputNoticeVisible => KeystrokeInputService.MacNeedsInputAccess;
+
+    public ICommand GrantKeystrokesMacInputCommand => new AsyncRelayCommand(KeystrokeInputService.GrantMacInputAccessAsync);
+
+    public void RefreshKeystrokesMacInputNotice() => OnPropertyChanged(nameof(KeystrokesMacInputNoticeVisible));
+
     private bool _isPopulatingKeystrokeThemes;
     public ObservableCollection<string> CustomKeystrokeThemes { get; } = new();
     public ObservableCollection<string> KeystrokeThemeOptions { get; } = new();

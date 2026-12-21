@@ -6312,6 +6312,9 @@ Imposiso: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>I-Global input capture kwi- Linux ifuna ukufikelela kokufunda kwi-/dev/input/event*. Ukuba izitshixo azibhalisi, yongeza umsebenzisi wakho kwiqela 'legalelo': sudo usermod -aG igalelo $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Vula i-Voidstrap kwiiSetingi zeNkqubo, uBumfihlo noKhuseleko, uKubekwa kweliso kweGalelo, uze uphinde uvule i-Voidstrap. De kube lelo xesha, isigqubuthelo siphendula kuphela ekucofeni kwemouse.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Isimbo sokwaleka</value>
   </data>

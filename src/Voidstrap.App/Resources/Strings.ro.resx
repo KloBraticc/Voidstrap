@@ -6618,6 +6618,9 @@ Eroare: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Captura globală a intrărilor pe Linux necesită acces de citire la /dev/input/event*. Dacă tastele nu se înregistrează, adaugă utilizatorul tău în grupul 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Activează Voidstrap în Configurări sistem, Intimitate și securitate, Monitorizare intrare, apoi redeschide Voidstrap. Până atunci, suprapunerea reacționează doar la clicurile de mouse.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Stil de suprapunere</value>
   </data>

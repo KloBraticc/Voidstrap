@@ -6312,6 +6312,9 @@ Voidstrap-ը չկարողացավ գրել աշխատասեղանի թղթապա
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux-ում ներածման գլոբալ գրանցումը պահանջում է կարդալու հասանելիություն /dev/input/event*: Եթե ստեղները չեն գրանցվում, ավելացրեք ձեր օգտվողին «ներածում» խմբին. sudo usermod -aG մուտքագրեք $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Միացրեք Voidstrap-ը Համակարգի կարգավորումներում, Գաղտնիություն և անվտանգություն, Մուտքագրման մոնիթորինգ բաժնում, ապա նորից բացեք Voidstrap-ը։ Մինչ այդ վերադրումը արձագանքում է միայն մկնիկի սեղմումներին։</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Ծածկման ոճը</value>
   </data>

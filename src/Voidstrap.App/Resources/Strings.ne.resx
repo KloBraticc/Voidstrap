@@ -6312,6 +6312,9 @@ Voidstrap ले डेस्कटप फोल्डरमा लेख्न 
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux मा ग्लोबल इनपुट क्याप्चर गर्न /dev/input/event* मा पढ्न पहुँच चाहिन्छ। यदि कुञ्जीहरू दर्ता भएन भने, आफ्नो प्रयोगकर्तालाई 'इनपुट' समूहमा थप्नुहोस्: sudo usermod -aG इनपुट $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>प्रणाली सेटिङहरू, गोपनीयता र सुरक्षा, इनपुट अनुगमनमा Voidstrap सक्षम गर्नुहोस्, त्यसपछि Voidstrap फेरि खोल्नुहोस्। त्यतिन्जेल ओभरलेले माउस क्लिकमा मात्र प्रतिक्रिया दिन्छ।</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>ओभरले शैली</value>
   </data>

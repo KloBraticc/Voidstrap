@@ -6312,6 +6312,9 @@ Eraro: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Tutmonda eniga kapto sur Linux postulas legadon al /dev/input/event*. Se klavoj ne registras, aldonu vian uzanton al la grupo 'enigo': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Ebligu Voidstrap en Sistemaj Agordoj, Privateco kaj Sekureco, Eniga Monitorado, kaj poste remalfermu Voidstrap. Ĝis tiam la surmetaĵo reagas nur al musklakoj.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Overlay stilo</value>
   </data>

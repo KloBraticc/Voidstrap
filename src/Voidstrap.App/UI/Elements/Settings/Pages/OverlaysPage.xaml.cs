@@ -17,6 +17,8 @@ public partial class OverlaysPage : UiPage
 
     private bool _recordingCrosshairKey;
 
+    private Window? _macHost;
+
     private Wpf.Ui.Controls.Button? _crosshairKeyBox;
 
     private System.Windows.Controls.TextBlock? _crosshairKeyStatus;
@@ -49,6 +51,13 @@ public partial class OverlaysPage : UiPage
         DataContext ??= new ModsViewModel();
         (DataContext as ModsViewModel)?.PopulateKeystrokeThemes();
         ShowCrosshairKey(null);
+        if (Voidstrap.Utility.Platform.IsMacOS && Window.GetWindow(this) is { } host)
+        {
+            _macHost = host;
+            host.Activated -= OnMacHostActivated;
+            host.Activated += OnMacHostActivated;
+            OnMacHostActivated(host, EventArgs.Empty);
+        }
         if (Voidstrap.Integrations.VoidEditLauncher.IsAvailable)
             _ = RefreshVoidEditStateAsync();
     }
@@ -83,8 +92,15 @@ public partial class OverlaysPage : UiPage
         VoidEditCard.IsEnabled = true;
     }
 
+    private void OnMacHostActivated(object? sender, EventArgs e) => (DataContext as ModsViewModel)?.RefreshKeystrokesMacInputNotice();
+
     private void OnOverlaysPageUnloaded(object sender, RoutedEventArgs e)
     {
+        if (_macHost != null)
+        {
+            _macHost.Activated -= OnMacHostActivated;
+            _macHost = null;
+        }
         StopCrosshairKeyRecording();
     }
 

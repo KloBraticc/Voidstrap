@@ -6618,6 +6618,9 @@ Errore: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>La cattura globale dell'input su Linux richiede l'accesso in lettura a /dev/input/event*. Se i tasti non vengono registrati, aggiungi il tuo utente al gruppo 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Attiva Voidstrap in Impostazioni di Sistema, Privacy e sicurezza, Monitoraggio input, poi riapri Voidstrap. Fino ad allora l'overlay reagisce solo ai clic del mouse.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Stile di sovrapposizione</value>
   </data>

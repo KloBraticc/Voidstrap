@@ -6312,6 +6312,9 @@ Feeler: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Global Input Capture op Linux erfuerdert Lieszougang op /dev/input/event*. Wann d'Schlësselen net registréieren, füügt Äre Benotzer an d'Input Grupp: sudo usermod -aG Input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Aktivéier Voidstrap an de Systemastellungen, Privatsphär a Sécherheet, Iwwerwaachung vun der Input, an maach Voidstrap dann nei op. Bis dohin reagéiert den Overlay nëmmen op Mausklicken.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Overlay Stil</value>
   </data>

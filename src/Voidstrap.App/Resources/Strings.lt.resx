@@ -6618,6 +6618,9 @@ Klaida: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Visuotiniam įvesties fiksavimui sistemoje Linux reikalinga skaitymo prieiga prie /dev/input/event*. Jei klavišai neužregistruojami, pridėkite savo vartotoją prie 'input' grupės: sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Įjunkite Voidstrap skiltyje Sistemos nustatymai, Privatumas ir sauga, Įvesties stebėjimas, tada iš naujo atidarykite Voidstrap. Iki tol perdanga reaguoja tik į pelės paspaudimus.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Perdangos stilius</value>
   </data>

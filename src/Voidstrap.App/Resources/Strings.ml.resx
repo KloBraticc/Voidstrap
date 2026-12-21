@@ -6312,6 +6312,9 @@ Voidstrap ഡെസ്ക്ടോപ്പ് ഫോൾഡറിലേക്ക
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux-ലെ ഗ്ലോബൽ ഇൻപുട്ട് ക്യാപ്ചറിന് /dev/input/event*-ലേക്ക് റീഡ് ആക്സസ് ആവശ്യമാണ്. കീകൾ രജിസ്റ്റർ ചെയ്തില്ലെങ്കിൽ, നിങ്ങളുടെ ഉപയോക്താവിനെ 'ഇൻപുട്ട്' ഗ്രൂപ്പിലേക്ക് ചേർക്കുക: sudo usermod -aG ഇൻപുട്ട് $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>സിസ്റ്റം ക്രമീകരണങ്ങൾ, സ്വകാര്യതയും സുരക്ഷയും, ഇൻപുട്ട് മോണിറ്ററിംഗ് എന്നിവയിൽ Voidstrap പ്രവർത്തനക്ഷമമാക്കുക, തുടർന്ന് Voidstrap വീണ്ടും തുറക്കുക. അതുവരെ ഓവർലേ മൗസ് ക്ലിക്കുകളോട് മാത്രമേ പ്രതികരിക്കൂ.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>ഓവർലേ ശൈലി</value>
   </data>

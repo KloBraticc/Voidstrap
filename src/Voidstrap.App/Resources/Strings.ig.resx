@@ -6306,6 +6306,9 @@ Voidstrap enweghị ike ide na nchekwa desktọpụ.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Ntinye ntinye zuru ụwa ọnụ na Linux chọrọ ohere ịgụ na /dev/input/event*. Ọ bụrụ igodo edebanyeghị aha, tinye onye ọrụ gị na otu 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Gbanye Voidstrap na Ntọala Sistemụ, Nzuzo na Nchekwa, Nleba Ntinye, wee megheghachi Voidstrap. Ruo mgbe ahụ, mkpuchi ahụ na-anabata naanị ọpịpị òké.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Ụdị machie</value>
   </data>

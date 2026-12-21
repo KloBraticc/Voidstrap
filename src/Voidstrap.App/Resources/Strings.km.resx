@@ -6312,6 +6312,9 @@ Voidstrap មិនអាចសរសេរទៅថតផ្ទៃតុបា�
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>ការចាប់យកការបញ្ចូលជាសកលនៅលើ Linux ទាមទារការចូលអានទៅកាន់ /dev/input/event*។ ប្រសិនបើសោមិនចុះឈ្មោះទេ បន្ថែមអ្នកប្រើប្រាស់របស់អ្នកទៅក្រុម 'បញ្ចូល'៖ sudo usermod -aG បញ្ចូល $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>បើកដំណើរការ Voidstrap នៅក្នុងការកំណត់ប្រព័ន្ធ ឯកជនភាព និងសុវត្ថិភាព ការត្រួតពិនិត្យការបញ្ចូល រួចបើក Voidstrap ឡើងវិញ។ រហូតដល់ពេលនោះ ផ្ទាំងត្រួតឆ្លើយតបតែចំពោះការចុចម៉ៅស៍ប៉ុណ្ណោះ។</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>រចនាប័ទ្មត្រួតលើគ្នា។</value>
   </data>

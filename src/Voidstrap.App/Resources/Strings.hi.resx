@@ -6312,6 +6312,9 @@ Voidstrap डेस्कटॉप फ़ोल्डर में नहीं 
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux पर वैश्विक इनपुट कैप्चर के लिए /dev/input/event* तक पढ़ने की पहुंच की आवश्यकता होती है। यदि कुंजियाँ पंजीकृत नहीं होती हैं, तो अपने उपयोगकर्ता को 'इनपुट' समूह में जोड़ें: sudo usermod -aG इनपुट $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>सिस्टम सेटिंग्स, गोपनीयता और सुरक्षा, इनपुट मॉनिटरिंग में Voidstrap सक्षम करें, फिर Voidstrap दोबारा खोलें। तब तक ओवरले केवल माउस क्लिक पर प्रतिक्रिया देता है।</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>ओवरले शैली</value>
   </data>

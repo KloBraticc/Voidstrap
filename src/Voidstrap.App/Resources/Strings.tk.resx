@@ -6312,6 +6312,9 @@ roralňyşlyk: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux-de global giriş ýazgysy / dev / giriş / hadysa * okalmagyny talap edýär. Düwmeler hasaba alynmasa, ulanyjyňyzy 'giriş' toparyna goşuň: sudo usermod -aG giriş $ USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Ulgam sazlamalary, Gizlinlik we howpsuzlyk, Giriş gözegçiligi bölüminde Voidstrap-i işlediň, soňra Voidstrap-i täzeden açyň. Şoňa çenli örtük diňe syçanjygyň basyşlaryna jogap berýär.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Örtük stili</value>
   </data>

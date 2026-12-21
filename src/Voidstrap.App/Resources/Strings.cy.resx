@@ -6312,6 +6312,9 @@ Ni allaiVoidstrap ysgrifennu i'r ffolder bwrdd gwaith.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Mae cipio mewnbwn byd-eang ar Linux yn gofyn am fynediad darllen i /dev/input/event*. Os nad yw bysellau yn cofrestru, ychwanegwch eich defnyddiwr i'r grŵp 'mewnbwn': mewnbwn sudo usermod -aG $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Galluogwch Voidstrap yng Ngosodiadau System, Preifatrwydd a Diogelwch, Monitro Mewnbwn, yna ailagorwch Voidstrap. Tan hynny dim ond i gliciau llygoden y mae'r troshaen yn ymateb.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Arddull troshaen</value>
   </data>

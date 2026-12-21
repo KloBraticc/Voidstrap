@@ -6312,6 +6312,9 @@ Voidstrap жұмыс үстелі қалтасына жаза алмады.</val
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux жүйесінде ғаламдық енгізуді түсіру /dev/input/event* үшін оқуға рұқсатты қажет етеді. Егер кілттер тіркелмесе, пайдаланушыны «енгізу» тобына қосыңыз: sudo usermod -aG кірісі $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Жүйе параметрлері, Құпиялылық және қауіпсіздік, Енгізуді бақылау бөлімінде Voidstrap қосыңыз, содан кейін Voidstrap қайта ашыңыз. Оған дейін қабаттама тек тінтуір шертулеріне жауап береді.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Қабаттасу стилі</value>
   </data>

@@ -6310,6 +6310,9 @@ Iphutha: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Ukuthwebula okokufaka komhlaba wonke ku- Linux kudinga ukufinyelela kokufunda ku-/dev/input/event*. Uma okhiye bengabhalisi, engeza umsebenzisi wakho eqenjini 'lokokufaka': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Vumela i-Voidstrap Kuzilungiselelo Zesistimu, Ubumfihlo Nokuphepha, Ukuqapha Okokufaka, bese uvula kabusha i-Voidstrap. Kuze kube yileso sikhathi, imbondela isabela kuphela ekuchofozeni kwegundane.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Isitayela sembondela</value>
   </data>

@@ -6306,6 +6306,9 @@ Voidstrap wax u qori kari waayay galka miiska.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Qabashada caalamiga ah ee Linux waxay u baahan tahay akhrinta gelitaanka /dev/input/dhacdada*. Haddii furayaashu aysan is diiwaan gelin, ku dar isticmaalahaaga kooxda 'Input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Ka daar Voidstrap Dejinta Nidaamka, Asturnaanta iyo Amniga, La socodka Gelinta, kadibna mar kale fur Voidstrap. Ilaa markaas dahaarku wuxuu ka falceliyaa oo keliya gujinta jiirka.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Habka dulsaar</value>
   </data>

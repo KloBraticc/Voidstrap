@@ -6618,6 +6618,9 @@ Voidstrap เขียนลงในโฟลเดอร์เดสก์ท�
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>การดักจับอินพุตทั่วทั้งระบบบน Linux ต้องใช้สิทธิ์การอ่าน /dev/input/event* หากแป้นพิมพ์ไม่ทำงาน ให้เพิ่มผู้ใช้ของคุณในกลุ่ม 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>เปิดใช้งาน Voidstrap ในการตั้งค่าระบบ ความเป็นส่วนตัวและความปลอดภัย การตรวจสอบอินพุต แล้วเปิด Voidstrap อีกครั้ง ระหว่างนี้โอเวอร์เลย์จะตอบสนองต่อการคลิกเมาส์เท่านั้น</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>สไตล์การซ้อนทับ</value>
   </data>

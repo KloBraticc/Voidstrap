@@ -6312,6 +6312,9 @@ Chyba: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Zachytenie globálneho vstupu na Linux vyžaduje prístup na čítanie do /dev/input/event*. Ak sa kľúče nezaregistrujú, pridajte svojho používateľa do skupiny 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Povoľte Voidstrap v Nastaveniach systému, Súkromie a bezpečnosť, Monitorovanie vstupu a potom Voidstrap znova otvorte. Dovtedy prekrytie reaguje iba na kliknutia myšou.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Štýl prekrytia</value>
   </data>

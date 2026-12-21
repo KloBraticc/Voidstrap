@@ -61,6 +61,7 @@ public partial class SessionOverlayLayoutEditor : Window
     private readonly List<DockActionEditorItem> _dockActionItems = new();
 
     private OverlayStudioLayer _selectedLayer = OverlayStudioLayer.Readout;
+    private bool _panelVisible;
     private OverlayStudioLayer? _stageDraggingLayer;
     private Point _stageDragStartPointer;
     private Point _stageDragStartOrigin;
@@ -268,6 +269,20 @@ public partial class SessionOverlayLayoutEditor : Window
     {
         if (!visible)
             CloseScreenDragWindow();
+        else if (!_panelVisible)
+            RefreshKeystrokesMacInputRow();
+        _panelVisible = visible;
+    }
+
+    private void RefreshKeystrokesMacInputRow()
+    {
+        KeystrokesMacInputRow.Visibility = KeystrokeInputService.MacNeedsInputAccess ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private async void GrantKeystrokesAccess_Click(object sender, RoutedEventArgs e)
+    {
+        await KeystrokeInputService.GrantMacInputAccessAsync();
+        RefreshKeystrokesMacInputRow();
     }
 
     private void OnEditorLoaded(object sender, RoutedEventArgs e)
@@ -424,6 +439,7 @@ public partial class SessionOverlayLayoutEditor : Window
             CrosshairOffsetYSlider.Value = layout.SafeCrosshairOffsetY;
 
             KeystrokesEnableToggle.IsChecked = prop.KeystrokesOverlayEnabled;
+            RefreshKeystrokesMacInputRow();
 
             MusicEnableToggle.IsChecked = prop.MusicIslandOverlay;
             if (MusicPositionCombo.Items.Count == 0)

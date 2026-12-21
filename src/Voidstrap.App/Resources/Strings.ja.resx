@@ -6618,6 +6618,9 @@ Voidstrap がデスクトップ フォルダーに書き込めませんでした
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux でのグローバル入力キャプチャには /dev/input/event* への読み取りアクセスが必要です。キーが登録されない場合は、ユーザーを「input」グループに追加してください: sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>システム設定の「プライバシーとセキュリティ」、「入力監視」で Voidstrap を有効にし、Voidstrap を開き直してください。それまではオーバーレイはマウスのクリックにのみ反応します。</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>オーバーレイスタイル</value>
   </data>

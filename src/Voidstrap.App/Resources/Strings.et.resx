@@ -6312,6 +6312,9 @@ Viga: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Globaalne sisendi püüdmine Linux-s nõuab lugemisõigust /dev/input/event*. Kui võtmed ei registreerita, lisage oma kasutaja gruppi "sisend": sudo usermod -aG sisend $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Luba Voidstrap jaotises Süsteemi seaded, Privaatsus ja turvalisus, Sisendi jälgimine ning ava seejärel Voidstrap uuesti. Seni reageerib ülekate ainult hiireklõpsudele.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Ülekatte stiil</value>
   </data>

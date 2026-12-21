@@ -6312,6 +6312,9 @@ Voidstrap ڈیسک ٹاپ فولڈر میں نہیں لکھ سکتا۔</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux پر گلوبل ان پٹ کیپچر کے لیے /dev/input/event* تک پڑھنے کی رسائی درکار ہے۔ اگر چابیاں رجسٹر نہیں ہوتی ہیں تو اپنے صارف کو 'ان پٹ' گروپ میں شامل کریں: sudo usermod -aG ان پٹ $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>سسٹم سیٹنگز، پرائیویسی اور سیکیورٹی، ان پٹ مانیٹرنگ میں Voidstrap کو فعال کریں، پھر Voidstrap دوبارہ کھولیں۔ تب تک اوورلے صرف ماؤس کلکس پر ردعمل دیتا ہے۔</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>اوورلے اسٹائل</value>
   </data>

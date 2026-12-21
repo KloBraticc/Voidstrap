@@ -6312,6 +6312,9 @@ Voidstrap не можеше да запише во папката на рабо�
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Глобалното снимање на влез на Linux бара пристап за читање до /dev/input/event*. Ако клучевите не се регистрираат, додајте го вашиот корисник во групата „влез“: sudo usermod -aG внесете $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Овозможете го Voidstrap во Системски поставки, Приватност и безбедност, Следење на внесот, а потоа повторно отворете го Voidstrap. Дотогаш преклопот реагира само на кликови со глувчето.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Стил на преклопување</value>
   </data>

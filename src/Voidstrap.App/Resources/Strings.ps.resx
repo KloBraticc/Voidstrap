@@ -6312,6 +6312,9 @@ Voidstrap نشي کولی د ډیسټاپ فولډر ته ولیکي.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>په Linux کې نړیوال ان پټ نیول /dev/input/event* ته د لوستلو لاسرسي ته اړتیا لري. که کیلي راجستر نه کړي، خپل کارن د 'انپټ' ګروپ ته اضافه کړئ: sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>په سیسټم ترتیباتو، محرمیت او امنیت، د ننوتې څارنه کې Voidstrap فعال کړئ، بیا Voidstrap بیا پرانیزئ. تر هغه وخته پورې پوښ یوازې د موږک کلیکونو ته غبرګون ښيي.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>د پوښښ سټایل</value>
   </data>

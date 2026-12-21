@@ -6312,6 +6312,9 @@ Voidstrap डेस्कटॉप फोल्डरवर लिहू शक�
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux वर ग्लोबल इनपुट कॅप्चरसाठी /dev/input/event* मध्ये वाचन प्रवेश आवश्यक आहे. की नोंदणी न केल्यास, तुमचा वापरकर्ता 'इनपुट' गटामध्ये जोडा: sudo usermod -aG इनपुट $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>सिस्टम सेटिंग्ज, गोपनीयता आणि सुरक्षितता, इनपुट मॉनिटरिंग मध्ये Voidstrap सक्षम करा, नंतर Voidstrap पुन्हा उघडा. तोपर्यंत ओव्हरले फक्त माउस क्लिकला प्रतिसाद देतो.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>आच्छादन शैली</value>
   </data>

@@ -6312,6 +6312,9 @@ Voidstrap קען נישט שרייַבן צו די דעסקטאַפּ טעקע.<
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>גלאבאלע אַרייַנשרייַב כאַפּן אויף Linux ריקווייערז לייענען אַקסעס צו /dev/input/event*. אויב די שליסלען טאָן ניט פאַרשרייַבן, לייג דיין באַניצער צו די 'ינפּוט' גרופּע: sudo usermod -aG אַרייַנשרייַב $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>געבן Voidstrap אין סיסטעם סעטטינגס, פּריוואַטקייט און זיכערהייט, אינפּוט מאָניטאָרינג, און עפֿן Voidstrap ווידער. ביז דעמאָלט רעאַגירט די אָוווערליי נאָר צו מויז קליקס.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>אָוווערליי סטיל</value>
   </data>

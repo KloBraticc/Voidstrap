@@ -6618,6 +6618,9 @@ Pogreška: {0}</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Globalno hvatanje unosa na Linuxu zahtijeva pristup za čitanje /dev/input/event*. Ako se tipke ne registriraju, dodaj svog korisnika u grupu 'input': sudo usermod -aG input $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>Omogući Voidstrap u Postavkama sustava, Privatnost i sigurnost, Praćenje unosa, a zatim ponovno otvori Voidstrap. Do tada preklapanje reagira samo na klikove mišem.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>Stil preklapanja</value>
   </data>

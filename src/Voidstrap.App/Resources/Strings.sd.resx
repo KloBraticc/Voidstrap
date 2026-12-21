@@ -6312,6 +6312,9 @@ Voidstrap ڊيسڪ ٽاپ فولڊر ۾ نه لکي سگھيو.</value>
   <data name="Ui.Keystrokes.LinuxInputNotice" xml:space="preserve">
     <value>Linux تي گلوبل ان پٽ ڪيپچر جي ضرورت آهي پڙهڻ جي رسائي تائين /dev/input/event*. جيڪڏهن ڪنجيون رجسٽر نه ٿيون ٿين، پنهنجي يوزر کي ’انپٽ‘ گروپ ۾ شامل ڪريو: sudo usermod -aG ان پٽ $USER</value>
   </data>
+  <data name="Ui.Keystrokes.MacInputNotice" xml:space="preserve">
+    <value>سسٽم سيٽنگون، رازداري ۽ سيڪيورٽي، ان پٽ مانيٽرنگ ۾ Voidstrap کي فعال ڪريو، پوءِ Voidstrap ٻيهر کوليو. تيستائين اوورلي صرف مائوس ڪلڪن تي ردعمل ڏئي ٿو.</value>
+  </data>
   <data name="Ui.Keystrokes.Theme" xml:space="preserve">
     <value>ڍڪڻ وارو انداز</value>
   </data>
