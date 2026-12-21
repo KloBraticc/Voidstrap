@@ -10,6 +10,7 @@ using System.Windows.Controls;
 using System.Windows.Forms;
 using System.Windows.Markup;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Shell;
 using System.Windows.Threading;
@@ -213,6 +214,18 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
         Voidstrap.UI.WindowSystemMenu.Disable(this);
     }
 
+    private void OnDetailVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (e.NewValue is not true)
+            return;
+        TranslateTransform shift = new(0, 8);
+        DetailText.RenderTransform = shift;
+        Duration duration = new(TimeSpan.FromMilliseconds(450));
+        CubicEase ease = new() { EasingMode = EasingMode.EaseOut };
+        DetailText.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, duration) { EasingFunction = ease });
+        shift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(8, 0, duration) { EasingFunction = ease });
+    }
+
     private void OnBackgroundEventsChanged(string? path)
     {
         ((DispatcherObject)this).Dispatcher.BeginInvoke((Action)delegate
@@ -225,6 +238,7 @@ public partial class FluentDialog : WpfUiWindow, IBootstrapperDialog
     {
         BackgroundEvents.BackgroundChanged -= OnBackgroundEventsChanged;
         base.Closed -= OnFluentDialogClosed;
+        DetailText.IsVisibleChanged -= OnDetailVisibleChanged;
         base.LocationChanged -= OnLocationChanged;
         base.SizeChanged -= OnSizeChanged;
         base.Loaded -= OnLoaded;
