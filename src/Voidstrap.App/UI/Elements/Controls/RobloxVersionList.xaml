@@ -36,10 +36,14 @@
                 </ui:Button>
               </Grid>
               <ControlTemplate.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
+                <MultiDataTrigger>
+                  <MultiDataTrigger.Conditions>
+                    <Condition Property="IsMouseOver" Value="True" />
+                    <Condition Binding="{Binding IsComingSoon}" Value="False" />
+                  </MultiDataTrigger.Conditions>
                   <Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource LauncherControlBrush}" />
                   <Setter TargetName="RowBorder" Property="Padding" Value="12,9,98,9" />
-                </Trigger>
+                </MultiDataTrigger>
                 <Trigger Property="IsSelected" Value="True">
                   <Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource LauncherControlBrush}" />
                   <Setter TargetName="SelectedAccent" Property="Visibility" Value="Visible" />
@@ -82,9 +86,27 @@
             </Image>
           </Border>
           <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
-            <TextBlock FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource LauncherTextPrimaryBrush}" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="0" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource LauncherTextPrimaryBrush}" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+              <Border Grid.Column="1" Margin="8,0,0,0" Padding="6,2" CornerRadius="8" VerticalAlignment="Center" Background="{DynamicResource ControlFillColorSecondaryBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{Binding HasTag, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource LauncherTextSecondaryBrush}" Text="{Binding TagText}" />
+              </Border>
+            </Grid>
             <TextBlock Margin="0,1,0,0" FontSize="12" Foreground="{DynamicResource LauncherTextSecondaryBrush}" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Subtitle}" />
             <Grid Margin="0,3,0,0" ToolTip="{Binding LocationText}">
+              <Grid.Style>
+                <Style TargetType="{x:Type Grid}">
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsComingSoon}" Value="True">
+                      <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Grid.Style>
               <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
@@ -94,6 +116,9 @@
               <TextBlock Grid.Column="1" Margin="5,0,4,0" FontSize="11.5" Foreground="{DynamicResource LauncherTextTertiaryBrush}" Text="{Binding LocationText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
               <ui:Button Grid.Column="2" Width="22" Height="22" Padding="0" Appearance="Transparent" Icon="ArrowSwap20" FontSize="12" ToolTip="{resources:Loc Ui_Pages_ChangeInstallLocation}" AutomationProperties.Name="{resources:Loc Ui_Pages_ChangeInstallLocation}" Command="{Binding ChangeLocationCommand}" Visibility="{Binding CanChangeLocation, Converter={StaticResource BoolToVisibility}}" />
             </Grid>
+            <Border Margin="0,3,0,0" Padding="6,2" CornerRadius="8" HorizontalAlignment="Left" Background="{DynamicResource ControlFillColorSecondaryBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" Visibility="{Binding IsComingSoon, Converter={StaticResource BoolToVisibility}}">
+              <TextBlock FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource LauncherTextSecondaryBrush}" Text="{Binding ComingSoonText}" />
+            </Border>
           </StackPanel>
           <ui:SymbolIcon Grid.Column="2" Symbol="Checkmark16" FontSize="15" VerticalAlignment="Center" Foreground="{DynamicResource SystemAccentBrush}" Visibility="{Binding IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}, Converter={StaticResource BoolToVisibility}}" />
         </Grid>

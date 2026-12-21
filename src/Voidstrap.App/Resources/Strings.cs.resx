@@ -5128,6 +5128,18 @@ Přesně opište frázi zobrazenou níže, abyste tato omezení přijali a pokra
   <data name="Ui.Pages.Update" xml:space="preserve">
     <value>Aktualizovat</value>
   </data>
+  <data name="Ui.Smoothie.Title" xml:space="preserve">
+    <value>Smoothie (shaders)</value>
+  </data>
+  <data name="Ui.Smoothie.Description" xml:space="preserve">
+    <value>Unofficial shader support for Roblox</value>
+  </data>
+  <data name="Ui.Smoothie.Unofficial" xml:space="preserve">
+    <value>Unofficial</value>
+  </data>
+  <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
+    <value>Coming soon in v2.1</value>
+  </data>
   <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
     <value>Hledat v instalacích</value>
   </data>

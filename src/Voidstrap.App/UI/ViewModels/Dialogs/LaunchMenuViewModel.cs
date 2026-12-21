@@ -287,7 +287,7 @@ namespace Voidstrap.UI.ViewModels.Installer
         public IReadOnlyList<object> LaunchTargets()
         {
             DownloadsViewModel downloads = DownloadsViewModel.Shared;
-            IEnumerable<object> players = downloads.Items.Where(download => download.LaunchMode == LaunchMode.Player);
+            IEnumerable<object> players = downloads.Items.Where(download => download.LaunchMode == LaunchMode.Player && !download.IsComingSoon);
             IEnumerable<object> studios = downloads.Items.Where(download => download.LaunchMode == LaunchMode.Studio);
             if (!Voidstrap.Utility.Platform.IsWindows)
                 return [.. players, .. studios];
@@ -306,14 +306,14 @@ namespace Voidstrap.UI.ViewModels.Installer
                 bool mocktail = LinuxRuntimeChoice.UsesMocktail(mode);
                 bool rosemary = LinuxRuntimeChoice.UsesRosemary(mode);
                 DownloadsViewModel.DownloadItem? runtime = downloads.Items.FirstOrDefault(download =>
-                    download.LaunchMode == mode && (mocktail ? download.IsMocktail : download.IsRosemary == rosemary)
+                    download.LaunchMode == mode && !download.IsComingSoon && (mocktail ? download.IsMocktail : download.IsRosemary == rosemary)
                 );
                 if (runtime != null)
                     return runtime;
             }
             if (mode == LaunchMode.Player && App.Settings.Prop.UseVng && downloads.VngItem is DownloadsViewModel.DownloadItem vng)
                 return vng;
-            return downloads.Items.FirstOrDefault(download => download.LaunchMode == mode && !download.IsVng);
+            return downloads.Items.FirstOrDefault(download => download.LaunchMode == mode && !download.IsVng && !download.IsComingSoon);
         }
 
         public static bool StudioSelected => App.Settings.Prop.LaunchSelectionIndex == 1;
@@ -363,6 +363,8 @@ namespace Voidstrap.UI.ViewModels.Installer
 
         public void SelectTarget(object target)
         {
+            if (target is DownloadsViewModel.DownloadItem { IsComingSoon: true })
+                return;
             bool accountSwitchingWasSupported = SavedAccounts.SwitchingSupported;
             switch (target)
             {

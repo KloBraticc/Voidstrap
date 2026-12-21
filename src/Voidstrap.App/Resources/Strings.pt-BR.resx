@@ -5125,6 +5125,18 @@ Digite exatamente a frase mostrada abaixo para aceitar essas restrições e cont
   <data name="Ui.Pages.Update" xml:space="preserve">
     <value>Atualizar</value>
   </data>
+  <data name="Ui.Smoothie.Title" xml:space="preserve">
+    <value>Smoothie (shaders)</value>
+  </data>
+  <data name="Ui.Smoothie.Description" xml:space="preserve">
+    <value>Unofficial shader support for Roblox</value>
+  </data>
+  <data name="Ui.Smoothie.Unofficial" xml:space="preserve">
+    <value>Unofficial</value>
+  </data>
+  <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
+    <value>Coming soon in v2.1</value>
+  </data>
   <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
     <value>Pesquisar suas instalações</value>
   </data>

@@ -4969,6 +4969,18 @@ Tik die presiese frase hieronder getoon om hierdie beperkings te aanvaar en voor
   <data name="Ui.Pages.Update" xml:space="preserve">
     <value>Dateer op</value>
   </data>
+  <data name="Ui.Smoothie.Title" xml:space="preserve">
+    <value>Smoothie (shaders)</value>
+  </data>
+  <data name="Ui.Smoothie.Description" xml:space="preserve">
+    <value>Unofficial shader support for Roblox</value>
+  </data>
+  <data name="Ui.Smoothie.Unofficial" xml:space="preserve">
+    <value>Unofficial</value>
+  </data>
+  <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
+    <value>Coming soon in v2.1</value>
+  </data>
   <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
     <value>Soek jou installasies</value>
   </data>

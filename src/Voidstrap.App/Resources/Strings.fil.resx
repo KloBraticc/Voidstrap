@@ -4968,6 +4968,18 @@ I-type nang eksakto ang pariralang nasa ibaba para tanggapin ang limitasyong ito
   <data name="Ui.Pages.Update" xml:space="preserve">
     <value>I update</value>
   </data>
+  <data name="Ui.Smoothie.Title" xml:space="preserve">
+    <value>Smoothie (shaders)</value>
+  </data>
+  <data name="Ui.Smoothie.Description" xml:space="preserve">
+    <value>Unofficial shader support for Roblox</value>
+  </data>
+  <data name="Ui.Smoothie.Unofficial" xml:space="preserve">
+    <value>Unofficial</value>
+  </data>
+  <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
+    <value>Coming soon in v2.1</value>
+  </data>
   <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
     <value>Hanapin sa mga install mo</value>
   </data>

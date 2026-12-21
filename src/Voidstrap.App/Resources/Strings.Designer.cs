@@ -2648,6 +2648,14 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Pages_Update => ResourceManager.GetString("Ui.Pages.Update", resourceCulture);
 
+        public static string Ui_Smoothie_Title => ResourceManager.GetString("Ui.Smoothie.Title", resourceCulture);
+
+        public static string Ui_Smoothie_Description => ResourceManager.GetString("Ui.Smoothie.Description", resourceCulture);
+
+        public static string Ui_Smoothie_Unofficial => ResourceManager.GetString("Ui.Smoothie.Unofficial", resourceCulture);
+
+        public static string Ui_Smoothie_ComingSoon => ResourceManager.GetString("Ui.Smoothie.ComingSoon", resourceCulture);
+
         public static string Ui_Pages_SearchYourInstalls => ResourceManager.GetString("Ui.Pages.SearchYourInstalls", resourceCulture);
 
         public static string Ui_Pages_InstallFolder => ResourceManager.GetString("Ui.Pages.InstallFolder", resourceCulture);

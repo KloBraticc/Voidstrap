@@ -42,6 +42,8 @@ public partial class App : Application
 
     internal const string ManagerStudioPosterUri = "pack://application:,,,/Resources/ManagerStudioPoster.jpg";
 
+    internal const string ManagerSmoothiePosterUri = "pack://application:,,,/Resources/SmoothiePoster.jpg";
+
     public static readonly bool RiShadeAvailable = Voidstrap.Utility.Platform.UsesLinuxHost;
 
     public const int MacVirtualDisplayDefaultRefreshRate = 240;

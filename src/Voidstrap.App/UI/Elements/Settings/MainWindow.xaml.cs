@@ -8319,10 +8319,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 bool mocktail = Voidstrap.Utility.LinuxRuntimeChoice.UsesMocktail(mode);
                 bool rosemary = Voidstrap.Utility.LinuxRuntimeChoice.UsesRosemary(mode);
                 current ??= downloads.Items.FirstOrDefault(download =>
-                    download.LaunchMode == mode && (mocktail ? download.IsMocktail : download.IsRosemary == rosemary)
+                    download.LaunchMode == mode && !download.IsComingSoon && (mocktail ? download.IsMocktail : download.IsRosemary == rosemary)
                 );
             }
-            current ??= downloads.Items.FirstOrDefault(download => download.LaunchMode == mode);
+            current ??= downloads.Items.FirstOrDefault(download => download.LaunchMode == mode && !download.IsComingSoon);
         }
         if (!ReferenceEquals(LaunchTargetList.SelectedItem, current))
             LaunchTargetList.SelectedItem = current;
@@ -8341,12 +8341,16 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void LaunchTargetList_ItemChosen(object? sender, object item)
     {
+        if (item is DownloadsViewModel.DownloadItem { IsComingSoon: true })
+            return;
         ApplyLaunchTarget(item);
         CloseLaunchTargetOverlay();
     }
 
     private void LaunchTargetList_ItemPlayed(object? sender, object item)
     {
+        if (item is DownloadsViewModel.DownloadItem { IsComingSoon: true })
+            return;
         ApplyLaunchTarget(item);
         CloseLaunchTargetOverlay();
         if (base.DataContext is MainWindowViewModel viewModel && viewModel.SaveAndLaunchSettingsCommand.CanExecute(null))
@@ -8355,6 +8359,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void LaunchTargetList_ItemScrolled(object? sender, object item)
     {
+        if (item is DownloadsViewModel.DownloadItem { IsComingSoon: true })
+            return;
         ApplyLaunchTarget(item);
     }
 
@@ -8363,7 +8369,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private async void LaunchTargetList_InstallRequested(object? sender, DownloadsViewModel.DownloadItem item)
     {
-        if (_isClosed || _launchTargetInstallItem != null || item.IsBusy
+        if (item.IsComingSoon || _isClosed || _launchTargetInstallItem != null || item.IsBusy
             || item.InstallCommand is not CommunityToolkit.Mvvm.Input.IAsyncRelayCommand command
             || !command.CanExecute(null))
             return;
@@ -8410,6 +8416,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
     private void ApplyLaunchTarget(object item)
     {
+        if (item is DownloadsViewModel.DownloadItem { IsComingSoon: true })
+            return;
         if (base.DataContext is MainWindowViewModel mainWindowViewModel)
         {
             switch (item)

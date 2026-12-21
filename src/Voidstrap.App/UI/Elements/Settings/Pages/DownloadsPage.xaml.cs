@@ -120,8 +120,16 @@ public partial class DownloadsPage : UiPage
         ApplyLayout(ActualWidth);
         _viewModel.RefreshAll();
         ApplyFilters();
-        if (_viewModel.SelectedItem == null && _viewModel.Items.Count > 0)
-            _viewModel.SelectedItem = _viewModel.Items[0];
+        if (_viewModel.SelectedItem == null)
+        {
+            foreach (DownloadsViewModel.DownloadItem item in _viewModel.Items)
+            {
+                if (!item.IsSelectable)
+                    continue;
+                _viewModel.SelectedItem = item;
+                break;
+            }
+        }
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
         UpdateClientBackdrop();
         Dispatcher.BeginInvoke(new System.Action(PlayIntro), System.Windows.Threading.DispatcherPriority.Loaded);

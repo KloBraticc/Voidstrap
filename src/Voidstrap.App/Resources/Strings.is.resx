@@ -4969,6 +4969,18 @@ Sláðu inn nákvæmlega setninguna sem sýnd er hér að neðan til að samþyk
   <data name="Ui.Pages.Update" xml:space="preserve">
     <value>Uppfærsla</value>
   </data>
+  <data name="Ui.Smoothie.Title" xml:space="preserve">
+    <value>Smoothie (shaders)</value>
+  </data>
+  <data name="Ui.Smoothie.Description" xml:space="preserve">
+    <value>Unofficial shader support for Roblox</value>
+  </data>
+  <data name="Ui.Smoothie.Unofficial" xml:space="preserve">
+    <value>Unofficial</value>
+  </data>
+  <data name="Ui.Smoothie.ComingSoon" xml:space="preserve">
+    <value>Coming soon in v2.1</value>
+  </data>
   <data name="Ui.Pages.SearchYourInstalls" xml:space="preserve">
     <value>Leitaðu að uppsetningunum þínum</value>
   </data>

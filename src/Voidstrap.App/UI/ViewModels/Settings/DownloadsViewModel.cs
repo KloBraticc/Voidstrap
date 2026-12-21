@@ -41,7 +41,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             public string Title { get; }
             public string Subtitle { get; private set; }
-            public bool CanChangeLocation => !Voidstrap.Utility.Platform.UsesLinuxHost;
+            public bool CanChangeLocation => !IsComingSoon && !Voidstrap.Utility.Platform.UsesLinuxHost;
             public ImageSource? IconImage { get; }
             public ImageSource? ListIconImage { get; }
             public LaunchMode LaunchMode => _launchMode;
@@ -61,6 +61,12 @@ namespace Voidstrap.UI.ViewModels.Settings
             public ImageSource? LogoImage => null;
 
             public bool IsVng => _appData is RobloxPlayerData { UseVng: true };
+
+            public bool IsComingSoon { get; }
+            public bool IsSelectable => !IsComingSoon;
+            public bool HasTag => IsComingSoon;
+            public string TagText => IsComingSoon ? Strings.Ui_Smoothie_Unofficial : "";
+            public string ComingSoonText => IsComingSoon ? Strings.Ui_Smoothie_ComingSoon : "";
 
             public bool UseVng
             {
@@ -93,14 +99,16 @@ namespace Voidstrap.UI.ViewModels.Settings
             public string PrimaryButtonText { get; private set; } = "Install";
 
             public Wpf.Ui.Common.SymbolRegular PrimaryIcon => Wpf.Ui.Common.SymbolRegular.ArrowDownload24;
-            public bool CanUninstall => IsInstalled && !IsBusy;
-            public bool CanPrimary => !IsBusy;
+            public bool CanUninstall => IsInstalled && !IsBusy && !IsComingSoon;
+            public bool CanPrimary => !IsBusy && !IsComingSoon;
 
             public double Progress { get; private set; }
             public string ProgressDetail { get; private set; } = "";
 
             private void SelectSelf()
             {
+                if (IsComingSoon)
+                    return;
                 _parent.SelectedItem = this;
             }
 
@@ -126,7 +134,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             public string VerifyText { get; private set; } = "";
             public bool HasVerifyText => VerifyText.Length > 0;
-            public bool CanVerify => IsInstalled && !IsBusy;
+            public bool CanVerify => IsInstalled && !IsBusy && !IsComingSoon;
 
             private CancellationTokenSource? _verifyCts;
 
@@ -139,19 +147,22 @@ namespace Voidstrap.UI.ViewModels.Settings
                 string binaryType,
                 LaunchMode launchMode,
                 string processName,
-                bool showFleasionAddon
+                bool showFleasionAddon,
+                bool comingSoon = false
             )
             {
                 _parent = parent;
                 _appData = appData;
                 Title = title;
                 Subtitle = subtitle;
-                HasPoster = iconSource is App.ManagerPlayerPosterUri or App.ManagerStudioPosterUri;
+                IsComingSoon = comingSoon;
+                HasPoster = iconSource is App.ManagerPlayerPosterUri or App.ManagerStudioPosterUri or App.ManagerSmoothiePosterUri;
                 IconImage = LoadIcon(iconSource);
                 ListIconImage = iconSource switch
                 {
                     App.ManagerPlayerPosterUri => LoadIcon("pack://application:,,,/Resources/RobloxPlayerIcon.png"),
                     App.ManagerStudioPosterUri => LoadIcon("pack://application:,,,/Resources/RobloxStudioIcon.png"),
+                    App.ManagerSmoothiePosterUri => LoadIcon("pack://application:,,,/Resources/SmoothieIcon.png"),
                     _ => IconImage,
                 };
                 ShowFleasionAddon = showFleasionAddon;
@@ -165,12 +176,18 @@ namespace Voidstrap.UI.ViewModels.Settings
                 CancelCommand = new RelayCommand(Cancel);
                 ChangeLocationCommand = new AsyncRelayCommand(ChangeLocationAsync);
                 VerifyCommand = new AsyncRelayCommand(() => VerifyAsync(true));
+                if (IsComingSoon)
+                {
+                    StatusText = Strings.Ui_Smoothie_ComingSoon;
+                    PrimaryButtonText = Strings.Ui_Smoothie_ComingSoon;
+                    return;
+                }
                 Refresh();
             }
 
             private async Task VerifyAsync(bool interactive)
             {
-                if (!IsInstalled || IsBusy)
+                if (IsComingSoon || !IsInstalled || IsBusy)
                     return;
                 if (IsMocktail)
                 {
@@ -283,7 +300,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             internal void RefreshInstallState()
             {
-                if (IsBusy)
+                if (IsComingSoon || IsBusy)
                     return;
                 if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 {
@@ -300,6 +317,8 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             public void Refresh()
             {
+                if (IsComingSoon)
+                    return;
                 if (Voidstrap.Utility.Platform.UsesLinuxHost)
                 {
                     RefreshLinuxRuntime();
@@ -516,7 +535,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             public async Task CheckUpdateAsync()
             {
-                if (!IsInstalled)
+                if (IsComingSoon || !IsInstalled)
                     return;
                 try
                 {
@@ -535,7 +554,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             private async Task<bool> InstallOrUpdateAsync()
             {
-                if (IsBusy)
+                if (IsComingSoon || IsBusy)
                     return false;
                 if (IsMocktail)
                     return await InstallMocktailAsync();
@@ -860,7 +879,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             private async Task UninstallAsync()
             {
-                if (!IsInstalled || IsBusy)
+                if (IsComingSoon || !IsInstalled || IsBusy)
                     return;
                 if (IsMocktail)
                 {
@@ -986,6 +1005,8 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             private void OpenFolder()
             {
+                if (IsComingSoon)
+                    return;
                 try
                 {
                     if (IsMocktail)
@@ -1009,7 +1030,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
             private async Task ChangeLocationAsync()
             {
-                if (IsBusy)
+                if (IsComingSoon || IsBusy)
                     return;
                 if (IsProcessRunning(_processName))
                 {
@@ -1177,6 +1198,10 @@ namespace Voidstrap.UI.ViewModels.Settings
             public ImageSource? LogoImage => null;
             public bool HasPoster => false;
             public bool IsVng => false;
+            public bool IsComingSoon => false;
+            public bool HasTag => false;
+            public string TagText => "";
+            public string ComingSoonText => "";
             public bool UpdateAvailable => false;
             public bool HasAddons => false;
             public bool ShowFleasion => false;
@@ -1578,6 +1603,21 @@ namespace Voidstrap.UI.ViewModels.Settings
                             true
                         )
                     );
+                if (Voidstrap.Utility.Platform.IsWindows)
+                    Items.Add(
+                        new DownloadItem(
+                            this,
+                            new RobloxPlayerData(false),
+                            Strings.Ui_Smoothie_Title,
+                            Strings.Ui_Smoothie_Description,
+                            App.ManagerSmoothiePosterUri,
+                            "WindowsPlayer",
+                            LaunchMode.Player,
+                            "Smoothie",
+                            false,
+                            true
+                        )
+                    );
                 if (Voidstrap.Integrations.SteamVr.IsSupported)
                 {
                     Vr = new VrItem(this);
@@ -1614,7 +1654,7 @@ namespace Voidstrap.UI.ViewModels.Settings
 
         private void Select(DownloadItem? item)
         {
-            if (item != null)
+            if (item != null && !item.IsComingSoon)
                 SelectedItem = item;
         }
 
