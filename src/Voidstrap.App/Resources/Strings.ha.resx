@@ -10684,4 +10684,13 @@ A kunna RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Mai yiwuwa an yi wannan wasan da Build, mai ƙirƙirar wasanni na AI na Roblox. Wannan hasashe ne mai tushe, ba tabbaci ba.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Wani abu ya faru ba daidai ba da RoReview, sake gwadawa nan da ɗan lokaci</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Shiga asusunku na Roblox a cikin Voidstrap don amfani da RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Share bitarku? Ba za a iya mayar da wannan ba.</value>
+  </data>
 </root>

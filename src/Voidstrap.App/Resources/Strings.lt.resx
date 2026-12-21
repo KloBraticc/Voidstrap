@@ -10996,4 +10996,13 @@ Pavyzdys:
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Šis žaidimas tikriausiai sukurtas su Build, Roblox DI žaidimų kūrimo įrankiu. Tai pagrįstas spėjimas, o ne patvirtinimas.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Su RoReview kažkas nepavyko, bandykite dar kartą po akimirkos</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Norėdami naudoti RoReview, prisijunkite prie savo Roblox paskyros Voidstrap</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Ištrinti jūsų atsiliepimą? Šio veiksmo atšaukti negalima.</value>
+  </data>
 </root>

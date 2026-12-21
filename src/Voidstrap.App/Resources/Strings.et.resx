@@ -10689,4 +10689,13 @@ Kas lubada RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>See mäng on tõenäoliselt tehtud Buildiga, Robloxi tehisintellektil põhineva mängulooja abil. See on põhjendatud oletus, mitte kinnitus.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReviewiga läks midagi valesti, proovi hetke pärast uuesti</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReviewi kasutamiseks logi Voidstrapis sisse oma Roblox kontole</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Kas kustutada sinu arvustus? Seda ei saa tagasi võtta.</value>
+  </data>
 </root>

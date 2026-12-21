@@ -10689,4 +10689,13 @@ RiShade açylsynmy?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Bu oýun Roblox EI oýun dörediji guraly Build bilen döredilen bolmagy ähtimal. Bu tassyklama däl, esasly çaklama.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview bilen näsazlyk ýüze çykdy, birazdan täzeden synanyşyň</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview ulanmak üçin Voidstrap-da Roblox hasabyňyza giriň</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Synyňyz pozulsynmy? Muny yzyna gaýtaryp bolmaýar.</value>
+  </data>
 </root>

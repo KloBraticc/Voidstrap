@@ -10689,4 +10689,13 @@ Vula i-RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Lo mdlalo mhlawumbi wenziwe ngeBuild, umenzi wemidlalo we AI kaRoblox. Olu luqikelelo olunesiseko, ayisosiqinisekiso.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Kukho into engahambanga kakuhle ku RoReview, zama kwakhona kamva kancinci</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Ngena kwiakhawunti yakho ye Roblox ku Voidstrap ukuze usebenzise i RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Cima uphononongo lwakho? Oku akunakubuyiselwa umva.</value>
+  </data>
 </root>

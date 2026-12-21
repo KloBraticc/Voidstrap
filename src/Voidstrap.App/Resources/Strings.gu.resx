@@ -10690,4 +10690,13 @@ RiShade ચાલુ કરીએ?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>આ ગેમ સંભવતઃ Roblox ના AI ગેમ નિર્માતા Build વડે બનાવવામાં આવી છે. આ એક જાણકાર અનુમાન છે, પુષ્ટિ નથી.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview માં કંઈક ખોટું થયું, થોડી વારમાં ફરી પ્રયાસ કરો</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview નો ઉપયોગ કરવા માટે Voidstrap માં તમારા Roblox એકાઉન્ટમાં સાઇન ઇન કરો</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>તમારી સમીક્ષા કાઢી નાખવી છે? આ પૂર્વવત્ કરી શકાશે નહીં.</value>
+  </data>
 </root>

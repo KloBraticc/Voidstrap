@@ -10689,4 +10689,13 @@ RiShade gaitu?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Joko hau seguruenik Build-ekin egin da, Robloxen AA bidezko joko sortzailearekin. Oinarritutako uste bat da, ez baieztapen bat.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Arazo bat egon da RoReview-ekin, saiatu berriro une batean</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Hasi saioa zure Roblox kontuan Voidstrap-en RoReview erabiltzeko</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Zure iritzia ezabatu nahi duzu? Ezin da desegin.</value>
+  </data>
 </root>

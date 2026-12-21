@@ -10690,4 +10690,13 @@ Tixgħel RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Din il-logħba probabbilment saret b'Build, il-kreatur tal-logħob bl-IA ta' Roblox. Din hija stima infurmata, mhux konferma.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Xi ħaġa marret ħażin b'RoReview, erġa' pprova ftit wara</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Idħol fil-kont Roblox tiegħek f'Voidstrap biex tuża RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Tħassar ir-reviżjoni tiegħek? Dan ma jistax jitreġġa' lura.</value>
+  </data>
 </root>

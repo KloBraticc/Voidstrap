@@ -10690,4 +10690,13 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>ਇਹ ਗੇਮ ਸ਼ਾਇਦ Roblox ਦੇ AI ਗੇਮ ਨਿਰਮਾਤਾ Build ਨਾਲ ਬਣਾਈ ਗਈ ਹੈ। ਇਹ ਇੱਕ ਸੋਚਿਆ ਸਮਝਿਆ ਅੰਦਾਜ਼ਾ ਹੈ, ਪੁਸ਼ਟੀ ਨਹੀਂ।</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview ਵਿੱਚ ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ, ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview ਵਰਤਣ ਲਈ Voidstrap ਵਿੱਚ ਆਪਣੇ Roblox ਖਾਤੇ ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>ਆਪਣੀ ਸਮੀਖਿਆ ਮਿਟਾਉਣੀ ਹੈ? ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</value>
+  </data>
 </root>

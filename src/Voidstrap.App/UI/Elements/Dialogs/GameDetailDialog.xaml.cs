@@ -47,6 +47,7 @@ namespace Voidstrap.UI.Elements.Dialogs
             Servers.IsServersTabSelected = true;
             Servers.SetViewActive(true);
             Servers.SetGame(new LibraryGameEntry { PlaceId = placeId, UniverseId = universeId, Name = TitleText.Text });
+            ReviewControl.SetGame(universeId, placeId, TitleText.Text);
             _ = LoadAsync(_cts.Token);
             AccountBar.PlaceId = placeId;
             _ = RunLiveLoopAsync(_cts.Token);

@@ -10685,4 +10685,13 @@ Apeere:
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Ó ṣeé ṣe kí wọ́n fi Build, ẹ̀rọ ìṣẹ̀dá eré AI ti Roblox, ṣe eré yìí. Àmọ̀ràn tó ní ìpìlẹ̀ ni èyí, kì í ṣe ìmúdájú.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Nǹkan kan ṣẹlẹ̀ sí RoReview, gbìyànjú lẹ́ẹ̀kan sí i láìpẹ́</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Wọlé sí àkọọ́lẹ̀ Roblox rẹ nínú Voidstrap láti lo RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Ṣé o fẹ́ pa àyẹ̀wò rẹ rẹ́? A kò lè dá èyí padà.</value>
+  </data>
 </root>

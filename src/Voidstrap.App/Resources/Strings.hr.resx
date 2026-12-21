@@ -10996,4 +10996,13 @@ Omogućiti RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Ova igra vjerojatno je napravljena s Buildom, Robloxovim AI alatom za izradu igara. Ovo je utemeljena pretpostavka, a ne potvrda.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Nešto nije u redu s RoReviewom, pokušaj ponovno za trenutak</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Prijavi se na svoj Roblox račun u Voidstrapu za korištenje RoReviewa</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Izbrisati svoju recenziju? Ovo se ne može poništiti.</value>
+  </data>
 </root>

@@ -10690,4 +10690,13 @@ Uptime: {1}
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>ეს თამაში სავარაუდოდ შექმნილია Build-ით, Roblox-ის AI თამაშების შემქმნელით. ეს დასაბუთებული ვარაუდია და არა დადასტურება.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview-ში რაღაც შეცდომა მოხდა, სცადეთ ცოტა ხანში</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview-ის გამოსაყენებლად შედით თქვენს Roblox ანგარიშზე Voidstrap-ში</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>წაიშალოს თქვენი მიმოხილვა? ამის გაუქმება შეუძლებელია.</value>
+  </data>
 </root>

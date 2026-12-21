@@ -10686,4 +10686,13 @@ Ma la shidaa RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Ciyaartan malaha waxaa lagu sameeyay Build, sameeyaha ciyaaraha AI ee Roblox. Tani waa male ku dhisan xog, ma aha xaqiijin.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Wax baa khaldamay RoReview, mar kale isku day wax yar kadib</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Ku gal akoonkaaga Roblox ee Voidstrap si aad u isticmaasho RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Ma tirtiraysaa dib u eegistaada? Tan dib looma celin karo.</value>
+  </data>
 </root>

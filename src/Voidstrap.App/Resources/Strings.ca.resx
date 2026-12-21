@@ -10689,4 +10689,13 @@ Vols activar RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Aquest joc probablement s'ha fet amb Build, el creador de jocs amb IA de Roblox. És una suposició fonamentada, no una confirmació.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Alguna cosa ha fallat amb RoReview, torna-ho a provar d'aquí a un moment</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Inicia la sessió al teu compte de Roblox a Voidstrap per fer servir RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Vols suprimir la teva ressenya? Això no es pot desfer.</value>
+  </data>
 </root>

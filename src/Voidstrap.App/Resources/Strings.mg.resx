@@ -10684,4 +10684,13 @@ Alefa ve ny RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Mety natao tamin'ny Build, mpamorona lalao AI an'i Roblox, ity lalao ity. Vinavina mitombina ihany ity fa tsy fanamafisana.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Nisy olana tamin'ny RoReview, andramo indray afaka kelikely</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Midira amin'ny kaontinao Roblox ao amin'ny Voidstrap mba hampiasa RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Hofafana ve ny hevitrao? Tsy azo averina intsony izany.</value>
+  </data>
 </root>

@@ -10996,4 +10996,13 @@ Attivare RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Questo gioco è stato probabilmente creato con Build, il creatore di giochi con IA di Roblox. È una stima ragionata, non una conferma.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Si è verificato un problema con RoReview, riprova tra poco</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Accedi al tuo account Roblox in Voidstrap per usare RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Eliminare la tua recensione? L'operazione non può essere annullata.</value>
+  </data>
 </root>

@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using System.IO;
 using System.Net;
 using System.Text.Json;
@@ -165,7 +165,7 @@ public static class RoReviewCommunityFeed
             {
                 await RoReviewService.WaitForCooldownAsync(token).ConfigureAwait(false);
                 await WaitForReviewSlotAsync(token).ConfigureAwait(false);
-                data = await RoReviewService.FetchReviewsAsync(placeId, token).ConfigureAwait(false);
+                data = await RoReviewService.FetchPublicReviewsAsync(placeId, token).ConfigureAwait(false);
                 if (data == null && RoReviewService.CooldownRemaining == TimeSpan.Zero)
                     break;
             }

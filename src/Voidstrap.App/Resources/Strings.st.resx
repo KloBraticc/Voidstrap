@@ -10685,4 +10685,13 @@ Bulela RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Papadi ena mohlomong e entsoe ka Build, moetsi wa dipapadi wa AI wa Roblox. Hona ke kgakanyo e nang le motheo, ha se netefatso.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Ho na le phoso ho RoReview, leka hape kamora nakwana</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Kena akhaonteng ya hao ya Roblox ho Voidstrap ho sebedisa RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Hlakola tlhahlobo ya hao? Sena se ke ke sa kgutliswa.</value>
+  </data>
 </root>

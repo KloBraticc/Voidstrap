@@ -10995,4 +10995,13 @@ Otetaanko RiShade käyttöön?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Tämä peli on todennäköisesti tehty Buildilla, Robloxin tekoälypohjaisella pelinluontityökalulla. Tämä on perusteltu arvaus, ei vahvistus.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview kohtasi ongelman, yritä hetken päästä uudelleen</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Kirjaudu Roblox-tilillesi Voidstrapissa käyttääksesi RoReview'ta</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Poistetaanko arvostelusi? Tätä ei voi perua.</value>
+  </data>
 </root>

@@ -10996,4 +10996,13 @@ Activezi RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Acest joc a fost probabil făcut cu Build, creatorul de jocuri cu IA al Roblox. Este o estimare argumentată, nu o confirmare.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Ceva nu a mers bine cu RoReview, încearcă din nou peste puțin timp</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Conectează-te la contul tău Roblox în Voidstrap pentru a folosi RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Ștergi recenzia ta? Acțiunea nu poate fi anulată.</value>
+  </data>
 </root>

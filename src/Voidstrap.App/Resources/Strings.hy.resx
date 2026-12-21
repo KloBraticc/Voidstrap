@@ -10690,4 +10690,13 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Այս խաղը հավանաբար ստեղծվել է Build-ով՝ Roblox-ի ԱԲ խաղ ստեղծողով։ Սա հիմնավորված ենթադրություն է, ոչ թե հաստատում։</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview-ում ինչ որ բան սխալ գնաց, փորձեք կրկին մի փոքր ուշ</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Մուտք գործեք ձեր Roblox հաշիվ Voidstrap-ում՝ RoReview-ն օգտագործելու համար</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Ջնջե՞լ ձեր կարծիքը։ Այս գործողությունը հնարավոր չէ հետարկել։</value>
+  </data>
 </root>

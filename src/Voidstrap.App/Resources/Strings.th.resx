@@ -10995,4 +10995,13 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>เกมนี้น่าจะสร้างด้วย Build ซึ่งเป็นเครื่องมือสร้างเกมด้วย AI ของ Roblox นี่เป็นการคาดเดาที่มีเหตุผล ไม่ใช่การยืนยัน</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>เกิดข้อผิดพลาดกับ RoReview โปรดลองอีกครั้งในอีกสักครู่</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้บัญชี Roblox ของคุณใน Voidstrap เพื่อใช้ RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>ลบรีวิวของคุณหรือไม่ การดำเนินการนี้ไม่สามารถยกเลิกได้</value>
+  </data>
 </root>

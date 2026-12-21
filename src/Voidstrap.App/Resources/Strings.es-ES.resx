@@ -10995,4 +10995,13 @@ Ejemplo:
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Este juego probablemente se hizo con Build, el creador de juegos con IA de Roblox. Es una suposición fundada, no una confirmación.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Algo salió mal con RoReview, inténtalo de nuevo en un momento</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Inicia sesión en tu cuenta de Roblox en Voidstrap para usar RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>¿Eliminar tu reseña? Esto no se puede deshacer.</value>
+  </data>
 </root>

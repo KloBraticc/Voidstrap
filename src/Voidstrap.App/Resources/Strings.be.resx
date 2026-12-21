@@ -10689,4 +10689,13 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Гэтая гульня, хутчэй за ўсё, зроблена ў Build, стваральніку гульняў з ШІ ад Roblox. Гэта абгрунтаванае меркаванне, а не пацвярджэнне.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>У RoReview нешта пайшло не так, паспрабуйце яшчэ раз крыху пазней</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Увайдзіце ў свой уліковы запіс Roblox у Voidstrap, каб карыстацца RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Выдаліць ваш водгук? Гэта дзеянне нельга адмяніць.</value>
+  </data>
 </root>

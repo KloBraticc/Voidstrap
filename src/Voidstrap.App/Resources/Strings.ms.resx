@@ -10996,4 +10996,13 @@ Dayakan RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Permainan ini mungkin dibuat dengan Build, pencipta permainan AI Roblox. Ini ialah tekaan berasas, bukan pengesahan.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Ada masalah dengan RoReview, cuba lagi sebentar nanti</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Log masuk ke akaun Roblox anda dalam Voidstrap untuk menggunakan RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Padam ulasan anda? Tindakan ini tidak boleh dibatalkan.</value>
+  </data>
 </root>

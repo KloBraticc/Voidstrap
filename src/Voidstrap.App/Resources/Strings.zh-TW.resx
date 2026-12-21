@@ -10997,4 +10997,13 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>這個遊戲可能是用 Roblox 的 AI 遊戲製作工具 Build 製作的。這只是有根據的推測，並非確認。</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview 發生問題，請稍後再試</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>請在 Voidstrap 中登入你的 Roblox 帳號以使用 RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>要刪除你的評論嗎？此操作無法復原。</value>
+  </data>
 </root>

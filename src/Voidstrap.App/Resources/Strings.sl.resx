@@ -10690,4 +10690,13 @@ Omogočim RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Ta igra je bila verjetno narejena z Build, Robloxovim orodjem UI za ustvarjanje iger. To je utemeljena domneva, ne potrditev.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Pri RoReview je šlo nekaj narobe, poskusite znova čez trenutek</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Za uporabo RoReview se v Voidstrap prijavite v svoj račun Roblox</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Želite izbrisati svojo oceno? Tega ni mogoče razveljaviti.</value>
+  </data>
 </root>

@@ -24,6 +24,9 @@ public partial class SessionReviewPanel : Window
     private int _reviewCount;
     private bool _loading;
     private bool _reloadPending;
+    private bool _hasData;
+    private bool _loadFailed;
+    private bool _signInBusy;
     private bool _submitting;
     private bool _closed;
     private bool _panelVisible;
@@ -58,6 +61,7 @@ public partial class SessionReviewPanel : Window
             }
         }
         RoReviewService.AuthenticationChanged += OnAuthChanged;
+        RoReviewService.AuthStateChanged += OnAuthStateChanged;
         RoReviewService.ReviewsUpdated += OnReviewsUpdated;
         Loaded += OnPanelLoaded;
         Closed += OnPanelClosed;
@@ -70,6 +74,7 @@ public partial class SessionReviewPanel : Window
         InitializeComponent();
         ReviewList.ItemsSource = _reviews;
         RoReviewService.AuthenticationChanged += OnAuthChanged;
+        RoReviewService.AuthStateChanged += OnAuthStateChanged;
         RoReviewService.ReviewsUpdated += OnReviewsUpdated;
         Loaded += OnPanelLoaded;
         Closed += OnPanelClosed;
@@ -121,6 +126,7 @@ public partial class SessionReviewPanel : Window
 
     private void OnPanelLoaded(object sender, RoutedEventArgs e)
     {
+        RefreshAuthStatus();
         if (_panelVisible)
             _ = LoadAsync();
         _ = RunLivePollingLoopAsync();
@@ -132,6 +138,7 @@ public partial class SessionReviewPanel : Window
         _panelVisible = false;
         _submitGeneration++;
         RoReviewService.AuthenticationChanged -= OnAuthChanged;
+        RoReviewService.AuthStateChanged -= OnAuthStateChanged;
         RoReviewService.ReviewsUpdated -= OnReviewsUpdated;
         Loaded -= OnPanelLoaded;
         Closed -= OnPanelClosed;
@@ -156,8 +163,108 @@ public partial class SessionReviewPanel : Window
         _upCount = 0;
         _downCount = 0;
         _reviewCount = 0;
+        _hasData = false;
+        _loadFailed = false;
+        ClearMessage();
         UpdateRatingDisplay();
-        EmptyPanel.Visibility = Visibility.Collapsed;
+        UpdateEmptyState();
+    }
+
+    private void OnAuthStateChanged()
+    {
+        _ = Dispatcher.BeginInvoke(RefreshAuthStatus);
+    }
+
+    private void RefreshAuthStatus()
+    {
+        if (_closed)
+            return;
+        bool signingIn = _signInBusy || RoReviewService.IsAuthenticating;
+        bool signedIn = RoReviewService.IsAuthenticated;
+        AuthStatus.Text = signingIn ? Strings.Ui_Session_SigningIn : string.Empty;
+        AuthStatus.Visibility = signingIn ? Visibility.Visible : Visibility.Collapsed;
+        SignInButton.Visibility = !signingIn && !signedIn ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void ShowMessage(string message)
+    {
+        MessageText.Text = message;
+        MessageText.Visibility = Visibility.Visible;
+    }
+
+    private void ClearMessage()
+    {
+        MessageText.Text = string.Empty;
+        MessageText.Visibility = Visibility.Collapsed;
+    }
+
+    private void UpdateEmptyState()
+    {
+        bool empty = _reviews.Count == 0;
+        LoadingRing.Visibility = empty && _placeId > 0 && !_hasData && !_loadFailed ? Visibility.Visible : Visibility.Collapsed;
+        EmptyPanel.Visibility = empty && (_hasData || _loadFailed) ? Visibility.Visible : Visibility.Collapsed;
+        NoReviewsText.Visibility = _loadFailed ? Visibility.Collapsed : Visibility.Visible;
+        LoadFailedText.Visibility = _loadFailed ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void OnSignInClicked(object sender, RoutedEventArgs e)
+    {
+        _ = RunWithSignInAsync(RefetchAfterSignIn);
+    }
+
+    private void RefetchAfterSignIn()
+    {
+        if (_placeId > 0)
+            _ = RoReviewService.FetchReviewsAsync(_placeId, _ct);
+    }
+
+    private async Task RunWithSignInAsync(Action action)
+    {
+        const string LOG_IDENT = "SessionReviewPanel::RunWithSignInAsync";
+
+        long placeId = _placeId;
+        long placeGeneration = _placeGeneration;
+        if (_closed || placeId <= 0 || _signInBusy)
+            return;
+        ClearMessage();
+        if (RoReviewService.IsAuthenticated)
+        {
+            action();
+            return;
+        }
+
+        _signInBusy = true;
+        RefreshAuthStatus();
+        bool signedIn;
+        try
+        {
+            signedIn = await AuthenticateAndClearStatusAsync(RoReviewService.CaptureMutationContext());
+        }
+        finally
+        {
+            _signInBusy = false;
+            RefreshAuthStatus();
+        }
+        if (!signedIn || _closed || _placeId != placeId || _placeGeneration != placeGeneration)
+            return;
+
+        try
+        {
+            RoReviewService.ReviewData? fresh = await RoReviewService.FetchReviewsAsync(placeId, _ct);
+            if (_closed || _placeId != placeId || _placeGeneration != placeGeneration)
+                return;
+            if (fresh != null)
+                ApplyReviewData(fresh);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Refresh after sign in failed: " + ex.Message);
+        }
+        action();
     }
 
     private void OnReviewsUpdated(long placeId, RoReviewService.ReviewData data)
@@ -186,10 +293,11 @@ public partial class SessionReviewPanel : Window
         }
         if (_pendingSubmitEntry == null)
             _reviewCount = data.ReviewCount;
+        _hasData = true;
+        _loadFailed = false;
         UpdateRatingDisplay();
 
         long myId = data.SessionUserId;
-        string? myName = data.SessionUsername;
 
         System.Collections.Generic.Dictionary<string, RoReviewService.ReviewEntry> incoming = new(StringComparer.Ordinal);
         foreach (RoReviewService.ReviewEntry r in data.Reviews)
@@ -219,11 +327,11 @@ public partial class SessionReviewPanel : Window
                 existing.AuthorId = updated.AuthorId;
                 existing.Content = updated.Content;
                 existing.AuthorName = updated.AuthorName;
+                existing.CreatedAt = updated.CreatedAt;
+                existing.UnixTime = updated.UnixTime;
                 if (!string.IsNullOrEmpty(updated.AvatarUrl))
                     existing.AvatarUrl = updated.AvatarUrl;
-                existing.CanDelete =
-                    (myId > 0 && existing.AuthorId == myId)
-                    || (!string.IsNullOrEmpty(myName) && string.Equals(existing.AuthorName, myName, StringComparison.OrdinalIgnoreCase));
+                existing.CanDelete = myId > 0 && existing.AuthorId == myId;
                 existing.RefreshRating();
             }
         }
@@ -233,13 +341,12 @@ public partial class SessionReviewPanel : Window
             RoReviewService.ReviewEntry item = data.Reviews[i];
             if (_reviews.Any(r => r.Id == item.Id))
                 continue;
-            item.CanDelete =
-                (myId > 0 && item.AuthorId == myId)
-                || (!string.IsNullOrEmpty(myName) && string.Equals(item.AuthorName, myName, StringComparison.OrdinalIgnoreCase));
-            _reviews.Insert(Math.Min(i, _reviews.Count), item);
+            RoReviewService.ReviewEntry copy = item.Clone();
+            copy.CanDelete = myId > 0 && copy.AuthorId == myId;
+            _reviews.Insert(Math.Min(i, _reviews.Count), copy);
         }
 
-        EmptyPanel.Visibility = _reviews.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        UpdateEmptyState();
     }
 
     private async Task RunLivePollingLoopAsync()
@@ -273,7 +380,7 @@ public partial class SessionReviewPanel : Window
         {
             if (_closed)
                 return;
-            AuthStatus.Text = string.Empty;
+            RefreshAuthStatus();
             long myId = RoReviewService.SessionUserId;
             bool sessionAdded = _observedSessionUserId == 0 && myId > 0;
             bool sessionChanged = _observedSessionUserId > 0 && myId != _observedSessionUserId;
@@ -324,12 +431,7 @@ public partial class SessionReviewPanel : Window
                     review.AuthorId = myId;
                     review.AuthorName = string.IsNullOrWhiteSpace(myName) ? Strings.Ui_Session_You : myName;
                 }
-                review.CanDelete =
-                    !review.Id.StartsWith("temp_", StringComparison.Ordinal)
-                    && (
-                        (myId > 0 && review.AuthorId == myId)
-                        || (!string.IsNullOrEmpty(myName) && string.Equals(review.AuthorName, myName, StringComparison.OrdinalIgnoreCase))
-                    );
+                review.CanDelete = RoReviewService.IsServerReviewId(review.Id) && myId > 0 && review.AuthorId == myId;
             }
             UpdateRatingDisplay();
             if (_panelVisible && _placeId > 0)
@@ -351,11 +453,8 @@ public partial class SessionReviewPanel : Window
         long placeGeneration = _placeGeneration;
         try
         {
-            if (!RoReviewService.IsAuthenticated)
-                _ = AuthenticateAndClearStatusAsync();
-            else
-                AuthStatus.Text = string.Empty;
-
+            RefreshAuthStatus();
+            UpdateEmptyState();
             RoReviewService.ReviewData? result = await RoReviewService.FetchReviewsAsync(placeId, _ct);
             if (_closed || _ct.IsCancellationRequested)
                 return;
@@ -364,7 +463,11 @@ public partial class SessionReviewPanel : Window
                 if (_closed || _placeId != placeId || _placeGeneration != placeGeneration)
                     return;
                 if (result == null)
-                    EmptyPanel.Visibility = _reviews.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+                {
+                    App.Logger.WriteLine("SessionReviewPanel", "Reviews could not be loaded for place " + placeId.ToString(CultureInfo.InvariantCulture));
+                    _loadFailed = !_hasData;
+                    UpdateEmptyState();
+                }
                 else
                     ApplyReviewData(result);
             });
@@ -385,32 +488,27 @@ public partial class SessionReviewPanel : Window
         }
     }
 
-    private async Task<bool> AuthenticateAndClearStatusAsync(RoReviewService.MutationContext? context = null)
+    private async Task<bool> AuthenticateAndClearStatusAsync(RoReviewService.MutationContext context)
     {
-        _ = Dispatcher.BeginInvoke(() =>
-        {
-            if (!_closed)
-                AuthStatus.Text = Strings.Ui_Session_SigningIn;
-        });
+        const string LOG_IDENT = "SessionReviewPanel::AuthenticateAndClearStatusAsync";
 
-        bool authenticated = false;
+        RoReviewSignIn result = RoReviewSignIn.Failed;
         try
         {
-            authenticated = await RoReviewService.AuthenticateAsync(context).ConfigureAwait(false);
+            result = await RoReviewService.EnsureSignedInAsync(context).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("SessionReviewPanel", "Authentication attempt failed: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, "Sign in failed: " + ex.Message);
         }
-        finally
+        if (result == RoReviewSignIn.SignedIn)
+            return true;
+        _ = Dispatcher.BeginInvoke(() =>
         {
-            _ = Dispatcher.BeginInvoke(() =>
-            {
-                if (!_closed)
-                    AuthStatus.Text = string.Empty;
-            });
-        }
-        return authenticated;
+            if (!_closed)
+                ShowMessage(result == RoReviewSignIn.NoAccount ? Strings.Ui_Session_RoReviewNeedsAccount : Strings.Ui_Session_RoReviewFailed);
+        });
+        return false;
     }
 
     private void UpdateRatingDisplay()
@@ -449,13 +547,17 @@ public partial class SessionReviewPanel : Window
 
     private void OnVoteUp(object sender, RoutedEventArgs e)
     {
-        HandleVoteOptimistic("up");
+        _ = RunWithSignInAsync(VoteUp);
     }
 
     private void OnVoteDown(object sender, RoutedEventArgs e)
     {
-        HandleVoteOptimistic("down");
+        _ = RunWithSignInAsync(VoteDown);
     }
+
+    private void VoteUp() => HandleVoteOptimistic("up");
+
+    private void VoteDown() => HandleVoteOptimistic("down");
 
     private void HandleVoteOptimistic(string vote)
     {
@@ -546,6 +648,7 @@ public partial class SessionReviewPanel : Window
             if (!ok)
             {
                 RollbackVote(baselineVote, baselineUp, baselineDown, version, sessionGeneration, placeId, placeGeneration);
+                ShowFailure();
                 return;
             }
             CompleteProfileVote(version, placeId, placeGeneration);
@@ -578,6 +681,15 @@ public partial class SessionReviewPanel : Window
             _upCount = prevUp;
             _downCount = prevDown;
             UpdateRatingDisplay();
+        });
+    }
+
+    private void ShowFailure()
+    {
+        _ = Dispatcher.BeginInvoke(() =>
+        {
+            if (!_closed)
+                ShowMessage(Strings.Ui_Session_RoReviewFailed);
         });
     }
 
@@ -622,8 +734,11 @@ public partial class SessionReviewPanel : Window
 
     private void OnDeleteReview(object sender, RoutedEventArgs e)
     {
-        if (sender is not FrameworkElement el || el.Tag is not RoReviewService.ReviewEntry entry)
+        if (sender is not FrameworkElement el || el.Tag is not RoReviewService.ReviewEntry entry || !entry.CanDelete)
             return;
+        if (Frontend.ShowMessageBox(Strings.Ui_Session_DeleteReviewConfirm, MessageBoxImage.Question, MessageBoxButton.YesNo) != MessageBoxResult.Yes)
+            return;
+        ClearMessage();
         HandleDeleteReviewOptimistic(entry);
     }
 
@@ -640,7 +755,7 @@ public partial class SessionReviewPanel : Window
         _reviews.RemoveAt(index);
         _reviewCount = Math.Max(0, _reviewCount - 1);
         UpdateRatingDisplay();
-        EmptyPanel.Visibility = _reviews.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        UpdateEmptyState();
 
         long placeId = _placeId;
         long placeGeneration = _placeGeneration;
@@ -662,6 +777,7 @@ public partial class SessionReviewPanel : Window
             if (!RoReviewService.IsAuthenticated && !await AuthenticateAndClearStatusAsync(mutationContext).ConfigureAwait(false))
             {
                 RollbackDelete(entry, index, version, placeId, placeGeneration);
+                ShowFailure();
                 return;
             }
             bool ok = await RoReviewService.DeleteReviewAsync(placeId, entry.Id, mutationContext, _ct).ConfigureAwait(false);
@@ -700,7 +816,7 @@ public partial class SessionReviewPanel : Window
                 _reviewCount++;
             }
             UpdateRatingDisplay();
-            EmptyPanel.Visibility = _reviews.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            UpdateEmptyState();
         });
     }
 
@@ -708,19 +824,22 @@ public partial class SessionReviewPanel : Window
     {
         if (sender is not FrameworkElement el || el.Tag is not RoReviewService.ReviewEntry entry)
             return;
-        HandleReviewVoteOptimistic(entry, "up");
+        _ = RunWithSignInAsync(() => HandleReviewVoteOptimistic(FindReview(entry), "up"));
     }
 
     private void OnReviewVoteDown(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement el || el.Tag is not RoReviewService.ReviewEntry entry)
             return;
-        HandleReviewVoteOptimistic(entry, "down");
+        _ = RunWithSignInAsync(() => HandleReviewVoteOptimistic(FindReview(entry), "down"));
     }
 
-    private void HandleReviewVoteOptimistic(RoReviewService.ReviewEntry entry, string vote)
+    private RoReviewService.ReviewEntry? FindReview(RoReviewService.ReviewEntry entry) =>
+        _reviews.FirstOrDefault(r => string.Equals(r.Id, entry.Id, StringComparison.Ordinal));
+
+    private void HandleReviewVoteOptimistic(RoReviewService.ReviewEntry? entry, string vote)
     {
-        if (_closed || _placeId <= 0 || entry.Id.StartsWith("temp_", StringComparison.Ordinal) || !_reviews.Contains(entry))
+        if (entry == null || _closed || _placeId <= 0 || entry.Id.StartsWith("temp_", StringComparison.Ordinal) || !_reviews.Contains(entry))
             return;
 
         RoReviewService.MutationContext mutationContext = RoReviewService.CaptureMutationContext();
@@ -792,6 +911,7 @@ public partial class SessionReviewPanel : Window
             if (!ok)
             {
                 RollbackReviewVote(entry, baseline.Vote, baseline.Up, baseline.Down, version, sessionGeneration, placeId, placeGeneration);
+                ShowFailure();
                 return;
             }
             CompleteReviewMutation(entry.Id, version, placeId, placeGeneration);
@@ -830,7 +950,14 @@ public partial class SessionReviewPanel : Window
 
     private void OnSubmitReview(object sender, RoutedEventArgs e)
     {
-        HandleSubmitOptimistic();
+        StartSubmit();
+    }
+
+    private void StartSubmit()
+    {
+        if (_submitting || _closed || _placeId <= 0 || RoReviewService.NormalizeReviewContent(ReviewInput.Text).Length == 0)
+            return;
+        _ = RunWithSignInAsync(HandleSubmitOptimistic);
     }
 
     private void OnInputKeyDown(object sender, KeyEventArgs e)
@@ -838,7 +965,7 @@ public partial class SessionReviewPanel : Window
         if (e.Key == Key.Enter && (Keyboard.Modifiers & ModifierKeys.Shift) == 0)
         {
             e.Handled = true;
-            HandleSubmitOptimistic();
+            StartSubmit();
         }
     }
 
@@ -846,9 +973,14 @@ public partial class SessionReviewPanel : Window
     {
         if (_submitting || _closed || _placeId <= 0)
             return;
-        string content = ReviewInput.Text?.Trim() ?? string.Empty;
+        string content = RoReviewService.NormalizeReviewContent(ReviewInput.Text);
         if (content.Length == 0)
             return;
+        if (!RoReviewService.IsValidReviewContent(content))
+        {
+            ShowMessage(Strings.Ui_Session_RoReviewFailed);
+            return;
+        }
 
         RoReviewService.MutationContext mutationContext = RoReviewService.CaptureMutationContext();
         _submitting = true;
@@ -881,7 +1013,7 @@ public partial class SessionReviewPanel : Window
         _reviews.Insert(0, entry);
         _reviewCount++;
         UpdateRatingDisplay();
-        EmptyPanel.Visibility = Visibility.Collapsed;
+        UpdateEmptyState();
         _ = RunSubmitAsync(entry, content, mutationContext, submitGeneration, placeId, placeGeneration);
     }
 
@@ -908,6 +1040,7 @@ public partial class SessionReviewPanel : Window
             if (!await RoReviewService.SubmitReviewAsync(placeId, content, mutationContext, _ct).ConfigureAwait(false))
             {
                 RollbackSubmit(entry, content, submitGeneration, placeId, placeGeneration);
+                ShowFailure();
                 return;
             }
             submitted = true;
@@ -918,7 +1051,7 @@ public partial class SessionReviewPanel : Window
                 _reviews.Remove(entry);
                 _pendingSubmitEntry = null;
                 _pendingSubmitContent = string.Empty;
-                EmptyPanel.Visibility = _reviews.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+                UpdateEmptyState();
             });
 
             RoReviewService.ReviewData? refreshed = await RoReviewService.FetchReviewsAsync(placeId, _ct).ConfigureAwait(false);
@@ -980,7 +1113,7 @@ public partial class SessionReviewPanel : Window
             _pendingSubmitEntry = null;
             _pendingSubmitContent = string.Empty;
             UpdateRatingDisplay();
-            EmptyPanel.Visibility = _reviews.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            UpdateEmptyState();
         });
     }
 

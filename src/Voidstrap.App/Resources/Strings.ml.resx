@@ -10690,4 +10690,13 @@ RiShade ഓണാക്കണോ?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Roblox-ന്റെ AI ഗെയിം നിർമ്മാണ ഉപകരണമായ Build ഉപയോഗിച്ചാണ് ഈ ഗെയിം നിർമ്മിച്ചതെന്ന് തോന്നുന്നു. ഇത് ഒരു അനുമാനം മാത്രമാണ്, സ്ഥിരീകരണമല്ല.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview-ൽ എന്തോ പിശക് സംഭവിച്ചു, അൽപ്പസമയത്തിനകം വീണ്ടും ശ്രമിക്കുക</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview ഉപയോഗിക്കാൻ Voidstrap-ൽ നിങ്ങളുടെ Roblox അക്കൗണ്ടിലേക്ക് സൈൻ ഇൻ ചെയ്യുക</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>നിങ്ങളുടെ റിവ്യൂ ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാവില്ല.</value>
+  </data>
 </root>

@@ -10684,4 +10684,13 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>המשחק הזה כנראה נוצר עם Build, כלי יצירת המשחקים בבינה מלאכותית של Roblox. זו הערכה מבוססת, לא אישור.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>משהו השתבש ב RoReview, נסה שוב בעוד רגע</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>התחבר לחשבון Roblox שלך ב Voidstrap כדי להשתמש ב RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>למחוק את הביקורת שלך? אי אפשר לבטל את הפעולה.</value>
+  </data>
 </root>

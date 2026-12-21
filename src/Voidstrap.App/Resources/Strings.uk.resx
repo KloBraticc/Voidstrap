@@ -10995,4 +10995,13 @@ Voidstrap блокує програми, інші папки та Ваш вхі�
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Цю гру, імовірно, зроблено в Build, конструкторі ігор із ШІ від Roblox. Це обґрунтоване припущення, а не підтвердження.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>У RoReview щось пішло не так, спробуйте ще раз трохи згодом</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Увійдіть у свій обліковий запис Roblox у Voidstrap, щоб користуватися RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Видалити Ваш відгук? Цю дію не можна скасувати.</value>
+  </data>
 </root>

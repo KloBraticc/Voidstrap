@@ -10995,4 +10995,13 @@
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>على الأرجح صُنعت هذه اللعبة باستخدام Build، أداة إنشاء الألعاب بالذكاء الاصطناعي من Roblox. هذا تخمين مدروس وليس تأكيدًا.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>حدث خطأ في RoReview، حاول مرة أخرى بعد قليل</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>سجّل الدخول إلى حساب Roblox في Voidstrap لاستخدام RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>هل تريد حذف مراجعتك؟ لا يمكن التراجع عن ذلك.</value>
+  </data>
 </root>

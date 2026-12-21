@@ -10692,4 +10692,13 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Энэ тоглоомыг Roblox-ийн ХОЮ тоглоом бүтээгч Build ашиглан хийсэн байх магадлалтай. Энэ нь баталгаа биш, үндэслэлтэй таамаг юм.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview дээр алдаа гарлаа, хэсэг хугацааны дараа дахин оролдоно уу</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview ашиглахын тулд Voidstrap дотор Roblox бүртгэлдээ нэвтэрнэ үү</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Сэтгэгдлээ устгах уу? Үүнийг буцаах боломжгүй.</value>
+  </data>
 </root>

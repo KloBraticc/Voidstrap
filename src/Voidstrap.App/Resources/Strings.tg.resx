@@ -10691,4 +10691,13 @@ RiShade фаъол карда шавад?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Ин бозӣ эҳтимол бо Build, созандаи бозиҳои ЗС-и Roblox, сохта шудааст. Ин тахмини асоснок аст, на тасдиқ.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Дар RoReview хатое рух дод, баъд аз лаҳзае боз кӯшиш кунед</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Барои истифодаи RoReview ба ҳисоби Roblox-и худ дар Voidstrap ворид шавед</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Шарҳи худро нест мекунед? Ин амалро бекор кардан мумкин нест.</value>
+  </data>
 </root>

@@ -10995,4 +10995,13 @@ Zapnout RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Tato hra byla nejspíš vytvořena v Build, AI tvůrci her od Robloxu. Jde o kvalifikovaný odhad, ne o potvrzení.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>V RoReview se něco pokazilo, zkuste to za chvíli znovu</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Chcete-li používat RoReview, přihlaste se ke svému účtu Roblox ve Voidstrapu</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Smazat vaši recenzi? Tuto akci nelze vrátit zpět.</value>
+  </data>
 </root>

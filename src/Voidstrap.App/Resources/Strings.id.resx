@@ -10996,4 +10996,13 @@ Aktifkan RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Game ini kemungkinan dibuat dengan Build, pembuat game AI dari Roblox. Ini adalah perkiraan berdasar, bukan konfirmasi.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Terjadi masalah dengan RoReview, coba lagi sebentar lagi</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Masuk ke akun Roblox Anda di Voidstrap untuk menggunakan RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Hapus ulasan Anda? Tindakan ini tidak dapat dibatalkan.</value>
+  </data>
 </root>

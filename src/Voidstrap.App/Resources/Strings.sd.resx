@@ -10690,4 +10690,13 @@ RiShade فعال ڪجي؟</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>هيءَ راند شايد Roblox جي AI راند ٺاهيندڙ Build سان ٺاهي وئي آهي. هي هڪ سمجهدار اندازو آهي، تصديق ناهي.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview ۾ ڪجهه غلط ٿي ويو، ٿوري دير ۾ ٻيهر ڪوشش ڪريو</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview استعمال ڪرڻ لاءِ Voidstrap ۾ پنهنجي Roblox اڪائونٽ ۾ سائن ان ڪريو</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>پنهنجو جائزو ختم ڪريو؟ اهو واپس نه ٿو ٿي سگهي.</value>
+  </data>
 </root>

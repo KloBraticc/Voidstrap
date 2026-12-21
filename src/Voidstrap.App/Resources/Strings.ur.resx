@@ -10689,4 +10689,13 @@ RiShade فعال کریں؟</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>یہ گیم غالباً Roblox کے AI گیم بنانے والے ٹول Build سے بنایا گیا ہے۔ یہ ایک سوچا سمجھا اندازہ ہے، تصدیق نہیں۔</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview میں کچھ غلط ہو گیا، تھوڑی دیر میں دوبارہ کوشش کریں</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview استعمال کرنے کے لیے Voidstrap میں اپنے Roblox اکاؤنٹ میں سائن ان کریں</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>اپنا جائزہ حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔</value>
+  </data>
 </root>

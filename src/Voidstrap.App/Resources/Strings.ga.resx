@@ -10690,4 +10690,13 @@ Cumasaigh RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Is dócha go ndearnadh an cluiche seo le Build, cruthaitheoir cluichí IS Roblox. Buille faoi thuairim eolach é seo, ní dearbhú.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Tharla earráid le RoReview, bain triail eile as i gceann nóiméid</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Sínigh isteach i do chuntas Roblox in Voidstrap chun RoReview a úsáid</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>An bhfuil tú ag iarraidh do léirmheas a scriosadh? Ní féidir é seo a chealú.</value>
+  </data>
 </root>

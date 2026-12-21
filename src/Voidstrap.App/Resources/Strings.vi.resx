@@ -10995,4 +10995,13 @@ Bật RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Trò chơi này có thể được tạo bằng Build, công cụ tạo trò chơi bằng AI của Roblox. Đây là phỏng đoán có cơ sở, không phải xác nhận.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Đã xảy ra sự cố với RoReview, hãy thử lại sau giây lát</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Đăng nhập tài khoản Roblox của bạn trong Voidstrap để dùng RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Xóa bài đánh giá của bạn? Thao tác này không thể hoàn tác.</value>
+  </data>
 </root>

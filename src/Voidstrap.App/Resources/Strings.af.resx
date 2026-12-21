@@ -10689,4 +10689,13 @@ Aktiveer RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Hierdie speletjie is waarskynlik met Build, die Roblox KI-speletjieskepper, gemaak. Dit is 'n ingeligte raaiskoot, nie 'n bevestiging nie.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Iets het met RoReview verkeerd geloop, probeer weer oor 'n oomblik</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Meld in Voidstrap by jou Roblox rekening aan om RoReview te gebruik</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Skrap jou resensie? Dit kan nie ongedaan gemaak word nie.</value>
+  </data>
 </root>

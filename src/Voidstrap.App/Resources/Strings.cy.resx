@@ -10689,4 +10689,13 @@ Galluogi RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Mae'n debyg bod y gêm hon wedi'i gwneud gyda Build, crëwr gemau AI Roblox. Dyfaliad gwybodus yw hwn, nid cadarnhad.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Aeth rhywbeth o'i le gyda RoReview, rhowch gynnig arall arni mewn munud</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Mewngofnodwch i'ch cyfrif Roblox yn Voidstrap i ddefnyddio RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Dileu eich adolygiad? Does dim modd dadwneud hyn.</value>
+  </data>
 </root>

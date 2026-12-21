@@ -10689,4 +10689,13 @@ Ekzemplo:
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Ĉi tiu ludo verŝajne estis farita per Build, la AI-ludkreilo de Roblox. Tio estas prudenta diveno, ne konfirmo.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Io misfunkciis ĉe RoReview, reprovu post momento</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Ensalutu al via Roblox konto en Voidstrap por uzi RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Ĉu forigi vian recenzon? Tio ne estas malfarebla.</value>
+  </data>
 </root>

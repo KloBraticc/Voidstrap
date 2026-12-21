@@ -10685,4 +10685,13 @@ Washa RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Mchezo huu huenda umetengenezwa kwa Build, kiunda michezo cha AI cha Roblox. Hii ni kisio lenye msingi, si uthibitisho.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Hitilafu imetokea kwenye RoReview, jaribu tena baada ya muda mfupi</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Ingia kwenye akaunti yako ya Roblox katika Voidstrap ili kutumia RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Futa ukaguzi wako? Hili haliwezi kutenduliwa.</value>
+  </data>
 </root>

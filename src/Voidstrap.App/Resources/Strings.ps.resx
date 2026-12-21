@@ -10690,4 +10690,13 @@ RiShade فعال شي؟</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>دا لوبه احتمالاً د Build، د Roblox د AI لوبو جوړونکي، سره جوړه شوې ده. دا یو پوه اټکل دی، تایید نه دی.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>په RoReview کې یوه ستونزه رامنځته شوه، لږ وروسته بیا هڅه وکړئ</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>د RoReview کارولو لپاره په Voidstrap کې خپل Roblox حساب ته ننوځئ</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>خپله بیاکتنه ړنګوئ؟ دا بېرته نه شي راګرځېدای.</value>
+  </data>
 </root>

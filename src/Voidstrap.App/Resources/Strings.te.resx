@@ -10689,4 +10689,13 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>ఈ గేమ్ బహుశా Roblox AI గేమ్ సృష్టికర్త Build తో తయారైంది. ఇది ఆధారిత అంచనా మాత్రమే, నిర్ధారణ కాదు.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview లో ఏదో తప్పు జరిగింది, కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview ఉపయోగించడానికి Voidstrap లో మీ Roblox ఖాతాకు సైన్ ఇన్ చేయండి</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>మీ సమీక్షను తొలగించాలా? దీన్ని రద్దు చేయడం సాధ్యం కాదు.</value>
+  </data>
 </root>

@@ -10689,4 +10689,13 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>ဤဂိမ်းကို Roblox ၏ AI ဂိမ်းဖန်တီးကိရိယာ Build ဖြင့် ပြုလုပ်ထားဖွယ်ရှိသည်။ ဤသည်မှာ အတည်ပြုချက်မဟုတ်ဘဲ အခြေခံရှိသော ခန့်မှန်းချက်ဖြစ်သည်။</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview တွင် တစ်ခုခု မှားယွင်းသွားသည်၊ ခဏနေမှ ထပ်စမ်းကြည့်ပါ</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview ကို အသုံးပြုရန် Voidstrap တွင် သင့် Roblox အကောင့်သို့ ဝင်ရောက်ပါ</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>သင့်သုံးသပ်ချက်ကို ဖျက်မလား။ ဤလုပ်ဆောင်ချက်ကို ပြန်ပြင်၍ မရပါ။</value>
+  </data>
 </root>

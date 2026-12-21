@@ -10690,4 +10690,13 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>ហ្គេមនេះទំនងជាត្រូវបានបង្កើតដោយ Build ដែលជាកម្មវិធីបង្កើតហ្គេម AI របស់ Roblox។ នេះជាការស្មានដែលមានមូលដ្ឋាន មិនមែនជាការបញ្ជាក់ទេ។</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>មានបញ្ហាជាមួយ RoReview សូមព្យាយាមម្តងទៀតបន្តិចទៀត</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>ចូលគណនី Roblox របស់អ្នកក្នុង Voidstrap ដើម្បីប្រើ RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>លុបការវាយតម្លៃរបស់អ្នកឬ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។</value>
+  </data>
 </root>

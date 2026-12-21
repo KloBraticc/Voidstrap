@@ -11001,4 +11001,13 @@ Enable RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>This game was likely made with Build, the Roblox AI game creator. This is an educated guess, not a confirmation.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Something went wrong with RoReview, try again in a moment</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Sign in to your Roblox account in Voidstrap to use RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Delete your review? This cannot be undone.</value>
+  </data>
 </root>

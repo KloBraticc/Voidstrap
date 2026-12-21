@@ -10996,4 +10996,13 @@ Bekapcsolod a RiShade-et?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Ez a játék valószínűleg a Builddel, a Roblox MI alapú játékkészítőjével készült. Ez megalapozott becslés, nem megerősítés.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Hiba történt a RoReview használata közben, próbáld újra egy kicsit később</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>A RoReview használatához jelentkezz be a Roblox fiókodba a Voidstrapban</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Törlöd az értékelésedet? Ez nem vonható vissza.</value>
+  </data>
 </root>

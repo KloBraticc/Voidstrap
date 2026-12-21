@@ -10692,4 +10692,13 @@ RiShade қосылсын ба?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Бұл ойын Roblox ЖИ ойын жасаушысы Build арқылы жасалған болуы мүмкін. Бұл растау емес, негізделген болжам.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview жұмысында ақау болды, біраздан кейін қайталап көріңіз</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview қолдану үшін Voidstrap ішінде Roblox тіркелгіңізге кіріңіз</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Пікіріңізді жою керек пе? Бұл әрекетті болдырмау мүмкін емес.</value>
+  </data>
 </root>

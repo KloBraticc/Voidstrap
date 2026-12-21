@@ -10691,4 +10691,13 @@ RiShade yoqilsinmi?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Bu oʻyin ehtimol Roblox SI oʻyin yaratuvchisi Build bilan yaratilgan. Bu tasdiq emas, asosli taxmin.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview bilan muammo yuz berdi, birozdan keyin qayta urinib ko‘ring</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview’dan foydalanish uchun Voidstrap’da Roblox hisobingizga kiring</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Sharhingiz o‘chirilsinmi? Buni ortga qaytarib bo‘lmaydi.</value>
+  </data>
 </root>

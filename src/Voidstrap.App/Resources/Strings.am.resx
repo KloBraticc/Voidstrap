@@ -10689,4 +10689,13 @@ RiShade ይንቃ?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>ይህ ጨዋታ ምናልባት በBuild፣ የRoblox የAI ጨዋታ ፈጣሪ ተሰርቷል። ይህ በመረጃ ላይ የተመሰረተ ግምት ነው እንጂ ማረጋገጫ አይደለም።</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>በRoReview ላይ ችግር ተፈጥሯል፣ ከትንሽ ቆይታ በኋላ እንደገና ይሞክሩ</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReviewን ለመጠቀም በVoidstrap ውስጥ ወደ Roblox መለያዎ ይግቡ</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>ግምገማዎን ይሰርዙ? ይህ ሊቀለበስ አይችልም።</value>
+  </data>
 </root>

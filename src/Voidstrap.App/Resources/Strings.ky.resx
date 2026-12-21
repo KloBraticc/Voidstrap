@@ -10692,4 +10692,13 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Бул оюн Roblox ЖИ оюн жаратуучусу Build менен жасалган болушу мүмкүн. Бул тастыктоо эмес, негиздүү божомол.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview иштөөсүндө ката кетти, бир аздан кийин кайра аракет кылыңыз</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview колдонуу үчүн Voidstrap ичинде Roblox аккаунтуңузга кириңиз</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Пикириңизди өчүрөсүзбү? Бул аракетти артка кайтаруу мүмкүн эмес.</value>
+  </data>
 </root>

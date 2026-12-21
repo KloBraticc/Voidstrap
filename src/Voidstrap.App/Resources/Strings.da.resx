@@ -10689,4 +10689,13 @@ Aktivér RiShade?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Dette spil er sandsynligvis lavet med Build, Roblox' AI-værktøj til at skabe spil. Det er et kvalificeret gæt, ikke en bekræftelse.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Noget gik galt med RoReview, prøv igen om et øjeblik</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Log ind på din Roblox konto i Voidstrap for at bruge RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Vil du slette din anmeldelse? Det kan ikke fortrydes.</value>
+  </data>
 </root>

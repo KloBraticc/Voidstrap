@@ -10996,4 +10996,13 @@ RiShade inschakelen?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Deze game is waarschijnlijk gemaakt met Build, de AI-gamemaker van Roblox. Dit is een onderbouwde gok, geen bevestiging.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Er ging iets mis met RoReview, probeer het zo opnieuw</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Log in op je Roblox-account in Voidstrap om RoReview te gebruiken</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Je review verwijderen? Dit kan niet ongedaan worden gemaakt.</value>
+  </data>
 </root>

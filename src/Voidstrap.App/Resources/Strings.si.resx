@@ -10690,4 +10690,13 @@ RiShade සබල කරන්නද?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>මෙම ක්‍රීඩාව බොහෝ විට Roblox හි AI ක්‍රීඩා නිර්මාණකරු වන Build මගින් සාදා ඇත. මෙය තහවුරු කිරීමක් නොව සාධාරණ අනුමානයකි.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>RoReview හි යමක් වැරදී ඇත, මොහොතකින් නැවත උත්සාහ කරන්න</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>RoReview භාවිත කිරීමට Voidstrap හි ඔබගේ Roblox ගිණුමට පුරනය වන්න</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>ඔබගේ සමාලෝචනය මකන්නද? මෙය අහෝසි කළ නොහැක.</value>
+  </data>
 </root>

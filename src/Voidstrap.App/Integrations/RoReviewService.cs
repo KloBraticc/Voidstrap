@@ -1,25 +1,33 @@
-﻿using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
+using System.Collections.Specialized;
 using System.Security.Cryptography;
-using System.Text;
-using System.Text.Json;
-using System.Threading;
-using System.Threading.Tasks;
-using Voidstrap.Resources;
+using System.Web;
 
 namespace Voidstrap.Integrations;
 
+public enum RoReviewSignIn
+{
+    SignedIn,
+    NoAccount,
+    Failed,
+}
+
 public static class RoReviewService
 {
-    private const string ApiBase = "https://hermivore.cat";
+    private const string ApiHost = "hermivore.cat";
+    private const string ApiBase = "https://" + ApiHost;
+    private const string RobloxAuthorizeUrl = "https://apis.roblox.com/oauth/v1/authorizations";
     private const int MaxResponseBytes = 512 * 1024;
+    private const int MaxAvatarCacheEntries = 4000;
+    private const int AuthOutageCooldownMs = 60000;
+    private const int AuthFailureCooldownMs = 10000;
 
-    private static readonly HttpClient Client = Voidstrap.Utility.VpnHttpClient.Create(
+    private static readonly TimeSpan AuthTimeout = TimeSpan.FromMinutes(4);
+    private static readonly TimeSpan HeadlessApprovalWindow = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan BrowserApprovalWindow = TimeSpan.FromMinutes(3);
+    private static readonly TimeSpan FetchTimeout = TimeSpan.FromSeconds(15);
+
+    private static readonly HttpClient Client = VpnHttpClient.Create(
         TimeSpan.FromSeconds(12),
         handler =>
         {
@@ -28,7 +36,7 @@ public static class RoReviewService
         }
     );
 
-    private static readonly HttpClient RobloxClient = Voidstrap.Utility.VpnHttpClient.Create(
+    private static readonly HttpClient RobloxClient = VpnHttpClient.Create(
         TimeSpan.FromSeconds(12),
         handler =>
         {
@@ -38,15 +46,53 @@ public static class RoReviewService
     );
 
     private static readonly ConcurrentDictionary<long, string> _avatarCache = new();
-    private static readonly ConcurrentDictionary<long, long> _fetchRequestGeneration = new();
+    private static readonly ConcurrentDictionary<long, Task<ReviewData?>> _inFlightFetches = new();
+    private static readonly object _sessionStoreGate = new();
     private static long _cooldownUntilTicks;
+    private static long _backgroundCooldownUntilTicks;
     private static int _rateLimitStrikes;
+
+    private static string? _sessionToken;
+    private static long _sessionUserId;
+    private static string? _sessionUsername;
+    private static long _sessionGeneration;
+    private static long _identityGeneration;
+    private static long _restoreAttemptedIdentity = -1;
+    private static DateTimeOffset _sessionValidatedAt;
+    private static readonly object _authLockObj = new();
+    private static Task<bool>? _currentAuthTask;
+    private static CancellationTokenSource? _currentAuthCancellation;
+    private static MutationContext? _currentAuthContext;
+    private static long _authUnavailableUntil;
+
+    private sealed record SessionSnapshot(string Token, long UserId, string? Username, long Generation);
+
+    private sealed record OAuthChallenge(string SessionId, Uri AuthUrl);
+
+    private sealed class StoredSession
+    {
+        public string Token { get; set; } = string.Empty;
+        public string? Username { get; set; }
+    }
+
+    public sealed class MutationContext
+    {
+        internal readonly long _identityGeneration;
+        internal readonly long _userId;
+
+        internal MutationContext(long identityGeneration, long userId)
+        {
+            _identityGeneration = identityGeneration;
+            _userId = userId;
+        }
+    }
 
     public static TimeSpan CooldownRemaining
     {
         get
         {
-            long remaining = Interlocked.Read(ref _cooldownUntilTicks) - DateTime.UtcNow.Ticks;
+            long until = Math.Max(Interlocked.Read(ref _cooldownUntilTicks), Interlocked.Read(ref _backgroundCooldownUntilTicks));
+            long remaining = until - DateTime.UtcNow.Ticks;
             return remaining > 0 ? TimeSpan.FromTicks(remaining) : TimeSpan.Zero;
         }
     }
@@ -58,9 +104,12 @@ public static class RoReviewService
             await Task.Delay(remaining, ct).ConfigureAwait(false);
     }
 
-    private static bool NoteRateLimit(HttpResponseMessage response)
+    private static bool InCooldown(ref long untilTicks) => DateTime.UtcNow.Ticks < Interlocked.Read(ref untilTicks);
+
+    private static bool NoteRateLimit(HttpResponseMessage response, ref long untilTicks)
     {
         const string LOG_IDENT = "RoReviewService::NoteRateLimit";
+
         if (response.StatusCode != HttpStatusCode.TooManyRequests && response.StatusCode != HttpStatusCode.ServiceUnavailable)
         {
             Interlocked.Exchange(ref _rateLimitStrikes, 0);
@@ -74,40 +123,11 @@ public static class RoReviewService
         if (wait > TimeSpan.FromSeconds(120))
             wait = TimeSpan.FromSeconds(120);
         long until = DateTime.UtcNow.Add(wait).Ticks;
-        long current = Interlocked.Read(ref _cooldownUntilTicks);
+        long current = Interlocked.Read(ref untilTicks);
         if (until > current)
-            Interlocked.Exchange(ref _cooldownUntilTicks, until);
+            Interlocked.Exchange(ref untilTicks, until);
         App.Logger.WriteLine(LOG_IDENT, "Rate limited, cooling down for " + (int)wait.TotalSeconds + " seconds");
         return true;
-    }
-
-
-    private static string? _sessionToken;
-    private static long _sessionUserId;
-    private static string? _sessionUsername;
-    private static string _robloxCsrf = string.Empty;
-    private static long _sessionGeneration;
-    private static long _identityGeneration;
-    private static DateTimeOffset _sessionValidatedAt;
-    private static readonly object _authLockObj = new();
-    private static Task<bool>? _currentAuthTask;
-    private static CancellationTokenSource? _currentAuthCancellation;
-    private static MutationContext? _currentAuthContext;
-
-    private sealed record SessionSnapshot(string Token, long UserId, string? Username, long Generation);
-
-    public sealed class MutationContext
-    {
-        internal readonly byte[]? _cookieFingerprint;
-        internal readonly long _identityGeneration;
-        internal readonly long _userId;
-
-        internal MutationContext(byte[]? cookieFingerprint, long identityGeneration, long userId)
-        {
-            _cookieFingerprint = cookieFingerprint;
-            _identityGeneration = identityGeneration;
-            _userId = userId;
-        }
     }
 
     public static bool IsAuthenticated
@@ -116,6 +136,15 @@ public static class RoReviewService
         {
             lock (_authLockObj)
                 return !string.IsNullOrEmpty(_sessionToken);
+        }
+    }
+
+    public static bool IsAuthenticating
+    {
+        get
+        {
+            lock (_authLockObj)
+                return _currentAuthTask is { IsCompleted: false };
         }
     }
 
@@ -145,7 +174,9 @@ public static class RoReviewService
                 return _sessionGeneration;
         }
     }
+
     public static event Action? AuthenticationChanged;
+    public static event Action? AuthStateChanged;
     public static event Action<long, ReviewData>? ReviewsUpdated;
 
     public sealed class ReviewData
@@ -290,6 +321,26 @@ public static class RoReviewService
         public Wpf.Ui.Common.ControlAppearance DownAppearance =>
             IsDownVoted ? Wpf.Ui.Common.ControlAppearance.Secondary : Wpf.Ui.Common.ControlAppearance.Transparent;
 
+        public ReviewEntry Clone()
+        {
+            ReviewEntry copy = new()
+            {
+                Id = Id,
+                AuthorId = AuthorId,
+                AuthorName = AuthorName,
+                AvatarUrl = AvatarUrl,
+                Content = Content,
+                CreatedAt = CreatedAt,
+                UnixTime = UnixTime,
+                UpCount = UpCount,
+                DownCount = DownCount,
+                UserVote = UserVote,
+                CanDelete = CanDelete,
+            };
+            copy.RefreshRating();
+            return copy;
+        }
+
         public void RefreshRating()
         {
             int total = UpCount + DownCount;
@@ -321,6 +372,13 @@ public static class RoReviewService
         return _avatarCache.TryGetValue(userId, out string? u) ? u : string.Empty;
     }
 
+    private static void CacheAvatar(long userId, string url)
+    {
+        if (_avatarCache.Count >= MaxAvatarCacheEntries)
+            _avatarCache.Clear();
+        _avatarCache[userId] = url;
+    }
+
     private static SessionSnapshot? CaptureSession()
     {
         lock (_authLockObj)
@@ -343,37 +401,15 @@ public static class RoReviewService
 
     public static MutationContext CaptureMutationContext()
     {
-        byte[]? cookieFingerprint = null;
-        try
-        {
-            cookieFingerprint = CreateCookieFingerprint(RobloxCookie.Get());
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine("RoReviewService", "Could not capture Roblox account identity: " + ex.Message);
-        }
-
         lock (_authLockObj)
         {
             long userId = string.IsNullOrEmpty(_sessionToken) ? 0 : _sessionUserId;
-            return new MutationContext(cookieFingerprint, _identityGeneration, userId);
+            return new MutationContext(_identityGeneration, userId);
         }
     }
 
-    private static byte[]? CreateCookieFingerprint(string? cookie) =>
-        string.IsNullOrEmpty(cookie) ? null : SHA256.HashData(Encoding.UTF8.GetBytes(cookie));
-
     private static bool IsMutationContextCurrent(MutationContext context, SessionSnapshot? session = null)
     {
-        byte[]? capturedFingerprint = context._cookieFingerprint;
-        if (capturedFingerprint == null)
-            return false;
-
-        string? cookie = RobloxCookie.Get();
-        byte[]? fingerprint = CreateCookieFingerprint(cookie);
-        if (fingerprint == null || !CryptographicOperations.FixedTimeEquals(capturedFingerprint, fingerprint))
-            return false;
-
         lock (_authLockObj)
         {
             if (_identityGeneration != context._identityGeneration)
@@ -393,19 +429,9 @@ public static class RoReviewService
         }
     }
 
-    private static bool IsSameMutationIdentity(MutationContext left, MutationContext right)
-    {
-        byte[]? leftFingerprint = left._cookieFingerprint;
-        byte[]? rightFingerprint = right._cookieFingerprint;
-        if (
-            left._identityGeneration != right._identityGeneration
-            || leftFingerprint == null
-            || rightFingerprint == null
-            || (left._userId > 0 && right._userId > 0 && left._userId != right._userId)
-        )
-            return false;
-        return CryptographicOperations.FixedTimeEquals(leftFingerprint, rightFingerprint);
-    }
+    private static bool IsSameMutationIdentity(MutationContext left, MutationContext right) =>
+        left._identityGeneration == right._identityGeneration
+        && (left._userId <= 0 || right._userId <= 0 || left._userId == right._userId);
 
     private static bool IsSessionGenerationCurrent(long generation)
     {
@@ -413,20 +439,11 @@ public static class RoReviewService
             return _sessionGeneration == generation;
     }
 
-    private static long CurrentSessionGeneration
-    {
-        get
-        {
-            lock (_authLockObj)
-                return _sessionGeneration;
-        }
-    }
-
     private static async Task<SessionSnapshot?> ValidateSessionAsync(CancellationToken ct, bool force = false)
     {
         SessionSnapshot? snapshot = CaptureSession();
         if (snapshot == null)
-            return null;
+            return await TryRestoreSessionAsync(false, ct).ConfigureAwait(false);
 
         lock (_authLockObj)
         {
@@ -436,7 +453,7 @@ public static class RoReviewService
                 return snapshot;
         }
 
-        string? cookie = RobloxCookie.Get();
+        string? cookie = await Task.Run(() => RobloxCookie.Get(), ct).ConfigureAwait(false);
         if (string.IsNullOrEmpty(cookie))
         {
             ClearSessionIfCurrent(snapshot);
@@ -449,7 +466,7 @@ public static class RoReviewService
         if (account.UserId != snapshot.UserId)
         {
             ClearSessionIfCurrent(snapshot);
-            return null;
+            return await TryRestoreSessionAsync(false, ct).ConfigureAwait(false);
         }
 
         lock (_authLockObj)
@@ -461,7 +478,75 @@ public static class RoReviewService
         }
     }
 
-    private static bool ClearSessionIfCurrent(SessionSnapshot session, bool cancelPendingAuthentication = true)
+    private static async Task<SessionSnapshot?> TryRestoreSessionAsync(bool force, CancellationToken ct)
+    {
+        const string LOG_IDENT = "RoReviewService::TryRestoreSessionAsync";
+
+        long identity;
+        long generation;
+        lock (_authLockObj)
+        {
+            if (!string.IsNullOrEmpty(_sessionToken))
+                return new SessionSnapshot(_sessionToken, _sessionUserId, _sessionUsername, _sessionGeneration);
+            if (!force && _restoreAttemptedIdentity == _identityGeneration)
+                return null;
+            _restoreAttemptedIdentity = _identityGeneration;
+            identity = _identityGeneration;
+            generation = _sessionGeneration;
+        }
+
+        bool finished = false;
+        try
+        {
+            string? cookie = await Task.Run(() => RobloxCookie.Get(), ct).ConfigureAwait(false);
+            if (string.IsNullOrEmpty(cookie))
+            {
+                finished = true;
+                return null;
+            }
+            RobloxAccount? account = await RobloxCookie.GetAccountAsync(cookie, ct).ConfigureAwait(false);
+            if (account == null || account.UserId <= 0)
+                return null;
+            finished = true;
+            StoredSession? stored = LoadStoredSession(account.UserId);
+            if (stored == null)
+                return null;
+
+            SessionSnapshot snapshot;
+            lock (_authLockObj)
+            {
+                if (_identityGeneration != identity || _sessionGeneration != generation || !string.IsNullOrEmpty(_sessionToken))
+                    return null;
+                _sessionToken = stored.Token;
+                _sessionUserId = account.UserId;
+                _sessionUsername = string.IsNullOrWhiteSpace(stored.Username) ? account.Username : stored.Username;
+                _sessionValidatedAt = DateTimeOffset.UtcNow;
+                _sessionGeneration++;
+                snapshot = new SessionSnapshot(_sessionToken, _sessionUserId, _sessionUsername, _sessionGeneration);
+            }
+            App.Logger.WriteLine(LOG_IDENT, "Restored the saved RoReview sign in");
+            AuthenticationChanged?.Invoke();
+            return snapshot;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Could not restore the saved sign in: " + ex.Message);
+            return null;
+        }
+        finally
+        {
+            if (!finished)
+            {
+                lock (_authLockObj)
+                {
+                    if (_restoreAttemptedIdentity == identity)
+                        _restoreAttemptedIdentity = -1;
+                }
+            }
+        }
+    }
+
+    private static bool ClearSessionIfCurrent(SessionSnapshot session, bool cancelPendingAuthentication = true, bool forget = false)
     {
         CancellationTokenSource? cancellation = null;
         lock (_authLockObj)
@@ -474,7 +559,6 @@ public static class RoReviewService
             _sessionToken = null;
             _sessionUserId = 0;
             _sessionUsername = null;
-            _robloxCsrf = string.Empty;
             _sessionValidatedAt = default;
 
             if (cancelPendingAuthentication)
@@ -486,8 +570,12 @@ public static class RoReviewService
             }
         }
 
+        if (forget)
+            ForgetStoredSession(session.UserId);
         CancelAuthentication(cancellation);
         AuthenticationChanged?.Invoke();
+        if (cancellation != null)
+            AuthStateChanged?.Invoke();
         return true;
     }
 
@@ -510,16 +598,111 @@ public static class RoReviewService
             _sessionToken = null;
             _sessionUserId = 0;
             _sessionUsername = null;
-            _robloxCsrf = string.Empty;
             _sessionValidatedAt = default;
+            _restoreAttemptedIdentity = -1;
             cancellation = _currentAuthCancellation;
             _currentAuthCancellation = null;
             _currentAuthTask = null;
             _currentAuthContext = null;
         }
 
+        Interlocked.Exchange(ref _authUnavailableUntil, 0);
         CancelAuthentication(cancellation);
         AuthenticationChanged?.Invoke();
+        AuthStateChanged?.Invoke();
+    }
+
+    private static string SessionStorePath => Path.Combine(Paths.Config, "RoReviewSessions.dat");
+
+    private static Dictionary<long, StoredSession> ReadSessionStoreLocked()
+    {
+        const string LOG_IDENT = "RoReviewService::ReadSessionStoreLocked";
+
+        try
+        {
+            if (!File.Exists(SessionStorePath))
+                return new();
+            byte[] bytes = File.ReadAllBytes(SessionStorePath);
+            if (OperatingSystem.IsWindows())
+                bytes = ProtectedData.Unprotect(bytes, null, DataProtectionScope.CurrentUser);
+            return JsonSerializer.Deserialize<Dictionary<long, StoredSession>>(bytes) ?? new();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException or JsonException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Could not read the saved sign in: " + ex.GetType().Name);
+            return new();
+        }
+    }
+
+    private static void WriteSessionStoreLocked(Dictionary<long, StoredSession> store)
+    {
+        const string LOG_IDENT = "RoReviewService::WriteSessionStoreLocked";
+
+        try
+        {
+            if (store.Count == 0)
+            {
+                if (File.Exists(SessionStorePath))
+                    File.Delete(SessionStorePath);
+                return;
+            }
+            Directory.CreateDirectory(Paths.Config);
+            byte[] plain = JsonSerializer.SerializeToUtf8Bytes(store);
+            if (OperatingSystem.IsWindows())
+            {
+                File.WriteAllBytes(SessionStorePath, ProtectedData.Protect(plain, null, DataProtectionScope.CurrentUser));
+                return;
+            }
+            using (
+                FileStream stream = new(
+                    SessionStorePath,
+                    new FileStreamOptions
+                    {
+                        Mode = FileMode.Create,
+                        Access = FileAccess.Write,
+                        UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite,
+                    }
+                )
+            )
+            {
+                stream.Write(plain);
+            }
+            File.SetUnixFileMode(SessionStorePath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException or PlatformNotSupportedException)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Could not save the sign in: " + ex.GetType().Name);
+        }
+    }
+
+    private static StoredSession? LoadStoredSession(long userId)
+    {
+        lock (_sessionStoreGate)
+        {
+            return ReadSessionStoreLocked().TryGetValue(userId, out StoredSession? stored) && !string.IsNullOrWhiteSpace(stored.Token)
+                ? stored
+                : null;
+        }
+    }
+
+    private static void SaveStoredSession(long userId, string token, string? username)
+    {
+        lock (_sessionStoreGate)
+        {
+            Dictionary<long, StoredSession> store = ReadSessionStoreLocked();
+            store[userId] = new StoredSession { Token = token, Username = username };
+            WriteSessionStoreLocked(store);
+        }
+    }
+
+    private static void ForgetStoredSession(long userId)
+    {
+        lock (_sessionStoreGate)
+        {
+            Dictionary<long, StoredSession> store = ReadSessionStoreLocked();
+            if (store.Remove(userId))
+                WriteSessionStoreLocked(store);
+        }
     }
 
     private static string FormatTimestamp(long seconds)
@@ -540,7 +723,7 @@ public static class RoReviewService
                 return string.Format(Locale.CurrentCulture, Strings.Ui_Session_HoursAgo, (int)diff.TotalHours);
             return dt.ToLocalTime().ToString("d", Locale.CurrentCulture);
         }
-        catch
+        catch (ArgumentOutOfRangeException)
         {
             return string.Empty;
         }
@@ -564,19 +747,17 @@ public static class RoReviewService
 
     private static async Task PopulateAvatarsAsync(List<ReviewEntry> reviews, CancellationToken ct)
     {
+        const string LOG_IDENT = "RoReviewService::PopulateAvatarsAsync";
+
         List<long> missing = new();
         foreach (ReviewEntry r in reviews)
         {
             if (r.AuthorId <= 0)
                 continue;
             if (_avatarCache.TryGetValue(r.AuthorId, out string? cached) && cached.Length > 0)
-            {
                 r.AvatarUrl = cached;
-            }
             else
-            {
                 missing.Add(r.AuthorId);
-            }
         }
         List<long> idsToFetch = missing.Distinct().Take(100).ToList();
         if (idsToFetch.Count == 0)
@@ -594,21 +775,20 @@ public static class RoReviewService
                 .ConfigureAwait(false);
             if (!res.IsSuccessStatusCode)
                 return;
-            string json = await Voidstrap.Utility.Http.ReadStringBoundedAsync(res.Content, MaxResponseBytes, ct).ConfigureAwait(false);
+            string json = await Utility.Http.ReadStringBoundedAsync(res.Content, MaxResponseBytes, ct).ConfigureAwait(false);
             using JsonDocument doc = JsonDocument.Parse(json);
             if (doc.RootElement.TryGetProperty("data", out JsonElement dataArr) && dataArr.ValueKind == JsonValueKind.Array)
             {
                 foreach (JsonElement item in dataArr.EnumerateArray())
                 {
-                    if (item.TryGetProperty("targetId", out JsonElement tid) && item.TryGetProperty("imageUrl", out JsonElement img))
-                    {
-                        if (tid.TryGetInt64(out long id) && img.ValueKind == JsonValueKind.String)
-                        {
-                            string u = img.GetString() ?? string.Empty;
-                            if (u.Length > 0)
-                                _avatarCache[id] = u;
-                        }
-                    }
+                    if (
+                        item.TryGetProperty("targetId", out JsonElement tid)
+                        && item.TryGetProperty("imageUrl", out JsonElement img)
+                        && tid.TryGetInt64(out long id)
+                        && img.ValueKind == JsonValueKind.String
+                        && img.GetString() is { Length: > 0 } u
+                    )
+                        CacheAvatar(id, u);
                 }
                 foreach (ReviewEntry r in reviews)
                 {
@@ -617,317 +797,328 @@ public static class RoReviewService
                 }
             }
         }
-        catch { }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Avatar lookup failed: " + ex.Message);
+        }
     }
 
     public static async Task<ReviewData?> FetchReviewsAsync(long placeId, CancellationToken ct)
     {
         if (placeId <= 0)
             return null;
-
-        long fetchGeneration = _fetchRequestGeneration.AddOrUpdate(placeId, 1, (_, current) => current + 1);
         try
         {
-            await WaitForCooldownAsync(ct).ConfigureAwait(false);
-            using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            timeout.CancelAfter(TimeSpan.FromSeconds(8));
-            SessionSnapshot? session = await ValidateSessionAsync(timeout.Token).ConfigureAwait(false);
-            long sessionGeneration = session?.Generation ?? CurrentSessionGeneration;
-            string url = ApiBase + "/api/roblox/reviews/" + placeId.ToString(CultureInfo.InvariantCulture) + "?game=true";
-            using HttpRequestMessage req = new(HttpMethod.Get, url);
-            req.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
-            if (session != null)
-                req.Headers.TryAddWithoutValidation("Authorization", "Bearer " + session.Token);
-
-            using HttpResponseMessage res = await Client
-                .SendAsync(req, HttpCompletionOption.ResponseHeadersRead, timeout.Token)
-                .ConfigureAwait(false);
-            string json;
-            if (
-                !res.IsSuccessStatusCode
-                && session != null
-                && (res.StatusCode == HttpStatusCode.Unauthorized || res.StatusCode == HttpStatusCode.Forbidden)
-            )
-            {
-                ClearSessionIfCurrent(session);
-                session = null;
-                sessionGeneration = CurrentSessionGeneration;
-                using HttpRequestMessage publicReq = new(HttpMethod.Get, url);
-                publicReq.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
-                using HttpResponseMessage publicRes = await Client
-                    .SendAsync(publicReq, HttpCompletionOption.ResponseHeadersRead, timeout.Token)
-                    .ConfigureAwait(false);
-                if (!publicRes.IsSuccessStatusCode)
-                {
-                    if (NoteRateLimit(publicRes))
-                        return null;
-                    App.Logger.WriteLine(
-                        "RoReviewService",
-                        "Review fetch returned "
-                            + (int)publicRes.StatusCode
-                            + " for place "
-                            + placeId.ToString(CultureInfo.InvariantCulture)
-                    );
-                    return null;
-                }
-                json = await Voidstrap
-                    .Utility.Http.ReadStringBoundedAsync(publicRes.Content, MaxResponseBytes, timeout.Token)
-                    .ConfigureAwait(false);
-            }
-            else if (!res.IsSuccessStatusCode)
-            {
-                if (NoteRateLimit(res))
-                    return null;
-                App.Logger.WriteLine(
-                    "RoReviewService",
-                    "Review fetch returned " + (int)res.StatusCode + " for place " + placeId.ToString(CultureInfo.InvariantCulture)
-                );
-                return null;
-            }
-            else
-            {
-                json = await Voidstrap
-                    .Utility.Http.ReadStringBoundedAsync(res.Content, MaxResponseBytes, timeout.Token)
-                    .ConfigureAwait(false);
-            }
-
-            using JsonDocument doc = JsonDocument.Parse(json);
-            JsonElement root = doc.RootElement;
-            long sessionUserId = session?.UserId ?? 0;
-            string? sessionUsername = session?.Username;
-            int upCount = 0;
-            int downCount = 0;
-            List<long> upVoters = new();
-            List<long> downVoters = new();
-            if (root.TryGetProperty("profile_score", out JsonElement scoreEl) && scoreEl.ValueKind == JsonValueKind.Object)
-            {
-                if (scoreEl.TryGetProperty("up", out JsonElement upNum) && upNum.TryGetInt32(out int u))
-                    upCount = u;
-                if (scoreEl.TryGetProperty("down", out JsonElement downNum) && downNum.TryGetInt32(out int d))
-                    downCount = d;
-            }
-            if (root.TryGetProperty("profile_rating", out JsonElement rating) && rating.ValueKind == JsonValueKind.Object)
-            {
-                if (rating.TryGetProperty("up", out JsonElement up) && up.ValueKind == JsonValueKind.Array)
-                {
-                    if (upCount == 0)
-                        upCount = up.GetArrayLength();
-                    foreach (JsonElement v in up.EnumerateArray())
-                    {
-                        if (v.TryGetInt64(out long id))
-                            upVoters.Add(id);
-                    }
-                }
-                if (rating.TryGetProperty("down", out JsonElement down) && down.ValueKind == JsonValueKind.Array)
-                {
-                    if (downCount == 0)
-                        downCount = down.GetArrayLength();
-                    foreach (JsonElement v in down.EnumerateArray())
-                    {
-                        if (v.TryGetInt64(out long id))
-                            downVoters.Add(id);
-                    }
-                }
-            }
-            string? userVote = null;
-            if (sessionUserId > 0)
-            {
-                if (upVoters.Contains(sessionUserId))
-                    userVote = "up";
-                else if (downVoters.Contains(sessionUserId))
-                    userVote = "down";
-            }
-            List<ReviewEntry> reviews = new();
-            if (root.TryGetProperty("reviews", out JsonElement reviewsArr) && reviewsArr.ValueKind == JsonValueKind.Array)
-            {
-                foreach (JsonElement r in reviewsArr.EnumerateArray())
-                {
-                    if (r.ValueKind != JsonValueKind.Object)
-                        continue;
-                    string id = string.Empty;
-                    if (r.TryGetProperty("id", out JsonElement idEl) && idEl.ValueKind == JsonValueKind.String)
-                        id = idEl.GetString() ?? string.Empty;
-                    else if (r.TryGetProperty("_id", out JsonElement legacyIdEl) && legacyIdEl.ValueKind == JsonValueKind.String)
-                        id = legacyIdEl.GetString() ?? string.Empty;
-
-                    long authorId = 0;
-                    string authorName = string.Empty;
-                    if (r.TryGetProperty("from", out JsonElement fromEl) && fromEl.ValueKind == JsonValueKind.Object)
-                    {
-                        if (fromEl.TryGetProperty("id", out JsonElement fid))
-                        {
-                            if (fid.ValueKind == JsonValueKind.Number)
-                                fid.TryGetInt64(out authorId);
-                            else if (fid.ValueKind == JsonValueKind.String)
-                                long.TryParse(fid.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out authorId);
-                        }
-                        if (fromEl.TryGetProperty("name", out JsonElement fname) && fname.ValueKind == JsonValueKind.String)
-                            authorName = fname.GetString() ?? string.Empty;
-                    }
-
-                    if (authorId == 0 && r.TryGetProperty("author", out JsonElement author) && author.ValueKind == JsonValueKind.Object)
-                    {
-                        if (author.TryGetProperty("roblox_id", out JsonElement rid))
-                        {
-                            if (rid.ValueKind == JsonValueKind.Number)
-                                rid.TryGetInt64(out authorId);
-                            else if (rid.ValueKind == JsonValueKind.String)
-                                long.TryParse(rid.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out authorId);
-                        }
-                        if (
-                            string.IsNullOrEmpty(authorName)
-                            && author.TryGetProperty("roblox_username", out JsonElement un)
-                            && un.ValueKind == JsonValueKind.String
-                        )
-                            authorName = un.GetString() ?? string.Empty;
-                    }
-
-                    if (string.IsNullOrEmpty(authorName) && authorId > 0)
-                        authorName = authorId.ToString(CultureInfo.InvariantCulture);
-
-                    string content =
-                        r.TryGetProperty("content", out JsonElement cEl) && cEl.ValueKind == JsonValueKind.String
-                            ? cEl.GetString() ?? string.Empty
-                            : string.Empty;
-                    if (content.Length > 0)
-                        content = ProfanityFilter.Clean(WebUtility.HtmlDecode(content).Trim());
-
-                    long unixSec = 0;
-                    if (r.TryGetProperty("time", out JsonElement timeEl))
-                    {
-                        if (timeEl.ValueKind == JsonValueKind.Number && timeEl.TryGetInt64(out long parsedNum))
-                            unixSec = parsedNum;
-                        else if (
-                            timeEl.ValueKind == JsonValueKind.String
-                            && long.TryParse(timeEl.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out long parsedStr)
-                        )
-                            unixSec = parsedStr;
-                    }
-                    if (unixSec > 1_000_000_000_000)
-                        unixSec /= 1000;
-
-                    string createdAt = FormatTimestamp(unixSec);
-                    if (
-                        string.IsNullOrEmpty(createdAt)
-                        && r.TryGetProperty("created_at", out JsonElement caEl)
-                        && caEl.ValueKind == JsonValueKind.String
-                    )
-                        createdAt = FormatTimestamp(caEl.GetString());
-
-                    int reviewUp = 0;
-                    int reviewDown = 0;
-                    if (r.TryGetProperty("score", out JsonElement scoreObj) && scoreObj.ValueKind == JsonValueKind.Object)
-                    {
-                        if (scoreObj.TryGetProperty("up", out JsonElement uEl) && uEl.TryGetInt32(out int u))
-                            reviewUp = u;
-                        if (scoreObj.TryGetProperty("down", out JsonElement dEl) && dEl.TryGetInt32(out int d))
-                            reviewDown = d;
-                    }
-
-                    string? reviewUserVote = null;
-                    if (
-                        sessionUserId > 0
-                        && r.TryGetProperty("rating", out JsonElement ratingObj)
-                        && ratingObj.ValueKind == JsonValueKind.Object
-                    )
-                    {
-                        if (ratingObj.TryGetProperty("up", out JsonElement rUp) && rUp.ValueKind == JsonValueKind.Array)
-                        {
-                            foreach (JsonElement v in rUp.EnumerateArray())
-                            {
-                                if (v.TryGetInt64(out long uid) && uid == sessionUserId)
-                                {
-                                    reviewUserVote = "up";
-                                    break;
-                                }
-                            }
-                        }
-                        if (
-                            reviewUserVote == null
-                            && ratingObj.TryGetProperty("down", out JsonElement rDown)
-                            && rDown.ValueKind == JsonValueKind.Array
-                        )
-                        {
-                            foreach (JsonElement v in rDown.EnumerateArray())
-                            {
-                                if (v.TryGetInt64(out long uid) && uid == sessionUserId)
-                                {
-                                    reviewUserVote = "down";
-                                    break;
-                                }
-                            }
-                        }
-                    }
-
-                    bool canDelete =
-                        (sessionUserId > 0 && authorId == sessionUserId)
-                        || (
-                            !string.IsNullOrEmpty(sessionUsername)
-                            && string.Equals(authorName, sessionUsername, StringComparison.OrdinalIgnoreCase)
-                        );
-
-                    if (content.Length > 0)
-                    {
-                        ReviewEntry entry = new()
-                        {
-                            Id = id,
-                            AuthorId = authorId,
-                            AuthorName = ProfanityFilter.Clean(authorName),
-                            Content = content,
-                            CreatedAt = createdAt,
-                            UnixTime = unixSec,
-                            UpCount = reviewUp,
-                            DownCount = reviewDown,
-                            UserVote = reviewUserVote,
-                            CanDelete = canDelete,
-                        };
-                        entry.RefreshRating();
-                        reviews.Add(entry);
-                    }
-                }
-            }
-
-            reviews.Sort((a, b) => b.UnixTime.CompareTo(a.UnixTime));
-            await PopulateAvatarsAsync(reviews, timeout.Token).ConfigureAwait(false);
-
-            if (
-                !IsSessionGenerationCurrent(sessionGeneration)
-                || (session != null && !IsCurrentSession(session))
-                || !_fetchRequestGeneration.TryGetValue(placeId, out long currentFetchGeneration)
-                || currentFetchGeneration != fetchGeneration
-            )
-                return null;
-
-            ReviewData data = new()
-            {
-                UpCount = upCount,
-                DownCount = downCount,
-                ReviewCount =
-                    reviews.Count > 0
-                        ? reviews.Count
-                        : (
-                            root.TryGetProperty("reviews", out JsonElement ra) && ra.ValueKind == JsonValueKind.Array
-                                ? ra.GetArrayLength()
-                                : 0
-                        ),
-                UserVote = userVote,
-                SessionUserId = sessionUserId,
-                SessionUsername = sessionUsername,
-                SessionGeneration = sessionGeneration,
-                Reviews = reviews,
-            };
-            ReviewsUpdated?.Invoke(placeId, data);
-            return data;
+            return await SharedFetch(placeId).WaitAsync(ct).ConfigureAwait(false);
         }
         catch (OperationCanceledException)
         {
             return null;
         }
-        catch (Exception ex)
+    }
+
+    public static async Task<ReviewData?> FetchPublicReviewsAsync(long placeId, CancellationToken ct)
+    {
+        if (placeId <= 0)
+            return null;
+        try
         {
-            App.Logger.WriteLine("RoReviewService", "FetchReviews failed: " + ex.Message);
+            return await FetchCoreAsync(placeId, false, ct).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
             return null;
         }
+    }
+
+    private static Task<ReviewData?> SharedFetch(long placeId)
+    {
+        TaskCompletionSource<ReviewData?> gate = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        Task<ReviewData?> existing = _inFlightFetches.GetOrAdd(placeId, gate.Task);
+        if (!ReferenceEquals(existing, gate.Task))
+            return existing;
+        _ = RunSharedFetchAsync(placeId, gate);
+        return gate.Task;
+    }
+
+    private static async Task RunSharedFetchAsync(long placeId, TaskCompletionSource<ReviewData?> gate)
+    {
+        ReviewData? result = null;
+        try
+        {
+            for (int attempt = 0; attempt < 2 && result == null; attempt++)
+            {
+                long generation = SessionGeneration;
+                result = await FetchCoreAsync(placeId, true, CancellationToken.None).ConfigureAwait(false);
+                if (result != null || SessionGeneration == generation)
+                    break;
+            }
+        }
+        catch (OperationCanceledException) { }
+        finally
+        {
+            _inFlightFetches.TryRemove(new KeyValuePair<long, Task<ReviewData?>>(placeId, gate.Task));
+            gate.TrySetResult(result);
+        }
+    }
+
+    private static async Task<ReviewData?> FetchCoreAsync(long placeId, bool signedIn, CancellationToken ct)
+    {
+        const string LOG_IDENT = "RoReviewService::FetchCoreAsync";
+
+        if (signedIn ? InCooldown(ref _cooldownUntilTicks) : InCooldown(ref _backgroundCooldownUntilTicks))
+            return null;
+
+        using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeout.CancelAfter(FetchTimeout);
+        try
+        {
+            SessionSnapshot? session = signedIn ? await ValidateSessionAsync(timeout.Token).ConfigureAwait(false) : null;
+            long sessionGeneration = session?.Generation ?? SessionGeneration;
+            string url = ApiBase + "/api/roblox/reviews/" + placeId.ToString(CultureInfo.InvariantCulture) + "?game=true";
+
+            string? json = await GetReviewJsonAsync(url, session, placeId, signedIn, timeout.Token).ConfigureAwait(false);
+            if (json == null && session != null && !IsCurrentSession(session))
+            {
+                session = null;
+                sessionGeneration = SessionGeneration;
+                json = await GetReviewJsonAsync(url, null, placeId, signedIn, timeout.Token).ConfigureAwait(false);
+            }
+            if (json == null)
+                return null;
+
+            ReviewData data = await ParseReviewsAsync(json, session, sessionGeneration, timeout.Token).ConfigureAwait(false);
+            if (signedIn)
+            {
+                if (!IsSessionGenerationCurrent(sessionGeneration) || (session != null && !IsCurrentSession(session)))
+                    return null;
+                ReviewsUpdated?.Invoke(placeId, data);
+            }
+            return data;
+        }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Review fetch timed out for place " + placeId.ToString(CultureInfo.InvariantCulture));
+            return null;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Review fetch failed: " + ex.Message);
+            return null;
+        }
+    }
+
+    private static async Task<string?> GetReviewJsonAsync(string url, SessionSnapshot? session, long placeId, bool signedIn, CancellationToken ct)
+    {
+        const string LOG_IDENT = "RoReviewService::GetReviewJsonAsync";
+
+        using HttpRequestMessage req = new(HttpMethod.Get, url);
+        req.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
+        if (session != null)
+            req.Headers.TryAddWithoutValidation("Authorization", "Bearer " + session.Token);
+
+        using HttpResponseMessage res = await Client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+        if (res.IsSuccessStatusCode)
+            return await Utility.Http.ReadStringBoundedAsync(res.Content, MaxResponseBytes, ct).ConfigureAwait(false);
+
+        if (session != null && res.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "RoReview rejected the saved sign in, signing out");
+            ClearSessionIfCurrent(session, true, true);
+            return null;
+        }
+        if (signedIn ? NoteRateLimit(res, ref _cooldownUntilTicks) : NoteRateLimit(res, ref _backgroundCooldownUntilTicks))
+            return null;
+        App.Logger.WriteLine(LOG_IDENT, "Review fetch returned " + (int)res.StatusCode + " for place " + placeId.ToString(CultureInfo.InvariantCulture));
+        return null;
+    }
+
+    private static async Task<ReviewData> ParseReviewsAsync(string json, SessionSnapshot? session, long sessionGeneration, CancellationToken ct)
+    {
+        using JsonDocument doc = JsonDocument.Parse(json);
+        JsonElement root = doc.RootElement;
+        long sessionUserId = session?.UserId ?? 0;
+        string? sessionUsername = session?.Username;
+        int upCount = 0;
+        int downCount = 0;
+        List<long> upVoters = new();
+        List<long> downVoters = new();
+        if (root.TryGetProperty("profile_score", out JsonElement scoreEl) && scoreEl.ValueKind == JsonValueKind.Object)
+        {
+            if (scoreEl.TryGetProperty("up", out JsonElement upNum) && upNum.TryGetInt32(out int u))
+                upCount = u;
+            if (scoreEl.TryGetProperty("down", out JsonElement downNum) && downNum.TryGetInt32(out int d))
+                downCount = d;
+        }
+        if (root.TryGetProperty("profile_rating", out JsonElement rating) && rating.ValueKind == JsonValueKind.Object)
+        {
+            if (rating.TryGetProperty("up", out JsonElement up) && up.ValueKind == JsonValueKind.Array)
+            {
+                if (upCount == 0)
+                    upCount = up.GetArrayLength();
+                foreach (JsonElement v in up.EnumerateArray())
+                {
+                    if (v.TryGetInt64(out long id))
+                        upVoters.Add(id);
+                }
+            }
+            if (rating.TryGetProperty("down", out JsonElement down) && down.ValueKind == JsonValueKind.Array)
+            {
+                if (downCount == 0)
+                    downCount = down.GetArrayLength();
+                foreach (JsonElement v in down.EnumerateArray())
+                {
+                    if (v.TryGetInt64(out long id))
+                        downVoters.Add(id);
+                }
+            }
+        }
+        string? userVote = null;
+        if (sessionUserId > 0)
+        {
+            if (upVoters.Contains(sessionUserId))
+                userVote = "up";
+            else if (downVoters.Contains(sessionUserId))
+                userVote = "down";
+        }
+        List<ReviewEntry> reviews = new();
+        if (root.TryGetProperty("reviews", out JsonElement reviewsArr) && reviewsArr.ValueKind == JsonValueKind.Array)
+        {
+            foreach (JsonElement r in reviewsArr.EnumerateArray())
+            {
+                if (ParseReview(r, sessionUserId) is { } entry)
+                    reviews.Add(entry);
+            }
+        }
+
+        reviews.Sort((a, b) => b.UnixTime.CompareTo(a.UnixTime));
+        await PopulateAvatarsAsync(reviews, ct).ConfigureAwait(false);
+
+        return new ReviewData
+        {
+            UpCount = upCount,
+            DownCount = downCount,
+            ReviewCount = reviews.Count,
+            UserVote = userVote,
+            SessionUserId = sessionUserId,
+            SessionUsername = sessionUsername,
+            SessionGeneration = sessionGeneration,
+            Reviews = reviews,
+        };
+    }
+
+    private static ReviewEntry? ParseReview(JsonElement r, long sessionUserId)
+    {
+        if (r.ValueKind != JsonValueKind.Object)
+            return null;
+        string id = string.Empty;
+        if (r.TryGetProperty("id", out JsonElement idEl) && idEl.ValueKind == JsonValueKind.String)
+            id = idEl.GetString() ?? string.Empty;
+        else if (r.TryGetProperty("_id", out JsonElement legacyIdEl) && legacyIdEl.ValueKind == JsonValueKind.String)
+            id = legacyIdEl.GetString() ?? string.Empty;
+
+        long authorId = 0;
+        string authorName = string.Empty;
+        if (r.TryGetProperty("from", out JsonElement fromEl) && fromEl.ValueKind == JsonValueKind.Object)
+        {
+            authorId = ReadId(fromEl, "id");
+            if (fromEl.TryGetProperty("name", out JsonElement fname) && fname.ValueKind == JsonValueKind.String)
+                authorName = fname.GetString() ?? string.Empty;
+        }
+
+        if (authorId == 0 && r.TryGetProperty("author", out JsonElement author) && author.ValueKind == JsonValueKind.Object)
+        {
+            authorId = ReadId(author, "roblox_id");
+            if (string.IsNullOrEmpty(authorName) && author.TryGetProperty("roblox_username", out JsonElement un) && un.ValueKind == JsonValueKind.String)
+                authorName = un.GetString() ?? string.Empty;
+        }
+
+        if (string.IsNullOrEmpty(authorName) && authorId > 0)
+            authorName = authorId.ToString(CultureInfo.InvariantCulture);
+
+        string content =
+            r.TryGetProperty("content", out JsonElement cEl) && cEl.ValueKind == JsonValueKind.String ? cEl.GetString() ?? string.Empty : string.Empty;
+        if (content.Length > 0)
+            content = ProfanityFilter.Clean(WebUtility.HtmlDecode(content).Trim());
+        if (content.Length == 0)
+            return null;
+
+        if (string.IsNullOrEmpty(id))
+            id = "anon_" + authorId.ToString(CultureInfo.InvariantCulture) + "_" + content.GetHashCode(StringComparison.Ordinal).ToString(CultureInfo.InvariantCulture);
+
+        long unixSec = ReadId(r, "time");
+        if (unixSec > 1_000_000_000_000)
+            unixSec /= 1000;
+
+        string createdAt = FormatTimestamp(unixSec);
+        if (string.IsNullOrEmpty(createdAt) && r.TryGetProperty("created_at", out JsonElement caEl) && caEl.ValueKind == JsonValueKind.String)
+            createdAt = FormatTimestamp(caEl.GetString());
+
+        int reviewUp = 0;
+        int reviewDown = 0;
+        if (r.TryGetProperty("score", out JsonElement scoreObj) && scoreObj.ValueKind == JsonValueKind.Object)
+        {
+            if (scoreObj.TryGetProperty("up", out JsonElement uEl) && uEl.TryGetInt32(out int u))
+                reviewUp = u;
+            if (scoreObj.TryGetProperty("down", out JsonElement dEl) && dEl.TryGetInt32(out int d))
+                reviewDown = d;
+        }
+
+        string? reviewUserVote = null;
+        if (sessionUserId > 0 && r.TryGetProperty("rating", out JsonElement ratingObj) && ratingObj.ValueKind == JsonValueKind.Object)
+        {
+            if (ContainsUser(ratingObj, "up", sessionUserId))
+                reviewUserVote = "up";
+            else if (ContainsUser(ratingObj, "down", sessionUserId))
+                reviewUserVote = "down";
+        }
+
+        ReviewEntry entry = new()
+        {
+            Id = id,
+            AuthorId = authorId,
+            AuthorName = ProfanityFilter.Clean(authorName),
+            Content = content,
+            CreatedAt = createdAt,
+            UnixTime = unixSec,
+            UpCount = reviewUp,
+            DownCount = reviewDown,
+            UserVote = reviewUserVote,
+            CanDelete = sessionUserId > 0 && authorId == sessionUserId,
+        };
+        entry.RefreshRating();
+        return entry;
+    }
+
+    private static long ReadId(JsonElement element, string name)
+    {
+        if (!element.TryGetProperty(name, out JsonElement value))
+            return 0;
+        if (value.ValueKind == JsonValueKind.Number && value.TryGetInt64(out long number))
+            return number;
+        if (value.ValueKind == JsonValueKind.String && long.TryParse(value.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out long parsed))
+            return parsed;
+        return 0;
+    }
+
+    private static bool ContainsUser(JsonElement rating, string name, long userId)
+    {
+        if (!rating.TryGetProperty(name, out JsonElement list) || list.ValueKind != JsonValueKind.Array)
+            return false;
+        foreach (JsonElement v in list.EnumerateArray())
+        {
+            if (v.TryGetInt64(out long uid) && uid == userId)
+                return true;
+        }
+        return false;
     }
 
     public static Task<bool> VoteAsync(long placeId, string vote, MutationContext context, CancellationToken ct)
@@ -935,18 +1126,13 @@ public static class RoReviewService
         if (placeId <= 0 || !IsValidVote(vote))
             return Task.FromResult(false);
         string url = ApiBase + "/api/roblox/reviews/" + placeId.ToString(CultureInfo.InvariantCulture) + "/rate?game=true";
-        string body = JsonSerializer.Serialize(new Dictionary<string, string> { ["vote"] = (vote ?? string.Empty).ToLowerInvariant() });
+        string body = JsonSerializer.Serialize(new Dictionary<string, string> { ["vote"] = vote.ToLowerInvariant() });
         return SendMutationAsync(HttpMethod.Post, url, body, "Vote", context, ct);
     }
 
     public static Task<bool> RateReviewAsync(long placeId, string reviewId, string vote, MutationContext context, CancellationToken ct)
     {
-        if (
-            placeId <= 0
-            || string.IsNullOrWhiteSpace(reviewId)
-            || reviewId.StartsWith("temp_", StringComparison.Ordinal)
-            || !IsValidVote(vote)
-        )
+        if (placeId <= 0 || !IsServerReviewId(reviewId) || !IsValidVote(vote))
             return Task.FromResult(false);
         string url =
             ApiBase
@@ -955,13 +1141,13 @@ public static class RoReviewService
             + "/"
             + Uri.EscapeDataString(reviewId)
             + "/rate?game=true";
-        string body = JsonSerializer.Serialize(new Dictionary<string, string> { ["vote"] = (vote ?? string.Empty).ToLowerInvariant() });
+        string body = JsonSerializer.Serialize(new Dictionary<string, string> { ["vote"] = vote.ToLowerInvariant() });
         return SendMutationAsync(HttpMethod.Post, url, body, "RateReview", context, ct);
     }
 
     public static Task<bool> DeleteReviewAsync(long placeId, string reviewId, MutationContext context, CancellationToken ct)
     {
-        if (placeId <= 0 || string.IsNullOrWhiteSpace(reviewId) || reviewId.StartsWith("temp_", StringComparison.Ordinal))
+        if (placeId <= 0 || !IsServerReviewId(reviewId))
             return Task.FromResult(false);
         string url =
             ApiBase
@@ -973,18 +1159,52 @@ public static class RoReviewService
         return SendMutationAsync(HttpMethod.Delete, url, null, "DeleteReview", context, ct);
     }
 
+    public static string NormalizeReviewContent(string? content) => ProfanityFilter.Clean(content?.Trim()).Trim();
+
+    public static bool IsValidReviewContent(string content) => content.Length is > 0 and <= 500;
+
     public static Task<bool> SubmitReviewAsync(long placeId, string content, MutationContext context, CancellationToken ct)
     {
-        string normalizedContent = ProfanityFilter.Clean(content?.Trim());
-        if (placeId <= 0 || normalizedContent.Length == 0 || normalizedContent.Length > 500)
+        string normalizedContent = NormalizeReviewContent(content);
+        if (placeId <= 0 || !IsValidReviewContent(normalizedContent))
             return Task.FromResult(false);
         string url = ApiBase + "/api/roblox/reviews/" + placeId.ToString(CultureInfo.InvariantCulture) + "?game=true";
         string body = JsonSerializer.Serialize(new Dictionary<string, string> { ["content"] = normalizedContent });
         return SendMutationAsync(HttpMethod.Post, url, body, "SubmitReview", context, ct);
     }
 
+    public static bool IsServerReviewId(string? reviewId) =>
+        !string.IsNullOrWhiteSpace(reviewId)
+        && !reviewId.StartsWith("temp_", StringComparison.Ordinal)
+        && !reviewId.StartsWith("anon_", StringComparison.Ordinal);
+
     private static bool IsValidVote(string vote) =>
         string.Equals(vote, "up", StringComparison.OrdinalIgnoreCase) || string.Equals(vote, "down", StringComparison.OrdinalIgnoreCase);
+
+    private static string? ReadServerError(string body)
+    {
+        try
+        {
+            using JsonDocument doc = JsonDocument.Parse(body);
+            JsonElement root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("error", out JsonElement error) || error.ValueKind != JsonValueKind.True)
+                return null;
+            return root.TryGetProperty("reason", out JsonElement reason) && reason.ValueKind == JsonValueKind.String
+                ? reason.GetString() ?? "unknown"
+                : "unknown";
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private static bool IsSessionRejection(string? reason) =>
+        reason != null
+        && (
+            reason.Contains("Invalid JWT", StringComparison.OrdinalIgnoreCase)
+            || reason.Contains("Validation Required", StringComparison.OrdinalIgnoreCase)
+        );
 
     private static async Task<bool> SendMutationAsync(
         HttpMethod method,
@@ -995,53 +1215,77 @@ public static class RoReviewService
         CancellationToken ct
     )
     {
+        const string LOG_IDENT = "RoReviewService::SendMutationAsync";
+
         try
         {
             if (!IsMutationContextCurrent(context))
+            {
+                App.Logger.WriteLine(LOG_IDENT, operation + " skipped because the account changed");
                 return false;
+            }
             SessionSnapshot? session = await ValidateSessionAsync(ct, true).ConfigureAwait(false);
-            if (session == null || !IsCurrentSession(session) || !IsMutationContextCurrent(context, session))
+            if (session == null || !IsMutationContextCurrent(context, session))
+            {
+                App.Logger.WriteLine(LOG_IDENT, operation + " skipped because RoReview is not signed in");
                 return false;
+            }
 
             using HttpRequestMessage req = new(method, url);
             if (body != null)
                 req.Content = new StringContent(body, Encoding.UTF8, "application/json");
             req.Headers.TryAddWithoutValidation("Authorization", "Bearer " + session.Token);
             req.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
-            if (!IsCurrentSession(session) || !IsMutationContextCurrent(context, session))
-                return false;
 
             using HttpResponseMessage res = await Client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
-            if (!res.IsSuccessStatusCode)
+            string responseBody = await Utility.Http.ReadStringBoundedAsync(res.Content, MaxResponseBytes, ct).ConfigureAwait(false);
+            string? reason = ReadServerError(responseBody);
+            if (!res.IsSuccessStatusCode || reason != null)
             {
-                App.Logger.WriteLine("RoReviewService", operation + " returned " + (int)res.StatusCode);
-                if (res.StatusCode == HttpStatusCode.Unauthorized || res.StatusCode == HttpStatusCode.Forbidden)
-                    ClearSessionIfCurrent(session);
+                App.Logger.WriteLine(LOG_IDENT, operation + " returned " + (int)res.StatusCode + ": " + (reason ?? "no reason"));
+                if (res.StatusCode == HttpStatusCode.Unauthorized || IsSessionRejection(reason))
+                    ClearSessionIfCurrent(session, true, true);
                 return false;
             }
 
-            return IsCurrentSession(session) && IsMutationContextCurrent(context, session);
+            return IsCurrentSession(session);
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
             return false;
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RoReviewService", operation + " failed: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, operation + " failed: " + ex.Message);
             return false;
         }
     }
 
-    private const int AuthOutageCooldownMs = 60000;
-
-    private static long _authUnavailableUntil;
+    public static async Task<RoReviewSignIn> EnsureSignedInAsync(MutationContext context)
+    {
+        if (IsAuthenticated)
+            return RoReviewSignIn.SignedIn;
+        string? cookie = await Task.Run(() => RobloxCookie.Get()).ConfigureAwait(false);
+        if (string.IsNullOrEmpty(cookie))
+            return RoReviewSignIn.NoAccount;
+        return await AuthenticateAsync(context).ConfigureAwait(false) ? RoReviewSignIn.SignedIn : RoReviewSignIn.Failed;
+    }
 
     public static Task<bool> AuthenticateAsync(MutationContext? context = null)
     {
+        const string LOG_IDENT = "RoReviewService::AuthenticateAsync";
+
         MutationContext expectedContext = context ?? CaptureMutationContext();
-        if (!IsMutationContextCurrent(expectedContext) || Environment.TickCount64 < Interlocked.Read(ref _authUnavailableUntil))
+        if (!IsMutationContextCurrent(expectedContext))
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Sign in skipped because the account changed");
             return Task.FromResult(false);
+        }
+        if (Environment.TickCount64 < Interlocked.Read(ref _authUnavailableUntil))
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Sign in is paused after a recent failure");
+            return Task.FromResult(false);
+        }
 
         Task<bool> authenticationTask;
         lock (_authLockObj)
@@ -1055,6 +1299,7 @@ public static class RoReviewService
             }
 
             CancellationTokenSource cancellation = new();
+            cancellation.CancelAfter(AuthTimeout);
             long generation = _sessionGeneration;
             _currentAuthCancellation = cancellation;
             _currentAuthContext = expectedContext;
@@ -1062,6 +1307,7 @@ public static class RoReviewService
             authenticationTask = _currentAuthTask;
         }
 
+        AuthStateChanged?.Invoke();
         return CompleteAuthenticationAsync(authenticationTask, expectedContext);
     }
 
@@ -1083,57 +1329,37 @@ public static class RoReviewService
 
     private static async Task<bool> RunAuthenticationAsync(long generation, MutationContext context, CancellationTokenSource cancellation)
     {
+        const string LOG_IDENT = "RoReviewService::RunAuthenticationAsync";
+
+        CancellationToken ct = cancellation.Token;
         try
         {
-            CancellationToken ct = cancellation.Token;
             if (!IsMutationContextCurrent(context))
                 return false;
-            SessionSnapshot? session = CaptureSession();
-            if (session != null)
-            {
-                if (session.Generation != generation || !IsMutationContextCurrent(context, session))
-                    return false;
-
-                string? cookie = RobloxCookie.Get();
-                if (string.IsNullOrEmpty(cookie))
-                {
-                    ClearSessionIfCurrent(session, false);
-                    return false;
-                }
-
-                RobloxAccount? account = await RobloxCookie.GetAccountAsync(cookie, ct).ConfigureAwait(false);
-                if (account == null || !IsCurrentSession(session) || !IsMutationContextCurrent(context, session))
-                    return false;
-                if (account.UserId == session.UserId)
-                {
-                    lock (_authLockObj)
-                    {
-                        if (
-                            _sessionGeneration != session.Generation
-                            || !string.Equals(_sessionToken, session.Token, StringComparison.Ordinal)
-                        )
-                            return false;
-                        _sessionValidatedAt = DateTimeOffset.UtcNow;
-                    }
-                    return true;
-                }
-
-                if (!ClearSessionIfCurrent(session, false))
-                    return false;
-                return false;
-            }
-
+            if (CaptureSession() != null)
+                return await ValidateSessionAsync(ct, true).ConfigureAwait(false) != null;
+            if (await TryRestoreSessionAsync(true, ct).ConfigureAwait(false) != null)
+                return true;
             if (!IsSessionGenerationCurrent(generation) || !IsMutationContextCurrent(context))
                 return false;
-            return await DoAuthenticateAsync(generation, context, ct).ConfigureAwait(false);
+
+            bool authenticated = await DoAuthenticateAsync(generation, context, ct).ConfigureAwait(false);
+            if (!authenticated && !ct.IsCancellationRequested)
+            {
+                long until = Environment.TickCount64 + AuthFailureCooldownMs;
+                if (until > Interlocked.Read(ref _authUnavailableUntil))
+                    Interlocked.Exchange(ref _authUnavailableUntil, until);
+            }
+            return authenticated;
         }
         catch (OperationCanceledException)
         {
+            App.Logger.WriteLine(LOG_IDENT, ct.IsCancellationRequested ? "Sign in was cancelled or ran out of time" : "Sign in timed out");
             return false;
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RoReviewService", "Authentication failed: " + ex.Message);
+            App.Logger.WriteLine(LOG_IDENT, "Sign in failed: " + ex.Message);
             return false;
         }
         finally
@@ -1148,288 +1374,248 @@ public static class RoReviewService
                 }
             }
             cancellation.Dispose();
+            _ = Task.Run(RaiseAuthStateChanged);
         }
     }
+
+    private static void RaiseAuthStateChanged() => AuthStateChanged?.Invoke();
 
     private static async Task<bool> DoAuthenticateAsync(long generation, MutationContext context, CancellationToken ct)
     {
-        try
+        const string LOG_IDENT = "RoReviewService::DoAuthenticateAsync";
+
+        string? cookie = RobloxCookie.Get();
+        if (string.IsNullOrEmpty(cookie))
         {
-            if (!IsMutationContextCurrent(context))
-                return false;
-            string? cookie = RobloxCookie.Get();
-            if (string.IsNullOrEmpty(cookie))
-            {
-                App.Logger.WriteLine("RoReviewService", "No Roblox cookie available for auth");
-                return false;
-            }
-
-            RobloxAccount? account = await RobloxCookie.GetAccountAsync(cookie, ct).ConfigureAwait(false);
-            if (
-                account == null
-                || account.UserId <= 0
-                || !IsSessionGenerationCurrent(generation)
-                || !IsMutationContextCurrent(context)
-                || (context._userId > 0 && account.UserId != context._userId)
-            )
-            {
-                App.Logger.WriteLine("RoReviewService", "Could not resolve Roblox account");
-                return false;
-            }
-
-            using HttpRequestMessage challengeReq = new(HttpMethod.Post, ApiBase + "/api/roblox/verify/challenge");
-            challengeReq.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
-            using HttpResponseMessage challengeRes = await Client
-                .SendAsync(challengeReq, HttpCompletionOption.ResponseHeadersRead, ct)
-                .ConfigureAwait(false);
-            if (!challengeRes.IsSuccessStatusCode || !IsSessionGenerationCurrent(generation) || !IsMutationContextCurrent(context))
-            {
-                if ((int)challengeRes.StatusCode >= 500)
-                {
-                    Interlocked.Exchange(ref _authUnavailableUntil, Environment.TickCount64 + AuthOutageCooldownMs);
-                    App.Logger.WriteLine("RoReviewService", "Verify challenge returned " + (int)challengeRes.StatusCode + ", sign in pauses for a minute");
-                    return false;
-                }
-                App.Logger.WriteLine("RoReviewService", "Verify challenge returned " + (int)challengeRes.StatusCode);
-                return false;
-            }
-
-            string challengeJson = await Voidstrap
-                .Utility.Http.ReadStringBoundedAsync(challengeRes.Content, MaxResponseBytes, ct)
-                .ConfigureAwait(false);
-            using JsonDocument challengeDoc = JsonDocument.Parse(challengeJson);
-            JsonElement cRoot = challengeDoc.RootElement;
-            if (cRoot.TryGetProperty("error", out JsonElement errEl) && errEl.ValueKind == JsonValueKind.True)
-            {
-                string reason =
-                    cRoot.TryGetProperty("reason", out JsonElement rEl) && rEl.ValueKind == JsonValueKind.String
-                        ? rEl.GetString() ?? "unknown"
-                        : "unknown";
-                App.Logger.WriteLine("RoReviewService", "Challenge error: " + reason);
-                return false;
-            }
-
-            long botId = 0;
-            if (cRoot.TryGetProperty("bot_id", out JsonElement bidEl))
-            {
-                if (bidEl.ValueKind == JsonValueKind.Number)
-                    bidEl.TryGetInt64(out botId);
-                else if (bidEl.ValueKind == JsonValueKind.String)
-                    long.TryParse(bidEl.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out botId);
-            }
-            string sessionId =
-                cRoot.TryGetProperty("session_id", out JsonElement sidEl) && sidEl.ValueKind == JsonValueKind.String
-                    ? sidEl.GetString() ?? string.Empty
-                    : string.Empty;
-            if (botId <= 0 || sessionId.Length == 0 || !IsSessionGenerationCurrent(generation) || !IsMutationContextCurrent(context))
-            {
-                App.Logger.WriteLine("RoReviewService", "Challenge did not return bot id or session id");
-                return false;
-            }
-
-            if (!IsMutationContextCurrent(context))
-                return false;
-            bool friended = await SendFriendRequestAsync(botId, cookie, generation, ct).ConfigureAwait(false);
-            if (!friended)
-            {
-                App.Logger.WriteLine("RoReviewService", "Could not send friend request to verification bot");
-                return false;
-            }
-
-            const int VerificationPollAttempts = 60;
-            for (int attempt = 0; attempt < VerificationPollAttempts; attempt++)
-            {
-                await Task.Delay(TimeSpan.FromSeconds(2), ct).ConfigureAwait(false);
-                if (!IsSessionGenerationCurrent(generation) || !IsMutationContextCurrent(context))
-                    return false;
-
-                using HttpRequestMessage statusReq = new(
-                    HttpMethod.Get,
-                    ApiBase + "/api/roblox/verify/status/" + Uri.EscapeDataString(sessionId)
-                );
-                statusReq.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
-                using HttpResponseMessage statusRes = await Client
-                    .SendAsync(statusReq, HttpCompletionOption.ResponseHeadersRead, ct)
-                    .ConfigureAwait(false);
-                if (!IsSessionGenerationCurrent(generation) || !IsMutationContextCurrent(context))
-                    return false;
-                if (!statusRes.IsSuccessStatusCode)
-                    continue;
-
-                string statusJson = await Voidstrap
-                    .Utility.Http.ReadStringBoundedAsync(statusRes.Content, MaxResponseBytes, ct)
-                    .ConfigureAwait(false);
-                using JsonDocument statusDoc = JsonDocument.Parse(statusJson);
-                JsonElement sRoot = statusDoc.RootElement;
-                string status =
-                    sRoot.TryGetProperty("status", out JsonElement stEl) && stEl.ValueKind == JsonValueKind.String
-                        ? stEl.GetString() ?? string.Empty
-                        : string.Empty;
-                if (string.Equals(status, "ok", StringComparison.OrdinalIgnoreCase))
-                {
-                    string? token =
-                        sRoot.TryGetProperty("session_token", out JsonElement tEl) && tEl.ValueKind == JsonValueKind.String
-                            ? tEl.GetString()
-                            : null;
-                    long userId = 0;
-                    if (sRoot.TryGetProperty("user_id", out JsonElement uidEl))
-                    {
-                        if (uidEl.ValueKind == JsonValueKind.Number)
-                            uidEl.TryGetInt64(out userId);
-                        else if (uidEl.ValueKind == JsonValueKind.String)
-                            long.TryParse(uidEl.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out userId);
-                    }
-                    if (
-                        userId <= 0
-                        || userId != account.UserId
-                        || string.IsNullOrWhiteSpace(token)
-                        || (context._userId > 0 && userId != context._userId)
-                        || !IsMutationContextCurrent(context)
-                    )
-                        return false;
-
-                    string? username =
-                        sRoot.TryGetProperty("username", out JsonElement unEl) && unEl.ValueKind == JsonValueKind.String
-                            ? unEl.GetString()
-                            : null;
-                    long authenticatedUserId = userId;
-                    string authenticatedUsername = string.IsNullOrWhiteSpace(username) ? account.Username : username;
-                    lock (_authLockObj)
-                    {
-                        if (
-                            _sessionGeneration != generation
-                            || _identityGeneration != context._identityGeneration
-                            || ct.IsCancellationRequested
-                        )
-                            return false;
-                        _sessionToken = token;
-                        _sessionUserId = authenticatedUserId;
-                        _sessionUsername = authenticatedUsername;
-                        _sessionValidatedAt = DateTimeOffset.UtcNow;
-                        _sessionGeneration++;
-                    }
-
-                    App.Logger.WriteLine("RoReviewService", "Authenticated with the signed in account");
-                    AuthenticationChanged?.Invoke();
-                    _ = Task.Run(async () =>
-                    {
-                        try
-                        {
-                            string uUrl =
-                                "https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds="
-                                + authenticatedUserId.ToString(CultureInfo.InvariantCulture)
-                                + "&size=150x150&format=Png&isCircular=true";
-                            using HttpRequestMessage uReq = new(HttpMethod.Get, uUrl);
-                            uReq.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
-                            using HttpResponseMessage uRes = await RobloxClient
-                                .SendAsync(uReq, HttpCompletionOption.ResponseHeadersRead)
-                                .ConfigureAwait(false);
-                            if (!uRes.IsSuccessStatusCode)
-                                return;
-                            string uJson = await Voidstrap
-                                .Utility.Http.ReadStringBoundedAsync(uRes.Content, MaxResponseBytes, CancellationToken.None)
-                                .ConfigureAwait(false);
-                            using JsonDocument uDoc = JsonDocument.Parse(uJson);
-                            if (
-                                uDoc.RootElement.TryGetProperty("data", out JsonElement dArr)
-                                && dArr.ValueKind == JsonValueKind.Array
-                                && dArr.GetArrayLength() > 0
-                                && dArr[0].TryGetProperty("imageUrl", out JsonElement img)
-                                && img.ValueKind == JsonValueKind.String
-                            )
-                            {
-                                string avatar = img.GetString() ?? string.Empty;
-                                if (avatar.Length > 0)
-                                    _avatarCache[authenticatedUserId] = avatar;
-                            }
-                        }
-                        catch { }
-                    });
-
-                    return true;
-                }
-
-                if (string.Equals(status, "expired", StringComparison.OrdinalIgnoreCase))
-                {
-                    App.Logger.WriteLine("RoReviewService", "Verification session expired");
-                    return false;
-                }
-            }
-
-            App.Logger.WriteLine("RoReviewService", "Verification window ended after about 2 minutes without confirmation");
+            App.Logger.WriteLine(LOG_IDENT, "No Roblox account is signed in");
             return false;
         }
-        catch (OperationCanceledException)
+
+        RobloxAccount? account = await RobloxCookie.GetAccountAsync(cookie, ct).ConfigureAwait(false);
+        if (account == null || account.UserId <= 0 || (context._userId > 0 && account.UserId != context._userId))
         {
+            App.Logger.WriteLine(LOG_IDENT, "Could not resolve the signed in Roblox account");
             return false;
+        }
+
+        OAuthChallenge? challenge = await StartOAuthChallengeAsync(ct).ConfigureAwait(false);
+        if (challenge == null || !IsSessionGenerationCurrent(generation) || !IsMutationContextCurrent(context))
+            return false;
+
+        bool authorized = await AuthorizeWithAccountAsync(challenge, account.UserId, ct).ConfigureAwait(false);
+        if (!authorized)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Opening the RoReview approval page in the browser");
+            Utilities.OpenWebLink(challenge.AuthUrl.AbsoluteUri);
+        }
+
+        TimeSpan window = authorized ? HeadlessApprovalWindow : BrowserApprovalWindow;
+        DateTime deadline = DateTime.UtcNow + window;
+        bool loggedPollFailure = false;
+        while (DateTime.UtcNow < deadline)
+        {
+            await Task.Delay(TimeSpan.FromMilliseconds(1500), ct).ConfigureAwait(false);
+            if (!IsSessionGenerationCurrent(generation) || !IsMutationContextCurrent(context))
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Sign in stopped because the account changed");
+                return false;
+            }
+
+            using HttpRequestMessage statusReq = new(HttpMethod.Get, ApiBase + "/api/roblox/oauth/status/" + Uri.EscapeDataString(challenge.SessionId));
+            statusReq.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
+            using HttpResponseMessage statusRes = await Client.SendAsync(statusReq, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+            if (!statusRes.IsSuccessStatusCode)
+            {
+                if (!loggedPollFailure)
+                    App.Logger.WriteLine(LOG_IDENT, "Sign in status returned " + (int)statusRes.StatusCode + ", still waiting");
+                loggedPollFailure = true;
+                continue;
+            }
+
+            string statusJson = await Utility.Http.ReadStringBoundedAsync(statusRes.Content, MaxResponseBytes, ct).ConfigureAwait(false);
+            using JsonDocument statusDoc = JsonDocument.Parse(statusJson);
+            JsonElement sRoot = statusDoc.RootElement;
+            string status = sRoot.TryGetProperty("status", out JsonElement stEl) && stEl.ValueKind == JsonValueKind.String ? stEl.GetString() ?? string.Empty : string.Empty;
+            if (string.Equals(status, "expired", StringComparison.OrdinalIgnoreCase))
+            {
+                App.Logger.WriteLine(LOG_IDENT, "The RoReview sign in request expired");
+                return false;
+            }
+            if (!string.Equals(status, "ok", StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            string? token = sRoot.TryGetProperty("session_token", out JsonElement tEl) && tEl.ValueKind == JsonValueKind.String ? tEl.GetString() : null;
+            long userId = ReadId(sRoot, "user_id");
+            if (string.IsNullOrWhiteSpace(token) || userId <= 0)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "RoReview approved the sign in without a session");
+                return false;
+            }
+            if (userId != account.UserId)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "RoReview was approved for a different Roblox account than the one signed in to Voidstrap");
+                return false;
+            }
+
+            string? username = sRoot.TryGetProperty("username", out JsonElement unEl) && unEl.ValueKind == JsonValueKind.String ? unEl.GetString() : null;
+            string authenticatedUsername = string.IsNullOrWhiteSpace(username) ? account.Username : username;
+            lock (_authLockObj)
+            {
+                if (_sessionGeneration != generation || _identityGeneration != context._identityGeneration || ct.IsCancellationRequested)
+                    return false;
+                _sessionToken = token;
+                _sessionUserId = userId;
+                _sessionUsername = authenticatedUsername;
+                _sessionValidatedAt = DateTimeOffset.UtcNow;
+                _sessionGeneration++;
+            }
+
+            SaveStoredSession(userId, token, authenticatedUsername);
+            App.Logger.WriteLine(LOG_IDENT, "Signed in to RoReview with the signed in account");
+            AuthenticationChanged?.Invoke();
+            _ = CacheOwnAvatarAsync(userId);
+            return true;
+        }
+
+        App.Logger.WriteLine(LOG_IDENT, authorized ? "RoReview did not confirm the sign in in time" : "The RoReview approval was not completed in the browser in time");
+        return false;
+    }
+
+    private static async Task<OAuthChallenge?> StartOAuthChallengeAsync(CancellationToken ct)
+    {
+        const string LOG_IDENT = "RoReviewService::StartOAuthChallengeAsync";
+
+        using HttpRequestMessage req = new(HttpMethod.Post, ApiBase + "/api/roblox/oauth/challenge");
+        req.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
+        using HttpResponseMessage res = await Client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+        if (!res.IsSuccessStatusCode)
+        {
+            if ((int)res.StatusCode >= 500)
+                Interlocked.Exchange(ref _authUnavailableUntil, Environment.TickCount64 + AuthOutageCooldownMs);
+            App.Logger.WriteLine(LOG_IDENT, "Sign in challenge returned " + (int)res.StatusCode);
+            return null;
+        }
+
+        string json = await Utility.Http.ReadStringBoundedAsync(res.Content, MaxResponseBytes, ct).ConfigureAwait(false);
+        using JsonDocument doc = JsonDocument.Parse(json);
+        JsonElement root = doc.RootElement;
+        string sessionId = root.TryGetProperty("session_id", out JsonElement sid) && sid.ValueKind == JsonValueKind.String ? sid.GetString() ?? string.Empty : string.Empty;
+        string authUrl = root.TryGetProperty("auth_url", out JsonElement au) && au.ValueKind == JsonValueKind.String ? au.GetString() ?? string.Empty : string.Empty;
+        if (
+            sessionId.Length == 0
+            || !Uri.TryCreate(authUrl, UriKind.Absolute, out Uri? authUri)
+            || authUri.Scheme != Uri.UriSchemeHttps
+            || !string.Equals(authUri.Host, "authorize.roblox.com", StringComparison.OrdinalIgnoreCase)
+        )
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Sign in challenge did not return a Roblox authorization link");
+            return null;
+        }
+        return new OAuthChallenge(sessionId, authUri);
+    }
+
+    private static bool IsApiUrl(string? url, out Uri? uri) =>
+        Uri.TryCreate(url, UriKind.Absolute, out uri)
+        && uri.Scheme == Uri.UriSchemeHttps
+        && string.Equals(uri.Host, ApiHost, StringComparison.OrdinalIgnoreCase);
+
+    private static async Task<bool> AuthorizeWithAccountAsync(OAuthChallenge challenge, long userId, CancellationToken ct)
+    {
+        const string LOG_IDENT = "RoReviewService::AuthorizeWithAccountAsync";
+
+        NameValueCollection query = HttpUtility.ParseQueryString(challenge.AuthUrl.Query);
+        string? clientId = query["client_id"];
+        string? redirectUri = query["redirect_uri"];
+        if (string.IsNullOrWhiteSpace(clientId) || !IsApiUrl(redirectUri, out _))
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The authorization link is missing its app details");
+            return false;
+        }
+        string[] scopes = (query["scope"] ?? "openid profile").Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+        Dictionary<string, object> body = new()
+        {
+            ["clientId"] = clientId,
+            ["responseTypes"] = new[] { "Code" },
+            ["redirectUri"] = redirectUri!,
+            ["scopes"] = scopes.Select(static scope => new Dictionary<string, object> { ["scopeType"] = scope, ["operations"] = new[] { "read" } }).ToArray(),
+            ["resourceInfos"] = new[]
+            {
+                new Dictionary<string, object>
+                {
+                    ["owner"] = new Dictionary<string, string> { ["id"] = userId.ToString(CultureInfo.InvariantCulture), ["type"] = "User" },
+                    ["resources"] = new Dictionary<string, object>(),
+                },
+            },
+            ["state"] = challenge.SessionId,
+        };
+
+        RobloxAuthedResult result = await RobloxAuthedClient.PostJsonAsync(RobloxAuthorizeUrl, JsonSerializer.Serialize(body), ct).ConfigureAwait(false);
+        if (!result.Succeeded)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Roblox did not authorize RoReview automatically, status " + result.HttpStatus);
+            return false;
+        }
+
+        string? location = null;
+        try
+        {
+            using JsonDocument doc = JsonDocument.Parse(result.Body);
+            if (doc.RootElement.TryGetProperty("location", out JsonElement loc) && loc.ValueKind == JsonValueKind.String)
+                location = loc.GetString();
+        }
+        catch (JsonException) { }
+
+        if (!IsApiUrl(location, out Uri? callback) || callback == null)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Roblox returned no RoReview callback");
+            return false;
+        }
+        if (string.IsNullOrEmpty(HttpUtility.ParseQueryString(callback.Query)["state"]))
+            callback = new Uri(callback.AbsoluteUri + (callback.Query.Length > 0 ? "&" : "?") + "state=" + Uri.EscapeDataString(challenge.SessionId));
+
+        using HttpRequestMessage req = new(HttpMethod.Get, callback);
+        req.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
+        using HttpResponseMessage res = await Client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
+        if ((int)res.StatusCode >= 400)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The RoReview callback returned " + (int)res.StatusCode);
+            return false;
+        }
+        return true;
+    }
+
+    private static async Task CacheOwnAvatarAsync(long userId)
+    {
+        const string LOG_IDENT = "RoReviewService::CacheOwnAvatarAsync";
+
+        try
+        {
+            using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(15));
+            string url =
+                "https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds="
+                + userId.ToString(CultureInfo.InvariantCulture)
+                + "&size=150x150&format=Png&isCircular=true";
+            using HttpRequestMessage req = new(HttpMethod.Get, url);
+            req.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
+            using HttpResponseMessage res = await RobloxClient.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, timeout.Token).ConfigureAwait(false);
+            if (!res.IsSuccessStatusCode)
+                return;
+            string json = await Utility.Http.ReadStringBoundedAsync(res.Content, MaxResponseBytes, timeout.Token).ConfigureAwait(false);
+            using JsonDocument doc = JsonDocument.Parse(json);
+            if (
+                doc.RootElement.TryGetProperty("data", out JsonElement data)
+                && data.ValueKind == JsonValueKind.Array
+                && data.GetArrayLength() > 0
+                && data[0].TryGetProperty("imageUrl", out JsonElement img)
+                && img.ValueKind == JsonValueKind.String
+                && img.GetString() is { Length: > 0 } avatar
+            )
+                CacheAvatar(userId, avatar);
         }
         catch (Exception ex)
         {
-            App.Logger.WriteLine("RoReviewService", "Authentication failed: " + ex.Message);
-            return false;
+            App.Logger.WriteLine(LOG_IDENT, "Could not load the account avatar: " + ex.Message);
         }
-    }
-
-    private static async Task<bool> SendFriendRequestAsync(long botId, string cookie, long generation, CancellationToken ct)
-    {
-        for (int attempt = 0; attempt < 2; attempt++)
-        {
-            string csrf;
-            lock (_authLockObj)
-            {
-                if (_sessionGeneration != generation || ct.IsCancellationRequested)
-                    return false;
-                csrf = _robloxCsrf;
-            }
-
-            if (!string.Equals(RobloxCookie.Get(), cookie, StringComparison.Ordinal) || !IsSessionGenerationCurrent(generation))
-                return false;
-
-            using HttpRequestMessage req = new(
-                HttpMethod.Post,
-                "https://friends.roblox.com/v1/users/" + botId.ToString(CultureInfo.InvariantCulture) + "/request-friendship"
-            );
-            req.Content = new StringContent("{}", Encoding.UTF8, "application/json");
-            req.Headers.TryAddWithoutValidation("Cookie", ".ROBLOSECURITY=" + cookie);
-            req.Headers.TryAddWithoutValidation("User-Agent", "Voidstrap/1.0");
-            req.Headers.TryAddWithoutValidation("Origin", "https://www.roblox.com");
-            req.Headers.TryAddWithoutValidation("Referer", "https://www.roblox.com/");
-            if (csrf.Length > 0)
-                req.Headers.TryAddWithoutValidation("X-CSRF-TOKEN", csrf);
-
-            using HttpResponseMessage res = await RobloxClient
-                .SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct)
-                .ConfigureAwait(false);
-            if (!IsSessionGenerationCurrent(generation))
-                return false;
-            if (
-                res.StatusCode == HttpStatusCode.Forbidden
-                && res.Headers.TryGetValues("x-csrf-token", out IEnumerable<string>? values)
-                && values.FirstOrDefault() is { Length: > 0 } fresh
-                && !string.Equals(fresh, csrf, StringComparison.Ordinal)
-            )
-            {
-                lock (_authLockObj)
-                {
-                    if (_sessionGeneration != generation)
-                        return false;
-                    _robloxCsrf = fresh;
-                }
-                continue;
-            }
-            if (res.IsSuccessStatusCode)
-                return true;
-            if (res.StatusCode == HttpStatusCode.BadRequest)
-            {
-                string errBody = await Voidstrap
-                    .Utility.Http.ReadStringBoundedAsync(res.Content, MaxResponseBytes, ct)
-                    .ConfigureAwait(false);
-                if (errBody.Contains("already", StringComparison.OrdinalIgnoreCase))
-                    return true;
-            }
-            App.Logger.WriteLine("RoReviewService", "Friend request returned " + (int)res.StatusCode);
-            return false;
-        }
-        return false;
     }
 }

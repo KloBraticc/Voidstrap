@@ -2214,6 +2214,9 @@ namespace Voidstrap.Resources {
         public static string Ui_Session_WriteReview => ResourceManager.GetString("Ui.Session.WriteReview", resourceCulture);
 
         public static string Ui_Session_SigningIn => ResourceManager.GetString("Ui.Session.SigningIn", resourceCulture);
+        public static string Ui_Session_RoReviewFailed => ResourceManager.GetString("Ui.Session.RoReviewFailed", resourceCulture);
+        public static string Ui_Session_RoReviewNeedsAccount => ResourceManager.GetString("Ui.Session.RoReviewNeedsAccount", resourceCulture);
+        public static string Ui_Session_DeleteReviewConfirm => ResourceManager.GetString("Ui.Session.DeleteReviewConfirm", resourceCulture);
 
         public static string Ui_Session_NoRatings => ResourceManager.GetString("Ui.Session.NoRatings", resourceCulture);
 

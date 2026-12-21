@@ -10690,4 +10690,13 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>ເກມນີ້ອາດຈະສ້າງດ້ວຍ Build ເຊິ່ງເປັນເຄື່ອງມືສ້າງເກມ AI ຂອງ Roblox. ນີ້ເປັນການຄາດເດົາທີ່ມີຫຼັກການ ບໍ່ແມ່ນການຢືນຢັນ.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>ມີບັນຫາກັບ RoReview, ກະລຸນາລອງໃໝ່ໃນອີກບໍ່ດົນ</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>ເຂົ້າສູ່ລະບົບບັນຊີ Roblox ຂອງທ່ານໃນ Voidstrap ເພື່ອໃຊ້ RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>ລຶບການລີວິວຂອງທ່ານບໍ? ບໍ່ສາມາດຍົກເລີກໄດ້.</value>
+  </data>
 </root>

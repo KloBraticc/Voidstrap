@@ -10692,4 +10692,13 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Ова игра је вероватно направљена помоћу Build, Roblox алата за прављење игара уз вештачку интелигенцију. Ово је утемељена претпоставка, а не потврда.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Нешто није у реду са RoReview, покушајте поново за тренутак</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Пријавите се на свој Roblox налог у Voidstrap да бисте користили RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Избрисати вашу рецензију? Ово се не може опозвати.</value>
+  </data>
 </root>

@@ -10684,4 +10684,13 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="AiContent.BuildTooltip" xml:space="preserve">
     <value>Ikekwe e ji Build, ihe mmepụta egwuregwu AI nke Roblox, mee egwuregwu a. Nke a bụ nkọwa amamihe, ọ bụghị nkwenye.</value>
   </data>
+  <data name="Ui.Session.RoReviewFailed" xml:space="preserve">
+    <value>Ihe adịghị mma mere na RoReview, nwaa ọzọ n'oge na-adịghị anya</value>
+  </data>
+  <data name="Ui.Session.RoReviewNeedsAccount" xml:space="preserve">
+    <value>Banye na akaụntụ Roblox gị na Voidstrap iji jiri RoReview</value>
+  </data>
+  <data name="Ui.Session.DeleteReviewConfirm" xml:space="preserve">
+    <value>Hichapụ nyocha gị? Enweghị ike imeghachi nke a.</value>
+  </data>
 </root>
