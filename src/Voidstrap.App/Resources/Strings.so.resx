@@ -4973,7 +4973,7 @@ Ku qor kelmada saxda ah ee hoos ku cad si aad u aqbasho xayiraadahan oo aad u si
     <value>Smoothie (shaders)</value>
   </data>
   <data name="Ui.Smoothie.Description" xml:space="preserve">
-    <value>Unofficial shader support for Roblox</value>
+    <value>Run Sober, the Linux Roblox client, natively on Windows for shaders and other features.</value>
   </data>
   <data name="Ui.Smoothie.Unofficial" xml:space="preserve">
     <value>Unofficial</value>

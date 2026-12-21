@@ -161,7 +161,7 @@
                                     </TextBlock.Effect>
                                 </TextBlock>
                                 <TextBlock x:Name="PosterTitle" Text="{Binding Title}" FontSize="20" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" />
-                                <TextBlock Margin="0,2,0,0" Text="{Binding Subtitle}" FontSize="11.5" Foreground="#B8FFFFFF" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Margin="0,2,0,0" Text="{Binding Subtitle}" FontSize="11.5" Foreground="#B8FFFFFF" TextTrimming="CharacterEllipsis" ToolTip="{Binding Subtitle}" />
                             </StackPanel>
                             <ProgressBar Height="4" Margin="8" VerticalAlignment="Bottom" Minimum="0" Maximum="100" Value="{Binding Progress, Mode=OneWay}" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" />
                         </Grid>
