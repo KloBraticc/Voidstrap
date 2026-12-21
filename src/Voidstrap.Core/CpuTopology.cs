@@ -64,11 +64,12 @@ public static class CpuTopology
 
 	private static int[] ReadList(string name)
 	{
-		if (!HostSystem.UsesLinuxHost)
+		string path = CpuRoot + name;
+		if (!HostSystem.UsesLinuxHost || !File.Exists(path))
 			return [];
 		try
 		{
-			return ParseList(File.ReadAllText(CpuRoot + name));
+			return ParseList(File.ReadAllText(path));
 		}
 		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
 		{
