@@ -30,6 +30,7 @@ internal static partial class HiddenErrorLog
     private static readonly DateTime SessionStarted = DateTime.UtcNow;
 
     private static readonly Regex HashCodePattern = new(@"\s*\(HashCode=\d+\)", RegexOptions.Compiled);
+    private static readonly Regex EmbeddedExceptionPattern = new(@"\s*\w+Exception:'.*?'(?=\s*BindingExpression:)", RegexOptions.Compiled | RegexOptions.Singleline);
 
     private static readonly ConcurrentDictionary<string, int> Sites = new(StringComparer.Ordinal);
 
@@ -753,7 +754,7 @@ internal static partial class HiddenErrorLog
             _inside = true;
             try
             {
-                string text = Trim(HashCodePattern.Replace(message, ""));
+                string text = Trim(EmbeddedExceptionPattern.Replace(HashCodePattern.Replace(message, ""), ""));
                 if (Seen.Count < MaxDistinctSites && Seen.TryAdd(category + text, 0))
                     App.Logger.WriteLine(category, text);
             }
