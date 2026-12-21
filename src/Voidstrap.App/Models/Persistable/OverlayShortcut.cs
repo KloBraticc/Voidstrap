@@ -28,7 +28,7 @@ public sealed partial class OverlayShortcut
             return "None";
         List<string> parts = new();
         if ((Modifiers & Control) != 0)
-            parts.Add("Ctrl");
+            parts.Add(Voidstrap.Utility.Platform.IsMacOS ? "Command" : "Ctrl");
         if ((Modifiers & Alt) != 0)
             parts.Add(Voidstrap.Utility.Platform.IsMacOS ? "Option" : "Alt");
         if ((Modifiers & Shift) != 0)

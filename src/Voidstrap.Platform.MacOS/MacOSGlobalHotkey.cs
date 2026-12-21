@@ -9,7 +9,7 @@ public sealed partial class MacOSGlobalHotkey : IDisposable
     private readonly Handler _callback;
     private readonly Action _pressed;
     private readonly HotkeyId _id;
-    private nint _hotkey;
+    private readonly List<nint> _hotkeys = [];
     private nint _handler;
     private bool _down;
     private bool _disposed;
@@ -31,9 +31,14 @@ public sealed partial class MacOSGlobalHotkey : IDisposable
         EventType[] events = [new() { Class = 0x6B657962, Kind = 5 }, new() { Class = 0x6B657962, Kind = 6 }];
         if (InstallEventHandler(GetApplicationEventTarget(), _callback, 2, events, 0, out _handler) != 0)
             return;
-        uint mask = ((modifiers & 1) != 0 ? 0x0800u : 0) | ((modifiers & 2) != 0 ? 0x1000u : 0)
-            | ((modifiers & 4) != 0 ? 0x0200u : 0) | ((modifiers & 8) != 0 ? 0x0100u : 0);
-        IsRegistered = RegisterEventHotKey(code, mask, _id, GetApplicationEventTarget(), 0, out _hotkey) == 0;
+        uint mask = ((modifiers & 1) != 0 ? 0x0800u : 0) | ((modifiers & 4) != 0 ? 0x0200u : 0) | ((modifiers & 8) != 0 ? 0x0100u : 0);
+        uint[] masks = (modifiers & 2) != 0 ? [mask | 0x0100u, mask | 0x1000u] : [mask];
+        foreach (uint variant in masks.Distinct())
+        {
+            if (RegisterEventHotKey(code, variant, _id, GetApplicationEventTarget(), 0, out nint hotkey) == 0)
+                _hotkeys.Add(hotkey);
+        }
+        IsRegistered = _hotkeys.Count > 0;
     }
 
     public bool IsRegistered { get; }
@@ -73,11 +78,12 @@ public sealed partial class MacOSGlobalHotkey : IDisposable
         if (_disposed)
             return;
         _disposed = true;
-        if (_hotkey != 0)
-            UnregisterEventHotKey(_hotkey);
+        foreach (nint hotkey in _hotkeys)
+            UnregisterEventHotKey(hotkey);
+        _hotkeys.Clear();
         if (_handler != 0)
             RemoveEventHandler(_handler);
-        _hotkey = _handler = 0;
+        _handler = 0;
         GC.SuppressFinalize(this);
     }
 
