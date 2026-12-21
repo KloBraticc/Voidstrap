@@ -282,7 +282,7 @@ namespace Voidstrap.UI.ViewModels.Pages
 
                 List<DiscoverGameEntry> discoverGames = picks.Concat(featuredCandidates).ToList();
                 await Task.WhenAll(
-                        FillDiscoverThumbnailsAsync(discoverGames),
+                        FillDiscoverThumbnailsAsync(discoverGames, CancellationToken.None),
                         FillGamePricesAsync(discoverGames, CancellationToken.None)
                     )
                     .ConfigureAwait(false);
@@ -604,7 +604,7 @@ namespace Voidstrap.UI.ViewModels.Pages
             }
         }
 
-        private static async Task FillDiscoverThumbnailsAsync(List<DiscoverGameEntry> games)
+        internal static async Task FillDiscoverThumbnailsAsync(List<DiscoverGameEntry> games, CancellationToken token)
         {
             Dictionary<long, List<DiscoverGameEntry>> byId = games.GroupBy(game => game.UniverseId).ToDictionary(group => group.Key, group => group.ToList());
             List<long> ids = byId.Keys.ToList();
@@ -615,7 +615,7 @@ namespace Voidstrap.UI.ViewModels.Pages
                     .SendGetWithCookieAsync(
                         "https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=" + chunk + "&countPerUniverse=1&defaults=true&size=768x432&format=Png&isCircular=false",
                         null,
-                        CancellationToken.None
+                        token
                     )
                     .ConfigureAwait(false);
                 if (response.StatusCode != 200 || response.Body == null)

@@ -16,17 +16,17 @@
     <ui:TitleBar Icon="pack://application:,,,/Voidstrap.png" Grid.Row="0" Padding="8" CanMaximize="False" KeyboardNavigation.TabNavigation="None" ShowMaximize="False" ShowMinimize="False" Title="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" />
 
     <StackPanel Grid.Row="1" Margin="16,8,16,16">
-      <Border x:Name="ReelWindow" Height="170" CornerRadius="12" ClipToBounds="True" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
-        <Grid>
-          <ItemsControl x:Name="Reel" Focusable="False">
-            <ItemsControl.RenderTransform>
-              <TranslateTransform x:Name="ReelTransform" />
-            </ItemsControl.RenderTransform>
-            <ItemsControl.ItemTemplate>
-              <DataTemplate>
-                <Grid Height="170" ClipToBounds="True">
-                  <Border x:Name="TileCard" Margin="10" CornerRadius="10" ClipToBounds="True" Background="{DynamicResource ControlFillColorSecondaryBrush}">
-                    <Grid>
+      <Border Height="172" CornerRadius="12" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
+        <Grid util:RoundedClip.Radius="11">
+          <Canvas x:Name="ReelView" ClipToBounds="True">
+            <ItemsControl x:Name="Reel" Width="{Binding ActualWidth, ElementName=ReelView}" Focusable="False">
+              <ItemsControl.RenderTransform>
+                <TranslateTransform x:Name="ReelTransform" />
+              </ItemsControl.RenderTransform>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid Height="170">
+                    <Grid Margin="10" util:RoundedClip.Radius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}">
                       <ui:SymbolIcon Symbol="Games24" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
                       <Image util:DynamicRenderSystem.LazyImageSource="{Binding ThumbnailUrl, TargetNullValue={x:Null}, FallbackValue={x:Null}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" />
                       <Border x:Name="NameStrip" VerticalAlignment="Bottom" Padding="12,26,12,8">
@@ -39,16 +39,16 @@
                         <TextBlock FontSize="13" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
                       </Border>
                     </Grid>
-                  </Border>
-                </Grid>
-                <DataTemplate.Triggers>
-                  <DataTrigger Binding="{Binding Name}" Value="">
-                    <Setter TargetName="NameStrip" Property="Visibility" Value="Collapsed" />
-                  </DataTrigger>
-                </DataTemplate.Triggers>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
+                  </Grid>
+                  <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Name}" Value="">
+                      <Setter TargetName="NameStrip" Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                  </DataTemplate.Triggers>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Canvas>
           <StackPanel x:Name="MessagePanel" Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
             <ui:SymbolIcon Symbol="ArrowShuffle24" FontSize="36" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
             <TextBlock x:Name="MessageText" Margin="0,10,0,0" FontSize="13" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
@@ -59,7 +59,7 @@
         <ui:SymbolIcon x:Name="StatusIcon" Symbol="ArrowShuffle24" FontSize="18" VerticalAlignment="Center" Foreground="{DynamicResource SystemAccentColorSecondaryBrush}" />
         <TextBlock x:Name="StatusText" Margin="8,0,0,0" VerticalAlignment="Center" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{resources:Loc Library_Roll_Rolling}" />
       </StackPanel>
-      <StackPanel x:Name="ResultPanel" Margin="0,12,0,0" Visibility="Collapsed">
+      <StackPanel x:Name="ResultPanel" Margin="0,12,0,0" Visibility="Hidden">
         <TextBlock x:Name="ResultName" HorizontalAlignment="Center" FontSize="16" FontWeight="SemiBold" TextAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
         <StackPanel Margin="0,4,0,0" HorizontalAlignment="Center" Orientation="Horizontal">
           <ui:SymbolIcon Symbol="People16" FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />

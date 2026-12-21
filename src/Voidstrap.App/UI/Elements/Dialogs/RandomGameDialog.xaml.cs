@@ -120,7 +120,7 @@ public partial class RandomGameDialog : WpfUiWindow
         PlayButton.IsEnabled = false;
         ViewButton.IsEnabled = false;
         RollAgainButton.IsEnabled = false;
-        ResultPanel.Visibility = Visibility.Collapsed;
+        ResultPanel.Visibility = Visibility.Hidden;
         MessagePanel.Visibility = Visibility.Collapsed;
         Reel.Visibility = Visibility.Visible;
         StatusPanel.Visibility = Visibility.Visible;
@@ -131,6 +131,7 @@ public partial class RandomGameDialog : WpfUiWindow
         _reel.Clear();
         for (int index = 0; index < FillerTileCount; index++)
             _reel.Add(fillers[index]);
+        _ = FillThumbnailsAsync(fillers, token);
         StopReelAnimation();
         ReelTransform.Y = 0;
 
@@ -161,6 +162,7 @@ public partial class RandomGameDialog : WpfUiWindow
                         PlaceId = outcome.PlaceId,
                         Name = "Place " + outcome.PlaceId.ToString(CultureInfo.InvariantCulture),
                     };
+                await FillThumbnailsAsync(new List<DiscoverGameEntry> { game }, token).ConfigureAwait(true);
                 if (string.IsNullOrEmpty(game.ThumbnailUrl))
                     await HomePageViewModel.FillGameIconsAsync(new List<DiscoverGameEntry> { game }, token).ConfigureAwait(true);
             }
@@ -187,7 +189,6 @@ public partial class RandomGameDialog : WpfUiWindow
         }
 
         _result = game;
-        StatusText.Text = Strings.Library_Roll_Result;
         _reel.Add(game);
         _reel.Add(trailing);
         double targetOffset = -TileHeight * FillerTileCount;
@@ -207,6 +208,21 @@ public partial class RandomGameDialog : WpfUiWindow
         };
         _landingAnimation.Completed += Landing_Completed;
         ReelTransform.BeginAnimation(TranslateTransform.YProperty, _landingAnimation);
+    }
+
+    private static async Task FillThumbnailsAsync(List<DiscoverGameEntry> games, CancellationToken token)
+    {
+        const string LOG_IDENT = "RandomGameDialog::FillThumbnailsAsync";
+
+        try
+        {
+            await HomePageViewModel.FillDiscoverThumbnailsAsync(games.FindAll(static game => game.UniverseId > 0), token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "Could not load the game pictures: " + ex.Message);
+        }
     }
 
     private void Landing_Completed(object? sender, EventArgs e)
@@ -244,7 +260,7 @@ public partial class RandomGameDialog : WpfUiWindow
         StopReelAnimation();
         _reel.Clear();
         Reel.Visibility = Visibility.Collapsed;
-        StatusPanel.Visibility = Visibility.Collapsed;
+        StatusPanel.Visibility = Visibility.Hidden;
         MessageText.Text = message;
         MessagePanel.Visibility = Visibility.Visible;
     }
