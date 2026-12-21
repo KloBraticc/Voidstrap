@@ -29,7 +29,7 @@ public sealed partial class SessionPanelWindow
 
     private void OnGestureStarted(object sender, DragStartedEventArgs e)
     {
-        if (!PortableOverlay.Active || !_placed || !PortableOverlay.TryGetPointer(out Point pointer, out _))
+        if (!PortableOverlay.Active || !_placed || sender is not Thumb thumb || !PortableOverlay.TryGetPointer(out _, out _))
             return;
         EndGesture();
         PanelEdges edges =
@@ -39,7 +39,8 @@ public sealed partial class SessionPanelWindow
             : sender == _resizeLeft ? PanelEdges.Left
             : sender == _resizeBottomLeft ? PanelEdges.Left | PanelEdges.Bottom
             : PanelEdges.None;
-        _gesture = new PointerGesture(edges, pointer, new Rect(_lastLeft, _lastTop, _lastWidth, _lastHeight));
+        Point pressed = thumb.TranslatePoint(new Point(e.HorizontalOffset, e.VerticalOffset), this);
+        _gesture = new PointerGesture(edges, new Point(_lastLeft + pressed.X, _lastTop + pressed.Y), new Rect(_lastLeft, _lastTop, _lastWidth, _lastHeight));
         _gestureTimer = new DispatcherTimer(DispatcherPriority.Render, Dispatcher) { Interval = GestureInterval };
         _gestureTimer.Tick += OnGestureTick;
         _gestureTimer.Start();
