@@ -308,9 +308,9 @@ namespace Voidstrap.UI.Elements.Overlay
             {
                 double nextW = Math.Max(48, Math.Ceiling(desired.Width));
                 double nextH = Math.Max(24, Math.Ceiling(desired.Height));
-                if (Math.Abs(Width - nextW) > 0.5)
+                if (!(Math.Abs(Width - nextW) <= 0.5))
                     Width = nextW;
-                if (Math.Abs(Height - nextH) > 0.5)
+                if (!(Math.Abs(Height - nextH) <= 0.5))
                     Height = nextH;
             }
             else if (IsLoaded)
