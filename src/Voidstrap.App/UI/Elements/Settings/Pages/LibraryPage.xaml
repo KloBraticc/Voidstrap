@@ -782,6 +782,7 @@
                           <TextBlock FontSize="12" Text="{resources:Loc Library_Badges_Tab}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
                         </StackPanel>
                       </TabItem.Header>
+                      <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,6,0">
                       <StackPanel Margin="10">
                         <Border Margin="0,0,0,10" Padding="12,10" CornerRadius="8" Background="{DynamicResource ControlFillColorDefaultBrush}" Visibility="{Binding BadgeSummaryVisibility}">
                           <Grid>
@@ -835,6 +836,7 @@
                           </ItemsControl.ItemTemplate>
                         </ItemsControl>
                       </StackPanel>
+                      </ScrollViewer>
                     </TabItem>
                     <TabItem>
                       <TabItem.Header>
@@ -843,6 +845,7 @@
                           <TextBlock FontSize="12" Text="{resources:Loc Ui_Pages_Store}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
                         </StackPanel>
                       </TabItem.Header>
+                      <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,6,0">
                       <StackPanel Margin="10">
                         <ProgressBar Height="4" Margin="0,0,0,10" IsIndeterminate="True" Visibility="{Binding GamePassesLoading, Converter={StaticResource BoolToVis}}" />
                         <TextBlock Margin="0,0,0,10" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding GamePassStatus}" Visibility="{Binding GamePassStatusVisibility}" />
@@ -880,6 +883,7 @@
                           </ItemsControl.ItemTemplate>
                         </ItemsControl>
                       </StackPanel>
+                      </ScrollViewer>
                     </TabItem>
                     <TabItem IsSelected="{Binding IsSubplacesTabSelected, Mode=TwoWay}">
                       <TabItem.Header>
@@ -888,6 +892,7 @@
                           <TextBlock FontSize="12" Text="{resources:Loc Library_SubplacesTab}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TabItem}}" />
                         </StackPanel>
                       </TabItem.Header>
+                      <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,6,0">
                       <StackPanel Margin="10">
                         <ProgressBar Height="4" Margin="0,0,0,10" IsIndeterminate="True" Visibility="{Binding SubplacesLoading, Converter={StaticResource BoolToVis}}" />
                         <TextBlock Margin="0,0,0,10" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SubplaceStatus}" />
@@ -914,6 +919,7 @@
                         </ItemsControl>
                         <TextBlock Margin="0,8,0,0" FontSize="11" Text="{resources:Loc Shortcuts_SubplaceAccess}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
                       </StackPanel>
+                      </ScrollViewer>
                     </TabItem>
                   </TabControl>
                 </StackPanel>
