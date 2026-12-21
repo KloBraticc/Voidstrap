@@ -84,7 +84,9 @@
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*" />
               <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
+            <controls:AiContentTag x:Name="AiTag" Grid.Column="2" Margin="10,2,0,0" VerticalAlignment="Center" />
             <TextBlock x:Name="TitleText" Grid.Column="0" FontSize="24" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
             <Border x:Name="PriceChip" Grid.Column="1" Margin="10,2,0,0" Padding="10,4" CornerRadius="6" Background="#33FFFFFF" VerticalAlignment="Center" Visibility="Collapsed">
               <StackPanel Orientation="Horizontal" VerticalAlignment="Center">

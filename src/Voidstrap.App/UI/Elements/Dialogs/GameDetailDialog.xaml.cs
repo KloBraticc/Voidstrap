@@ -35,6 +35,7 @@ namespace Voidstrap.UI.Elements.Dialogs
             DataContext = this;
             InitializeComponent();
             TitleText.Text = string.IsNullOrEmpty(name) ? $"Place {placeId}" : name;
+            AiTag.UniverseId = universeId;
             if (universeId != 0)
             {
                 bool hasPurchased = GameLiveData.TryGetPurchased(universeId, out bool cachedOwned);
@@ -80,6 +81,7 @@ namespace Voidstrap.UI.Elements.Dialogs
                 if (_universeId != 0)
                 {
                     VoteBar.UniverseId = _universeId;
+                    AiTag.UniverseId = _universeId;
                     if (GameLiveData.TryGetPrice(_universeId, out long? cachedPrice))
                     {
                         bool? cachedOwned = GameLiveData.TryGetPurchased(_universeId, out bool owned) ? owned : null;
