@@ -1,9 +1,45 @@
 <UserControl x:Class="Voidstrap.UI.Elements.Controls.AiContentTag" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Visibility="Collapsed">
-  <Border CornerRadius="6" Padding="7,3" Background="#E0532D8C" BorderBrush="#66C9A8FF" BorderThickness="1">
+  <UserControl.Resources>
+    <CubicEase x:Key="RevealEase" EasingMode="EaseOut" />
+    <CubicEase x:Key="HideEase" EasingMode="EaseIn" />
+  </UserControl.Resources>
+  <Border x:Name="Pill" Height="26" MinWidth="26" CornerRadius="13" Padding="5,0" Background="#D9161616" BorderBrush="#33FFFFFF" BorderThickness="1" HorizontalAlignment="Left" Cursor="Help">
+    <Border.Triggers>
+      <EventTrigger RoutedEvent="MouseEnter">
+        <BeginStoryboard>
+          <Storyboard>
+            <DoubleAnimation Storyboard.TargetName="Reveal" Storyboard.TargetProperty="MaxWidth" To="240" Duration="0:0:0.32" EasingFunction="{StaticResource RevealEase}" />
+            <DoubleAnimation Storyboard.TargetName="Reveal" Storyboard.TargetProperty="Opacity" To="1" BeginTime="0:0:0.08" Duration="0:0:0.26" EasingFunction="{StaticResource RevealEase}" />
+            <DoubleAnimation Storyboard.TargetName="RevealShift" Storyboard.TargetProperty="X" To="0" BeginTime="0:0:0.06" Duration="0:0:0.3" EasingFunction="{StaticResource RevealEase}" />
+            <DoubleAnimation Storyboard.TargetName="IconSpin" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:0.45" EasingFunction="{StaticResource RevealEase}" />
+            <ColorAnimation Storyboard.TargetName="Pill" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)" To="#66FFFFFF" Duration="0:0:0.25" />
+          </Storyboard>
+        </BeginStoryboard>
+      </EventTrigger>
+      <EventTrigger RoutedEvent="MouseLeave">
+        <BeginStoryboard>
+          <Storyboard>
+            <DoubleAnimation Storyboard.TargetName="Reveal" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" EasingFunction="{StaticResource HideEase}" />
+            <DoubleAnimation Storyboard.TargetName="RevealShift" Storyboard.TargetProperty="X" To="-8" Duration="0:0:0.18" EasingFunction="{StaticResource HideEase}" />
+            <DoubleAnimation Storyboard.TargetName="Reveal" Storyboard.TargetProperty="MaxWidth" To="0" BeginTime="0:0:0.06" Duration="0:0:0.22" EasingFunction="{StaticResource HideEase}" />
+            <ColorAnimation Storyboard.TargetName="Pill" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)" To="#33FFFFFF" Duration="0:0:0.25" />
+          </Storyboard>
+        </BeginStoryboard>
+      </EventTrigger>
+    </Border.Triggers>
     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-      <ui:SymbolIcon Symbol="Sparkle16" FontSize="12" Foreground="White" VerticalAlignment="Center" Filled="True" />
-      <TextBlock x:Name="AssistantText" Margin="4,0,0,0" FontSize="11.5" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" Text="{resources:Loc AiContent_Tag}" ToolTip="{resources:Loc AiContent_Tooltip}" />
-      <TextBlock x:Name="BuildText" Margin="4,0,0,0" FontSize="11.5" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" Text="{resources:Loc AiContent_BuildTag}" ToolTip="{resources:Loc AiContent_BuildTooltip}" />
+      <ui:SymbolIcon Symbol="QuestionCircle16" FontSize="15" Foreground="White" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+        <ui:SymbolIcon.RenderTransform>
+          <RotateTransform x:Name="IconSpin" />
+        </ui:SymbolIcon.RenderTransform>
+      </ui:SymbolIcon>
+      <Grid x:Name="Reveal" MaxWidth="0" Opacity="0" ClipToBounds="True" VerticalAlignment="Center">
+        <Grid.RenderTransform>
+          <TranslateTransform x:Name="RevealShift" X="-8" />
+        </Grid.RenderTransform>
+        <TextBlock x:Name="AssistantText" Margin="6,0,4,0" FontSize="11.5" FontWeight="SemiBold" Foreground="White" TextWrapping="NoWrap" Text="{resources:Loc AiContent_Tag}" />
+        <TextBlock x:Name="BuildText" Margin="6,0,4,0" FontSize="11.5" FontWeight="SemiBold" Foreground="White" TextWrapping="NoWrap" Text="{resources:Loc AiContent_BuildTag}" />
+      </Grid>
     </StackPanel>
   </Border>
 </UserControl>

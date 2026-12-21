@@ -42,6 +42,12 @@ public partial class AiContentTag : UserControl
         AiContentKind kind = result?.Kind ?? AiContentKind.None;
         AssistantText.Visibility = kind == AiContentKind.Assistant ? Visibility.Visible : Visibility.Collapsed;
         BuildText.Visibility = kind == AiContentKind.Build ? Visibility.Visible : Visibility.Collapsed;
+        Pill.ToolTip = kind switch
+        {
+            AiContentKind.Assistant => Strings.AiContent_Tooltip,
+            AiContentKind.Build => Strings.AiContent_BuildTooltip,
+            _ => null,
+        };
         Visibility = kind == AiContentKind.None ? Visibility.Collapsed : Visibility.Visible;
     }
 }
