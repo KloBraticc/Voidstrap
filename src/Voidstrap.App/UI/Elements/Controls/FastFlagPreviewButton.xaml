@@ -10,7 +10,7 @@
     <Border x:Name="PreviewButton" Margin="6,0,0,0" Padding="2" Background="Transparent" Focusable="False" Cursor="Arrow" AutomationProperties.Name="{resources:Loc Ui_FastFlags_Preview_Button}" MouseEnter="OnEyeEnter" MouseLeave="OnPointerLeave">
       <ui:SymbolIcon Symbol="Eye24" FontSize="16" Foreground="{DynamicResource AccentColorSecondaryBrush}" />
     </Border>
-    <Popup x:Name="PreviewPopup" PlacementTarget="{Binding ElementName=PreviewButton}" Placement="Mouse" HorizontalOffset="18" VerticalOffset="18" AllowsTransparency="True" StaysOpen="True" Opened="OnTipOpened" Closed="OnTipClosed">
+    <Popup x:Name="PreviewPopup" PlacementTarget="{Binding ElementName=PreviewButton}" Placement="Bottom" VerticalOffset="6" AllowsTransparency="True" StaysOpen="True" Opened="OnTipOpened" Closed="OnTipClosed">
       <Border x:Name="PopupCard" Padding="8" CornerRadius="8" Background="{DynamicResource ApplicationBackgroundBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" MouseLeave="OnPointerLeave">
         <StackPanel>
         <Grid>
