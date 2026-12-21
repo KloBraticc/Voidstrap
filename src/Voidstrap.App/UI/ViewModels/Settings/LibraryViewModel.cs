@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -2381,6 +2381,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                             long universeId = idProp.GetInt64();
                             long up = item.TryGetProperty("upVotes", out JsonElement upProp) ? upProp.GetInt64() : 0;
                             long down = item.TryGetProperty("downVotes", out JsonElement downProp) ? downProp.GetInt64() : 0;
+                            Integrations.GameLiveData.RememberVotes(universeId, up, down);
                             if (byUniverse.TryGetValue(universeId, out LibraryGameEntry? game) && up + down > 0)
                                 game.LikePercent = $"{Math.Round(up * 100.0 / (up + down))}%";
                         }

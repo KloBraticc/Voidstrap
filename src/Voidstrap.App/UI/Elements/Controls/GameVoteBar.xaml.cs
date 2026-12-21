@@ -104,11 +104,12 @@ public partial class GameVoteBar : UserControl
         try
         {
             _ = GameLiveData.RefreshUserVoteAsync(universeId, token);
-            int delay = 20;
+            int retry = 5;
             while (!token.IsCancellationRequested)
             {
                 GameVoteCounts? counts = await GameLiveData.RefreshVotesAsync(universeId, token).ConfigureAwait(false);
-                delay = counts == null || GameLiveData.InBackoff() ? Math.Min(delay * 2, 160) : 20;
+                int delay = counts == null ? retry : 20;
+                retry = counts == null ? Math.Min(retry * 2, 60) : 5;
                 await Task.Delay(TimeSpan.FromSeconds(delay), token).ConfigureAwait(false);
             }
         }

@@ -50,6 +50,8 @@ public static class GameLiveData
 
     private static long _backoffUntilTicks;
 
+    private static long _voteBackoffUntilTicks;
+
     public static event EventHandler<long>? Changed;
 
     public static bool TryGetVotes(long universeId, out GameVoteCounts counts)
@@ -57,6 +59,17 @@ public static class GameLiveData
         bool found = Votes.TryGetValue(universeId, out (GameVoteCounts Value, DateTime At) entry);
         counts = entry.Value;
         return found;
+    }
+
+    public static void RememberVotes(long universeId, long up, long down)
+    {
+        if (universeId <= 0)
+            return;
+        GameVoteCounts counts = new(Math.Max(0, up), Math.Max(0, down));
+        bool changed = !Votes.TryGetValue(universeId, out (GameVoteCounts Value, DateTime At) old) || old.Value != counts;
+        Votes[universeId] = (counts, DateTime.UtcNow);
+        if (changed)
+            Raise(universeId);
     }
 
     public static bool TryGetStats(long universeId, out GameLiveStats stats)
@@ -317,7 +330,7 @@ public static class GameLiveData
             return null;
         if (Votes.TryGetValue(universeId, out (GameVoteCounts Value, DateTime At) cached) && DateTime.UtcNow - cached.At < FreshFor)
             return cached.Value;
-        if (!InBackoff())
+        if (!InVoteBackoff())
             await Shared("v" + universeId, () => FetchVotesAsync(universeId)).WaitAsync(token).ConfigureAwait(false);
         return Votes.TryGetValue(universeId, out cached) ? cached.Value : null;
     }
@@ -334,6 +347,8 @@ public static class GameLiveData
     }
 
     public static bool InBackoff() => DateTime.UtcNow.Ticks < Interlocked.Read(ref _backoffUntilTicks);
+
+    public static bool InVoteBackoff() => DateTime.UtcNow.Ticks < Interlocked.Read(ref _voteBackoffUntilTicks);
 
     public static async Task RefreshUserVoteAsync(long universeId, CancellationToken token)
     {
@@ -471,15 +486,11 @@ public static class GameLiveData
             JsonElement item = data[0];
             long up = item.TryGetProperty("upVotes", out JsonElement u) && u.ValueKind == JsonValueKind.Number ? u.GetInt64() : 0;
             long down = item.TryGetProperty("downVotes", out JsonElement d) && d.ValueKind == JsonValueKind.Number ? d.GetInt64() : 0;
-            GameVoteCounts counts = new(up, down);
-            bool changed = !Votes.TryGetValue(universeId, out (GameVoteCounts Value, DateTime At) old) || old.Value != counts;
-            Votes[universeId] = (counts, DateTime.UtcNow);
-            if (changed)
-                Raise(universeId);
+            RememberVotes(universeId, up, down);
         }
         catch (Exception ex)
         {
-            Backoff(IsRateLimit(ex) ? TimeSpan.FromSeconds(60) : TimeSpan.FromSeconds(15));
+            Backoff(ref _voteBackoffUntilTicks, IsRateLimit(ex) ? TimeSpan.FromSeconds(30) : TimeSpan.FromSeconds(10));
             App.Logger.WriteLine(LOG_IDENT, ex.Message);
         }
     }
@@ -522,12 +533,14 @@ public static class GameLiveData
         || ex is HttpRequestException { StatusCode: HttpStatusCode.TooManyRequests }
         || ex.Message.Contains("429", StringComparison.Ordinal);
 
-    private static void Backoff(TimeSpan span)
+    private static void Backoff(TimeSpan span) => Backoff(ref _backoffUntilTicks, span);
+
+    private static void Backoff(ref long untilTicks, TimeSpan span)
     {
         long until = DateTime.UtcNow.Add(span).Ticks;
-        long current = Interlocked.Read(ref _backoffUntilTicks);
+        long current = Interlocked.Read(ref untilTicks);
         if (until > current)
-            Interlocked.Exchange(ref _backoffUntilTicks, until);
+            Interlocked.Exchange(ref untilTicks, until);
     }
 
     private static void Raise(long universeId)
