@@ -38,7 +38,7 @@
               <ControlTemplate.Triggers>
                 <MultiDataTrigger>
                   <MultiDataTrigger.Conditions>
-                    <Condition Property="IsMouseOver" Value="True" />
+                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
                     <Condition Binding="{Binding IsComingSoon}" Value="False" />
                   </MultiDataTrigger.Conditions>
                   <Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource LauncherControlBrush}" />

@@ -100,7 +100,7 @@
                 <Style.Triggers>
                     <MultiDataTrigger>
                         <MultiDataTrigger.Conditions>
-                            <Condition Property="IsMouseOver" Value="True" />
+                            <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
                             <Condition Binding="{Binding IsComingSoon}" Value="False" />
                         </MultiDataTrigger.Conditions>
                         <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
@@ -233,7 +233,7 @@
                     </DataTrigger>
                     <MultiDataTrigger>
                         <MultiDataTrigger.Conditions>
-                            <Condition SourceName="Card" Property="IsMouseOver" Value="True" />
+                            <Condition Binding="{Binding IsMouseOver, ElementName=Card}" Value="True" />
                             <Condition Binding="{Binding IsComingSoon}" Value="False" />
                         </MultiDataTrigger.Conditions>
                         <MultiDataTrigger.EnterActions>
