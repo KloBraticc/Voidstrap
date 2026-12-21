@@ -624,6 +624,14 @@ namespace Voidstrap.Resources {
 
         public static string Ui_Mods_CustomCursor => ResourceManager.GetString("Ui.Mods.CustomCursor", resourceCulture);
 
+        public static string Ui_Mods_CustomCursorSize => ResourceManager.GetString("Ui.Mods.CustomCursorSize", resourceCulture);
+
+        public static string Ui_Mods_CustomCursorSizeDescription => ResourceManager.GetString("Ui.Mods.CustomCursorSizeDescription", resourceCulture);
+
+        public static string Ui_Mods_CustomCursorSizeDefault => ResourceManager.GetString("Ui.Mods.CustomCursorSizeDefault", resourceCulture);
+
+        public static string Ui_Mods_CustomCursorPreviewEmpty => ResourceManager.GetString("Ui.Mods.CustomCursorPreviewEmpty", resourceCulture);
+
         public static string Ui_Mods_UseOneImageForThePointer => ResourceManager.GetString("Ui.Mods.UseOneImageForThePointer", resourceCulture);
 
         public static string Ui_Mods_CustomDragCursor => ResourceManager.GetString("Ui.Mods.CustomDragCursor", resourceCulture);

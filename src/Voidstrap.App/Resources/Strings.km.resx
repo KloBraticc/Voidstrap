@@ -2593,6 +2593,18 @@ Windows នឹងសួរអ្នកឱ្យបញ្ជាក់ពីកា
   <data name="Ui.Mods.CustomCursorSets" xml:space="preserve">
     <value>សំណុំទស្សន៍ទ្រនិចផ្ទាល់ខ្លួន</value>
   </data>
+  <data name="Ui.Mods.CustomCursorSize" xml:space="preserve">
+    <value>Cursor size</value>
+  </data>
+  <data name="Ui.Mods.CustomCursorSizeDescription" xml:space="preserve">
+    <value>Choose how large the cursor mod images appear in Roblox. The default is 64 px.</value>
+  </data>
+  <data name="Ui.Mods.CustomCursorSizeDefault" xml:space="preserve">
+    <value>Default: 64 px</value>
+  </data>
+  <data name="Ui.Mods.CustomCursorPreviewEmpty" xml:space="preserve">
+    <value>Choose a cursor style or custom image to preview the size here.</value>
+  </data>
   <data name="Ui.Mods.KeepSeveralCursorSetsReadyAnd" xml:space="preserve">
     <value>រក្សាសំណុំទស្សន៍ទ្រនិចជាច្រើនរួចរាល់ហើយប្តូររវាងពួកវាដោយចុចតែម្តង។</value>
   </data>

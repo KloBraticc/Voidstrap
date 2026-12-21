@@ -2593,6 +2593,18 @@ Windows तुम्हाला पुढे प्रमाणपत्र ह
   <data name="Ui.Mods.CustomCursorSets" xml:space="preserve">
     <value>सानुकूल कर्सर संच</value>
   </data>
+  <data name="Ui.Mods.CustomCursorSize" xml:space="preserve">
+    <value>Cursor size</value>
+  </data>
+  <data name="Ui.Mods.CustomCursorSizeDescription" xml:space="preserve">
+    <value>Choose how large the cursor mod images appear in Roblox. The default is 64 px.</value>
+  </data>
+  <data name="Ui.Mods.CustomCursorSizeDefault" xml:space="preserve">
+    <value>Default: 64 px</value>
+  </data>
+  <data name="Ui.Mods.CustomCursorPreviewEmpty" xml:space="preserve">
+    <value>Choose a cursor style or custom image to preview the size here.</value>
+  </data>
   <data name="Ui.Mods.KeepSeveralCursorSetsReadyAnd" xml:space="preserve">
     <value>अनेक कर्सर संच तयार ठेवा आणि एका क्लिकवर त्यांच्यामध्ये स्विच करा.</value>
   </data>

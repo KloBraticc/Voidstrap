@@ -2593,6 +2593,18 @@ Windows ඊළඟට සහතිකය මකා දැමීම තහවු�
   <data name="Ui.Mods.CustomCursorSets" xml:space="preserve">
     <value>අභිරුචි කර්සර කට්ටල</value>
   </data>
+  <data name="Ui.Mods.CustomCursorSize" xml:space="preserve">
+    <value>Cursor size</value>
+  </data>
+  <data name="Ui.Mods.CustomCursorSizeDescription" xml:space="preserve">
+    <value>Choose how large the cursor mod images appear in Roblox. The default is 64 px.</value>
+  </data>
+  <data name="Ui.Mods.CustomCursorSizeDefault" xml:space="preserve">
+    <value>Default: 64 px</value>
+  </data>
+  <data name="Ui.Mods.CustomCursorPreviewEmpty" xml:space="preserve">
+    <value>Choose a cursor style or custom image to preview the size here.</value>
+  </data>
   <data name="Ui.Mods.KeepSeveralCursorSetsReadyAnd" xml:space="preserve">
     <value>කර්සර කට්ටල කිහිපයක් සූදානම්ව තබාගෙන එක ක්ලික් එකකින් ඒවා අතර මාරු වන්න.</value>
   </data>

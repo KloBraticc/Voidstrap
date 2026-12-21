@@ -4,7 +4,7 @@ namespace Voidstrap.Utility;
 
 internal static class VoidstrapDefaultCursor
 {
-    private const string LegacyShiftlockHash = "22f8f40bc1289be24fe30afd32ea75de";
+    internal const string LegacyShiftlockHash = "22f8f40bc1289be24fe30afd32ea75de";
 
     internal static IReadOnlyDictionary<string, string> Files { get; } = new Dictionary<string, string>
     {
@@ -20,25 +20,7 @@ internal static class VoidstrapDefaultCursor
         RemoveLegacyShiftlock();
         if (App.Settings.Prop.CursorType != CursorType.VoidstrapDefault || string.IsNullOrWhiteSpace(Paths.Mods))
             return;
-
-        foreach ((string relativePath, string resourceName) in Files)
-        {
-            string destination = Path.Combine(Paths.Mods, relativePath.Replace('\\', Path.DirectorySeparatorChar));
-            try
-            {
-                byte[] resource = Resource.Get(resourceName);
-                if (File.Exists(destination) && File.ReadAllBytes(destination).SequenceEqual(resource))
-                    continue;
-
-                Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-                Filesystem.AssertReadOnly(destination);
-                File.WriteAllBytes(destination, resource);
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine("VoidstrapDefaultCursor", "Could not apply " + Path.GetFileName(destination) + ": " + ex.Message);
-            }
-        }
+        CursorManager.ApplyPresetFiles(Files, "VoidstrapDefaultCursor");
     }
 
     private static void RemoveLegacyShiftlock()

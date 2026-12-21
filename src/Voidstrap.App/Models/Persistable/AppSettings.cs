@@ -510,6 +510,7 @@ namespace Voidstrap.Models.Persistable
         public string CustomFontLocation { get; set; } = string.Empty;
         public CursorType CursorType { get; set; } = CursorType.VoidstrapDefault;
         public bool HasSelectedCursorType { get; set; }
+        public int CustomCursorSize { get; set; } = 64;
         public bool RobloxCursorOverride { get; set; }
         public int RobloxCursorOverrideSize { get; set; } = 32;
         public bool RobloxCursorOverrideCentered { get; set; }

@@ -6,9 +6,11 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Enums;
 using Voidstrap.Models.Attributes;
+using Voidstrap.UI.Converters;
 using Voidstrap.UI.Elements.Dialogs;
 using Voidstrap.Utility;
 using CursorType = Voidstrap.Enums.CursorType;
@@ -74,6 +76,10 @@ public sealed class CursorSlotViewModel : NotifyPropertyChangedViewModel
 public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
 {
     private string? _selectedSet;
+
+    private ImageSource? _customPreview;
+
+    private bool _applySizeQueued;
 
     public CursorSettingsViewModel()
     {
@@ -172,6 +178,49 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
             OnPropertyChanged();
         }
     }
+
+    public double CustomCursorSize
+    {
+        get => Math.Clamp(
+            App.Settings.Prop.CustomCursorSize,
+            CursorManager.MinimumCustomCursorSize,
+            CursorManager.MaximumCustomCursorSize
+        );
+        set
+        {
+            int size = Math.Clamp(
+                (int)Math.Round(value),
+                CursorManager.MinimumCustomCursorSize,
+                CursorManager.MaximumCustomCursorSize
+            );
+            if (App.Settings.Prop.CustomCursorSize == size)
+                return;
+            App.Settings.Prop.CustomCursorSize = size;
+            App.Settings.SaveDeferred();
+            OnPropertyChanged();
+            ScheduleApplyCustomSize();
+        }
+    }
+
+    public ImageSource? CustomPreview
+    {
+        get => _customPreview;
+        private set
+        {
+            if (ReferenceEquals(_customPreview, value))
+                return;
+            _customPreview = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasCustomPreview));
+        }
+    }
+
+    public bool HasCustomPreview => _customPreview != null;
+
+    public bool IsCursorSizeEditable =>
+        App.Settings.Prop.CursorType == CursorType.Custom
+            ? CustomSlots.Any(static slot => slot.HasImage) || ShiftLock.HasImage
+            : App.Settings.Prop.CursorType != CursorType.Default;
 
     public bool OverrideCentered
     {
@@ -525,6 +574,8 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
     {
         OnPropertyChanged(nameof(SelectedStyle));
         OnPropertyChanged(nameof(IsCustom));
+        OnPropertyChanged(nameof(IsCursorSizeEditable));
+        RefreshCustomPreview();
     }
 
     private void RefreshSlots()
@@ -532,7 +583,76 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
         foreach (CursorSlotViewModel slot in CustomSlots)
             slot.Refresh();
         ShiftLock.Refresh();
+        RefreshCustomPreview();
         OnPropertyChanged(nameof(HasCustomCursor));
+        OnPropertyChanged(nameof(IsCursorSizeEditable));
+    }
+
+    private void RefreshCustomPreview()
+    {
+        CursorType style = App.Settings.Prop.CursorType;
+        if (style == CursorType.Default)
+        {
+            CustomPreview = null;
+            return;
+        }
+        if (style != CursorType.Custom)
+        {
+            CustomPreview = CursorPreviewConverter.GetPreview(style);
+            return;
+        }
+        CursorSlot[] slots = [CursorSlot.Arrow, CursorSlot.ArrowFar, CursorSlot.Text, CursorSlot.Drag, CursorSlot.ShiftLock];
+        ImageSource? preview = null;
+        foreach (CursorSlot slot in slots)
+        {
+            string path = CursorManager.PreviewPath(slot);
+            if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+                continue;
+            preview = SafeImaging.FromFile(path, 128);
+            if (preview != null)
+                break;
+        }
+        CustomPreview = preview;
+    }
+
+    private void ScheduleApplyCustomSize()
+    {
+        if (_applySizeQueued)
+            return;
+        Application? application = Application.Current;
+        if (application == null || application.Dispatcher.HasShutdownStarted || application.Dispatcher.HasShutdownFinished)
+        {
+            ApplyCustomSizeCore();
+            return;
+        }
+        _applySizeQueued = true;
+        try
+        {
+            application.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(ApplyPendingCustomSize));
+        }
+        catch (InvalidOperationException)
+        {
+            _applySizeQueued = false;
+            ApplyCustomSizeCore();
+        }
+    }
+
+    private void ApplyPendingCustomSize()
+    {
+        _applySizeQueued = false;
+        ApplyCustomSizeCore();
+    }
+
+    private static void ApplyCustomSizeCore()
+    {
+        try
+        {
+            CursorManager.ApplyCustomSize();
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException("CursorSettingsViewModel", ex);
+        }
     }
 
     private void RefreshSetSlots()

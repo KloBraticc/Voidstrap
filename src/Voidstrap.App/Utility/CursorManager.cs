@@ -34,6 +34,10 @@ internal static class CursorManager
 
     private const int MaximumSetNameLength = 64;
 
+    internal const int MinimumCustomCursorSize = 16;
+
+    internal const int MaximumCustomCursorSize = 128;
+
     private static readonly byte[] PngSignature = { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A };
 
     private static readonly CursorSlot[] PointerSlots = { CursorSlot.Arrow, CursorSlot.ArrowFar, CursorSlot.Text, CursorSlot.Drag };
@@ -52,11 +56,17 @@ internal static class CursorManager
 
     private static CursorType CurrentStyle => App.Settings.Prop.CursorType;
 
+    internal static int CustomCursorSize =>
+        Math.Clamp(App.Settings.Prop.CustomCursorSize, MinimumCustomCursorSize, MaximumCustomCursorSize);
+
     internal static readonly char[] anyOf = new[] { '/', '\\' };
 
     internal static string PreviewPath(CursorSlot slot)
     {
-        return slot == CursorSlot.ShiftLock ? ModsPath(slot) : WorkingPath(slot);
+        if (slot != CursorSlot.ShiftLock)
+            return WorkingPath(slot);
+        string working = WorkingPath(slot);
+        return File.Exists(working) ? working : ModsPath(slot);
     }
 
     internal static string? SetPreviewPath(string? name, CursorSlot slot)
@@ -69,20 +79,30 @@ internal static class CursorManager
     internal static void EnsureInitialized()
     {
         VoidstrapDefaultCursor.EnsureSelection();
-        if (Directory.Exists(WorkingFolder))
-            return;
         try
         {
+            bool folderMissing = !Directory.Exists(WorkingFolder);
             Directory.CreateDirectory(WorkingFolder);
             bool rescued = false;
-            foreach (CursorSlot slot in PointerSlots)
+            if (folderMissing)
             {
-                string? existing = FindExistingModsFile(slot);
-                if (existing == null || MatchesPreset(slot, existing))
-                    continue;
-                Filesystem.CopyWritableFile(existing, WorkingPath(slot));
-                rescued = true;
+                foreach (CursorSlot slot in PointerSlots)
+                {
+                    string? existing = FindExistingModsFile(slot);
+                    if (existing == null || MatchesPreset(slot, existing))
+                        continue;
+                    Filesystem.CopyWritableFile(existing, WorkingPath(slot));
+                    rescued = true;
+                }
             }
+            string shiftLockWorking = WorkingPath(CursorSlot.ShiftLock);
+            string shiftLockMods = ModsPath(CursorSlot.ShiftLock);
+            if (
+                !File.Exists(shiftLockWorking)
+                && File.Exists(shiftLockMods)
+                && !string.Equals(MD5Hash.FromFile(shiftLockMods), VoidstrapDefaultCursor.LegacyShiftlockHash, StringComparison.OrdinalIgnoreCase)
+            )
+                Filesystem.CopyWritableFile(shiftLockMods, shiftLockWorking);
             if (rescued && CurrentStyle is CursorType.Default or CursorType.VoidstrapDefault)
                 SaveStyle(CursorType.Custom);
         }
@@ -94,30 +114,75 @@ internal static class CursorManager
 
     internal static void ApplyOnLaunch()
     {
+        const string LOG_IDENT = "CursorManager::ApplyOnLaunch";
         if (OverrideActive)
         {
             ApplyInvisibleCursor();
             return;
         }
         VoidstrapDefaultCursor.Apply();
-        if (CurrentStyle != CursorType.Custom)
+        if (CurrentStyle != CursorType.VoidstrapDefault)
+            SyncActiveStyleToMods(LOG_IDENT);
+        TrySyncShiftLockToMods(LOG_IDENT, "Could not apply the custom shift lock cursor: ");
+    }
+
+    internal static void ApplyCustomSize()
+    {
+        const string LOG_IDENT = "CursorManager::ApplyCustomSize";
+        if (OverrideActive)
             return;
-        foreach (CursorSlot slot in PointerSlots)
+        SyncActiveStyleToMods(LOG_IDENT);
+        TrySyncShiftLockToMods(LOG_IDENT, "Could not apply the custom shift lock cursor: ");
+    }
+
+    private static void SyncActiveStyleToMods(string logIdent)
+    {
+        if (CurrentStyle == CursorType.Custom)
+        {
+            foreach (CursorSlot slot in PointerSlots)
+            {
+                try
+                {
+                    SyncSlotToMods(slot);
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(logIdent, "Could not apply the custom " + slot + " cursor: " + ex.Message);
+                }
+            }
+            return;
+        }
+        if (CurrentStyle == CursorType.Default)
+            return;
+        if (CursorPresetTask.CreateMap().TryGetValue(CurrentStyle, out Dictionary<string, string>? files))
+            ApplyPresetFiles(files, logIdent);
+    }
+
+    internal static void ApplyPresetFiles(IReadOnlyDictionary<string, string> files, string logIdent)
+    {
+        foreach ((string relativePath, string resourceName) in files)
         {
             try
             {
-                string source = WorkingPath(slot);
-                string destination = ModsPath(slot);
-                bool upToDate = File.Exists(source)
-                    ? File.Exists(destination) && FilesEqual(source, destination)
-                    : !File.Exists(destination);
-                if (!upToDate)
-                    CopyWorkingToMods(slot);
+                string destination = Path.Combine(Paths.Mods, relativePath.Replace('\\', Path.DirectorySeparatorChar));
+                WriteIfChanged(destination, RenderForMods(Resource.Get(resourceName), relativePath));
             }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("CursorManager", "Could not apply the custom " + slot + " cursor: " + ex.Message);
+                App.Logger.WriteLine(logIdent, "Could not apply the " + CurrentStyle + " cursor: " + ex.Message);
             }
+        }
+    }
+
+    private static void TrySyncShiftLockToMods(string logIdent, string message)
+    {
+        try
+        {
+            SyncShiftLockToMods();
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(logIdent, message + ex.Message);
         }
     }
 
@@ -282,18 +347,11 @@ internal static class CursorManager
         if (style == CursorType.Custom)
         {
             foreach (CursorSlot slot in PointerSlots)
-                CopyWorkingToMods(slot);
+                SyncSlotToMods(slot);
         }
         else if (CursorPresetTask.CreateMap().TryGetValue(style, out Dictionary<string, string>? files))
-        {
-            foreach ((string relativePath, string resourceName) in files)
-            {
-                string destination = Path.Combine(Paths.Mods, relativePath.Replace('\\', Path.DirectorySeparatorChar));
-                Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-                Filesystem.AssertReadOnly(destination);
-                File.WriteAllBytes(destination, Resource.Get(resourceName));
-            }
-        }
+            ApplyPresetFiles(files, "CursorManager::ApplyStyle");
+        TrySyncShiftLockToMods("CursorManager::ApplyStyle", "Could not apply the custom shift lock cursor: ");
         SaveStyle(style);
     }
 
@@ -302,24 +360,26 @@ internal static class CursorManager
         byte[] png = EncodePng(sourcePath);
         if (slot == CursorSlot.ShiftLock)
         {
-            WriteFile(ModsPath(slot), png);
+            WriteFile(WorkingPath(slot), png);
+            SyncShiftLockToMods();
             return;
         }
         WriteFile(WorkingPath(slot), png);
         if (CurrentStyle == CursorType.Custom)
-            CopyWorkingToMods(slot);
+            SyncSlotToMods(slot);
     }
 
     internal static void ClearImage(CursorSlot slot)
     {
         if (slot == CursorSlot.ShiftLock)
         {
+            Filesystem.DeleteWritableFile(WorkingPath(slot));
             Filesystem.DeleteWritableFile(ModsPath(slot));
             return;
         }
         Filesystem.DeleteWritableFile(WorkingPath(slot));
         if (CurrentStyle == CursorType.Custom)
-            CopyWorkingToMods(slot);
+            SyncSlotToMods(slot);
     }
 
     internal static List<string> ListSets()
@@ -374,7 +434,9 @@ internal static class CursorManager
         string folder = ExistingSetFolder(name);
         foreach (CursorSlot slot in PointerSlots)
             CopyOrDelete(WorkingPath(slot), Path.Combine(folder, RelativePath(slot)));
-        CopyOrDelete(ModsPath(CursorSlot.ShiftLock), Path.Combine(folder, RelativePath(CursorSlot.ShiftLock)));
+        string shiftLock = WorkingPath(CursorSlot.ShiftLock);
+        string shiftLockSource = File.Exists(shiftLock) ? shiftLock : ModsPath(CursorSlot.ShiftLock);
+        CopyOrDelete(shiftLockSource, Path.Combine(folder, RelativePath(CursorSlot.ShiftLock)));
     }
 
     internal static void UseSet(string name)
@@ -384,7 +446,7 @@ internal static class CursorManager
             CopyOrDelete(Path.Combine(folder, RelativePath(slot)), WorkingPath(slot));
         string shiftLock = Path.Combine(folder, RelativePath(CursorSlot.ShiftLock));
         if (File.Exists(shiftLock))
-            Filesystem.CopyWritableFile(shiftLock, ModsPath(CursorSlot.ShiftLock));
+            Filesystem.CopyWritableFile(shiftLock, WorkingPath(CursorSlot.ShiftLock));
         ApplyStyle(CursorType.Custom);
     }
 
@@ -506,9 +568,57 @@ internal static class CursorManager
         return File.Exists(legacy) ? legacy : null;
     }
 
-    private static void CopyWorkingToMods(CursorSlot slot)
+    private static void SyncSlotToMods(CursorSlot slot)
     {
-        CopyOrDelete(WorkingPath(slot), ModsPath(slot));
+        string source = WorkingPath(slot);
+        string destination = ModsPath(slot);
+        if (!File.Exists(source))
+        {
+            Filesystem.DeleteWritableFile(destination);
+            return;
+        }
+        WriteIfChanged(destination, RenderForMods(source));
+    }
+
+    private static void SyncShiftLockToMods()
+    {
+        string source = WorkingPath(CursorSlot.ShiftLock);
+        if (!File.Exists(source))
+            return;
+        WriteIfChanged(ModsPath(CursorSlot.ShiftLock), RenderForMods(source));
+    }
+
+    private static byte[] RenderForMods(string sourcePath)
+    {
+        return RenderForMods(File.ReadAllBytes(sourcePath), Path.GetFileName(sourcePath));
+    }
+
+    private static byte[] RenderForMods(byte[] source, string label)
+    {
+        try
+        {
+            Raster image = Raster.Decode(source);
+            int longest = Math.Max(image.Width, image.Height);
+            int size = CustomCursorSize;
+            if (longest == size)
+                return source;
+            double scale = size / (double)longest;
+            int width = Math.Max(1, (int)Math.Round(image.Width * scale));
+            int height = Math.Max(1, (int)Math.Round(image.Height * scale));
+            return image.Resize(width, height, RasterFilter.Lanczos3).EncodePng();
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine("CursorManager", "Could not resize " + label + ", using the original image: " + ex.Message);
+            return source;
+        }
+    }
+
+    private static void WriteIfChanged(string destination, byte[] bytes)
+    {
+        if (File.Exists(destination) && File.ReadAllBytes(destination).AsSpan().SequenceEqual(bytes))
+            return;
+        WriteFile(destination, bytes);
     }
 
     private static void CopyOrDelete(string source, string destination)
@@ -595,13 +705,6 @@ internal static class CursorManager
     {
         if (width <= 0 || height <= 0 || width > MaximumImageDimension || height > MaximumImageDimension)
             throw new InvalidDataException("Use an image that is 4096 pixels or smaller on each side.");
-    }
-
-    private static bool FilesEqual(string first, string second)
-    {
-        if (new FileInfo(first).Length != new FileInfo(second).Length)
-            return false;
-        return File.ReadAllBytes(first).AsSpan().SequenceEqual(File.ReadAllBytes(second));
     }
 
     private static Dictionary<string, List<byte[]>> BuildPresetHashes()
