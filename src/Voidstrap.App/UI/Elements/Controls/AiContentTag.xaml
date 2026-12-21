@@ -3,7 +3,7 @@
     <CubicEase x:Key="RevealEase" EasingMode="EaseOut" />
     <CubicEase x:Key="HideEase" EasingMode="EaseIn" />
   </UserControl.Resources>
-  <Border x:Name="Pill" Height="26" MinWidth="26" CornerRadius="13" Padding="5,0" Background="#D9161616" BorderBrush="#33FFFFFF" BorderThickness="1" HorizontalAlignment="Left" Cursor="Help">
+  <Border x:Name="Pill" Height="26" MinWidth="26" CornerRadius="13" Padding="5,0" Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="1" HorizontalAlignment="Left" Cursor="Help">
     <Border.Triggers>
       <EventTrigger RoutedEvent="MouseEnter">
         <BeginStoryboard>
@@ -12,7 +12,6 @@
             <DoubleAnimation Storyboard.TargetName="Reveal" Storyboard.TargetProperty="Opacity" To="1" BeginTime="0:0:0.08" Duration="0:0:0.26" EasingFunction="{StaticResource RevealEase}" />
             <DoubleAnimation Storyboard.TargetName="RevealShift" Storyboard.TargetProperty="X" To="0" BeginTime="0:0:0.06" Duration="0:0:0.3" EasingFunction="{StaticResource RevealEase}" />
             <DoubleAnimation Storyboard.TargetName="IconSpin" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:0.45" EasingFunction="{StaticResource RevealEase}" />
-            <ColorAnimation Storyboard.TargetName="Pill" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)" To="#66FFFFFF" Duration="0:0:0.25" />
           </Storyboard>
         </BeginStoryboard>
       </EventTrigger>
@@ -22,13 +21,12 @@
             <DoubleAnimation Storyboard.TargetName="Reveal" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" EasingFunction="{StaticResource HideEase}" />
             <DoubleAnimation Storyboard.TargetName="RevealShift" Storyboard.TargetProperty="X" To="-8" Duration="0:0:0.18" EasingFunction="{StaticResource HideEase}" />
             <DoubleAnimation Storyboard.TargetName="Reveal" Storyboard.TargetProperty="MaxWidth" To="0" BeginTime="0:0:0.06" Duration="0:0:0.22" EasingFunction="{StaticResource HideEase}" />
-            <ColorAnimation Storyboard.TargetName="Pill" Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)" To="#33FFFFFF" Duration="0:0:0.25" />
           </Storyboard>
         </BeginStoryboard>
       </EventTrigger>
     </Border.Triggers>
     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-      <ui:SymbolIcon Symbol="QuestionCircle16" FontSize="15" Foreground="White" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+      <ui:SymbolIcon Symbol="QuestionCircle16" FontSize="15" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
         <ui:SymbolIcon.RenderTransform>
           <RotateTransform x:Name="IconSpin" />
         </ui:SymbolIcon.RenderTransform>
@@ -37,8 +35,8 @@
         <Grid.RenderTransform>
           <TranslateTransform x:Name="RevealShift" X="-8" />
         </Grid.RenderTransform>
-        <TextBlock x:Name="AssistantText" Margin="6,0,4,0" FontSize="11.5" FontWeight="SemiBold" Foreground="White" TextWrapping="NoWrap" Text="{resources:Loc AiContent_Tag}" />
-        <TextBlock x:Name="BuildText" Margin="6,0,4,0" FontSize="11.5" FontWeight="SemiBold" Foreground="White" TextWrapping="NoWrap" Text="{resources:Loc AiContent_BuildTag}" />
+        <TextBlock x:Name="AssistantText" Margin="6,0,4,0" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="NoWrap" Text="{resources:Loc AiContent_Tag}" />
+        <TextBlock x:Name="BuildText" Margin="6,0,4,0" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="NoWrap" Text="{resources:Loc AiContent_BuildTag}" />
       </Grid>
     </StackPanel>
   </Border>
