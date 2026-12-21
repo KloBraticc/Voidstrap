@@ -198,6 +198,7 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
             App.Settings.Prop.CustomCursorSize = size;
             App.Settings.SaveDeferred();
             OnPropertyChanged();
+            OnPropertyChanged(nameof(PreviewSize));
             ScheduleApplyCustomSize();
         }
     }
@@ -216,6 +217,8 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
     }
 
     public bool HasCustomPreview => _customPreview != null;
+
+    public double PreviewSize => Math.Clamp(CustomCursorSize, 8, 28);
 
     public bool IsCursorSizeEditable =>
         App.Settings.Prop.CursorType == CursorType.Custom

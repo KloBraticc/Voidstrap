@@ -2819,13 +2819,13 @@ Csak akkor folytasd, ha elfogadod, hogy minden VNG-vel használt fiókodnál elv
     <value>Cursor size</value>
   </data>
   <data name="Ui.Mods.CustomCursorSizeDescription" xml:space="preserve">
-    <value>Choose how large the cursor mod images appear in Roblox. The default is 64 px.</value>
+    <value>Choose how large the cursor is. The default is 64 px.</value>
   </data>
   <data name="Ui.Mods.CustomCursorSizeDefault" xml:space="preserve">
     <value>Default: 64 px</value>
   </data>
   <data name="Ui.Mods.CustomCursorPreviewEmpty" xml:space="preserve">
-    <value>Choose a cursor style or custom image to preview the size here.</value>
+    <value>Choose a cursor style or custom image to see the preview.</value>
   </data>
   <data name="Ui.Mods.KeepSeveralCursorSetsReadyAnd" xml:space="preserve">
     <value>Tarts készenlétben több kurzorkészletet, és válts közöttük egy kattintással.</value>
