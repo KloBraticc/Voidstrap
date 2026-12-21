@@ -10683,4 +10683,10 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>இந்த விளையாட்டில் Roblox இன் AI கருவியான Roblox Assistant பதிவேற்றிய படங்கள் அல்லது மாதிரிகள் உள்ளன.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Build மூலம் உருவாக்கப்பட்டிருக்கலாம்</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>இந்த விளையாட்டு Roblox இன் AI விளையாட்டு உருவாக்கியான Build மூலம் உருவாக்கப்பட்டிருக்கலாம். இது உறுதிப்படுத்தல் அல்ல, அடிப்படையுள்ள ஊகம்.</value>
+  </data>
 </root>

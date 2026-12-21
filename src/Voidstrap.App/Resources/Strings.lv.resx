@@ -10684,4 +10684,10 @@ Iespējot RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Šajā spēlē ir attēli vai modeļi, ko augšupielādējis Roblox Assistant, Roblox MI rīks.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Visticamāk veidota ar Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Šī spēle, visticamāk, veidota ar Build, Roblox MI spēļu veidotāju. Tas ir pamatots minējums, nevis apstiprinājums.</value>
+  </data>
 </root>

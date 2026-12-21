@@ -10683,4 +10683,10 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>У гэтай гульні ёсць выявы або мадэлі, запампаваныя праз Roblox Assistant, інструмент ШІ ад Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Хутчэй за ўсё зроблена ў Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Гэтая гульня, хутчэй за ўсё, зроблена ў Build, стваральніку гульняў з ШІ ад Roblox. Гэта абгрунтаванае меркаванне, а не пацвярджэнне.</value>
+  </data>
 </root>

@@ -10684,4 +10684,10 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>ଏହି ଖେଳରେ Roblox Assistant, ଅର୍ଥାତ୍ Roblox ର AI ଉପକରଣ ଅପଲୋଡ କରିଥିବା ଛବି କିମ୍ବା ମଡେଲ ଅଛି।</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>ସମ୍ଭବତଃ Build ରେ ତିଆରି</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>ଏହି ଖେଳଟି ସମ୍ଭବତଃ Roblox ର AI ଖେଳ ନିର୍ମାତା Build ରେ ତିଆରି ହୋଇଛି। ଏହା ଏକ ଯୁକ୍ତିସଙ୍ଗତ ଅନୁମାନ, ନିଶ୍ଚିତତା ନୁହେଁ।</value>
+  </data>
 </root>

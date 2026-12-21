@@ -10679,4 +10679,10 @@ Washa RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Mchezo huu una picha au miundo iliyopakiwa na Roblox Assistant, zana ya AI ya Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Huenda umetengenezwa kwa Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Mchezo huu huenda umetengenezwa kwa Build, kiunda michezo cha AI cha Roblox. Hii ni kisio lenye msingi, si uthibitisho.</value>
+  </data>
 </root>

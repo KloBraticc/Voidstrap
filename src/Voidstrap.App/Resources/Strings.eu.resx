@@ -10683,4 +10683,10 @@ RiShade gaitu?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Joko honek Roblox Assistant Robloxen AA tresnak igotako irudiak edo ereduak ditu.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Seguruenik Build-ekin egina</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Joko hau seguruenik Build-ekin egin da, Robloxen AA bidezko joko sortzailearekin. Oinarritutako uste bat da, ez baieztapen bat.</value>
+  </data>
 </root>

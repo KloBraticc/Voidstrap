@@ -37,5 +37,11 @@ public partial class AiContentTag : UserControl
             Show(result);
     }
 
-    private void Show(AiContentResult? result) => Visibility = result is { UsesAi: true } ? Visibility.Visible : Visibility.Collapsed;
+    private void Show(AiContentResult? result)
+    {
+        AiContentKind kind = result?.Kind ?? AiContentKind.None;
+        AssistantText.Visibility = kind == AiContentKind.Assistant ? Visibility.Visible : Visibility.Collapsed;
+        BuildText.Visibility = kind == AiContentKind.Build ? Visibility.Visible : Visibility.Collapsed;
+        Visibility = kind == AiContentKind.None ? Visibility.Collapsed : Visibility.Visible;
+    }
 }

@@ -10684,4 +10684,10 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>ហ្គេមនេះមានរូបភាព ឬម៉ូដែលដែលបានបង្ហោះដោយ Roblox Assistant ដែលជាឧបករណ៍ AI របស់ Roblox។</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>ទំនងជាបង្កើតដោយ Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>ហ្គេមនេះទំនងជាត្រូវបានបង្កើតដោយ Build ដែលជាកម្មវិធីបង្កើតហ្គេម AI របស់ Roblox។ នេះជាការស្មានដែលមានមូលដ្ឋាន មិនមែនជាការបញ្ជាក់ទេ។</value>
+  </data>
 </root>

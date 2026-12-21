@@ -1,8 +1,9 @@
-<UserControl x:Class="Voidstrap.UI.Elements.Controls.AiContentTag" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Visibility="Collapsed" ToolTip="{resources:Loc AiContent_Tooltip}">
+<UserControl x:Class="Voidstrap.UI.Elements.Controls.AiContentTag" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Visibility="Collapsed">
   <Border CornerRadius="6" Padding="7,3" Background="#E0532D8C" BorderBrush="#66C9A8FF" BorderThickness="1">
     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
       <ui:SymbolIcon Symbol="Sparkle16" FontSize="12" Foreground="White" VerticalAlignment="Center" Filled="True" />
-      <TextBlock Margin="4,0,0,0" FontSize="11.5" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" Text="{resources:Loc AiContent_Tag}" />
+      <TextBlock x:Name="AssistantText" Margin="4,0,0,0" FontSize="11.5" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" Text="{resources:Loc AiContent_Tag}" ToolTip="{resources:Loc AiContent_Tooltip}" />
+      <TextBlock x:Name="BuildText" Margin="4,0,0,0" FontSize="11.5" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" Text="{resources:Loc AiContent_BuildTag}" ToolTip="{resources:Loc AiContent_BuildTooltip}" />
     </StackPanel>
   </Border>
 </UserControl>

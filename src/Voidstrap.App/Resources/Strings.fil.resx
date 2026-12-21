@@ -10988,4 +10988,10 @@ I-enable ang RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>May mga larawan o modelo ang larong ito na in-upload ng Roblox Assistant, ang AI tool ng Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Malamang na ginawa gamit ang Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Malamang na ginawa ang larong ito gamit ang Build, ang AI game creator ng Roblox. Isa itong makatwirang hula, hindi kumpirmasyon.</value>
+  </data>
 </root>

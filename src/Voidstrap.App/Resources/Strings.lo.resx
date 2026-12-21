@@ -10684,4 +10684,10 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>ເກມນີ້ມີຮູບພາບ ຫຼື ໂມເດວທີ່ອັບໂຫຼດໂດຍ Roblox Assistant ເຊິ່ງເປັນເຄື່ອງມື AI ຂອງ Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>ອາດຈະສ້າງດ້ວຍ Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>ເກມນີ້ອາດຈະສ້າງດ້ວຍ Build ເຊິ່ງເປັນເຄື່ອງມືສ້າງເກມ AI ຂອງ Roblox. ນີ້ເປັນການຄາດເດົາທີ່ມີຫຼັກການ ບໍ່ແມ່ນການຢືນຢັນ.</value>
+  </data>
 </root>

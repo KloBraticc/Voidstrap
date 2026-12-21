@@ -10990,4 +10990,10 @@ Aktifkan RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Game ini memiliki gambar atau model yang diunggah oleh Roblox Assistant, alat AI dari Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Kemungkinan dibuat dengan Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Game ini kemungkinan dibuat dengan Build, pembuat game AI dari Roblox. Ini adalah perkiraan berdasar, bukan konfirmasi.</value>
+  </data>
 </root>

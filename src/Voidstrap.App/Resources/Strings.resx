@@ -10685,4 +10685,10 @@ Enable RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>This game has images or models uploaded by Roblox Assistant, the Roblox AI tool.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Likely made with Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>This game was likely made with Build, the Roblox AI game creator. This is an educated guess, not a confirmation.</value>
+  </data>
 </root>

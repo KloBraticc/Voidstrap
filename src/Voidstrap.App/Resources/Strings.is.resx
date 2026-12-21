@@ -10684,4 +10684,10 @@ Virkja RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Þessi leikur inniheldur myndir eða líkön sem Roblox Assistant, gervigreindartól Roblox, hlóð upp.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Líklega gert með Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Þessi leikur var líklega gerður með Build, gervigreindarleikjasmið Roblox. Þetta er upplýst ágiskun, ekki staðfesting.</value>
+  </data>
 </root>

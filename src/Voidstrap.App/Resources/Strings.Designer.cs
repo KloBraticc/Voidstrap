@@ -3082,6 +3082,8 @@ namespace Voidstrap.Resources {
         public static string Library_PrivateServers_Settings_SaveFailed => ResourceManager.GetString("Library.PrivateServers.Settings.SaveFailed", resourceCulture);
         public static string AiContent_Tag => ResourceManager.GetString("AiContent.Tag", resourceCulture);
         public static string AiContent_Tooltip => ResourceManager.GetString("AiContent.Tooltip", resourceCulture);
+        public static string AiContent_BuildTag => ResourceManager.GetString("AiContent.BuildTag", resourceCulture);
+        public static string AiContent_BuildTooltip => ResourceManager.GetString("AiContent.BuildTooltip", resourceCulture);
         public static string Library_Servers_PrivateUnavailable => ResourceManager.GetString("Library.Servers.PrivateUnavailable", resourceCulture);
 
         public static string Library_Servers_PrivateEmpty => ResourceManager.GetString("Library.Servers.PrivateEmpty", resourceCulture);

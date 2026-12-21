@@ -10678,4 +10678,10 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Egwuregwu a nwere onyonyo ma ọ bụ ụdị Roblox Assistant, ngwa AI nke Roblox, bulitere.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Ikekwe e ji Build mee ya</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Ikekwe e ji Build, ihe mmepụta egwuregwu AI nke Roblox, mee egwuregwu a. Nke a bụ nkọwa amamihe, ọ bụghị nkwenye.</value>
+  </data>
 </root>

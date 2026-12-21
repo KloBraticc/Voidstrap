@@ -10684,4 +10684,10 @@ RiShade ഓണാക്കണോ?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Roblox-ന്റെ AI ഉപകരണമായ Roblox Assistant അപ്‌ലോഡ് ചെയ്ത ചിത്രങ്ങളോ മോഡലുകളോ ഈ ഗെയിമിലുണ്ട്.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Build ഉപയോഗിച്ച് നിർമ്മിച്ചതാകാം</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Roblox-ന്റെ AI ഗെയിം നിർമ്മാണ ഉപകരണമായ Build ഉപയോഗിച്ചാണ് ഈ ഗെയിം നിർമ്മിച്ചതെന്ന് തോന്നുന്നു. ഇത് ഒരു അനുമാനം മാത്രമാണ്, സ്ഥിരീകരണമല്ല.</value>
+  </data>
 </root>

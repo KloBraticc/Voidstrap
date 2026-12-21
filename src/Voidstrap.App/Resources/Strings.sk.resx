@@ -10684,4 +10684,10 @@ Zapnúť RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Táto hra obsahuje obrázky alebo modely nahrané nástrojom Roblox Assistant, AI nástrojom Robloxu.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Pravdepodobne vytvorené v Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Táto hra bola pravdepodobne vytvorená v Build, AI tvorcovi hier od Robloxu. Ide o kvalifikovaný odhad, nie o potvrdenie.</value>
+  </data>
 </root>

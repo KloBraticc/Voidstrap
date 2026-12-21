@@ -10684,4 +10684,10 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>ಈ ಆಟದಲ್ಲಿ Roblox Assistant, ಅಂದರೆ Roblox ನ AI ಸಾಧನ ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಚಿತ್ರಗಳು ಅಥವಾ ಮಾದರಿಗಳಿವೆ.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>ಬಹುಶಃ Build ನಿಂದ ಮಾಡಲಾಗಿದೆ</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>ಈ ಆಟವನ್ನು ಬಹುಶಃ Roblox ನ AI ಆಟ ರಚನೆಕಾರ Build ನಿಂದ ಮಾಡಲಾಗಿದೆ. ಇದು ತಿಳುವಳಿಕೆಯ ಊಹೆ, ದೃಢೀಕರಣವಲ್ಲ.</value>
+  </data>
 </root>

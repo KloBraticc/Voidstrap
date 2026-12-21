@@ -10989,4 +10989,10 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>此游戏包含由 Roblox 的 AI 工具 Roblox Assistant 上传的图片或模型。</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>可能由 Build 制作</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>此游戏可能由 Roblox 的 AI 游戏创作工具 Build 制作。这只是有依据的推测，并非确认。</value>
+  </data>
 </root>

@@ -10989,4 +10989,10 @@
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>تحتوي هذه اللعبة على صور أو نماذج رفعها Roblox Assistant، أداة الذكاء الاصطناعي من Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>على الأرجح صُنعت باستخدام Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>على الأرجح صُنعت هذه اللعبة باستخدام Build، أداة إنشاء الألعاب بالذكاء الاصطناعي من Roblox. هذا تخمين مدروس وليس تأكيدًا.</value>
+  </data>
 </root>

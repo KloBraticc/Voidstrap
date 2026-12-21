@@ -10989,4 +10989,10 @@ Ejemplo:
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Este juego tiene imágenes o modelos subidos por Roblox Assistant, la herramienta de IA de Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Probablemente hecho con Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Este juego probablemente se hizo con Build, el creador de juegos con IA de Roblox. Es una suposición fundada, no una confirmación.</value>
+  </data>
 </root>

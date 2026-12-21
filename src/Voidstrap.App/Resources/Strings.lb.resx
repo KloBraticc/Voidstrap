@@ -10684,4 +10684,10 @@ RiShade aktivéieren?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Dëst Spill huet Biller oder Modeller, déi vum Roblox Assistant, dem KI-Tool vu Roblox, eropgeluede goufen.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Wahrscheinlech mat Build gemaach</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Dëst Spill gouf wahrscheinlech mat Build gemaach, dem KI-Spillersteller vu Roblox. Dat ass eng fundéiert Vermutung, keng Bestätegung.</value>
+  </data>
 </root>

@@ -10683,4 +10683,10 @@ Kas lubada RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Selles mängus on pilte või mudeleid, mille on üles laadinud Roblox Assistant, Robloxi tehisintellekti tööriist.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Tõenäoliselt tehtud Buildiga</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>See mäng on tõenäoliselt tehtud Buildiga, Robloxi tehisintellektil põhineva mängulooja abil. See on põhjendatud oletus, mitte kinnitus.</value>
+  </data>
 </root>

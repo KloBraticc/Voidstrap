@@ -10988,4 +10988,10 @@ RiShade aktivieren?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Dieses Spiel enthält Bilder oder Modelle, die von Roblox Assistant, dem KI-Werkzeug von Roblox, hochgeladen wurden.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Wahrscheinlich mit Build erstellt</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Dieses Spiel wurde wahrscheinlich mit Build erstellt, dem KI-Spieleersteller von Roblox. Das ist eine fundierte Vermutung, keine Bestätigung.</value>
+  </data>
 </root>

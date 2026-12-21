@@ -10683,4 +10683,10 @@ Ekzemplo:
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Ĉi tiu ludo havas bildojn aŭ modelojn alŝutitajn de Roblox Assistant, la AI-ilo de Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Verŝajne farita per Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Ĉi tiu ludo verŝajne estis farita per Build, la AI-ludkreilo de Roblox. Tio estas prudenta diveno, ne konfirmo.</value>
+  </data>
 </root>

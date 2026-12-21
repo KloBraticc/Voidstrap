@@ -10989,4 +10989,10 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Тази игра има изображения или модели, качени от Roblox Assistant, ИИ инструмента на Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Вероятно направена с Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Тази игра вероятно е направена с Build, ИИ създателя на игри на Roblox. Това е обосновано предположение, а не потвърждение.</value>
+  </data>
 </root>

@@ -8,6 +8,9 @@ public static class AiContentDetector
     private const int MaxImagesPerGame = 60;
     private const int MaxStoreAssetsPerType = 30;
     private static readonly string[] Markers = ["uploaded by Roblox Assistant"];
+    private static readonly string[] StandardThumbnailNames = ["Personalized Thumbnail", "Asset Thumbnail", "_Image"];
+    private static readonly DateTime BuildLaunch = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+    private static readonly TimeSpan UntouchedWindow = TimeSpan.FromSeconds(1);
     private static readonly int[] StoreAssetTypes = [10, 13, 40];
     private static readonly TimeSpan CleanLifetime = TimeSpan.FromHours(12);
     private static readonly TimeSpan FlaggedLifetime = TimeSpan.FromDays(7);
@@ -18,7 +21,7 @@ public static class AiContentDetector
     private static readonly object SaveLock = new();
     private static AiContentCache? _cache;
 
-    private static string CachePath => Path.Combine(Paths.Cache, "AiContent.json");
+    private static string CachePath => Path.Combine(Paths.Cache, "AiContentV2.json");
 
     public static AiContentResult? GetCached(long universeId)
     {
@@ -68,41 +71,56 @@ public static class AiContentDetector
         using CancellationTokenSource deadline = new(TimeSpan.FromSeconds(45));
         CancellationToken token = deadline.Token;
         Task<(long Id, int Type)> creatorTask = GetCreatorAsync(universeId, token);
-        Task<List<long>> imagesTask = GetGameImagesAsync(universeId, token);
+        Task<List<long>> thumbnailsTask = ReadIdsAsync($"https://games.roblox.com/v2/games/{universeId}/media", "data", "imageId", token);
+        Task<List<long>> iconsTask = GetGameIconsAsync(universeId, token);
         (long creatorId, int creatorType) = await creatorTask.ConfigureAwait(false);
         int checkedCount = 0;
-        bool flagged = false;
+        AiContentKind kind = AiContentKind.None;
         if (creatorId > 0)
         {
-            (flagged, checkedCount) = await ScanStoreAssetsAsync(creatorId, creatorType, token).ConfigureAwait(false);
+            bool marked;
+            (marked, checkedCount) = await ScanStoreAssetsAsync(creatorId, creatorType, token).ConfigureAwait(false);
+            if (marked)
+                kind = AiContentKind.Assistant;
         }
-        List<long> images = await imagesTask.ConfigureAwait(false);
-        if (!flagged && images.Count > 0)
+        HashSet<long> thumbnails = (await thumbnailsTask.ConfigureAwait(false)).Where(id => id > 0).ToHashSet();
+        List<long> images = thumbnails.Concat(await iconsTask.ConfigureAwait(false)).Distinct().Take(MaxImagesPerGame).ToList();
+        if (kind == AiContentKind.None && images.Count > 0)
         {
             using CancellationTokenSource stop = CancellationTokenSource.CreateLinkedTokenSource(token);
-            int found = 0;
+            int found = (int)AiContentKind.None;
             await Task.WhenAll(
-                    images.Take(MaxImagesPerGame).Select(async id =>
+                    images.Select(async id =>
                     {
-                        bool? ai = await IsAiAssetAsync(id, stop.Token).ConfigureAwait(false);
-                        if (ai == null)
+                        AiContentKind? assetKind = await ClassifyImageAsync(id, thumbnails.Contains(id), stop.Token).ConfigureAwait(false);
+                        if (assetKind == null)
                             return;
                         Interlocked.Increment(ref checkedCount);
-                        if (ai == true && Interlocked.Exchange(ref found, 1) == 0)
+                        if (assetKind == AiContentKind.None)
+                            return;
+                        int value = (int)assetKind.Value;
+                        int current;
+                        do
+                        {
+                            current = Volatile.Read(ref found);
+                            if (current >= value)
+                                break;
+                        } while (Interlocked.CompareExchange(ref found, value, current) != current);
+                        if (assetKind == AiContentKind.Assistant)
                             stop.Cancel();
                     })
                 )
                 .ConfigureAwait(false);
-            flagged = found == 1;
+            kind = (AiContentKind)found;
         }
-        if (checkedCount == 0 && !flagged)
+        if (checkedCount == 0 && kind == AiContentKind.None)
             return GetCached(universeId);
-        AiContentResult result = new(flagged, checkedCount, DateTime.UtcNow);
+        AiContentResult result = new(kind, checkedCount, DateTime.UtcNow);
         lock (CacheLock)
             LoadCache().Games[universeId] = result;
         SaveCache();
-        if (flagged)
-            App.Logger.WriteLine(LOG_IDENT, $"Universe {universeId} has assets uploaded by Roblox Assistant");
+        if (kind != AiContentKind.None)
+            App.Logger.WriteLine(LOG_IDENT, $"Universe {universeId} was flagged as {kind}");
         return result;
     }
 
@@ -123,11 +141,10 @@ public static class AiContentDetector
         return (0, 0);
     }
 
-    private static async Task<List<long>> GetGameImagesAsync(long universeId, CancellationToken token)
+    private static async Task<List<long>> GetGameIconsAsync(long universeId, CancellationToken token)
     {
         Task<List<long>>[] sources =
         [
-            ReadIdsAsync($"https://games.roblox.com/v2/games/{universeId}/media", "data", "imageId", token),
             ReadIdsAsync($"https://apis.roblox.com/game-passes/v1/universes/{universeId}/game-passes?passView=Full&pageSize=100", "gamePasses", "displayIconImageAssetId", token),
             ReadIdsAsync($"https://apis.roblox.com/developer-products/v2/universes/{universeId}/developerproducts?limit=50", "developerProducts", "IconImageAssetId", token),
             ReadIdsAsync($"https://badges.roblox.com/v1/universes/{universeId}/badges?limit=100", "data", "iconImageId", token),
@@ -176,8 +193,8 @@ public static class AiContentDetector
                 if (!item.TryGetProperty("asset", out JsonElement asset))
                     continue;
                 long id = ReadLong(asset, "id");
-                bool ai = HasMarker(asset.TryGetProperty("description", out JsonElement text) ? text.GetString() : null);
-                RememberAsset(id, ai);
+                bool ai = HasMarker(ReadText(asset, "description"));
+                RememberAsset(id, ai ? AiContentKind.Assistant : AiContentKind.None);
                 checkedCount++;
                 flagged |= ai;
             }
@@ -187,11 +204,11 @@ public static class AiContentDetector
         return (flagged, checkedCount);
     }
 
-    private static async Task<bool?> IsAiAssetAsync(long assetId, CancellationToken token)
+    private static async Task<AiContentKind?> ClassifyImageAsync(long assetId, bool thumbnail, CancellationToken token)
     {
         lock (CacheLock)
         {
-            if (LoadCache().Assets.TryGetValue(assetId, out bool known))
+            if (LoadCache().Assets.TryGetValue(assetId, out AiContentKind known) && (thumbnail || known != AiContentKind.Build))
                 return known;
         }
         try
@@ -199,9 +216,14 @@ public static class AiContentDetector
             using JsonDocument? document = await GetJsonAsync($"https://economy.roblox.com/v2/assets/{assetId}/details", token).ConfigureAwait(false);
             if (document == null || document.RootElement.ValueKind != JsonValueKind.Object)
                 return null;
-            bool ai = HasMarker(document.RootElement.TryGetProperty("Description", out JsonElement text) ? text.GetString() : null);
-            RememberAsset(assetId, ai);
-            return ai;
+            JsonElement asset = document.RootElement;
+            AiContentKind kind = HasMarker(ReadText(asset, "Description"))
+                ? AiContentKind.Assistant
+                : thumbnail && LooksLikeBuildThumbnail(asset)
+                    ? AiContentKind.Build
+                    : AiContentKind.None;
+            RememberAsset(assetId, kind);
+            return kind;
         }
         catch (OperationCanceledException)
         {
@@ -209,15 +231,37 @@ public static class AiContentDetector
         }
     }
 
+    private static bool LooksLikeBuildThumbnail(JsonElement asset)
+    {
+        string name = ReadText(asset, "Name");
+        if (name.Length == 0 || StandardThumbnailNames.Any(standard => name.Contains(standard, StringComparison.Ordinal)) || HasCutImageSuffix(name))
+            return false;
+        if (!TryReadDate(asset, "Created", out DateTime created) || !TryReadDate(asset, "Updated", out DateTime updated))
+            return false;
+        return created >= BuildLaunch && updated - created <= UntouchedWindow;
+    }
+
+    private static bool HasCutImageSuffix(string name)
+    {
+        int underscore = name.LastIndexOf('_');
+        return underscore >= 0 && "_Image".StartsWith(name[underscore..], StringComparison.Ordinal);
+    }
+
+    private static string ReadText(JsonElement element, string name) =>
+        element.TryGetProperty(name, out JsonElement value) && value.ValueKind == JsonValueKind.String ? value.GetString() ?? string.Empty : string.Empty;
+
+    private static bool TryReadDate(JsonElement element, string name, out DateTime value) =>
+        DateTime.TryParse(ReadText(element, name), CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out value);
+
     private static bool HasMarker(string? description) =>
         !string.IsNullOrEmpty(description) && Markers.Any(marker => description.Contains(marker, StringComparison.OrdinalIgnoreCase));
 
-    private static void RememberAsset(long assetId, bool ai)
+    private static void RememberAsset(long assetId, AiContentKind kind)
     {
         if (assetId <= 0)
             return;
         lock (CacheLock)
-            LoadCache().Assets[assetId] = ai;
+            LoadCache().Assets[assetId] = kind;
     }
 
     private static async Task<JsonDocument?> GetJsonAsync(string url, CancellationToken token)
@@ -266,6 +310,9 @@ public static class AiContentDetector
             return _cache;
         try
         {
+            string legacy = Path.Combine(Paths.Cache, "AiContent.json");
+            if (File.Exists(legacy))
+                File.Delete(legacy);
             if (File.Exists(CachePath))
                 _cache = JsonSerializer.Deserialize<AiContentCache>(File.ReadAllText(CachePath));
         }

@@ -10683,4 +10683,10 @@ Omogućiti RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Ova igra ima slike ili modele koje je otpremio Roblox Assistant, Roblox AI alat.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Vjerovatno napravljeno pomoću Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Ova igra je vjerovatno napravljena pomoću Build, Roblox AI alata za pravljenje igara. Ovo je utemeljena pretpostavka, a ne potvrda.</value>
+  </data>
 </root>

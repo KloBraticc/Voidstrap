@@ -10684,4 +10684,10 @@ Cumasaigh RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Tá íomhánna nó samhlacha sa chluiche seo a d'uaslódáil Roblox Assistant, uirlis IS Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Déanta le Build is dócha</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Is dócha go ndearnadh an cluiche seo le Build, cruthaitheoir cluichí IS Roblox. Buille faoi thuairim eolach é seo, ní dearbhú.</value>
+  </data>
 </root>

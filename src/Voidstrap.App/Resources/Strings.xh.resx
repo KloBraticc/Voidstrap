@@ -10683,4 +10683,10 @@ Vula i-RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Lo mdlalo unemifanekiso okanye iimodeli ezifakwe nguRoblox Assistant, isixhobo se AI sikaRoblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Mhlawumbi yenziwe ngeBuild</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Lo mdlalo mhlawumbi wenziwe ngeBuild, umenzi wemidlalo we AI kaRoblox. Olu luqikelelo olunesiseko, ayisosiqinisekiso.</value>
+  </data>
 </root>

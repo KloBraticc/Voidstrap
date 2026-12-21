@@ -10683,4 +10683,10 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>די שפּיל האָט בילדער אָדער מאָדעלן וואָס Roblox Assistant, די AI געצייג פֿון Roblox, האָט אַרויפֿגעלאָדן.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>מסתמא געמאַכט מיט Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>די שפּיל איז מסתמא געמאַכט געוואָרן מיט Build, דער AI שפּיל שאַפֿער פֿון Roblox. דאָס איז אַ באַגרינדעטער טרעף, נישט קיין באַשטעטיקונג.</value>
+  </data>
 </root>

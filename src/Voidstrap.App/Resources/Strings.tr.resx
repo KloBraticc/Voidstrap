@@ -10989,4 +10989,10 @@ RiShade etkinleştirilsin mi?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Bu oyunda Roblox'un yapay zekâ aracı Roblox Assistant tarafından yüklenen görseller veya modeller var.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Muhtemelen Build ile yapıldı</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Bu oyun muhtemelen Roblox'un yapay zekâ oyun oluşturucusu Build ile yapıldı. Bu bir onay değil, bilgiye dayalı bir tahmindir.</value>
+  </data>
 </root>

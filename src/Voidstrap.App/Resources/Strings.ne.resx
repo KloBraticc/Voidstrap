@@ -10684,4 +10684,10 @@ RiShade सक्षम गर्ने?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>यो खेलमा Roblox Assistant, अर्थात् Roblox को AI उपकरणले अपलोड गरेका तस्बिर वा मोडेलहरू छन्।</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>सम्भवतः Build बाट बनाइएको</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>यो खेल सम्भवतः Roblox को AI खेल निर्माता Build बाट बनाइएको हो। यो पुष्टि होइन, आधारसहितको अनुमान हो।</value>
+  </data>
 </root>

@@ -10990,4 +10990,10 @@ RiShade를 사용하시겠습니까?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>이 게임에는 Roblox의 AI 도구인 Roblox Assistant가 업로드한 이미지나 모델이 있습니다.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Build로 만들어졌을 가능성 높음</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>이 게임은 Roblox의 AI 게임 제작 도구인 Build로 만들어졌을 가능성이 높습니다. 이는 근거 있는 추측이며 확인된 사실이 아닙니다.</value>
+  </data>
 </root>

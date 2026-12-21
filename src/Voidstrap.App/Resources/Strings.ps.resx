@@ -10684,4 +10684,10 @@ RiShade فعال شي؟</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>په دې لوبه کې هغه انځورونه یا ماډلونه شته چې Roblox Assistant، د Roblox د AI وسیلې، پورته کړي دي.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>احتمالاً د Build سره جوړه شوې</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>دا لوبه احتمالاً د Build، د Roblox د AI لوبو جوړونکي، سره جوړه شوې ده. دا یو پوه اټکل دی، تایید نه دی.</value>
+  </data>
 </root>

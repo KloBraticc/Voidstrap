@@ -10683,4 +10683,10 @@ Galluogi RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Mae gan y gêm hon ddelweddau neu fodelau a uwchlwythwyd gan Roblox Assistant, offeryn AI Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Wedi'i gwneud gyda Build yn ôl pob tebyg</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Mae'n debyg bod y gêm hon wedi'i gwneud gyda Build, crëwr gemau AI Roblox. Dyfaliad gwybodus yw hwn, nid cadarnhad.</value>
+  </data>
 </root>

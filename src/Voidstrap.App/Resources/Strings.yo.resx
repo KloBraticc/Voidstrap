@@ -10679,4 +10679,10 @@ Apeere:
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Eré yìí ní àwọn àwòrán tàbí àwòṣe tí Roblox Assistant, irinṣẹ́ AI ti Roblox, gbé sókè.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Ó ṣeé ṣe kí wọ́n fi Build ṣe é</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Ó ṣeé ṣe kí wọ́n fi Build, ẹ̀rọ ìṣẹ̀dá eré AI ti Roblox, ṣe eré yìí. Àmọ̀ràn tó ní ìpìlẹ̀ ni èyí, kì í ṣe ìmúdájú.</value>
+  </data>
 </root>

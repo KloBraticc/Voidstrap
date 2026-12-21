@@ -10990,4 +10990,10 @@ RiShade を有効にしますか?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>このゲームには、RobloxのAIツールであるRoblox Assistantがアップロードした画像やモデルがあります。</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Buildで作られた可能性あり</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>このゲームは、RobloxのAIゲーム作成ツールであるBuildで作られた可能性があります。これは根拠のある推測であり、確定ではありません。</value>
+  </data>
 </root>

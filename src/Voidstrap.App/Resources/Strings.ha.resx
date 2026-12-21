@@ -10678,4 +10678,10 @@ A kunna RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Wannan wasan yana da hotuna ko samfura da Roblox Assistant, kayan aikin AI na Roblox, ya ɗora.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Mai yiwuwa an yi shi da Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Mai yiwuwa an yi wannan wasan da Build, mai ƙirƙirar wasanni na AI na Roblox. Wannan hasashe ne mai tushe, ba tabbaci ba.</value>
+  </data>
 </root>

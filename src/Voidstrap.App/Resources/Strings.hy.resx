@@ -10684,4 +10684,10 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Այս խաղն ունի պատկերներ կամ մոդելներ, որոնք վերբեռնել է Roblox Assistant-ը՝ Roblox-ի ԱԲ գործիքը։</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Հավանաբար ստեղծված է Build-ով</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Այս խաղը հավանաբար ստեղծվել է Build-ով՝ Roblox-ի ԱԲ խաղ ստեղծողով։ Սա հիմնավորված ենթադրություն է, ոչ թե հաստատում։</value>
+  </data>
 </root>

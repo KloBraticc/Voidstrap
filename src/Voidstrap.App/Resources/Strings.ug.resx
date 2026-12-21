@@ -10683,4 +10683,10 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>بۇ ئويۇندا Roblox نىڭ سۈنئىي ئەقىل قورالى Roblox Assistant يۈكلىگەن رەسىم ياكى مودېللار بار.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Build دا ياسالغان بولۇشى مۇمكىن</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>بۇ ئويۇن Roblox نىڭ سۈنئىي ئەقىل ئويۇن ياسىغۇچىسى Build دا ياسالغان بولۇشى مۇمكىن. بۇ جەزملەشتۈرۈش ئەمەس، ئاساسلىق پەرەز.</value>
+  </data>
 </root>

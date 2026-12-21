@@ -10684,4 +10684,10 @@ Aktivere RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Dette spillet har bilder eller modeller lastet opp av Roblox Assistant, AI-verktøyet til Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Sannsynligvis laget med Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Dette spillet ble sannsynligvis laget med Build, KI-spillskaperen til Roblox. Dette er en kvalifisert gjetning, ikke en bekreftelse.</value>
+  </data>
 </root>

@@ -10683,4 +10683,10 @@ Whakahohe i a RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>He whakaahua, he tauira rānei kei tēnei kēmu i tukuatu e Roblox Assistant, te taputapu AI a Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Tērā pea i hangaia ki a Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Tērā pea i hangaia tēnei kēmu ki a Build, te kaihanga kēmu AI a Roblox. He matapae mōhio tēnei, ehara i te whakaū.</value>
+  </data>
 </root>

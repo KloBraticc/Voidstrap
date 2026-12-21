@@ -10685,4 +10685,10 @@ RiShade aktiv edilsin?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Bu oyunda Roblox Assistant, yəni Roblox süni intellekt aləti ilə yüklənmiş şəkillər və ya modellər var.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Böyük ehtimalla Build ilə hazırlanıb</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Bu oyun böyük ehtimalla Roblox süni intellekt oyun yaradıcısı Build ilə hazırlanıb. Bu təsdiq deyil, əsaslı təxmindir.</value>
+  </data>
 </root>

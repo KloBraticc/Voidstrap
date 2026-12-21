@@ -10683,4 +10683,10 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>ဤဂိမ်းတွင် Roblox ၏ AI ကိရိယာဖြစ်သော Roblox Assistant က တင်ထားသည့် ပုံများ သို့မဟုတ် မော်ဒယ်များ ပါဝင်သည်။</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Build ဖြင့် ပြုလုပ်ထားဖွယ်ရှိသည်</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>ဤဂိမ်းကို Roblox ၏ AI ဂိမ်းဖန်တီးကိရိယာ Build ဖြင့် ပြုလုပ်ထားဖွယ်ရှိသည်။ ဤသည်မှာ အတည်ပြုချက်မဟုတ်ဘဲ အခြေခံရှိသော ခန့်မှန်းချက်ဖြစ်သည်။</value>
+  </data>
 </root>

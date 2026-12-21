@@ -10683,4 +10683,10 @@ RiShade فعال کریں؟</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>اس گیم میں Roblox Assistant، یعنی Roblox کے AI ٹول کی اپ لوڈ کردہ تصاویر یا ماڈلز ہیں۔</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>غالباً Build سے بنایا گیا</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>یہ گیم غالباً Roblox کے AI گیم بنانے والے ٹول Build سے بنایا گیا ہے۔ یہ ایک سوچا سمجھا اندازہ ہے، تصدیق نہیں۔</value>
+  </data>
 </root>

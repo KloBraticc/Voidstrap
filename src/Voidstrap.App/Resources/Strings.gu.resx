@@ -10684,4 +10684,10 @@ RiShade ચાલુ કરીએ?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>આ ગેમમાં Roblox Assistant, એટલે કે Roblox ના AI ટૂલ દ્વારા અપલોડ કરેલી છબીઓ અથવા મોડેલ છે.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>સંભવતઃ Build વડે બનાવેલ</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>આ ગેમ સંભવતઃ Roblox ના AI ગેમ નિર્માતા Build વડે બનાવવામાં આવી છે. આ એક જાણકાર અનુમાન છે, પુષ્ટિ નથી.</value>
+  </data>
 </root>

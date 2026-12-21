@@ -10990,4 +10990,10 @@ Attivare RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Questo gioco ha immagini o modelli caricati da Roblox Assistant, lo strumento di IA di Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Probabilmente creato con Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Questo gioco è stato probabilmente creato con Build, il creatore di giochi con IA di Roblox. È una stima ragionata, non una conferma.</value>
+  </data>
 </root>

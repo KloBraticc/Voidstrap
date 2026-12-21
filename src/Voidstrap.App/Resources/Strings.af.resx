@@ -10683,4 +10683,10 @@ Aktiveer RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Hierdie speletjie het beelde of modelle wat deur Roblox Assistant, die Roblox KI-hulpmiddel, opgelaai is.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Waarskynlik met Build gemaak</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Hierdie speletjie is waarskynlik met Build, die Roblox KI-speletjieskepper, gemaak. Dit is 'n ingeligte raaiskoot, nie 'n bevestiging nie.</value>
+  </data>
 </root>

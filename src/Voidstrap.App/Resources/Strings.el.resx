@@ -10683,4 +10683,10 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Αυτό το παιχνίδι έχει εικόνες ή μοντέλα που ανέβηκαν από το Roblox Assistant, το εργαλείο ΤΝ του Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Πιθανώς φτιαγμένο με το Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Αυτό το παιχνίδι πιθανώς φτιάχτηκε με το Build, το εργαλείο δημιουργίας παιχνιδιών με ΤΝ του Roblox. Πρόκειται για τεκμηριωμένη εκτίμηση, όχι επιβεβαίωση.</value>
+  </data>
 </root>

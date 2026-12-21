@@ -10684,4 +10684,10 @@ Uptime: {1}
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>ამ თამაშში არის სურათები ან მოდელები, რომლებიც ატვირთა Roblox Assistant-მა, Roblox-ის AI ხელსაწყომ.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>სავარაუდოდ შექმნილია Build-ით</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>ეს თამაში სავარაუდოდ შექმნილია Build-ით, Roblox-ის AI თამაშების შემქმნელით. ეს დასაბუთებული ვარაუდია და არა დადასტურება.</value>
+  </data>
 </root>

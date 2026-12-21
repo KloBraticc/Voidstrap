@@ -10684,4 +10684,10 @@ Gufungura RiShade?</value>
   <data name="AiContent.Tooltip" xml:space="preserve">
     <value>Uyu mukino ufite amafoto cyangwa imiterere byashyizweho na Roblox Assistant, igikoresho cya AI cya Roblox.</value>
   </data>
+  <data name="AiContent.BuildTag" xml:space="preserve">
+    <value>Birashoboka ko yakozwe na Build</value>
+  </data>
+  <data name="AiContent.BuildTooltip" xml:space="preserve">
+    <value>Uyu mukino birashoboka ko wakozwe na Build, igikoresho cya Roblox cyo gukora imikino na AI. Iki ni igitekerezo gifite ishingiro, si icyemezo.</value>
+  </data>
 </root>
