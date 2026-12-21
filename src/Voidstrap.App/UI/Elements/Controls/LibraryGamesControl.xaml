@@ -100,8 +100,15 @@
       </controls:SearchFilterBox.Filter>
     </controls:SearchFilterBox>
     <Grid Grid.Row="1" Margin="2,16,0,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
       <TextBlock x:Name="HeaderText" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{resources:Loc Ui_Home_RecommendedForYou}" />
-      <ProgressBar x:Name="LoadingBar" Height="4" Width="120" HorizontalAlignment="Right" VerticalAlignment="Center" IsIndeterminate="True" Visibility="Collapsed" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+        <ProgressBar x:Name="LoadingBar" Height="4" Width="120" Margin="0,0,10,0" VerticalAlignment="Center" IsIndeterminate="True" Visibility="Collapsed" />
+        <ui:Button x:Name="RollButton" Appearance="Secondary" Icon="ArrowShuffle24" Content="{resources:Loc Library_Roll_Button}" ToolTip="{resources:Loc Library_Roll_Tooltip}" AutomationProperties.Name="{resources:Loc Library_Roll_Tooltip}" Click="Roll_Click" />
+      </StackPanel>
     </Grid>
     <ui:DynamicScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
       <StackPanel>

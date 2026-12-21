@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Text.RegularExpressions;
 using System.Windows.Threading;
+using Voidstrap.UI.Elements.Dialogs;
 using Voidstrap.UI.Elements.Settings;
 using Voidstrap.UI.ViewModels.Pages;
 
@@ -246,6 +247,12 @@ namespace Voidstrap.UI.Elements.Controls
             StatusText.Visibility = games.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             if (games.Count == 0)
                 StatusText.Text = query.Length == 0 ? Strings.Ui_Bootstrapper_WindowIconsNoGamesFound : string.Format(Strings.ContextMenu_GameBrowser_NoResults, query);
+        }
+
+        private void Roll_Click(object sender, RoutedEventArgs e)
+        {
+            RandomGameDialog dialog = new(_games.ToList());
+            dialog.ShowOwnedDialog();
         }
 
         private void Debounce_Tick(object? sender, EventArgs e)

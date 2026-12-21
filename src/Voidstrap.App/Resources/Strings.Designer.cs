@@ -8897,5 +8897,15 @@ namespace Voidstrap.Resources {
         public static string Ui_Effects_Kind_Bubbles => ResourceManager.GetString("Ui.Effects.Kind.Bubbles", resourceCulture);
         public static string Ui_Effects_Kind_Embers => ResourceManager.GetString("Ui.Effects.Kind.Embers", resourceCulture);
         public static string Ui_Effects_Kind_Confetti => ResourceManager.GetString("Ui.Effects.Kind.Confetti", resourceCulture);
+        public static string Library_Roll_Title => ResourceManager.GetString("Library.Roll.Title", resourceCulture);
+        public static string Library_Roll_Button => ResourceManager.GetString("Library.Roll.Button", resourceCulture);
+        public static string Library_Roll_Tooltip => ResourceManager.GetString("Library.Roll.Tooltip", resourceCulture);
+        public static string Library_Roll_Rolling => ResourceManager.GetString("Library.Roll.Rolling", resourceCulture);
+        public static string Library_Roll_Result => ResourceManager.GetString("Library.Roll.Result", resourceCulture);
+        public static string Library_Roll_Again => ResourceManager.GetString("Library.Roll.Again", resourceCulture);
+        public static string Library_Roll_NoResult => ResourceManager.GetString("Library.Roll.NoResult", resourceCulture);
+        public static string Library_Roll_RateLimited => ResourceManager.GetString("Library.Roll.RateLimited", resourceCulture);
+        public static string Library_Roll_Failed => ResourceManager.GetString("Library.Roll.Failed", resourceCulture);
+        public static string Library_Roll_NotSignedIn => ResourceManager.GetString("Library.Roll.NotSignedIn", resourceCulture);
 }
 }
