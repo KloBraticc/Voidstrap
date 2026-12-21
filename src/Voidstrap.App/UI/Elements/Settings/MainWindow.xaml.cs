@@ -3269,6 +3269,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         }
         CloseOverlayPopups();
+        ReleaseOpenModals();
         _commandPaletteGames = games;
         ApplyCommandPaletteMode();
         CommandPaletteSearchBox.Text = "";
@@ -8487,6 +8488,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void OpenLaunchTargetOverlay()
     {
         CloseTopBarMenus();
+        ReleaseOpenModals();
         PopulateLaunchTargets();
         _launchTargetOverlayOpen = true;
         InstallLaunchButton.IsDropDownOpen = true;
@@ -8855,7 +8857,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         ReleaseOrphanedCapture();
     }
 
-    private void OpenSimpleModal(Border panel, ScaleTransform scale)
+    private void ReleaseOpenModals()
     {
         if (_launchTargetOverlayOpen)
         {
@@ -8867,6 +8869,12 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             CancelCommandPaletteSearch();
             _commandPaletteOpen = false;
         }
+        _simpleModalOpen = false;
+    }
+
+    private void OpenSimpleModal(Border panel, ScaleTransform scale)
+    {
+        ReleaseOpenModals();
         CloseTopBarMenus();
         _simpleModalOpen = true;
         OpenModalOverlay(panel, scale);
