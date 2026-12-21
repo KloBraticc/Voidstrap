@@ -1847,7 +1847,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                 byUniverse[pin.UniverseId] = entry;
             }
             ApplyPinSnapshot(entry, pin);
-            entry.IsPinned = true;
+            entry.IsPinned = pin.Pinned;
             if (entry.PlaceId == 0)
                 entry.PlaceId = pin.PlaceId;
             if (string.IsNullOrEmpty(entry.Name) && !string.IsNullOrEmpty(pin.Name))
@@ -2589,21 +2589,19 @@ public class LibraryViewModel : INotifyPropertyChanged
         AppSettings.LibraryPin? existing = pins.FirstOrDefault(p => p.UniverseId == game.UniverseId);
         if (existing != null)
         {
-            pins.Remove(existing);
-            game.IsPinned = false;
+            existing.Pinned = !existing.Pinned;
         }
         else
         {
-            pins.Add(
-                new AppSettings.LibraryPin
-                {
-                    PlaceId = game.PlaceId,
-                    UniverseId = game.UniverseId,
-                    Name = game.Name ?? "",
-                }
-            );
-            game.IsPinned = true;
+            existing = new AppSettings.LibraryPin
+            {
+                PlaceId = game.PlaceId,
+                UniverseId = game.UniverseId,
+                Name = game.Name ?? "",
+            };
+            pins.Add(existing);
         }
+        game.IsPinned = existing.Pinned;
         Integrations.LibraryStore.SetFavoriteHidden(game.UniverseId, false);
         Integrations.LibraryStore.Save();
         RebuildSidebar();
@@ -2769,6 +2767,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                     PlaceId = placeId,
                     UniverseId = universeId,
                     Name = $"Place {placeId}",
+                    Pinned = false,
                 };
                 pins.Add(pin);
             }

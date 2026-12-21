@@ -698,6 +698,7 @@ namespace Voidstrap.Models.Persistable
 
         public class LibraryPin
         {
+            public bool Pinned { get; set; } = true;
             public long PlaceId { get; set; }
             public long UniverseId { get; set; }
             public string Name { get; set; } = "";
