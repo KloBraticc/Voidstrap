@@ -617,6 +617,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
             };
             Tracks.Add(item);
             ProbeDurationAsync(item);
+            LoadArtworkAsync(item);
             added++;
         }
         Status = added == 1 ? "Imported 1 track" : "Imported " + added + " tracks";
@@ -890,6 +891,26 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
                     Application.Current?.Dispatcher.BeginInvoke(() => item.Duration = duration);
             }
             catch (Exception) { }
+            finally
+            {
+                ProbeGate.Release();
+            }
+        });
+    }
+
+    private static void LoadArtworkAsync(TrackItem item)
+    {
+        if (!OperatingSystem.IsMacOS())
+            return;
+        string path = item.FilePath;
+        _ = Task.Run(async () =>
+        {
+            await ProbeGate.WaitAsync().ConfigureAwait(false);
+            try
+            {
+                if (DecodeArtwork(EmbeddedArtwork.Read(path)) is BitmapSource artwork)
+                    Application.Current?.Dispatcher.BeginInvoke(() => item.Icon = artwork);
+            }
             finally
             {
                 ProbeGate.Release();
@@ -1240,6 +1261,7 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
             {
                 if (track.Duration <= TimeSpan.Zero)
                     ProbeDurationAsync(track);
+                LoadArtworkAsync(track);
             }
 
             _volume = saved.Volume;
@@ -1391,8 +1413,6 @@ public partial class MusicPlayerViewModel : INotifyPropertyChanged, IDisposable
 
     private static BitmapSource? GetFileIcon(string path)
     {
-        if (OperatingSystem.IsMacOS() && DecodeArtwork(EmbeddedArtwork.Read(path)) is BitmapSource artwork)
-            return artwork;
         string key = Path.GetExtension(path);
         if (key.Length == 0)
             key = path;
