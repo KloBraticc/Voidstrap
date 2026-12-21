@@ -18,22 +18,7 @@
       </TextBlock>
       <Rectangle Height="1" Margin="0,8,0,10" Fill="{DynamicResource ControlStrokeColorDefaultBrush}" />
       <ProgressBar x:Name="LoadingBar" Height="4" Margin="0,2,0,6" IsIndeterminate="True" Visibility="Collapsed" />
-      <TextBlock Margin="0,0,0,8" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Library_Friends_SlowLoading}">
-        <TextBlock.Style>
-          <Style TargetType="TextBlock">
-            <Setter Property="Visibility" Value="Collapsed" />
-            <Style.Triggers>
-              <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                  <Condition Binding="{Binding Visibility, ElementName=LoadingBar}" Value="Visible" />
-                  <Condition Binding="{Binding PlayingOnly, ElementName=FriendsView}" Value="False" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-              </MultiDataTrigger>
-            </Style.Triggers>
-          </Style>
-        </TextBlock.Style>
-      </TextBlock>
+      <TextBlock x:Name="SlowText" Margin="0,0,0,8" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{resources:Loc Library_Friends_SlowLoading}" Visibility="Collapsed" />
       <TextBlock x:Name="StatusText" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="Collapsed" />
       <StackPanel x:Name="Rows" />
     </StackPanel>

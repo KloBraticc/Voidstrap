@@ -119,6 +119,7 @@ public partial class GameFriendsView : UserControl
         StopPlayingRefresh();
         Rows.Children.Clear();
         StatusText.Visibility = Visibility.Collapsed;
+        SlowText.Visibility = Visibility.Collapsed;
         long universeId = UniverseId;
         _shownUniverseId = PlayingOnly ? 0 : universeId;
         if (universeId <= 0)
@@ -137,8 +138,6 @@ public partial class GameFriendsView : UserControl
         if (RobloxGameFriends.TryGetCurrent(universeId, out GameFriendsReport? current) && current != null)
         {
             Render(current);
-            if (current.Complete)
-                return;
         }
         else
         {
@@ -241,7 +240,9 @@ public partial class GameFriendsView : UserControl
 
     private void Render(GameFriendsReport report)
     {
-        LoadingBar.Visibility = report.Complete ? Visibility.Collapsed : Visibility.Visible;
+        bool complete = ShowActivity ? report.ActivityComplete : report.Complete;
+        LoadingBar.Visibility = complete ? Visibility.Collapsed : Visibility.Visible;
+        SlowText.Visibility = !complete && report.Waiting ? Visibility.Visible : Visibility.Collapsed;
         Rows.Children.Clear();
         string? status = report.Status switch
         {
@@ -255,7 +256,7 @@ public partial class GameFriendsView : UserControl
                 RenderActivity(report.Activity);
             else
                 RenderFriends(report);
-            if (Rows.Children.Count == 0 && report.Complete)
+            if (Rows.Children.Count == 0 && complete)
                 status = ShowActivity ? Strings.Library_Friends_NoActivity : Strings.Library_Friends_None;
         }
         StatusText.Text = status ?? "";
@@ -280,13 +281,15 @@ public partial class GameFriendsView : UserControl
             {
                 FrameworkElement avatar = Avatar(friend.HeadshotUrl, 32);
                 avatar.Margin = new Thickness(0, 0, 6, 6);
-                avatar.ToolTip = friend.Name + "\n" + string.Format(Strings.Library_Friends_BadgeProgress, friend.Earned, friend.Total);
+                avatar.ToolTip = friend.Earned > 0 ? friend.Name + "\n" + BadgeProgress(friend) : friend.Name;
                 Clickable(avatar, friend.UserId);
                 avatars.Children.Add(avatar);
             }
             Rows.Children.Add(avatars);
         }
     }
+
+    private static string BadgeProgress(GameFriend friend) => string.Format(Strings.Library_Friends_BadgeProgress, friend.Earned, friend.Total);
 
     private FrameworkElement RecentRow(GameFriend friend)
     {
@@ -308,7 +311,7 @@ public partial class GameFriendsView : UserControl
         text.Children.Add(
             new TextBlock
             {
-                Text = friend.InGame ? Strings.Library_Friends_PlayingNow : string.Format(Strings.Library_Friends_BadgeProgress, friend.Earned, friend.Total),
+                Text = friend.InGame ? Strings.Library_Friends_PlayingNow : friend.Earned > 0 ? BadgeProgress(friend) : "",
                 FontSize = 11,
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 Foreground = Brush("TextFillColorTertiaryBrush"),

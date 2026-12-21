@@ -37,6 +37,8 @@ public static class RobloxBadges
         public long LastRateLimitTicks;
 
         public int ThrottleLevel;
+
+        public RateBudget? Budget;
     }
 
     private sealed class SharedBadgeFetch
@@ -72,7 +74,9 @@ public static class RobloxBadges
 
     private static readonly RateBucket BadgeListBucket = new();
 
-    private static readonly RateBucket AwardedBucket = new();
+    internal static readonly RateBudget AwardedBudget = new(10);
+
+    private static readonly RateBucket AwardedBucket = new() { Budget = AwardedBudget };
 
     private static readonly SemaphoreSlim RequestSlots = new(3, 3);
 
@@ -605,6 +609,7 @@ public static class RobloxBadges
                 using HttpResponseMessage response = await Client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token)
                     .ConfigureAwait(false);
                 receivedResponse = true;
+                bucket?.Budget?.Observe(response);
 
                 int status = (int)response.StatusCode;
                 if (signedIn && status is 401 or 403)
