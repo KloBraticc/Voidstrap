@@ -3237,6 +3237,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
     public async Task LoadSkyboxPacksFromGithub(bool force = false)
     {
         CancellationTokenSource cancellation = new();
+        CancellationToken token = cancellation.Token;
         CancellationTokenSource? previous = Interlocked.Exchange(ref _skyboxManagerCts, cancellation);
         previous?.Cancel();
         previous?.Dispose();
@@ -3249,13 +3250,13 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
             using HttpResponseMessage response = await _http.GetAsync(
                 RepoRoot,
                 HttpCompletionOption.ResponseHeadersRead,
-                cancellation.Token
+                token
             );
             response.EnsureSuccessStatusCode();
             if (response.Content.Headers.ContentLength is long contentLength && (contentLength <= 0 || contentLength > 2097152))
                 throw new InvalidDataException("The skybox catalog size is invalid");
             byte[] data = await Voidstrap
-                .Utility.Http.ReadBytesBoundedAsync(response.Content, 2097152, cancellation.Token)
+                .Utility.Http.ReadBytesBoundedAsync(response.Content, 2097152, token)
                 .ConfigureAwait(false);
             if (data.Length == 0 || data.Length > 2097152)
                 throw new InvalidDataException("The skybox catalog size is invalid");
@@ -3271,7 +3272,7 @@ public partial class ModsViewModel : NotifyPropertyChangedViewModel
                 .ToList();
             online = names.Count > 0;
         }
-        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
             return;
         }
