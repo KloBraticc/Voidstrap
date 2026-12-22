@@ -10762,4 +10762,22 @@ Virkja RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Enginn hefur deilt einkaþjóni með þér ennþá.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux á mánuði</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Endaði {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Slökkva á þjóni</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Slökkva á „{0}“? Allir sem eru að spila þar verða aftengdir.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Búa til nýjan boðstengil? Núverandi tengill hættir að virka.</value>
+  </data>
 </root>

@@ -10761,4 +10761,22 @@ RiShade فعال کریں؟</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>ابھی تک کسی نے آپ کے ساتھ نجی سرور شیئر نہیں کیا۔</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>ماہانہ {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} کو ختم ہوا</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>بند کریں</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" بند کریں؟ اس میں کھیلنے والے سبھی لوگوں کا رابطہ منقطع ہو جائے گا۔</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>نیا دعوتی لنک بنائیں؟ موجودہ لنک کام کرنا بند کر دے گا۔</value>
+  </data>
 </root>

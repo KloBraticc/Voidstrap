@@ -11067,4 +11067,22 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>还没有人与您共享私人服务器。</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>每月 {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>已于 {0} 到期</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>关闭服务器</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>要关闭“{0}”吗？正在其中游玩的所有人都会断开连接。</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>要创建新的邀请链接吗？当前链接将失效。</value>
+  </data>
 </root>

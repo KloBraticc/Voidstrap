@@ -3,6 +3,7 @@ namespace Voidstrap.Integrations;
 public static partial class RobloxServers
 {
     private const string VipServersEndpoint = "https://games.roblox.com/v1/vip-servers/";
+    private const string ShutDownEndpoint = "https://apis.roblox.com/matchmaking-api/v1/game-instances/shutdown";
 
     public static async Task<PrivateServerSettings?> GetPrivateServerSettingsAsync(long serverId, CancellationToken token)
     {
@@ -19,17 +20,45 @@ public static partial class RobloxServers
         return ReadSettings(response.Body);
     }
 
-    public static async Task<(PrivateServerSettings? Settings, string Error)> UpdatePrivateServerAsync(
-        long serverId,
-        string name,
-        bool active,
-        bool newLink,
-        CancellationToken token
-    )
+    public static async Task<string> UpdatePrivateServerAsync(long serverId, string name, bool active, CancellationToken token)
     {
-        string payload = JsonSerializer.Serialize(new { name, active, newJoinCode = newLink });
-        (bool ok, string? body, string error) = await PatchAsync(serverId, "", payload, token).ConfigureAwait(false);
-        return ok ? (body == null ? null : ReadSettings(body), string.Empty) : (null, error);
+        string payload = JsonSerializer.Serialize(new { name, active });
+        (bool ok, _, string error) = await PatchAsync(serverId, "", payload, token).ConfigureAwait(false);
+        return ok ? string.Empty : NonEmptyError(error);
+    }
+
+    public static async Task<string> SetPrivateServerActiveAsync(long serverId, bool active, CancellationToken token)
+    {
+        string payload = JsonSerializer.Serialize(new { active });
+        (bool ok, _, string error) = await PatchAsync(serverId, "", payload, token).ConfigureAwait(false);
+        return ok ? string.Empty : NonEmptyError(error);
+    }
+
+    public static async Task<(string Link, string Error)> RenewPrivateServerLinkAsync(PrivateServerSettings current, CancellationToken token)
+    {
+        string payload = JsonSerializer.Serialize(new { name = current.Name, active = current.Active, newJoinCode = true });
+        (bool ok, string? body, string error) = await PatchAsync(current.Id, "", payload, token).ConfigureAwait(false);
+        if (!ok)
+            return (string.Empty, NonEmptyError(error));
+        string link = string.IsNullOrEmpty(body) ? string.Empty : ReadSettings(body)?.Link ?? string.Empty;
+        if (link.Length == 0 || string.Equals(link, current.Link, StringComparison.Ordinal))
+            link = (await GetPrivateServerSettingsAsync(current.Id, token).ConfigureAwait(false))?.Link ?? string.Empty;
+        return (link, link.Length > 0 ? string.Empty : Strings.Common_NetworkError);
+    }
+
+    public static async Task<string> ShutDownPrivateServerAsync(long placeId, string jobId, long serverId, CancellationToken token)
+    {
+        const string LOG_IDENT = "RobloxServers::ShutDownPrivateServerAsync";
+        string? cookie = RobloxCookie.Get();
+        if (string.IsNullOrEmpty(cookie))
+            return Strings.PrivateServers_SignIn;
+        string payload = JsonSerializer.Serialize(new { placeId, gameId = jobId, privateServerId = serverId });
+        RobloxApiResponse response = await RobloxCookie.SendPostWithCookieAsync(ShutDownEndpoint, payload, cookie, token).ConfigureAwait(false);
+        if (response.Succeeded)
+            return string.Empty;
+        string error = ReadApiError(response.Body);
+        App.Logger.WriteLine(LOG_IDENT, $"Shutting down private server {serverId} answered {response.StatusCode}: {error}");
+        return error.Length > 0 ? error : Strings.PrivateServers_ChangeFailed;
     }
 
     public static async Task<string> UpdatePrivateServerPermissionsAsync(
@@ -68,7 +97,7 @@ public static partial class RobloxServers
         const string LOG_IDENT = "RobloxServers::PatchAsync";
         string? cookie = RobloxCookie.Get();
         if (string.IsNullOrEmpty(cookie) || serverId <= 0)
-            return (false, null, string.Empty);
+            return (false, null, Strings.PrivateServers_SignIn);
         RobloxApiResponse response = await RobloxCookie
             .SendPatchWithCookieAsync(VipServersEndpoint + serverId + path, payload, cookie, token)
             .ConfigureAwait(false);

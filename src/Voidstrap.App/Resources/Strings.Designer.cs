@@ -8910,5 +8910,11 @@ namespace Voidstrap.Resources {
         public static string Library_Roll_RateLimited => ResourceManager.GetString("Library.Roll.RateLimited", resourceCulture);
         public static string Library_Roll_Failed => ResourceManager.GetString("Library.Roll.Failed", resourceCulture);
         public static string Library_Roll_NotSignedIn => ResourceManager.GetString("Library.Roll.NotSignedIn", resourceCulture);
+        public static string PrivateServers_EmptyShared => ResourceManager.GetString("PrivateServers.EmptyShared", resourceCulture);
+        public static string PrivateServers_MonthlyPrice => ResourceManager.GetString("PrivateServers.MonthlyPrice", resourceCulture);
+        public static string PrivateServers_Ended => ResourceManager.GetString("PrivateServers.Ended", resourceCulture);
+        public static string PrivateServers_ShutDown => ResourceManager.GetString("PrivateServers.ShutDown", resourceCulture);
+        public static string PrivateServers_ShutDown_Confirm => ResourceManager.GetString("PrivateServers.ShutDown.Confirm", resourceCulture);
+        public static string Library_PrivateServers_Settings_NewLink_Confirm => ResourceManager.GetString("Library.PrivateServers.Settings.NewLink.Confirm", resourceCulture);
 }
 }

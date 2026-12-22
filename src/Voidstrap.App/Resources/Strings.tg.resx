@@ -10763,4 +10763,22 @@ RiShade фаъол карда шавад?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Ҳоло касе сервери хусусиро бо шумо мубодила накардааст.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Дар як моҳ {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} ба охир расид</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Хомӯш кардан</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" хомӯш карда шавад? Ҳамаи онҳое, ки дар он бозӣ мекунанд, ҷудо мешаванд.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Пайванди нави даъват сохта шавад? Пайванди ҷорӣ дигар кор намекунад.</value>
+  </data>
 </root>

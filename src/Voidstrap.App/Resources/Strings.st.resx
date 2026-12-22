@@ -10757,4 +10757,22 @@ Bulela RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Ha ho motho ea u arolelaneng seva sa poraefete hajoale.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Robux tse {0:N0} ka kgwedi</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>E felile ka {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Tima</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Na u tima "{0}"? Bohle ba bapalang ho eona ba tla khaoloa.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Na u etsa lehokela le lecha la memo? Lehokela la hajoale le tla emisa ho sebetsa.</value>
+  </data>
 </root>

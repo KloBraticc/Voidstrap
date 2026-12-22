@@ -11068,4 +11068,22 @@ RiShade を有効にしますか?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>まだ誰もプライベートサーバーを共有していません。</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>月額 {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} に終了済み</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>シャットダウン</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>「{0}」をシャットダウンしますか？プレイ中の全員が切断されます。</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>新しい招待リンクを作成しますか？現在のリンクは使えなくなります。</value>
+  </data>
 </root>

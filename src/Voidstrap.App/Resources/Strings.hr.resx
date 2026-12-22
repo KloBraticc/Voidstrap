@@ -11068,4 +11068,22 @@ Omogućiti RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Još nitko nije podijelio privatni poslužitelj s tobom.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux mjesečno</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Završilo {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Ugasi</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Ugasiti „{0}”? Svi koji igraju na njemu bit će odspojeni.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Izraditi novu poveznicu za poziv? Trenutačna poveznica prestat će raditi.</value>
+  </data>
 </root>

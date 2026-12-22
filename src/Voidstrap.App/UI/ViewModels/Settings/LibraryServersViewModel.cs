@@ -643,96 +643,20 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         LibraryGameEntry? game = _game;
         if (game == null)
             return;
-        PrivateServerOffer? offer = null;
-        long? robux = null;
+        long placeId = 0;
         try
         {
             using CancellationTokenSource request = new(ScanTimeout);
-            long placeId = await ResolvePlaceAsync(game, request.Token);
-            if (placeId > 0)
-            {
-                Task<PrivateServerOffer?> offerTask = RobloxServers.GetPrivateServerOfferAsync(placeId, request.Token);
-                Task<long?> robuxTask = LoadRobuxAsync(request.Token);
-                offer = await offerTask;
-                robux = await robuxTask;
-            }
+            placeId = await ResolvePlaceAsync(game, request.Token);
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            App.Logger.WriteLine(LogIdent, "The private server price could not be loaded: " + ex.Message);
+            App.Logger.WriteLine(LogIdent, "The start place could not be resolved: " + ex.Message);
         }
-        if (_game == null || !IsSameGame(_game, game))
-            return;
-        if (offer == null)
-        {
-            Frontend.ShowMessageBox(Strings.Library_Servers_PrivateUnavailable, MessageBoxImage.Warning);
-            return;
-        }
-        if (!offer.CanCreate)
-        {
-            Frontend.ShowMessageBox(Strings.Library_PrivateServers_Create_NotAllowed, MessageBoxImage.Information);
-            return;
-        }
-        if (offer.Price > 0 && robux is long balance && balance < offer.Price)
-        {
-            Frontend.ShowMessageBox(string.Format(Strings.Library_PrivateServers_Create_NotEnough, offer.Price - balance), MessageBoxImage.Warning);
-            return;
-        }
-        string prompt = Strings.Library_PrivateServers_Create_Name;
-        if (offer.Price > 0)
-        {
-            prompt = string.Format(Strings.Library_PrivateServers_Create_Price, offer.Price)
-                + (robux is long have ? "\n" + string.Format(Strings.Library_PrivateServers_Create_Balance, have) : "")
-                + "\n\n"
-                + prompt;
-        }
-        TextInputDialog dialog = new(prompt, string.Empty)
-        {
-            Title = Strings.Library_PrivateServers_Create,
-            AcceptText = offer.Price > 0 ? string.Format(Strings.Library_PrivateServers_Create_Buy, offer.Price) : Strings.Library_PrivateServers_Create,
-            MaxLength = 50,
-        };
-        dialog.ShowOwnedDialog();
-        string name = dialog.Value.Trim();
-        if (!dialog.Confirmed || name.Length == 0)
-            return;
-        string confirm = string.Format(Strings.Library_PrivateServers_Create_Confirm, name, offer.Price);
-        if (robux is long current)
-            confirm += "\n\n" + string.Format(Strings.Library_PrivateServers_Create_Remaining, current, Math.Max(0, current - offer.Price));
-        if (
-            offer.Price > 0
-            && Frontend.ShowMessageBox(
-                confirm,
-                MessageBoxImage.Question,
-                MessageBoxButton.YesNo,
-                MessageBoxResult.No
-            ) != MessageBoxResult.Yes
-        )
-            return;
-        long universeId = offer.UniverseId > 0 ? offer.UniverseId : game.UniverseId;
-        RobloxPrivateServer? server = null;
-        string error = "";
-        try
-        {
-            using CancellationTokenSource request = new(ScanTimeout);
-            (server, error) = await RobloxServers.CreatePrivateServerAsync(universeId, name, offer.Price, request.Token);
-        }
-        catch (OperationCanceledException) { }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine(LogIdent, "The private server could not be created: " + ex.Message);
-        }
-        if (server == null)
-            Frontend.ShowMessageBox(string.Format(Strings.Library_PrivateServers_Create_Failed, error).Trim(), MessageBoxImage.Error);
-        if (_game != null && IsSameGame(_game, game))
+        bool attempted = await PrivateServerCreator.RunAsync(placeId, game.UniverseId, () => _game != null && IsSameGame(_game, game));
+        if (attempted && _game != null && IsSameGame(_game, game))
             _ = LoadPrivateAsync(true);
-    }
-
-    private static async Task<long?> LoadRobuxAsync(CancellationToken token)
-    {
-        RobloxAccount? account = await RobloxCookie.GetAccountAsync(token);
-        return account == null ? null : await RobloxEconomy.GetRobuxAsync(account.UserId, token);
     }
 
     private void Manage(ServerCard? card)

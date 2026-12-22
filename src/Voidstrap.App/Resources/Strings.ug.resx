@@ -10761,4 +10761,22 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>تېخى ھېچكىم سىز بىلەن شەخسىي مۇلازىمېتىر ئورتاقلاشمىدى.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>ئايدا {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} دە ئاخىرلاشتى</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>تاقاش</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>«{0}» تاقالسۇنمۇ؟ ئۇنىڭدا ئويناۋاتقان ھەممە ئادەمنىڭ ئۇلىنىشى ئۈزۈلىدۇ.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>يېڭى تەكلىپ ئۇلىنىشى قۇرۇلسۇنمۇ؟ ھازىرقى ئۇلىنىش ئىشلىمەيدۇ.</value>
+  </data>
 </root>

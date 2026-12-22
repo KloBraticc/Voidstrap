@@ -3255,6 +3255,40 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         }
     }
 
+    private async Task WarmPrivateServersAsync()
+    {
+        const string LOG_IDENT = "MainWindow::WarmPrivateServersAsync";
+        try
+        {
+            await Voidstrap.Integrations.PrivateServerStore.LoadSavedAsync();
+            await Dispatcher.InvokeAsync(PreparePrivateServersPage, DispatcherPriority.ApplicationIdle, _lifetimeCts.SafeToken());
+            Voidstrap.Integrations.PrivateServersStatus status = await Task.Run(() =>
+                Voidstrap.Integrations.PrivateServerStore.RefreshAsync(_lifetimeCts.SafeToken())
+            );
+            App.Logger.WriteLine(LOG_IDENT, "The private servers page is ready: " + status);
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException(LOG_IDENT, ex);
+        }
+    }
+
+    private void PreparePrivateServersPage()
+    {
+        if (_isClosed)
+            return;
+        if (_privateServersPage != null)
+            return;
+        _privateServersPage = new PrivateServersPage();
+        _privateServersPage.Prefetch(VisualTreeHelper.GetDpi(this).DpiScaleX);
+        Size size = new(RootFrame.ActualWidth, RootFrame.ActualHeight);
+        if (size.Width <= 0 || size.Height <= 0)
+            return;
+        _privateServersPage.Measure(size);
+        _privateServersPage.Arrange(new Rect(size));
+    }
+
     private void TopSearchButton_Click(object sender, RoutedEventArgs e)
     {
         ToggleCommandPalette(false);
@@ -5857,6 +5891,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             long loadedStarted = System.Diagnostics.Stopwatch.GetTimestamp();
             InitializeNavigation();
             _ = RefreshFriendsBadgeAsync();
+            _ = WarmPrivateServersAsync();
             Voidstrap.Integrations.Plugins.PluginTheme.ReapplyActiveBrushes();
             Voidstrap.Integrations.Plugins.PluginWindow.ApplyPending(this);
             Voidstrap.Integrations.Plugins.PluginAnchors.ApplyAll();

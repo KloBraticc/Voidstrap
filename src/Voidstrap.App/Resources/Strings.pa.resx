@@ -10762,4 +10762,22 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>ਹਾਲੇ ਤੱਕ ਕਿਸੇ ਨੇ ਤੁਹਾਡੇ ਨਾਲ ਨਿੱਜੀ ਸਰਵਰ ਸਾਂਝਾ ਨਹੀਂ ਕੀਤਾ ਹੈ।</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>ਹਰ ਮਹੀਨੇ {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} ਨੂੰ ਖਤਮ ਹੋਇਆ</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>ਬੰਦ ਕਰੋ</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" ਬੰਦ ਕਰਨਾ ਹੈ? ਇਸ ਵਿੱਚ ਖੇਡ ਰਹੇ ਸਾਰੇ ਲੋਕ ਡਿਸਕਨੈਕਟ ਹੋ ਜਾਣਗੇ।</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>ਨਵਾਂ ਸੱਦਾ ਲਿੰਕ ਬਣਾਉਣਾ ਹੈ? ਮੌਜੂਦਾ ਲਿੰਕ ਕੰਮ ਕਰਨਾ ਬੰਦ ਕਰ ਦੇਵੇਗਾ।</value>
+  </data>
 </root>

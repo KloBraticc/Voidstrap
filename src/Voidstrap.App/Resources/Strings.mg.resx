@@ -10756,4 +10756,22 @@ Alefa ve ny RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Tsy mbola nisy nizara mpizara manokana taminao.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Robux {0:N0} isam-bolana</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Tapitra ny {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Hamono</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Hamono ny "{0}"? Ho tapaka ny fifandraisan'ny rehetra milalao ao.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Hamorona rohy fanasana vaovao? Tsy handeha intsony ny rohy ankehitriny.</value>
+  </data>
 </root>

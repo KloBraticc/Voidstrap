@@ -11067,4 +11067,22 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Kukaan ei ole vielä jakanut yksityistä palvelinta kanssasi.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux kuukaudessa</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Päättyi {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Sammuta</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Sammutetaanko "{0}"? Kaikkien siellä pelaavien yhteys katkeaa.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Luodaanko uusi kutsulinkki? Nykyinen linkki lakkaa toimimasta.</value>
+  </data>
 </root>

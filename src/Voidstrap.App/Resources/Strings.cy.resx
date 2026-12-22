@@ -10761,4 +10761,22 @@ Galluogi RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Does neb wedi rhannu gweinydd preifat gyda chi eto.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux y mis</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Daeth i ben {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Cau i lawr</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Cau "{0}" i lawr? Bydd pawb sy'n chwarae ynddo yn cael eu datgysylltu.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Creu dolen wahodd newydd? Bydd y ddolen bresennol yn peidio â gweithio.</value>
+  </data>
 </root>

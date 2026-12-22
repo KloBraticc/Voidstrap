@@ -10761,4 +10761,22 @@ Aktiveer RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Niemand het nog 'n private bediener met jou gedeel nie.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux per maand</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Het geëindig op {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Skakel af</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Skakel "{0}" af? Almal wat daarin speel, sal ontkoppel word.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Maak 'n nuwe uitnodigingskakel? Die huidige skakel sal ophou werk.</value>
+  </data>
 </root>

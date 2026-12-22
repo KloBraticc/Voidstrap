@@ -10762,4 +10762,22 @@ RiShade සබල කරන්නද?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>තවමත් කිසිවෙකු ඔබ සමඟ පුද්ගලික සේවාදායකයක් බෙදාගෙන නැත.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>මසකට {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} දින අවසන් විය</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>වසා දමන්න</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" වසා දමන්නද? එහි ක්‍රීඩා කරන සියලු දෙනාම විසන්ධි වනු ඇත.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>නව ආරාධනා සබැඳියක් සාදන්නද? වත්මන් සබැඳිය ක්‍රියා කිරීම නවත්වනු ඇත.</value>
+  </data>
 </root>

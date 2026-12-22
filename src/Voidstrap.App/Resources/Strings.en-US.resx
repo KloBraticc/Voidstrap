@@ -11073,4 +11073,22 @@ Enable RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>No one has shared a private server with you yet.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux a month</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Ended {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Shut down</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Shut down "{0}"? Everyone playing in it will be disconnected.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Make a new invite link? The current link will stop working.</value>
+  </data>
 </root>

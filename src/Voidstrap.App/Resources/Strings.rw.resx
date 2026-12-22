@@ -10762,4 +10762,22 @@ Gufungura RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Nta muntu urasangiza seriveri yihariye nawe.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Robux {0:N0} ku kwezi</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Yarangiye {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Funga</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Gufunga "{0}"? Abayikiniraho bose bazacika ku murongo.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Gukora ihuza rishya ry'ubutumire? Ihuza ririho rizahagarika gukora.</value>
+  </data>
 </root>

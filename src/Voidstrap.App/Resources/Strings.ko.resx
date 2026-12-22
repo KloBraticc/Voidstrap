@@ -11068,4 +11068,22 @@ RiShade를 사용하시겠습니까?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>아직 비공개 서버를 공유해 준 사람이 없습니다.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>매월 {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0}에 종료됨</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>서버 종료</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" 서버를 종료하시겠습니까? 플레이 중인 모든 사람의 연결이 끊어집니다.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>새 초대 링크를 만드시겠습니까? 현재 링크는 더 이상 작동하지 않습니다.</value>
+  </data>
 </root>

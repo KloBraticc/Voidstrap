@@ -10761,4 +10761,22 @@ Aktivér RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Ingen har delt en privat server med dig endnu.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux om måneden</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Sluttede {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Luk ned</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Vil du lukke "{0}" ned? Alle, der spiller på den, bliver afbrudt.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Vil du lave et nyt invitationslink? Det nuværende link holder op med at virke.</value>
+  </data>
 </root>

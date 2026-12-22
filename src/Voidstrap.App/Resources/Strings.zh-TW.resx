@@ -11069,4 +11069,22 @@ Voidstrap 會封鎖程式、其他資料夾和你的 Roblox 登入，但任何�
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>還沒有人與你共用私人伺服器。</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>每月 {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>已於 {0} 到期</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>關閉伺服器</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>要關閉「{0}」嗎？正在裡面遊玩的所有人都會斷線。</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>要建立新的邀請連結嗎？目前的連結將會失效。</value>
+  </data>
 </root>

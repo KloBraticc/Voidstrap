@@ -10762,4 +10762,22 @@ Të aktivizohet RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Askush nuk ka ndarë ende një server privat me ju.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux në muaj</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Përfundoi {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Mbyll serverin</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Të mbyllet "{0}"? Të gjithë ata që luajnë në të do të shkëputen.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Të krijohet një lidhje e re ftese? Lidhja aktuale do të ndalojë së funksionuari.</value>
+  </data>
 </root>

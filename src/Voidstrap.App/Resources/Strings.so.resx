@@ -10758,4 +10758,22 @@ Ma la shidaa RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Weli cidna kulama wadaagin adeege gaar ah.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux bishii</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Wuxuu dhammaaday {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Dami</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Ma damisaa "{0}"? Qof kasta oo ku dhex ciyaaraya waa la goyn doonaa.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Ma samaysaa xiriir casuumaad oo cusub? Xiriirka hadda wuu joogsan doonaa.</value>
+  </data>
 </root>

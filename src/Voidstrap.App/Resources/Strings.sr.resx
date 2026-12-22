@@ -10764,4 +10764,22 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Још увек нико није поделио приватни сервер са вама.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux месечно</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Завршено {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Угаси</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Угасити „{0}“? Сви који играју на њему биће искључени.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Направити нови линк за позивницу? Тренутни линк ће престати да ради.</value>
+  </data>
 </root>

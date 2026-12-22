@@ -26,13 +26,19 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
 
     public bool Changed { get; private set; }
 
-    public PrivateServerSettingsDialog(long serverId, string title)
+    public PrivateServerSettings? Settings => _settings;
+
+    public PrivateServerSettingsDialog(long serverId, string title, PrivateServerSettings? known = null)
     {
         _serverId = serverId;
         InitializeComponent();
         if (title.Length > 0)
             Title = title;
         UsersList.ItemsSource = _users;
+        if (known != null)
+            ShowSettings(known);
+        else
+            LoadingBar.Visibility = Visibility.Visible;
         Loaded += OnDialogLoaded;
         Closed += OnDialogClosed;
     }
@@ -54,15 +60,53 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         {
             App.Logger.WriteLine(LOG_IDENT, "The private server settings could not be loaded: " + ex.Message);
         }
-        LoadingBar.Visibility = Visibility.Collapsed;
-        if (settings == null)
+        if (settings != null && (_settings == null || (!_busy && !HasEdits(_settings))))
+            ShowSettings(settings);
+        if (!_busy)
+            LoadingBar.Visibility = Visibility.Hidden;
+        if (_settings == null)
         {
             ShowStatus(Strings.Library_PrivateServers_Settings_LoadFailed);
             return;
         }
+        await LoadAvatarsAsync();
+    }
+
+    private void ShowSettings(PrivateServerSettings settings)
+    {
         Apply(settings);
-        ContentPanel.Visibility = Visibility.Visible;
-        SaveButton.IsEnabled = true;
+        ContentScroller.Visibility = Visibility.Visible;
+        SaveButton.IsEnabled = !_busy;
+    }
+
+    private bool HasEdits(PrivateServerSettings settings) =>
+        !string.Equals(NameBox.Text, settings.Name, StringComparison.Ordinal)
+        || ActiveToggle.IsChecked != settings.Active
+        || FriendsToggle.IsChecked != settings.FriendsAllowed
+        || RenewToggle.IsChecked != settings.RenewActive
+        || AddUserBox.Text.Length > 0
+        || !_users.Select(static user => user.Id).ToHashSet().SetEquals(settings.Users.Select(static user => user.Id));
+
+    private async Task LoadAvatarsAsync()
+    {
+        try
+        {
+            CancellationToken token = _cts.Token;
+            List<long> missing = _users.Where(static user => user.Avatar == null).Select(static user => user.Id).ToList();
+            if (missing.Count == 0)
+                return;
+            Dictionary<long, string> heads = await Task.Run(() => RobloxChat.GetHeadshotUrlsAsync(missing, token), token);
+            for (int i = 0; i < _users.Count; i++)
+            {
+                if (_users[i].Avatar == null && heads.TryGetValue(_users[i].Id, out string? url) && url.Length > 0)
+                    _users[i] = _users[i] with { Avatar = url };
+            }
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LOG_IDENT, "The player pictures could not be loaded: " + ex.Message);
+        }
     }
 
     private void OnDialogClosed(object? sender, EventArgs e)
@@ -70,6 +114,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         Loaded -= OnDialogLoaded;
         Closed -= OnDialogClosed;
         _cts.Cancel();
+        _cts.Dispose();
         SuggestPopup.IsOpen = false;
     }
 
@@ -81,17 +126,29 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         FriendsToggle.IsChecked = settings.FriendsAllowed;
         RenewToggle.IsChecked = settings.RenewActive;
         RenewPanel.Visibility = settings.Price > 0 ? Visibility.Visible : Visibility.Collapsed;
-        RenewText.Text = settings.Expires is DateTime expires
-            ? string.Format(
-                settings.RenewActive ? Strings.PrivateServers_Renews : Strings.PrivateServers_Ends,
-                expires.ToLocalTime().ToString("d", CultureInfo.CurrentCulture)
-            )
-            : string.Empty;
-        RenewText.Visibility = RenewText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        ShowRenewal();
         LinkBox.Text = settings.Link;
         _users.Clear();
         foreach (PrivateServerMember user in settings.Users)
             _users.Add(user);
+    }
+
+    private void RenewToggle_Click(object sender, RoutedEventArgs e) => ShowRenewal();
+
+    private void ShowRenewal()
+    {
+        if (_settings is not PrivateServerSettings settings)
+            return;
+        List<string> parts = [string.Format(Strings.PrivateServers_MonthlyPrice, settings.Price)];
+        if (settings.Expires is DateTime expires)
+        {
+            string format =
+                expires <= DateTime.UtcNow ? Strings.PrivateServers_Ended
+                : RenewToggle.IsChecked == true ? Strings.PrivateServers_Renews
+                : Strings.PrivateServers_Ends;
+            parts.Add(string.Format(format, expires.ToLocalTime().ToString("d", CultureInfo.CurrentCulture)));
+        }
+        RenewText.Text = string.Join("  •  ", parts);
     }
 
     private void ShowStatus(string text)
@@ -103,15 +160,15 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
     private void SetBusy(bool busy)
     {
         _busy = busy;
-        LoadingBar.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
+        LoadingBar.Visibility = busy ? Visibility.Visible : Visibility.Hidden;
         ContentPanel.IsEnabled = !busy;
         SaveButton.IsEnabled = !busy && _settings != null;
     }
 
     private async void CopyLink_Click(object sender, RoutedEventArgs e)
     {
-        if (LinkBox.Text.Length > 0)
-            await ClipboardService.SetTextAsync(LinkBox.Text);
+        if (LinkBox.Text.Length > 0 && await ClipboardService.SetTextAsync(LinkBox.Text))
+            ShowStatus(Strings.Menu_FastFlagEditor_JsonCopiedToClipboard);
     }
 
     private async void NewLink_Click(object sender, RoutedEventArgs e)
@@ -119,22 +176,25 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         PrivateServerSettings? settings = _settings;
         if (settings == null || _busy)
             return;
+        if (
+            Frontend.ShowMessageBox(
+                Strings.Library_PrivateServers_Settings_NewLink_Confirm,
+                MessageBoxImage.Warning,
+                MessageBoxButton.YesNo,
+                MessageBoxResult.No
+            ) != MessageBoxResult.Yes
+        )
+            return;
         SetBusy(true);
         ShowStatus(string.Empty);
         try
         {
-            (PrivateServerSettings? updated, string error) = await RobloxServers.UpdatePrivateServerAsync(
-                settings.Id,
-                settings.Name,
-                settings.Active,
-                true,
-                _cts.Token
-            );
-            if (updated != null)
+            (string link, string error) = await RobloxServers.RenewPrivateServerLinkAsync(settings, _cts.Token);
+            if (link.Length > 0)
             {
                 Changed = true;
-                LinkBox.Text = updated.Link;
-                _settings = settings with { Link = updated.Link };
+                LinkBox.Text = link;
+                _settings = settings with { Link = link };
             }
             else
                 ShowStatus(string.Format(Strings.Library_PrivateServers_Settings_SaveFailed, error).Trim());
@@ -146,6 +206,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         catch (Exception ex)
         {
             App.Logger.WriteLine(LOG_IDENT, "A new link could not be made: " + ex.Message);
+            ShowStatus(string.Format(Strings.Library_PrivateServers_Settings_SaveFailed, string.Empty).Trim());
         }
         SetBusy(false);
     }
@@ -231,7 +292,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
     {
         SuggestPopup.IsOpen = false;
         if (!_users.Any(user => user.Id == friend.Id))
-            _users.Add(new PrivateServerMember(friend.Id, friend.Name, friend.DisplayName));
+            _users.Add(new PrivateServerMember(friend.Id, friend.Name, friend.DisplayName, friend.Avatar));
         AddUserBox.Text = string.Empty;
         AddUserBox.Focus();
     }
@@ -297,6 +358,8 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
             ShowStatus(string.Format(Strings.Ui_Friends_UserNotFound, name));
         }
         SetBusy(false);
+        AddUserBox.Focus();
+        await LoadAvatarsAsync();
     }
 
     private async void Save_Click(object sender, RoutedEventArgs e)
@@ -319,11 +382,11 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         {
             if (!string.Equals(name, settings.Name, StringComparison.Ordinal) || active != settings.Active)
             {
-                (PrivateServerSettings? updated, string error) = await RobloxServers.UpdatePrivateServerAsync(settings.Id, name, active, false, _cts.Token);
-                if (updated == null)
+                string error = await RobloxServers.UpdatePrivateServerAsync(settings.Id, name, active, _cts.Token);
+                if (error.Length > 0)
                     errors.Add(error);
                 else
-                    Changed = true;
+                    Keep((_settings ?? settings) with { Name = name, Active = active });
             }
             if (friends != settings.FriendsAllowed || added.Count > 0 || removed.Count > 0)
             {
@@ -331,7 +394,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
                 if (error.Length > 0)
                     errors.Add(error);
                 else
-                    Changed = true;
+                    Keep((_settings ?? settings) with { FriendsAllowed = friends, Users = [.. _users] });
             }
             if (settings.Price > 0 && renew != settings.RenewActive)
             {
@@ -339,7 +402,7 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
                 if (error.Length > 0)
                     errors.Add(error);
                 else
-                    Changed = true;
+                    Keep((_settings ?? settings) with { RenewActive = renew });
             }
         }
         catch (OperationCanceledException)
@@ -358,13 +421,12 @@ public partial class PrivateServerSettingsDialog : WpfUiWindow
         }
         SetBusy(false);
         string details = string.Join(" ", errors.Where(error => error.Length > 0).Distinct());
-        Frontend.ShowMessageBox(string.Format(Strings.Library_PrivateServers_Settings_SaveFailed, details).Trim(), MessageBoxImage.Error);
-        try
-        {
-            PrivateServerSettings? fresh = await RobloxServers.GetPrivateServerSettingsAsync(settings.Id, _cts.Token);
-            if (fresh != null)
-                Apply(fresh);
-        }
-        catch (OperationCanceledException) { }
+        ShowStatus(string.Format(Strings.Library_PrivateServers_Settings_SaveFailed, details).Trim());
+    }
+
+    private void Keep(PrivateServerSettings saved)
+    {
+        _settings = saved;
+        Changed = true;
     }
 }

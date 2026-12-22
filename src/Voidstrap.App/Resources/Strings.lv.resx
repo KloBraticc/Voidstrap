@@ -10762,4 +10762,22 @@ Iespējot RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Neviens vēl nav kopīgojis ar jums privātu serveri.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux mēnesī</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Beidzās {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Izslēgt</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Vai izslēgt "{0}"? Visi, kas tajā spēlē, tiks atvienoti.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Vai izveidot jaunu uzaicinājuma saiti? Pašreizējā saite pārstās darboties.</value>
+  </data>
 </root>

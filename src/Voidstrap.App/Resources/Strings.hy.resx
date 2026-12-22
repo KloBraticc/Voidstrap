@@ -10762,4 +10762,22 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Դեռ ոչ ոք ձեզ հետ մասնավոր սերվեր չի կիսվել։</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Ամսական {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Ավարտվել է {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Անջատել</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Անջատե՞լ «{0}»-ը։ Այնտեղ խաղացող բոլորի կապը կընդհատվի։</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Ստեղծե՞լ հրավերի նոր հղում։ Ընթացիկ հղումը կդադարի աշխատել։</value>
+  </data>
 </root>

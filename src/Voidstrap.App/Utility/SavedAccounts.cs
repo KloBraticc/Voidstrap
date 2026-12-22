@@ -81,6 +81,8 @@ public static class SavedAccounts
 
     public static CurrentAccountInfo? Current => _current;
 
+    internal static long KnownUserId => _current?.UserId ?? FindLaunchAccountPreview(ReadLiveCookie())?.Account.UserId ?? 0;
+
     public static bool SwitchingSupported => true;
 
     private static bool UsesRosemaryAccountStore => Platform.UsesLinuxHost && LinuxRuntimeChoice.PlayerUsesRosemary;

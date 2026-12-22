@@ -11067,4 +11067,22 @@
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>لم يشارك أحد معك خادمًا خاصًا بعد.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux شهريًا</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>انتهى في {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>إيقاف التشغيل</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>هل تريد إيقاف تشغيل "{0}"؟ سيتم قطع اتصال كل من يلعب فيه.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>هل تريد إنشاء رابط دعوة جديد؟ سيتوقف الرابط الحالي عن العمل.</value>
+  </data>
 </root>

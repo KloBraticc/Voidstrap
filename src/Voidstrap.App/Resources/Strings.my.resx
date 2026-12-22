@@ -10761,4 +10761,22 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>သင့်ကို ကိုယ်ပိုင်ဆာဗာ မျှဝေထားသူ မရှိသေးပါ။</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>တစ်လလျှင် {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} တွင် ပြီးဆုံးခဲ့သည်</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>ပိတ်ရန်</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" ကို ပိတ်မလား။ ၎င်းတွင် ကစားနေသူအားလုံး ချိတ်ဆက်မှု ပြတ်တောက်ပါမည်။</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>ဖိတ်ကြားချက် လင့်ခ်အသစ် ပြုလုပ်မလား။ လက်ရှိလင့်ခ် အလုပ်မလုပ်တော့ပါ။</value>
+  </data>
 </root>

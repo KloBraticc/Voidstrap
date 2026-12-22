@@ -10761,4 +10761,22 @@ Vula i-RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Akukho mntu wabelane nawe ngeseva yabucala okwangoku.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux ngenyanga</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Iphele {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Cima</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Ucime i-"{0}"? Wonke umntu odlala kuyo uza kuqhawulwa.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Wenze ikhonkco lesimemo elitsha? Ikhonkco langoku liza kuyeka ukusebenza.</value>
+  </data>
 </root>

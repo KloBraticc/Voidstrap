@@ -10757,4 +10757,22 @@ Apeere:
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Kò tíì sí ẹni tó pín olupin aladani pẹ̀lú rẹ.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Robux {0:N0} lóṣooṣù</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Ó parí ní {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Pa olupin</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Ṣé kí a pa "{0}"? Gbogbo ẹni tó ń ṣeré nínú rẹ̀ yóò gé kúrò.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Ṣé kí a ṣe ìjápọ̀ ìpè tuntun? Ìjápọ̀ ti ìsinsìnyí yóò dẹ́kun iṣẹ́.</value>
+  </data>
 </root>

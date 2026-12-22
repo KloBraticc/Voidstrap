@@ -10761,4 +10761,22 @@ Whakahohe i a RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Kāore anō tētahi kia tiri tūmau tūmataiti ki a koe.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux ia marama</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>I mutu i te {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Katia</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Katia te "{0}"? Ka momotuhia te hunga katoa e tākaro ana i roto.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Hangaia he hono pōwhiri hou? Ka mutu te mahi a te hono o nāianei.</value>
+  </data>
 </root>

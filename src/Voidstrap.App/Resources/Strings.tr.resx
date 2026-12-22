@@ -11067,4 +11067,22 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Henüz kimse sizinle özel sunucu paylaşmadı.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Aylık {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} tarihinde sona erdi</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" kapatılsın mı? İçinde oynayan herkesin bağlantısı kesilecek.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Yeni davet bağlantısı oluşturulsun mu? Mevcut bağlantı çalışmayı durduracak.</value>
+  </data>
 </root>

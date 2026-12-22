@@ -10762,4 +10762,22 @@ RiShade aktivéieren?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Nach keen huet e private Server mat Iech gedeelt.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux de Mount</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Opgehalen {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Ofschalten</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" ofschalten? Jiddereen, deen do spillt, gëtt getrennt.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>En neien Invitatiounslink maachen? Den aktuelle Link funktionéiert dann net méi.</value>
+  </data>
 </root>

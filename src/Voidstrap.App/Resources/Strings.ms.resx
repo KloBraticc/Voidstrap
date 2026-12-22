@@ -11068,4 +11068,22 @@ Dayakan RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Belum ada sesiapa berkongsi pelayan peribadi dengan anda.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux sebulan</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Telah tamat pada {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Tutup pelayan</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Tutup "{0}"? Semua orang yang sedang bermain di dalamnya akan diputuskan sambungan.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Buat pautan jemputan baharu? Pautan semasa akan berhenti berfungsi.</value>
+  </data>
 </root>

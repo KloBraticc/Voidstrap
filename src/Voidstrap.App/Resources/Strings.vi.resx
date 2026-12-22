@@ -11067,4 +11067,22 @@ Bật RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Chưa có ai chia sẻ máy chủ riêng với bạn.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux mỗi tháng</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Đã kết thúc vào {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Tắt máy chủ</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Tắt "{0}"? Mọi người đang chơi trong đó sẽ bị ngắt kết nối.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Tạo liên kết mời mới? Liên kết hiện tại sẽ ngừng hoạt động.</value>
+  </data>
 </root>

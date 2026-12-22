@@ -10763,4 +10763,22 @@ RiShade yoqilsinmi?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Hali hech kim siz bilan shaxsiy server ulashmagan.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Oyiga {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} da tugagan</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>O'chirish</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" o'chirilsinmi? Unda o'ynayotgan barcha uziladi.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Yangi taklif havolasi yaratilsinmi? Joriy havola ishlamay qoladi.</value>
+  </data>
 </root>

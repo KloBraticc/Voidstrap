@@ -10762,4 +10762,22 @@ Cumasaigh RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Níor roinn aon duine freastalaí príobháideach leat fós.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux sa mhí</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Chríochnaigh {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Múch</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Múch "{0}"? Dícheanglófar gach duine atá ag imirt ann.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Cruthaigh nasc cuireadh nua? Stopfaidh an nasc reatha ag obair.</value>
+  </data>
 </root>

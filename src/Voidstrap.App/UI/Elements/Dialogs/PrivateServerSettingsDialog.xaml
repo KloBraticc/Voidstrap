@@ -1,4 +1,4 @@
-<base:WpfUiWindow x:Class="Voidstrap.UI.Elements.Dialogs.PrivateServerSettingsDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:base="clr-namespace:Voidstrap.UI.Elements.Base" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Title="{resources:Loc Library_PrivateServers_Settings}" Width="480" MinHeight="0" ExtendsContentIntoTitleBar="True" ResizeMode="NoResize" SizeToContent="Height" WindowStartupLocation="CenterOwner" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
+<base:WpfUiWindow x:Class="Voidstrap.UI.Elements.Dialogs.PrivateServerSettingsDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:base="clr-namespace:Voidstrap.UI.Elements.Base" xmlns:resources="clr-namespace:Voidstrap.Resources" xmlns:util="clr-namespace:Voidstrap.Utility" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" Title="{resources:Loc Library_PrivateServers_Settings}" Width="520" MinHeight="0" ExtendsContentIntoTitleBar="True" ResizeMode="NoResize" SizeToContent="Height" WindowStartupLocation="CenterOwner" Background="{ui:ThemeResource ApplicationBackgroundBrush}">
   <Grid>
     <Panel.Background>
       <LinearGradientBrush StartPoint="1,1" EndPoint="0,0">
@@ -16,15 +16,16 @@
     <ui:TitleBar Icon="pack://application:,,,/Voidstrap.png" Grid.Row="0" Padding="8" CanMaximize="False" KeyboardNavigation.TabNavigation="None" ShowMaximize="False" ShowMinimize="False" Title="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" />
 
     <StackPanel Grid.Row="1" Margin="16">
-      <ProgressBar x:Name="LoadingBar" Height="4" IsIndeterminate="True" />
+      <ProgressBar x:Name="LoadingBar" Height="4" IsIndeterminate="True" Visibility="Hidden" />
       <TextBlock x:Name="StatusText" Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-      <StackPanel x:Name="ContentPanel" Visibility="Collapsed">
+      <ScrollViewer x:Name="ContentScroller" MaxHeight="520" Margin="0,8,-12,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+      <StackPanel x:Name="ContentPanel" Margin="0,0,12,0">
         <TextBlock Margin="0,0,0,6" FontSize="12" Text="{resources:Loc Common_Name}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
         <ui:TextBox x:Name="NameBox" MaxLength="50" />
         <ui:ToggleSwitch x:Name="ActiveToggle" Margin="0,14,0,0" Content="{resources:Loc Library_PrivateServers_Settings_Active}" />
         <ui:ToggleSwitch x:Name="FriendsToggle" Margin="0,10,0,0" Content="{resources:Loc Library_PrivateServers_Settings_FriendsAllowed}" />
         <StackPanel x:Name="RenewPanel" Margin="0,10,0,0">
-          <ui:ToggleSwitch x:Name="RenewToggle" Content="{resources:Loc Library_PrivateServers_Settings_AutoRenew}" />
+          <ui:ToggleSwitch x:Name="RenewToggle" Click="RenewToggle_Click" Content="{resources:Loc Library_PrivateServers_Settings_AutoRenew}" />
           <TextBlock x:Name="RenewText" Margin="0,4,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
         </StackPanel>
         <TextBlock Margin="0,16,0,6" FontSize="12" Text="{resources:Loc Library_PrivateServers_Settings_Link}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
@@ -44,11 +45,20 @@
             <DataTemplate>
               <Grid Margin="0,0,0,6">
                 <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Label}" />
-                <ui:Button Grid.Column="1" Appearance="Transparent" Icon="Dismiss24" Padding="6" ToolTip="{resources:Loc Ui_Mods_Remove}" AutomationProperties.Name="{resources:Loc Ui_Mods_Remove}" Tag="{Binding}" Click="RemoveUser_Click" />
+                <Grid Width="28" Height="28" Margin="0,0,10,0">
+                  <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
+                  <Image Width="28" Height="28" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding Avatar, TargetNullValue={x:Null}, FallbackValue={x:Null}}">
+                    <Image.Clip>
+                      <EllipseGeometry Center="14,14" RadiusX="14" RadiusY="14" />
+                    </Image.Clip>
+                  </Image>
+                </Grid>
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Label}" />
+                <ui:Button Grid.Column="2" Appearance="Transparent" Icon="Dismiss24" Padding="6" ToolTip="{resources:Loc Ui_Mods_Remove}" AutomationProperties.Name="{resources:Loc Ui_Mods_Remove}" Tag="{Binding}" Click="RemoveUser_Click" />
               </Grid>
             </DataTemplate>
           </ItemsControl.ItemTemplate>
@@ -58,7 +68,7 @@
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
-          <ui:TextBox x:Name="AddUserBox" Grid.Column="0" MaxLength="20" PlaceholderText="{resources:Loc Common_Username}" PreviewKeyDown="AddUserBox_KeyDown" TextChanged="AddUserBox_TextChanged" />
+          <ui:TextBox x:Name="AddUserBox" Grid.Column="0" MaxLength="21" PlaceholderText="{resources:Loc Common_Username}" PreviewKeyDown="AddUserBox_KeyDown" TextChanged="AddUserBox_TextChanged" />
           <ui:Button x:Name="AddUserButton" Grid.Column="1" Margin="8,0,0,0" Icon="PersonAdd24" Appearance="Secondary" Content="{resources:Loc Ui_Friends_Add}" Click="AddUser_Click" />
           <Popup x:Name="SuggestPopup" Grid.Column="0" PlacementTarget="{Binding ElementName=AddUserBox}" Placement="Bottom" VerticalOffset="4" AllowsTransparency="True" StaysOpen="False" Width="{Binding ActualWidth, ElementName=AddUserBox}" Opened="SuggestPopup_Opened">
             <Border x:Name="SuggestCard" Margin="0,0,0,8" Padding="4" CornerRadius="8" Background="{DynamicResource ApplicationBackgroundBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" RenderTransformOrigin="0.5,0">
@@ -91,6 +101,7 @@
           </Popup>
         </Grid>
       </StackPanel>
+      </ScrollViewer>
     </StackPanel>
 
     <Border Grid.Row="2" Padding="15" Background="{DynamicResource PrimaryBackgroundColor}">

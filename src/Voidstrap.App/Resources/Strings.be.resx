@@ -10761,4 +10761,22 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Ніхто яшчэ не падзяліўся з вамі прыватным серверам.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux у месяц</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Скончыўся {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Спыніць</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Спыніць "{0}"? Усе, хто там гуляе, будуць адключаны.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Стварыць новую спасылку-запрашэнне? Бягучая спасылка перастане працаваць.</value>
+  </data>
 </root>

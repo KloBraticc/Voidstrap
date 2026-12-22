@@ -10761,4 +10761,22 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>קיינער האט נאך נישט געטיילט א פריוואטן סערווער מיט דיר.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux אַ חודש</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>געענדיקט {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>פארמאכן</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>פארמאכן "{0}"? אלע וואס שפילן דארט וועלן ווערן אפגעשניטן.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>מאכן א נייעם פארבעטונג לינק? דער איצטיקער לינק וועט אויפהערן ארבעטן.</value>
+  </data>
 </root>

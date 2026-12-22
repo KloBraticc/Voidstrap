@@ -10762,4 +10762,22 @@ RiShade فعال ڪجي؟</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>اڃا تائين ڪنهن به توهان سان خانگي سرور شيئر نه ڪيو آهي.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>هر مهيني {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} تي ختم ٿيو</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>بند ڪريو</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" بند ڪجي؟ ان ۾ کيڏندڙ سڀني جو ڳانڍاپو ڪٽجي ويندو.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>دعوت جي نئين لنڪ ٺاهجي؟ موجوده لنڪ ڪم ڪرڻ بند ڪندي.</value>
+  </data>
 </root>

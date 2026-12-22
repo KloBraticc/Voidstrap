@@ -11068,4 +11068,22 @@ RiShade inschakelen?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Er heeft nog niemand een privéserver met je gedeeld.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux per maand</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Geëindigd op {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Afsluiten</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" afsluiten? De verbinding van iedereen die erop speelt, wordt verbroken.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Een nieuwe uitnodigingslink maken? De huidige link werkt dan niet meer.</value>
+  </data>
 </root>

@@ -32,7 +32,7 @@ public sealed class RobloxPrivateServer
     public long VipServerId { get; init; }
 }
 
-public sealed class AccountPrivateServer
+public sealed record AccountPrivateServer
 {
     public long Id { get; init; }
 
@@ -48,11 +48,13 @@ public sealed class AccountPrivateServer
 
     public bool IsMine { get; init; }
 
-    public bool Active { get; set; }
+    public bool Active { get; init; }
 
     public DateTime? Expires { get; init; }
 
     public bool WillRenew { get; init; }
+
+    public long Price { get; init; }
 }
 
 public enum PrivateServersStatus
@@ -69,9 +71,11 @@ public static partial class RobloxServers
     private const int MaxApiResponseBytes = 4 * 1024 * 1024;
     private const int TokensPerRequest = 100;
     private const int MaxCachedHeadshots = 4000;
+    private const int PrivateServerPages = 4;
+    private const int MaxAccountPages = 50;
+    private const int MaxAccountAttempts = 3;
     private static readonly HttpClient Client = CreateClient();
     private static readonly ConcurrentDictionary<string, string> Headshots = new(StringComparer.Ordinal);
-    private static string _csrf = string.Empty;
     private static int _accountFieldsLogged;
 
     // Headshot picture addresses for server list player tokens, cached because the same players show up again
@@ -156,7 +160,9 @@ public static partial class RobloxServers
     // Private servers of a place that you can join
     public static async Task<(PrivateServersStatus Status, List<RobloxPrivateServer> Servers)> GetPrivateServersAsync(
         long placeId,
-        CancellationToken token
+        CancellationToken token,
+        int maxPages = PrivateServerPages,
+        long untilServerId = 0
     )
     {
         List<RobloxPrivateServer> servers = new();
@@ -166,7 +172,7 @@ public static partial class RobloxServers
         try
         {
             string? cursor = null;
-            for (int page = 0; page < 4; page++)
+            for (int page = 0; page < maxPages; page++)
             {
                 string url =
                     $"https://games.roblox.com/v1/games/{placeId}/private-servers?limit=25&sortOrder=Desc&excludeFriendServers=false";
@@ -197,7 +203,7 @@ public static partial class RobloxServers
                     }
                 }
                 cursor = ReadString(root, "nextPageCursor");
-                if (cursor.Length == 0)
+                if (cursor.Length == 0 || (untilServerId > 0 && servers.Any(server => server.VipServerId == untilServerId)))
                     break;
             }
             return (PrivateServersStatus.Ready, servers);
@@ -214,12 +220,10 @@ public static partial class RobloxServers
     }
 
     public static async Task<(PrivateServersStatus Status, List<AccountPrivateServer> Servers)> GetAccountPrivateServersAsync(
+        string cookie,
         CancellationToken token
     )
     {
-        string? cookie = RobloxCookie.Get();
-        if (string.IsNullOrEmpty(cookie))
-            return (PrivateServersStatus.NotSignedIn, new List<AccountPrivateServer>());
         (PrivateServersStatus Status, List<AccountPrivateServer> Servers)[] tabs = await Task.WhenAll(
                 GetAccountPrivateServersTabAsync(cookie, "MyPrivateServers", true, token),
                 GetAccountPrivateServersTabAsync(cookie, "OtherPrivateServers", false, token)
@@ -229,9 +233,7 @@ public static partial class RobloxServers
         List<AccountPrivateServer> servers = tabs.SelectMany(tab => tab.Servers).Where(server => seen.Add(server.Id)).ToList();
         if (tabs.Any(tab => tab.Status == PrivateServersStatus.NotSignedIn))
             return (PrivateServersStatus.NotSignedIn, servers);
-        if (tabs.All(tab => tab.Status == PrivateServersStatus.Ready) || servers.Count > 0)
-            return (PrivateServersStatus.Ready, servers);
-        return (PrivateServersStatus.Unavailable, servers);
+        return (tabs.All(tab => tab.Status == PrivateServersStatus.Ready) ? PrivateServersStatus.Ready : PrivateServersStatus.Unavailable, servers);
     }
 
     private static async Task<(PrivateServersStatus Status, List<AccountPrivateServer> Servers)> GetAccountPrivateServersTabAsync(
@@ -245,7 +247,8 @@ public static partial class RobloxServers
         try
         {
             string? cursor = null;
-            for (int page = 0; page < 10; page++)
+            int attempt = 0;
+            for (int page = 0; page < MaxAccountPages; page++)
             {
                 string url =
                     "https://games.roblox.com/v1/private-servers/my-private-servers?privateServersTab=" + tab + "&itemsPerPage=100";
@@ -264,8 +267,15 @@ public static partial class RobloxServers
                         LOG_IDENT,
                         $"Account private servers ({tab}) answered {(int)response.StatusCode} {response.StatusCode}"
                     );
-                    return (servers.Count > 0 ? PrivateServersStatus.Ready : PrivateServersStatus.Unavailable, servers);
+                    if ((response.StatusCode == HttpStatusCode.TooManyRequests || (int)response.StatusCode >= 500) && ++attempt < MaxAccountAttempts)
+                    {
+                        await Task.Delay(TimeSpan.FromSeconds(attempt * 2), token).ConfigureAwait(false);
+                        page--;
+                        continue;
+                    }
+                    return (PrivateServersStatus.Unavailable, servers);
                 }
+                attempt = 0;
                 using JsonDocument document = JsonDocument.Parse(
                     await Utility.Http.ReadStringBoundedAsync(response.Content, MaxApiResponseBytes, token).ConfigureAwait(false)
                 );
@@ -307,6 +317,7 @@ public static partial class RobloxServers
                                 Expires = expires,
                                 WillRenew =
                                     item.TryGetProperty("willRenew", out JsonElement renew) && renew.ValueKind == JsonValueKind.True,
+                                Price = Math.Max(0, ReadLong(item, "priceInRobux")),
                             }
                         );
                     }
@@ -324,71 +335,14 @@ public static partial class RobloxServers
         catch (Exception ex)
         {
             App.Logger.WriteLine(LOG_IDENT, $"Account private servers ({tab}) could not be loaded: " + ex.Message);
-            return (servers.Count > 0 ? PrivateServersStatus.Ready : PrivateServersStatus.Unavailable, servers);
+            return (PrivateServersStatus.Unavailable, servers);
         }
     }
 
     public static async Task<string?> GetAccessCodeAsync(long placeId, long serverId, CancellationToken token)
     {
-        (PrivateServersStatus status, List<RobloxPrivateServer> servers) = await GetPrivateServersAsync(placeId, token)
-            .ConfigureAwait(false);
-        if (status != PrivateServersStatus.Ready)
-            return null;
+        (_, List<RobloxPrivateServer> servers) = await GetPrivateServersAsync(placeId, token, MaxAccountPages, serverId).ConfigureAwait(false);
         return servers.FirstOrDefault(server => server.VipServerId == serverId)?.AccessCode;
-    }
-
-    public static async Task<bool> SetPrivateServerActiveAsync(long serverId, bool active, CancellationToken token)
-    {
-        string? cookie = RobloxCookie.Get();
-        if (string.IsNullOrEmpty(cookie))
-            return false;
-        string payload = JsonSerializer.Serialize(new { active });
-        try
-        {
-            for (int attempt = 0; attempt < 2; attempt++)
-            {
-                using HttpRequestMessage request = new(HttpMethod.Patch, "https://games.roblox.com/v1/vip-servers/" + serverId)
-                {
-                    Content = new StringContent(payload, Encoding.UTF8, "application/json"),
-                };
-                request.Headers.TryAddWithoutValidation("Cookie", ".ROBLOSECURITY=" + cookie);
-                string csrf = _csrf;
-                if (csrf.Length > 0)
-                    request.Headers.TryAddWithoutValidation("X-CSRF-TOKEN", csrf);
-                using HttpResponseMessage response = await Client
-                    .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token)
-                    .ConfigureAwait(false);
-                if (
-                    response.StatusCode == HttpStatusCode.Forbidden
-                    && response.Headers.TryGetValues("x-csrf-token", out IEnumerable<string>? values)
-                    && values.FirstOrDefault() is { Length: > 0 } fresh
-                    && !string.Equals(fresh, csrf, StringComparison.Ordinal)
-                )
-                {
-                    _csrf = fresh;
-                    continue;
-                }
-                if (!response.IsSuccessStatusCode)
-                {
-                    string body = await Utility.Http.ReadStringBoundedAsync(response.Content, 4096, token).ConfigureAwait(false);
-                    App.Logger.WriteLine(
-                        LOG_IDENT,
-                        $"Turning a private server {(active ? "on" : "off")} answered {(int)response.StatusCode} {response.StatusCode}: {body}"
-                    );
-                    return false;
-                }
-                return true;
-            }
-        }
-        catch (OperationCanceledException)
-        {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine(LOG_IDENT, "A private server could not be changed: " + ex.Message);
-        }
-        return false;
     }
 
     public static async Task<PrivateServerOffer?> GetPrivateServerOfferAsync(long placeId, CancellationToken token)

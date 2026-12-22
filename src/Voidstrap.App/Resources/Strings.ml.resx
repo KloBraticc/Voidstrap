@@ -10762,4 +10762,22 @@ RiShade ഓണാക്കണോ?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>ഇതുവരെ ആരും നിങ്ങളുമായി സ്വകാര്യ സെർവർ പങ്കിട്ടിട്ടില്ല.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>മാസം {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} ന് അവസാനിച്ചു</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>ഷട്ട് ഡൗൺ ചെയ്യുക</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" ഷട്ട് ഡൗൺ ചെയ്യണോ? അതിൽ കളിക്കുന്ന എല്ലാവരും വിച്ഛേദിക്കപ്പെടും.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>പുതിയ ക്ഷണ ലിങ്ക് ഉണ്ടാക്കണോ? നിലവിലെ ലിങ്ക് പ്രവർത്തിക്കാതാകും.</value>
+  </data>
 </root>

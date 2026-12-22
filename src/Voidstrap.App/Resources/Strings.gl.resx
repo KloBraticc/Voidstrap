@@ -10762,4 +10762,22 @@ Activar RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Aínda ninguén compartiu un servidor privado contigo.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux ao mes</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Rematou o {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Apagar</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Apagar "{0}"? Desconectaranse todas as persoas que estean xogando nel.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Crear unha nova ligazón de convite? A ligazón actual deixará de funcionar.</value>
+  </data>
 </root>

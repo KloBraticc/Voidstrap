@@ -10761,4 +10761,22 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>இதுவரை யாரும் உங்களுடன் தனிப்பட்ட சேவையகத்தைப் பகிரவில்லை.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>மாதம் {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} அன்று முடிவடைந்தது</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>நிறுத்து</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" ஐ நிறுத்தவா? அதில் விளையாடும் அனைவரும் துண்டிக்கப்படுவார்கள்.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>புதிய அழைப்பு இணைப்பை உருவாக்கவா? தற்போதைய இணைப்பு வேலை செய்யாது.</value>
+  </data>
 </root>

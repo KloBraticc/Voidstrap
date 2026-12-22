@@ -10761,4 +10761,22 @@ RiShade açylsynmy?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Entek hiç kim siziň bilen hususy serwer paýlaşmady.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Aýda {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} gutardy</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Öçür</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" öçürilsinmi? Onda oýnaýanlaryň hemmesiniň baglanyşygy kesiler.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Täze çakylyk baglanyşygy döredilsinmi? Häzirki baglanyşyk işlemegini bes eder.</value>
+  </data>
 </root>

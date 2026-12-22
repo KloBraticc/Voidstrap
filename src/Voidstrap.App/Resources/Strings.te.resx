@@ -10761,4 +10761,22 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>ఇంకా ఎవరూ మీతో ప్రైవేట్ సర్వర్‌ను షేర్ చేయలేదు.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>నెలకు {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} న ముగిసింది</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>షట్ డౌన్ చేయండి</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" ను షట్ డౌన్ చేయాలా? అందులో ఆడుతున్న అందరూ డిస్‌కనెక్ట్ అవుతారు.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>కొత్త ఆహ్వాన లింక్‌ను సృష్టించాలా? ప్రస్తుత లింక్ పనిచేయడం ఆగిపోతుంది.</value>
+  </data>
 </root>

@@ -10757,4 +10757,22 @@ Washa RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Bado hakuna aliyeshiriki seva ya kibinafsi nawe.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Robux {0:N0} kwa mwezi</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Iliisha {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Zima</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Uzime "{0}"? Kila anayecheza ndani yake atakatwa muunganisho.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Utengeneze kiungo kipya cha mwaliko? Kiungo cha sasa kitaacha kufanya kazi.</value>
+  </data>
 </root>

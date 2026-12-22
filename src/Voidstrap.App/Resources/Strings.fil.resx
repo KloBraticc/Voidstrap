@@ -11066,4 +11066,22 @@ I-enable ang RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Wala pang nagbahagi sa iyo ng private server.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux bawat buwan</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Natapos noong {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>I-shut down</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>I-shut down ang "{0}"? Madidiskonekta ang lahat ng naglalaro rito.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Gumawa ng bagong link ng imbitasyon? Hihinto sa paggana ang kasalukuyang link.</value>
+  </data>
 </root>

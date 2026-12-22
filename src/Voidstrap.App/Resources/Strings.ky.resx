@@ -10764,4 +10764,22 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Азырынча эч ким сиз менен жеке сервер бөлүшкөн жок.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Айына {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} аяктаган</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Өчүрүү</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" өчүрүлсүнбү? Анда ойноп жаткандардын баары ажыратылат.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Жаңы чакыруу шилтемеси түзүлсүнбү? Учурдагы шилтеме иштебей калат.</value>
+  </data>
 </root>

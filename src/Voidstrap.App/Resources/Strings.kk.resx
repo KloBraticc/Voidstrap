@@ -10764,4 +10764,22 @@ RiShade қосылсын ба?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Әзірге ешкім сізбен жеке сервер бөліскен жоқ.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Айына {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} аяқталды</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Өшіру</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" өшірілсін бе? Онда ойнап жатқандардың бәрі ажыратылады.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Жаңа шақыру сілтемесі жасалсын ба? Қазіргі сілтеме жұмыс істемей қалады.</value>
+  </data>
 </root>

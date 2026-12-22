@@ -10756,4 +10756,22 @@ A kunna RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Har yanzu babu wanda ya raba sabar sirri tare da ku.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Robux {0:N0} a kowane wata</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Ya ƙare {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Kashe</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>A kashe "{0}"? Za a cire duk masu wasa a ciki.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>A ƙirƙiri sabuwar hanyar gayyata? Hanyar yanzu za ta daina aiki.</value>
+  </data>
 </root>

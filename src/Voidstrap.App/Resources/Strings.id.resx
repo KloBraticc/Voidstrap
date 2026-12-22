@@ -11068,4 +11068,22 @@ Aktifkan RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Belum ada yang membagikan server pribadi dengan Anda.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux per bulan</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Berakhir pada {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Matikan</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Matikan "{0}"? Semua orang yang sedang bermain di dalamnya akan terputus.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Buat tautan undangan baru? Tautan saat ini akan berhenti berfungsi.</value>
+  </data>
 </root>

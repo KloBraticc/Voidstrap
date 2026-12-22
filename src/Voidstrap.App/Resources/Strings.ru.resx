@@ -11068,4 +11068,22 @@ Voidstrap блокирует программы, другие папки и Ва
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>С Вами пока никто не поделился частным сервером.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux в месяц</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Закончился {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Остановить</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Остановить «{0}»? Все, кто на нём играет, будут отключены.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Создать новую ссылку-приглашение? Текущая ссылка перестанет работать.</value>
+  </data>
 </root>

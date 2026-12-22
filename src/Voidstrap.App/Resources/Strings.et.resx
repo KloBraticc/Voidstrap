@@ -10761,4 +10761,22 @@ Kas lubada RiShade?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Keegi pole teiega veel privaatserverit jaganud.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux kuus</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Lõppes {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Sulge server</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Kas sulgeda „{0}“? Kõigi seal mängijate ühendus katkestatakse.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Kas luua uus kutse link? Praegune link lakkab töötamast.</value>
+  </data>
 </root>

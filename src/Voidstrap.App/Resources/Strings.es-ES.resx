@@ -11067,4 +11067,22 @@ Ejemplo:
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Todavía nadie ha compartido un servidor privado contigo.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux al mes</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Terminó el {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Cerrar servidor</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>¿Cerrar «{0}»? Se desconectará a todos los que estén jugando en él.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>¿Crear un nuevo enlace de invitación? El enlace actual dejará de funcionar.</value>
+  </data>
 </root>

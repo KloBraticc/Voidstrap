@@ -10761,4 +10761,22 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Κανείς δεν έχει μοιραστεί ακόμη ιδιωτικό διακομιστή μαζί σας.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux τον μήνα</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Έληξε στις {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Τερματισμός</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Να τερματιστεί το «{0}»; Όλοι όσοι παίζουν εκεί θα αποσυνδεθούν.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Να δημιουργηθεί νέος σύνδεσμος πρόσκλησης; Ο τρέχων σύνδεσμος θα σταματήσει να λειτουργεί.</value>
+  </data>
 </root>

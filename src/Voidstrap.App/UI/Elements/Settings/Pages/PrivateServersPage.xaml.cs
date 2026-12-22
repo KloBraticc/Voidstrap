@@ -19,11 +19,22 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             _sidebar = new PageSidebar(ServersSidebar, SidebarResizer, this, SetSidebarIconsOnly, SaveSidebarWidth);
             _sidebar.Apply(App.Settings.Prop.PrivateServersSidebarWidth);
             Loaded += OnPageLoaded;
+            Unloaded += OnPageUnloaded;
+        }
+
+        public void Prefetch(double dpi)
+        {
+            _viewModel.Prefetch(dpi);
         }
 
         private void OnPageLoaded(object sender, RoutedEventArgs e)
         {
-            _ = _viewModel.LoadAsync(false);
+            _viewModel.Activate();
+        }
+
+        private void OnPageUnloaded(object sender, RoutedEventArgs e)
+        {
+            _viewModel.Deactivate();
         }
 
         public bool IsSidebarCollapsed => _sidebar.IsCollapsed;
@@ -38,8 +49,7 @@ namespace Voidstrap.UI.Elements.Settings.Pages
             Visibility labels = iconsOnly ? Visibility.Collapsed : Visibility.Visible;
             SidebarTabsRow.Visibility = labels;
             SidebarTabsIcons.Visibility = iconsOnly ? Visibility.Visible : Visibility.Collapsed;
-            SidebarSearchBox.Visibility = labels;
-            SidebarRefreshRow.Visibility = labels;
+            SidebarSearchRow.Visibility = labels;
             SidebarList.Tag = iconsOnly ? "icons" : "full";
         }
 

@@ -11067,4 +11067,22 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>ยังไม่มีใครแชร์เซิร์ฟเวอร์ส่วนตัวกับคุณ</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux ต่อเดือน</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>สิ้นสุดแล้วเมื่อ {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>ปิดเซิร์ฟเวอร์</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>ปิด "{0}" ไหม ทุกคนที่กำลังเล่นอยู่จะถูกตัดการเชื่อมต่อ</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>สร้างลิงก์คำเชิญใหม่ไหม ลิงก์ปัจจุบันจะใช้งานไม่ได้อีก</value>
+  </data>
 </root>

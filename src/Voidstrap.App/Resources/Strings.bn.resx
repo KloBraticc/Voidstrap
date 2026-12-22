@@ -10761,4 +10761,22 @@ RiShade চালু করবেন?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>এখনো কেউ আপনার সাথে কোনো ব্যক্তিগত সার্ভার শেয়ার করেনি।</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>প্রতি মাসে {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} তারিখে শেষ হয়েছে</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>বন্ধ করুন</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" বন্ধ করবেন? এতে যারা খেলছে তারা সবাই সংযোগ বিচ্ছিন্ন হবে।</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>নতুন আমন্ত্রণ লিঙ্ক তৈরি করবেন? বর্তমান লিঙ্কটি আর কাজ করবে না।</value>
+  </data>
 </root>

@@ -10762,4 +10762,22 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>មិនទាន់មាននរណាម្នាក់ចែករំលែកម៉ាស៊ីនមេឯកជនជាមួយអ្នកនៅឡើយទេ។</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux ក្នុងមួយខែ</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>បានបញ្ចប់ {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>បិទ</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>បិទ "{0}" ឬ? អ្នកដែលកំពុងលេងនៅក្នុងនោះទាំងអស់នឹងត្រូវផ្តាច់។</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>បង្កើតតំណអញ្ជើញថ្មីឬ? តំណបច្ចុប្បន្ននឹងឈប់ដំណើរការ។</value>
+  </data>
 </root>

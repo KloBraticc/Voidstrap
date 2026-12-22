@@ -220,19 +220,19 @@ public sealed class ServerCard : INotifyPropertyChanged
         };
     }
 
-    private static IReadOnlyList<AvatarSlot> Faces(int playing, int tokens)
+    internal static IReadOnlyList<AvatarSlot> Faces(int playing, int tokens, int maxFaces = MaxFaces)
     {
         int people = Math.Max(playing, tokens);
         List<AvatarSlot> slots = new();
-        if (people <= MaxFaces + 1)
+        if (people <= maxFaces + 1)
         {
             for (int i = 0; i < people; i++)
                 slots.Add(new AvatarSlot());
             return slots;
         }
-        for (int i = 0; i < MaxFaces; i++)
+        for (int i = 0; i < maxFaces; i++)
             slots.Add(new AvatarSlot());
-        slots.Add(new AvatarSlot { Text = "+" + (people - MaxFaces).ToString(CultureInfo.CurrentCulture) });
+        slots.Add(new AvatarSlot { Text = "+" + (people - maxFaces).ToString(CultureInfo.CurrentCulture) });
         return slots;
     }
 

@@ -11067,4 +11067,22 @@ RiShade فعال شود؟</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>هنوز کسی سرور خصوصی با شما به اشتراک نگذاشته است.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>ماهانه {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>پایان یافته در {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>خاموش کردن</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>«{0}» خاموش شود؟ اتصال همهٔ کسانی که در آن بازی می‌کنند قطع می‌شود.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>پیوند دعوت جدید ساخته شود؟ پیوند فعلی از کار می‌افتد.</value>
+  </data>
 </root>

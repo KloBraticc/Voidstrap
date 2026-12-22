@@ -10762,4 +10762,22 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>ಇನ್ನೂ ಯಾರೂ ನಿಮ್ಮೊಂದಿಗೆ ಖಾಸಗಿ ಸರ್ವರ್ ಹಂಚಿಕೊಂಡಿಲ್ಲ.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>ತಿಂಗಳಿಗೆ {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} ರಂದು ಕೊನೆಗೊಂಡಿದೆ</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>ಸ್ಥಗಿತಗೊಳಿಸಿ</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" ಅನ್ನು ಸ್ಥಗಿತಗೊಳಿಸಬೇಕೇ? ಅದರಲ್ಲಿ ಆಡುತ್ತಿರುವ ಎಲ್ಲರ ಸಂಪರ್ಕ ಕಡಿತಗೊಳ್ಳುತ್ತದೆ.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>ಹೊಸ ಆಹ್ವಾನ ಲಿಂಕ್ ರಚಿಸಬೇಕೇ? ಪ್ರಸ್ತುತ ಲಿಂಕ್ ಕೆಲಸ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ.</value>
+  </data>
 </root>

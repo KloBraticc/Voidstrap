@@ -10762,4 +10762,22 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>ຍັງບໍ່ມີໃຜແບ່ງປັນເຄື່ອງແມ່ຂ່າຍເອກະຊົນກັບທ່ານເທື່ອ.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux ຕໍ່ເດືອນ</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>ສິ້ນສຸດແລ້ວ {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>ປິດເຄື່ອງແມ່ຂ່າຍ</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>ປິດ "{0}" ບໍ? ທຸກຄົນທີ່ກຳລັງຫຼິ້ນຢູ່ໃນນັ້ນຈະຖືກຕັດການເຊື່ອມຕໍ່.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>ສ້າງລິ້ງເຊີນໃໝ່ບໍ? ລິ້ງປັດຈຸບັນຈະໃຊ້ບໍ່ໄດ້ອີກ.</value>
+  </data>
 </root>

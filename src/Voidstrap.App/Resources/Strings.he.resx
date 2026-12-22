@@ -10756,4 +10756,22 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>אף אחד עדיין לא שיתף איתך שרת פרטי.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux לחודש</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>הסתיים ב-{0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>כיבוי</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>לכבות את "{0}"? כל מי שמשחק בו ינותק.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>ליצור קישור הזמנה חדש? הקישור הנוכחי יפסיק לעבוד.</value>
+  </data>
 </root>

@@ -745,6 +745,8 @@ namespace Voidstrap.Utility
             if (string.IsNullOrEmpty(uri))
                 return;
             img.Visibility = Visibility.Visible;
+            if (DecodeWidthFor(img) is int width and > 0 && CachePeek(CacheKey(uri, width)) is BitmapSource ready)
+                img.Source = ready;
             if (img.IsLoaded)
             {
                 Register(img, uri);
@@ -1047,6 +1049,13 @@ namespace Voidstrap.Utility
                 entry.DecodeWidth = Math.Max(entry.DecodeWidth, wanted);
             else if (entry.DecodeWidth <= 0)
                 entry.DecodeWidth = FallbackDecodeWidth;
+            if (CacheGet(CacheKey(entry.Uri, entry.DecodeWidth)) is BitmapSource ready)
+            {
+                if (!ReferenceEquals(img.Source, ready))
+                    img.Source = ready;
+                entry.Loaded = true;
+                return;
+            }
             entry.Loading = true;
             _ = LoadEntryAsync(sv, watcher, entry, img, entry.DecodeWidth);
         }
@@ -1215,6 +1224,17 @@ namespace Voidstrap.Utility
             if (double.IsNaN(w) || w <= 0)
                 return 0;
             int px = (int)Math.Ceiling(w);
+            return DecodeBucket(px);
+        }
+
+        public static void PrefetchFor(string? uri, double width, double height, double dpi)
+        {
+            if (!string.IsNullOrEmpty(uri))
+                Prefetch(uri, DecodeBucket((int)Math.Ceiling(Math.Max(width, height * WideImageAspect) * dpi)));
+        }
+
+        private static int DecodeBucket(int px)
+        {
             if (px <= 64)
                 return 64;
             if (px <= 128)

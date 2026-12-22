@@ -10762,4 +10762,22 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>ଏପର୍ଯ୍ୟନ୍ତ କେହି ଆପଣଙ୍କ ସହିତ ବ୍ୟକ୍ତିଗତ ସର୍ଭର ଅଂଶୀଦାର କରିନାହାନ୍ତି।</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>ମାସିକ {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} ରେ ସମାପ୍ତ ହୋଇଛି</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>ବନ୍ଦ କରନ୍ତୁ</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}" ବନ୍ଦ କରିବେ? ଏଥିରେ ଖେଳୁଥିବା ସମସ୍ତଙ୍କ ସଂଯୋଗ ବିଚ୍ଛିନ୍ନ ହେବ।</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>ନୂଆ ନିମନ୍ତ୍ରଣ ଲିଙ୍କ ତିଆରି କରିବେ? ବର୍ତ୍ତମାନର ଲିଙ୍କ କାମ କରିବା ବନ୍ଦ କରିଦେବ।</value>
+  </data>
 </root>

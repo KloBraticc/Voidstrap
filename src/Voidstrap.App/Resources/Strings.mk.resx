@@ -10762,4 +10762,22 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Сè уште никој нема споделено приватен сервер со вас.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux месечно</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Заврши {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Исклучи</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Да се исклучи „{0}“? Сите што играат на него ќе бидат исклучени.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Да се направи нов линк за покана? Тековниот линк ќе престане да работи.</value>
+  </data>
 </root>

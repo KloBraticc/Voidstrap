@@ -1,537 +1,653 @@
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Globalization;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
 using Voidstrap.Integrations;
-using Voidstrap.Models.Entities;
-using Voidstrap.Resources;
+using Voidstrap.UI.Elements.Dialogs;
+using ControlAppearance = Wpf.Ui.Common.ControlAppearance;
 
-namespace Voidstrap.UI.ViewModels.Settings
+namespace Voidstrap.UI.ViewModels.Settings;
+
+internal sealed class PrivateServersViewModel : NotifyPropertyChangedViewModel
 {
-    internal sealed class PrivateServerRow : NotifyPropertyChangedViewModel
+    private const int PrefetchedIcons = 24;
+
+    private const int SettingsPerGame = 10;
+
+    private static readonly TimeSpan LiveDelay = TimeSpan.FromMilliseconds(180);
+
+    private static readonly TimeSpan LiveInterval = TimeSpan.FromSeconds(30);
+
+    private static readonly TimeSpan NoticeTime = TimeSpan.FromSeconds(3);
+
+    private static readonly TimeSpan ShutDownDelay = TimeSpan.FromSeconds(3);
+
+    private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
+
+    private readonly Dictionary<long, PrivateServerRow> _rows = [];
+
+    private readonly Dictionary<(bool Mine, long UniverseId), PrivateServerGame> _gamesByKey = [];
+
+    private readonly Dictionary<bool, PrivateServerGame?> _lastSelected = [];
+
+    private PrivateServersSnapshot? _shown;
+
+    private List<PrivateServerGame> _mineGames = [];
+
+    private List<PrivateServerGame> _friendGames = [];
+
+    private CancellationTokenSource? _liveCts;
+
+    private PrivateServerGame? _selectedGame;
+
+    private PrivateServersStatus? _result;
+
+    private string _searchText = string.Empty;
+
+    private string _status = string.Empty;
+
+    private bool _showFriends;
+
+    private bool _isLoading;
+
+    private bool _applying;
+
+    private bool _active;
+
+    private bool _creating;
+
+    public PrivateServersViewModel()
     {
-        private bool _busy;
-
-        public PrivateServerRow(AccountPrivateServer server)
-        {
-            Server = server;
-        }
-
-        public AccountPrivateServer Server { get; }
-
-        public string Title => string.IsNullOrWhiteSpace(Server.Name) ? Strings.PrivateServers_Title : Server.Name;
-
-        public string Owner =>
-            Server.IsMine ? Strings.PrivateServers_Yours
-            : string.IsNullOrWhiteSpace(Server.OwnerName) ? Strings.PrivateServers_Shared
-            : string.Format(Strings.PrivateServers_OwnedBy, Server.OwnerName);
-
-        public string Detail
-        {
-            get
-            {
-                if (!Server.Active)
-                    return Owner + "  •  " + Strings.PrivateServers_Off;
-                if (Server.IsMine && Server.Expires is DateTime expires)
-                {
-                    string date = expires.ToLocalTime().ToString("d", CultureInfo.CurrentCulture);
-                    return Owner
-                        + "  •  "
-                        + string.Format(Server.WillRenew ? Strings.PrivateServers_Renews : Strings.PrivateServers_Ends, date);
-                }
-                return Owner;
-            }
-        }
-
-        public bool IsOn => Server.Active;
-
-        public double RowOpacity => Server.Active ? 1.0 : 0.6;
-
-        public Visibility ToggleVisibility =>
-            Server.IsMine && (Server.Active || Server.Expires is not DateTime expires || expires > DateTime.UtcNow)
-                ? Visibility.Visible
-                : Visibility.Collapsed;
-
-        public Visibility ManageVisibility => Server.IsMine ? Visibility.Visible : Visibility.Collapsed;
-
-        public string ToggleText => Server.Active ? Strings.PrivateServers_TurnOff : Strings.PrivateServers_TurnOn;
-
-        public bool Busy
-        {
-            get => _busy;
-            set
-            {
-                if (_busy == value)
-                    return;
-                _busy = value;
-                OnPropertyChanged(nameof(Busy));
-                OnPropertyChanged(nameof(CanAct));
-            }
-        }
-
-        public bool CanAct => !_busy;
-
-        public bool CanJoin => !_busy && Server.Active;
-
-        public void Refresh()
-        {
-            OnPropertyChanged(nameof(Detail));
-            OnPropertyChanged(nameof(IsOn));
-            OnPropertyChanged(nameof(RowOpacity));
-            OnPropertyChanged(nameof(ToggleText));
-            OnPropertyChanged(nameof(CanJoin));
-        }
+        RefreshCommand = new AsyncRelayCommand(RefreshAsync, AsyncRelayCommandOptions.AllowConcurrentExecutions);
+        JoinCommand = new AsyncRelayCommand<PrivateServerRow>(JoinAsync, AsyncRelayCommandOptions.AllowConcurrentExecutions);
+        ToggleCommand = new AsyncRelayCommand<PrivateServerRow>(ToggleAsync, AsyncRelayCommandOptions.AllowConcurrentExecutions);
+        CopyLinkCommand = new AsyncRelayCommand<PrivateServerRow>(CopyLinkAsync, AsyncRelayCommandOptions.AllowConcurrentExecutions);
+        ShutDownCommand = new AsyncRelayCommand<PrivateServerRow>(ShutDownAsync, AsyncRelayCommandOptions.AllowConcurrentExecutions);
+        CreateCommand = new AsyncRelayCommand(CreateAsync);
+        ManageCommand = new RelayCommand<PrivateServerRow>(Manage);
+        PinCommand = new RelayCommand(TogglePin);
+        ViewGameCommand = new RelayCommand(ViewGame);
+        ShowMineCommand = new RelayCommand(() => SetShowFriends(false));
+        ShowFriendsCommand = new RelayCommand(() => SetShowFriends(true));
+        Apply();
     }
 
-    internal sealed class PrivateServerGame : NotifyPropertyChangedViewModel
+    public IReadOnlyList<PrivateServerGame> Games { get; private set; } = [];
+
+    public ICommand RefreshCommand { get; }
+
+    public ICommand JoinCommand { get; }
+
+    public ICommand ToggleCommand { get; }
+
+    public ICommand CopyLinkCommand { get; }
+
+    public ICommand ShutDownCommand { get; }
+
+    public ICommand CreateCommand { get; }
+
+    public ICommand ManageCommand { get; }
+
+    public ICommand PinCommand { get; }
+
+    public ICommand ViewGameCommand { get; }
+
+    public ICommand ShowMineCommand { get; }
+
+    public ICommand ShowFriendsCommand { get; }
+
+    public ControlAppearance MineAppearance => _showFriends ? ControlAppearance.Secondary : ControlAppearance.Primary;
+
+    public ControlAppearance FriendsAppearance => _showFriends ? ControlAppearance.Primary : ControlAppearance.Secondary;
+
+    public PrivateServerGame? SelectedGame
     {
-        private string? _iconUrl;
-        private string? _bannerUrl;
-
-        public long UniverseId { get; init; }
-
-        public string Name { get; init; } = string.Empty;
-
-        public string? IconUrl
+        get => _selectedGame;
+        set
         {
-            get => _iconUrl;
-            set
-            {
-                if (_iconUrl == value)
-                    return;
-                _iconUrl = value;
-                OnPropertyChanged(nameof(IconUrl));
-            }
-        }
-
-        public string? BannerUrl
-        {
-            get => _bannerUrl;
-            set
-            {
-                if (_bannerUrl == value)
-                    return;
-                _bannerUrl = value;
-                OnPropertyChanged(nameof(BannerUrl));
-            }
-        }
-
-        public string CountText { get; init; } = string.Empty;
-
-        public List<PrivateServerRow> Servers { get; init; } = [];
-    }
-
-    internal sealed class PrivateServersViewModel : NotifyPropertyChangedViewModel
-    {
-        private const string SnapshotFile = "PrivateServers.json";
-
-        private static PrivateServersSnapshot? _snapshot;
-
-        private readonly SemaphoreSlim _loadGate = new(1, 1);
-        private List<PrivateServerGame> _mineGames = [];
-        private List<PrivateServerGame> _friendGames = [];
-        private bool _showFriends;
-        private string _searchText = string.Empty;
-        private PrivateServerGame? _selectedGame;
-        private bool _isLoading;
-        private bool _loaded;
-        private string _status = string.Empty;
-
-        public PrivateServersViewModel()
-        {
-            RefreshCommand = new AsyncRelayCommand(() => LoadAsync(true));
-            JoinCommand = new AsyncRelayCommand<PrivateServerRow>(JoinAsync);
-            ToggleCommand = new AsyncRelayCommand<PrivateServerRow>(ToggleAsync);
-            ManageCommand = new RelayCommand<PrivateServerRow>(Manage);
-            ShowMineCommand = new RelayCommand(() => SetShowFriends(false));
-            ShowFriendsCommand = new RelayCommand(() => SetShowFriends(true));
-        }
-
-        public ObservableCollection<PrivateServerGame> Games { get; } = new();
-
-        public ICommand RefreshCommand { get; }
-
-        public ICommand JoinCommand { get; }
-
-        public ICommand ToggleCommand { get; }
-
-        public ICommand ManageCommand { get; }
-
-        public ICommand ShowMineCommand { get; }
-
-        public ICommand ShowFriendsCommand { get; }
-
-        public Wpf.Ui.Common.ControlAppearance MineAppearance =>
-            _showFriends ? Wpf.Ui.Common.ControlAppearance.Secondary : Wpf.Ui.Common.ControlAppearance.Primary;
-
-        public Wpf.Ui.Common.ControlAppearance FriendsAppearance =>
-            _showFriends ? Wpf.Ui.Common.ControlAppearance.Primary : Wpf.Ui.Common.ControlAppearance.Secondary;
-
-        private void SetShowFriends(bool friends)
-        {
-            if (_showFriends == friends)
+            if (_applying || value == null || ReferenceEquals(_selectedGame, value))
                 return;
-            _showFriends = friends;
-            OnPropertyChanged(nameof(MineAppearance));
-            OnPropertyChanged(nameof(FriendsAppearance));
-            SelectedGame = null;
-            ApplyFilter();
+            Select(value);
         }
+    }
 
-        public PrivateServerGame? SelectedGame
+    public Visibility DetailVisibility => _selectedGame == null ? Visibility.Collapsed : Visibility.Visible;
+
+    public Visibility EmptyVisibility => _selectedGame == null ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility RetryVisibility =>
+        !_isLoading && _result is PrivateServersStatus.Unavailable or PrivateServersStatus.NotSignedIn ? Visibility.Visible : Visibility.Collapsed;
+
+    public string EmptyText
+    {
+        get
         {
-            get => _selectedGame;
-            set
-            {
-                if (ReferenceEquals(_selectedGame, value))
-                    return;
-                _selectedGame = value;
-                OnPropertyChanged(nameof(SelectedGame));
-                OnPropertyChanged(nameof(DetailVisibility));
-            }
+            if (_searchText.Trim().Length > 0 && (_showFriends ? _friendGames : _mineGames).Count > 0)
+                return Strings.Ui_Main_NoResults;
+            if (_result == null)
+                return Strings.PrivateServers_Loading;
+            return DescribeResult() is { Length: > 0 } problem ? problem
+                : _showFriends ? Strings.PrivateServers_EmptyShared
+                : Strings.PrivateServers_Empty;
         }
+    }
 
-        public Visibility DetailVisibility => _selectedGame == null ? Visibility.Collapsed : Visibility.Visible;
-
-        public string SearchText
+    public string SearchText
+    {
+        get => _searchText;
+        set
         {
-            get => _searchText;
-            set
-            {
-                if (_searchText == value)
-                    return;
-                _searchText = value ?? string.Empty;
-                OnPropertyChanged(nameof(SearchText));
+            if (SetProperty(ref _searchText, value ?? string.Empty))
                 ApplyFilter();
-            }
         }
+    }
 
-        public bool IsLoading
+    public bool IsLoading
+    {
+        get => _isLoading;
+        private set
         {
-            get => _isLoading;
-            private set
-            {
-                _isLoading = value;
-                OnPropertyChanged(nameof(IsLoading));
-            }
+            if (SetProperty(ref _isLoading, value))
+                OnPropertyChanged(nameof(RetryVisibility));
         }
+    }
 
-        public string Status
+    public string Status
+    {
+        get => _status;
+        private set
         {
-            get => _status;
-            private set
-            {
-                _status = value;
-                OnPropertyChanged(nameof(Status));
+            if (SetProperty(ref _status, value))
                 OnPropertyChanged(nameof(StatusVisibility));
-            }
         }
+    }
 
-        public Visibility StatusVisibility => string.IsNullOrEmpty(_status) ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility StatusVisibility => _status.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
 
-        public async Task LoadAsync(bool force)
+    public void Prefetch(double dpi)
+    {
+        foreach (PrivateServerGame game in Games.Take(PrefetchedIcons))
+            DynamicRenderSystem.PrefetchFor(game.IconUrl, 18, 18, dpi);
+        DynamicRenderSystem.PrefetchFor(_selectedGame?.IconUrl, 72, 72, dpi);
+        DynamicRenderSystem.PrefetchFor(_selectedGame?.BannerUrl, 760, 156, dpi);
+    }
+
+    public void Activate()
+    {
+        if (_active)
+            return;
+        _active = true;
+        PrivateServerStore.Changed += OnStoreChanged;
+        SavedAccounts.Changed += OnAccountsChanged;
+        LocalizedStrings.Instance.PropertyChanged += OnLanguageChanged;
+        Apply();
+        RestartLive();
+        _ = SyncAsync();
+    }
+
+    public void Deactivate()
+    {
+        if (!_active)
+            return;
+        _active = false;
+        PrivateServerStore.Changed -= OnStoreChanged;
+        SavedAccounts.Changed -= OnAccountsChanged;
+        LocalizedStrings.Instance.PropertyChanged -= OnLanguageChanged;
+        StopLive();
+        Status = string.Empty;
+    }
+
+    private void OnStoreChanged() => _dispatcher.BeginInvoke(Apply);
+
+    private void OnAccountsChanged() => _dispatcher.BeginInvoke(() => _ = SyncAsync());
+
+    private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e) => _dispatcher.BeginInvoke(RefreshTexts);
+
+    private void RefreshTexts()
+    {
+        foreach (PrivateServerGame game in _mineGames.Concat(_friendGames))
+            game.Refresh();
+        Status = _result is PrivateServersStatus.Ready or null || _selectedGame == null ? string.Empty : DescribeResult();
+        OnPropertyChanged(nameof(EmptyText));
+    }
+
+    private async Task SyncAsync()
+    {
+        const string LOG_IDENT = "PrivateServersViewModel::SyncAsync";
+        try
         {
-            if (!force && _loaded)
-                return;
-            if (!await _loadGate.WaitAsync(0))
-                return;
-            IsLoading = true;
-            long userId = SavedAccounts.Current?.UserId ?? 0;
-            if (_mineGames.Count == 0 && _friendGames.Count == 0)
-            {
-                PrivateServersSnapshot? cached = _snapshot ??= await Task.Run(ReadSnapshot);
-                if (cached != null && cached.UserId == userId && cached.Servers.Count > 0)
-                    ShowServers(cached.Servers, cached.Banners);
-            }
-            Status = Games.Count == 0 ? Strings.PrivateServers_Loading : string.Empty;
+            await PrivateServerStore.LoadSavedAsync();
+            if (PrivateServerStore.IsStale)
+                await RefreshAsync();
+            else
+                ShowResult(PrivateServersStatus.Ready);
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException(LOG_IDENT, ex);
+        }
+    }
+
+    private async Task RefreshAsync()
+    {
+        const string LOG_IDENT = "PrivateServersViewModel::RefreshAsync";
+        IsLoading = true;
+        PrivateServersStatus result = PrivateServersStatus.Unavailable;
+        try
+        {
+            result = await Task.Run(() => PrivateServerStore.RefreshAsync(CancellationToken.None));
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteException(LOG_IDENT, ex);
+        }
+        IsLoading = false;
+        Apply();
+        ShowResult(result);
+    }
+
+    private void ShowResult(PrivateServersStatus result)
+    {
+        _result = result;
+        Status = _selectedGame == null ? string.Empty : DescribeResult();
+        OnPropertyChanged(nameof(EmptyText));
+        OnPropertyChanged(nameof(RetryVisibility));
+    }
+
+    private string DescribeResult() =>
+        _result switch
+        {
+            PrivateServersStatus.NotSignedIn => Strings.PrivateServers_SignIn,
+            PrivateServersStatus.Unavailable => Strings.PrivateServers_Failed,
+            _ => string.Empty,
+        };
+
+    private void Apply()
+    {
+        PrivateServersSnapshot? snapshot = PrivateServerStore.Current;
+        if (ReferenceEquals(snapshot, _shown))
+            return;
+        if (snapshot?.UserId != _shown?.UserId)
+        {
+            _rows.Clear();
+            _gamesByKey.Clear();
+            _lastSelected.Clear();
+        }
+        _shown = snapshot;
+        _mineGames = BuildGames(snapshot, true);
+        _friendGames = BuildGames(snapshot, false);
+        ApplyFilter();
+    }
+
+    private List<PrivateServerGame> BuildGames(PrivateServersSnapshot? snapshot, bool mine)
+    {
+        List<PrivateServerGame> games = [];
+        if (snapshot == null)
+            return games;
+        HashSet<long> pinned = App.Settings.Prop.PinnedPrivateServerGames.ToHashSet();
+        foreach (IGrouping<long, AccountPrivateServer> group in snapshot.Servers.Where(server => server.IsMine == mine).GroupBy(server => server.UniverseId))
+        {
+            if (group.Any(server => IsDeleted(server.GameName)))
+                continue;
+            if (!_gamesByKey.TryGetValue((mine, group.Key), out PrivateServerGame? game))
+                _gamesByKey[(mine, group.Key)] = game = new PrivateServerGame(group.Key);
+            game.Name = group.Select(server => server.GameName).FirstOrDefault(name => name.Length > 0) ?? string.Empty;
+            game.IconUrl = snapshot.Icons.GetValueOrDefault(group.Key);
+            game.BannerUrl = snapshot.Banners.GetValueOrDefault(group.Key);
+            game.IsPinned = pinned.Contains(group.Key);
+            game.Servers = group
+                .OrderByDescending(server => mine || server.Active)
+                .ThenBy(server => server.Name, StringComparer.CurrentCultureIgnoreCase)
+                .ThenBy(server => server.Id)
+                .Select(FindRow)
+                .ToList();
+            games.Add(game);
+        }
+        return SortGames(games);
+    }
+
+    private static List<PrivateServerGame> SortGames(List<PrivateServerGame> games) =>
+        games
+            .OrderByDescending(game => game.IsPinned)
+            .ThenByDescending(game => game.Servers.Exists(row => row.Server.IsMine || row.Server.Active))
+            .ThenBy(game => game.Name.TrimStart('[', ' ', '(', '{'), StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+
+    private PrivateServerRow FindRow(AccountPrivateServer server)
+    {
+        if (_rows.TryGetValue(server.Id, out PrivateServerRow? row))
+            row.Server = server;
+        else
+            _rows[server.Id] = row = new PrivateServerRow(server);
+        return row;
+    }
+
+    private static bool IsDeleted(string name) => name.Contains("Content Deleted", StringComparison.OrdinalIgnoreCase);
+
+    private void ApplyFilter()
+    {
+        string query = _searchText.Trim();
+        List<PrivateServerGame> games = (_showFriends ? _friendGames : _mineGames).Where(game => game.Matches(query)).ToList();
+        PrivateServerGame? selected = _selectedGame ?? _lastSelected.GetValueOrDefault(_showFriends);
+        if (selected == null || !games.Contains(selected))
+            selected = games.FirstOrDefault();
+        if (!games.SequenceEqual(Games))
+        {
+            Games = games;
+            _applying = true;
             try
             {
-                (PrivateServersStatus result, List<AccountPrivateServer> servers) = await Task.Run(() =>
-                    RobloxServers.GetAccountPrivateServersAsync(CancellationToken.None)
-                );
-                Dictionary<long, string> known = CollectBanners();
-                if (result == PrivateServersStatus.Ready || servers.Count > 0 || Games.Count == 0)
-                    ShowServers(servers, known);
-                Status = result switch
-                {
-                    PrivateServersStatus.NotSignedIn => Strings.PrivateServers_SignIn,
-                    PrivateServersStatus.Unavailable => Strings.PrivateServers_Failed,
-                    _ => servers.Count == 0 ? Strings.PrivateServers_Empty : string.Empty,
-                };
-                _loaded = result == PrivateServersStatus.Ready;
-                App.Logger.WriteLine(
-                    "PrivateServersViewModel::Load",
-                    $"Showing {servers.Count} private servers, {_mineGames.Count} games of your own and {_friendGames.Count} shared with you"
-                );
-                IsLoading = false;
-                await Task.WhenAll(LoadIconsAsync(), LoadBannersAsync());
-                if (result == PrivateServersStatus.Ready)
-                {
-                    _snapshot = new PrivateServersSnapshot { UserId = userId, Servers = servers, Banners = CollectBanners() };
-                    PrivateServersSnapshot snapshot = _snapshot;
-                    await Task.Run(() => WriteSnapshot(snapshot));
-                }
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteException("PrivateServersViewModel::Load", ex);
-                Status = Strings.PrivateServers_Failed;
+                OnPropertyChanged(nameof(Games));
             }
             finally
             {
-                IsLoading = false;
-                _loadGate.Release();
+                _applying = false;
             }
         }
+        Select(selected);
+        OnPropertyChanged(nameof(EmptyText));
+    }
 
-        private async Task LoadIconsAsync()
+    private void Select(PrivateServerGame? game)
+    {
+        bool changed = !ReferenceEquals(_selectedGame, game);
+        _selectedGame = game;
+        OnPropertyChanged(nameof(SelectedGame));
+        if (!changed)
+            return;
+        if (game != null)
+            _lastSelected[_showFriends] = game;
+        OnPropertyChanged(nameof(DetailVisibility));
+        OnPropertyChanged(nameof(EmptyVisibility));
+        Status = game == null ? string.Empty : DescribeResult();
+        RestartLive();
+    }
+
+    private void SetShowFriends(bool friends)
+    {
+        if (_showFriends == friends)
+            return;
+        _showFriends = friends;
+        OnPropertyChanged(nameof(MineAppearance));
+        OnPropertyChanged(nameof(FriendsAppearance));
+        _selectedGame = null;
+        ApplyFilter();
+    }
+
+    private void TogglePin()
+    {
+        if (_selectedGame is not PrivateServerGame game)
+            return;
+        List<long> pinned = App.Settings.Prop.PinnedPrivateServerGames;
+        if (!pinned.Remove(game.UniverseId))
+            pinned.Add(game.UniverseId);
+        App.Settings.SaveDeferred();
+        foreach (PrivateServerGame other in _mineGames.Concat(_friendGames).Where(other => other.UniverseId == game.UniverseId))
+            other.IsPinned = pinned.Contains(game.UniverseId);
+        _mineGames = SortGames(_mineGames);
+        _friendGames = SortGames(_friendGames);
+        ApplyFilter();
+    }
+
+    private void ViewGame()
+    {
+        if (_selectedGame is { PlaceId: > 0 } game)
+            Utilities.OpenWebLink("https://www.roblox.com/games/" + game.PlaceId.ToString(CultureInfo.InvariantCulture));
+    }
+
+    private void StopLive()
+    {
+        _liveCts?.Cancel();
+        _liveCts?.Dispose();
+        _liveCts = null;
+    }
+
+    private void RestartLive()
+    {
+        StopLive();
+        if (!_active || _selectedGame is not PrivateServerGame game)
+            return;
+        _liveCts = new CancellationTokenSource();
+        _ = WatchLiveAsync(game, _liveCts.Token);
+    }
+
+    private static async Task WatchLiveAsync(PrivateServerGame game, CancellationToken token)
+    {
+        const string LOG_IDENT = "PrivateServersViewModel::WatchLiveAsync";
+        try
         {
-            List<PrivateServerGame> games = _mineGames.Concat(_friendGames).ToList();
-            List<long> missing = games
-                .Where(game => game.UniverseId > 0 && string.IsNullOrEmpty(game.IconUrl))
-                .Select(game => game.UniverseId)
-                .Distinct()
-                .ToList();
-            if (missing.Count == 0)
-                return;
-            try
+            await Task.Delay(LiveDelay, token);
+            _ = LoadSettingsAsync(game, token);
+            while (!token.IsCancellationRequested)
             {
-                await Task.Run(async () =>
-                {
-                    await Task.WhenAll(missing.Chunk(50).Select(chunk => UniverseDetails.FetchBulk(string.Join(",", chunk))));
-                    await UniverseDetails.RefreshMissingThumbnailsAsync(missing);
-                });
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine("PrivateServersViewModel::LoadIcons", "Game icons could not be loaded: " + ex.Message);
-            }
-            foreach (PrivateServerGame game in games)
-            {
-                if (game.UniverseId > 0 && UniverseDetails.LoadFromCache(game.UniverseId)?.Thumbnail?.ImageUrl is { Length: > 0 } url)
-                    game.IconUrl = url;
+                if (Application.Current?.MainWindow is not { WindowState: System.Windows.WindowState.Minimized })
+                    await LoadLiveAsync(game, token);
+                await Task.Delay(LiveInterval, token);
             }
         }
-
-        private void ShowServers(List<AccountPrivateServer> servers, Dictionary<long, string> banners)
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
         {
-            _mineGames = BuildGames(servers.Where(server => server.IsMine));
-            _friendGames = BuildGames(servers.Where(server => !server.IsMine));
-            foreach (PrivateServerGame game in _mineGames.Concat(_friendGames))
-            {
-                if (banners.TryGetValue(game.UniverseId, out string? url))
-                    game.BannerUrl = url;
-            }
-            ApplyFilter();
+            App.Logger.WriteLine(LOG_IDENT, "The players in your private servers could not be loaded: " + ex.Message);
         }
+    }
 
-        private Dictionary<long, string> CollectBanners()
+    private static async Task LoadLiveAsync(PrivateServerGame game, CancellationToken token)
+    {
+        if (game.PlaceId <= 0)
+            return;
+        (PrivateServersStatus status, List<RobloxPrivateServer> servers) = await Task.Run(
+            () => RobloxServers.GetPrivateServersAsync(game.PlaceId, token),
+            token
+        );
+        token.ThrowIfCancellationRequested();
+        if (status != PrivateServersStatus.Ready)
+            return;
+        Dictionary<long, RobloxPrivateServer> live = [];
+        foreach (RobloxPrivateServer server in servers)
+            live[server.VipServerId] = server;
+        List<PrivateServerRow> rows = game.Servers;
+        foreach (PrivateServerRow row in rows)
+            row.ShowLive(row.Server.Active ? live.GetValueOrDefault(row.Server.Id) : null);
+        List<string> tokens = rows.SelectMany(row => row.PlayerTokens.Take(row.Avatars.Count)).ToList();
+        if (tokens.Count == 0)
+            return;
+        Dictionary<string, string> heads = await Task.Run(() => RobloxServers.GetHeadshotsAsync(tokens, token), token);
+        foreach (PrivateServerRow row in rows)
         {
-            Dictionary<long, string> banners = new();
-            foreach (PrivateServerGame game in _mineGames.Concat(_friendGames))
+            for (int i = 0; i < row.Avatars.Count && i < row.PlayerTokens.Length; i++)
             {
-                if (game.UniverseId > 0 && game.BannerUrl is { Length: > 0 } url)
-                    banners[game.UniverseId] = url;
-            }
-            return banners;
-        }
-
-        private static PrivateServersSnapshot? ReadSnapshot()
-        {
-            const string LOG_IDENT = "PrivateServersViewModel::ReadSnapshot";
-
-            try
-            {
-                string path = Path.Combine(Paths.Cache, SnapshotFile);
-                return File.Exists(path) ? JsonSerializer.Deserialize<PrivateServersSnapshot>(File.ReadAllText(path)) : null;
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "The saved private server list could not be read: " + ex.Message);
-                return null;
+                if (!row.Avatars[i].IsMore && heads.TryGetValue(row.PlayerTokens[i], out string? url))
+                    row.Avatars[i].Url = url;
             }
         }
+    }
 
-        private static void WriteSnapshot(PrivateServersSnapshot snapshot)
+    private static async Task LoadSettingsAsync(PrivateServerGame game, CancellationToken token)
+    {
+        const string LOG_IDENT = "PrivateServersViewModel::LoadSettingsAsync";
+        try
         {
-            const string LOG_IDENT = "PrivateServersViewModel::WriteSnapshot";
-
-            try
-            {
-                Directory.CreateDirectory(Paths.Cache);
-                File.WriteAllText(Path.Combine(Paths.Cache, SnapshotFile), JsonSerializer.Serialize(snapshot));
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "The private server list could not be saved: " + ex.Message);
-            }
+            await Task.WhenAll(
+                game.Servers.Where(row => row.Server.IsMine).Take(SettingsPerGame).Select(row => RefreshSettingsAsync(row, token))
+            );
         }
-
-        private async Task LoadBannersAsync()
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
         {
-            const string LOG_IDENT = "PrivateServersViewModel::LoadBannersAsync";
-
-            List<PrivateServerGame> games = _mineGames
-                .Concat(_friendGames)
-                .Where(game => game.UniverseId > 0 && string.IsNullOrEmpty(game.BannerUrl))
-                .ToList();
-            if (games.Count == 0)
-                return;
-            try
-            {
-                Dictionary<long, string> banners = await Task.Run(() =>
-                    RobloxFriends.GetGameThumbnailsAsync(games.Select(game => game.UniverseId), CancellationToken.None)
-                );
-                foreach (PrivateServerGame game in games)
-                {
-                    if (banners.TryGetValue(game.UniverseId, out string? url))
-                        game.BannerUrl = url;
-                }
-            }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(LOG_IDENT, "Game banners could not be loaded: " + ex.Message);
-            }
+            App.Logger.WriteLine(LOG_IDENT, "The settings of your private servers could not be loaded: " + ex.Message);
         }
+    }
 
-        private static List<PrivateServerGame> BuildGames(IEnumerable<AccountPrivateServer> servers)
+    private static async Task RefreshSettingsAsync(PrivateServerRow row, CancellationToken token)
+    {
+        PrivateServerSettings? settings = await Task.Run(() => RobloxServers.GetPrivateServerSettingsAsync(row.Server.Id, token), token);
+        token.ThrowIfCancellationRequested();
+        if (settings != null && !row.Busy)
+            row.Settings = settings;
+    }
+
+    private async Task ShowNoticeAsync(string text)
+    {
+        Status = text;
+        await Task.Delay(NoticeTime);
+        if (Status == text)
+            Status = string.Empty;
+    }
+
+    private async Task RunAsync(PrivateServerRow row, string failure, Func<Task> action)
+    {
+        const string LOG_IDENT = "PrivateServersViewModel::RunAsync";
+        if (row.Busy)
+            return;
+        row.Busy = true;
+        Status = string.Empty;
+        try
         {
-            List<PrivateServerGame> games = new();
-            foreach (IGrouping<long, AccountPrivateServer> group in servers.GroupBy(server => server.UniverseId))
-            {
-                if (group.Any(server => IsDeleted(server.GameName)))
-                    continue;
-                UniverseDetails? details = group.Key > 0 ? UniverseDetails.LoadFromCache(group.Key) : null;
-                string name = details?.Data?.Name is { Length: > 0 } known
-                    ? known
-                    : group.Select(server => server.GameName).FirstOrDefault(value => value.Length > 0) ?? "";
-                List<PrivateServerRow> rows = group
-                    .OrderByDescending(server => server.Active)
-                    .ThenBy(server => server.Name, StringComparer.CurrentCultureIgnoreCase)
-                    .Select(server => new PrivateServerRow(server))
-                    .ToList();
-                if (IsDeleted(name))
-                    continue;
-                games.Add(
-                    new PrivateServerGame
-                    {
-                        UniverseId = group.Key,
-                        Name = name,
-                        IconUrl = details?.Thumbnail?.ImageUrl,
-                        CountText = string.Format(Strings.PrivateServers_Count, rows.Count),
-                        Servers = rows,
-                    }
-                );
-            }
-            return games
-                .OrderByDescending(game => game.Servers.Any(row => row.Server.Active))
-                .ThenBy(game => game.Name.TrimStart('[', ' ', '(', '{'), StringComparer.CurrentCultureIgnoreCase)
-                .ToList();
+            await action();
         }
-
-        private static bool IsDeleted(string name) => name.Contains("Content Deleted", StringComparison.OrdinalIgnoreCase);
-
-        private void ApplyFilter()
+        catch (Exception ex)
         {
-            string query = _searchText.Trim();
-            PrivateServerGame? previous = _selectedGame;
-            Games.Clear();
-            foreach (PrivateServerGame game in _showFriends ? _friendGames : _mineGames)
-            {
-                if (
-                    query.Length == 0
-                    || game.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase)
-                    || game.Servers.Any(row => row.Title.Contains(query, StringComparison.CurrentCultureIgnoreCase))
-                )
-                {
-                    Games.Add(game);
-                }
-            }
-            SelectedGame =
-                Games.FirstOrDefault(game => ReferenceEquals(game, previous))
-                ?? Games.FirstOrDefault(game => previous != null && game.UniverseId == previous.UniverseId)
-                ?? Games.FirstOrDefault();
+            App.Logger.WriteException(LOG_IDENT, ex);
+            Status = failure;
         }
-
-        private async Task JoinAsync(PrivateServerRow? row)
+        finally
         {
-            if (row == null || !row.CanJoin || row.Server.PlaceId <= 0)
-                return;
-            row.Busy = true;
+            row.Busy = false;
+        }
+    }
+
+    private async Task JoinAsync(PrivateServerRow? row)
+    {
+        if (row is not { CanJoin: true })
+            return;
+        await RunAsync(row, Strings.ContextMenu_ServerBrowser_JoinFailed, async () =>
+        {
             Status = string.Format(Strings.ContextMenu_ServerBrowser_Joining, row.Title);
-            try
+            string? accessCode = row.AccessCode
+                ?? await Task.Run(() => RobloxServers.GetAccessCodeAsync(row.Server.PlaceId, row.Server.Id, CancellationToken.None));
+            if (string.IsNullOrEmpty(accessCode))
             {
-                string? accessCode = await Task.Run(() =>
-                    RobloxServers.GetAccessCodeAsync(row.Server.PlaceId, row.Server.Id, CancellationToken.None)
-                );
-                if (string.IsNullOrEmpty(accessCode))
-                {
-                    Status = Strings.PrivateServers_CannotJoin;
-                    return;
-                }
-                if (!LibraryViewModel.TryLaunchPlayer(LaunchInterceptor.BuildExperienceUri(row.Server.PlaceId, null, accessCode)))
-                {
-                    Status = Strings.ContextMenu_ServerBrowser_JoinFailed;
-                    return;
-                }
-                Status = string.Empty;
+                Status = Strings.PrivateServers_CannotJoin;
+                return;
             }
-            catch (Exception ex)
+            if (!LibraryViewModel.TryLaunchPlayer(LaunchInterceptor.BuildExperienceUri(row.Server.PlaceId, null, accessCode)))
             {
-                App.Logger.WriteException("PrivateServersViewModel::Join", ex);
                 Status = Strings.ContextMenu_ServerBrowser_JoinFailed;
-            }
-            finally
-            {
-                row.Busy = false;
-                row.Refresh();
-            }
-        }
-
-        private void Manage(PrivateServerRow? row)
-        {
-            if (row == null || !row.Server.IsMine || row.Busy)
                 return;
-            Voidstrap.UI.Elements.Dialogs.PrivateServerSettingsDialog dialog = new(row.Server.Id, row.Title);
-            dialog.ShowOwnedDialog();
-            if (dialog.Changed)
-                _ = LoadAsync(true);
-        }
+            }
+            Status = string.Empty;
+            if (!LaunchHandler.ShouldKeepCurrentSettingsWindow())
+                Application.Current.Shutdown();
+        });
+    }
 
-        private async Task ToggleAsync(PrivateServerRow? row)
+    private async Task ToggleAsync(PrivateServerRow? row)
+    {
+        if (row is not { Server.IsMine: true })
+            return;
+        await RunAsync(row, Strings.PrivateServers_ChangeFailed, async () =>
         {
-            if (row == null || !row.Server.IsMine || row.Busy)
+            bool active = !row.Server.Active;
+            string error = await Task.Run(() => RobloxServers.SetPrivateServerActiveAsync(row.Server.Id, active, CancellationToken.None));
+            if (error.Length > 0)
+            {
+                Status = error;
                 return;
-            row.Busy = true;
-            bool target = !row.Server.Active;
-            try
-            {
-                if (await Task.Run(() => RobloxServers.SetPrivateServerActiveAsync(row.Server.Id, target, CancellationToken.None)))
-                {
-                    row.Server.Active = target;
-                    Status = string.Empty;
-                }
-                else
-                {
-                    Status = Strings.PrivateServers_ChangeFailed;
-                }
             }
-            catch (Exception ex)
+            if (row.Settings != null)
+                row.Settings = row.Settings with { Active = active };
+            row.ShowLive(null);
+            PrivateServerStore.Update(row.Server with { Active = active });
+            RestartLive();
+        });
+    }
+
+    private async Task CopyLinkAsync(PrivateServerRow? row)
+    {
+        if (row is not { Server.IsMine: true })
+            return;
+        bool copied = false;
+        await RunAsync(row, Strings.Library_PrivateServers_Settings_LoadFailed, async () =>
+        {
+            PrivateServerSettings? settings = row.Settings ??= await Task.Run(() =>
+                RobloxServers.GetPrivateServerSettingsAsync(row.Server.Id, CancellationToken.None)
+            );
+            copied = settings is { Link.Length: > 0 } && await ClipboardService.SetTextAsync(settings.Link);
+            if (!copied)
+                Status = Strings.Library_PrivateServers_Settings_LoadFailed;
+        });
+        if (copied)
+            await ShowNoticeAsync(Strings.Menu_FastFlagEditor_JsonCopiedToClipboard);
+    }
+
+    private async Task ShutDownAsync(PrivateServerRow? row)
+    {
+        if (row is not { Server.IsMine: true, JobId.Length: > 0, Busy: false })
+            return;
+        string jobId = row.JobId;
+        if (
+            Frontend.ShowMessageBox(
+                string.Format(Strings.PrivateServers_ShutDown_Confirm, row.Title),
+                MessageBoxImage.Warning,
+                MessageBoxButton.YesNo,
+                MessageBoxResult.No
+            ) != MessageBoxResult.Yes
+        )
+            return;
+        await RunAsync(row, Strings.PrivateServers_ChangeFailed, async () =>
+        {
+            string error = await Task.Run(() =>
+                RobloxServers.ShutDownPrivateServerAsync(row.Server.PlaceId, jobId, row.Server.Id, CancellationToken.None)
+            );
+            if (error.Length > 0)
             {
-                App.Logger.WriteException("PrivateServersViewModel::Toggle", ex);
-                Status = Strings.PrivateServers_ChangeFailed;
+                Status = error;
+                return;
             }
-            finally
-            {
-                row.Busy = false;
-                row.Refresh();
-            }
+            await Task.Delay(ShutDownDelay);
+            row.ShowLive(null);
+            RestartLive();
+        });
+    }
+
+    private async Task CreateAsync()
+    {
+        if (_creating || _selectedGame is not PrivateServerGame game)
+            return;
+        _creating = true;
+        try
+        {
+            if (!await PrivateServerCreator.RunAsync(game.PlaceId, game.UniverseId, () => _active && ReferenceEquals(_selectedGame, game)))
+                return;
+            SetShowFriends(false);
+            await RefreshAsync();
+            if (_mineGames.Find(mine => mine.UniverseId == game.UniverseId) is PrivateServerGame created && Games.Contains(created))
+                Select(created);
         }
+        finally
+        {
+            _creating = false;
+        }
+    }
+
+    private void Manage(PrivateServerRow? row)
+    {
+        if (row is not { Server.IsMine: true, Busy: false })
+            return;
+        PrivateServerSettingsDialog dialog = new(row.Server.Id, row.Title, row.Settings);
+        dialog.ShowOwnedDialog();
+        if (dialog.Settings is not PrivateServerSettings settings)
+            return;
+        row.Settings = settings;
+        if (!dialog.Changed)
+            return;
+        row.ShowLive(null);
+        PrivateServerStore.Update(
+            row.Server with { Name = settings.Name, Active = settings.Active, WillRenew = settings.Price > 0 ? settings.RenewActive : row.Server.WillRenew }
+        );
+        RestartLive();
+        _ = RefreshAsync();
     }
 }

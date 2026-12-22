@@ -10756,4 +10756,22 @@ Mee ka RiShade rụọ ọrụ?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>O nwebeghị onye kesara gị ihe nkesa nkeonwe.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Robux {0:N0} kwa ọnwa</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Kwụsịrị {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Gbanyụọ</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Gbanyụọ "{0}"? A ga-ebipụ njikọ onye ọ bụla na-egwu n'ime ya.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Mepụta njikọ ọkpụkpọ oku ọhụrụ? Njikọ dị ugbu a ga-akwụsị ịrụ ọrụ.</value>
+  </data>
 </root>

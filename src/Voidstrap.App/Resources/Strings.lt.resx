@@ -11068,4 +11068,22 @@ Pavyzdys:
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Kol kas niekas su jumis nepasidalijo privačiu serveriu.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>{0:N0} Robux per mėnesį</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>Baigėsi {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Išjungti</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>Išjungti „{0}“? Visi jame žaidžiantys bus atjungti.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Sukurti naują pakvietimo nuorodą? Dabartinė nuoroda nustos veikti.</value>
+  </data>
 </root>

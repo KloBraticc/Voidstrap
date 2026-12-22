@@ -10764,4 +10764,22 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>Одоогоор хэн ч тантай хувийн сервер хуваалцаагүй байна.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>Сард {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>{0} дууссан</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>Унтраах</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>"{0}"-г унтраах уу? Тэнд тоглож буй бүх хүн салгагдана.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>Шинэ урилгын холбоос үүсгэх үү? Одоогийн холбоос ажиллахаа болино.</value>
+  </data>
 </root>

@@ -10762,4 +10762,22 @@ Uptime: {1}
   <data name="Library.Roll.NotSignedIn" xml:space="preserve">
     <value>Sign in to Roblox to roll a random game.</value>
   </data>
+  <data name="PrivateServers.EmptyShared" xml:space="preserve">
+    <value>ჯერ არავის გაუზიარებია თქვენთვის პირადი სერვერი.</value>
+  </data>
+  <data name="PrivateServers.MonthlyPrice" xml:space="preserve">
+    <value>თვეში {0:N0} Robux</value>
+  </data>
+  <data name="PrivateServers.Ended" xml:space="preserve">
+    <value>დასრულდა {0}</value>
+  </data>
+  <data name="PrivateServers.ShutDown" xml:space="preserve">
+    <value>გამორთვა</value>
+  </data>
+  <data name="PrivateServers.ShutDown.Confirm" xml:space="preserve">
+    <value>გამოირთოს „{0}“? ყველა, ვინც იქ თამაშობს, გაითიშება.</value>
+  </data>
+  <data name="Library.PrivateServers.Settings.NewLink.Confirm" xml:space="preserve">
+    <value>შეიქმნას მოწვევის ახალი ბმული? მიმდინარე ბმული აღარ იმუშავებს.</value>
+  </data>
 </root>

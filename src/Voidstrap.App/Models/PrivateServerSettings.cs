@@ -1,6 +1,6 @@
 namespace Voidstrap.Models;
 
-public sealed record PrivateServerMember(long Id, string Name, string DisplayName)
+public sealed record PrivateServerMember(long Id, string Name, string DisplayName, string? Avatar = null)
 {
     public string Label => DisplayName.Length > 0 && !string.Equals(DisplayName, Name, StringComparison.Ordinal) ? $"{DisplayName} (@{Name})" : "@" + Name;
 }
