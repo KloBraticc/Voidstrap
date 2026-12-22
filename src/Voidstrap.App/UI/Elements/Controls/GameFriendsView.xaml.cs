@@ -44,6 +44,8 @@ public partial class GameFriendsView : UserControl
 
     private static readonly TimeSpan PlayingRefreshInterval = TimeSpan.FromSeconds(45);
 
+    private static readonly TimeSpan PausedCheckInterval = TimeSpan.FromSeconds(1);
+
     private static readonly TimeSpan PlayingRequestTimeout = TimeSpan.FromSeconds(25);
 
     private long _shownUniverseId;
@@ -188,6 +190,8 @@ public partial class GameFriendsView : UserControl
                 token.ThrowIfCancellationRequested();
                 RenderPlaying(status, friends);
                 await Task.Delay(PlayingRefreshInterval, token);
+                while (IsNobodyLooking())
+                    await Task.Delay(PausedCheckInterval, token);
             }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
@@ -198,6 +202,9 @@ public partial class GameFriendsView : UserControl
                 RenderPlaying(GameFriendsStatus.Unavailable, []);
         }
     }
+
+    private bool IsNobodyLooking() =>
+        Window.GetWindow(this) is not { WindowState: not System.Windows.WindowState.Minimized } || WindowActivity.IdleFor.TotalMilliseconds >= App.PresenceIdleMs;
 
     private static async Task<(GameFriendsStatus, IReadOnlyList<GameFriend>)> FetchPlayingAsync(long universeId, CancellationToken token)
     {
