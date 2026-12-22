@@ -5,16 +5,16 @@
         <ColumnDefinition Width="*" />
         <ColumnDefinition Width="*" />
       </Grid.ColumnDefinitions>
-      <ui:Button x:Name="LikeButton" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,6" Appearance="Transparent" Click="LikeButton_Click" ToolTip="{resources:Loc Library_Vote_Like}" AutomationProperties.Name="{resources:Loc Library_Vote_Like}">
+      <ui:Button x:Name="LikeButton" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="2,6" Appearance="Transparent" Click="LikeButton_Click" ToolTip="{resources:Loc Library_Vote_Like}" AutomationProperties.Name="{resources:Loc Library_Vote_Like}">
         <StackPanel Orientation="Horizontal">
           <ui:SymbolIcon x:Name="LikeIcon" Symbol="ThumbLike24" FontSize="16" VerticalAlignment="Center" />
-          <TextBlock x:Name="LikesText" Margin="6,0,0,0" FontSize="14" VerticalAlignment="Center" Text="--" util:CountUpText.Format="compactplus" />
+          <TextBlock x:Name="LikesText" Margin="4,0,0,0" FontSize="13" VerticalAlignment="Center" Text="--" util:CountUpText.Format="compactplus" />
         </StackPanel>
       </ui:Button>
-      <ui:Button x:Name="DislikeButton" Grid.Column="1" Margin="4,0,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,6" Appearance="Transparent" Click="DislikeButton_Click" ToolTip="{resources:Loc Library_Vote_Dislike}" AutomationProperties.Name="{resources:Loc Library_Vote_Dislike}">
+      <ui:Button x:Name="DislikeButton" Grid.Column="1" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="2,6" Appearance="Transparent" Click="DislikeButton_Click" ToolTip="{resources:Loc Library_Vote_Dislike}" AutomationProperties.Name="{resources:Loc Library_Vote_Dislike}">
         <StackPanel Orientation="Horizontal">
           <ui:SymbolIcon x:Name="DislikeIcon" Symbol="ThumbDislike24" FontSize="16" VerticalAlignment="Center" />
-          <TextBlock x:Name="DislikesText" Margin="6,0,0,0" FontSize="14" VerticalAlignment="Center" Text="--" util:CountUpText.Format="compactplus" />
+          <TextBlock x:Name="DislikesText" Margin="4,0,0,0" FontSize="13" VerticalAlignment="Center" Text="--" util:CountUpText.Format="compactplus" />
         </StackPanel>
       </ui:Button>
     </Grid>
