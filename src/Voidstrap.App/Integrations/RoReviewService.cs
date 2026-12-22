@@ -20,6 +20,7 @@ public static partial class RoReviewService
     private const int MaxFetchAttempts = 3;
     private const long MaxUnixTime = 32503680000;
     private const int MaxUserCacheEntries = 4000;
+    private const int MaxRecentPlaces = 64;
     private const int AuthOutageCooldownMs = 60000;
     private const int AuthFailureCooldownMs = 10000;
 
@@ -28,6 +29,7 @@ public static partial class RoReviewService
     private static readonly TimeSpan BrowserApprovalWindow = TimeSpan.FromMinutes(3);
     private static readonly TimeSpan FetchTimeout = TimeSpan.FromSeconds(15);
     private static readonly TimeSpan LookupTimeout = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan PrefetchFreshFor = TimeSpan.FromSeconds(60);
 
     private static readonly HttpClient Client = VpnHttpClient.Create(
         TimeSpan.FromSeconds(12),
@@ -51,6 +53,7 @@ public static partial class RoReviewService
     private static readonly ConcurrentDictionary<long, string> _nameCache = new();
     private static readonly ConcurrentDictionary<long, long> _revisions = new();
     private static readonly ConcurrentDictionary<long, Task<RoReviewData?>> _inFlightFetches = new();
+    private static readonly ConcurrentDictionary<long, (RoReviewData Data, DateTime At)> _recent = new();
     private static readonly object _sessionStoreGate = new();
     private static long _cooldownUntilTicks;
     private static long _backgroundCooldownUntilTicks;
@@ -574,6 +577,31 @@ public static partial class RoReviewService
 
     private static long RevisionOf(long placeId) => _revisions.GetValueOrDefault(placeId);
 
+    public static RoReviewData? GetRecent(long placeId) =>
+        _recent.TryGetValue(placeId, out (RoReviewData Data, DateTime At) recent) && recent.Data.Revision == RevisionOf(placeId) ? recent.Data : null;
+
+    public static async Task PrefetchAsync(long placeId)
+    {
+        if (GetRecent(placeId) != null && DateTime.UtcNow - _recent.GetValueOrDefault(placeId).At < PrefetchFreshFor)
+            return;
+        await FetchReviewsAsync(placeId, CancellationToken.None).ConfigureAwait(false);
+    }
+
+    private static void Remember(RoReviewData data)
+    {
+        if (_recent.Count >= MaxRecentPlaces && !_recent.ContainsKey(data.PlaceId))
+            _recent.Clear();
+        _recent[data.PlaceId] = (data, DateTime.UtcNow);
+    }
+
+    private static void Publish(RoReviewData data)
+    {
+        if (!IsCurrent(data))
+            return;
+        Remember(data);
+        ReviewsUpdated?.Invoke(data);
+    }
+
     public static async Task<RoReviewData?> FetchReviewsAsync(long placeId, CancellationToken ct)
     {
         if (placeId <= 0)
@@ -664,7 +692,7 @@ public static partial class RoReviewService
             if (!IsCurrent(data))
                 return null;
             if (signedIn)
-                ReviewsUpdated?.Invoke(data);
+                Publish(data);
             return data;
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
@@ -725,13 +753,18 @@ public static partial class RoReviewService
         reviews.Sort(static (a, b) => b.UnixTime.CompareTo(a.UnixTime));
 
         await CacheNamesAsync(reviews.SelectMany(static entry => MentionPattern.Matches(entry.Content)).Select(ReadMention), ct).ConfigureAwait(false);
-        await CacheAvatarsAsync(reviews.Select(static entry => entry.AuthorId).Append(viewerId), ct).ConfigureAwait(false);
         foreach (RoReviewEntry entry in reviews)
         {
             ShowMentions(entry);
             entry.AvatarUrl = GetCachedAvatar(entry.AuthorId);
         }
-        return new RoReviewData { Rating = rating, Reviews = reviews, Revision = revision, SessionGeneration = generation };
+        RoReviewData data = new() { Rating = rating, Reviews = reviews, Revision = revision, SessionGeneration = generation };
+        if (generation != null && GetRecent(placeId) == null)
+            Publish(data);
+        await CacheAvatarsAsync(reviews.Select(static entry => entry.AuthorId).Append(viewerId), ct).ConfigureAwait(false);
+        foreach (RoReviewEntry entry in reviews)
+            entry.AvatarUrl = GetCachedAvatar(entry.AuthorId);
+        return data;
     }
 
     private static RoReviewEntry? ParseReview(JsonElement item, long placeId, long viewerId)

@@ -29,6 +29,8 @@ public partial class RoReviewControl : UserControl
 
     private const int PageSize = 20;
 
+    private const int FirstReviews = 5;
+
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(8);
 
     private static readonly TimeSpan LookupTimeout = TimeSpan.FromSeconds(10);
@@ -185,11 +187,22 @@ public partial class RoReviewControl : UserControl
         _refreshQueued = false;
         StopRefresh();
         ApplyGame();
-        if (!_active || !HasGame)
+        if (!HasGame)
             return;
+        if (!_active)
+        {
+            _ = PrefetchAsync(UniverseId, PlaceId);
+            return;
+        }
         _refreshCts = new CancellationTokenSource();
         _ = RoReviewService.TrySilentSignInAsync();
         _ = RefreshLoopAsync(_refreshCts.Token);
+    }
+
+    private static async Task PrefetchAsync(long universeId, long placeId)
+    {
+        (long startPlaceId, _) = await ResolvePlaceAsync(universeId, placeId, CancellationToken.None).ConfigureAwait(false);
+        await RoReviewService.PrefetchAsync(startPlaceId).ConfigureAwait(false);
     }
 
     private void StopRefresh()
@@ -271,6 +284,11 @@ public partial class RoReviewControl : UserControl
                 ShowPlace(placeId);
             SetPlaceKnown(known && placeId > 0);
         }
+        if (!HasData && RoReviewService.GetRecent(Rating.PlaceId) is { } recent)
+        {
+            Show(recent);
+            ApplyViewer();
+        }
         RoReviewData? data = await RoReviewService.FetchReviewsAsync(Rating.PlaceId, token);
         token.ThrowIfCancellationRequested();
         if (data != null)
@@ -309,12 +327,30 @@ public partial class RoReviewControl : UserControl
     {
         if (data.PlaceId != Rating.PlaceId || !RoReviewService.IsCurrent(data))
             return;
+        Show(data);
+    }
+
+    private void Show(RoReviewData data)
+    {
         Rating.Load(data.Rating);
         MergeReviews(data.Reviews);
+        if (Reviews.Count == 0 && _reviews.Count > FirstReviews)
+        {
+            _pageLimit = FirstReviews;
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, ShowFullPage);
+        }
         ShowPage();
         HasData = true;
         LoadFailed = false;
         RefreshAccount();
+    }
+
+    private void ShowFullPage()
+    {
+        if (_pageLimit >= PageSize)
+            return;
+        _pageLimit = PageSize;
+        ShowPage();
     }
 
     private void MergeReviews(List<RoReviewEntry> snapshot)
