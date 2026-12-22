@@ -999,6 +999,7 @@ public partial class App : Application
         TryStartup("Locale", Locale.Initialize);
         TryStartup("App control", Voidstrap.Utility.AppControl.Initialize);
         TryStartup("Icon font", Voidstrap.Utility.IconFontLoader.Install);
+        TryStartup("Window reveal", WindowReveal.Install);
         TryStartup("Rounded window chrome", Voidstrap.UI.RoundedWindowChrome.Install);
         TryStartup("Corner style", Voidstrap.UI.CornerStyle.Install);
         TryStartup("Color emoji", Voidstrap.UI.WindowsColorEmoji.Install);

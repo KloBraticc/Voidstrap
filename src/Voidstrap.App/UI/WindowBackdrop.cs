@@ -49,6 +49,8 @@ public static partial class WindowBackdrop
     private const int DwmwaMicaEffect = 1029;
     private const int DwmwaSystemBackdropType = 38;
     private const int DwmwaWindowCornerPreference = 33;
+    private const int DwmwaCaptionColor = 35;
+    private const int DwmColorDefault = -1;
     private const int WcaAccentPolicy = 19;
     private const int AccentDisabled = 0;
     private const int AccentEnableBlurBehind = 3;
@@ -1058,6 +1060,33 @@ public static partial class WindowBackdrop
     }
 
     private static void ApplySurface(Window window, Wpf.Ui.Appearance.BackgroundType backgroundType)
+    {
+        ApplyWindowSurface(window, backgroundType);
+        ApplyFrameColor(window, backgroundType == Wpf.Ui.Appearance.BackgroundType.None);
+    }
+
+    private static void ApplyFrameColor(Window window, bool solid)
+    {
+        if (!Voidstrap.Utility.Platform.IsWindows || SystemParameters.HighContrast)
+            return;
+        IntPtr handle = new WindowInteropHelper(window).Handle;
+        if (handle == IntPtr.Zero)
+            return;
+        int caption = DwmColorDefault;
+        if (solid)
+        {
+            Color surface = window.Background is SolidColorBrush { Color.A: byte.MaxValue } brush ? brush.Color : CreateSurfaceColor(BackdropType.None);
+            ToHsl(surface, out _, out _, out double lightness);
+            if (lightness < 0.5)
+                Wpf.Ui.Interop.UnsafeNativeMethods.ApplyWindowDarkMode(handle);
+            else
+                Wpf.Ui.Interop.UnsafeNativeMethods.RemoveWindowDarkMode(handle);
+            caption = surface.R | surface.G << 8 | surface.B << 16;
+        }
+        _ = DwmSetWindowAttribute(handle, DwmwaCaptionColor, ref caption, sizeof(int));
+    }
+
+    private static void ApplyWindowSurface(Window window, Wpf.Ui.Appearance.BackgroundType backgroundType)
     {
         if (window is Voidstrap.UI.Elements.Settings.MainWindow mainWindow)
         {

@@ -46,7 +46,6 @@ public sealed partial class SessionPanelWindow : Window
     private bool _closed;
     private bool _viewLoaded;
     private bool _userClosed;
-    private bool _cloaked;
     private const string PinGlyph = "\uE718";
 
     // The solid pin, clearly different from the outline one even when the accent colour is close to white
@@ -277,7 +276,6 @@ public sealed partial class SessionPanelWindow : Window
         SourceInitialized += OnSourceReady;
         Loaded += OnLoaded;
         SizeChanged += OnSizeChanged;
-        ContentRendered += OnContentRendered;
         Closed += OnClosed;
         PreviewKeyDown += OnKey;
         PreviewMouseDown += OnPointerDown;
@@ -554,22 +552,6 @@ public sealed partial class SessionPanelWindow : Window
         PortableOverlay.SetLinuxClickThrough(this, hidden);
     }
 
-    private void SetCloak(bool cloak)
-    {
-        if (_handle == IntPtr.Zero)
-            return;
-        int value = cloak ? 1 : 0;
-        if (DwmSetWindowAttribute(_handle, 13, ref value, sizeof(int)) == 0)
-            _cloaked = cloak;
-    }
-
-    private void OnContentRendered(object? sender, EventArgs e)
-    {
-        ContentRendered -= OnContentRendered;
-        if (_cloaked && !_closed)
-            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Render, new Action(() => SetCloak(false)));
-    }
-
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         ApplyLinuxRoundedCorners();
@@ -648,12 +630,7 @@ public sealed partial class SessionPanelWindow : Window
             {
                 SetWindowPos(_handle, HwndTopmost, left, top, pixelWidth, pixelHeight, 0x0010);
                 if (!shown)
-                {
-                    // The very first show is cloaked until WPF has drawn it, otherwise it appears blank for a frame
-                    if (!_viewLoaded && !_cloaked && Voidstrap.Utility.Platform.IsWindows)
-                        SetCloak(true);
                     Show();
-                }
             }
             SetHostedViewVisible(true);
             ApplyLinuxRoundedCorners();
@@ -974,7 +951,6 @@ public sealed partial class SessionPanelWindow : Window
         SourceInitialized -= OnSourceReady;
         Loaded -= OnLoaded;
         SizeChanged -= OnSizeChanged;
-        ContentRendered -= OnContentRendered;
         Closed -= OnClosed;
         PreviewKeyDown -= OnKey;
         PreviewMouseDown -= OnPointerDown;
