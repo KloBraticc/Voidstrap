@@ -10,33 +10,30 @@ namespace Voidstrap.UI;
 
 internal static partial class WindowReveal
 {
-    private const int DwmwaCloak = 13;
+    private const int WmShowWindow = 0x0018;
 
-    private static readonly TimeSpan LongestHide = TimeSpan.FromSeconds(1);
+    private const int WmWindowPosChanging = 0x0046;
 
-    private static readonly ConditionalWeakTable<Window, PendingWindow?> SeenWindows = new();
+    private const int SwpShowWindow = 0x0040;
+
+    private const BindingFlags AnyMethod = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
+    private static readonly int WindowPosFlagsOffset = (2 * IntPtr.Size) + (4 * sizeof(int));
+
+    private static readonly ConditionalWeakTable<Window, OpeningWindow?> SeenWindows = new();
 
     private static readonly Type? RenderContextType = typeof(Visual).Assembly.GetType("System.Windows.Media.MediaContext");
 
-    private static readonly MethodInfo? FindRenderContext = RenderContextType?.GetMethod(
-        "From",
-        BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic,
-        [typeof(Dispatcher)]
-    );
+    private static readonly MethodInfo? FindRenderContext = RenderContextType?.GetMethod("From", AnyMethod, [typeof(Dispatcher)]);
 
-    private static readonly MethodInfo? CompleteRender = RenderContextType?.GetMethod(
-        "CompleteRender",
-        BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic,
-        Type.EmptyTypes
-    );
+    private static readonly MethodInfo? RenderNow = RenderContextType?.GetMethod("Resize", AnyMethod, [typeof(HwndTarget)]);
+
+    private static readonly MethodInfo? CompleteRender = RenderContextType?.GetMethod("CompleteRender", AnyMethod, Type.EmptyTypes);
 
     private static bool _installed;
 
-    [LibraryImport("dwmapi.dll")]
-    private static partial int DwmFlush();
-
-    [LibraryImport("dwmapi.dll")]
-    private static partial int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
+    [LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
+    private static partial IntPtr SendMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam);
 
     [LibraryImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
@@ -48,90 +45,85 @@ internal static partial class WindowReveal
         if (_installed || !Voidstrap.Utility.Platform.IsWindows)
             return;
         _installed = true;
-        if (FindRenderContext == null || CompleteRender == null)
+        if (FindRenderContext == null || RenderNow == null || CompleteRender == null)
         {
-            App.Logger.WriteLine(LOG_IDENT, "This .NET version cannot report the first frame, windows open without waiting for it");
+            App.Logger.WriteLine(LOG_IDENT, "This .NET version cannot draw a window before it is shown, windows may open blank for a moment");
             return;
         }
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.SizeChangedEvent, new SizeChangedEventHandler(OnWindowSized));
-        EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnWindowLoaded));
     }
 
     private static void OnWindowSized(object sender, SizeChangedEventArgs e)
     {
         if (sender is Window window && !SeenWindows.TryGetValue(window, out _))
-            SeenWindows.Add(window, Hide(window));
+            SeenWindows.Add(window, Watch(window));
     }
 
-    private static void OnWindowLoaded(object sender, RoutedEventArgs e)
-    {
-        if (sender is Window window && SeenWindows.TryGetValue(window, out PendingWindow? pending) && pending != null)
-            window.Dispatcher.BeginInvoke(DispatcherPriority.Render, pending.RevealAfterFrame);
-    }
-
-    private static PendingWindow? Hide(Window window)
+    private static OpeningWindow? Watch(Window window)
     {
         if (window.IsLoaded || window.AllowsTransparency || window.WindowState == System.Windows.WindowState.Minimized)
             return null;
-        IntPtr handle = new WindowInteropHelper(window).Handle;
-        if (handle == IntPtr.Zero || IsWindowVisible(handle))
+        if (PresentationSource.FromVisual(window) is not HwndSource source || IsWindowVisible(source.Handle))
             return null;
-        int cloaked = 1;
-        return DwmSetWindowAttribute(handle, DwmwaCloak, ref cloaked, sizeof(int)) == 0 ? new PendingWindow(window, handle) : null;
+        OpeningWindow opening = new(source, window.GetType().Name);
+        source.AddHook(opening.OnMessage);
+        return opening;
     }
 
-    private sealed class PendingWindow
+    private sealed class OpeningWindow(HwndSource source, string name)
     {
-        private readonly string _name;
-
-        private readonly IntPtr _handle;
-
         private readonly long _started = Stopwatch.GetTimestamp();
 
-        private readonly Timer _deadline;
+        private bool _drawing;
 
-        private int _revealed;
+        private bool _drawnHidden;
 
-        internal PendingWindow(Window window, IntPtr handle)
+        internal IntPtr OnMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
         {
-            _name = window.GetType().Name;
-            _handle = handle;
-            _deadline = new Timer(OnDeadline, null, LongestHide, Timeout.InfiniteTimeSpan);
+            const string LOG_IDENT = "WindowReveal::OnMessage";
+            if (_drawing)
+                return IntPtr.Zero;
+            if (IsWindowVisible(hwnd))
+            {
+                source.RemoveHook(OnMessage);
+                if (_drawnHidden)
+                {
+                    Draw(hwnd);
+                    App.Logger.WriteLine(LOG_IDENT, $"Opened {name} already drawn after {Stopwatch.GetElapsedTime(_started).TotalMilliseconds:F0} ms");
+                }
+            }
+            else if (!_drawnHidden && IsBeingShown(message, wParam, lParam))
+            {
+                _drawnHidden = true;
+                Draw(hwnd);
+            }
+            return IntPtr.Zero;
         }
 
-        internal void RevealAfterFrame()
+        private static bool IsBeingShown(int message, IntPtr wParam, IntPtr lParam) =>
+            message == WmShowWindow
+                ? wParam != IntPtr.Zero
+                : message == WmWindowPosChanging && (Marshal.ReadInt32(lParam, WindowPosFlagsOffset) & SwpShowWindow) != 0;
+
+        private void Draw(IntPtr hwnd)
         {
-            const string LOG_IDENT = "WindowReveal::RevealAfterFrame";
-            if (Volatile.Read(ref _revealed) != 0)
-                return;
+            _drawing = true;
             try
             {
-                CompleteRender!.Invoke(FindRenderContext!.Invoke(null, [Dispatcher.CurrentDispatcher]), null);
+                SendMessage(hwnd, WmShowWindow, 1, IntPtr.Zero);
+                if (source.CompositionTarget is not { } target)
+                    return;
+                object? context = Call(FindRenderContext!, null, source.Dispatcher);
+                Call(RenderNow!, context, target);
+                Call(CompleteRender!, context);
             }
-            catch (Exception ex)
+            finally
             {
-                App.Logger.WriteLine(LOG_IDENT, "Could not wait for the first frame of " + _name + ": " + ex.GetBaseException().Message);
+                _drawing = false;
             }
-            new Thread(RevealAfterComposition) { IsBackground = true, Name = "Window reveal" }.Start();
         }
 
-        private void RevealAfterComposition()
-        {
-            _ = DwmFlush();
-            Reveal("its first frame");
-        }
-
-        private void OnDeadline(object? state) => Reveal("the time limit");
-
-        private void Reveal(string reason)
-        {
-            const string LOG_IDENT = "WindowReveal::Reveal";
-            if (Interlocked.Exchange(ref _revealed, 1) != 0)
-                return;
-            int cloaked = 0;
-            _ = DwmSetWindowAttribute(_handle, DwmwaCloak, ref cloaked, sizeof(int));
-            _deadline.Dispose();
-            App.Logger.WriteLine(LOG_IDENT, $"Showed {_name} after {Stopwatch.GetElapsedTime(_started).TotalMilliseconds:F0} ms on {reason}");
-        }
+        private static object? Call(MethodInfo method, object? instance, params object[] arguments) =>
+            method.Invoke(instance, BindingFlags.DoNotWrapExceptions, null, arguments, null);
     }
 }
