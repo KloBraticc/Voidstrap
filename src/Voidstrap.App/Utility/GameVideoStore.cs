@@ -78,7 +78,7 @@ internal static class GameVideoStore
                         return await ConvertAsync(staged, mp4, workspace, false, token).ConfigureAwait(false) ? mp4 : null;
                     case VideoFormat.Playlist:
                         string playlist = await SaveSegmentsAsync(location, staged, workspace, token).ConfigureAwait(false);
-                        string playable = Platform.UsesLinuxHost ? path : mp4;
+                        string playable = convert ? mp4 : path;
                         return await ConvertAsync(playlist, playable, workspace, true, token).ConfigureAwait(false) ? playable : null;
                     default:
                         return null;
