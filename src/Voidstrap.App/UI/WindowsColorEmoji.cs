@@ -14,6 +14,9 @@ internal static partial class WindowsColorEmoji
     private const string LOG_IDENT = "WindowsColorEmoji";
     private const string FontFileName = "seguiemj.ttf";
     private const double OutlineEmSize = 100.0;
+    private const int BaseGlyphRecordSize = 6;
+    private const int LayerRecordSize = 4;
+    private const int ColorRecordSize = 4;
     private const ushort ForegroundPaletteIndex = 0xFFFF;
     private const int VariationSelectorText = 0xFE0E;
     private const int VariationSelectorEmoji = 0xFE0F;
@@ -39,14 +42,15 @@ internal static partial class WindowsColorEmoji
     private static readonly ConditionalWeakTable<TextBlock, object> Hooked = new();
     private static readonly object Gate = new();
     private static readonly Dictionary<ushort, Layer[]?> LayerCache = new();
+    private static readonly Dictionary<ushort, Brush> PaletteBrushes = new();
     private static readonly ConditionalWeakTable<ushort[], Layer[]?> SequenceCache = new();
 
     private static bool _installed;
     private static bool _loadAttempted;
     private static GlyphTypeface? _typeface;
     private static Dictionary<ushort, (int First, int Count)>? _baseGlyphs;
-    private static (ushort Glyph, ushort Palette)[]? _layers;
-    private static Brush?[]? _palette;
+    private static byte[]? _layers;
+    private static byte[]? _palette;
 
     private readonly record struct Layer(Geometry Geometry, Brush? Fill);
 
@@ -160,7 +164,7 @@ internal static partial class WindowsColorEmoji
             return;
         string text = ContentText(block);
         tracker.Snapshot = text;
-        if (!MayContainEmoji(text) || !EnsureFont() || !HasEmoji(block, text))
+        if (!MayContainEmoji(text) || !EnsureFont() || !Scan(text).Any())
         {
             Clear(block, tracker);
             return;
@@ -181,6 +185,7 @@ internal static partial class WindowsColorEmoji
     private static List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> Hide(TextBlock block, Tracker tracker)
     {
         Restore(block, tracker);
+        block.InvalidateMeasure();
         List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> found = FindEmoji(block);
         List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> hidden = new(found.Count);
         Dictionary<Run, TextEffectCollection> effects = new();
@@ -264,9 +269,25 @@ internal static partial class WindowsColorEmoji
 
     private static string ContentText(TextBlock block)
     {
-        if (block.Text.Length > 0 || !LogicalTreeHelper.GetChildren(block).GetEnumerator().MoveNext())
-            return block.Text;
-        return new TextRange(block.ContentStart, block.ContentEnd).Text;
+        string text = block.Text;
+        if (text.Length > 0 || !LogicalTreeHelper.GetChildren(block).OfType<TextElement>().Any())
+            return text;
+        StringBuilder builder = new();
+        AppendText(builder, block.Inlines);
+        return builder.ToString();
+    }
+
+    private static void AppendText(StringBuilder builder, InlineCollection inlines)
+    {
+        foreach (Inline inline in inlines)
+        {
+            if (inline is Run run)
+                builder.Append(run.Text);
+            else if (inline is Span span)
+                AppendText(builder, span.Inlines);
+            else
+                builder.Append('\n');
+        }
     }
 
     private static bool MayContainEmoji(string? text)
@@ -279,16 +300,6 @@ internal static partial class WindowsColorEmoji
                 return true;
         }
         return false;
-    }
-
-    private static bool HasEmoji(TextBlock block, string text)
-    {
-        foreach (object child in LogicalTreeHelper.GetChildren(block))
-        {
-            if (child is TextElement)
-                return FindEmoji(block).Count > 0;
-        }
-        return Scan(text).Any();
     }
 
     private static List<(TextPointer Start, TextPointer End, ushort[] Glyphs)> FindEmoji(TextBlock block)
@@ -414,12 +425,16 @@ internal static partial class WindowsColorEmoji
                 if (!File.Exists(path))
                     return false;
                 using FileStream stream = File.OpenRead(path);
-                byte[]? colr = ReadTable(stream, "COLR");
-                byte[]? cpal = ReadTable(stream, "CPAL");
-                if (colr == null || cpal == null || !ParseColr(colr) || !ParseCpal(cpal))
+                Dictionary<string, (long Offset, int Length)> tables = ReadTableDirectory(stream);
+                if (
+                    !tables.TryGetValue("COLR", out (long Offset, int Length) colr)
+                    || !tables.TryGetValue("CPAL", out (long Offset, int Length) cpal)
+                    || !LoadLayers(stream, colr.Offset, colr.Length)
+                    || !LoadPalette(stream, cpal.Offset, cpal.Length)
+                )
                     return false;
-                if (ReadTable(stream, "GSUB") is { } gsub)
-                    ParseGsub(gsub);
+                if (tables.TryGetValue("GSUB", out (long Offset, int Length) gsub))
+                    ParseGsub(ReadBytes(stream, gsub.Offset, gsub.Length));
                 _typeface = new GlyphTypeface(new Uri(path));
                 return true;
             }
@@ -434,76 +449,75 @@ internal static partial class WindowsColorEmoji
         }
     }
 
-    private static byte[]? ReadTable(FileStream stream, string tag)
+    private static Dictionary<string, (long Offset, int Length)> ReadTableDirectory(FileStream stream)
     {
-        byte[] header = new byte[12];
-        stream.Position = 0;
-        stream.ReadExactly(header);
-        int count = BinaryPrimitives.ReadUInt16BigEndian(header.AsSpan(4));
-        byte[] directory = new byte[count * 16];
-        stream.ReadExactly(directory);
+        int count = U16(ReadBytes(stream, 0, 12), 4);
+        byte[] directory = ReadBytes(stream, 12, count * 16);
+        Dictionary<string, (long, int)> tables = new(count);
         for (int i = 0; i < count; i++)
         {
             ReadOnlySpan<byte> record = directory.AsSpan(i * 16, 16);
-            if (Encoding.ASCII.GetString(record[..4]) != tag)
-                continue;
-            uint offset = BinaryPrimitives.ReadUInt32BigEndian(record[8..]);
-            uint length = BinaryPrimitives.ReadUInt32BigEndian(record[12..]);
-            byte[] table = new byte[length];
-            stream.Position = offset;
-            stream.ReadExactly(table);
-            return table;
-        }
-        return null;
-    }
-
-    private static bool ParseColr(byte[] table)
-    {
-        ReadOnlySpan<byte> data = table;
-        int baseCount = BinaryPrimitives.ReadUInt16BigEndian(data[2..]);
-        int baseOffset = (int)BinaryPrimitives.ReadUInt32BigEndian(data[4..]);
-        int layerOffset = (int)BinaryPrimitives.ReadUInt32BigEndian(data[8..]);
-        int layerCount = BinaryPrimitives.ReadUInt16BigEndian(data[12..]);
-        if (baseCount == 0 || baseOffset + baseCount * 6 > data.Length || layerOffset + layerCount * 4 > data.Length)
-            return false;
-        Dictionary<ushort, (int, int)> bases = new(baseCount);
-        for (int i = 0; i < baseCount; i++)
-        {
-            ReadOnlySpan<byte> record = data.Slice(baseOffset + i * 6, 6);
-            bases[BinaryPrimitives.ReadUInt16BigEndian(record)] = (
-                BinaryPrimitives.ReadUInt16BigEndian(record[2..]),
-                BinaryPrimitives.ReadUInt16BigEndian(record[4..])
+            tables[Encoding.ASCII.GetString(record[..4])] = (
+                BinaryPrimitives.ReadUInt32BigEndian(record[8..]),
+                (int)BinaryPrimitives.ReadUInt32BigEndian(record[12..])
             );
         }
-        var layers = new (ushort, ushort)[layerCount];
-        for (int i = 0; i < layerCount; i++)
-        {
-            ReadOnlySpan<byte> record = data.Slice(layerOffset + i * 4, 4);
-            layers[i] = (BinaryPrimitives.ReadUInt16BigEndian(record), BinaryPrimitives.ReadUInt16BigEndian(record[2..]));
-        }
+        return tables;
+    }
+
+    private static byte[] ReadBytes(FileStream stream, long offset, int count)
+    {
+        byte[] bytes = new byte[count];
+        stream.Position = offset;
+        stream.ReadExactly(bytes);
+        return bytes;
+    }
+
+    private static bool LoadLayers(FileStream stream, long table, int length)
+    {
+        byte[] header = ReadBytes(stream, table, 14);
+        int baseCount = U16(header, 2);
+        uint baseOffset = BinaryPrimitives.ReadUInt32BigEndian(header.AsSpan(4));
+        uint layerOffset = BinaryPrimitives.ReadUInt32BigEndian(header.AsSpan(8));
+        int layerCount = U16(header, 12);
+        if (
+            baseCount == 0
+            || baseOffset + baseCount * BaseGlyphRecordSize > length
+            || layerOffset + layerCount * LayerRecordSize > length
+        )
+            return false;
+        byte[] records = ReadBytes(stream, table + baseOffset, baseCount * BaseGlyphRecordSize);
+        Dictionary<ushort, (int, int)> bases = new(baseCount);
+        for (int i = 0; i < records.Length; i += BaseGlyphRecordSize)
+            bases[U16(records, i)] = (U16(records, i + 2), U16(records, i + 4));
+        _layers = ReadBytes(stream, table + layerOffset, layerCount * LayerRecordSize);
         _baseGlyphs = bases;
-        _layers = layers;
         return true;
     }
 
-    private static bool ParseCpal(byte[] table)
+    private static bool LoadPalette(FileStream stream, long table, int length)
     {
-        ReadOnlySpan<byte> data = table;
-        int entries = BinaryPrimitives.ReadUInt16BigEndian(data[2..]);
-        int colorOffset = (int)BinaryPrimitives.ReadUInt32BigEndian(data[8..]);
-        int firstIndex = BinaryPrimitives.ReadUInt16BigEndian(data[12..]);
-        if (colorOffset + (firstIndex + entries) * 4 > data.Length)
+        byte[] header = ReadBytes(stream, table, 14);
+        int entries = U16(header, 2);
+        uint colorOffset = BinaryPrimitives.ReadUInt32BigEndian(header.AsSpan(8));
+        int firstIndex = U16(header, 12);
+        if (colorOffset + (firstIndex + entries) * ColorRecordSize > length)
             return false;
-        var palette = new Brush?[entries];
-        for (int i = 0; i < entries; i++)
-        {
-            ReadOnlySpan<byte> color = data.Slice(colorOffset + (firstIndex + i) * 4, 4);
-            SolidColorBrush brush = new SolidColorBrush(Color.FromArgb(color[3], color[2], color[1], color[0]));
-            brush.Freeze();
-            palette[i] = brush;
-        }
-        _palette = palette;
+        _palette = ReadBytes(stream, table + colorOffset + firstIndex * ColorRecordSize, entries * ColorRecordSize);
         return true;
+    }
+
+    private static Brush? PaletteBrush(byte[] palette, ushort index)
+    {
+        int offset = index * ColorRecordSize;
+        if (index == ForegroundPaletteIndex || offset >= palette.Length)
+            return null;
+        if (PaletteBrushes.TryGetValue(index, out Brush? cached))
+            return cached;
+        SolidColorBrush brush = new(Color.FromArgb(palette[offset + 3], palette[offset + 2], palette[offset + 1], palette[offset]));
+        brush.Freeze();
+        PaletteBrushes[index] = brush;
+        return brush;
     }
 
     private static Layer[]? GetLayers(ushort glyph)
@@ -520,11 +534,10 @@ internal static partial class WindowsColorEmoji
                     built = new Layer[range.Count];
                     for (int i = 0; i < range.Count; i++)
                     {
-                        (ushort layerGlyph, ushort paletteIndex) = _layers[range.First + i];
-                        Geometry geometry = _typeface.GetGlyphOutline(layerGlyph, OutlineEmSize, OutlineEmSize);
+                        int record = (range.First + i) * LayerRecordSize;
+                        Geometry geometry = _typeface.GetGlyphOutline(U16(_layers, record), OutlineEmSize, OutlineEmSize);
                         geometry.Freeze();
-                        Brush? fill = paletteIndex == ForegroundPaletteIndex || paletteIndex >= _palette.Length ? null : _palette[paletteIndex];
-                        built[i] = new Layer(geometry, fill);
+                        built[i] = new Layer(geometry, PaletteBrush(_palette, U16(_layers, record + 2)));
                     }
                 }
             }
