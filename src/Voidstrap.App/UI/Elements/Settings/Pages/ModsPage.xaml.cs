@@ -207,9 +207,8 @@ public partial class ModsPage : UiPage
         Voidstrap.Integrations.VoidstrapPresence.Set(
             new Voidstrap.Integrations.VoidstrapPresenceContext(
                 nameof(ModsPage),
-                tab.Length > 0
-                    ? Voidstrap.Utility.RpcText.Mark("Mods") + ": " + Voidstrap.Utility.RpcText.Mark(tab)
-                    : Voidstrap.Utility.RpcText.Mark("Mods")
+                Voidstrap.Utility.RpcText.Mark("Mods"),
+                Voidstrap.Utility.RpcText.Mark(tab)
             )
         );
     }

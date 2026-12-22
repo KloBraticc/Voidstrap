@@ -193,19 +193,15 @@ public partial class ExtensionPage : UiPage
         DetailTabs.SelectedIndex = 0;
         OpenDetail();
         Voidstrap.UI.BreadcrumbHeader.Set(this, asset.Name);
-        Voidstrap.Integrations.VoidstrapPresence.Set(
-            new Voidstrap.Integrations.VoidstrapPresenceContext(
-                nameof(ExtensionPage),
-                Voidstrap.Utility.RpcText.Mark("Viewing") + " " + asset.Name,
-                Voidstrap.Integrations.VoidstrapPresence.WebIcon(
-                    asset.Icon,
-                    asset.Id == "swifttunnel" ? "https://github.com/Swift-tunnel.png" : Voidstrap.Utility.Branding.RpcLogoUrl
-                ),
-                asset.Name
-                    + (string.IsNullOrWhiteSpace(asset.Author) ? "" : " " + Voidstrap.Utility.RpcText.Mark("by") + " " + asset.Author),
-                Voidstrap.Utility.RpcText.Mark("View extension"),
-                asset.Source
-            )
+        Voidstrap.Integrations.VoidstrapPresence.SetItem(
+            nameof(ExtensionPage),
+            asset.Name,
+            Voidstrap.Integrations.VoidstrapPresence.By(asset.Author),
+            asset.Id == "swifttunnel" && !Voidstrap.Integrations.VoidstrapPresence.IsWebUrl(asset.Icon)
+                ? "https://github.com/Swift-tunnel.png"
+                : asset.Icon,
+            "View extension",
+            asset.Source
         );
     }
 

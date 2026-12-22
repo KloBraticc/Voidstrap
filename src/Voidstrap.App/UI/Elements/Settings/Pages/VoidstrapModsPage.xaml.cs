@@ -1283,16 +1283,13 @@ public partial class VoidstrapModsPage : UiPage
 
     private void ShowModPresence(ModLibrary.LibraryMod mod)
     {
-        string image = _libraryIndex is { } index ? ModLibrary.IconImageUrl(index, mod) : "";
-        Voidstrap.Integrations.VoidstrapPresence.Set(
-            new Voidstrap.Integrations.VoidstrapPresenceContext(
-                nameof(VoidstrapModsPage),
-                RpcText.Mark("Viewing") + " " + mod.Name,
-                image.Length > 0 ? image : Branding.RpcLogoUrl,
-                mod.Name + " " + RpcText.Mark("by") + " @" + mod.Login,
-                RpcText.Mark("View mod"),
-                App.ProjectWebsite + "/mods?mod=" + Uri.EscapeDataString(mod.Id)
-            )
+        Voidstrap.Integrations.VoidstrapPresence.SetItem(
+            nameof(VoidstrapModsPage),
+            mod.Name,
+            Voidstrap.Integrations.VoidstrapPresence.By("@" + mod.Login),
+            _libraryIndex is { } index ? ModLibrary.IconImageUrl(index, mod) : "",
+            "View mod",
+            App.ProjectWebsite + "/mods?mod=" + Uri.EscapeDataString(mod.Id)
         );
     }
 

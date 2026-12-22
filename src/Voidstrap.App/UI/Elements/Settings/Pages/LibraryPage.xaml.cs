@@ -379,10 +379,7 @@ public partial class LibraryPage : UiPage
                 ? "Games"
                 : string.Empty;
         VoidstrapPresence.Set(
-            new VoidstrapPresenceContext(
-                nameof(LibraryPage),
-                tab.Length > 0 ? RpcText.Mark("Library") + ": " + RpcText.Mark(tab) : RpcText.Mark("Library")
-            )
+            new VoidstrapPresenceContext(nameof(LibraryPage), RpcText.Mark("Library"), RpcText.Mark(tab))
         );
     }
 

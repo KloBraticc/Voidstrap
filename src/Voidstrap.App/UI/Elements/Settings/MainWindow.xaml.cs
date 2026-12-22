@@ -825,7 +825,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     private void VisibilityTimer_Tick(object? sender, EventArgs e)
     {
         CheckLinuxGradientPointer();
-        UpdateDiscordPresence();
+        VoidstrapDiscordStatus.Refresh();
         if (++_notificationReloadTicks >= 12)
         {
             _notificationReloadTicks = 0;
@@ -5834,48 +5834,21 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             App.Logger.WriteException("MainWindow::ApplyGradientOpacityLive", ex);
         }
     }
-    internal (string Details, VoidstrapPresenceContext? Context) GetDiscordStatus()
+
+    internal VoidstrapPresenceContext GetDiscordStatus()
     {
-        var (text, text2) = GetCurrentPageInfo();
-        string details;
-        VoidstrapPresenceContext? context = VoidstrapPresence.Current;
-        if (context != null && !string.Equals(context.Owner, text, StringComparison.Ordinal))
-        {
-            context = null;
-        }
-        if (context != null)
-        {
-            details = context.Details;
-        }
-        else if (RootFrame?.Content is Pages.ModCustomPage && !string.IsNullOrWhiteSpace(text2))
-        {
-            details = text2;
-        }
-        else if (!string.IsNullOrEmpty(text) && _voidRpcPageTitles.TryGetValue(text, out string? pageTitle))
-        {
-            details = Voidstrap.Utility.RpcText.Mark(pageTitle);
-            string tabPath = GetSelectedTabPath();
-            if (tabPath.Length > 0)
-            {
-                details = details + " · " + Voidstrap.Utility.RpcText.Mark(tabPath);
-            }
-        }
-        else if (!string.IsNullOrWhiteSpace(text2))
-        {
-            string tabPath = GetSelectedTabPath();
-            details =
-                tabPath.Length > 0
-                    ? Voidstrap.Utility.RpcText.Mark(text2) + " · " + Voidstrap.Utility.RpcText.Mark(tabPath)
-                    : Voidstrap.Utility.RpcText.Mark(text2);
-        }
-        else
-        {
-            details = Voidstrap.Utility.RpcText.Mark("Idle");
-        }
-        return (details, context);
+        var (key, display) = GetCurrentPageInfo();
+        if (VoidstrapPresence.Current is { } context && string.Equals(context.Owner, key, StringComparison.Ordinal))
+            return context;
+        if (RootFrame?.Content is Pages.ModCustomPage && !string.IsNullOrWhiteSpace(display))
+            return new VoidstrapPresenceContext(key, display);
+        string title = _voidRpcPageTitles.GetValueOrDefault(key, display);
+        if (string.IsNullOrWhiteSpace(title))
+            return new VoidstrapPresenceContext(key, Voidstrap.Utility.RpcText.Mark("Idle"));
+        return new VoidstrapPresenceContext(key, Voidstrap.Utility.RpcText.Mark(title), Voidstrap.Utility.RpcText.Mark(GetSelectedTabPath()));
     }
 
-    private static void UpdateDiscordPresence() => VoidstrapDiscordStatus.Refresh();
+    private static void UpdateDiscordPresence() => VoidstrapDiscordStatus.Refresh(true);
 
     private async void MainWindow_Loaded(object? sender, RoutedEventArgs e)
     {

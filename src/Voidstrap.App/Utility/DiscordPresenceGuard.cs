@@ -168,7 +168,8 @@ internal static class DiscordPresenceGuard
         {
             LargeImageKey = large.Length > 0 ? large : small,
             LargeImageText = Render(presence.Assets.LargeImageText) ?? "",
-            SmallImageKey = small.Length > 0 ? small : large,
+            LargeImageUrl = Link(presence.Assets.LargeImageUrl),
+            SmallImageKey = small.Length > 0 || presence.Assets.SmallImageKey == null ? small : large,
             SmallImageText = Render(presence.Assets.SmallImageText) ?? ""
         };
         return copy;

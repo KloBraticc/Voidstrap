@@ -17,8 +17,8 @@ namespace Voidstrap.Integrations;
 internal sealed record VoidstrapPresenceContext(
     string Owner,
     string Details,
+    string State = "",
     string ImageUrl = "",
-    string ImageText = "",
     string ButtonLabel = "",
     string ButtonUrl = ""
 );
@@ -59,7 +59,12 @@ internal static class VoidstrapPresence
         }
     }
 
-    public static void SetGame(string owner, string name, string? creator, string? iconUrl, long placeId)
+    public static string By(string? author)
+    {
+        return string.IsNullOrWhiteSpace(author) ? "" : Voidstrap.Utility.RpcText.Mark("by") + " " + author.Trim();
+    }
+
+    public static void SetItem(string owner, string name, string byline, string? imageUrl, string buttonLabel, string? url)
     {
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -69,13 +74,20 @@ internal static class VoidstrapPresence
         Set(
             new VoidstrapPresenceContext(
                 owner,
-                Voidstrap.Utility.RpcText.Mark("Viewing") + " " + name.Trim(),
-                iconUrl ?? "",
-                name.Trim() + (string.IsNullOrWhiteSpace(creator) ? "" : " " + Voidstrap.Utility.RpcText.Mark("by") + " " + creator.Trim()),
-                placeId > 0 ? Voidstrap.Utility.RpcText.Mark("View game") : "",
-                placeId > 0 ? "https://www.roblox.com/games/" + placeId : ""
+                ViewingText(name),
+                byline,
+                imageUrl ?? "",
+                Voidstrap.Utility.RpcText.Mark(buttonLabel),
+                url ?? ""
             )
         );
+    }
+
+    private static string ViewingText(string name) => Voidstrap.Utility.RpcText.Mark("Viewing") + " " + name.Trim();
+
+    private static void SetGame(string owner, string name, string? creator, string? iconUrl, long placeId)
+    {
+        SetItem(owner, name, By(creator), iconUrl, "View game", placeId > 0 ? "https://www.roblox.com/games/" + placeId : "");
     }
 
     public static void SetGame(string owner, string name, string? creator, long universeId, long placeId)
@@ -110,11 +122,7 @@ internal static class VoidstrapPresence
                 if (
                     _context == null
                     || !string.Equals(_context.Owner, owner, StringComparison.Ordinal)
-                    || !string.Equals(
-                        _context.Details,
-                        Voidstrap.Utility.RpcText.Mark("Viewing") + " " + name.Trim(),
-                        StringComparison.Ordinal
-                    )
+                    || !string.Equals(_context.Details, ViewingText(name), StringComparison.Ordinal)
                 )
                     return;
             }
@@ -124,11 +132,6 @@ internal static class VoidstrapPresence
         {
             App.Logger?.WriteLine("VoidstrapPresence::ResolveGameIcon", "The game icon could not be loaded: " + ex.Message);
         }
-    }
-
-    public static string WebIcon(string? icon, string fallback)
-    {
-        return IsWebUrl(icon) ? icon! : fallback;
     }
 
     public static string Clip(string? value, int maxBytes)
