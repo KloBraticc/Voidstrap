@@ -99,6 +99,7 @@ public class LoadingShimmer : Border
         gradient.GradientStops.Add(new GradientStop(edge, 0.25));
         gradient.GradientStops.Add(new GradientStop(peak, 0.5));
         gradient.GradientStops.Add(new GradientStop(edge, 0.75));
+        _sweep.CornerRadius = CornerRadius;
         _sweep.Background = gradient;
         DoubleAnimation sweep = new DoubleAnimation(-1, 1, SweepDuration) { RepeatBehavior = RepeatBehavior.Forever };
         Timeline.SetDesiredFrameRate(sweep, 30);

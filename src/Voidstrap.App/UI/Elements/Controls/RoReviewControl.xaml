@@ -70,39 +70,72 @@
       <Setter Property="TextWrapping" Value="Wrap" />
       <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
     </Style>
+    <Style x:Key="LoadingPart" TargetType="controls:LoadingShimmer">
+      <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <DataTemplate x:Key="LoadingReview">
+      <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+        <StackPanel>
+          <DockPanel>
+            <controls:LoadingShimmer Width="36" Height="36" CornerRadius="18" />
+            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+              <controls:LoadingShimmer Style="{StaticResource LoadingPart}" Width="130" Height="13" HorizontalAlignment="Left" />
+              <controls:LoadingShimmer Style="{StaticResource LoadingPart}" Width="76" Height="10" Margin="0,7,0,0" HorizontalAlignment="Left" />
+            </StackPanel>
+          </DockPanel>
+          <controls:LoadingShimmer Style="{StaticResource LoadingPart}" Height="12" Margin="0,14,0,0" />
+          <controls:LoadingShimmer Style="{StaticResource LoadingPart}" Height="12" Margin="0,8,140,0" />
+        </StackPanel>
+      </Border>
+    </DataTemplate>
   </UserControl.Resources>
   <StackPanel x:Name="Body">
     <Border Style="{StaticResource Card}" Visibility="{Binding ShowSummary, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
-      <StackPanel Style="{StaticResource WhenLoaded}">
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="Auto" />
-          </Grid.ColumnDefinitions>
-          <StackPanel VerticalAlignment="Center">
-            <TextBlock Style="{StaticResource WithVotes}" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}">
-              <Run Text="{Binding Rating.Percent, Mode=OneWay, StringFormat={}{0}%}" />
-              <Run FontSize="14" Text="{resources:Loc Ui_Session_Positive}" />
-            </TextBlock>
-            <TextBlock Style="{StaticResource WithoutVotes}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{resources:Loc Ui_Session_NoRatings}" />
-            <WrapPanel Margin="0,2,0,0">
-              <TextBlock Style="{StaticResource WithVotes}" Margin="0,0,12,0" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
-                <Run Text="{Binding Rating.Total, Mode=OneWay, StringFormat=N0}" />
-                <Run Style="{StaticResource VoteWord}" />
+      <Grid>
+        <StackPanel Visibility="{Binding IsLoading, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+              <controls:LoadingShimmer Style="{StaticResource LoadingPart}" Width="38" Height="18" />
+              <controls:LoadingShimmer Style="{StaticResource LoadingPart}" Width="38" Height="18" Margin="14,0,0,0" />
+            </StackPanel>
+            <StackPanel>
+              <controls:LoadingShimmer Style="{StaticResource LoadingPart}" Width="150" Height="27" Margin="0,5,0,5" HorizontalAlignment="Left" />
+              <controls:LoadingShimmer Style="{StaticResource LoadingPart}" Width="110" Height="13" Margin="0,4,0,2" HorizontalAlignment="Left" />
+            </StackPanel>
+          </DockPanel>
+          <controls:LoadingShimmer Height="6" CornerRadius="3" Margin="0,12,0,0" />
+        </StackPanel>
+        <StackPanel Style="{StaticResource WhenLoaded}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource WithVotes}" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+                <Run Text="{Binding Rating.Percent, Mode=OneWay, StringFormat={}{0}%}" />
+                <Run FontSize="14" Text="{resources:Loc Ui_Session_Positive}" />
               </TextBlock>
-              <TextBlock FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
-                <Run Text="{Binding ReviewCount, Mode=OneWay, StringFormat=N0}" />
-                <Run Style="{StaticResource ReviewWord}" />
-              </TextBlock>
-            </WrapPanel>
-          </StackPanel>
-          <controls:RoReviewVotes Grid.Column="1" Margin="8,0,-10,0" VerticalAlignment="Center" DataContext="{Binding Rating, Mode=OneWay}" />
-        </Grid>
-        <Grid Margin="0,12,0,0" Style="{StaticResource WithVotes}">
-          <ProgressBar Height="6" BorderThickness="0" Background="{DynamicResource ControlStrongFillColorDisabledBrush}" Minimum="0" Maximum="100" Value="{Binding Rating.Percent, Mode=OneWay}" AutomationProperties.Name="{resources:Loc Ui_Session_Positive}" />
-        </Grid>
-        <TextBlock Style="{StaticResource ErrorText}" Text="{Binding Rating.ErrorText, Mode=OneWay}" Visibility="{Binding Rating.ErrorText, Mode=OneWay, Converter={StaticResource TextToVisibility}}" />
-      </StackPanel>
+              <TextBlock Style="{StaticResource WithoutVotes}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{resources:Loc Ui_Session_NoRatings}" />
+              <WrapPanel Margin="0,2,0,0">
+                <TextBlock Style="{StaticResource WithVotes}" Margin="0,0,12,0" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                  <Run Text="{Binding Rating.Total, Mode=OneWay, StringFormat=N0}" />
+                  <Run Style="{StaticResource VoteWord}" />
+                </TextBlock>
+                <TextBlock FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                  <Run Text="{Binding ReviewCount, Mode=OneWay, StringFormat=N0}" />
+                  <Run Style="{StaticResource ReviewWord}" />
+                </TextBlock>
+              </WrapPanel>
+            </StackPanel>
+            <controls:RoReviewVotes Grid.Column="1" Margin="8,0,-10,0" VerticalAlignment="Center" DataContext="{Binding Rating, Mode=OneWay}" />
+          </Grid>
+          <Grid Margin="0,12,0,0" Style="{StaticResource WithVotes}">
+            <ProgressBar Height="6" BorderThickness="0" Background="{DynamicResource ControlStrongFillColorDisabledBrush}" Minimum="0" Maximum="100" Value="{Binding Rating.Percent, Mode=OneWay}" AutomationProperties.Name="{resources:Loc Ui_Session_Positive}" />
+          </Grid>
+          <TextBlock Style="{StaticResource ErrorText}" Text="{Binding Rating.ErrorText, Mode=OneWay}" Visibility="{Binding Rating.ErrorText, Mode=OneWay, Converter={StaticResource TextToVisibility}}" />
+        </StackPanel>
+      </Grid>
     </Border>
     <Border Style="{StaticResource Card}" Margin="0,12,0,0" IsEnabled="{Binding HasGame, Mode=OneWay}">
       <StackPanel>
@@ -150,7 +183,10 @@
       </ItemsControl.ItemTemplate>
     </ItemsControl>
     <ui:Button Style="{StaticResource TextAction}" Margin="0,16,0,0" HorizontalAlignment="Center" Command="{Binding LoadMoreCommand}" Content="{resources:Loc Ui_Mods_LoadMore}" Visibility="{Binding ShowMore, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}" />
-    <ui:ProgressRing Width="32" Height="32" Margin="0,32,0,16" HorizontalAlignment="Center" IsIndeterminate="True" Visibility="{Binding IsLoading, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}" />
+    <StackPanel Visibility="{Binding IsLoading, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <ContentControl Focusable="False" ContentTemplate="{StaticResource LoadingReview}" />
+      <ContentControl Focusable="False" ContentTemplate="{StaticResource LoadingReview}" />
+    </StackPanel>
     <StackPanel Margin="0,32,0,16" Visibility="{Binding IsEmpty, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
       <ui:SymbolIcon Style="{StaticResource StateIcon}" Symbol="Comment24" />
       <TextBlock Style="{StaticResource StateText}" Text="{resources:Loc Ui_Session_NoReviews}" />
