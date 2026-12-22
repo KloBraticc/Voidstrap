@@ -37,6 +37,8 @@ internal static partial class TaskbarJumpList
 
     private static readonly object WindowMapGate = new();
 
+    private static readonly object TasksGate = new();
+
     private static MemoryMappedFile? _windowMap;
 
     private static int _iconRefreshActive;
@@ -72,7 +74,14 @@ internal static partial class TaskbarJumpList
         Application? application = Application.Current;
         if (application == null || application.Dispatcher.HasShutdownStarted)
             return;
-        application.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, () => ApplyTasks(executable));
+        application.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, () => StartApplyingTasks(executable));
+    }
+
+    private static void StartApplyingTasks(string executable)
+    {
+        Thread thread = new(() => ApplyTasks(executable)) { IsBackground = true, Name = "Taskbar tasks" };
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
     }
 
     private static void ApplyTasks(string executable)
@@ -80,7 +89,25 @@ internal static partial class TaskbarJumpList
         SetTasks(executable, null, null);
         if (Interlocked.Exchange(ref _iconRefreshActive, 1) != 0)
             return;
-        _ = Task.Run(() => RefreshLibraryIconAsync(executable));
+        try
+        {
+            if (ResolveLibraryIconAsync().GetAwaiter().GetResult() is not { } game)
+                return;
+            SetTasks(executable, game.iconPath, game.gameName);
+            App.Logger.WriteLine(LogIdent, $"The Library task now shows the icon of universe {game.universeId}");
+        }
+        catch (OperationCanceledException)
+        {
+            App.Logger.WriteLine(LogIdent, "The latest game icon took too long, keeping the Voidstrap icon on the Library task");
+        }
+        catch (Exception ex)
+        {
+            App.Logger.WriteLine(LogIdent, "The latest game icon could not be prepared, keeping the Voidstrap icon on the Library task: " + ex.Message);
+        }
+        finally
+        {
+            Interlocked.Exchange(ref _iconRefreshActive, 0);
+        }
     }
 
     private static string? ResolveExecutable()
@@ -101,14 +128,6 @@ internal static partial class TaskbarJumpList
 
     private static void SetTasks(string executable, string? libraryIcon, string? gameName)
     {
-        Application? application = Application.Current;
-        if (application == null || application.Dispatcher.HasShutdownStarted)
-            return;
-        if (!application.Dispatcher.CheckAccess())
-        {
-            application.Dispatcher.BeginInvoke(() => SetTasks(executable, libraryIcon, gameName));
-            return;
-        }
         try
         {
             bool useGameIcon = libraryIcon != null && File.Exists(libraryIcon);
@@ -132,8 +151,8 @@ internal static partial class TaskbarJumpList
                 IconResourcePath = appIcon,
                 IconResourceIndex = 0
             });
-            JumpList.SetJumpList(application, list);
-            list.Apply();
+            lock (TasksGate)
+                list.Apply();
         }
         catch (Exception ex)
         {
@@ -141,50 +160,34 @@ internal static partial class TaskbarJumpList
         }
     }
 
-    private static async Task RefreshLibraryIconAsync(string executable)
+    private static async Task<(long universeId, string iconPath, string? gameName)?> ResolveLibraryIconAsync()
     {
-        try
+        if (!Paths.Initialized || string.IsNullOrEmpty(Paths.Cache))
+            return null;
+        using CancellationTokenSource timeout = new CancellationTokenSource(IconRefreshTimeout);
+        (long universeId, long placeId)? latest = await ReadLatestGameAsync(timeout.Token).ConfigureAwait(false);
+        if (latest is not { } game || game.universeId <= 0)
         {
-            if (!Paths.Initialized || string.IsNullOrEmpty(Paths.Cache))
-                return;
-            using CancellationTokenSource timeout = new CancellationTokenSource(IconRefreshTimeout);
-            (long universeId, long placeId)? latest = await ReadLatestGameAsync(timeout.Token).ConfigureAwait(false);
-            if (latest is not { } game || game.universeId <= 0)
+            CleanIconCache(null);
+            return null;
+        }
+        string directory = Path.Combine(Paths.Cache, "TaskbarIcons");
+        string iconPath = Path.Combine(directory, game.universeId + ".ico");
+        string? gameName = await ResolveGameNameAsync(game.universeId, timeout.Token).ConfigureAwait(false);
+        if (!IsUsableIcon(iconPath))
+        {
+            string? url = await ResolveIconUrlAsync(game.universeId, timeout.Token).ConfigureAwait(false);
+            if (string.IsNullOrWhiteSpace(url))
             {
-                CleanIconCache(null);
-                return;
+                App.Logger.WriteLine(LogIdent, $"No icon for universe {game.universeId}, keeping the Voidstrap icon on the Library task");
+                return null;
             }
-            string directory = Path.Combine(Paths.Cache, "TaskbarIcons");
-            string iconPath = Path.Combine(directory, game.universeId + ".ico");
-            string? gameName = await ResolveGameNameAsync(game.universeId, timeout.Token).ConfigureAwait(false);
-            if (!IsUsableIcon(iconPath))
-            {
-                string? url = await ResolveIconUrlAsync(game.universeId, timeout.Token).ConfigureAwait(false);
-                if (string.IsNullOrWhiteSpace(url))
-                {
-                    App.Logger.WriteLine(LogIdent, $"No icon for universe {game.universeId}, keeping the Voidstrap icon on the Library task");
-                    return;
-                }
-                byte[] image = await DownloadAsync(url, timeout.Token).ConfigureAwait(false);
-                if (image.Length == 0 || !WriteIcon(image, iconPath))
-                    return;
-            }
-            CleanIconCache(iconPath);
-            SetTasks(executable, iconPath, gameName);
-            App.Logger.WriteLine(LogIdent, $"The Library task now shows the icon of universe {game.universeId}");
+            byte[] image = await DownloadAsync(url, timeout.Token).ConfigureAwait(false);
+            if (image.Length == 0 || !WriteIcon(image, iconPath))
+                return null;
         }
-        catch (OperationCanceledException)
-        {
-            App.Logger.WriteLine(LogIdent, "The latest game icon took too long, keeping the Voidstrap icon on the Library task");
-        }
-        catch (Exception ex)
-        {
-            App.Logger.WriteLine(LogIdent, "The latest game icon could not be prepared, keeping the Voidstrap icon on the Library task: " + ex.Message);
-        }
-        finally
-        {
-            Interlocked.Exchange(ref _iconRefreshActive, 0);
-        }
+        CleanIconCache(iconPath);
+        return (game.universeId, iconPath, gameName);
     }
 
     internal static async Task<(long universeId, long placeId)?> ReadLatestGameAsync(CancellationToken token)
