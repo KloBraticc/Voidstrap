@@ -14,8 +14,6 @@ public static class RobloxGameFriends
 
     private const int BadgesPerRequest = 100;
 
-    private const int OwnBadgeReserve = 2;
-
     private const int MinWaitMs = 500;
 
     private const int MaxActivity = 40;
@@ -226,7 +224,7 @@ public static class RobloxGameFriends
     private static async Task CheckFriendsAsync(Scan scan, List<long> friendIds, CancellationToken token)
     {
         int target = Math.Min(ProbedBadges, scan.Badges.Count);
-        int badgesRead = Math.Min(scan.Badges.Count, (RobloxBadges.AwardedBudget.Limit - OwnBadgeReserve) * BadgesPerRequest);
+        int badgesRead = Math.Min(scan.Badges.Count, (RobloxBadges.AwardedBudget.Limit - RobloxBadges.OwnAwardedReserve) * BadgesPerRequest);
         IReadOnlyList<RobloxBadges.Badge> detailBadges = scan.Badges.Take(badgesRead).ToList();
         int cost = (badgesRead + BadgesPerRequest - 1) / BadgesPerRequest;
         while (true)
@@ -253,7 +251,7 @@ public static class RobloxGameFriends
             if (probes.Count > 0)
                 wait = BadgeProbe.Routes.Min(static route => route.Budget.WaitMs(1));
             if (details.Count > 0)
-                wait = Math.Min(wait, RobloxBadges.AwardedBudget.WaitMs(cost + OwnBadgeReserve));
+                wait = Math.Min(wait, RobloxBadges.AwardedBudget.WaitMs(cost + RobloxBadges.OwnAwardedReserve));
             await Task.Delay(Math.Max(wait, MinWaitMs), token).ConfigureAwait(false);
         }
     }
@@ -354,7 +352,7 @@ public static class RobloxGameFriends
             return 0;
         await RobloxBadges.WaitForOwnProgressAsync(token).ConfigureAwait(false);
         RateBudget budget = RobloxBadges.AwardedBudget;
-        int count = budget.Take(pending.Count * cost, OwnBadgeReserve, cost) / cost;
+        int count = budget.Take(pending.Count * cost, RobloxBadges.OwnAwardedReserve, cost) / cost;
         if (count == 0)
             return 0;
         RobloxBadges.BeginFriendScan();
@@ -380,7 +378,7 @@ public static class RobloxGameFriends
         try
         {
             IReadOnlyDictionary<long, DateTime>? awarded = await RobloxBadges
-                .GetAwardedForUserAsync(id, scan.UniverseId, badges, false, token)
+                .GetAwardedForUserAsync(id, scan.UniverseId, badges, true, token)
                 .ConfigureAwait(false);
             GameFriendRecord friend = scan.Friends.GetValueOrDefault(id) ?? new GameFriendRecord();
             scan.Friends[id] = friend with { DetailedAt = DateTime.UtcNow, Awarded = awarded is { Count: > 0 } ? awarded : friend.Awarded };

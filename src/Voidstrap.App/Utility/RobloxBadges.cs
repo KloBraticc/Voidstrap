@@ -74,6 +74,12 @@ public static class RobloxBadges
 
     private static readonly RateBucket BadgeListBucket = new();
 
+    internal const int OwnAwardedReserve = 2;
+
+    private const int MaxAwardedAttempts = 3;
+
+    private const int MinBudgetWaitMs = 250;
+
     internal static readonly RateBudget AwardedBudget = new(10);
 
     private static readonly RateBucket AwardedBucket = new() { Budget = AwardedBudget };
@@ -184,6 +190,8 @@ public static class RobloxBadges
         awarded = null;
         return false;
     }
+
+    public static bool OwnProgressMustWait(int badgeCount) => AwardedBudget.WaitMs(Math.Min(AwardedBudget.Limit, (badgeCount + 99) / 100)) > 0;
 
     public static bool TryGetCachedIcon(long badgeId, out string? url) => IconCache.TryGetValue(badgeId, out url);
 
@@ -343,7 +351,7 @@ public static class RobloxBadges
                 return new Progress(badges, new Dictionary<long, DateTime>(), false);
             try
             {
-                IReadOnlyDictionary<long, DateTime> awarded = await GetAwardedAsync(userId, universeId, badges, token, foreground: foreground)
+                IReadOnlyDictionary<long, DateTime> awarded = await GetAwardedAsync(userId, universeId, badges, token, false, foreground)
                     .ConfigureAwait(false);
                 return new Progress(badges, awarded, true);
             }
@@ -412,7 +420,7 @@ public static class RobloxBadges
         long userId,
         long universeId,
         IReadOnlyList<Badge> badges,
-        bool complete,
+        bool prepaid,
         CancellationToken token,
         bool foreground = false,
         bool refresh = false
@@ -424,7 +432,7 @@ public static class RobloxBadges
             return cached.Awarded;
         try
         {
-            return await GetAwardedAsync(userId, universeId, badges, token, remember: complete, foreground: foreground).ConfigureAwait(false);
+            return await GetAwardedAsync(userId, universeId, badges, token, prepaid, foreground).ConfigureAwait(false);
         }
         catch (AwardedRefusedException)
         {
@@ -540,8 +548,8 @@ public static class RobloxBadges
         long universeId,
         IReadOnlyList<Badge> badges,
         CancellationToken token,
-        bool remember = true,
-        bool foreground = false
+        bool prepaid,
+        bool foreground
     )
     {
         Dictionary<long, DateTime> awarded = new();
@@ -549,23 +557,20 @@ public static class RobloxBadges
         foreach (Badge[] chunk in badges.Chunk(100))
         {
             if (!firstChunk)
-            {
-                int delayMs = foreground && Volatile.Read(ref AwardedBucket.ThrottleLevel) == 0 ? 150 : 350;
-                await Task.Delay(delayMs, token).ConfigureAwait(false);
-            }
+                await Task.Delay(foreground ? 150 : 350, token).ConfigureAwait(false);
             firstChunk = false;
             string url =
                 $"https://badges.roblox.com/v1/users/{userId}/badges/awarded-dates?badgeIds="
                 + string.Join(',', chunk.Select(badge => badge.Id));
-            string payload;
-            try
-            {
-                payload = await GetWithRetryAsync(url, token, signedIn: true, foreground: foreground, bucket: AwardedBucket).ConfigureAwait(false);
-            }
-            catch (RateLimitedException) when (awarded.Count > 0)
-            {
-                break;
-            }
+            string payload = await GetWithRetryAsync(
+                    url,
+                    token,
+                    signedIn: true,
+                    foreground: foreground,
+                    bucket: AwardedBucket,
+                    prepaid: prepaid
+                )
+                .ConfigureAwait(false);
             using JsonDocument document = JsonDocument.Parse(payload);
             if (!document.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array)
                 continue;
@@ -582,7 +587,7 @@ public static class RobloxBadges
                 awarded[id] = when;
             }
         }
-        if (remember)
+        if (!prepaid)
             AwardedCache[(userId, universeId)] = (DateTime.UtcNow, awarded);
         return awarded;
     }
@@ -592,12 +597,15 @@ public static class RobloxBadges
         CancellationToken token,
         bool signedIn = false,
         bool foreground = false,
-        RateBucket? bucket = null
+        RateBucket? bucket = null,
+        bool prepaid = false
     )
     {
         int rateLimited = 0;
         for (int attempt = 0; ; attempt++)
         {
+            if (bucket?.Budget is { } budget && !prepaid)
+                await SpendAsync(budget, foreground ? 0 : OwnAwardedReserve, token).ConfigureAwait(false);
             await WaitForRequestSlotAsync(token, foreground, bucket).ConfigureAwait(false);
             TimeSpan retryDelay;
             bool receivedResponse = false;
@@ -616,6 +624,13 @@ public static class RobloxBadges
                     throw new AwardedRefusedException();
                 if (status == 429)
                 {
+                    if (bucket?.Budget != null)
+                    {
+                        if (prepaid || ++rateLimited >= MaxAwardedAttempts)
+                            throw new RateLimitedException();
+                        LogSlowDown(bucket.Budget.WaitMs(1));
+                        continue;
+                    }
                     if (bucket != null)
                     {
                         long cooldownMs = RecordCooldown(bucket, response, foreground);
@@ -651,6 +666,19 @@ public static class RobloxBadges
         }
     }
 
+    private static async Task SpendAsync(RateBudget budget, int reserve, CancellationToken token)
+    {
+        while (budget.Take(1, reserve) == 0)
+            await Task.Delay(Math.Max(budget.WaitMs(1 + reserve), MinBudgetWaitMs), token).ConfigureAwait(false);
+    }
+
+    private static void LogSlowDown(long waitMs)
+    {
+        const string LOG_IDENT = "RobloxBadges::LogSlowDown";
+
+        App.Logger.WriteLine(LOG_IDENT, "Roblox asked to slow down, waiting " + (waitMs + 999) / 1000 + " seconds before asking again");
+    }
+
     private static async Task WaitForRequestSlotAsync(CancellationToken token, bool foreground, RateBucket? bucket)
     {
         while (true)
@@ -682,7 +710,6 @@ public static class RobloxBadges
 
     private static long RecordCooldown(RateBucket bucket, HttpResponseMessage response, bool escalate)
     {
-        const string LOG_IDENT = "RobloxBadges::RecordCooldown";
         lock (bucket.Lock)
         {
             long now = Environment.TickCount64;
@@ -701,7 +728,7 @@ public static class RobloxBadges
             long waitMs = (long)wait.TotalMilliseconds;
             Interlocked.Exchange(ref bucket.CooldownUntilTicks, now + waitMs);
             Volatile.Write(ref bucket.LastRateLimitTicks, now);
-            App.Logger.WriteLine(LOG_IDENT, "Roblox asked to slow down, waiting " + (int)wait.TotalSeconds + " seconds before asking again");
+            LogSlowDown(waitMs);
             return waitMs;
         }
     }

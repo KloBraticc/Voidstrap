@@ -3153,13 +3153,15 @@ public class LibraryViewModel : INotifyPropertyChanged
                 Task<IReadOnlyDictionary<long, string>?> iconsTask = LoadBadgeIconsSafeAsync(badges, token);
                 if (userId > 0 && !hasFreshAwarded)
                 {
+                    if (RobloxBadges.OwnProgressMustWait(badges.Count))
+                        BadgeStatus = Strings.Library_Friends_SlowLoading;
                     try
                     {
                         IReadOnlyDictionary<long, DateTime>? awarded = await RobloxBadges.GetAwardedForUserAsync(
                             userId,
                             universeId,
                             badges,
-                            complete: true,
+                            prepaid: false,
                             token,
                             foreground: true,
                             refresh: refreshAwarded
@@ -3199,11 +3201,13 @@ public class LibraryViewModel : INotifyPropertyChanged
                     {
                         App.Logger.WriteLine(LOG_IDENT, "Earned badge progress rate limited for universe " + universeId + ": " + ex.Message);
                         if (IsCurrentBadgeLoad(universeId, version))
-                            BadgeStatus = ex.Message;
+                            BadgeStatus = Strings.Library_Badges_Failed;
                     }
                     catch (Exception ex)
                     {
                         App.Logger.WriteLine(LOG_IDENT, "Earned badge progress could not be loaded for universe " + universeId + ": " + ex.Message);
+                        if (IsCurrentBadgeLoad(universeId, version))
+                            BadgeStatus = Strings.Library_Badges_Failed;
                     }
                 }
 
@@ -3232,7 +3236,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         {
             App.Logger.WriteLine(LOG_IDENT, "Badges rate limited for universe " + universeId + ": " + ex.Message);
             if (IsCurrentBadgeLoad(universeId, version) && Badges.Count == 0)
-                BadgeStatus = ex.Message;
+                BadgeStatus = Strings.Library_Badges_Failed;
         }
         catch (Exception ex)
         {
