@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media;
@@ -10,7 +7,7 @@ namespace Voidstrap.UI.Converters;
 
 public sealed class HasFilledSymbolConverter : IValueConverter
 {
-    private static readonly Lazy<IDictionary<int, ushort>?> FilledGlyphs = new(LoadFilledGlyphs);
+    private static readonly Lazy<GlyphTypeface?> FilledFont = new(LoadFilledFont);
 
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
@@ -22,8 +19,7 @@ public sealed class HasFilledSymbolConverter : IValueConverter
         {
             return false;
         }
-        IDictionary<int, ushort>? glyphs = FilledGlyphs.Value;
-        return glyphs != null && glyphs.ContainsKey((int)filled);
+        return FilledFont.Value?.CharacterToGlyphMap.ContainsKey((int)filled) == true;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
@@ -31,7 +27,7 @@ public sealed class HasFilledSymbolConverter : IValueConverter
         return Binding.DoNothing;
     }
 
-    private static IDictionary<int, ushort>? LoadFilledGlyphs()
+    private static GlyphTypeface? LoadFilledFont()
     {
         try
         {
@@ -43,7 +39,7 @@ public sealed class HasFilledSymbolConverter : IValueConverter
             {
                 if (typeface.TryGetGlyphTypeface(out GlyphTypeface glyphs))
                 {
-                    return new Dictionary<int, ushort>(glyphs.CharacterToGlyphMap);
+                    return glyphs;
                 }
             }
         }
