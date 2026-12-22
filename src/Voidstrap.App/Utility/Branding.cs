@@ -224,7 +224,8 @@ internal static class Branding
         {
             return value is ImageSource source
                 && source.CheckAccess()
-                && source.ToString().EndsWith("/Voidstrap.png", StringComparison.OrdinalIgnoreCase);
+                && source.ToString() is string name
+                && (name.EndsWith("/Voidstrap.png", StringComparison.OrdinalIgnoreCase) || name.EndsWith("/Voidstrap.ico", StringComparison.OrdinalIgnoreCase));
         }
         catch (InvalidOperationException)
         {
