@@ -235,7 +235,7 @@ internal static class VoidstrapDiscordStatus
             return;
         _failureLogged = true;
         _clearedLogged = false;
-        App.Logger.WriteLine(LogIdent, "Discord connection failed, retrying in " + (int)DiscordIpc.RetryDelay.TotalSeconds + " seconds");
+        App.Logger.WriteLine(LogIdent, "The Discord connection closed, connecting again as soon as Discord is open");
     }
 
     private static void Release()

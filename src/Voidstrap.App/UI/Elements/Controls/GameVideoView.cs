@@ -68,7 +68,7 @@ public sealed class GameVideoView : ContentControl
 
     private long _videoStartTicks;
 
-    private long _loadedTicks;
+    private long _requestedTicks;
 
     public GameVideoView()
     {
@@ -118,14 +118,16 @@ public sealed class GameVideoView : ContentControl
 
     private static void OnVideoPathChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
-        ((GameVideoView)sender).Refresh();
+        GameVideoView view = (GameVideoView)sender;
+        view._requestedTicks = Environment.TickCount64;
+        view.Refresh();
     }
 
     private Window? _hostWindow;
 
     private void Control_Loaded(object sender, RoutedEventArgs e)
     {
-        _loadedTicks = Environment.TickCount64;
+        _requestedTicks = Environment.TickCount64;
         AttachHostWindow(Window.GetWindow(this));
         Refresh();
     }
@@ -147,9 +149,16 @@ public sealed class GameVideoView : ContentControl
             _hostWindow.StateChanged += HostWindow_StateChanged;
     }
 
-    private void HostWindow_StateChanged(object? sender, EventArgs e) => Refresh();
+    private void HostWindow_StateChanged(object? sender, EventArgs e) => Restart();
 
-    private void Control_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => Refresh();
+    private void Control_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => Restart();
+
+    private void Restart()
+    {
+        if (_view == null)
+            _requestedTicks = Environment.TickCount64;
+        Refresh();
+    }
 
     private void Refresh()
     {
@@ -371,7 +380,7 @@ public sealed class GameVideoView : ContentControl
         if (message == "video-ready")
         {
             long started = _videoStartTicks;
-            long loaded = _loadedTicks;
+            long requested = _requestedTicks;
             Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
             {
                 if (ReferenceEquals(_view?.CoreWebView2, sender) && VideoPath == path)
@@ -380,7 +389,7 @@ public sealed class GameVideoView : ContentControl
                     long now = Environment.TickCount64;
                     App.Logger.WriteLine(
                         LOG_IDENT,
-                        "The game video appeared " + (now - loaded) + " ms after the page opened, playback setup took " + (now - started) + " ms"
+                        "The game video appeared " + (now - requested) + " ms after it was asked for, playback setup took " + (now - started) + " ms"
                     );
                 }
             }));

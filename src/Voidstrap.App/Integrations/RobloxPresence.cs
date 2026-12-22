@@ -332,7 +332,8 @@ public static class RobloxPresence
                 FetchedUtc = DateTime.UtcNow,
                 Ids = ids,
             };
-            App.Logger.WriteLine(LOG_IDENT, $"Loaded {ids.Count} friends to look for in this server");
+            if (cached == null || cached.UserId != userId || cached.Ids.Count != ids.Count)
+                App.Logger.WriteLine(LOG_IDENT, $"Loaded {ids.Count} friends");
             return ids;
         }
         finally

@@ -215,6 +215,11 @@ public static class RobloxGameFriends
         await EnrichAsync(scan, token).ConfigureAwait(false);
         bool offline = scan.Failed.Count > 0 && scan.Failed.Count >= friendIds.Count && !scan.HasFriends;
         PublishFinal(scan, offline ? GameFriendsStatus.Unavailable : GameFriendsStatus.Ready);
+        if (scan.Badges.Count == 0)
+        {
+            App.Logger.WriteLine(LOG_IDENT, $"Universe {scan.UniverseId} has no badges, only friends in the game now can be shown");
+            return;
+        }
         App.Logger.WriteLine(
             LOG_IDENT,
             $"Checked {friendIds.Count - scan.Failed.Count} of {friendIds.Count} friends for universe {scan.UniverseId}, {scan.Friends.Values.Count(static friend => friend.Awarded.Count > 0)} have played"
