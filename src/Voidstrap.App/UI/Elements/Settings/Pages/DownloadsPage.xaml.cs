@@ -35,6 +35,7 @@ public partial class DownloadsPage : UiPage
     public DownloadsPage()
     {
         _searchFilter = MatchesSearch;
+        _ = _viewModel.LoadPicturesAsync(posters: true);
         base.DataContext = _viewModel;
         InitializeComponent();
         Loaded += DownloadsPage_Loaded;

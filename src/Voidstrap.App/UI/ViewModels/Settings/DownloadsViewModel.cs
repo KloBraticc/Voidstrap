@@ -35,6 +35,8 @@ namespace Voidstrap.UI.ViewModels.Settings
             private readonly string _binaryType;
             private readonly LaunchMode _launchMode;
             private readonly string _processName;
+            private readonly Lazy<ImageSource?> _iconImage;
+            private readonly Lazy<ImageSource?> _listIconImage;
 
             private string _latestVersion = "";
             private CoreBootstrapper? _activeBootstrapper;
@@ -42,8 +44,8 @@ namespace Voidstrap.UI.ViewModels.Settings
             public string Title { get; }
             public string Subtitle { get; private set; }
             public bool CanChangeLocation => !IsComingSoon && !Voidstrap.Utility.Platform.UsesLinuxHost;
-            public ImageSource? IconImage { get; }
-            public ImageSource? ListIconImage { get; }
+            public ImageSource? IconImage => _iconImage.Value;
+            public ImageSource? ListIconImage => _listIconImage.Value;
             public LaunchMode LaunchMode => _launchMode;
             public string RuntimeKey => _processName;
             public bool IsRosemary => string.Equals(_processName, Voidstrap.Utility.LinuxRuntimeChoice.Rosemary, StringComparison.Ordinal);
@@ -158,14 +160,15 @@ namespace Voidstrap.UI.ViewModels.Settings
                 Subtitle = subtitle;
                 IsComingSoon = comingSoon;
                 HasPoster = iconSource is App.ManagerPlayerPosterUri or App.ManagerStudioPosterUri or App.ManagerSmoothiePosterUri;
-                IconImage = LoadIcon(iconSource);
-                ListIconImage = iconSource switch
+                string? listIconSource = iconSource switch
                 {
-                    App.ManagerPlayerPosterUri => LoadIcon("pack://application:,,,/Resources/RobloxPlayerIcon.png"),
-                    App.ManagerStudioPosterUri => LoadIcon("pack://application:,,,/Resources/RobloxStudioIcon.png"),
-                    App.ManagerSmoothiePosterUri => LoadIcon("pack://application:,,,/Resources/SmoothieIcon.png"),
-                    _ => IconImage,
+                    App.ManagerPlayerPosterUri => "pack://application:,,,/Resources/RobloxPlayerIcon.png",
+                    App.ManagerStudioPosterUri => "pack://application:,,,/Resources/RobloxStudioIcon.png",
+                    App.ManagerSmoothiePosterUri => "pack://application:,,,/Resources/SmoothieIcon.png",
+                    _ => null,
                 };
+                _iconImage = new Lazy<ImageSource?>(() => LoadIcon(iconSource));
+                _listIconImage = listIconSource == null ? _iconImage : new Lazy<ImageSource?>(() => LoadIcon(listIconSource));
                 ShowFleasionAddon = showFleasionAddon;
                 _binaryType = binaryType;
                 _launchMode = launchMode;
@@ -1191,11 +1194,12 @@ namespace Voidstrap.UI.ViewModels.Settings
             private readonly DownloadsViewModel _parent;
             private CancellationTokenSource? _watchCts;
             private Voidstrap.Integrations.SteamVr.Install? _install;
+            private readonly Lazy<ImageSource?> _iconImage = new(static () => SafeImaging.FromPack("pack://application:,,,/Resources/SteamVRIcon.png"));
             private bool _isSelected;
 
             public string Title => Strings.Vr_Title;
             public string Subtitle => Strings.Vr_Description;
-            public ImageSource? IconImage { get; } = CreateIcon();
+            public ImageSource? IconImage => _iconImage.Value;
             public ImageSource? LogoImage => null;
             public bool HasPoster => false;
             public bool IsVng => false;
@@ -1375,25 +1379,6 @@ namespace Voidstrap.UI.ViewModels.Settings
                 }
             }
 
-            private static ImageSource? CreateIcon()
-            {
-                try
-                {
-                    if (Voidstrap.Utility.Platform.UsesPortableUi)
-                        return SafeImaging.FromPack("pack://application:,,,/Resources/SteamVRIcon.png");
-                    BitmapImage image = new BitmapImage();
-                    image.BeginInit();
-                    image.UriSource = new Uri("pack://application:,,,/Resources/SteamVRIcon.png");
-                    image.CacheOption = BitmapCacheOption.OnLoad;
-                    image.EndInit();
-                    image.Freeze();
-                    return image;
-                }
-                catch
-                {
-                    return null;
-                }
-            }
         }
 
         public VrItem? Vr { get; private set; }
@@ -1403,6 +1388,17 @@ namespace Voidstrap.UI.ViewModels.Settings
         public ObservableCollection<VrItem> VrItems { get; } = new ObservableCollection<VrItem>();
 
         public ObservableCollection<DownloadItem> Items { get; } = new ObservableCollection<DownloadItem>();
+
+        public Task LoadPicturesAsync(bool posters)
+        {
+            DownloadItem[] items = [.. Items];
+            VrItem? vr = Vr;
+            return Task.Run(() =>
+            {
+                Parallel.ForEach(items, item => _ = posters ? item.IconImage : item.ListIconImage);
+                _ = vr?.IconImage;
+            });
+        }
 
         public string InstallRootText => Paths.Versions;
 

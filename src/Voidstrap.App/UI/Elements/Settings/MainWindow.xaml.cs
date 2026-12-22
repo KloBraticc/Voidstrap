@@ -8611,9 +8611,10 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _launchTargetWarmupTimer.Start();
     }
 
-    private void LaunchTargetWarmupTimer_Tick(object? sender, EventArgs e)
+    private async void LaunchTargetWarmupTimer_Tick(object? sender, EventArgs e)
     {
         StopLaunchTargetWarmupTimer();
+        await DownloadsViewModel.Shared.LoadPicturesAsync(posters: false);
         WarmLaunchTargets();
     }
 
