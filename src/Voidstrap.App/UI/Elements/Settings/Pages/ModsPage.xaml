@@ -177,9 +177,7 @@
                     <TextBlock Width="52" Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding CursorSettings.CustomCursorSize, StringFormat={}{0:0} px}" />
                   </StackPanel>
                   <Border Width="36" Height="36" Margin="10,0,0,0" CornerRadius="6" Background="#33000000" BorderThickness="1" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" ClipToBounds="True">
-                    <Grid>
-                      <Image HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding CursorSettings.CustomPreview}" />
-                    </Grid>
+                    <Image Width="{Binding CursorSettings.CustomPreviewSize}" Height="{Binding CursorSettings.CustomPreviewSize}" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding CursorSettings.CustomPreview}" />
                   </Border>
                 </StackPanel>
               </controls:OptionControl>

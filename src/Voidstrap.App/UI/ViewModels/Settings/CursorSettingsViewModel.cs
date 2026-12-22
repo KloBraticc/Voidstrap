@@ -198,7 +198,21 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
             App.Settings.Prop.CustomCursorSize = size;
             App.Settings.SaveDeferred();
             OnPropertyChanged();
+            OnPropertyChanged(nameof(CustomPreviewSize));
             ScheduleApplyCustomSize();
+        }
+    }
+
+    public double CustomPreviewSize
+    {
+        get
+        {
+            const double Smallest = 10;
+            const double Largest = 26;
+            double fraction =
+                (CustomCursorSize - CursorManager.MinimumCustomCursorSize)
+                / (CursorManager.MaximumCustomCursorSize - CursorManager.MinimumCustomCursorSize);
+            return Smallest + fraction * (Largest - Smallest);
         }
     }
 
@@ -591,11 +605,6 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
     private void RefreshCustomPreview()
     {
         CursorType style = App.Settings.Prop.CursorType;
-        if (style == CursorType.Default)
-        {
-            CustomPreview = null;
-            return;
-        }
         if (style != CursorType.Custom)
         {
             CustomPreview = CursorPreviewConverter.GetPreview(style);
@@ -608,7 +617,7 @@ public sealed class CursorSettingsViewModel : NotifyPropertyChangedViewModel
             string path = CursorManager.PreviewPath(slot);
             if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
                 continue;
-            preview = SafeImaging.FromFile(path, 128);
+            preview = CursorPreviewConverter.FromFile(path);
             if (preview != null)
                 break;
         }

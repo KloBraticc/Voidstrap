@@ -37,6 +37,11 @@ internal sealed class CursorPreviewConverter : IValueConverter
         }
     }
 
+    internal static ImageSource? FromFile(string path)
+    {
+        return Crop(SafeImaging.FromFile(path, 128));
+    }
+
     private static ImageSource? LoadCustom()
     {
         try
@@ -46,7 +51,7 @@ internal sealed class CursorPreviewConverter : IValueConverter
             string path = CursorManager.PreviewPath(CursorSlot.Arrow);
             if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
                 return null;
-            return DecodeAndCrop(File.ReadAllBytes(path));
+            return FromFile(path);
         }
         catch
         {
@@ -61,7 +66,7 @@ internal sealed class CursorPreviewConverter : IValueConverter
             string? resource = ResolveResourceName(type);
             if (resource == null)
                 return null;
-            return DecodeAndCrop(Resource.Get(resource));
+            return Crop(SafeImaging.FromBytes(Resource.Get(resource)));
         }
         catch (Exception ex)
         {
@@ -86,9 +91,8 @@ internal sealed class CursorPreviewConverter : IValueConverter
                 .FirstOrDefault();
     }
 
-    private static ImageSource? DecodeAndCrop(byte[] bytes)
+    private static ImageSource? Crop(BitmapSource? decoded)
     {
-        BitmapSource? decoded = SafeImaging.FromBytes(bytes);
         if (decoded == null)
             return null;
 
