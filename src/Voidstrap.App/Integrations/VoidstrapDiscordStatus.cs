@@ -191,7 +191,7 @@ internal static class VoidstrapDiscordStatus
         DiscordRpcClient client = DiscordIpc.CreateClient(
             ApplicationId,
             pipe,
-            static () => Voidstrap.Utility.Branding.Name,
+            static () => Voidstrap.Utility.Branding.Name + " " + VoidstrapPresence.PlatformName,
             logger
         );
         client.OnReady += Client_OnReady;
@@ -417,7 +417,7 @@ internal static class VoidstrapDiscordStatus
     {
         string name = Voidstrap.Utility.Branding.Name;
         string logo = Voidstrap.Utility.Branding.RpcLogoUrl;
-        string logoText = name + (string.IsNullOrWhiteSpace(App.Version) ? "" : " v" + App.Version) + " · " + VoidstrapPresence.PlatformName;
+        string logoText = name + (string.IsNullOrWhiteSpace(App.Version) ? "" : " v" + App.Version);
         string details = DiscordPresenceGuard.Text(context.Details);
         string state = DiscordPresenceGuard.Text(context.State);
         string image = VoidstrapPresence.IsWebUrl(context.ImageUrl) ? DiscordPresenceGuard.Key(context.ImageUrl) : "";
