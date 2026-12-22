@@ -207,7 +207,7 @@ internal static class LiveLanguageRefresher
     {
         UpdateSweepTimer();
         Application app = Application.Current;
-        if (app == null)
+        if (app == null || (app.CheckAccess() && app.Windows.Count == 0))
         {
             return;
         }
@@ -231,28 +231,7 @@ internal static class LiveLanguageRefresher
 
     public static void RestoreAllOpenWindows()
     {
-        UpdateSweepTimer();
-        Application app = Application.Current;
-        if (app == null)
-        {
-            return;
-        }
-        app.Dispatcher.BeginInvoke((Action)delegate
-        {
-            Voidstrap.Resources.LocalizedStrings.Instance.Refresh();
-            foreach (Window window in app.Windows)
-            {
-                try
-                {
-                    ApplyFlowDirection(window);
-                    RefreshWindow(window);
-                    TranslateWindow(window);
-                }
-                catch
-                {
-                }
-            }
-        }, DispatcherPriority.Background);
+        RefreshAllOpenWindows();
     }
 
     public static void TranslateOpenWindows()
