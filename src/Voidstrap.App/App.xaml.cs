@@ -1208,6 +1208,8 @@ public partial class App : Application
             TryStartup("Install location repair", () => InstallLocationResolver.Repair(Paths.Base));
         }
         TryStartup("Render acceleration", Voidstrap.Utility.RenderAcceleration.ApplyProcess);
+        if (!LaunchSettings.WatcherFlag.Active)
+            TryStartup("Render warm up", Voidstrap.Utility.RenderAcceleration.BeginWarmUp);
         if (Voidstrap.Utility.Platform.UsesPortableUi)
         {
             TryStartup("Portable animation parity", LinuxAnimationParity.Apply);
@@ -2202,20 +2204,6 @@ public partial class App : Application
 
     private static void LogRenderMode()
     {
-        if (Voidstrap.Utility.Platform.IsWindows)
-        {
-            int renderTier = RenderCapability.Tier >> 16;
-            bool environmentSoftware = Environment.GetEnvironmentVariable("LIBGL_ALWAYS_SOFTWARE") == "1";
-            string renderMode =
-                System.Windows.Media.RenderOptions.ProcessRenderMode == System.Windows.Interop.RenderMode.SoftwareOnly
-                || Settings.Prop.WPFSoftwareRender
-                || LaunchSettings.NoGPUFlag.Active
-                || environmentSoftware
-                    ? "software"
-                    : renderTier == 0 ? "software, GPU tier 0"
-                    : "hardware";
-            Logger.WriteLine("App::OnStartup", $"WPF render tier {renderTier}, rendering mode: {renderMode}");
-        }
         if (Voidstrap.Utility.Platform.UsesLinuxHost)
         {
             Logger.WriteLine(

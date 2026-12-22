@@ -5,6 +5,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace Voidstrap.Utility
 {
@@ -76,6 +77,39 @@ namespace Voidstrap.Utility
                     App.Logger?.WriteException("RenderAcceleration::ApplyProcess", ex);
                 }
             }
+        }
+
+        public static void BeginWarmUp()
+        {
+            if (!Platform.IsWindows)
+                return;
+
+            Thread thread = new(WarmUp) { IsBackground = true, Name = "Render warm up" };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+        }
+
+        private static void WarmUp()
+        {
+            const string LOG_IDENT = "RenderAcceleration::WarmUp";
+            try
+            {
+                int tier = RenderCapability.Tier >> 16;
+                string mode = SoftwareOnly ? "software" : tier == 0 ? "software, GPU tier 0" : "hardware";
+                App.Logger?.WriteLine(LOG_IDENT, $"WPF render tier {tier}, rendering mode: {mode}");
+                Application.Current?.Dispatcher.BeginInvoke(DispatcherPriority.Background, FinishWarmUp, Dispatcher.CurrentDispatcher);
+                Dispatcher.Run();
+            }
+            catch (Exception ex)
+            {
+                App.Logger?.WriteException(LOG_IDENT, ex);
+            }
+        }
+
+        private static void FinishWarmUp(Dispatcher warmUp)
+        {
+            _ = RenderCapability.Tier;
+            warmUp.BeginInvokeShutdown(DispatcherPriority.Normal);
         }
 
         public static bool TryRecoverFromRenderFailure(Exception ex)
