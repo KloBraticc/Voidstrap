@@ -100,14 +100,14 @@
             <Border x:Name="CreatorChip" Padding="10,4" CornerRadius="6" Background="#33FFFFFF" Visibility="Collapsed">
               <StackPanel Orientation="Horizontal">
                 <ui:SymbolIcon Symbol="Person24" FontSize="13" Foreground="White" VerticalAlignment="Center" />
-                <TextBlock x:Name="CreatorText" Margin="6,0,0,0" FontSize="12" Foreground="White" VerticalAlignment="Center" />
+                <TextBlock x:Name="CreatorText" Margin="6,0,0,0" MaxWidth="140" TextTrimming="CharacterEllipsis" FontSize="12" Foreground="White" VerticalAlignment="Center" />
                 <ui:SymbolIcon x:Name="VerifiedIcon" Symbol="CheckmarkCircle24" Filled="True" FontSize="13" Margin="6,0,0,0" Foreground="{DynamicResource SystemAccentBrush}" VerticalAlignment="Center" Visibility="Collapsed" />
               </StackPanel>
             </Border>
             <Border x:Name="GenreChip" Margin="6,0,0,0" Padding="10,4" CornerRadius="6" Background="#33FFFFFF" Visibility="Collapsed">
-              <TextBlock x:Name="GenreText" FontSize="12" Foreground="White" VerticalAlignment="Center" />
+              <TextBlock x:Name="GenreText" MaxWidth="80" TextTrimming="CharacterEllipsis" FontSize="12" Foreground="White" VerticalAlignment="Center" />
             </Border>
-            <controls:GameAccountBar x:Name="AccountBar" Margin="6,0,0,0" VerticalAlignment="Center" AccountSwitched="AccountBar_AccountSwitched" />
+            <controls:GameAccountBar x:Name="AccountBar" MaxWidth="306" Margin="6,0,0,0" VerticalAlignment="Center" AccountSwitched="AccountBar_AccountSwitched" />
           </StackPanel>
         </StackPanel>
       </StackPanel>
@@ -131,7 +131,7 @@
           <TextBlock x:Name="FavoritesText" util:CountUpText.Format="compact" Style="{StaticResource StatValue}" />
         </StackPanel>
       </Border>
-      <Border Style="{StaticResource StatCell}">
+      <Border Style="{StaticResource StatCell}" Padding="4,8">
         <StackPanel>
           <TextBlock Style="{StaticResource StatLabel}" Text="{resources:Loc Ui_Pages_RATING}" />
           <TextBlock x:Name="RatingText" util:CountUpText.Format="percent" Style="{StaticResource StatValue}" Foreground="#FF22C55E" />
@@ -147,42 +147,52 @@
             <TextBlock Text="{resources:Loc ContextMenu_ServerBrowser_Title}" />
           </StackPanel>
         </TabItem.Header>
-        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="4,10,4,8">
-          <StackPanel>
-            <Grid>
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-              </Grid.ColumnDefinitions>
-              <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-              </Grid.RowDefinitions>
-              <ComboBox Grid.Column="0" Margin="0,0,8,0" HorizontalAlignment="Stretch" SelectedIndex="{Binding Servers.SortIndex, Mode=TwoWay}" ToolTip="{resources:Loc Ui_Session_SortBy}">
-                <ComboBoxItem Content="{resources:Loc ContextMenu_ServerBrowser_Sort_Population}" />
-                <ComboBoxItem Content="{resources:Loc ContextMenu_ServerBrowser_Sort_Empty}" />
-                <ComboBoxItem Content="{resources:Loc ContextMenu_ServerBrowser_Sort_Ping}" />
-              </ComboBox>
-              <ComboBox Grid.Column="1" Margin="0,0,8,0" HorizontalAlignment="Stretch" ItemsSource="{Binding Servers.Regions}" SelectedItem="{Binding Servers.SelectedRegion, Mode=TwoWay}" ToolTip="{resources:Loc Ui_Session_Region}" />
-              <ui:Button Grid.Column="2" Appearance="Secondary" VerticalAlignment="Stretch" Icon="ArrowSync24" Content="{resources:Loc ContextMenu_ServerBrowser_Refresh}" Command="{Binding Servers.RefreshCommand}" />
-              <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,10,0,0" Orientation="Horizontal">
-                <CheckBox MinWidth="0" MinHeight="0" Padding="8,0,0,0" VerticalAlignment="Center" VerticalContentAlignment="Center" IsChecked="{Binding Servers.HideFull, Mode=TwoWay}"><TextBlock VerticalAlignment="Center" FontSize="12" Text="{resources:Loc ContextMenu_ServerBrowser_ExcludeFull}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" /></CheckBox>
-              </StackPanel>
-              <TextBlock Grid.Row="1" Grid.Column="2" Margin="0,10,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" util:CountUpText.Format="{Binding Servers.CountFormat}" util:CountUpText.Value="{Binding Servers.CountValue}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            </Grid>
-            <ProgressBar Height="4" Margin="0,12,0,0" IsIndeterminate="True" Visibility="{Binding Servers.PublicProgressVisibility}" />
-            <TextBlock Margin="0,10,0,0" FontSize="12" TextWrapping="Wrap" Text="{Binding Servers.PublicStatus}" Visibility="{Binding Servers.PublicStatusVisibility}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-            <ItemsControl Margin="0,12,0,0" ItemsSource="{Binding Servers.Servers}" ItemTemplate="{StaticResource ServerCardTemplate}">
-              <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                  <UniformGrid Columns="2" Margin="0,0,-12,0" />
-                </ItemsPanelTemplate>
-              </ItemsControl.ItemsPanel>
-            </ItemsControl>
-            <ui:Button Margin="0,4,0,0" HorizontalAlignment="Center" Appearance="Secondary" Command="{Binding Servers.LoadMoreCommand}" Content="{resources:Loc Ui_Mods_LoadMore}" Visibility="{Binding Servers.HasMoreServers, Converter={StaticResource BoolToVis}}" />
-          </StackPanel>
-        </ScrollViewer>
+        <Grid Margin="4,10,4,8">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Grid Margin="0,0,12,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <ComboBox Grid.Column="0" Margin="0,0,8,0" HorizontalAlignment="Stretch" SelectedIndex="{Binding Servers.SortIndex, Mode=TwoWay}" ToolTip="{resources:Loc Ui_Session_SortBy}">
+              <ComboBoxItem Content="{resources:Loc ContextMenu_ServerBrowser_Sort_Population}" />
+              <ComboBoxItem Content="{resources:Loc ContextMenu_ServerBrowser_Sort_Empty}" />
+              <ComboBoxItem Content="{resources:Loc ContextMenu_ServerBrowser_Sort_Ping}" />
+            </ComboBox>
+            <ComboBox Grid.Column="1" Margin="0,0,8,0" HorizontalAlignment="Stretch" ItemsSource="{Binding Servers.Regions}" SelectedItem="{Binding Servers.SelectedRegion, Mode=TwoWay}" ToolTip="{resources:Loc Ui_Session_Region}" />
+            <ui:Button Grid.Column="2" Appearance="Secondary" VerticalAlignment="Stretch" Icon="ArrowSync24" Content="{resources:Loc ContextMenu_ServerBrowser_Refresh}" Command="{Binding Servers.RefreshCommand}" />
+            <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,10,0,0" Orientation="Horizontal">
+              <CheckBox MinWidth="0" MinHeight="0" Padding="8,0,0,0" VerticalAlignment="Center" VerticalContentAlignment="Center" IsChecked="{Binding Servers.HideFull, Mode=TwoWay}"><TextBlock VerticalAlignment="Center" FontSize="12" Text="{resources:Loc ContextMenu_ServerBrowser_ExcludeFull}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" /></CheckBox>
+            </StackPanel>
+            <TextBlock Grid.Row="1" Grid.Column="2" Margin="0,10,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" util:CountUpText.Format="{Binding Servers.CountFormat}" util:CountUpText.Value="{Binding Servers.CountValue}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+          </Grid>
+          <ProgressBar Grid.Row="1" Height="4" Margin="0,12,12,0" IsIndeterminate="True" Visibility="{Binding Servers.PublicProgressVisibility}" />
+          <TextBlock Grid.Row="2" Margin="0,10,12,0" FontSize="12" TextWrapping="Wrap" Text="{Binding Servers.PublicStatus}" Visibility="{Binding Servers.PublicStatusVisibility}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+          <ItemsControl x:Name="ServerList" Grid.Row="3" Margin="0,12,0,0" Focusable="False" ItemsSource="{Binding Servers.Servers}" ItemTemplate="{StaticResource ServerCardTemplate}" ScrollViewer.ScrollChanged="ServerList_ScrollChanged" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.CacheLengthUnit="Pixel" VirtualizingPanel.CacheLength="160">
+            <ItemsControl.Template>
+              <ControlTemplate TargetType="{x:Type ItemsControl}">
+                <ui:DynamicScrollViewer x:Name="ServerScroll" CanContentScroll="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                  <ItemsPresenter />
+                </ui:DynamicScrollViewer>
+              </ControlTemplate>
+            </ItemsControl.Template>
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <ui:VirtualizingWrapPanel ItemSize="{Binding Servers.CardSize}" SpacingMode="None" StretchItems="True" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+          </ItemsControl>
+        </Grid>
       </TabItem>
       <TabItem x:Name="SubplacesTab">
         <TabItem.Header>

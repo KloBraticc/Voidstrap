@@ -113,7 +113,7 @@ public partial class GameAccountBar : UserControl
             if (token.IsCancellationRequested)
                 return;
             _userId = current?.UserId ?? 0;
-            List<SavedAccount> accounts = SavedAccounts.SwitchingSupported ? await SavedAccounts.LoadAsync(token) : [];
+            List<SavedAccount> accounts = SavedAccounts.SwitchingSupported ? await Task.Run(() => SavedAccounts.LoadAsync(token), token) : [];
             if (token.IsCancellationRequested)
                 return;
             Task outfits = LoadOutfitsAsync(accounts.FirstOrDefault(x => x.UserId == _userId), token);
@@ -158,7 +158,7 @@ public partial class GameAccountBar : UserControl
             List<OutfitRow> outfits = new();
             if (_userId > 0)
             {
-                string? cookie = account != null ? SavedAccounts.ReadCurrentCookie(account) : RobloxOutfits.CurrentCookie();
+                string? cookie = await Task.Run(() => account != null ? SavedAccounts.ReadCurrentCookie(account) : RobloxOutfits.CurrentCookie(), token);
                 outfits = await RobloxOutfits.ListAsync(_userId, cookie, token);
             }
             if (token.IsCancellationRequested)

@@ -34,6 +34,12 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
 
     private static readonly TimeSpan AvatarRetryDelay = TimeSpan.FromSeconds(2.5);
 
+    private static readonly Size CompactCardSize = new(320, 316);
+
+    private static readonly Size BlockedCardSize = new(320, 338);
+
+    private readonly bool _virtualized;
+
     private readonly List<ServerCard> _publicAll = new();
 
     private readonly Dictionary<string, ServerCard> _publicById = new(StringComparer.OrdinalIgnoreCase);
@@ -114,8 +120,9 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
 
     private long _currentUserId;
 
-    public LibraryServersViewModel()
+    public LibraryServersViewModel(bool virtualized = false)
     {
+        _virtualized = virtualized;
         JoinCommand = new AsyncRelayCommand<ServerCard>(JoinAsync);
         RefreshCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(() => _ = LoadPublicAsync());
         LoadMoreCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(LoadMore);
@@ -128,6 +135,8 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
     private void OnServersChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) =>
         OnPropertyChanged(nameof(PublicProgressVisibility));
 
+    public event EventHandler? ShownFromStart;
+
     public Visibility PublicProgressVisibility => _publicLoading && Servers.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
     public ObservableCollection<ServerCard> Servers { get; } = new();
@@ -135,6 +144,8 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
     public ObservableCollection<ServerCard> PrivateServers { get; } = new();
 
     public ObservableCollection<string> Regions { get; } = new();
+
+    public Size CardSize => _blocked.Count > 0 ? BlockedCardSize : CompactCardSize;
 
     public ICommand JoinCommand { get; }
 
@@ -366,7 +377,11 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         if (_isServersTabSelected)
             _ = LoadPublicAsync();
         else if (_game != null)
+        {
+            if (_virtualized)
+                PublicStatus = Strings.ContextMenu_ServerBrowser_Loading;
             _ = PrepareServersAsync(_game);
+        }
     }
 
     private async Task PrepareServersAsync(LibraryGameEntry game)
@@ -376,7 +391,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
             PrefetchLikelyPlace(game);
             long placeId = await ResolvePlaceAsync(game, CancellationToken.None);
             if (_viewActive && !_publicLoaded && !_publicLoading && _game != null && IsSameGame(_game, game))
-                await VoidstrapMatchmaker.PrefetchServersAsync(placeId);
+                await Task.Run(() => VoidstrapMatchmaker.PrefetchServersAsync(placeId));
         }
         catch (OperationCanceledException) { }
         catch (Exception ex)
@@ -388,7 +403,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
     private void PrefetchLikelyPlace(LibraryGameEntry game)
     {
         if (Volatile.Read(ref _placeId) <= 0)
-            _ = VoidstrapMatchmaker.PrefetchServersAsync(game.PlaceId);
+            _ = Task.Run(() => VoidstrapMatchmaker.PrefetchServersAsync(game.PlaceId));
     }
 
     private void ClearPublic()
@@ -420,6 +435,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         _shownLimit = CardsPerPage;
         _drawLimit = CardsPerStep;
         Rebuild();
+        ShownFromStart?.Invoke(this, EventArgs.Empty);
     }
 
     public async Task LoadPublicAsync()
@@ -458,14 +474,17 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
                 return;
             }
             _blocked = VoidstrapMatchmaker.GetBlockedDatacenters();
-            MatchmakerServerScan scan = await VoidstrapMatchmaker.ScanServersAsync(
+            OnPropertyChanged(nameof(CardSize));
+            string preferred = ServerMatchmaker.ResolvePreferredDatacenterKey(placeId);
+            CancellationToken token = request.Token;
+            MatchmakerServerScan scan = await Task.Run(() => VoidstrapMatchmaker.ScanServersAsync(
                 placeId,
-                ServerMatchmaker.ResolvePreferredDatacenterKey(placeId),
+                preferred,
                 null,
                 candidate => QueueResults([candidate], generation),
-                request.Token,
+                token,
                 servers => QueueResults(servers, generation),
-                locateFullestFirst: true);
+                locateFullestFirst: true), token);
             if (generation != Volatile.Read(ref _publicGeneration))
                 return;
             _ = DrainIncoming(generation);
@@ -831,7 +850,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
         }
         try
         {
-            dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(FlushIncoming));
+            dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(FlushIncoming));
         }
         catch (InvalidOperationException)
         {
@@ -1021,7 +1040,7 @@ public class LibraryServersViewModel : NotifyPropertyChangedViewModel
             _ => query.OrderBy(card => card.IsBlocked).ThenByDescending(card => card.Playing)
         };
         List<ServerCard> cards = query.ToList();
-        List<ServerCard> shown = cards.Take(Math.Min(_shownLimit, _drawLimit)).ToList();
+        List<ServerCard> shown = cards.Take(_virtualized ? _shownLimit : Math.Min(_shownLimit, _drawLimit)).ToList();
         ReplaceServers(shown);
         HasMoreServers = cards.Count > _shownLimit;
         if (shown.Count < Math.Min(cards.Count, _shownLimit) && !_drawPending)

@@ -13,6 +13,7 @@ namespace Voidstrap.UI.Elements.Dialogs
         private long _universeId;
         private readonly CancellationTokenSource _cts = new();
         private bool _released;
+        private bool _detailsLoaded;
         private long? _price;
         private bool _isPurchased;
 
@@ -20,7 +21,7 @@ namespace Voidstrap.UI.Elements.Dialogs
 
         public event EventHandler? ViewPageRequested;
 
-        public LibraryServersViewModel Servers { get; } = new();
+        public LibraryServersViewModel Servers { get; } = new(virtualized: true);
 
         public long PlaceId => _placeId;
 
@@ -38,13 +39,16 @@ namespace Voidstrap.UI.Elements.Dialogs
             AiTag.UniverseId = universeId;
             if (universeId != 0)
             {
+                if (UniverseDetails.LoadFromCache(universeId)?.Data is GameDetailResponse known)
+                    ShowInfo(known.Name, known.Creator?.Name, known.Creator?.HasVerifiedBadge == true, known.Genre);
+                VoteBar.UniverseId = universeId;
+                ShowLiveData(universeId);
                 bool hasPurchased = GameLiveData.TryGetPurchased(universeId, out bool cachedOwned);
                 if (GameLiveData.TryGetStats(universeId, out GameLiveStats cachedStats))
                     ApplyPrice(cachedStats.Price, hasPurchased ? cachedOwned : null);
                 else
                     ApplyPrice(UniverseDetails.LoadFromCache(universeId)?.Data?.Price, hasPurchased ? cachedOwned : null);
             }
-            Servers.IsServersTabSelected = true;
             Servers.SetViewActive(true);
             Servers.SetGame(new LibraryGameEntry { PlaceId = placeId, UniverseId = universeId, Name = TitleText.Text });
             ReviewControl.SetGame(universeId, placeId);
@@ -52,6 +56,13 @@ namespace Voidstrap.UI.Elements.Dialogs
             AccountBar.PlaceId = placeId;
             _ = RunLiveLoopAsync(_cts.Token);
             GameLiveData.Changed += OnLiveDataChanged;
+            Servers.ShownFromStart += OnServersShownFromStart;
+        }
+
+        public void Activate()
+        {
+            if (!_released)
+                Servers.IsServersTabSelected = true;
         }
 
         public void Release()
@@ -60,6 +71,7 @@ namespace Voidstrap.UI.Elements.Dialogs
                 return;
             _released = true;
             GameLiveData.Changed -= OnLiveDataChanged;
+            Servers.ShownFromStart -= OnServersShownFromStart;
             _cts.Cancel();
             _cts.Dispose();
             Servers.SetViewActive(false);
@@ -83,6 +95,7 @@ namespace Voidstrap.UI.Elements.Dialogs
                 {
                     VoteBar.UniverseId = _universeId;
                     AiTag.UniverseId = _universeId;
+                    ShowLiveData(_universeId);
                     if (GameLiveData.TryGetPrice(_universeId, out long? cachedPrice))
                     {
                         bool? cachedOwned = GameLiveData.TryGetPurchased(_universeId, out bool owned) ? owned : null;
@@ -90,7 +103,7 @@ namespace Voidstrap.UI.Elements.Dialogs
                     }
                 }
                 if (_universeId != 0)
-                    await Task.WhenAll(LoadDetailsAsync(token), LoadVotesAsync(token), LoadImagesAsync(token));
+                    await Task.WhenAll(LoadDetailsAsync(token), LoadImagesAsync(token));
             }
             catch (OperationCanceledException) { }
             catch (Exception ex)
@@ -126,18 +139,13 @@ namespace Voidstrap.UI.Elements.Dialogs
                 GameLiveData.RememberPrice(_universeId, price);
                 if (token.IsCancellationRequested)
                     return;
-                if (name.Length > 0)
-                    TitleText.Text = name;
+                _detailsLoaded = true;
                 bool? cachedOwned = price is > 0 && GameLiveData.TryGetPurchased(_universeId, out bool owned) ? owned : null;
                 ApplyPrice(price, cachedOwned);
                 if (price is > 0)
                     _ = LoadPurchasedAsync(_cts.Token);
                 ReviewControl.SetGame(_universeId, _placeId);
-                CreatorText.Text = creator;
-                CreatorChip.Visibility = creator.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-                VerifiedIcon.Visibility = verified ? Visibility.Visible : Visibility.Collapsed;
-                GenreText.Text = genre;
-                GenreChip.Visibility = genre.Length > 0 && !genre.Equals("All", StringComparison.OrdinalIgnoreCase) ? Visibility.Visible : Visibility.Collapsed;
+                ShowInfo(name, creator, verified, genre);
                 CountUpText.SetValue(ActiveText, playing);
                 CountUpText.SetValue(VisitsText, visits);
                 CountUpText.SetValue(FavoritesText, favorites);
@@ -151,26 +159,16 @@ namespace Voidstrap.UI.Elements.Dialogs
             }
         }
 
-        private async Task LoadVotesAsync(CancellationToken token)
+        private void ShowInfo(string? name, string? creator, bool verified, string? genre)
         {
-            const string LOG_IDENT = "GameDetailDialog::LoadVotesAsync";
-
-            try
-            {
-                string json = await Http.GetString($"https://games.roblox.com/v1/games/votes?universeIds={_universeId}", token);
-                using JsonDocument doc = JsonDocument.Parse(json);
-                if (!doc.RootElement.TryGetProperty("data", out JsonElement data) || data.ValueKind != JsonValueKind.Array || data.GetArrayLength() == 0)
-                    return;
-                long up = data[0].TryGetProperty("upVotes", out JsonElement u) ? u.GetInt64() : 0;
-                long down = data[0].TryGetProperty("downVotes", out JsonElement d) ? d.GetInt64() : 0;
-                if (!token.IsCancellationRequested && up + down > 0)
-                    CountUpText.SetValue(RatingText, up * 100.0 / (up + down));
-            }
-            catch (OperationCanceledException) { }
-            catch (Exception ex)
-            {
-                App.Logger.WriteLine(LOG_IDENT, ex.Message);
-            }
+            if (!string.IsNullOrEmpty(name))
+                TitleText.Text = name;
+            CreatorText.Text = creator ?? "";
+            CreatorChip.ToolTip = creator;
+            CreatorChip.Visibility = string.IsNullOrEmpty(creator) ? Visibility.Collapsed : Visibility.Visible;
+            VerifiedIcon.Visibility = verified ? Visibility.Visible : Visibility.Collapsed;
+            GenreText.Text = genre ?? "";
+            GenreChip.Visibility = string.IsNullOrEmpty(genre) || genre.Equals("All", StringComparison.OrdinalIgnoreCase) ? Visibility.Collapsed : Visibility.Visible;
         }
 
         private async Task LoadImagesAsync(CancellationToken token)
@@ -259,10 +257,10 @@ namespace Voidstrap.UI.Elements.Dialogs
                 while (!token.IsCancellationRequested)
                 {
                     await Task.Delay(TimeSpan.FromSeconds(GameLiveData.InBackoff() ? 60 : 20), token);
-                    long universeId = _universeId;
-                    if (universeId == 0)
-                        continue;
-                    await Task.WhenAll(GameLiveData.RefreshStatsAsync(universeId, token), GameLiveData.RefreshVotesAsync(universeId, token));
+                    if (_detailsLoaded)
+                        await GameLiveData.RefreshStatsAsync(_universeId, token);
+                    else if (!GameLiveData.InBackoff())
+                        await LoadAsync(token);
                 }
             }
             catch (OperationCanceledException) { }
@@ -386,6 +384,18 @@ namespace Voidstrap.UI.Elements.Dialogs
         {
             SubplaceStatusText.Text = text;
             SubplaceStatusText.Visibility = text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void OnServersShownFromStart(object? sender, EventArgs e)
+        {
+            if (ServerList.Template?.FindName("ServerScroll", ServerList) is ScrollViewer scroll)
+                scroll.ScrollToTop();
+        }
+
+        private void ServerList_ScrollChanged(object sender, ScrollChangedEventArgs e)
+        {
+            if (Servers.HasMoreServers && e.VerticalOffset > 0 && e.VerticalOffset + e.ViewportHeight * 2 >= e.ExtentHeight)
+                Servers.LoadMoreCommand.Execute(null);
         }
 
         private void Subplace_Click(object sender, RoutedEventArgs e)

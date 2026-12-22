@@ -8525,6 +8525,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             LaunchTargetOverlay.Visibility != Visibility.Visible
             || !LaunchTargetOverlay.IsHitTestVisible
             || !ReferenceEquals(_modalPanel, panel);
+        if (_modalPanel != null && !ReferenceEquals(_modalPanel, panel))
+        {
+            _modalPanel.CacheMode = null;
+            ReleaseModalContent(_modalPanel);
+        }
         _modalPanel = panel;
         _modalScale = scale;
         foreach (Border candidate in ModalPanels)
@@ -8835,6 +8840,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             _modalPanel.CacheMode = null;
         if (_launchTargetOverlayOpen)
             Dispatcher.BeginInvoke(DispatcherPriority.Background, RefreshLaunchTargetStates);
+        if (ReferenceEquals(_modalPanel, GameDetailPanel) && GameDetailHost.Content is Voidstrap.UI.Elements.Dialogs.GameDetailDialog detail)
+            detail.Activate();
     }
 
     private void FinishLaunchTargetClose(int generation)
@@ -8846,16 +8853,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             _modalPanel.CacheMode = null;
         if (ReferenceEquals(_modalPanel, CommandPalettePanel))
             ResetCommandPalette();
-        if (ReferenceEquals(_modalPanel, ReleaseNotesPanel))
-            ReleaseReleaseNotes();
-        if (ReferenceEquals(_modalPanel, GameDetailPanel))
-            ReleaseGameDetail();
-        if (ReferenceEquals(_modalPanel, BootstrapperImportPanel))
-            ReleaseBootstrapperImport();
-        if (ReferenceEquals(_modalPanel, LearnMorePanel))
-            ReleaseLearnMore();
-        if (ReferenceEquals(_modalPanel, NewsPostPanel))
-            ReleaseNewsPost();
+        if (_modalPanel != null)
+            ReleaseModalContent(_modalPanel);
         if (_modalScale != null)
             SetModalScale(_modalScale, 1.0);
         LaunchTargetPanelSlide.BeginAnimation(TranslateTransform.XProperty, null);
@@ -8868,6 +8867,20 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         _modalScale = null;
         LaunchTargetOverlay.Visibility = Visibility.Hidden;
         ReleaseOrphanedCapture();
+    }
+
+    private void ReleaseModalContent(Border panel)
+    {
+        if (ReferenceEquals(panel, ReleaseNotesPanel))
+            ReleaseReleaseNotes();
+        else if (ReferenceEquals(panel, GameDetailPanel))
+            ReleaseGameDetail();
+        else if (ReferenceEquals(panel, BootstrapperImportPanel))
+            ReleaseBootstrapperImport();
+        else if (ReferenceEquals(panel, LearnMorePanel))
+            ReleaseLearnMore();
+        else if (ReferenceEquals(panel, NewsPostPanel))
+            ReleaseNewsPost();
     }
 
     private void ReleaseOpenModals()
