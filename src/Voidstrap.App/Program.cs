@@ -77,6 +77,7 @@ public static class Program
 
         long startupStart = Stopwatch.GetTimestamp();
         App.StartJitProfile(cmdLineArgs);
+        Utility.TouchInput.SelectStack();
         App.NoteMainEntered();
         App app;
         try
