@@ -7,6 +7,8 @@ using System.Windows.Threading;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 using Voidstrap.Integrations.Overlays;
+using Vortice.Direct3D;
+using Vortice.Direct3D11;
 
 namespace Voidstrap.UI.Elements.Controls;
 
@@ -178,12 +180,24 @@ public sealed class GameVideoView : ContentControl
 
     internal static void Prewarm()
     {
-        if (_webViewUnavailable || Voidstrap.Utility.Platform.UsesPortableUi || GpuInventory.IsVirtualMachine)
+        if (_webViewUnavailable || Voidstrap.Utility.Platform.UsesPortableUi)
             return;
         Dispatcher? dispatcher = Application.Current?.Dispatcher;
         if (dispatcher == null || dispatcher.HasShutdownStarted)
             return;
-        dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => _ = ObserveEnvironmentAsync()));
+        _ = Task.Run(() =>
+        {
+            if (!GpuInventory.IsVirtualMachine)
+                dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => _ = ObserveEnvironmentAsync()));
+        });
+    }
+
+    private static readonly Lazy<Task> GraphicsDriver = new(() => Task.Run(LoadGraphicsDriver));
+
+    private static void LoadGraphicsDriver()
+    {
+        if (D3D11.D3D11CreateDevice(null, DriverType.Hardware, DeviceCreationFlags.BgraSupport, [], out ID3D11Device? device).Success)
+            device?.Dispose();
     }
 
     private static Task<CoreWebView2Environment> GetEnvironmentAsync()
@@ -290,6 +304,7 @@ public sealed class GameVideoView : ContentControl
         try
         {
             CoreWebView2Environment environment = await GetEnvironmentAsync();
+            await GraphicsDriver.Value;
             view = new WebView2CompositionControl { DefaultBackgroundColor = System.Drawing.Color.Transparent };
             Content = view;
             _pendingView = view;
