@@ -1,5 +1,6 @@
 <UserControl xmlns:controls="clr-namespace:Voidstrap.UI.Elements.Controls" PreviewKeyDown="Root_PreviewKeyDown" x:Class="Voidstrap.UI.Elements.Controls.LibraryGamesControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:util="clr-namespace:Voidstrap.Utility" xmlns:resources="clr-namespace:Voidstrap.Resources">
   <UserControl.Resources>
+    <controls:GameTileMetrics x:Key="TileMetrics" Size="180" />
     <Style x:Key="TileActionButton" TargetType="Button">
       <Setter Property="Width" Value="30" />
       <Setter Property="Height" Value="30" />
@@ -46,13 +47,13 @@
       </Border>
     </DataTemplate>
     <DataTemplate x:Key="GameTileTemplate">
-      <Grid x:Name="Tile" Width="{Binding TileSize, RelativeSource={RelativeSource AncestorType=UserControl}}" Margin="0,0,14,18" Background="Transparent" Cursor="Hand" MouseLeftButtonUp="Tile_Click">
+      <Grid x:Name="Tile" Width="{Binding Size, Source={StaticResource TileMetrics}}" Margin="0,0,14,18" Background="Transparent" Cursor="Hand" MouseLeftButtonUp="Tile_Click">
         <Grid.RowDefinitions>
-          <RowDefinition Height="{Binding TileSize, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+          <RowDefinition Height="{Binding Size, Source={StaticResource TileMetrics}}" />
           <RowDefinition Height="Auto" />
           <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <Border CornerRadius="10" Background="{DynamicResource ControlFillColorDefaultBrush}" Clip="{Binding TileClip, RelativeSource={RelativeSource AncestorType=UserControl}}">
+        <Border CornerRadius="10" Background="{DynamicResource ControlFillColorDefaultBrush}" Clip="{Binding Clip, Source={StaticResource TileMetrics}}">
           <Grid>
             <Image Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear" util:DynamicRenderSystem.LazyImageSource="{Binding ThumbnailUrl}" />
             <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8" CornerRadius="6" Padding="8,4" Background="#CC101010" ToolTip="{Binding PriceTooltip}" Visibility="{Binding PriceVisibility}">
@@ -110,17 +111,20 @@
         <ui:Button x:Name="RollButton" Appearance="Secondary" Icon="ArrowShuffle24" Content="{resources:Loc Library_Roll_Button}" ToolTip="{resources:Loc Library_Roll_Tooltip}" AutomationProperties.Name="{resources:Loc Library_Roll_Tooltip}" Click="Roll_Click" />
       </StackPanel>
     </Grid>
-    <ui:DynamicScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-      <StackPanel>
-        <TextBlock x:Name="StatusText" Margin="2,4,0,0" FontSize="13" TextWrapping="Wrap" Visibility="Collapsed" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-        <ItemsControl x:Name="GamesList" Margin="0,0,-14,0" SizeChanged="GamesList_SizeChanged" ItemTemplate="{StaticResource GameTileTemplate}">
-          <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-              <WrapPanel />
-            </ItemsPanelTemplate>
-          </ItemsControl.ItemsPanel>
-        </ItemsControl>
-      </StackPanel>
-    </ui:DynamicScrollViewer>
+    <ItemsControl x:Name="GamesList" Grid.Row="2" SizeChanged="GamesList_SizeChanged" Focusable="False" ItemTemplate="{StaticResource GameTileTemplate}" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.CacheLengthUnit="Pixel" VirtualizingPanel.CacheLength="260">
+      <ItemsControl.Template>
+        <ControlTemplate TargetType="ItemsControl">
+          <ui:DynamicScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ItemsPresenter Margin="0,0,-14,0" />
+          </ui:DynamicScrollViewer>
+        </ControlTemplate>
+      </ItemsControl.Template>
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <ui:VirtualizingWrapPanel SpacingMode="None" StretchItems="False" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+    </ItemsControl>
+    <TextBlock x:Name="StatusText" Grid.Row="2" Margin="2,4,0,0" VerticalAlignment="Top" FontSize="13" TextWrapping="Wrap" Visibility="Collapsed" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
   </Grid>
 </UserControl>

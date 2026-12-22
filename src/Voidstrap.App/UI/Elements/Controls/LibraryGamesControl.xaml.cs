@@ -19,32 +19,9 @@ namespace Voidstrap.UI.Elements.Controls
 
         private const double TileGap = 14;
 
+        private const double ScrollBarSpace = 14;
+
         private const double TargetTile = 180;
-
-        private const double TileRadius = 10;
-
-        public static readonly DependencyProperty TileSizeProperty = DependencyProperty.Register(nameof(TileSize), typeof(double), typeof(LibraryGamesControl), new PropertyMetadata(TargetTile));
-
-        public static readonly DependencyProperty TileClipProperty = DependencyProperty.Register(nameof(TileClip), typeof(Geometry), typeof(LibraryGamesControl), new PropertyMetadata(CreateTileClip(TargetTile)));
-
-        public double TileSize
-        {
-            get => (double)GetValue(TileSizeProperty);
-            set => SetValue(TileSizeProperty, value);
-        }
-
-        public Geometry TileClip
-        {
-            get => (Geometry)GetValue(TileClipProperty);
-            set => SetValue(TileClipProperty, value);
-        }
-
-        private static Geometry CreateTileClip(double size)
-        {
-            RectangleGeometry clip = new(new Rect(0, 0, size, size), TileRadius, TileRadius);
-            clip.Freeze();
-            return clip;
-        }
 
         private readonly ObservableCollection<DiscoverGameEntry> _games = new();
         private readonly DispatcherTimer _debounce = new() { Interval = TimeSpan.FromMilliseconds(500) };
@@ -132,15 +109,12 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void GamesList_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            double width = e.NewSize.Width;
-            if (width <= 0)
+            double width = Math.Floor(e.NewSize.Width) - ScrollBarSpace + TileGap;
+            if (width <= TileGap * 2)
                 return;
             int columns = Math.Max(1, (int)Math.Floor(width / (TargetTile + TileGap)));
             double size = Math.Floor(width / columns - TileGap);
-            if (size == TileSize)
-                return;
-            TileSize = size;
-            TileClip = CreateTileClip(size);
+            ((GameTileMetrics)Resources["TileMetrics"]).Size = size;
         }
 
         private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
@@ -178,26 +152,8 @@ namespace Voidstrap.UI.Elements.Controls
 
         private void SortBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (_lastGames == null)
-                return;
-            if (_games.Count != _lastGames.Count)
-            {
+            if (_lastGames != null)
                 Show(_lastGames, _lastQuery);
-                return;
-            }
-            _showVersion++;
-            List<DiscoverGameEntry> ordered = Sorted(_lastGames).ToList();
-            for (int i = 0; i < ordered.Count; i++)
-            {
-                int current = _games.IndexOf(ordered[i]);
-                if (current < 0)
-                {
-                    Show(_lastGames, _lastQuery);
-                    return;
-                }
-                if (current != i)
-                    _games.Move(current, i);
-            }
         }
 
         private static long ParsePlaceId(string query)
@@ -219,7 +175,8 @@ namespace Voidstrap.UI.Elements.Controls
 
         private async void Show(List<DiscoverGameEntry> games, string query)
         {
-            const int Chunk = 20;
+            const int FirstCards = 24;
+            const int CardsPerStep = 2;
             int version = ++_showVersion;
             _lastGames = games;
             _lastQuery = query;
@@ -234,9 +191,12 @@ namespace Voidstrap.UI.Elements.Controls
                     game.IsPurchased = cachedOwned;
             }
             _games.Clear();
+            StatusText.Visibility = games.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            if (games.Count == 0)
+                StatusText.Text = query.Length == 0 ? Strings.Ui_Bootstrapper_WindowIconsNoGamesFound : string.Format(Strings.ContextMenu_GameBrowser_NoResults, query);
             for (int i = 0; i < ordered.Count; i++)
             {
-                if (i > 0 && i % Chunk == 0)
+                if (i > 0 && i <= FirstCards && i % CardsPerStep == 0)
                 {
                     await Dispatcher.Yield(DispatcherPriority.Background);
                     if (version != _showVersion)
@@ -244,9 +204,6 @@ namespace Voidstrap.UI.Elements.Controls
                 }
                 _games.Add(ordered[i]);
             }
-            StatusText.Visibility = games.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-            if (games.Count == 0)
-                StatusText.Text = query.Length == 0 ? Strings.Ui_Bootstrapper_WindowIconsNoGamesFound : string.Format(Strings.ContextMenu_GameBrowser_NoResults, query);
         }
 
         private void Roll_Click(object sender, RoutedEventArgs e)
