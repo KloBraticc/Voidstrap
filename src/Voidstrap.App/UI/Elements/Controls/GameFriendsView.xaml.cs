@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -50,6 +51,8 @@ public partial class GameFriendsView : UserControl
 
     private long _shownUniverseId;
 
+    private GameFriendsReport? _shownReport;
+
     private CancellationTokenSource? _playingRefresh;
 
     public GameFriendsView()
@@ -93,13 +96,17 @@ public partial class GameFriendsView : UserControl
     {
         RobloxGameFriends.ReportUpdated -= OnReportUpdated;
         RobloxGameFriends.ReportUpdated += OnReportUpdated;
+        LocalizedStrings.Instance.PropertyChanged -= OnLanguageChanged;
+        LocalizedStrings.Instance.PropertyChanged += OnLanguageChanged;
         Restart();
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
     {
         RobloxGameFriends.ReportUpdated -= OnReportUpdated;
+        LocalizedStrings.Instance.PropertyChanged -= OnLanguageChanged;
         _shownUniverseId = 0;
+        _shownReport = null;
         StopPlayingRefresh();
     }
 
@@ -116,9 +123,16 @@ public partial class GameFriendsView : UserControl
         );
     }
 
+    private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (_shownReport is { } report)
+            Render(report);
+    }
+
     private void Restart()
     {
         StopPlayingRefresh();
+        _shownReport = null;
         Rows.Children.Clear();
         StatusText.Visibility = Visibility.Collapsed;
         SlowText.Visibility = Visibility.Collapsed;
@@ -247,6 +261,7 @@ public partial class GameFriendsView : UserControl
 
     private void Render(GameFriendsReport report)
     {
+        _shownReport = report;
         bool complete = ShowActivity ? report.ActivityComplete : report.Complete;
         LoadingBar.Visibility = complete ? Visibility.Collapsed : Visibility.Visible;
         SlowText.Visibility = !complete && report.Waiting ? Visibility.Visible : Visibility.Collapsed;
@@ -325,8 +340,8 @@ public partial class GameFriendsView : UserControl
             }
         );
         row.Children.Add(text);
-        if (friend.LastAwardUtc > DateTime.MinValue)
-            row.ToolTip = friend.LastAwardUtc.ToLocalTime().ToString("D", CultureInfo.CurrentUICulture);
+        if (friend.LastPlayedUtc > DateTime.MinValue)
+            row.ToolTip = friend.LastPlayedUtc.ToLocalTime().ToString("D", CultureInfo.CurrentUICulture);
         Clickable(row, friend.UserId);
         return row;
     }
@@ -389,9 +404,12 @@ public partial class GameFriendsView : UserControl
             Foreground = Brush("TextFillColorSecondaryBrush"),
         };
         Grid.SetColumn(text, 1);
-        string format = entry.FirstPlay ? Strings.Library_Friends_FirstPlay : Strings.Library_Friends_EarnedBadge;
-        string item = entry.FirstPlay ? (string.IsNullOrWhiteSpace(GameName) ? "" : GameName) : entry.BadgeName;
-        AddFormatted(text.Inlines, format, entry.Name, item, entry.FirstPlay ? "" : entry.BadgeIconUrl);
+        string format =
+            entry.FirstPlay ? Strings.Library_Friends_FirstPlay
+            : entry.Visit ? Strings.Library_Friends_Played
+            : Strings.Library_Friends_EarnedBadge;
+        bool badge = !entry.FirstPlay && !entry.Visit;
+        AddFormatted(text.Inlines, format, entry.Name, badge ? entry.BadgeName : GameName ?? "", badge ? entry.BadgeIconUrl : "");
         row.Children.Add(text);
         row.ToolTip = entry.WhenUtc.ToLocalTime().ToString("f", CultureInfo.CurrentUICulture);
         return row;

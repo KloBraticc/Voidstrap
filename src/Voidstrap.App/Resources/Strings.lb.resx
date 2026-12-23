@@ -8935,6 +8935,9 @@ SteamVR elo installéieren?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} huet {1} fir d'éischt gespillt</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} huet {1} gespillt</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Keng Aktivitéit vu Frënn an de leschten 30 Deeg</value>
   </data>

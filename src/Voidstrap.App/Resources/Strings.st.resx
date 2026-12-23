@@ -8928,6 +8928,9 @@ Kenya SteamVR hona joale?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} o bapetse {1} ka lekgetlo la pele</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} o bapetse {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Ha ho mesebetsi ya metswalle matsatsing a 30 a fetileng</value>
   </data>

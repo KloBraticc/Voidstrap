@@ -8935,6 +8935,9 @@ SteamVR-г одоо суулгах уу?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} {1} тоглоомыг анх удаа тоглолоо</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1} тоглоомыг тоглолоо</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Сүүлийн 30 хоногт найзуудын үйл ажиллагаа алга</value>
   </data>

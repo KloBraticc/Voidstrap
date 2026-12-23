@@ -8935,6 +8935,9 @@ Voidstrap लायब्ररी स्थापित करण्याप�
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} ने पहिल्यांदा {1} खेळले</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} ने {1} खेळले</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>मागील 30 दिवसांत मित्रांची कोणतीही क्रियाकलाप नाही</value>
   </data>

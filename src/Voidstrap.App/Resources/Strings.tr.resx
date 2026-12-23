@@ -9240,6 +9240,9 @@ SteamVR şimdi kurulsun mu?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0}, {1} oyununu ilk kez oynadı</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0}, {1} oyununu oynadı</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Son 30 günde arkadaş etkinliği yok</value>
   </data>

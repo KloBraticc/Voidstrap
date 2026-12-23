@@ -219,6 +219,7 @@ public static class RobloxFriends
             }
         }
         RecordSeen(result.Where(static pair => pair.Value.Kind != FriendPresenceKind.Offline).Select(static pair => pair.Key), null);
+        FriendVisitStore.Record(result.Where(static pair => pair.Value.Kind == FriendPresenceKind.InGame).Select(static pair => (pair.Key, pair.Value.UniverseId)));
         return result;
     }
 

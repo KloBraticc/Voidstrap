@@ -8935,6 +8935,9 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} за прв пат играше {1}</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} играше {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Нема активност на пријатели во последните 30 дена</value>
   </data>

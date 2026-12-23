@@ -8934,6 +8934,9 @@ Voidstrap ከመጫንዎ በፊት እያንዳንዱን ፋይል ወደ ላ�
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} {1}ን ለመጀመሪያ ጊዜ ተጫወተ</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1}ን ተጫወተ</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>ባለፉት 30 ቀናት ምንም የጓደኛ እንቅስቃሴ የለም</value>
   </data>

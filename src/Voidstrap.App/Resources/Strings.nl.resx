@@ -9241,6 +9241,9 @@ SteamVR nu installeren?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} heeft {1} voor het eerst gespeeld</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} heeft {1} gespeeld</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Geen activiteit van vrienden in de afgelopen 30 dagen</value>
   </data>

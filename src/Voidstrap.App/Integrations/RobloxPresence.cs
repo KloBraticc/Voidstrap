@@ -152,7 +152,7 @@ public static class RobloxPresence
             .ConfigureAwait(false);
         if (requireComplete ? answers.Any(answer => answer == null) : answers.All(answer => answer == null))
             return null;
-        return answers
+        List<FriendPresence> presences = answers
             .Where(answer => answer != null)
             .SelectMany(answer => answer!)
             .Where(entry => entry.UserId > 0 && entry.UserId != localUserId)
@@ -166,6 +166,8 @@ public static class RobloxPresence
                 LastLocation = entry.LastLocation,
             })
             .ToList();
+        FriendVisitStore.Record(presences.Where(static presence => presence.InGame).Select(static presence => (presence.UserId, presence.UniverseId)));
+        return presences;
     }
 
     // Names and pictures for a few people, cached

@@ -8934,6 +8934,9 @@ Ludantoj: {2}</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} ludis {1} unuafoje</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} ludis {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Neniu agado de amikoj en la lastaj 30 tagoj</value>
   </data>

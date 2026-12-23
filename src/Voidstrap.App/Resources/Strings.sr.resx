@@ -8935,6 +8935,9 @@ Voidstrap блокира програме, друге фасцикле и ваш
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} је први пут играо {1}</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} је играо {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Нема активности пријатеља у последњих 30 дана</value>
   </data>

@@ -8928,6 +8928,9 @@ Sakinisha SteamVR sasa?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} alicheza {1} kwa mara ya kwanza</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} alicheza {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Hakuna shughuli za marafiki katika siku 30 zilizopita</value>
   </data>

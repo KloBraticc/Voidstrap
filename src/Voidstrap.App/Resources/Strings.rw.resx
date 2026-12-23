@@ -8935,6 +8935,9 @@ Shyiramo SteamVR ubungubu?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} yakinnye {1} bwa mbere</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} yakinnye {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Nta bikorwa by'inshuti mu minsi 30 ishize</value>
   </data>

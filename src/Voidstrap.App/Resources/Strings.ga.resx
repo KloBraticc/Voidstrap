@@ -8935,6 +8935,9 @@ Suiteáil SteamVR anois?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>D'imir {0} {1} den chéad uair</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>D'imir {0} {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Níl aon ghníomhaíocht cairde le 30 lá anuas</value>
   </data>

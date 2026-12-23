@@ -8935,6 +8935,9 @@ Voidstrap د کتابتون په وړاندې هره فایل د نصبولو د
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} د لومړي ځل لپاره {1} لوبه وکړه</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1} لوبه وکړه</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>په تېرو 30 ورځو کې د ملګرو فعالیت نشته</value>
   </data>

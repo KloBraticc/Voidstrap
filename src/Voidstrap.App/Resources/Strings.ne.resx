@@ -8935,6 +8935,9 @@ Voidstrap ले प्रत्येक फाइललाई लाइब्�
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} ले पहिलो पटक {1} खेले</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} ले {1} खेले</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>पछिल्लो 30 दिनमा साथीहरूको कुनै गतिविधि छैन</value>
   </data>

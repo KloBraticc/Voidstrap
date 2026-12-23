@@ -8934,6 +8934,9 @@ SteamVR indi quraşdırılsın?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} {1} oyununu ilk dəfə oynadı</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1} oyununu oynadı</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Son 30 gündə dost fəaliyyəti yoxdur</value>
   </data>

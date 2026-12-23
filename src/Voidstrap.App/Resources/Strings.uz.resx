@@ -8934,6 +8934,9 @@ SteamVR hozir o'rnatilsinmi?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} {1} ni birinchi marta o'ynadi</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1} ni o'ynadi</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Oxirgi 30 kunda do'stlar faolligi yo'q</value>
   </data>

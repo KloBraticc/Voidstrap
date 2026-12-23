@@ -8935,6 +8935,9 @@ Voidstrap इंस्टॉल करने से पहले प्रत्
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} ने पहली बार {1} खेला</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} ने {1} खेला</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>पिछले 30 दिनों में दोस्तों की कोई गतिविधि नहीं</value>
   </data>

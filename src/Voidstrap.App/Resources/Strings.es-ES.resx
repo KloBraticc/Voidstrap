@@ -9240,6 +9240,9 @@ Jugadores: {2}</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} ha jugado a {1} por primera vez</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} ha jugado a {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Sin actividad de amigos en los últimos 30 días</value>
   </data>

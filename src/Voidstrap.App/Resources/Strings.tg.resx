@@ -8934,6 +8934,9 @@ SteamVR-ро ҳозир насб кунед?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} бори аввал {1}-ро бозӣ кард</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1}-ро бозӣ кард</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Дар 30 рӯзи охир фаъолияти дӯстон нест</value>
   </data>

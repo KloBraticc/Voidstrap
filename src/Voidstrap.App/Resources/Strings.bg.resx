@@ -9240,6 +9240,9 @@ Voidstrap блокира програми, други папки и Вашия �
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} игра {1} за първи път</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} игра {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Няма активност на приятели през последните 30 дни</value>
   </data>

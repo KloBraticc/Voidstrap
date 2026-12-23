@@ -9241,6 +9241,9 @@ Voidstrap은 프로그램, 다른 폴더, Roblox 로그인을 차단하지만 �
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0}님이 {1}을(를) 처음 플레이했습니다</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0}님이 {1}을(를) 플레이했습니다</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>최근 30일 동안 친구 활동이 없습니다</value>
   </data>

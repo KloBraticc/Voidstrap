@@ -8935,6 +8935,9 @@ Uptime: {1}
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} პირველად ითამაშა {1}</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} ითამაშა {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>ბოლო 30 დღეში მეგობრების აქტივობა არ არის</value>
   </data>

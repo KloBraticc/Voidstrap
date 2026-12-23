@@ -9240,6 +9240,9 @@ Nainstalovat SteamVR nyní?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} poprvé hrál {1}</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} hrál {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Žádná aktivita přátel za posledních 30 dní</value>
   </data>

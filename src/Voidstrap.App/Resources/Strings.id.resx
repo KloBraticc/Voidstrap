@@ -9241,6 +9241,9 @@ Instal SteamVR sekarang?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} memainkan {1} untuk pertama kalinya</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} memainkan {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Tidak ada aktivitas teman dalam 30 hari terakhir</value>
   </data>

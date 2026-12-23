@@ -9240,6 +9240,9 @@ Asennetaan SteamVR nyt?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} pelasi {1} ensimmäistä kertaa</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} pelasi {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Ei kavereiden toimintaa viimeisen 30 päivän aikana</value>
   </data>

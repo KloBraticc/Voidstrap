@@ -9240,6 +9240,9 @@ Voidstrap 会阻止程序、其他文件夹和您的 Roblox 登录，但任何�
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} 首次玩了 {1}</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} 玩了 {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>过去 30 天内没有好友动态</value>
   </data>

@@ -12,6 +12,8 @@ public sealed class GameFriendActivity
 
     public bool FirstPlay { get; init; }
 
+    public bool Visit { get; init; }
+
     public long BadgeId { get; init; }
 
     public string BadgeName { get; init; } = "";

@@ -9241,6 +9241,9 @@ Telepítse most az SteamVR-t?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} először játszott ezzel: {1}</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} ezzel játszott: {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Nincs baráti tevékenység az elmúlt 30 napban</value>
   </data>

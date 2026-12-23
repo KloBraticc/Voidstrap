@@ -8935,6 +8935,9 @@ Settu upp SteamVR núna?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} spilaði {1} í fyrsta sinn</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} spilaði {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Engin virkni vina síðustu 30 daga</value>
   </data>

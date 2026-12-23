@@ -8935,6 +8935,9 @@ Voidstrap ସଂସ୍ଥାପନ କରିବା ପୂର୍ବରୁ ଲା�
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} ପ୍ରଥମ ଥର ପାଇଁ {1} ଖେଳିଲେ</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1} ଖେଳିଲେ</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>ଗତ 30 ଦିନରେ କୌଣସି ବନ୍ଧୁ କାର୍ଯ୍ୟକଳାପ ନାହିଁ</value>
   </data>

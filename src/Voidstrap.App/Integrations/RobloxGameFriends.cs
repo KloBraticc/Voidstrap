@@ -26,7 +26,7 @@ public static class RobloxGameFriends
 
     private static readonly TimeSpan ReportLifetime = TimeSpan.FromMinutes(10);
 
-    private static readonly TimeSpan BuildTimeout = TimeSpan.FromMinutes(15);
+    private static readonly TimeSpan BuildTimeout = TimeSpan.FromMinutes(40);
 
     private static readonly TimeSpan ProbeLifetime = TimeSpan.FromDays(1);
 
@@ -101,6 +101,7 @@ public static class RobloxGameFriends
             HashSet<long>? playing = await LoadPlayingAsync(userId, universeId, token).ConfigureAwait(false);
             if (playing == null)
                 return (GameFriendsStatus.Unavailable, []);
+            RefreshWhenPlayersChanged(universeId, playing);
 
             List<ServerFriend> resolved = await RobloxPresence.GetProfilesAsync(playing.ToList(), token).ConfigureAwait(false);
             Dictionary<long, ServerFriend> profiles = resolved.ToDictionary(profile => profile.UserId);
@@ -122,6 +123,16 @@ public static class RobloxGameFriends
             App.Logger.WriteLine(LOG_IDENT, "Friends currently playing could not be loaded: " + ex.Message);
             return (GameFriendsStatus.Unavailable, []);
         }
+    }
+
+    private static void RefreshWhenPlayersChanged(long universeId, HashSet<long> playing)
+    {
+        if (!TryGetReport(universeId, out var entry) || !entry.Finished)
+            return;
+        if (playing.SetEquals(entry.Report.Recent.Where(static friend => friend.InGame).Select(static friend => friend.UserId)))
+            return;
+        if (Reports.TryUpdate(universeId, entry with { Finished = false }, entry))
+            Start(universeId);
     }
 
     private static async Task RunScanAsync(long universeId, CancellationTokenSource cancellation)
@@ -180,7 +191,9 @@ public static class RobloxGameFriends
         scan.UserId = userId;
         scan.Friends = GameFriendsStore.Open(userId, scan.UniverseId);
         scan.Saved = scan.Friends.Values.Any(static friend => friend.Detailed);
-        await PublishAsync(scan, token).ConfigureAwait(false);
+        bool refreshing = TryGetReport(scan.UniverseId, out var shown) && shown.Report.Complete;
+        if (!refreshing)
+            await PublishAsync(scan, token).ConfigureAwait(false);
 
         Task settled = Task.Delay(StartDelayMs, token);
         Task<IReadOnlyList<RobloxBadges.Badge>?> badgesTask = LoadBadgesAsync(scan.UniverseId, token);
@@ -195,8 +208,11 @@ public static class RobloxGameFriends
         foreach (long id in scan.Friends.Keys.Where(id => !known.Contains(id)).ToList())
             scan.Friends.TryRemove(id, out _);
 
+        scan.LastOnline = RobloxFriends.GetLastOnline(friendIds);
         scan.Playing = await LoadPlayingAsync(userId, scan.UniverseId, token).ConfigureAwait(false) ?? [];
-        await PublishAsync(scan, token).ConfigureAwait(false);
+        scan.Visits = FriendVisitStore.Get(scan.UniverseId).Where(visit => known.Contains(visit.UserId)).ToList();
+        if (!refreshing)
+            await PublishAsync(scan, token).ConfigureAwait(false);
 
         IReadOnlyList<RobloxBadges.Badge>? badges = await badgesTask.ConfigureAwait(false);
         if (badges == null)
@@ -207,6 +223,7 @@ public static class RobloxGameFriends
         }
         scan.Badges = badges.OrderByDescending(static badge => badge.AwardedCount).ToList();
         scan.BadgesKnown = true;
+        UpdateProgress(scan, friendIds);
         await PublishAsync(scan, token).ConfigureAwait(false);
         await settled.ConfigureAwait(false);
         if (scan.Badges.Count > 0)
@@ -217,7 +234,7 @@ public static class RobloxGameFriends
         PublishFinal(scan, offline ? GameFriendsStatus.Unavailable : GameFriendsStatus.Ready);
         if (scan.Badges.Count == 0)
         {
-            App.Logger.WriteLine(LOG_IDENT, $"Universe {scan.UniverseId} has no badges, only friends in the game now can be shown");
+            App.Logger.WriteLine(LOG_IDENT, $"Universe {scan.UniverseId} has no badges, only friends seen in the game can be shown");
             return;
         }
         App.Logger.WriteLine(
@@ -228,7 +245,7 @@ public static class RobloxGameFriends
 
     private static async Task CheckFriendsAsync(Scan scan, List<long> friendIds, CancellationToken token)
     {
-        int target = Math.Min(ProbedBadges, scan.Badges.Count);
+        int target = ProbeTarget(scan);
         int badgesRead = Math.Min(scan.Badges.Count, (RobloxBadges.AwardedBudget.Limit - RobloxBadges.OwnAwardedReserve) * BadgesPerRequest);
         IReadOnlyList<RobloxBadges.Badge> detailBadges = scan.Badges.Take(badgesRead).ToList();
         int cost = (badgesRead + BadgesPerRequest - 1) / BadgesPerRequest;
@@ -243,8 +260,7 @@ public static class RobloxGameFriends
             details = PendingDetails(scan);
             if (probes.Count == 0 && details.Count == 0)
                 return;
-            scan.ProbesDone = probes.All(id => scan.Friends.TryGetValue(id, out GameFriendRecord? friend) && friend.Probed > 0);
-            scan.DetailsStarted |= detailed > 0 || (scan.ProbesDone && details.Count == 0);
+            UpdateProgress(scan, friendIds);
             if (probed + detailed > 0)
             {
                 await PublishAsync(scan, token).ConfigureAwait(false);
@@ -254,11 +270,23 @@ public static class RobloxGameFriends
             await PublishAsync(scan, token).ConfigureAwait(false);
             int wait = int.MaxValue;
             if (probes.Count > 0)
-                wait = BadgeProbe.Routes.Min(static route => route.Budget.WaitMs(1));
+            {
+                bool allHidden = probes.All(scan.HiddenInventories.ContainsKey);
+                wait = BadgeProbe.Routes.Where(route => route.ReadsPrivateInventories || !allHidden).Min(static route => route.Budget.WaitMs(1));
+            }
             if (details.Count > 0)
                 wait = Math.Min(wait, RobloxBadges.AwardedBudget.WaitMs(cost + RobloxBadges.OwnAwardedReserve));
             await Task.Delay(Math.Max(wait, MinWaitMs), token).ConfigureAwait(false);
         }
+    }
+
+    private static int ProbeTarget(Scan scan) => Math.Min(ProbedBadges, scan.Badges.Count);
+
+    private static void UpdateProgress(Scan scan, List<long> friendIds)
+    {
+        bool noBadges = scan.Badges.Count == 0;
+        scan.ProbesDone = noBadges || PendingProbes(scan, friendIds, ProbeTarget(scan)).All(id => scan.Friends.GetValueOrDefault(id) is { Probed: > 0 });
+        scan.DetailsDone = noBadges || PendingDetails(scan).All(id => scan.Friends.GetValueOrDefault(id) is { Detailed: true });
     }
 
     private static List<long> PendingProbes(Scan scan, List<long> friendIds, int target)
@@ -268,7 +296,8 @@ public static class RobloxGameFriends
             .Where(id => !scan.Playing.Contains(id) && !scan.Failed.ContainsKey(id))
             .Select(id => (Id: id, Friend: scan.Friends.GetValueOrDefault(id)))
             .Where(entry => entry.Friend == null || (entry.Friend.Awarded.Count == 0 && ProbedOf(entry.Friend, now) < target))
-            .OrderBy(entry => entry.Friend == null ? 0 : ProbedOf(entry.Friend, now))
+            .OrderBy(entry => ProbedOf(entry.Friend, now))
+            .ThenByDescending(entry => scan.LastOnline.GetValueOrDefault(entry.Id))
             .Select(static entry => entry.Id)
             .ToList();
     }
@@ -279,15 +308,19 @@ public static class RobloxGameFriends
     private static List<long> PendingDetails(Scan scan)
     {
         DateTime now = DateTime.UtcNow;
+        HashSet<long> seen = scan.Visits.Select(static visit => visit.UserId).ToHashSet();
         return scan
             .Friends.Where(pair => pair.Value.Awarded.Count > 0)
             .Select(static pair => pair.Key)
             .Union(scan.Playing)
+            .Union(seen)
             .Where(id => !scan.Failed.ContainsKey(id))
             .Select(id => (Id: id, Friend: scan.Friends.GetValueOrDefault(id)))
             .Where(entry => entry.Friend == null || now - entry.Friend.DetailedAt > DetailLifetime)
             .OrderByDescending(entry => scan.Playing.Contains(entry.Id))
             .ThenBy(static entry => entry.Friend?.Detailed == true)
+            .ThenByDescending(entry => seen.Contains(entry.Id))
+            .ThenByDescending(entry => scan.LastOnline.GetValueOrDefault(entry.Id))
             .ThenByDescending(static entry => LastKnown(entry.Friend))
             .Select(static entry => entry.Id)
             .ToList();
@@ -302,10 +335,13 @@ public static class RobloxGameFriends
     private static async Task<int> ProbeAsync(Scan scan, List<long> pending, CancellationToken token)
     {
         List<(BadgeProbe Route, long Id)> batch = [];
+        List<long> remaining = pending.OrderByDescending(scan.HiddenInventories.ContainsKey).ToList();
         foreach (BadgeProbe route in BadgeProbe.Routes)
         {
-            int taken = route.Budget.Take(pending.Count - batch.Count);
-            batch.AddRange(pending.Skip(batch.Count).Take(taken).Select(id => (route, id)).ToList());
+            List<long> allowed = remaining.Where(id => route.ReadsPrivateInventories || !scan.HiddenInventories.ContainsKey(id)).ToList();
+            List<long> taken = allowed.Take(route.Budget.Take(allowed.Count)).ToList();
+            batch.AddRange(taken.Select(id => (route, id)));
+            remaining.RemoveAll(taken.Contains);
         }
         await Parallel
             .ForEachAsync(
@@ -329,6 +365,11 @@ public static class RobloxGameFriends
                     }
                     if (result == BadgeProbeResult.RateLimited)
                         return;
+                    if (result == BadgeProbeResult.Hidden)
+                    {
+                        scan.HiddenInventories[item.Id] = true;
+                        return;
+                    }
                     bool owned = result == BadgeProbeResult.Owned;
                     scan.Friends[item.Id] = friend with
                     {
@@ -438,7 +479,7 @@ public static class RobloxGameFriends
     private static void PublishFinal(Scan scan, GameFriendsStatus status, bool finished = true)
     {
         scan.ProbesDone = true;
-        scan.DetailsStarted = true;
+        scan.DetailsDone = true;
         Publish(
             scan,
             status == GameFriendsStatus.Ready ? Compose(scan) : new GameFriendsReport { Status = status, Complete = true, ActivityComplete = true },
@@ -530,7 +571,7 @@ public static class RobloxGameFriends
     {
         const string LOG_IDENT = "RobloxGameFriends::EnrichProfilesAsync";
 
-        List<long> missing = scan.Played.Union(scan.Playing).Where(id => scan.ProfilesTried.Add(id)).ToList();
+        List<long> missing = scan.Known.Where(id => scan.ProfilesTried.Add(id)).ToList();
         try
         {
             foreach (ServerFriend profile in await RobloxPresence.GetProfilesAsync(missing, token).ConfigureAwait(false))
@@ -550,18 +591,23 @@ public static class RobloxGameFriends
         foreach (RobloxBadges.Badge badge in scan.Badges)
             badgeNames[badge.Id] = badge.Name;
 
+        Dictionary<long, DateTime> lastSeen = scan
+            .Visits.GroupBy(static visit => visit.UserId)
+            .ToDictionary(static group => group.Key, static group => group.Max(static visit => visit.LastSeenUtc));
+
         List<GameFriend> friends = scan
-            .Played.Union(scan.Playing)
-            .Select(id =>
+            .Known.Select(id =>
             {
                 GameFriendRecord? record = scan.Friends.GetValueOrDefault(id);
+                DateTime awarded = record is { Awarded.Count: > 0 } ? record.Awarded.Values.Max() : DateTime.MinValue;
+                DateTime seen = lastSeen.GetValueOrDefault(id);
                 GameFriend friend = new()
                 {
                     UserId = id,
                     InGame = scan.Playing.Contains(id),
                     Earned = record is { Detailed: true } && badgeNames.Count > 0 ? record.Awarded.Count : 0,
                     Total = badgeNames.Count,
-                    LastAwardUtc = record is { Awarded.Count: > 0 } ? record.Awarded.Values.Max() : DateTime.MinValue,
+                    LastPlayedUtc = seen > awarded ? seen : awarded,
                 };
                 ApplyProfile(scan.Profiles, id, name => friend.Name = name, url => friend.HeadshotUrl = url);
                 return friend;
@@ -569,6 +615,7 @@ public static class RobloxGameFriends
             .ToList();
 
         List<GameFriendActivity> activity = new();
+        HashSet<(long UserId, DateTime Day)> firstPlays = [];
         foreach ((long friendId, GameFriendRecord record) in scan.Friends)
         {
             DateTime first = DateTime.MaxValue;
@@ -592,23 +639,36 @@ public static class RobloxGameFriends
                 );
             }
             if (record.Detailed && first != DateTime.MaxValue && now - first <= ActivityWindow)
+            {
                 activity.Add(new GameFriendActivity { UserId = friendId, WhenUtc = first.AddTicks(-1), FirstPlay = true });
+                firstPlays.Add((friendId, first.ToLocalTime().Date));
+            }
         }
+        activity.AddRange(
+            scan.Visits.GroupBy(static visit => (visit.UserId, Day: visit.StartedUtc.ToLocalTime().Date))
+                .Where(group => !firstPlays.Contains(group.Key))
+                .Select(static group => new GameFriendActivity
+                {
+                    UserId = group.Key.UserId,
+                    WhenUtc = group.Max(static visit => visit.StartedUtc),
+                    Visit = true,
+                })
+        );
         activity = activity.OrderByDescending(entry => entry.WhenUtc).Take(MaxActivity).ToList();
         foreach (GameFriendActivity entry in activity)
             ApplyProfile(scan.Profiles, entry.UserId, name => entry.Name = name, url => entry.HeadshotUrl = url);
 
         List<GameFriend> recent = friends
-            .Where(friend => friend.InGame || now - friend.LastAwardUtc <= RecentWindow)
+            .Where(friend => friend.InGame || now - friend.LastPlayedUtc <= RecentWindow)
             .OrderByDescending(friend => friend.InGame)
-            .ThenByDescending(friend => friend.LastAwardUtc)
+            .ThenByDescending(friend => friend.LastPlayedUtc)
             .ToList();
-        List<GameFriend> previous = friends.Except(recent).OrderByDescending(friend => friend.LastAwardUtc).ToList();
+        List<GameFriend> previous = friends.Except(recent).OrderByDescending(friend => friend.LastPlayedUtc).ToList();
         return new GameFriendsReport
         {
             Status = GameFriendsStatus.Ready,
             Complete = scan.ProbesDone || scan.Saved || (scan.Waiting && friends.Count > 0),
-            ActivityComplete = (scan.ProbesDone && scan.DetailsStarted) || (scan.Saved && scan.BadgesKnown) || (scan.Waiting && activity.Count > 0),
+            ActivityComplete = (scan.ProbesDone && scan.DetailsDone) || (scan.Waiting && activity.Count > 0),
             Waiting = scan.Waiting,
             Recent = recent,
             Previous = previous,
@@ -655,7 +715,13 @@ public static class RobloxGameFriends
 
         public bool ProbesDone { get; set; }
 
-        public bool DetailsStarted { get; set; }
+        public bool DetailsDone { get; set; }
+
+        public IReadOnlyList<FriendVisit> Visits { get; set; } = [];
+
+        public IReadOnlyDictionary<long, DateTimeOffset> LastOnline { get; set; } = new Dictionary<long, DateTimeOffset>();
+
+        public ConcurrentDictionary<long, bool> HiddenInventories { get; } = new();
 
         public bool Waiting { get; set; }
 
@@ -667,6 +733,8 @@ public static class RobloxGameFriends
 
         public IEnumerable<long> Played => Friends.Where(static pair => pair.Value.Awarded.Count > 0).Select(static pair => pair.Key);
 
-        public bool HasFriends => Playing.Count > 0 || Played.Any();
+        public IEnumerable<long> Known => Played.Union(Playing).Union(Visits.Select(static visit => visit.UserId));
+
+        public bool HasFriends => Known.Any();
     }
 }

@@ -8929,6 +8929,9 @@ Hametraka SteamVR izao?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>Nilalao {1} voalohany i {0}</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>Nilalao {1} i {0}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Tsy nisy hetsiky ny namana tao anatin'ny 30 andro farany</value>
   </data>

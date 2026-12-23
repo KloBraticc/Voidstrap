@@ -8935,6 +8935,9 @@ Installer SteamVR nå?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} spilte {1} for første gang</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} spilte {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Ingen venneaktivitet de siste 30 dagene</value>
   </data>

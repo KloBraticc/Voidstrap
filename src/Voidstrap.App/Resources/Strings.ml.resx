@@ -8935,6 +8935,9 @@ Voidstrap ഇൻസ്റ്റാളുചെയ്യുന്നതിന് 
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} ആദ്യമായി {1} കളിച്ചു</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1} കളിച്ചു</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>കഴിഞ്ഞ 30 ദിവസങ്ങളിൽ സുഹൃത്തുക്കളുടെ പ്രവർത്തനമില്ല</value>
   </data>

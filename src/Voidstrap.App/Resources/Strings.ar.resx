@@ -9240,6 +9240,9 @@
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>لعب {0} {1} لأول مرة</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>لعب {0} {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>لا يوجد نشاط للأصدقاء خلال آخر 30 يومًا</value>
   </data>

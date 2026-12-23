@@ -14,5 +14,5 @@ public sealed class GameFriend
 
     public int Total { get; init; }
 
-    public DateTime LastAwardUtc { get; init; }
+    public DateTime LastPlayedUtc { get; init; }
 }

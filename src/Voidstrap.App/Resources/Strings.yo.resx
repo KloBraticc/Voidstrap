@@ -8928,6 +8928,9 @@ Fi sori ẹrọ SteamVR bayi?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} ṣe {1} fún ìgbà àkọ́kọ́</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} ṣe {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Kò sí ìṣe àwọn ọ̀rẹ́ ní ọjọ́ 30 sẹ́yìn</value>
   </data>

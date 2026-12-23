@@ -8934,6 +8934,9 @@ SteamVR ကို ယခု ထည့်သွင်းမလား။</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} သည် {1} ကို ပထမဆုံး ကစားခဲ့သည်</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} သည် {1} ကို ကစားခဲ့သည်</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>လွန်ခဲ့သော ရက် 30 အတွင်း သူငယ်ချင်း လှုပ်ရှားမှု မရှိပါ</value>
   </data>

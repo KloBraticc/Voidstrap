@@ -8935,6 +8935,9 @@ Vai instalēt SteamVR tūlīt?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} pirmo reizi spēlēja {1}</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} spēlēja {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Pēdējās 30 dienās nav draugu aktivitātes</value>
   </data>

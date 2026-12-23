@@ -8934,6 +8934,9 @@ Gosod SteamVR nawr?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>Chwaraeodd {0} {1} am y tro cyntaf</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>Chwaraeodd {0} {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Dim gweithgarwch ffrindiau yn y 30 diwrnod diwethaf</value>
   </data>

@@ -8934,6 +8934,9 @@ Kas installida SteamVR kohe?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} mängis {1} esimest korda</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} mängis {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Viimase 30 päeva jooksul pole sõprade tegevust</value>
   </data>

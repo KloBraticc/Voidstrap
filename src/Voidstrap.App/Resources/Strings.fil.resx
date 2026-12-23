@@ -9239,6 +9239,9 @@ I-install ang SteamVR ngayon?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>Unang beses na nilaro ni {0} ang {1}</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>Naglaro si {0} ng {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Walang aktibidad ng kaibigan sa nakaraang 30 araw</value>
   </data>

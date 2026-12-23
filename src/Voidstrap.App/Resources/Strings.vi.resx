@@ -9240,6 +9240,9 @@ Cài đặt SteamVR ngay bây giờ?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} đã chơi {1} lần đầu tiên</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} đã chơi {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Không có hoạt động nào của bạn bè trong 30 ngày qua</value>
   </data>

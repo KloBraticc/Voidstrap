@@ -8935,6 +8935,9 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} ຫຼິ້ນ {1} ເປັນຄັ້ງທຳອິດ</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} ໄດ້ຫຼິ້ນ {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>ບໍ່ມີກິດຈະກຳຂອງໝູ່ໃນ 30 ມື້ທີ່ຜ່ານມາ</value>
   </data>

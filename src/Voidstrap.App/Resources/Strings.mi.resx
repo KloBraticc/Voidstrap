@@ -8934,6 +8934,9 @@ Tāuta SteamVR ināianei?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>I tākaro a {0} i te {1} mō te wā tuatahi</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>I tākaro a {0} i te {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Kāore he mahi a ngā hoa i ngā rā 30 kua hipa</value>
   </data>

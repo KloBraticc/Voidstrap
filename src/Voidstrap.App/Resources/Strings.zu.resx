@@ -8930,6 +8930,9 @@ Faka i-SteamVR manje?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>U {0} udlale {1} okokuqala</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>U {0} udlale {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Awukho umsebenzi wabangane ezinsukwini ezingu 30 ezedlule</value>
   </data>

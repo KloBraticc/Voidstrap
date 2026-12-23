@@ -8935,6 +8935,9 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} បានលេង {1} ជាលើកដំបូង</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} បានលេង {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>គ្មានសកម្មភាពមិត្តភក្តិក្នុងរយៈពេល 30 ថ្ងៃចុងក្រោយ</value>
   </data>

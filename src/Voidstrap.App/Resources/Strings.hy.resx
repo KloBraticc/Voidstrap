@@ -8935,6 +8935,9 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0}-ը առաջին անգամ խաղաց {1}</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0}-ը խաղաց {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Վերջին 30 օրում ընկերների ակտիվություն չկա</value>
   </data>

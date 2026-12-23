@@ -8929,6 +8929,9 @@ Wụnye SteamVR ugbu a?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} gwuru {1} na nke mbụ ya</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} gwuru {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Enweghị ọrụ ndị enyi n'ime ụbọchị 30 gara aga</value>
   </data>

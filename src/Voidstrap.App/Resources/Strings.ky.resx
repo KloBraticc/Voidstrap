@@ -8935,6 +8935,9 @@ SteamVR азыр орнотулбу?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} {1} оюнун биринчи жолу ойноду</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1} оюнун ойноду</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Акыркы 30 күндө достордун аракети жок</value>
   </data>

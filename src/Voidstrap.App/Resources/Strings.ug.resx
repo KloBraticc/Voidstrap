@@ -8934,6 +8934,9 @@ Uptime: {1}
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} {1} نى تۇنجى قېتىم ئوينىدى</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1} نى ئوينىدى</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>ئاخىرقى 30 كۈندە دوستلار پائالىيىتى يوق</value>
   </data>

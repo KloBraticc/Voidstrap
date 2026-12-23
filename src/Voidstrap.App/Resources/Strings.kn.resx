@@ -8935,6 +8935,9 @@ Voidstrap ಪ್ರತಿ ಫೈಲ್ ಅನ್ನು ಸ್ಥಾಪಿಸು�
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} ಮೊದಲ ಬಾರಿಗೆ {1} ಆಡಿದರು</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1} ಆಡಿದರು</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ ಸ್ನೇಹಿತರ ಚಟುವಟಿಕೆ ಇಲ್ಲ</value>
   </data>

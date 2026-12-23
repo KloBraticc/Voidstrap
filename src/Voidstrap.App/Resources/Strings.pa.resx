@@ -8935,6 +8935,9 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} ਨੇ ਪਹਿਲੀ ਵਾਰ {1} ਖੇਡਿਆ</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} ਨੇ {1} ਖੇਡਿਆ</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਦੋਸਤਾਂ ਦੀ ਕੋਈ ਗਤੀਵਿਧੀ ਨਹੀਂ</value>
   </data>

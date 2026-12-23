@@ -8935,6 +8935,9 @@ Installa SteamVR issa?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} lagħab {1} għall-ewwel darba</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} lagħab {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>L-ebda attività tal-ħbieb fl-aħħar 30 jum</value>
   </data>

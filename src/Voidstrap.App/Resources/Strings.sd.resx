@@ -8935,6 +8935,9 @@ Voidstrap هر فائل کي انسٽال ڪرڻ کان پهريان لائبر�
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} پهريون ڀيرو {1} کيڏيو</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1} کيڏيو</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>گذريل 30 ڏينهن ۾ دوستن جي ڪا سرگرمي ناهي</value>
   </data>

@@ -8935,6 +8935,9 @@ Namestite SteamVR zdaj?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} je prvič igral {1}</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} je igral {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>V zadnjih 30 dneh ni dejavnosti prijateljev</value>
   </data>

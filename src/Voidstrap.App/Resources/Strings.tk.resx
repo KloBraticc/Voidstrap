@@ -8934,6 +8934,9 @@ Indi SteamVR guruň?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} {1} oýnuny ilkinji gezek oýnady</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} {1} oýnuny oýnady</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Soňky 30 günde dostlaryň işjeňligi ýok</value>
   </data>

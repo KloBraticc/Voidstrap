@@ -7,6 +7,7 @@ internal enum BadgeProbeResult
     Owned,
     NotOwned,
     RateLimited,
+    Hidden,
 }
 
 internal sealed class BadgeProbe
@@ -22,21 +23,21 @@ internal sealed class BadgeProbe
         new(60, false, "https://inventory.roblox.com/v1/users/{0}/items/Badge/{1}", ReadItems),
     ];
 
-    private readonly bool _refusalIsFailure;
-
     private readonly string _format;
 
     private readonly Func<string, (bool Owned, DateTime When)> _read;
 
-    private BadgeProbe(int perMinute, bool refusalIsFailure, string format, Func<string, (bool Owned, DateTime When)> read)
+    private BadgeProbe(int perMinute, bool readsPrivateInventories, string format, Func<string, (bool Owned, DateTime When)> read)
     {
         Budget = new RateBudget(perMinute);
-        _refusalIsFailure = refusalIsFailure;
+        ReadsPrivateInventories = readsPrivateInventories;
         _format = format;
         _read = read;
     }
 
     public RateBudget Budget { get; }
+
+    public bool ReadsPrivateInventories { get; }
 
     public async Task<(BadgeProbeResult Result, DateTime When)> CheckAsync(long userId, long badgeId, CancellationToken token)
     {
@@ -49,12 +50,13 @@ internal sealed class BadgeProbe
         {
             case HttpStatusCode.TooManyRequests:
                 return (BadgeProbeResult.RateLimited, DateTime.MinValue);
-            case HttpStatusCode.Forbidden when _refusalIsFailure:
+            case HttpStatusCode.Forbidden when ReadsPrivateInventories:
                 Budget.Drain();
                 break;
+            case HttpStatusCode.Forbidden:
+                return (BadgeProbeResult.Hidden, DateTime.MinValue);
             case HttpStatusCode.NoContent:
             case HttpStatusCode.BadRequest:
-            case HttpStatusCode.Forbidden:
             case HttpStatusCode.NotFound:
                 return (BadgeProbeResult.NotOwned, DateTime.MinValue);
         }

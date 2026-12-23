@@ -9239,6 +9239,9 @@ SteamVR jetzt installieren?</value>
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} hat {1} zum ersten Mal gespielt</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} hat {1} gespielt</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>Keine Aktivität von Freunden in den letzten 30 Tagen</value>
   </data>

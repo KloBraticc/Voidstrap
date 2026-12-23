@@ -9240,6 +9240,9 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Library.Friends.FirstPlay" xml:space="preserve">
     <value>{0} เล่น {1} เป็นครั้งแรก</value>
   </data>
+  <data name="Library.Friends.Played" xml:space="preserve">
+    <value>{0} เล่น {1}</value>
+  </data>
   <data name="Library.Friends.NoActivity" xml:space="preserve">
     <value>ไม่มีกิจกรรมของเพื่อนในช่วง 30 วันที่ผ่านมา</value>
   </data>
