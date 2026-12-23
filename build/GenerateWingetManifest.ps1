@@ -93,7 +93,7 @@ LicenseUrl: https://github.com/KloBraticc/Voidstrap/blob/main/LICENSE
 ShortDescription: Fast, customizable Roblox bootstrapper with FastFlags, mods and deep customization
 Description: |-
   Voidstrap is a launcher for Roblox on Windows with FastFlags, custom integrations,
-  multi instance support, modular UI customization and performance tuning. The app
+  modular UI customization and performance tuning. The app
   installs per user, keeps Windows and Linux in sync and updates itself from GitHub.
 Moniker: voidstrap
 Tags:
