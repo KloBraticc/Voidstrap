@@ -64,6 +64,7 @@ FINISH_ARGS=(
   "--socket=pulseaudio"
   "--device=all"
   "--persist=.local/share/fonts"
+  "--persist=.net"
   "--filesystem=xdg-download"
   "--filesystem=xdg-desktop"
   "--filesystem=xdg-data/applications:create"
