@@ -131,6 +131,7 @@ public partial class StudioPluginsView : UserControl
         catch (Exception ex)
             when (ex
                     is HttpRequestException
+                        or Voidstrap.Utility.Http.RateLimitedException
                         or IOException
                         or System.Text.Json.JsonException
                         or OperationCanceledException
@@ -177,6 +178,7 @@ public partial class StudioPluginsView : UserControl
         catch (Exception ex)
             when (ex
                     is HttpRequestException
+                        or Voidstrap.Utility.Http.RateLimitedException
                         or IOException
                         or System.Text.Json.JsonException
                         or OperationCanceledException
