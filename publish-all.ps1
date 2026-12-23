@@ -941,11 +941,10 @@ function Get-ExpectedPackageNames {
         return @("Voidstrap-$Rid.dmg", "Voidstrap-$Rid.zip")
     }
     $names = @("Voidstrap_${Version}_$Rid.tar.gz")
-    $architectures = switch ($Rid) {
-        'linux-x64' { @('amd64', 'x86_64') }
-        'linux-arm64' { @('arm64', 'aarch64') }
-        default { @() }
-    }
+    $architectures = @(switch ($Rid) {
+        'linux-x64' { 'amd64', 'x86_64' }
+        'linux-arm64' { 'arm64', 'aarch64' }
+    })
     if ($architectures.Count -gt 0) {
         $names += "Voidstrap_${Version}_$($architectures[0]).deb"
         foreach ($extension in @('rpm', 'pkg.tar.zst', 'flatpak')) { $names += "Voidstrap_${Version}_$($architectures[1]).$extension" }
