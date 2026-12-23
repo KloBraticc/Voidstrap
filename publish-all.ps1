@@ -25,6 +25,8 @@ $ErrorActionPreference = 'Stop'
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
 $script:WallClockStart = [DateTime]::UtcNow
 $script:ClockWasWrong = $false
+$script:AndroidKeyDiffers = $false
+$AndroidReleaseCertificate = '96560199de630d9107659c38dd8e854d2e23e3565d6b5d381c14600b21b3ac38'
 $script:OutputSnapshot = @{}
 $script:PackagingChains = @()
 $script:PackageContext = $null
@@ -345,6 +347,7 @@ function Assert-ApkIsReleaseSigned {
     if ($output -match 'CN=Android Debug') {
         throw "$Label is signed with the Android debug certificate and must never be published."
     }
+    if ($output -notmatch $AndroidReleaseCertificate) { $script:AndroidKeyDiffers = $true }
 }
 
 function Get-AndroidGradlePropertiesPath {
@@ -2602,6 +2605,9 @@ if ($PackageNotes.Count -gt 0) {
 }
 Write-Host "Output: $Out"
 Write-Host "Time:   $($sw.Elapsed.ToString('mm\:ss'))"
+if ($script:AndroidKeyDiffers) {
+    Write-Host 'Warning: these Android files use a different key than the public releases, so existing installs cannot update to them. Do not upload them. Run the "Android release packages" workflow on the GitHub release instead.' -ForegroundColor Red
+}
 if ($script:ClockWasWrong) {
     Write-Host 'Note:   this build ran while the clock was wrong, so its files carry wrong dates. The builds themselves are correct, and the next run fixes the dates automatically.' -ForegroundColor DarkYellow
 }
