@@ -34,8 +34,22 @@
       </Grid.ColumnDefinitions>
       <Grid Width="36" Height="36" VerticalAlignment="Center">
         <Ellipse Fill="{DynamicResource ControlStrokeColorDefaultBrush}" />
-        <ui:SymbolIcon Symbol="Person24" FontSize="18" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-        <Image Source="{Binding AvatarUrl, Mode=OneWay, TargetNullValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding AvatarUrl, Mode=OneWay}" Visibility="{Binding AvatarUrl, Mode=OneWay, Converter={StaticResource TextToVisibility}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear">
+        <ui:SymbolIcon Symbol="Person24" FontSize="18" Foreground="{DynamicResource TextFillColorTertiaryBrush}">
+          <ui:SymbolIcon.Style>
+            <Style TargetType="ui:SymbolIcon" BasedOn="{StaticResource {x:Type ui:SymbolIcon}}">
+              <Setter Property="Visibility" Value="Collapsed" />
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Source, ElementName=AvatarImage}" Value="{x:Null}">
+                  <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Visibility, ElementName=AvatarImage}" Value="Collapsed">
+                  <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </ui:SymbolIcon.Style>
+        </ui:SymbolIcon>
+        <Image x:Name="AvatarImage" Source="{Binding AvatarUrl, Mode=OneWay, TargetNullValue={x:Null}}" util:DynamicRenderSystem.LinuxImageSource="{Binding AvatarUrl, Mode=OneWay}" Visibility="{Binding AvatarUrl, Mode=OneWay, Converter={StaticResource TextToVisibility}}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="Linear">
           <Image.Clip>
             <EllipseGeometry Center="18,18" RadiusX="18" RadiusY="18" />
           </Image.Clip>
