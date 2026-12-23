@@ -1527,18 +1527,13 @@ internal static class WindowAudit
                 : "transpiler recovery audit: FAIL, a failed transform corrupted the next module"
         );
 
-        PngBitmapEncoder encoder = new();
-        encoder.Frames.Add(
-            BitmapFrame.Create(BitmapSource.Create(1, 1, 96, 96, PixelFormats.Bgra32, null, new byte[] { 0, 0, 255, 255 }, 4))
-        );
-        using System.IO.MemoryStream png = new();
-        encoder.Save(png);
+        byte[] png = new Raster(1, 1, [0, 0, 255, 255]).EncodePng();
         System.Text.Json.Nodes.JsonObject node = new()
         {
             ["type"] = "Image",
             ["props"] = new System.Text.Json.Nodes.JsonObject
             {
-                ["src"] = "data:image/png;base64," + Convert.ToBase64String(png.ToArray()),
+                ["src"] = "data:image/png;base64," + Convert.ToBase64String(png),
                 ["height"] = 32,
             },
             ["children"] = new System.Text.Json.Nodes.JsonArray(),
@@ -8926,15 +8921,9 @@ internal static class WindowAudit
                 && ReferenceEquals(maximize.Style, standardStyle)
                 && ReferenceEquals(restore.Style, standardStyle)
                 && ReferenceEquals(close.Style, closeStyle);
-            bool dimensionsMatch =
-                minimize.Width == 44.0
-                && minimize.Height == 30.0
-                && maximize.Width == 44.0
-                && maximize.Height == 30.0
-                && restore.Width == 44.0
-                && restore.Height == 30.0
-                && close.Width == 44.0
-                && close.Height == 30.0;
+            bool dimensionsMatch = new[] { minimize, maximize, restore, close }.All(static button =>
+                button.Width == 44.0 && button.MinHeight == 30.0
+            );
             bool orderMatches =
                 System.Windows.Controls.Grid.GetColumn(minimize) == 1
                 && System.Windows.Controls.Grid.GetColumn(maximize) == 2
