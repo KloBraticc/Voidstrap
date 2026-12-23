@@ -1,7 +1,7 @@
 #version 450
 
 layout(set=0, binding=0) uniform sampler2D img;
-layout(set=1, binding=0) uniform sampler3D lut;
+layout(set=0, binding=1) uniform sampler3D lut;
 
 //Only works with cubes not with cuboids
 layout(constant_id = 0) const int lutSize = 32;

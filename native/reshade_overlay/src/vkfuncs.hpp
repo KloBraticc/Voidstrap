@@ -3,10 +3,13 @@
     FORVKFUNC(DestroyInstance) \
     FORVKFUNC(EnumerateDeviceExtensionProperties) \
     FORVKFUNC(GetInstanceProcAddr) \
+    FORVKFUNC(GetPhysicalDeviceFeatures) \
     FORVKFUNC(GetPhysicalDeviceFormatProperties) \
+    FORVKFUNC(GetPhysicalDeviceImageFormatProperties) \
     FORVKFUNC(GetPhysicalDeviceMemoryProperties) \
     FORVKFUNC(GetPhysicalDeviceQueueFamilyProperties) \
-    FORVKFUNC(GetPhysicalDeviceProperties)
+    FORVKFUNC(GetPhysicalDeviceProperties) \
+    FORVKFUNC(GetPhysicalDeviceSurfaceCapabilitiesKHR)
 
 #define VK_DEVICE_FUNCS \
     FORVKFUNC(AllocateCommandBuffers) \
@@ -15,24 +18,27 @@
     FORVKFUNC(BeginCommandBuffer) \
     FORVKFUNC(BindBufferMemory) \
     FORVKFUNC(BindImageMemory) \
+    FORVKFUNC(BindImageMemory2) \
+    FORVKFUNC(BindImageMemory2KHR) \
     FORVKFUNC(CmdBeginRenderPass) \
+    FORVKFUNC(CmdBeginRenderPass2) \
+    FORVKFUNC(CmdBeginRenderPass2KHR) \
     FORVKFUNC(CmdBindDescriptorSets) \
-    FORVKFUNC(CmdBindIndexBuffer) \
     FORVKFUNC(CmdBindPipeline) \
-    FORVKFUNC(CmdBindVertexBuffers) \
     FORVKFUNC(CmdBlitImage) \
+    FORVKFUNC(CmdClearColorImage) \
     FORVKFUNC(CmdCopyBufferToImage) \
     FORVKFUNC(CmdCopyImage) \
     FORVKFUNC(CmdCopyImageToBuffer) \
+    FORVKFUNC(CmdDispatch) \
     FORVKFUNC(CmdDraw) \
-    FORVKFUNC(CmdDrawIndexed) \
     FORVKFUNC(CmdEndRenderPass) \
     FORVKFUNC(CmdPipelineBarrier) \
-    FORVKFUNC(CmdPushConstants) \
-    FORVKFUNC(CmdSetScissor) \
-    FORVKFUNC(CmdSetViewport) \
+    FORVKFUNC(CmdResetQueryPool) \
+    FORVKFUNC(CmdWriteTimestamp) \
     FORVKFUNC(CreateBuffer) \
     FORVKFUNC(CreateCommandPool) \
+    FORVKFUNC(CreateComputePipelines) \
     FORVKFUNC(CreateDescriptorPool) \
     FORVKFUNC(CreateDescriptorSetLayout) \
     FORVKFUNC(CreateFence) \
@@ -40,7 +46,9 @@
     FORVKFUNC(CreateGraphicsPipelines) \
     FORVKFUNC(CreateImage) \
     FORVKFUNC(CreateImageView) \
+    FORVKFUNC(CreatePipelineCache) \
     FORVKFUNC(CreatePipelineLayout) \
+    FORVKFUNC(CreateQueryPool) \
     FORVKFUNC(CreateRenderPass) \
     FORVKFUNC(CreateRenderPass2) \
     FORVKFUNC(CreateRenderPass2KHR) \
@@ -60,30 +68,32 @@
     FORVKFUNC(DestroyImage) \
     FORVKFUNC(DestroyImageView) \
     FORVKFUNC(DestroyPipeline) \
+    FORVKFUNC(DestroyPipelineCache) \
     FORVKFUNC(DestroyPipelineLayout) \
+    FORVKFUNC(DestroyQueryPool) \
     FORVKFUNC(DestroyRenderPass) \
     FORVKFUNC(DestroySampler) \
     FORVKFUNC(DestroySemaphore) \
     FORVKFUNC(DestroyShaderModule) \
     FORVKFUNC(DestroySwapchainKHR) \
+    FORVKFUNC(DeviceWaitIdle) \
     FORVKFUNC(EndCommandBuffer) \
-    FORVKFUNC(FlushMappedMemoryRanges) \
-    FORVKFUNC(FreeCommandBuffers) \
-    FORVKFUNC(FreeDescriptorSets) \
     FORVKFUNC(FreeMemory) \
     FORVKFUNC(GetBufferMemoryRequirements) \
     FORVKFUNC(GetDeviceProcAddr) \
     FORVKFUNC(GetDeviceQueue) \
     FORVKFUNC(GetDeviceQueue2) \
     FORVKFUNC(GetImageMemoryRequirements) \
+    FORVKFUNC(GetPipelineCacheData) \
+    FORVKFUNC(GetQueryPoolResults) \
     FORVKFUNC(GetSwapchainImagesKHR) \
     FORVKFUNC(MapMemory) \
+    FORVKFUNC(QueueBindSparse) \
     FORVKFUNC(QueuePresentKHR) \
     FORVKFUNC(QueueSubmit) \
+    FORVKFUNC(QueueSubmit2) \
+    FORVKFUNC(QueueSubmit2KHR) \
     FORVKFUNC(QueueWaitIdle) \
-    FORVKFUNC(DeviceWaitIdle) \
-    FORVKFUNC(ResetCommandPool) \
     FORVKFUNC(ResetFences) \
-    FORVKFUNC(UnmapMemory) \
     FORVKFUNC(UpdateDescriptorSets) \
     FORVKFUNC(WaitForFences)

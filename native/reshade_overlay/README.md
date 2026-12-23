@@ -16,8 +16,14 @@ Voidstrap changes:
 - The FX compiler in `src/reshade` is ReShade's own (crosire/reshade `e613e4d`,
   6.8), with two Voidstrap patches: Windows style include paths (backslashes,
   wrong case) resolve on Linux, and SPIR-V keeps module wide sampler bindings.
-  Effects get the same built-in macros as ReShade 6.8. Effects that need
-  compute shaders are reported as unsupported instead of loading.
+  Effects get the same built-in macros as ReShade 6.8, and compute shaders run.
+- Effects compile and load on a background thread, so the game keeps its frame
+  rate while effects load or change. An effect that fails is skipped and shown
+  in the menu, the others keep running.
+- Each frame needs one extra queue submit. With no effects and the menu closed,
+  frames pass straight through.
+- `VOIDSTRAP_RESHADE_WAIT_EFFECTS=1` makes frames wait until the effects are
+  ready, for tests.
 - Depth: the layer picks the depth buffer that matches the screen (Roblox
   creates several), keeps render passes from discarding it, and copies it
   into an R32F texture each frame. The copy resolves Roblox's 4x MSAA depth

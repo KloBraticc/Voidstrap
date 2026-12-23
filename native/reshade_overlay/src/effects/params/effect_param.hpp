@@ -1,23 +1,24 @@
 #ifndef EFFECT_PARAM_HPP_INCLUDED
 #define EFFECT_PARAM_HPP_INCLUDED
 
-#include <string>
-#include <vector>
-#include <memory>
-#include <utility>
+#include <algorithm>
+#include <bit>
+#include <charconv>
 #include <cstdint>
-#include <sstream>
-#include <locale>
+#include <memory>
+#include <string>
+#include <type_traits>
+#include <utility>
+#include <vector>
 
 namespace vkBasalt
 {
     // Locale-independent float-to-string (always uses '.' as decimal separator)
     inline std::string floatToString(float v)
     {
-        std::ostringstream ss;
-        ss.imbue(std::locale::classic());
-        ss << v;
-        return ss.str();
+        char                       text[32];
+        const std::to_chars_result result = std::to_chars(text, text + sizeof(text), v);
+        return std::string(text, result.ptr);
     }
 
     enum class ParamType
@@ -42,6 +43,14 @@ namespace vkBasalt
         std::string label;       // Display label (from ui_label or name)
         std::string tooltip;     // ui_tooltip - hover description
         std::string uiType;      // ui_type - "slider", "drag", "combo", etc.
+        std::string category;
+        std::string text;
+        std::vector<std::string> items;  // ui_items - combo box options
+        float step = 0.0f;
+        int spacing = 0;
+        bool categoryClosed = false;
+        bool hasRange = false;
+        bool hidden = false;
 
         virtual ParamType getType() const = 0;
         virtual const char* getTypeName() const = 0;
@@ -49,350 +58,152 @@ namespace vkBasalt
         virtual void resetToDefault() = 0;
         virtual std::vector<std::pair<std::string, std::string>> serialize() const = 0;
         virtual std::unique_ptr<EffectParam> clone() const = 0;
+        virtual uint32_t getComponentCount() const = 0;
+        virtual uint32_t getComponentBits(uint32_t component) const = 0;
+        virtual void setComponentBits(uint32_t component, uint32_t bits) = 0;
+        virtual uint32_t getMinimumBits(uint32_t component) const = 0;
+        virtual uint32_t getMaximumBits(uint32_t component) const = 0;
     };
 
-    // Float parameter (scalar)
-    class FloatParam : public EffectParam
+    template<typename Param, typename Value, ParamType paramType>
+    class ScalarParam : public EffectParam
     {
     public:
-        float value = 0.0f;
-        float defaultValue = 0.0f;
-        float minValue = 0.0f;
-        float maxValue = 1.0f;
-        float step = 0.0f;
+        Value value = 0;
+        Value defaultValue = 0;
+        Value minValue = 0;
+        Value maxValue = 1;
 
-        ParamType getType() const override { return ParamType::Float; }
+        ParamType getType() const override { return paramType; }
+        bool hasChanged() const override { return value != defaultValue; }
+        void resetToDefault() override { value = defaultValue; }
+        uint32_t getComponentCount() const override { return 1; }
+
+        uint32_t getComponentBits(uint32_t) const override { return bitsOf(value); }
+        uint32_t getMinimumBits(uint32_t) const override { return bitsOf(minValue); }
+        uint32_t getMaximumBits(uint32_t) const override { return bitsOf(maxValue); }
+
+        void setComponentBits(uint32_t, uint32_t bits) override
+        {
+            if constexpr (std::is_same_v<Value, bool>)
+                value = bits != 0;
+            else
+                value = std::bit_cast<Value>(bits);
+        }
+
+        std::vector<std::pair<std::string, std::string>> serialize() const override
+        {
+            if constexpr (std::is_same_v<Value, bool>)
+                return {{"", value ? "true" : "false"}};
+            else if constexpr (std::is_same_v<Value, float>)
+                return {{"", floatToString(value)}};
+            else
+                return {{"", std::to_string(value)}};
+        }
+
+        std::unique_ptr<EffectParam> clone() const override
+        {
+            return std::make_unique<Param>(static_cast<const Param&>(*this));
+        }
+
+    private:
+        static uint32_t bitsOf(Value number)
+        {
+            if constexpr (std::is_same_v<Value, bool>)
+                return number ? 1 : 0;
+            else
+                return std::bit_cast<uint32_t>(number);
+        }
+    };
+
+    template<typename Param, typename Value, ParamType paramType>
+    class VectorParam : public EffectParam
+    {
+    public:
+        uint32_t componentCount = 2;  // 2, 3, or 4
+        Value value[4] = {};
+        Value defaultValue[4] = {};
+        Value minValue[4] = {};
+        Value maxValue[4] = {1, 1, 1, 1};
+
+        ParamType getType() const override { return paramType; }
+        bool hasChanged() const override { return !std::equal(value, value + componentCount, defaultValue); }
+        void resetToDefault() override { std::copy(defaultValue, defaultValue + componentCount, value); }
+        uint32_t getComponentCount() const override { return componentCount; }
+        uint32_t getComponentBits(uint32_t component) const override { return std::bit_cast<uint32_t>(value[component]); }
+        void setComponentBits(uint32_t component, uint32_t bits) override { value[component] = std::bit_cast<Value>(bits); }
+        uint32_t getMinimumBits(uint32_t component) const override { return std::bit_cast<uint32_t>(minValue[component]); }
+        uint32_t getMaximumBits(uint32_t component) const override { return std::bit_cast<uint32_t>(maxValue[component]); }
+
+        std::vector<std::pair<std::string, std::string>> serialize() const override
+        {
+            std::vector<std::pair<std::string, std::string>> result;
+            for (uint32_t i = 0; i < componentCount; i++)
+            {
+                const std::string key = name + "[" + std::to_string(i) + "]";
+                if constexpr (std::is_same_v<Value, float>)
+                    result.push_back({key, floatToString(value[i])});
+                else
+                    result.push_back({key, std::to_string(value[i])});
+            }
+            return result;
+        }
+
+        std::unique_ptr<EffectParam> clone() const override
+        {
+            return std::make_unique<Param>(static_cast<const Param&>(*this));
+        }
+    };
+
+    class FloatParam : public ScalarParam<FloatParam, float, ParamType::Float>
+    {
+    public:
         const char* getTypeName() const override { return "FLOAT"; }
-
-        bool hasChanged() const override { return value != defaultValue; }
-
-        void resetToDefault() override { value = defaultValue; }
-
-        std::vector<std::pair<std::string, std::string>> serialize() const override
-        {
-            return {{"", floatToString(value)}};
-        }
-
-        std::unique_ptr<EffectParam> clone() const override
-        {
-            auto p = std::make_unique<FloatParam>();
-            p->effectName = effectName;
-            p->name = name;
-            p->label = label;
-            p->tooltip = tooltip;
-            p->uiType = uiType;
-            p->value = value;
-            p->defaultValue = defaultValue;
-            p->minValue = minValue;
-            p->maxValue = maxValue;
-            p->step = step;
-            return p;
-        }
     };
 
-    // Float vector parameter (float2, float3, float4)
-    class FloatVecParam : public EffectParam
+    class FloatVecParam : public VectorParam<FloatVecParam, float, ParamType::FloatVec>
     {
     public:
-        uint32_t componentCount = 2;  // 2, 3, or 4
-        float value[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-        float defaultValue[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-        float minValue[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-        float maxValue[4] = {1.0f, 1.0f, 1.0f, 1.0f};
-        float step = 0.0f;
-
-        ParamType getType() const override { return ParamType::FloatVec; }
-
         const char* getTypeName() const override
         {
-            static const char* names[] = {"FLOAT2", "FLOAT3", "FLOAT4"};
-            if (componentCount >= 2 && componentCount <= 4)
-                return names[componentCount - 2];
-            return "FLOATVEC";
-        }
-
-        bool hasChanged() const override
-        {
-            for (uint32_t i = 0; i < componentCount; i++)
-                if (value[i] != defaultValue[i])
-                    return true;
-            return false;
-        }
-
-        void resetToDefault() override
-        {
-            for (uint32_t i = 0; i < componentCount; i++)
-                value[i] = defaultValue[i];
-        }
-
-        std::vector<std::pair<std::string, std::string>> serialize() const override
-        {
-            std::vector<std::pair<std::string, std::string>> result;
-            for (uint32_t i = 0; i < componentCount; i++)
-                result.push_back({name + "[" + std::to_string(i) + "]", floatToString(value[i])});
-            return result;
-        }
-
-        std::unique_ptr<EffectParam> clone() const override
-        {
-            auto p = std::make_unique<FloatVecParam>();
-            p->effectName = effectName;
-            p->name = name;
-            p->label = label;
-            p->tooltip = tooltip;
-            p->uiType = uiType;
-            p->componentCount = componentCount;
-            for (uint32_t i = 0; i < 4; i++)
-            {
-                p->value[i] = value[i];
-                p->defaultValue[i] = defaultValue[i];
-                p->minValue[i] = minValue[i];
-                p->maxValue[i] = maxValue[i];
-            }
-            p->step = step;
-            return p;
+            return componentCount == 2 ? "FLOAT2" : componentCount == 3 ? "FLOAT3" : "FLOAT4";
         }
     };
 
-    // Int parameter (scalar)
-    class IntParam : public EffectParam
+    class IntParam : public ScalarParam<IntParam, int, ParamType::Int>
     {
     public:
-        int value = 0;
-        int defaultValue = 0;
-        int minValue = 0;
-        int maxValue = 100;
-        float step = 0.0f;
-        std::vector<std::string> items;  // ui_items - combo box options
-
-        ParamType getType() const override { return ParamType::Int; }
         const char* getTypeName() const override { return "INT"; }
-
-        bool hasChanged() const override { return value != defaultValue; }
-
-        void resetToDefault() override { value = defaultValue; }
-
-        std::vector<std::pair<std::string, std::string>> serialize() const override
-        {
-            return {{"", std::to_string(value)}};
-        }
-
-        std::unique_ptr<EffectParam> clone() const override
-        {
-            auto p = std::make_unique<IntParam>();
-            p->effectName = effectName;
-            p->name = name;
-            p->label = label;
-            p->tooltip = tooltip;
-            p->uiType = uiType;
-            p->value = value;
-            p->defaultValue = defaultValue;
-            p->minValue = minValue;
-            p->maxValue = maxValue;
-            p->step = step;
-            p->items = items;
-            return p;
-        }
     };
 
-    // Int vector parameter (int2, int3, int4)
-    class IntVecParam : public EffectParam
+    class IntVecParam : public VectorParam<IntVecParam, int, ParamType::IntVec>
     {
     public:
-        uint32_t componentCount = 2;  // 2, 3, or 4
-        int value[4] = {0, 0, 0, 0};
-        int defaultValue[4] = {0, 0, 0, 0};
-        int minValue[4] = {0, 0, 0, 0};
-        int maxValue[4] = {100, 100, 100, 100};
-        float step = 0.0f;
-
-        ParamType getType() const override { return ParamType::IntVec; }
-
         const char* getTypeName() const override
         {
-            static const char* names[] = {"INT2", "INT3", "INT4"};
-            if (componentCount >= 2 && componentCount <= 4)
-                return names[componentCount - 2];
-            return "INTVEC";
-        }
-
-        bool hasChanged() const override
-        {
-            for (uint32_t i = 0; i < componentCount; i++)
-                if (value[i] != defaultValue[i])
-                    return true;
-            return false;
-        }
-
-        void resetToDefault() override
-        {
-            for (uint32_t i = 0; i < componentCount; i++)
-                value[i] = defaultValue[i];
-        }
-
-        std::vector<std::pair<std::string, std::string>> serialize() const override
-        {
-            std::vector<std::pair<std::string, std::string>> result;
-            for (uint32_t i = 0; i < componentCount; i++)
-                result.push_back({name + "[" + std::to_string(i) + "]", std::to_string(value[i])});
-            return result;
-        }
-
-        std::unique_ptr<EffectParam> clone() const override
-        {
-            auto p = std::make_unique<IntVecParam>();
-            p->effectName = effectName;
-            p->name = name;
-            p->label = label;
-            p->tooltip = tooltip;
-            p->uiType = uiType;
-            p->componentCount = componentCount;
-            for (uint32_t i = 0; i < 4; i++)
-            {
-                p->value[i] = value[i];
-                p->defaultValue[i] = defaultValue[i];
-                p->minValue[i] = minValue[i];
-                p->maxValue[i] = maxValue[i];
-            }
-            p->step = step;
-            return p;
+            return componentCount == 2 ? "INT2" : componentCount == 3 ? "INT3" : "INT4";
         }
     };
 
-    // Uint parameter (scalar unsigned int)
-    class UintParam : public EffectParam
+    class UintParam : public ScalarParam<UintParam, uint32_t, ParamType::Uint>
     {
     public:
-        uint32_t value = 0;
-        uint32_t defaultValue = 0;
-        uint32_t minValue = 0;
-        uint32_t maxValue = 100;
-        float step = 0.0f;
-
-        ParamType getType() const override { return ParamType::Uint; }
         const char* getTypeName() const override { return "UINT"; }
-
-        bool hasChanged() const override { return value != defaultValue; }
-
-        void resetToDefault() override { value = defaultValue; }
-
-        std::vector<std::pair<std::string, std::string>> serialize() const override
-        {
-            return {{"", std::to_string(value)}};
-        }
-
-        std::unique_ptr<EffectParam> clone() const override
-        {
-            auto p = std::make_unique<UintParam>();
-            p->effectName = effectName;
-            p->name = name;
-            p->label = label;
-            p->tooltip = tooltip;
-            p->uiType = uiType;
-            p->value = value;
-            p->defaultValue = defaultValue;
-            p->minValue = minValue;
-            p->maxValue = maxValue;
-            p->step = step;
-            return p;
-        }
     };
 
-    // Uint vector parameter (uint2, uint3, uint4)
-    class UintVecParam : public EffectParam
+    class UintVecParam : public VectorParam<UintVecParam, uint32_t, ParamType::UintVec>
     {
     public:
-        uint32_t componentCount = 2;  // 2, 3, or 4
-        uint32_t value[4] = {0, 0, 0, 0};
-        uint32_t defaultValue[4] = {0, 0, 0, 0};
-        uint32_t minValue[4] = {0, 0, 0, 0};
-        uint32_t maxValue[4] = {100, 100, 100, 100};
-        float step = 0.0f;
-
-        ParamType getType() const override { return ParamType::UintVec; }
-
         const char* getTypeName() const override
         {
-            static const char* names[] = {"UINT2", "UINT3", "UINT4"};
-            if (componentCount >= 2 && componentCount <= 4)
-                return names[componentCount - 2];
-            return "UINTVEC";
-        }
-
-        bool hasChanged() const override
-        {
-            for (uint32_t i = 0; i < componentCount; i++)
-                if (value[i] != defaultValue[i])
-                    return true;
-            return false;
-        }
-
-        void resetToDefault() override
-        {
-            for (uint32_t i = 0; i < componentCount; i++)
-                value[i] = defaultValue[i];
-        }
-
-        std::vector<std::pair<std::string, std::string>> serialize() const override
-        {
-            std::vector<std::pair<std::string, std::string>> result;
-            for (uint32_t i = 0; i < componentCount; i++)
-                result.push_back({name + "[" + std::to_string(i) + "]", std::to_string(value[i])});
-            return result;
-        }
-
-        std::unique_ptr<EffectParam> clone() const override
-        {
-            auto p = std::make_unique<UintVecParam>();
-            p->effectName = effectName;
-            p->name = name;
-            p->label = label;
-            p->tooltip = tooltip;
-            p->uiType = uiType;
-            p->componentCount = componentCount;
-            for (uint32_t i = 0; i < 4; i++)
-            {
-                p->value[i] = value[i];
-                p->defaultValue[i] = defaultValue[i];
-                p->minValue[i] = minValue[i];
-                p->maxValue[i] = maxValue[i];
-            }
-            p->step = step;
-            return p;
+            return componentCount == 2 ? "UINT2" : componentCount == 3 ? "UINT3" : "UINT4";
         }
     };
 
-    // Bool parameter
-    class BoolParam : public EffectParam
+    class BoolParam : public ScalarParam<BoolParam, bool, ParamType::Bool>
     {
     public:
-        bool value = false;
-        bool defaultValue = false;
-
-        ParamType getType() const override { return ParamType::Bool; }
         const char* getTypeName() const override { return "BOOL"; }
-
-        bool hasChanged() const override { return value != defaultValue; }
-
-        void resetToDefault() override { value = defaultValue; }
-
-        std::vector<std::pair<std::string, std::string>> serialize() const override
-        {
-            return {{"", value ? "true" : "false"}};
-        }
-
-        std::unique_ptr<EffectParam> clone() const override
-        {
-            auto p = std::make_unique<BoolParam>();
-            p->effectName = effectName;
-            p->name = name;
-            p->label = label;
-            p->tooltip = tooltip;
-            p->uiType = uiType;
-            p->value = value;
-            p->defaultValue = defaultValue;
-            return p;
-        }
     };
 
     // Helper to clone a vector of params

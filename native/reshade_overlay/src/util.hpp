@@ -1,29 +1,29 @@
 #ifndef UTIL_HPP_INCLUDED
 #define UTIL_HPP_INCLUDED
 
+#include <cstdint>
 #include <string>
 #include <sstream>
 #include <vector>
 
 namespace vkBasalt
 {
+    bool containsCString(const std::vector<const char*>& strings, const char* wanted);
     void addUniqueCString(std::vector<const char*>& stringVector, const char* addString);
 
-    enum class Color
-    {
-        defaultColor,
+    std::string toLower(std::string text);
+    std::string trimmed(const std::string& text);
 
-        black,
-        red,
-        green,
-        yellow,
-        blue,
-        magenta,
-        cyan,
-        white
-    };
+    bool parseConfigLine(const std::string& line, std::string& key, std::string& value);
+    std::string quoteConfigText(const std::string& text);
 
-    void outputInColor(std::string output, Color foreground = Color::defaultColor, Color background = Color::defaultColor);
+    bool parseNumber(const std::string& text, int32_t& result);
+    bool parseNumber(const std::string& text, uint32_t& result);
+    bool parseNumber(const std::string& text, float& result);
+    bool parseBoolean(const std::string& text, bool& result);
+    std::vector<std::string> splitList(const std::string& text);
+
+    bool writeFileAtomically(const std::string& path, const std::string& contents);
 
     template<typename T>
     std::string convertToString(T object)

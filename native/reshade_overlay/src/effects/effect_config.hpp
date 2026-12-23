@@ -23,6 +23,18 @@ namespace vkBasalt
         std::string value;          // Current value (will be passed to compiler)
         std::string defaultValue;   // Default from shader or "1"
         std::string effectName;     // Which effect this belongs to
+
+        bool hasChanged() const { return value != defaultValue; }
+    };
+
+    struct TechniqueInfo
+    {
+        std::string name;
+        std::string label;
+        std::string tooltip;
+        bool        hidden              = false;
+        bool        enabledByDefault    = false;
+        uint32_t    timeoutMilliseconds = 0;
     };
 
     struct EffectConfig
@@ -32,9 +44,13 @@ namespace vkBasalt
         std::string filePath;   // For ReShade: path to .fx file, empty for built-in
         EffectType type = EffectType::BuiltIn;
         bool enabled = true;
+        bool loaded = false;
         std::vector<std::unique_ptr<EffectParam>> parameters;
         std::vector<PreprocessorDefinition> preprocessorDefs;  // ReShade: user-configurable macros
+        std::vector<TechniqueInfo> techniques;
+        std::vector<std::string> chosenTechniques;
         std::string compileError;  // Empty if compiled successfully, error message if failed
+        std::string warnings;
         bool hasFailed() const { return !compileError.empty(); }
     };
 

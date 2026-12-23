@@ -1,383 +1,207 @@
 #include "reshade_uniforms.hpp"
 
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
 #include <cstring>
 #include <ctime>
-#include <cstdlib>
-#include <cmath>
+#include <map>
 
-#include <algorithm>
-
-#include "logger.hpp"
+#include "effects/effect_compiler.hpp"
 
 namespace vkBasalt
 {
-    void enumerateReshadeUniforms(reshadefx::effect_module module)
+    bool EffectUniforms::sourceFromName(const std::string& name, Source& source)
     {
-        for (auto& uniform : module.uniforms)
+        static const auto* const sources = new std::map<std::string, Source>{
+            {"frametime", Source::FrameTime},
+            {"framecount", Source::FrameCount},
+            {"random", Source::Random},
+            {"pingpong", Source::PingPong},
+            {"date", Source::Date},
+            {"timer", Source::Timer},
+            {"key", Source::Key},
+            {"mousepoint", Source::MousePoint},
+            {"mousedelta", Source::MouseDelta},
+            {"mousebutton", Source::MouseButton},
+            {"mousewheel", Source::MouseWheel},
+            {"bufready_depth", Source::DepthReady},
+            {"overlay_open", Source::OverlayOpen},
+            {"ui_open", Source::OverlayOpen},
+        };
+        const auto found = sources->find(name);
+        if (found == sources->end())
+            return false;
+        source = found->second;
+        return true;
+    }
+
+    EffectUniforms::EffectUniforms(const reshadefx::effect_module& module, const std::vector<std::unique_ptr<EffectParam>>& parameters)
+        : values(module.total_uniform_size, 0)
+    {
+        for (const auto& uniform : module.uniforms)
         {
-            auto source = std::find_if(uniform.annotations.begin(), uniform.annotations.end(), [](const auto& a) {
-                              return a.name == "source";
-                          })->value.string_data;
-            Logger::debug(source);
-            Logger::debug("size: " + std::to_string(uniform.size));
-            Logger::debug("offset: " + std::to_string(uniform.offset));
+            const std::string sourceName = annotationString(uniform.annotations, "source");
+            if (sourceName.empty())
+            {
+                const auto parameter =
+                    std::find_if(parameters.begin(), parameters.end(), [&uniform](const auto& candidate) { return candidate->name == uniform.name; });
+                if (parameter == parameters.end())
+                    continue;
+                for (uint32_t i = 0; i < (*parameter)->getComponentCount(); i++)
+                {
+                    const uint32_t bits   = (*parameter)->getComponentBits(i);
+                    const size_t   offset = uniform.offset + i * sizeof(bits);
+                    if (offset + sizeof(bits) <= values.size())
+                        std::memcpy(values.data() + offset, &bits, sizeof(bits));
+                }
+                continue;
+            }
+
+            Runtime runtime;
+            if (!sourceFromName(sourceName, runtime.source))
+                continue;
+            const std::string mode = annotationString(uniform.annotations, "mode");
+            const bool        toggles = mode == "toggle" || annotationInt(uniform.annotations, "toggle", 0, 0) != 0;
+            runtime.uniform   = uniform;
+            runtime.keyMode   = toggles ? KeyMode::Toggle : mode == "press" ? KeyMode::Press : KeyMode::Hold;
+            runtime.keyCode   = annotationInt(uniform.annotations, "keycode", 0, 0);
+            runtime.minimum   = annotationFloat(uniform.annotations, "min", 0, 0.0f);
+            runtime.maximum   = annotationFloat(uniform.annotations, "max", 0, runtime.source == Source::PingPong ? 1.0f : 0.0f);
+            runtime.stepMin   = annotationFloat(uniform.annotations, "step", 0, 0.0f);
+            runtime.stepMax   = 0.0f;
+            runtime.smoothing = annotationFloat(uniform.annotations, "smoothing", 0, 0.0f);
+            for (const auto& annotation : uniform.annotations)
+                if (annotation.name == "step" && annotation.type.components() > 1)
+                    runtime.stepMax = annotationFloat(uniform.annotations, "step", 1, 0.0f);
+            if (runtime.source == Source::Random)
+            {
+                const bool limited = std::any_of(
+                    uniform.annotations.begin(), uniform.annotations.end(), [](const auto& annotation) { return annotation.name == "max"; });
+                runtime.minimum = static_cast<float>(annotationInt(uniform.annotations, "min", 0, 0));
+                runtime.maximum = limited ? static_cast<float>(annotationInt(uniform.annotations, "max", 0, 0)) : static_cast<float>(RAND_MAX);
+            }
+            runtimes.push_back(std::move(runtime));
         }
     }
 
-    std::vector<std::shared_ptr<ReshadeUniform>> createReshadeUniforms(reshadefx::effect_module module)
+    bool EffectUniforms::usesInput() const
     {
-        std::vector<std::shared_ptr<ReshadeUniform>> uniforms;
-        for (auto& uniform : module.uniforms)
-        {
-            auto source = std::find_if(uniform.annotations.begin(), uniform.annotations.end(), [](const auto& a) {
-                              return a.name == "source";
-                          })->value.string_data;
-            if (source == "frametime")
-            {
-                uniforms.push_back(std::shared_ptr<ReshadeUniform>(new FrameTimeUniform(uniform)));
-            }
-            else if (source == "framecount")
-            {
-                uniforms.push_back(std::shared_ptr<ReshadeUniform>(new FrameCountUniform(uniform)));
-            }
-            else if (source == "date")
-            {
-                uniforms.push_back(std::shared_ptr<ReshadeUniform>(new DateUniform(uniform)));
-            }
-            else if (source == "timer")
-            {
-                uniforms.push_back(std::shared_ptr<ReshadeUniform>(new TimerUniform(uniform)));
-            }
-            else if (source == "pingpong")
-            {
-                uniforms.push_back(std::shared_ptr<ReshadeUniform>(new PingPongUniform(uniform)));
-            }
-            else if (source == "random")
-            {
-                uniforms.push_back(std::shared_ptr<ReshadeUniform>(new RandomUniform(uniform)));
-            }
-            else if (source == "key")
-            {
-                uniforms.push_back(std::shared_ptr<ReshadeUniform>(new KeyUniform(uniform)));
-            }
-            else if (source == "mousebutton")
-            {
-                uniforms.push_back(std::shared_ptr<ReshadeUniform>(new MouseButtonUniform(uniform)));
-            }
-            else if (source == "mousepoint")
-            {
-                uniforms.push_back(std::shared_ptr<ReshadeUniform>(new MousePointUniform(uniform)));
-            }
-            else if (source == "mousedelta")
-            {
-                uniforms.push_back(std::shared_ptr<ReshadeUniform>(new MouseDeltaUniform(uniform)));
-            }
-            else if (source == "bufready_depth")
-            {
-                uniforms.push_back(std::shared_ptr<ReshadeUniform>(new DepthUniform(uniform)));
-            }
-        }
-        return uniforms;
+        return std::any_of(runtimes.begin(), runtimes.end(), [](const Runtime& runtime) {
+            return runtime.source >= Source::Key && runtime.source <= Source::MouseWheel;
+        });
     }
 
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    FrameTimeUniform::FrameTimeUniform(reshadefx::uniform uniformInfo)
+    void EffectUniforms::store(const reshadefx::uniform& uniform, std::initializer_list<double> components)
     {
-        auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
-        if (source->value.string_data != "frametime")
+        const uint32_t capacity = std::max<uint32_t>(uniform.type.components(), 1);
+        uint32_t       index    = 0;
+        for (double component : components)
         {
-            Logger::err("Tried to create a FrameTimeUniform from a non frametime uniform_info");
+            const size_t offset = uniform.offset + index * sizeof(uint32_t);
+            if (index++ >= capacity || offset + sizeof(uint32_t) > values.size())
+                return;
+
+            uint32_t bits = 0;
+            if (uniform.type.is_floating_point())
+                bits = std::bit_cast<uint32_t>(static_cast<float>(component));
+            else if (uniform.type.is_boolean())
+                bits = component != 0.0 ? 1 : 0;
+            else
+                bits = static_cast<uint32_t>(static_cast<int64_t>(component));
+            std::memcpy(values.data() + offset, &bits, sizeof(bits));
         }
-        lastFrame = std::chrono::high_resolution_clock::now();
-        offset    = uniformInfo.offset;
-        size      = uniformInfo.size;
-    }
-    void FrameTimeUniform::update(void* mapedBuffer)
-    {
-        auto                                     currentFrame = std::chrono::high_resolution_clock::now();
-        std::chrono::duration<float, std::milli> duration     = currentFrame - lastFrame;
-        lastFrame                                             = currentFrame;
-        float frametime                                       = duration.count();
-        std::memcpy((uint8_t*) mapedBuffer + offset, &(frametime), sizeof(float));
-    }
-    FrameTimeUniform::~FrameTimeUniform()
-    {
     }
 
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    FrameCountUniform::FrameCountUniform(reshadefx::uniform uniformInfo)
+    void EffectUniforms::updateDate(const Runtime& runtime)
     {
-        auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
-        if (source->value.string_data != "framecount")
-        {
-            Logger::err("Tried to create a FrameCountUniform from a non framecount uniform_info");
-        }
-        offset = uniformInfo.offset;
-        size   = uniformInfo.size;
-    }
-    void FrameCountUniform::update(void* mapedBuffer)
-    {
-        std::memcpy((uint8_t*) mapedBuffer + offset, &(count), sizeof(int32_t));
-        count++;
-    }
-    FrameCountUniform::~FrameCountUniform()
-    {
+        const std::time_t now   = std::time(nullptr);
+        std::tm           local = {};
+        localtime_r(&now, &local);
+        store(runtime.uniform,
+              {local.tm_year + 1900.0, local.tm_mon + 1.0, static_cast<double>(local.tm_mday), local.tm_hour * 3600.0 + local.tm_min * 60.0 + local.tm_sec});
     }
 
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    DateUniform::DateUniform(reshadefx::uniform uniformInfo)
+    void EffectUniforms::updatePingPong(Runtime& runtime, float seconds)
     {
-        auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
-        if (source->value.string_data != "date")
+        const float range     = runtime.stepMax - runtime.stepMin + 1.0f;
+        float       increment = runtime.stepMin;
+        if (runtime.stepMax != 0.0f && range > 0.0f)
+            increment += std::fmod(static_cast<float>(std::rand()), range);
+
+        const float distance = runtime.direction >= 0.0f ? runtime.maximum - runtime.value : runtime.value - runtime.minimum;
+        increment            = std::max(increment - std::max(0.0f, runtime.smoothing - distance), 0.05f) * seconds;
+        runtime.value += runtime.direction >= 0.0f ? increment : -increment;
+        if (runtime.value >= runtime.maximum && runtime.direction >= 0.0f)
         {
-            Logger::err("Tried to create a DateUniform from a non date uniform_info");
+            runtime.value     = runtime.maximum;
+            runtime.direction = -1.0f;
         }
-        offset = uniformInfo.offset;
-        size   = uniformInfo.size;
-    }
-    void DateUniform::update(void* mapedBuffer)
-    {
-        auto        now         = std::chrono::system_clock::now();
-        std::time_t nowC        = std::chrono::system_clock::to_time_t(now);
-        struct tm*  currentTime = std::localtime(&nowC);
-        float       year        = 1900.0f + static_cast<float>(currentTime->tm_year);
-        float       month       = 1.0f + static_cast<float>(currentTime->tm_mon);
-        float       day         = static_cast<float>(currentTime->tm_mday);
-        float       seconds     = static_cast<float>((currentTime->tm_hour * 60 + currentTime->tm_min) * 60 + currentTime->tm_sec);
-        float       date[]      = {year, month, day, seconds};
-        std::memcpy((uint8_t*) mapedBuffer + offset, date, sizeof(float) * 4);
-    }
-    DateUniform::~DateUniform()
-    {
+        else if (runtime.value <= runtime.minimum && runtime.direction < 0.0f)
+        {
+            runtime.value     = runtime.minimum;
+            runtime.direction = 1.0f;
+        }
+        store(runtime.uniform, {runtime.value, runtime.direction});
     }
 
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    TimerUniform::TimerUniform(reshadefx::uniform uniformInfo)
+    void EffectUniforms::updateButton(Runtime& runtime, bool down, bool pressed)
     {
-        auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
-        if (source->value.string_data != "timer")
+        switch (runtime.keyMode)
         {
-            Logger::err("Tried to create a TimerUniform from a non timer uniform_info");
+            case KeyMode::Hold: runtime.active = down; break;
+            case KeyMode::Press: runtime.active = pressed; break;
+            case KeyMode::Toggle: runtime.active = runtime.active != pressed; break;
         }
-        start  = std::chrono::high_resolution_clock::now();
-        offset = uniformInfo.offset;
-        size   = uniformInfo.size;
-    }
-    void TimerUniform::update(void* mapedBuffer)
-    {
-        auto                                     currentFrame = std::chrono::high_resolution_clock::now();
-        std::chrono::duration<float, std::milli> duration     = currentFrame - start;
-        float                                    timer        = duration.count();
-        std::memcpy((uint8_t*) mapedBuffer + offset, &(timer), sizeof(float));
-    }
-    TimerUniform::~TimerUniform()
-    {
+        store(runtime.uniform, {runtime.active ? 1.0 : 0.0});
     }
 
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    PingPongUniform::PingPongUniform(reshadefx::uniform uniformInfo)
+    void EffectUniforms::updateWheel(Runtime& runtime, float delta)
     {
-        auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
-        if (source->value.string_data != "pingpong")
-        {
-            Logger::err("Tried to create a PingPongUniform from a non pingpong uniform_info");
-        }
-        if (auto minAnnotation =
-                std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "min"; });
-            minAnnotation != uniformInfo.annotations.end())
-        {
-            min = minAnnotation->type.is_floating_point() ? minAnnotation->value.as_float[0] : static_cast<float>(minAnnotation->value.as_int[0]);
-        }
-        if (auto maxAnnotation =
-                std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "max"; });
-            maxAnnotation != uniformInfo.annotations.end())
-        {
-            max = maxAnnotation->type.is_floating_point() ? maxAnnotation->value.as_float[0] : static_cast<float>(maxAnnotation->value.as_int[0]);
-        }
-        if (auto smoothingAnnotation =
-                std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "smoothing"; });
-            smoothingAnnotation != uniformInfo.annotations.end())
-        {
-            smoothing = smoothingAnnotation->type.is_floating_point() ? smoothingAnnotation->value.as_float[0]
-                                                                      : static_cast<float>(smoothingAnnotation->value.as_int[0]);
-        }
-        if (auto stepAnnotation =
-                std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "step"; });
-            stepAnnotation != uniformInfo.annotations.end())
-        {
-            stepMin =
-                stepAnnotation->type.is_floating_point() ? stepAnnotation->value.as_float[0] : static_cast<float>(stepAnnotation->value.as_int[0]);
-            stepMax =
-                stepAnnotation->type.is_floating_point() ? stepAnnotation->value.as_float[1] : static_cast<float>(stepAnnotation->value.as_int[1]);
-        }
-
-        lastFrame = std::chrono::high_resolution_clock::now();
-
-        offset = uniformInfo.offset;
-        size   = uniformInfo.size;
+        runtime.value += delta * (runtime.stepMin != 0.0f ? runtime.stepMin : 1.0f);
+        if (runtime.minimum < runtime.maximum)
+            runtime.value = std::clamp(runtime.value, runtime.minimum, runtime.maximum);
+        store(runtime.uniform, {runtime.value, delta});
     }
-    void PingPongUniform::update(void* mapedBuffer)
+
+    void EffectUniforms::update(const FrameState& state)
     {
-        auto currentFrame = std::chrono::high_resolution_clock::now();
-
-        std::chrono::duration<float, std::ratio<1>> frameTime = currentFrame - lastFrame;
-
-        float increment = stepMax == 0 ? stepMin : (stepMin + std::fmod(static_cast<float>(std::rand()), stepMax - stepMin + 1.0f));
-        if (currentValue[1] >= 0)
+        for (auto& runtime : runtimes)
         {
-            increment = std::max(increment - std::max(0.0f, smoothing - (max - currentValue[0])), 0.05f);
-            increment *= frameTime.count();
-
-            if ((currentValue[0] += increment) >= max)
+            const auto& input = state.input;
+            switch (runtime.source)
             {
-                currentValue[0] = max, currentValue[1] = -1.0f;
+                case Source::FrameTime: store(runtime.uniform, {state.frameMilliseconds}); break;
+                case Source::FrameCount:
+                    if (runtime.uniform.type.is_boolean())
+                        store(runtime.uniform, {state.frameCount % 2 == 0 ? 1.0 : 0.0});
+                    else
+                        store(runtime.uniform, {static_cast<double>(state.frameCount % INT32_MAX)});
+                    break;
+                case Source::Random:
+                {
+                    const int64_t minimum = static_cast<int64_t>(runtime.minimum);
+                    const int64_t span    = std::abs(static_cast<int64_t>(runtime.maximum) - minimum) + 1;
+                    store(runtime.uniform, {static_cast<double>(minimum + std::rand() % span)});
+                    break;
+                }
+                case Source::PingPong: updatePingPong(runtime, static_cast<float>(state.frameMilliseconds / 1000.0)); break;
+                case Source::Date: updateDate(runtime); break;
+                case Source::Timer: store(runtime.uniform, {std::fmod(state.timerMilliseconds, 4294967296.0)}); break;
+                case Source::Key:
+                    if (runtime.keyCode > 7 && runtime.keyCode < 256)
+                        updateButton(runtime, input.keysDown[runtime.keyCode], input.keysPressed[runtime.keyCode]);
+                    break;
+                case Source::MousePoint: store(runtime.uniform, {input.mouseX, input.mouseY}); break;
+                case Source::MouseDelta: store(runtime.uniform, {input.mouseDeltaX, input.mouseDeltaY}); break;
+                case Source::MouseButton:
+                    if (runtime.keyCode >= 0 && runtime.keyCode < 5)
+                        updateButton(runtime, input.buttonsDown[runtime.keyCode], input.buttonsPressed[runtime.keyCode]);
+                    break;
+                case Source::MouseWheel: updateWheel(runtime, input.mouseWheel); break;
+                case Source::DepthReady: store(runtime.uniform, {state.depthAvailable ? 1.0 : 0.0}); break;
+                case Source::OverlayOpen: store(runtime.uniform, {state.overlayOpen ? 1.0 : 0.0}); break;
             }
         }
-        else
-        {
-            increment = std::max(increment - std::max(0.0f, smoothing - (currentValue[0] - min)), 0.05f);
-            increment *= frameTime.count();
-
-            if ((currentValue[0] -= increment) <= min)
-            {
-                currentValue[0] = min, currentValue[1] = 1.0f;
-            }
-        }
-        std::memcpy((uint8_t*) mapedBuffer + offset, currentValue, sizeof(float) * 2);
-    }
-    PingPongUniform::~PingPongUniform()
-    {
-    }
-
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    RandomUniform::RandomUniform(reshadefx::uniform uniformInfo)
-    {
-        auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
-        if (source->value.string_data != "random")
-        {
-            Logger::err("Tried to create a RandomUniform from a non random uniform_info");
-        }
-        if (auto minAnnotation =
-                std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "min"; });
-            minAnnotation != uniformInfo.annotations.end())
-        {
-            min = minAnnotation->type.is_integral() ? minAnnotation->value.as_int[0] : static_cast<int>(minAnnotation->value.as_float[0]);
-        }
-        if (auto maxAnnotation =
-                std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "max"; });
-            maxAnnotation != uniformInfo.annotations.end())
-        {
-            max = maxAnnotation->type.is_integral() ? maxAnnotation->value.as_int[0] : static_cast<int>(maxAnnotation->value.as_float[0]);
-        }
-        offset = uniformInfo.offset;
-        size   = uniformInfo.size;
-    }
-    void RandomUniform::update(void* mapedBuffer)
-    {
-        int32_t value = min + (std::rand() % (max - min + 1));
-        std::memcpy((uint8_t*) mapedBuffer + offset, &(value), sizeof(int32_t));
-    }
-    RandomUniform::~RandomUniform()
-    {
-    }
-
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    KeyUniform::KeyUniform(reshadefx::uniform uniformInfo)
-    {
-        auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
-        if (source->value.string_data != "key")
-        {
-            Logger::err("Tried to create a KeyUniform from a non key uniform_info");
-        }
-        offset = uniformInfo.offset;
-        size   = uniformInfo.size;
-    }
-    void KeyUniform::update(void* mapedBuffer)
-    {
-        VkBool32 keyDown = VK_FALSE; // TODO
-        std::memcpy((uint8_t*) mapedBuffer + offset, &(keyDown), sizeof(VkBool32));
-    }
-    KeyUniform::~KeyUniform()
-    {
-    }
-
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    MouseButtonUniform::MouseButtonUniform(reshadefx::uniform uniformInfo)
-    {
-        auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
-        if (source->value.string_data != "mousebutton")
-        {
-            Logger::err("Tried to create a MouseButtonUniform from a non mousebutton uniform_info");
-        }
-        offset = uniformInfo.offset;
-        size   = uniformInfo.size;
-    }
-    void MouseButtonUniform::update(void* mapedBuffer)
-    {
-        VkBool32 keyDown = VK_FALSE; // TODO
-        std::memcpy((uint8_t*) mapedBuffer + offset, &(keyDown), sizeof(VkBool32));
-    }
-    MouseButtonUniform::~MouseButtonUniform()
-    {
-    }
-
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    MousePointUniform::MousePointUniform(reshadefx::uniform uniformInfo)
-    {
-        auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
-        if (source->value.string_data != "mousepoint")
-        {
-            Logger::err("Tried to create a MousePointUniform from a non mousepoint uniform_info");
-        }
-        offset = uniformInfo.offset;
-        size   = uniformInfo.size;
-    }
-    void MousePointUniform::update(void* mapedBuffer)
-    {
-        float point[2] = {0.0f, 0.0f}; // TODO
-        std::memcpy((uint8_t*) mapedBuffer + offset, point, sizeof(float) * 2);
-    }
-    MousePointUniform::~MousePointUniform()
-    {
-    }
-
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    MouseDeltaUniform::MouseDeltaUniform(reshadefx::uniform uniformInfo)
-    {
-        auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
-        if (source->value.string_data != "mousedelta")
-        {
-            Logger::err("Tried to create a MouseDeltaUniform from a non mousedelta uniform_info");
-        }
-        offset = uniformInfo.offset;
-        size   = uniformInfo.size;
-    }
-    void MouseDeltaUniform::update(void* mapedBuffer)
-    {
-        float delta[2] = {0.0f, 0.0f}; // TODO
-        std::memcpy((uint8_t*) mapedBuffer + offset, delta, sizeof(float) * 2);
-    }
-    MouseDeltaUniform::~MouseDeltaUniform()
-    {
-    }
-
-    //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    DepthUniform::DepthUniform(reshadefx::uniform uniformInfo)
-    {
-        auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
-        if (source->value.string_data != "bufready_depth")
-        {
-            Logger::err("Tried to create a DepthUniform from a non bufready_depth uniform_info");
-        }
-        offset = uniformInfo.offset;
-        size   = uniformInfo.size;
-    }
-    void DepthUniform::update(void* mapedBuffer)
-    {
-        VkBool32 hasDepth = VK_FALSE; // TODO
-        std::memcpy((uint8_t*) mapedBuffer + offset, &(hasDepth), sizeof(VkBool32));
-    }
-    DepthUniform::~DepthUniform()
-    {
     }
 } // namespace vkBasalt

@@ -1,183 +1,123 @@
 #include "debug_dump.hpp"
-#include "buffer.hpp"
-#include "command_buffer.hpp"
-#include "logger.hpp"
 
 #include <algorithm>
-#include <cstdio>
 #include <cstdlib>
-#include <cstring>
-#include <limits>
-#include <string>
+#include <fstream>
 #include <sys/stat.h>
 #include <unistd.h>
-#include <vector>
+
+#include "logger.hpp"
 
 namespace vkBasalt
 {
-    static std::string dumpDirectory()
+    namespace
     {
-        const char* dir = std::getenv("VOIDSTRAP_RESHADE_DUMP_DIR");
-        return dir ? std::string(dir) : std::string();
-    }
+        const std::string& dumpDirectory()
+        {
+            static const auto* const directory = [] {
+                const char* value = std::getenv("VOIDSTRAP_RESHADE_DUMP_DIR");
+                return new std::string(value != nullptr ? value : "");
+            }();
+            return *directory;
+        }
+    } // namespace
 
     bool dumpRequested()
     {
-        static const std::string dir = dumpDirectory();
-        if (dir.empty())
-            return false;
-        struct stat st;
-        return stat((dir + "/request").c_str(), &st) == 0;
+        struct stat status;
+        return !dumpDirectory().empty() && stat((dumpDirectory() + "/request").c_str(), &status) == 0;
     }
 
-    static bool copyToHost(LogicalDevice* pLogicalDevice, VkImage image, VkImageAspectFlags aspect, VkImageLayout layout,
-                           VkExtent2D extent, uint32_t texelSize, std::vector<uint8_t>& out)
+    FrameDump::FrameDump(LogicalDevice* pLogicalDevice, VkFormat format, VkExtent2D extent)
+        : objects(pLogicalDevice), format(format), extent(extent)
     {
-        VkDeviceSize size = VkDeviceSize(extent.width) * extent.height * texelSize;
-        VkBuffer buffer;
-        VkDeviceMemory memory;
-        createBuffer(pLogicalDevice, size, VK_BUFFER_USAGE_TRANSFER_DST_BIT,
-                     VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, buffer, memory);
+        unlink((dumpDirectory() + "/request").c_str());
+        const VkDeviceSize size = VkDeviceSize(extent.width) * extent.height * 8;
+        input                   = objects.createHostBuffer(size, VK_BUFFER_USAGE_TRANSFER_DST_BIT);
+        output                  = objects.createHostBuffer(size, VK_BUFFER_USAGE_TRANSFER_DST_BIT);
+        depth                   = objects.createHostBuffer(size, VK_BUFFER_USAGE_TRANSFER_DST_BIT);
+    }
 
-        VkCommandBuffer cmd = allocateCommandBuffer(pLogicalDevice, 1)[0];
-
-        VkCommandBufferBeginInfo begin = {};
-        begin.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
-        begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
-        pLogicalDevice->vkd.BeginCommandBuffer(cmd, &begin);
-
-        VkImageMemoryBarrier barrier = {};
-        barrier.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
-        barrier.srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT;
-        barrier.dstAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
-        barrier.oldLayout = layout;
-        barrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
-        barrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-        barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-        barrier.image = image;
-        barrier.subresourceRange = {aspect, 0, 1, 0, 1};
-        pLogicalDevice->vkd.CmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, nullptr, 0,
-                                               nullptr, 1, &barrier);
-
+    void FrameDump::copy(VkCommandBuffer commandBuffer, Barriers& barriers, VkImage image, const HostBuffer& target, ImageUse before)
+    {
+        barriers.assume(image, before);
+        barriers.use(image, ImageUse::TransferSource);
         VkBufferImageCopy region = {};
-        region.imageSubresource = {aspect & VK_IMAGE_ASPECT_DEPTH_BIT ? VkImageAspectFlags(VK_IMAGE_ASPECT_DEPTH_BIT) : aspect, 0, 0, 1};
-        region.imageExtent = {extent.width, extent.height, 1};
-        pLogicalDevice->vkd.CmdCopyImageToBuffer(cmd, image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, buffer, 1, &region);
-
-        barrier.srcAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
-        barrier.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT;
-        barrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
-        barrier.newLayout = layout;
-        pLogicalDevice->vkd.CmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, 0, 0, nullptr, 0,
-                                               nullptr, 1, &barrier);
-        pLogicalDevice->vkd.EndCommandBuffer(cmd);
-
-        VkSubmitInfo submit = {};
-        submit.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
-        submit.commandBufferCount = 1;
-        submit.pCommandBuffers = &cmd;
-        bool ok = pLogicalDevice->vkd.QueueSubmit(pLogicalDevice->queue, 1, &submit, VK_NULL_HANDLE) == VK_SUCCESS;
-        pLogicalDevice->vkd.QueueWaitIdle(pLogicalDevice->queue);
-
-        if (ok)
-        {
-            void* data = nullptr;
-            pLogicalDevice->vkd.MapMemory(pLogicalDevice->device, memory, 0, size, 0, &data);
-            out.assign(static_cast<uint8_t*>(data), static_cast<uint8_t*>(data) + size);
-            pLogicalDevice->vkd.UnmapMemory(pLogicalDevice->device, memory);
-        }
-        pLogicalDevice->vkd.FreeCommandBuffers(pLogicalDevice->device, pLogicalDevice->commandPool, 1, &cmd);
-        pLogicalDevice->vkd.DestroyBuffer(pLogicalDevice->device, buffer, nullptr);
-        pLogicalDevice->vkd.FreeMemory(pLogicalDevice->device, memory, nullptr);
-        return ok;
+        region.imageSubresource  = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+        region.imageExtent       = {extent.width, extent.height, 1};
+        objects.device()->vkd.CmdCopyImageToBuffer(
+            commandBuffer, image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, target.buffer, 1, &region);
+        barriers.use(image, before);
     }
 
-    void dumpFrame(LogicalDevice* pLogicalDevice, VkImage colorImage, VkFormat colorFormat, VkExtent2D extent,
-                   VkImage depthImage, VkFormat depthFormat, VkExtent2D depthExtent, VkImage inputImage)
+    void FrameDump::recordInput(VkCommandBuffer commandBuffer, VkImage window)
     {
-        static int counter = 0;
-        const std::string dir = dumpDirectory();
-        unlink((dir + "/request").c_str());
-        pLogicalDevice->vkd.QueueWaitIdle(pLogicalDevice->queue);
-        int n = counter++;
-
-        std::vector<uint8_t> pixels;
-        if (copyToHost(pLogicalDevice, colorImage, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, extent, 4, pixels))
-        {
-            bool bgr = colorFormat == VK_FORMAT_B8G8R8A8_UNORM || colorFormat == VK_FORMAT_B8G8R8A8_SRGB;
-            std::string path = dir + "/frame-" + std::to_string(n) + ".ppm";
-            if (FILE* f = fopen(path.c_str(), "wb"))
-            {
-                fprintf(f, "P6\n%u %u\n255\n", extent.width, extent.height);
-                for (size_t i = 0; i + 3 < pixels.size(); i += 4)
-                {
-                    uint8_t rgb[3] = {pixels[i + (bgr ? 2 : 0)], pixels[i + 1], pixels[i + (bgr ? 0 : 2)]};
-                    fwrite(rgb, 1, 3, f);
-                }
-                fclose(f);
-            }
-            Logger::info("dumped frame to " + path + " (format " + std::to_string(colorFormat) + ")");
-        }
-
-        // The frame as the game drew it, before any effect ran
-        std::vector<uint8_t> input;
-        if (inputImage != VK_NULL_HANDLE
-            && copyToHost(pLogicalDevice, inputImage, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, extent, 4, input))
-        {
-            bool bgr = colorFormat == VK_FORMAT_B8G8R8A8_UNORM || colorFormat == VK_FORMAT_B8G8R8A8_SRGB;
-            std::string path = dir + "/input-" + std::to_string(n) + ".ppm";
-            if (FILE* f = fopen(path.c_str(), "wb"))
-            {
-                fprintf(f, "P6\n%u %u\n255\n", extent.width, extent.height);
-                for (size_t i = 0; i + 3 < input.size(); i += 4)
-                {
-                    uint8_t rgb[3] = {input[i + (bgr ? 2 : 0)], input[i + 1], input[i + (bgr ? 0 : 2)]};
-                    fwrite(rgb, 1, 3, f);
-                }
-                fclose(f);
-            }
-        }
-
-        if (depthImage == VK_NULL_HANDLE)
-        {
-            Logger::info("no depth buffer to dump");
-            return;
-        }
-        uint32_t texel = depthFormat == VK_FORMAT_D16_UNORM || depthFormat == VK_FORMAT_D16_UNORM_S8_UINT ? 2 : 4;
-        bool copied = depthFormat == VK_FORMAT_R32_SFLOAT;  // Output of the depth copy pass, what effects read
-        std::vector<uint8_t> raw;
-        if (!copyToHost(pLogicalDevice, depthImage, copied ? VK_IMAGE_ASPECT_COLOR_BIT : VK_IMAGE_ASPECT_DEPTH_BIT,
-                        copied ? VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL : VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL, depthExtent, texel, raw))
-            return;
-        size_t count = size_t(depthExtent.width) * depthExtent.height;
-        std::vector<float> depth(count);
-        for (size_t i = 0; i < count; i++)
-        {
-            if (texel == 2)
-                depth[i] = reinterpret_cast<const uint16_t*>(raw.data())[i] / 65535.0f;
-            else if (copied || depthFormat == VK_FORMAT_D32_SFLOAT || depthFormat == VK_FORMAT_D32_SFLOAT_S8_UINT)
-                depth[i] = reinterpret_cast<const float*>(raw.data())[i];
-            else
-                depth[i] = (reinterpret_cast<const uint32_t*>(raw.data())[i] & 0xFFFFFF) / 16777215.0f;
-        }
-        float lo = std::numeric_limits<float>::max(), hi = std::numeric_limits<float>::lowest();
-        for (float d : depth)
-        {
-            lo = std::min(lo, d);
-            hi = std::max(hi, d);
-        }
-        std::string path = dir + "/depth-" + std::to_string(n) + ".pgm";
-        if (FILE* f = fopen(path.c_str(), "wb"))
-        {
-            fprintf(f, "P5\n%u %u\n255\n", depthExtent.width, depthExtent.height);
-            for (float d : depth)
-            {
-                uint8_t v = static_cast<uint8_t>(hi > lo ? (d - lo) / (hi - lo) * 255.0f : 0.0f);
-                fwrite(&v, 1, 1, f);
-            }
-            fclose(f);
-        }
-        Logger::info("dumped depth to " + path + " (format " + std::to_string(depthFormat) + ", min " + std::to_string(lo) + ", max "
-                     + std::to_string(hi) + ")");
+        Barriers barriers(objects.device(), commandBuffer);
+        copy(commandBuffer, barriers, window, input, ImageUse::Presented);
     }
-}
+
+    void FrameDump::recordOutput(VkCommandBuffer commandBuffer, VkImage window, VkImage depthImage)
+    {
+        Barriers barriers(objects.device(), commandBuffer);
+        copy(commandBuffer, barriers, window, output, ImageUse::Presented);
+        hasDepth = depthImage != VK_NULL_HANDLE;
+        if (hasDepth)
+            copy(commandBuffer, barriers, depthImage, depth, ImageUse::Sampled);
+
+        VkMemoryBarrier toHost = {};
+        toHost.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
+        toHost.srcAccessMask   = VK_ACCESS_TRANSFER_WRITE_BIT;
+        toHost.dstAccessMask   = VK_ACCESS_HOST_READ_BIT;
+        objects.device()->vkd.CmdPipelineBarrier(
+            commandBuffer, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_HOST_BIT, 0, 1, &toHost, 0, nullptr, 0, nullptr);
+    }
+
+    void FrameDump::write() const
+    {
+        static int        counter = 0;
+        const std::string number  = std::to_string(counter++);
+        writePicture(dumpDirectory() + "/input-" + number + ".ppm", input);
+        writePicture(dumpDirectory() + "/frame-" + number + ".ppm", output);
+        if (hasDepth)
+            writeDepth(dumpDirectory() + "/depth-" + number + ".pgm");
+        else
+            Logger::info("no active effect reads depth, so there is none to dump");
+    }
+
+    void FrameDump::writePicture(const std::string& path, const HostBuffer& pixels) const
+    {
+        const bool isBgr = format == VK_FORMAT_B8G8R8A8_UNORM;
+        if (!isBgr && format != VK_FORMAT_R8G8B8A8_UNORM)
+        {
+            Logger::warn("frames in format " + std::to_string(format) + " cannot be dumped");
+            return;
+        }
+        std::ofstream file(path, std::ios::binary);
+        file << "P6\n" << extent.width << " " << extent.height << "\n255\n";
+        std::string row(extent.width * 3, '\0');
+        for (uint32_t y = 0; y < extent.height; y++)
+        {
+            const uint8_t* source = pixels.mapped + size_t(y) * extent.width * 4;
+            for (uint32_t x = 0; x < extent.width; x++)
+                for (uint32_t channel = 0; channel < 3; channel++)
+                    row[x * 3 + channel] = static_cast<char>(source[x * 4 + (isBgr ? 2 - channel : channel)]);
+            file.write(row.data(), static_cast<std::streamsize>(row.size()));
+        }
+        Logger::info("dumped the frame to " + path);
+    }
+
+    void FrameDump::writeDepth(const std::string& path) const
+    {
+        const auto*  values           = reinterpret_cast<const float*>(depth.mapped);
+        const size_t count            = size_t(extent.width) * extent.height;
+        const auto [lowest, highest]  = std::minmax_element(values, values + count);
+        const float  range            = *highest - *lowest;
+        std::ofstream file(path, std::ios::binary);
+        file << "P5\n" << extent.width << " " << extent.height << "\n255\n";
+        std::string pixels(count, '\0');
+        for (size_t i = 0; i < count; i++)
+            pixels[i] = static_cast<char>(static_cast<uint8_t>(range > 0.0f ? (values[i] - *lowest) / range * 255.0f : 0.0f));
+        file.write(pixels.data(), static_cast<std::streamsize>(pixels.size()));
+        Logger::info("dumped depth to " + path + " (min " + std::to_string(*lowest) + ", max " + std::to_string(*highest) + ")");
+    }
+} // namespace vkBasalt

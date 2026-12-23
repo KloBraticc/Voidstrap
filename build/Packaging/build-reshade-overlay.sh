@@ -37,7 +37,7 @@ trap 'rm -rf "$OBJDIR"' EXIT
 RO="$ROOT/native/reshade_overlay"
 S="$RO/src"
 INCLUDES="-I$S -I$S/imgui -I$S/overlay -I$S/effects -I$S/effects/builtin -I$S/effects/params -I$S/reshade -I$RO/generated -I$RO/third_party"
-COMMON="-O2 -fPIC -fvisibility=hidden -D_FILE_OFFSET_BITS=64 -DIMGUI_IMPL_VULKAN_NO_PROTOTYPES -include $RO/glibc_compat.h -ffile-prefix-map=$ROOT=."
+COMMON="-O2 -DNDEBUG -fPIC -fvisibility=hidden -D_FILE_OFFSET_BITS=64 -DIMGUI_IMPL_VULKAN_NO_PROTOTYPES -include $RO/glibc_compat.h -ffile-prefix-map=$ROOT=."
 CXXFLAGS="-std=c++20 -fvisibility-inlines-hidden -Wno-unknown-pragmas $COMMON $INCLUDES"
 CFLAGS="-std=c11 $COMMON $INCLUDES"
 
@@ -46,18 +46,15 @@ CPP_FILES=(
   reshade/effect_preprocessor.cpp reshade/effect_symbol_table.cpp
   imgui/imgui.cpp imgui/imgui_draw.cpp imgui/imgui_tables.cpp imgui/imgui_widgets.cpp imgui/backends/imgui_impl_vulkan.cpp
   overlay/imgui_overlay.cpp overlay/view_add_effects.cpp overlay/view_configs.cpp overlay/view_debug.cpp
-  overlay/view_diagnostics.cpp overlay/view_settings.cpp overlay/view_shader_manager.cpp overlay/view_shader_test.cpp
-  overlay/view_main.cpp overlay/params/field_editor.cpp overlay/params/fields/field_bool.cpp
-  overlay/params/fields/field_float.cpp overlay/params/fields/field_floatvec.cpp overlay/params/fields/field_int.cpp
-  overlay/params/fields/field_intvec.cpp overlay/params/fields/field_uint.cpp overlay/params/fields/field_uintvec.cpp
-  basalt.cpp buffer.cpp command_buffer.cpp config.cpp config_serializer.cpp settings_manager.cpp descriptor_set.cpp
-  effects/effect.cpp effects/effect_registry.cpp effects/effect_reshade.cpp effects/effect_simple.cpp
-  effects/effect_transfer.cpp effects/builtin/builtin_effects.cpp effects/builtin/effect_cas.cpp
-  effects/builtin/effect_deband.cpp effects/builtin/effect_dls.cpp effects/builtin/effect_fxaa.cpp
-  effects/builtin/effect_lut.cpp effects/builtin/effect_smaa.cpp reshade_parser.cpp fake_swapchain.cpp format.cpp
-  framebuffer.cpp graphics_pipeline.cpp image.cpp image_view.cpp keyboard_input.cpp logger.cpp logical_swapchain.cpp
-  lut_cube.cpp memory.cpp renderpass.cpp reshade_uniforms.cpp sampler.cpp shader.cpp util.cpp vkdispatch.cpp
-  keyboard_input_x11.cpp mouse_input.cpp input_blocker.cpp debug_dump.cpp depth_resolve.cpp
+  overlay/view_diagnostics.cpp overlay/view_main.cpp overlay/view_settings.cpp overlay/view_shader_manager.cpp
+  overlay/params/field_editor.cpp
+  effects/effect_catalog.cpp effects/effect_chain.cpp effects/effect_compiler.cpp effects/effect_library.cpp
+  effects/effect_registry.cpp effects/effect_source.cpp effects/effect_texture.cpp effects/full_screen_shader.cpp
+  effects/parameter_values.cpp effects/reshade_effect.cpp effects/texture_file.cpp effects/builtin/builtin_effects.cpp
+  barriers.cpp basalt.cpp config.cpp config_serializer.cpp debug_dump.cpp depth_resolve.cpp depth_tracker.cpp
+  device_objects.cpp effect_session.cpp format.cpp game_input.cpp graphics_pipeline.cpp logger.cpp logical_device.cpp
+  lut_cube.cpp picture_buffers.cpp reshade_uniforms.cpp settings_manager.cpp swapchain_renderer.cpp util.cpp
+  vkdispatch.cpp
 )
 C_FILES=(stb_image.c stb_image_resize.c)
 
@@ -73,7 +70,7 @@ export -f compile
 export OBJDIR S CFLAGS CXXFLAGS C_COMPILER CXX_COMPILER
 printf '%s\n' "${CPP_FILES[@]}" "${C_FILES[@]}" | xargs -P "$JOBS" -I{} bash -c 'compile "$@"' _ {} || exit 0
 
-"$CXX_COMPILER" -shared -fPIC -static-libstdc++ -static-libgcc -Wl,--build-id=none -Wl,--exclude-libs,ALL -o "$OUTPUT.tmp" "$OBJDIR"/*.o -lX11 -lXi -lpthread -lm || { echo "reshade_overlay: link failed"; rm -f "$OUTPUT.tmp"; exit 0; }
+"$CXX_COMPILER" -shared -fPIC -static-libstdc++ -static-libgcc -Wl,--build-id=none -Wl,--exclude-libs,ALL -Wl,-z,nodelete -o "$OUTPUT.tmp" "$OBJDIR"/*.o -lX11 -lXi -lpthread -lm || { echo "reshade_overlay: link failed"; rm -f "$OUTPUT.tmp"; exit 0; }
 mv -f "$OUTPUT.tmp" "$OUTPUT"
 echo "reshade_overlay: built $(basename "$OUTPUT") for $RID"
 
@@ -81,6 +78,6 @@ echo "reshade_overlay: built $(basename "$OUTPUT") for $RID"
 # FX compiler objects, so it agrees with the layer on what compiles.
 CHECKER="$(dirname "$OUTPUT")/voidstrap-fxcheck"
 "$CXX_COMPILER" $CXXFLAGS -c -o "$OBJDIR/fxcheck.o" "$RO/tools/fxcheck.cpp" || { echo "reshade_overlay: fxcheck.cpp failed"; exit 0; }
-"$CXX_COMPILER" -static-libstdc++ -static-libgcc -Wl,--build-id=none -o "$CHECKER.tmp" "$OBJDIR/fxcheck.o" "$OBJDIR"/reshade_effect_*.o -lm || { echo "reshade_overlay: fxcheck link failed"; rm -f "$CHECKER.tmp"; exit 0; }
+"$CXX_COMPILER" -static-libstdc++ -static-libgcc -Wl,--build-id=none -o "$CHECKER.tmp" "$OBJDIR/fxcheck.o" "$OBJDIR"/reshade_effect_*.o "$OBJDIR/effects_effect_source.cpp.o" "$OBJDIR/effects_full_screen_shader.cpp.o" "$OBJDIR/util.cpp.o" -lm || { echo "reshade_overlay: fxcheck link failed"; rm -f "$CHECKER.tmp"; exit 0; }
 mv -f "$CHECKER.tmp" "$CHECKER"
 echo "reshade_overlay: built $(basename "$CHECKER") for $RID"

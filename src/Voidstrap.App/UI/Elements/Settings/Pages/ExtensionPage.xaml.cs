@@ -476,6 +476,9 @@ public partial class ExtensionPage : UiPage
             && !Voidstrap.Integrations.RiShade.LinuxReShade.CompatibilityChecked)
             _ = Voidstrap.Integrations.RiShade.LinuxReShade.EnsureCheckedAsync();
 
+        if (Voidstrap.Integrations.RiShade.LinuxReShade.IsDownloading && _reShadeEffectsSignature != null)
+            return;
+
         // Hundreds of effects, so the list is virtualized and only rebuilt
         // when the installed effects change, not on every progress update.
         IReadOnlyList<string> available = Voidstrap.Integrations.RiShade.LinuxReShade.AvailableEffects();

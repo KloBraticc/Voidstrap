@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <map>
+#include <memory>
 
 #include "effects/effect_config.hpp"
 
@@ -20,7 +21,6 @@ namespace vkBasalt
     // Global vkBasalt settings (from vkBasalt.conf)
     struct VkBasaltSettings
     {
-        int maxEffects = 10;
         bool overlayBlockInput = false;
         std::string toggleKey = "Scroll_Lock";
         std::string reloadKey = "F10";
@@ -40,6 +40,12 @@ namespace vkBasalt
         std::vector<std::string> discoveredTexturePaths;  // Auto-discovered Textures/ dirs
     };
 
+    struct ShaderSearchPaths
+    {
+        std::vector<std::string> shaders;
+        std::vector<std::string> textures;
+    };
+
     class ConfigSerializer
     {
     public:
@@ -56,6 +62,8 @@ namespace vkBasalt
             const std::vector<ConfigParam>& params,
             const std::map<std::string, std::string>& effectPaths = {},
             const std::vector<PreprocessorDefinition>& preprocessorDefs = {});
+
+        static bool isValidConfigName(const std::string& configName);
 
         // Get the base config directory path (~/.config/vkBasalt-overlay/)
         static std::string getBaseConfigDir();
@@ -81,6 +89,10 @@ namespace vkBasalt
         // Shader Manager config (shader_manager.conf)
         static ShaderManagerConfig loadShaderManagerConfig();
         static bool saveShaderManagerConfig(const ShaderManagerConfig& config);
+        static void scanForShaders(const std::string& directory, ShaderManagerConfig& config);
+
+        static std::shared_ptr<const ShaderSearchPaths> shaderSearchPaths();
+        static void forgetShaderSearchPaths();
 
         // Ensure vkBasalt.conf exists with defaults (call early at startup)
         static void ensureConfigExists();

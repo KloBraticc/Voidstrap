@@ -1698,7 +1698,7 @@ public static class LaunchHandler
                     );
                     Voidstrap.Platform.Linux.LinuxSoberRuntimeProvider.LauncherCommand =
                         await Voidstrap.Utility.SoberLauncherCommand.ResolveAsync(App.Settings.Prop.SoberLauncher, cancellation);
-                    await PrepareLinuxEffectLayersAsync();
+                    await PrepareLinuxEffectLayersAsync(cancellation: cancellation);
                     Voidstrap.Utility.LinuxNvidiaSettings.Choices nvidiaChoices = await PrepareLinuxNvidiaSettingsAsync();
                     cancellation.ThrowIfCancellationRequested();
                     SetPortableLaunchStatus("Closing the current Roblox session");
@@ -1825,7 +1825,8 @@ public static class LaunchHandler
                             mocktailFlatpak ? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.ApplicationId : null,
                             cancellation
                         );
-                    await PrepareLinuxEffectLayersAsync(forMocktail: true, flatpak: mocktailFlatpak);
+                    await PrepareLinuxEffectLayersAsync(forMocktail: true, flatpak: mocktailFlatpak, cancellation: cancellation);
+                    cancellation.ThrowIfCancellationRequested();
                     Voidstrap.Utility.LinuxNvidiaSettings.Choices mocktailNvidiaChoices = await PrepareLinuxNvidiaSettingsAsync(
                         forMocktail: true,
                         flatpak: mocktailFlatpak
@@ -2331,7 +2332,7 @@ public static class LaunchHandler
         }
     }
 
-    private static async Task PrepareLinuxEffectLayersAsync(bool forMocktail = false, bool flatpak = true)
+    private static async Task PrepareLinuxEffectLayersAsync(bool forMocktail = false, bool flatpak = true, CancellationToken cancellation = default)
     {
         string? flatpakAppId = forMocktail && flatpak ? Voidstrap.Platform.Linux.LinuxMocktailRuntimeProvider.ApplicationId : null;
         try
@@ -2339,7 +2340,11 @@ public static class LaunchHandler
             Voidstrap.Platform.Linux.LinuxEffectLayers.RefreshState();
             if (Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply
                 && (!Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled || !Voidstrap.Integrations.RiShade.LinuxReShade.CompatibilityChecked))
-                await Voidstrap.Integrations.RiShade.LinuxReShade.EnsureShadersAsync();
+            {
+                if (!Voidstrap.Integrations.RiShade.LinuxReShade.ShadersInstalled)
+                    SetPortableLaunchStatus(Strings.Ui_ReShade_Linux_Downloading);
+                await Voidstrap.Integrations.RiShade.LinuxReShade.EnsureShadersAsync(cancellationToken: cancellation);
+            }
             Voidstrap.Platform.Linux.LinuxEffectOptions options = Voidstrap.Utility.LinuxEffectMapper.CreateOptions();
             if (App.Settings.Prop.LinuxReShadeEnabled)
                 App.Logger.WriteLine(

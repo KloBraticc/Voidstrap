@@ -1,100 +1,80 @@
 #ifndef CONFIG_HPP_INCLUDED
 #define CONFIG_HPP_INCLUDED
-#include <vector>
-#include <fstream>
-#include <string>
-#include <iostream>
-#include <vector>
-#include <unordered_map>
-#include <cstdlib>
-#include <sys/stat.h>
 
-#include "vulkan_include.hpp"
+#include <compare>
+#include <cstdint>
+#include <map>
+#include <memory>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+#include "logger.hpp"
 
 namespace vkBasalt
 {
+    struct FileStamp
+    {
+        int64_t  modifiedSeconds     = 0;
+        int64_t  modifiedNanoseconds = 0;
+        uint64_t size                = 0;
+        uint64_t inode               = 0;
+
+        auto operator<=>(const FileStamp&) const = default;
+    };
+
+    FileStamp stampOf(const std::string& path);
+
     class Config
     {
     public:
-        Config();  // Finds and loads vkBasalt.conf
-        Config(const std::string& path);  // Loads specific config file
-        Config(const Config& other);
+        Config();
+        explicit Config(const std::string& path);
 
-        // Set a fallback config for options not found in this config
-        void setFallback(Config* fallback) { pFallback = fallback; }
+        void setFallback(std::shared_ptr<const Config> fallback) { pFallback = std::move(fallback); }
 
         template<typename T>
-        T getOption(const std::string& option, const T& defaultValue = {})
+        T getOption(const std::string& option, const T& defaultValue = {}) const
         {
-            // Check overrides first (in-memory values take precedence)
-            auto it = overrides.find(option);
-            if (it != overrides.end())
-            {
-                T result = defaultValue;
-                parseOverride(it->second, result);
-                return result;
-            }
+            const auto found = options.find(option);
+            if (found == options.end())
+                return pFallback ? pFallback->getOption<T>(option, defaultValue) : defaultValue;
 
-            // Check this config's options
-            if (options.find(option) != options.end())
-            {
-                T result = defaultValue;
-                parseOption(option, result);
-                return result;
-            }
-
-            // Check fallback config if set
-            if (pFallback)
-                return pFallback->getOption(option, defaultValue);
-
-            return defaultValue;
+            T result = defaultValue;
+            if (!parseValue(found->second, result))
+                Logger::warn("ignoring the invalid value of " + option + ": " + found->second);
+            return result;
         }
 
-        // Effect parameter lookup: looks for "effectName.paramName"
         template<typename T>
-        T getInstanceOption(const std::string& effectName, const std::string& paramName, const T& defaultValue = {})
+        T getInstanceOption(const std::string& effectName, const std::string& paramName, const T& defaultValue = {}) const
         {
             return getOption<T>(effectName + "." + paramName, defaultValue);
         }
 
-        // In-memory override support (does not modify config file)
-        void setOverride(const std::string& option, const std::string& value);
-        void clearOverrides();
-        bool hasOverrides() const { return !overrides.empty(); }
-
-        // Hot-reload support
+        bool        hasOption(const std::string& option) const;
         bool        hasConfigChanged();
         void        reload();
         std::string getConfigFilePath() const { return configFilePath; }
 
-        // Get all effect definitions (keys whose values are .fx file paths)
         std::unordered_map<std::string, std::string> getEffectDefinitions() const;
+        std::map<std::string, std::string>           getOptionsWithPrefix(const std::string& prefix) const;
 
     private:
         std::unordered_map<std::string, std::string> options;
-        std::unordered_map<std::string, std::string> overrides;  // In-memory overrides
         std::string                                  configFilePath;
-        time_t                                       lastModifiedTime = 0;
-        Config*                                      pFallback = nullptr;
+        FileStamp                                    loadedStamp;
+        FileStamp                                    pendingStamp;
+        std::shared_ptr<const Config>                pFallback;
 
-        void readConfigLine(std::string line);
-        void readConfigFile(std::ifstream& stream);
-        void updateLastModifiedTime();
+        bool load(const std::string& path);
 
-        void parseOption(const std::string& option, int32_t& result);
-        void parseOption(const std::string& option, uint32_t& result);
-        void parseOption(const std::string& option, float& result);
-        void parseOption(const std::string& option, bool& result);
-        void parseOption(const std::string& option, std::string& result);
-        void parseOption(const std::string& option, std::vector<std::string>& result);
-
-        // Parse override value directly from string
-        void parseOverride(const std::string& value, int32_t& result);
-        void parseOverride(const std::string& value, uint32_t& result);
-        void parseOverride(const std::string& value, float& result);
-        void parseOverride(const std::string& value, bool& result);
-        void parseOverride(const std::string& value, std::string& result);
-        void parseOverride(const std::string& value, std::vector<std::string>& result);
+        static bool parseValue(const std::string& text, int32_t& result);
+        static bool parseValue(const std::string& text, uint32_t& result);
+        static bool parseValue(const std::string& text, float& result);
+        static bool parseValue(const std::string& text, bool& result);
+        static bool parseValue(const std::string& text, std::string& result);
+        static bool parseValue(const std::string& text, std::vector<std::string>& result);
     };
 } // namespace vkBasalt
 

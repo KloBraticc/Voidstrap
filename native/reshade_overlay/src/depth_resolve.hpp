@@ -1,8 +1,11 @@
 #ifndef DEPTH_RESOLVE_HPP_INCLUDED
 #define DEPTH_RESOLVE_HPP_INCLUDED
 
+#include <vector>
+
 #include "vulkan_include.hpp"
-#include "logical_device.hpp"
+#include "device_objects.hpp"
+#include "depth_tracker.hpp"
 
 namespace vkBasalt
 {
@@ -13,32 +16,30 @@ namespace vkBasalt
     class DepthResolver
     {
     public:
-        DepthResolver(LogicalDevice* pLogicalDevice, VkImageView depthView, VkExtent2D extent, bool multisampled);
-        ~DepthResolver();
+        DepthResolver(LogicalDevice* pLogicalDevice, VkExtent2D extent, uint32_t slotCount);
 
-        void record(VkCommandBuffer commandBuffer);
-        VkImageView resolvedView() const { return outputView; }
-        VkImage resolvedImage() const { return outputImage; }
-        VkImageView sourceView() const { return inputView; }
+        void record(VkCommandBuffer commandBuffer, uint32_t slot, const DepthSource& source);
+        void recordEmpty(VkCommandBuffer commandBuffer);
+
+        VkImage     image() const { return outputImage; }
+        VkImageView view() const { return outputView; }
 
     private:
-        LogicalDevice*        pLogicalDevice;
-        VkImageView           inputView;
-        VkExtent2D            extent;
-        VkImage               outputImage   = VK_NULL_HANDLE;
-        VkDeviceMemory        outputMemory  = VK_NULL_HANDLE;
-        VkImageView           outputView    = VK_NULL_HANDLE;
-        VkSampler             sampler       = VK_NULL_HANDLE;
-        VkDescriptorSetLayout setLayout     = VK_NULL_HANDLE;
-        VkDescriptorPool      pool          = VK_NULL_HANDLE;
-        VkDescriptorSet       set           = VK_NULL_HANDLE;
-        VkRenderPass          renderPass    = VK_NULL_HANDLE;
-        VkFramebuffer         framebuffer   = VK_NULL_HANDLE;
-        VkPipelineLayout      layout        = VK_NULL_HANDLE;
-        VkPipeline            pipeline      = VK_NULL_HANDLE;
-        VkShaderModule        vertexModule  = VK_NULL_HANDLE;
-        VkShaderModule        fragmentModule = VK_NULL_HANDLE;
+        DeviceObjects                objects;
+        LogicalDevice*               pLogicalDevice;
+        VkExtent2D                   extent;
+        VkImage                      outputImage          = VK_NULL_HANDLE;
+        VkImageView                  outputView           = VK_NULL_HANDLE;
+        VkSampler                    sampler              = VK_NULL_HANDLE;
+        VkRenderPass                 renderPass           = VK_NULL_HANDLE;
+        VkFramebuffer                framebuffer          = VK_NULL_HANDLE;
+        VkPipelineLayout             layout               = VK_NULL_HANDLE;
+        VkPipeline                   singleSamplePipeline = VK_NULL_HANDLE;
+        VkPipeline                   multisamplePipeline  = VK_NULL_HANDLE;
+        std::vector<VkDescriptorSet> sets;
+
+        VkPipeline pipelineFor(VkSampleCountFlagBits samples);
     };
-}
+} // namespace vkBasalt
 
 #endif // DEPTH_RESOLVE_HPP_INCLUDED

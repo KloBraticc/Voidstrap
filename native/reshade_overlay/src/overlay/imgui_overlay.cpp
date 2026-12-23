@@ -1,582 +1,337 @@
 #include "imgui_overlay.hpp"
-#include "effects/effect_registry.hpp"
-#include "settings_manager.hpp"
-#include "logger.hpp"
-#include "mouse_input.hpp"
-#include "keyboard_input.hpp"
-#include "input_blocker.hpp"
-#include "config_serializer.hpp"
 
 #include <algorithm>
-#include <cmath>
-#include <fstream>
+#include <cstring>
+
+#include "config_serializer.hpp"
+#include "settings_manager.hpp"
+#include "swapchain_renderer.hpp"
 
 #include "imgui/imgui.h"
-#include "imgui/imgui_internal.h"
 #include "imgui/backends/imgui_impl_vulkan.h"
+#include "imgui/imfilebrowser.h"
+
+#include <X11/keysym.h>
 
 namespace vkBasalt
 {
-    // Dummy function for Vulkan functions not in vkBasalt's dispatch
-    static void dummyVulkanFunc() {}
-
-    // Function loader using vkBasalt's dispatch tables
-    static PFN_vkVoidFunction imguiVulkanLoaderDummy(const char* function_name, void* user_data)
+    namespace
     {
-        LogicalDevice* device = static_cast<LogicalDevice*>(user_data);
+        constexpr auto     ownerTimeout  = std::chrono::milliseconds(500);
+        constexpr uint32_t fewestImages  = 2;
+        constexpr uint32_t descriptorMax = 100;
 
-        // Device functions from vkBasalt's dispatch table
-        #define CHECK_FUNC(name) if (strcmp(function_name, "vk" #name) == 0) return (PFN_vkVoidFunction)device->vkd.name
+        const LogicalDevice* functionOwner = nullptr;
 
-        CHECK_FUNC(AllocateCommandBuffers);
-        CHECK_FUNC(AllocateDescriptorSets);
-        CHECK_FUNC(AllocateMemory);
-        CHECK_FUNC(BeginCommandBuffer);
-        CHECK_FUNC(BindBufferMemory);
-        CHECK_FUNC(BindImageMemory);
-        CHECK_FUNC(CmdBeginRenderPass);
-        CHECK_FUNC(CmdBindDescriptorSets);
-        CHECK_FUNC(CmdBindIndexBuffer);
-        CHECK_FUNC(CmdBindPipeline);
-        CHECK_FUNC(CmdBindVertexBuffers);
-        CHECK_FUNC(CmdCopyBufferToImage);
-        CHECK_FUNC(CmdDrawIndexed);
-        CHECK_FUNC(CmdEndRenderPass);
-        CHECK_FUNC(CmdPipelineBarrier);
-        CHECK_FUNC(CmdPushConstants);
-        CHECK_FUNC(CmdSetScissor);
-        CHECK_FUNC(CmdSetViewport);
-        CHECK_FUNC(CreateBuffer);
-        CHECK_FUNC(CreateCommandPool);
-        CHECK_FUNC(CreateDescriptorPool);
-        CHECK_FUNC(CreateDescriptorSetLayout);
-        CHECK_FUNC(CreateFence);
-        CHECK_FUNC(CreateFramebuffer);
-        CHECK_FUNC(CreateGraphicsPipelines);
-        CHECK_FUNC(CreateImage);
-        CHECK_FUNC(CreateImageView);
-        CHECK_FUNC(CreatePipelineLayout);
-        CHECK_FUNC(CreateRenderPass);
-        CHECK_FUNC(CreateSampler);
-        CHECK_FUNC(CreateSemaphore);
-        CHECK_FUNC(CreateShaderModule);
-        CHECK_FUNC(CreateSwapchainKHR);
-        CHECK_FUNC(DestroyBuffer);
-        CHECK_FUNC(DestroyCommandPool);
-        CHECK_FUNC(DestroyDescriptorPool);
-        CHECK_FUNC(DestroyDescriptorSetLayout);
-        CHECK_FUNC(DestroyFence);
-        CHECK_FUNC(DestroyFramebuffer);
-        CHECK_FUNC(DestroyImage);
-        CHECK_FUNC(DestroyImageView);
-        CHECK_FUNC(DestroyPipeline);
-        CHECK_FUNC(DestroyPipelineLayout);
-        CHECK_FUNC(DestroyRenderPass);
-        CHECK_FUNC(DestroySampler);
-        CHECK_FUNC(DestroySemaphore);
-        CHECK_FUNC(DestroyShaderModule);
-        CHECK_FUNC(DestroySwapchainKHR);
-        CHECK_FUNC(EndCommandBuffer);
-        CHECK_FUNC(FlushMappedMemoryRanges);
-        CHECK_FUNC(FreeCommandBuffers);
-        CHECK_FUNC(FreeDescriptorSets);
-        CHECK_FUNC(FreeMemory);
-        CHECK_FUNC(GetBufferMemoryRequirements);
-        CHECK_FUNC(GetDeviceQueue);
-        CHECK_FUNC(GetImageMemoryRequirements);
-        CHECK_FUNC(GetSwapchainImagesKHR);
-        CHECK_FUNC(MapMemory);
-        CHECK_FUNC(QueueSubmit);
-        CHECK_FUNC(QueueWaitIdle);
-        CHECK_FUNC(ResetCommandPool);
-        CHECK_FUNC(ResetFences);
-        CHECK_FUNC(UnmapMemory);
-        CHECK_FUNC(UpdateDescriptorSets);
-        CHECK_FUNC(WaitForFences);
+        void missingFunction()
+        {
+        }
 
-        #undef CHECK_FUNC
+        PFN_vkVoidFunction findFunction(const char* name, void* userData)
+        {
+            const auto* device = static_cast<const LogicalDevice*>(userData);
+            if (std::strcmp(name, "vkGetPhysicalDeviceMemoryProperties") == 0)
+                return reinterpret_cast<PFN_vkVoidFunction>(device->vki.GetPhysicalDeviceMemoryProperties);
+            if (std::strcmp(name, "vkGetPhysicalDeviceProperties") == 0)
+                return reinterpret_cast<PFN_vkVoidFunction>(device->vki.GetPhysicalDeviceProperties);
+            if (std::strcmp(name, "vkGetPhysicalDeviceQueueFamilyProperties") == 0)
+                return reinterpret_cast<PFN_vkVoidFunction>(device->vki.GetPhysicalDeviceQueueFamilyProperties);
+            const bool isInstanceFunction = std::strstr(name, "PhysicalDevice") != nullptr || std::strstr(name, "Surface") != nullptr
+                                            || std::strstr(name, "Instance") != nullptr;
+            const auto function = isInstanceFunction ? nullptr : device->vkd.GetDeviceProcAddr(device->device, name);
+            return function != nullptr ? function : missingFunction;
+        }
 
-        // Instance functions from vkBasalt's dispatch
-        #define CHECK_IFUNC(name) if (strcmp(function_name, "vk" #name) == 0) return (PFN_vkVoidFunction)device->vki.name
-        CHECK_IFUNC(GetPhysicalDeviceMemoryProperties);
-        CHECK_IFUNC(GetPhysicalDeviceProperties);
-        CHECK_IFUNC(GetPhysicalDeviceQueueFamilyProperties);
-        #undef CHECK_IFUNC
+        void checkResult(VkResult result)
+        {
+            checkVulkan(result, "Drawing the menu");
+        }
 
-        // Return dummy for all remaining functions - don't use GetInstanceProcAddr
-        // (GetInstanceProcAddr causes rendering issues)
-        return (PFN_vkVoidFunction)dummyVulkanFunc;
-    }
+        std::string layoutFile()
+        {
+            const std::string directory = ConfigSerializer::getBaseConfigDir();
+            return directory.empty() ? "" : directory + "/imgui.ini";
+        }
 
-    ImGuiOverlay::ImGuiOverlay(LogicalDevice* device, VkFormat swapchainFormat, uint32_t imageCount, OverlayPersistentState* persistentState)
-        : pLogicalDevice(device), pPersistentState(persistentState)
+        ImGuiKey menuKey(uint32_t symbol)
+        {
+            if (symbol >= XK_a && symbol <= XK_z)
+                return static_cast<ImGuiKey>(ImGuiKey_A + (symbol - XK_a));
+            if (symbol >= XK_0 && symbol <= XK_9)
+                return static_cast<ImGuiKey>(ImGuiKey_0 + (symbol - XK_0));
+            switch (symbol)
+            {
+                case XK_Tab: return ImGuiKey_Tab;
+                case XK_Left: return ImGuiKey_LeftArrow;
+                case XK_Right: return ImGuiKey_RightArrow;
+                case XK_Up: return ImGuiKey_UpArrow;
+                case XK_Down: return ImGuiKey_DownArrow;
+                case XK_Page_Up: return ImGuiKey_PageUp;
+                case XK_Page_Down: return ImGuiKey_PageDown;
+                case XK_Home: return ImGuiKey_Home;
+                case XK_End: return ImGuiKey_End;
+                case XK_Insert: return ImGuiKey_Insert;
+                case XK_Delete: return ImGuiKey_Delete;
+                case XK_BackSpace: return ImGuiKey_Backspace;
+                case XK_space: return ImGuiKey_Space;
+                case XK_Return: return ImGuiKey_Enter;
+                case XK_KP_Enter: return ImGuiKey_KeypadEnter;
+                case XK_Escape: return ImGuiKey_Escape;
+                case XK_Shift_L: return ImGuiKey_LeftShift;
+                case XK_Shift_R: return ImGuiKey_RightShift;
+                case XK_Control_L: return ImGuiKey_LeftCtrl;
+                case XK_Control_R: return ImGuiKey_RightCtrl;
+                case XK_Alt_L: return ImGuiKey_LeftAlt;
+                case XK_Alt_R: return ImGuiKey_RightAlt;
+                default: return ImGuiKey_None;
+            }
+        }
+
+        ImGuiKey modifierOf(ImGuiKey key)
+        {
+            switch (key)
+            {
+                case ImGuiKey_LeftShift:
+                case ImGuiKey_RightShift: return ImGuiMod_Shift;
+                case ImGuiKey_LeftCtrl:
+                case ImGuiKey_RightCtrl: return ImGuiMod_Ctrl;
+                case ImGuiKey_LeftAlt:
+                case ImGuiKey_RightAlt: return ImGuiMod_Alt;
+                default: return ImGuiKey_None;
+            }
+        }
+    } // namespace
+
+    ImGuiOverlay::ImGuiOverlay(LogicalDevice* pLogicalDevice)
+        : pLogicalDevice(pLogicalDevice), session(EffectSession::instance()), objects(pLogicalDevice)
     {
         IMGUI_CHECKVERSION();
-        ImGui::CreateContext();
-        ImGuiIO& io = ImGui::GetIO();
-        io.IniFilename = nullptr;
-        io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;  // Enable docking
-
-        std::string iniPath = ConfigSerializer::getBaseConfigDir() + "/imgui.ini";
-
-        // Load ini file and check if it has docking data
-        std::ifstream iniFile(iniPath);
-        std::string iniContent((std::istreambuf_iterator<char>(iniFile)),
-                                std::istreambuf_iterator<char>());
-
-        if (!iniContent.empty())
-            ImGui::LoadIniSettingsFromDisk(iniPath.c_str());
-
+        context = ImGui::CreateContext();
+        ImGui::SetCurrentContext(context);
+        ImGuiIO& io        = ImGui::GetIO();
+        io.IniFilename     = nullptr;
+        io.LogFilename     = nullptr;
+        io.MouseDrawCursor = true;
+        io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+        if (const std::string file = layoutFile(); !file.empty())
+            ImGui::LoadIniSettingsFromDisk(file.c_str());
 
         ImGui::StyleColorsDark();
-
-        // Make it semi-transparent
-        ImGuiStyle& style = ImGui::GetStyle();
-        style.Alpha = 0.9f;
+        ImGuiStyle& style    = ImGui::GetStyle();
+        style.Alpha          = 0.9f;
         style.WindowRounding = 5.0f;
-
-        initVulkanBackend(swapchainFormat, imageCount);
-
-        // Restore UI preferences from persistent state
-        if (pPersistentState)
-            visible = pPersistentState->visible;
-
-        initialized = true;
-        Logger::info("ImGui overlay initialized");
     }
 
     ImGuiOverlay::~ImGuiOverlay()
     {
-        if (!initialized) return;
+        ImGui::SetCurrentContext(context);
+        stopBackend();
+        if (const std::string file = layoutFile(); !file.empty())
+            ImGui::SaveIniSettingsToDisk(file.c_str());
+        ImGui::DestroyContext(context);
+        ImGui::SetCurrentContext(nullptr);
+        if (functionOwner == pLogicalDevice)
+            functionOwner = nullptr;
+        session.setMenuVisible(false);
+    }
 
-        pLogicalDevice->vkd.QueueWaitIdle(pLogicalDevice->queue);
-
-        std::string iniPath = ConfigSerializer::getBaseConfigDir() + "/imgui.ini";
-        ImGui::SaveIniSettingsToDisk(iniPath.c_str());
-
-        if (backendInitialized)
-            ImGui_ImplVulkan_Shutdown();
-        ImGui::DestroyContext();
-
-        for (auto fence : commandBufferFences)
+    bool ImGuiOverlay::claim(uint64_t wanted)
+    {
+        const auto now = Clock::now();
+        if (owner != wanted && owner != 0 && now - lastDrawn < ownerTimeout)
+            return false;
+        if (owner != wanted && backendReady)
         {
-            if (fence != VK_NULL_HANDLE)
-                pLogicalDevice->vkd.DestroyFence(pLogicalDevice->device, fence, nullptr);
+            ImGui::SetCurrentContext(context);
+            stopBackend();
         }
-        if (commandPool != VK_NULL_HANDLE)
-            pLogicalDevice->vkd.DestroyCommandPool(pLogicalDevice->device, commandPool, nullptr);
-        if (renderPass != VK_NULL_HANDLE)
-            pLogicalDevice->vkd.DestroyRenderPass(pLogicalDevice->device, renderPass, nullptr);
-        if (descriptorPool != VK_NULL_HANDLE)
-            pLogicalDevice->vkd.DestroyDescriptorPool(pLogicalDevice->device, descriptorPool, nullptr);
-
-        Logger::info("ImGui overlay destroyed");
+        owner     = wanted;
+        lastDrawn = now;
+        return true;
     }
 
-    void ImGuiOverlay::toggle()
+    void ImGuiOverlay::release(uint64_t unwanted)
     {
-        visible = !visible;
-        setInputBlocked(visible);
-        saveToPersistentState();
+        if (owner == unwanted)
+            owner = 0;
     }
 
-    void ImGuiOverlay::saveToPersistentState()
+    void ImGuiOverlay::stopBackend()
     {
-        if (!pPersistentState)
+        if (!backendReady)
+            return;
+        if (functionOwner != pLogicalDevice)
+            ImGui_ImplVulkan_LoadFunctions(VK_API_VERSION_1_0, findFunction, pLogicalDevice);
+        functionOwner = pLogicalDevice;
+        DeviceQueue*                           queue = pLogicalDevice->findQueue(backendQueue);
+        std::unique_lock<std::recursive_mutex> queueLock;
+        if (pLogicalDevice->guardsQueues && queue != nullptr)
+            queueLock = std::unique_lock<std::recursive_mutex>(queue->submissionMutex);
+        pLogicalDevice->vkd.QueueWaitIdle(backendQueue);
+        ImGui_ImplVulkan_Shutdown();
+        backendReady = false;
+    }
+
+    VkRenderPass ImGuiOverlay::renderPassFor(VkFormat format)
+    {
+        const auto [entry, isNew] = renderPasses.try_emplace(format, VK_NULL_HANDLE);
+        if (entry->second == VK_NULL_HANDLE)
+        {
+            RenderPassDescription description;
+            description.colorFormats = {format};
+            entry->second            = objects.createRenderPass(description);
+        }
+        return entry->second;
+    }
+
+    void ImGuiOverlay::prepare(const DeviceQueue& queue, VkFormat format, uint32_t imageCount)
+    {
+        ImGui::SetCurrentContext(context);
+        imageCount = std::max(imageCount, fewestImages);
+        if (backendReady && (backendQueue != queue.queue || backendFormat != format || backendImages != imageCount))
+            stopBackend();
+        if (functionOwner != pLogicalDevice)
+        {
+            ImGui_ImplVulkan_LoadFunctions(VK_API_VERSION_1_0, findFunction, pLogicalDevice);
+            functionOwner = pLogicalDevice;
+        }
+        if (backendReady)
             return;
 
-        // Only save UI preferences - effect state is in the registry, settings in settingsManager
-        pPersistentState->visible = visible;
+        ImGui_ImplVulkan_InitInfo info   = {};
+        info.ApiVersion                  = VK_API_VERSION_1_0;
+        info.Instance                    = pLogicalDevice->instance;
+        info.PhysicalDevice              = pLogicalDevice->physicalDevice;
+        info.Device                      = pLogicalDevice->device;
+        info.QueueFamily                 = queue.familyIndex;
+        info.Queue                       = queue.queue;
+        info.DescriptorPoolSize          = descriptorMax;
+        info.MinImageCount               = fewestImages;
+        info.ImageCount                  = imageCount;
+        info.PipelineCache               = pLogicalDevice->pipelineCache;
+        info.PipelineInfoMain.RenderPass = renderPassFor(format);
+        info.CheckVkResultFn             = checkResult;
+        if (!ImGui_ImplVulkan_Init(&info))
+            throw VulkanError("Starting the menu", VK_ERROR_INITIALIZATION_FAILED);
+        backendReady  = true;
+        backendQueue  = queue.queue;
+        backendFormat = format;
+        backendImages = imageCount;
     }
 
-    void ImGuiOverlay::updateState(OverlayState newState)
+    void ImGuiOverlay::sendInput()
     {
-        state = std::move(newState);
-
-        if (!pEffectRegistry)
-            return;
-
-        // Registry is already initialized from config at swapchain creation
-        // Just ensure any newly added effects are in the registry
-        const auto& selectedEffects = pEffectRegistry->getSelectedEffects();
-        for (const auto& effectName : selectedEffects)
+        ImGuiIO&          io    = ImGui::GetIO();
+        const InputState& state = session.gameInput().state();
+        io.AddMousePosEvent(state.mouseX, state.mouseY);
+        for (const InputEvent& event : session.gameInput().events())
         {
-            if (!pEffectRegistry->hasEffect(effectName))
-                pEffectRegistry->ensureEffect(effectName);
-        }
-        // No editableParams merging needed - Registry IS the source of truth
-    }
-
-    std::vector<std::unique_ptr<EffectParam>> ImGuiOverlay::getModifiedParams()
-    {
-        if (!pEffectRegistry)
-            return {};
-        return pEffectRegistry->getAllParameters();
-    }
-
-    std::vector<std::string> ImGuiOverlay::getActiveEffects() const
-    {
-        std::vector<std::string> activeEffects;
-        if (!pEffectRegistry)
-            return activeEffects;
-
-        for (const auto& effectName : pEffectRegistry->getSelectedEffects())
-        {
-            if (pEffectRegistry->isEffectEnabled(effectName))
-                activeEffects.push_back(effectName);
-        }
-        return activeEffects;
-    }
-
-    const std::vector<std::string>& ImGuiOverlay::getSelectedEffects() const
-    {
-        static std::vector<std::string> empty;
-        return pEffectRegistry ? pEffectRegistry->getSelectedEffects() : empty;
-    }
-
-    void ImGuiOverlay::saveCurrentConfig()
-    {
-        if (!pEffectRegistry)
-            return;
-
-        const auto& selectedEffects = pEffectRegistry->getSelectedEffects();
-
-        // Collect parameters that differ from defaults using polymorphic interface
-        std::vector<ConfigParam> params;
-        for (const auto& effectName : selectedEffects)
-        {
-            for (auto* p : pEffectRegistry->getParametersForEffect(effectName))
+            switch (event.kind)
             {
-                if (!p->hasChanged())
-                    continue;
-
-                // Use polymorphic serialize method - may return multiple values (e.g., Float2 returns .x and .y)
-                auto serialized = p->serialize();
-                for (const auto& [suffix, value] : serialized)
+                case InputEvent::Kind::Character: io.AddInputCharacter(event.code); break;
+                case InputEvent::Kind::Button: io.AddMouseButtonEvent(static_cast<int>(event.code), event.down); break;
+                case InputEvent::Kind::Wheel: io.AddMouseWheelEvent(0.0f, event.wheel); break;
+                case InputEvent::Kind::Key:
                 {
-                    ConfigParam cp;
-                    cp.effectName = p->effectName;
-                    // For multi-component params, suffix contains ".x", ".y", etc.
-                    // For single-component params, suffix is empty
-                    cp.paramName = suffix.empty() ? p->name : suffix;
-                    cp.value = value;
-                    params.push_back(cp);
+                    const ImGuiKey key = menuKey(event.code);
+                    if (key == ImGuiKey_None)
+                        break;
+                    if (modifierOf(key) != ImGuiKey_None)
+                        io.AddKeyEvent(modifierOf(key), event.down);
+                    io.AddKeyEvent(key, event.down);
+                    break;
                 }
             }
         }
+    }
 
-        // Collect disabled effects (from registry)
-        std::vector<std::string> disabledEffects;
-        for (const auto& effect : selectedEffects)
+    void ImGuiOverlay::buildFrame(VkExtent2D extent, const std::vector<EffectTiming>& timings)
+    {
+        static Clock::time_point lastFrame = {};
+        ImGuiIO&                 io        = ImGui::GetIO();
+        const auto               now       = Clock::now();
+        const float              seconds   = std::chrono::duration<float>(now - lastFrame).count();
+        lastFrame                          = now;
+        io.DeltaTime                       = std::clamp(seconds, 0.0001f, 0.25f);
+        io.DisplaySize                     = ImVec2(static_cast<float>(extent.width), static_cast<float>(extent.height));
+        frameTimes[nextFrameTime]          = io.DeltaTime * 1000.0f;
+        nextFrameTime                      = (nextFrameTime + 1) % frameHistorySize;
+        if (seconds > 0.25f)
+            io.ClearInputKeys();
+        sendInput();
+
+        ImGui_ImplVulkan_NewFrame();
+        ImGui::NewFrame();
+        try
         {
-            if (!pEffectRegistry->isEffectEnabled(effect))
-                disabledEffects.push_back(effect);
+            drawWindows(timings);
         }
-
-        // Collect effect paths/types for serialization
-        std::map<std::string, std::string> effectPaths;
-        std::vector<PreprocessorDefinition> allDefs;
-        for (const auto& effectName : selectedEffects)
+        catch (const std::exception& e)
         {
-            if (pEffectRegistry->isEffectBuiltIn(effectName))
+            Logger::err(std::string("the menu could not be drawn: ") + e.what());
+        }
+        ImGui::Render();
+        session.setKeysCaptured(session.menuVisible() && (io.WantTextInput || listeningFor != KeyBinding::None));
+    }
+
+    void ImGuiOverlay::draw(VkCommandBuffer commandBuffer, VkRenderPass renderPass, VkFramebuffer framebuffer, VkExtent2D extent)
+    {
+        VkRenderPassBeginInfo info = {};
+        info.sType                 = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
+        info.renderPass            = renderPass;
+        info.framebuffer           = framebuffer;
+        info.renderArea.extent     = extent;
+        pLogicalDevice->vkd.CmdBeginRenderPass(commandBuffer, &info, VK_SUBPASS_CONTENTS_INLINE);
+        ImGui_ImplVulkan_RenderDrawData(ImGui::GetDrawData(), commandBuffer);
+        pLogicalDevice->vkd.CmdEndRenderPass(commandBuffer);
+    }
+
+    void ImGuiOverlay::drawWindows(const std::vector<EffectTiming>& timings)
+    {
+        const ImGuiViewport* viewport = ImGui::GetMainViewport();
+        const ImVec2         size(std::clamp(viewport->WorkSize.x * 0.42f, 520.0f, 900.0f), std::clamp(viewport->WorkSize.y * 0.75f, 420.0f, 1000.0f));
+        ImGui::SetNextWindowPos(ImVec2(viewport->WorkPos.x + 40.0f, viewport->WorkPos.y + 40.0f), ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowSize(size, ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowSizeConstraints(ImVec2(460.0f, 360.0f), ImVec2(FLT_MAX, FLT_MAX));
+
+        statisticsVisible = false;
+        if (ImGui::Begin("ReShade##voidstrap", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoDocking) && ImGui::BeginTabBar("ReShadeTabs"))
+        {
+            if (ImGui::BeginTabItem("Home"))
             {
-                std::string effectType = pEffectRegistry->getEffectType(effectName);
-                if (!effectType.empty())
-                    effectPaths[effectName] = effectType;
+                switch (homeView)
+                {
+                    case HomeView::Effects: drawHome(); break;
+                    case HomeView::AddEffects: drawAddEffects(); break;
+                    case HomeView::Configs: drawConfigs(); break;
+                }
+                ImGui::EndTabItem();
+            }
+            if (ImGui::BeginTabItem("Shaders"))
+            {
+                drawShaders();
+                ImGui::EndTabItem();
+            }
+            const bool settingsOpen = ImGui::BeginTabItem("Settings");
+            if (settingsOpen)
+            {
+                drawSettings();
+                ImGui::EndTabItem();
             }
             else
             {
-                std::string path = pEffectRegistry->getEffectFilePath(effectName);
-                if (!path.empty())
-                    effectPaths[effectName] = path;
-
-                const auto& defs = pEffectRegistry->getPreprocessorDefs(effectName);
-                for (const auto& def : defs)
-                    allDefs.push_back(def);
+                listeningFor = KeyBinding::None;
             }
-        }
-
-        ConfigSerializer::saveConfig(saveConfigName, selectedEffects, disabledEffects, params, effectPaths, allDefs);
-    }
-
-    void ImGuiOverlay::setSelectedEffects(const std::vector<std::string>& effects,
-                                          const std::vector<std::string>& disabledEffects)
-    {
-        if (!pEffectRegistry)
-            return;
-
-        pEffectRegistry->setSelectedEffects(effects);
-
-        // Build set of disabled effects for quick lookup
-        std::set<std::string> disabledSet(disabledEffects.begin(), disabledEffects.end());
-
-        // Set enabled states in registry: disabled if in disabledEffects, enabled otherwise
-        for (const auto& effectName : effects)
-        {
-            bool enabled = (disabledSet.find(effectName) == disabledSet.end());
-            pEffectRegistry->setEffectEnabled(effectName, enabled);
-        }
-    }
-
-    void ImGuiOverlay::initVulkanBackend(VkFormat swapchainFormat, uint32_t imageCount)
-    {
-        // Load Vulkan functions for ImGui using vkBasalt's dispatch tables
-        bool loaded = ImGui_ImplVulkan_LoadFunctions(VK_API_VERSION_1_3, imguiVulkanLoaderDummy, pLogicalDevice);
-        if (!loaded)
-        {
-            Logger::err("Failed to load Vulkan functions for ImGui");
-            return;
-        }
-        Logger::debug("ImGui Vulkan functions loaded");
-
-        // Create descriptor pool for ImGui
-        VkDescriptorPoolSize poolSizes[] = {
-            { VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 100 }
-        };
-
-        VkDescriptorPoolCreateInfo poolInfo = {};
-        poolInfo.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO;
-        poolInfo.flags = VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT;
-        poolInfo.maxSets = 100;
-        poolInfo.poolSizeCount = 1;
-        poolInfo.pPoolSizes = poolSizes;
-
-        pLogicalDevice->vkd.CreateDescriptorPool(pLogicalDevice->device, &poolInfo, nullptr, &descriptorPool);
-
-        // Create render pass for ImGui
-        VkAttachmentDescription attachment = {};
-        attachment.format = swapchainFormat;
-        attachment.samples = VK_SAMPLE_COUNT_1_BIT;
-        attachment.loadOp = VK_ATTACHMENT_LOAD_OP_LOAD;
-        attachment.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
-        attachment.stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
-        attachment.stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
-        attachment.initialLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
-        attachment.finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
-
-        VkAttachmentReference colorRef = {};
-        colorRef.attachment = 0;
-        colorRef.layout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
-
-        VkSubpassDescription subpass = {};
-        subpass.pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS;
-        subpass.colorAttachmentCount = 1;
-        subpass.pColorAttachments = &colorRef;
-
-        VkSubpassDependency dependency = {};
-        dependency.srcSubpass = VK_SUBPASS_EXTERNAL;
-        dependency.dstSubpass = 0;
-        dependency.srcStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
-        dependency.dstStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
-        dependency.srcAccessMask = 0;
-        dependency.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
-
-        VkRenderPassCreateInfo renderPassInfo = {};
-        renderPassInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO;
-        renderPassInfo.attachmentCount = 1;
-        renderPassInfo.pAttachments = &attachment;
-        renderPassInfo.subpassCount = 1;
-        renderPassInfo.pSubpasses = &subpass;
-        renderPassInfo.dependencyCount = 1;
-        renderPassInfo.pDependencies = &dependency;
-
-        pLogicalDevice->vkd.CreateRenderPass(pLogicalDevice->device, &renderPassInfo, nullptr, &renderPass);
-
-        // Initialize ImGui Vulkan backend
-        ImGui_ImplVulkan_InitInfo initInfo = {};
-        initInfo.ApiVersion = VK_API_VERSION_1_3;
-        initInfo.Instance = pLogicalDevice->instance;
-        initInfo.PhysicalDevice = pLogicalDevice->physicalDevice;
-        initInfo.Device = pLogicalDevice->device;
-        initInfo.QueueFamily = pLogicalDevice->queueFamilyIndex;
-        initInfo.Queue = pLogicalDevice->queue;
-        initInfo.DescriptorPool = descriptorPool;
-        initInfo.MinImageCount = 2;
-        initInfo.ImageCount = 2;
-        initInfo.PipelineInfoMain.RenderPass = renderPass;
-
-        ImGui_ImplVulkan_Init(&initInfo);
-        backendInitialized = true;
-
-        this->swapchainFormat = swapchainFormat;
-        this->imageCount = imageCount;
-
-        // Create command pool
-        VkCommandPoolCreateInfo poolCreateInfo = {};
-        poolCreateInfo.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
-        poolCreateInfo.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
-        poolCreateInfo.queueFamilyIndex = pLogicalDevice->queueFamilyIndex;
-        pLogicalDevice->vkd.CreateCommandPool(pLogicalDevice->device, &poolCreateInfo, nullptr, &commandPool);
-
-        // Allocate command buffers
-        commandBuffers.resize(imageCount);
-        VkCommandBufferAllocateInfo allocInfo = {};
-        allocInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
-        allocInfo.commandPool = commandPool;
-        allocInfo.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
-        allocInfo.commandBufferCount = imageCount;
-        pLogicalDevice->vkd.AllocateCommandBuffers(pLogicalDevice->device, &allocInfo, commandBuffers.data());
-
-        // Create fences for command buffer synchronization (signaled initially so first frame doesn't wait)
-        commandBufferFences.resize(imageCount);
-        VkFenceCreateInfo fenceInfo = {};
-        fenceInfo.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
-        fenceInfo.flags = VK_FENCE_CREATE_SIGNALED_BIT;
-        for (uint32_t i = 0; i < imageCount; i++)
-            pLogicalDevice->vkd.CreateFence(pLogicalDevice->device, &fenceInfo, nullptr, &commandBufferFences[i]);
-
-        Logger::debug("ImGui Vulkan backend initialized");
-    }
-
-    VkCommandBuffer ImGuiOverlay::recordFrame(uint32_t imageIndex, VkImageView imageView, uint32_t width, uint32_t height)
-    {
-        if (!backendInitialized || !visible)
-            return VK_NULL_HANDLE;
-
-        // Store current resolution for VRAM estimates in settings
-        currentWidth = width;
-        currentHeight = height;
-
-        // Wait for previous use of this command buffer to complete
-        VkFence fence = commandBufferFences[imageIndex];
-        pLogicalDevice->vkd.WaitForFences(pLogicalDevice->device, 1, &fence, VK_TRUE, UINT64_MAX);
-        pLogicalDevice->vkd.ResetFences(pLogicalDevice->device, 1, &fence);
-
-        VkCommandBuffer cmd = commandBuffers[imageIndex];
-
-        // Begin command buffer
-        VkCommandBufferBeginInfo beginInfo = {};
-        beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
-        beginInfo.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
-        pLogicalDevice->vkd.BeginCommandBuffer(cmd, &beginInfo);
-
-        // Create framebuffer for this image view
-        VkFramebuffer framebuffer;
-        VkFramebufferCreateInfo fbInfo = {};
-        fbInfo.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
-        fbInfo.renderPass = renderPass;
-        fbInfo.attachmentCount = 1;
-        fbInfo.pAttachments = &imageView;
-        fbInfo.width = width;
-        fbInfo.height = height;
-        fbInfo.layers = 1;
-        pLogicalDevice->vkd.CreateFramebuffer(pLogicalDevice->device, &fbInfo, nullptr, &framebuffer);
-
-        // Set display size and mouse input BEFORE NewFrame
-        ImGuiIO& io = ImGui::GetIO();
-        io.DisplaySize = ImVec2((float)width, (float)height);
-
-        // Mouse input for interactivity
-        MouseState mouse = getMouseState();
-        io.MousePos = ImVec2((float)mouse.x, (float)mouse.y);
-        io.MouseDown[0] = mouse.leftButton;
-        io.MouseDown[1] = mouse.rightButton;
-        io.MouseDown[2] = mouse.middleButton;
-        io.MouseWheel = mouse.scrollDelta;
-        io.MouseDrawCursor = true;  // Draw software cursor (games often hide the OS cursor)
-
-        // Keyboard input for text fields
-        // Keys are one-shot events, so we send press and release in same frame
-        KeyboardState keyboard = getKeyboardState();
-        for (char c : keyboard.typedChars)
-            io.AddInputCharacter(c);
-        if (keyboard.backspace) { io.AddKeyEvent(ImGuiKey_Backspace, true); io.AddKeyEvent(ImGuiKey_Backspace, false); }
-        if (keyboard.del) { io.AddKeyEvent(ImGuiKey_Delete, true); io.AddKeyEvent(ImGuiKey_Delete, false); }
-        if (keyboard.enter) { io.AddKeyEvent(ImGuiKey_Enter, true); io.AddKeyEvent(ImGuiKey_Enter, false); }
-        if (keyboard.left) { io.AddKeyEvent(ImGuiKey_LeftArrow, true); io.AddKeyEvent(ImGuiKey_LeftArrow, false); }
-        if (keyboard.right) { io.AddKeyEvent(ImGuiKey_RightArrow, true); io.AddKeyEvent(ImGuiKey_RightArrow, false); }
-        if (keyboard.home) { io.AddKeyEvent(ImGuiKey_Home, true); io.AddKeyEvent(ImGuiKey_Home, false); }
-        if (keyboard.end) { io.AddKeyEvent(ImGuiKey_End, true); io.AddKeyEvent(ImGuiKey_End, false); }
-
-        // ImGui frame
-        ImGui_ImplVulkan_NewFrame();
-        ImGui::NewFrame();
-
-        // One ReShade window with tabs, like ReShade's own menu. It opens at a
-        // usable size and can never be shrunk into an unreadable sliver.
-        ImGuiViewport* viewport = ImGui::GetMainViewport();
-        float defaultWidth = std::clamp(viewport->WorkSize.x * 0.42f, 520.0f, 900.0f);
-        float defaultHeight = std::clamp(viewport->WorkSize.y * 0.75f, 420.0f, 1000.0f);
-        ImGui::SetNextWindowPos(ImVec2(viewport->WorkPos.x + 40.0f, viewport->WorkPos.y + 40.0f), ImGuiCond_FirstUseEver);
-        ImGui::SetNextWindowSize(ImVec2(defaultWidth, defaultHeight), ImGuiCond_FirstUseEver);
-        ImGui::SetNextWindowSizeConstraints(ImVec2(460.0f, 360.0f), ImVec2(FLT_MAX, FLT_MAX));
-        if (ImGui::Begin("ReShade##voidstrap", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoDocking))
-        {
-            if (ImGui::BeginTabBar("ReShadeTabs"))
+            if (ImGui::BeginTabItem("Statistics"))
             {
-                if (ImGui::BeginTabItem("Home"))
-                {
-                    if (inSelectionMode)
-                        renderAddEffectsView();
-                    else if (inConfigManageMode)
-                        renderConfigManagerView();
-                    else
-                        renderMainView(keyboard);
-                    ImGui::EndTabItem();
-                }
-                if (ImGui::BeginTabItem("Shaders"))
-                {
-                    renderShaderManagerView();
-                    ImGui::EndTabItem();
-                }
-                if (ImGui::BeginTabItem("Settings"))
-                {
-                    renderSettingsView(keyboard);
-                    ImGui::EndTabItem();
-                }
-                if (ImGui::BeginTabItem("Statistics"))
-                {
-                    renderDiagnosticsView();
-                    ImGui::EndTabItem();
-                }
-                ImGui::EndTabBar();
+                statisticsVisible = true;
+                drawStatistics(timings);
+                ImGui::EndTabItem();
             }
+            ImGui::EndTabBar();
         }
         ImGui::End();
-
-        // Debug window (separate, controlled by setting)
-        renderDebugWindow();
-
-        // Global auto-apply check (runs regardless of which tab is active)
-        if (settingsManager.getAutoApply() && paramsDirty)
-        {
-            auto now = std::chrono::steady_clock::now();
-            auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - lastChangeTime).count();
-            if (elapsed >= settingsManager.getAutoApplyDelay())
-            {
-                applyRequested = true;
-                paramsDirty = false;
-            }
-        }
-
-        // Focus Effects window on first frame of the session
-        static bool firstFrame = true;
-        if (firstFrame)
-        {
-            ImGui::SetWindowFocus("Effects");
-            firstFrame = false;
-        }
-
-        ImGui::Render();
-
-        // Begin render pass
-        VkRenderPassBeginInfo rpBegin = {};
-        rpBegin.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
-        rpBegin.renderPass = renderPass;
-        rpBegin.framebuffer = framebuffer;
-        rpBegin.renderArea.extent.width = width;
-        rpBegin.renderArea.extent.height = height;
-
-        pLogicalDevice->vkd.CmdBeginRenderPass(cmd, &rpBegin, VK_SUBPASS_CONTENTS_INLINE);
-        ImGui_ImplVulkan_RenderDrawData(ImGui::GetDrawData(), cmd);
-        pLogicalDevice->vkd.CmdEndRenderPass(cmd);
-
-        pLogicalDevice->vkd.EndCommandBuffer(cmd);
-
-        // Destroy framebuffer (created per-frame)
-        pLogicalDevice->vkd.DestroyFramebuffer(pLogicalDevice->device, framebuffer, nullptr);
-
-        return cmd;
+        if (settingsManager.getShowDebugWindow())
+            drawDebugWindow();
     }
-
 } // namespace vkBasalt

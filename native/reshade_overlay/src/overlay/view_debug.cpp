@@ -1,264 +1,92 @@
 #include "imgui_overlay.hpp"
-#include "effects/effect_registry.hpp"
-#include "settings_manager.hpp"
-#include "logger.hpp"
 
-#include <cctype>
-#include <cstring>
+#include "util.hpp"
 
 #include "imgui/imgui.h"
 
 namespace vkBasalt
 {
-    void ImGuiOverlay::renderDebugWindow()
+    namespace
     {
-        if (!settingsManager.getShowDebugWindow())
-            return;
+        constexpr auto logReadInterval = std::chrono::milliseconds(250);
 
-        // Local bool for ImGui window close button
-        bool showDebugWindow = true;
-        ImGui::SetNextWindowSize(ImVec2(600, 400), ImGuiCond_FirstUseEver);
-        if (!ImGui::Begin("Debug Window", &showDebugWindow))
+        ImVec4 levelColor(LogLevel level)
         {
-            ImGui::End();
-            // User closed the window via X button
-            if (!showDebugWindow)
+            switch (level)
             {
-                settingsManager.setShowDebugWindow(false);
-                settingsManager.save();
+                case LogLevel::Error: return ImVec4(1.0f, 0.35f, 0.35f, 1.0f);
+                case LogLevel::Warn: return ImVec4(1.0f, 0.75f, 0.3f, 1.0f);
+                case LogLevel::Info: return ImVec4(0.9f, 0.9f, 0.9f, 1.0f);
+                default: return ImVec4(0.6f, 0.6f, 0.6f, 1.0f);
             }
-            return;
         }
+    } // namespace
 
-        // Check if user closed via X button
-        if (!showDebugWindow)
+    void ImGuiOverlay::drawDebugWindow()
+    {
+        ImGui::SetNextWindowSize(ImVec2(600.0f, 400.0f), ImGuiCond_FirstUseEver);
+        if (ImGui::Begin("Debug Window") && ImGui::BeginTabBar("DebugTabs"))
         {
-            settingsManager.setShowDebugWindow(false);
-            settingsManager.save();
-        }
-
-        // Tab bar for different debug views
-        if (ImGui::BeginTabBar("DebugTabs"))
-        {
-            // Effects tab
             if (ImGui::BeginTabItem("Effects"))
             {
-                debugWindowTab = 0;
-
-                if (!pEffectRegistry)
+                for (const auto& effect : session.effects().getAllEffects())
                 {
-                    ImGui::TextDisabled("Effect registry not available");
-                    ImGui::EndTabItem();
-                    ImGui::EndTabBar();
-                    ImGui::End();
-                    return;
+                    if (!ImGui::TreeNode(effect->name.c_str()))
+                        continue;
+                    ImGui::Text("Type: %s", effect->effectType.c_str());
+                    ImGui::TextWrapped("File: %s", effect->filePath.c_str());
+                    ImGui::Text("Enabled: %s, loaded: %s", effect->enabled ? "yes" : "no", effect->loaded ? "yes" : "no");
+                    if (effect->hasFailed())
+                        ImGui::TextWrapped("Error: %s", effect->compileError.c_str());
+                    for (const auto& parameter : effect->parameters)
+                        for (const auto& [component, value] : parameter->serialize())
+                            ImGui::Text("%s %s = %s", parameter->getTypeName(), component.empty() ? parameter->name.c_str() : component.c_str(), value.c_str());
+                    ImGui::TreePop();
                 }
-
-                const auto& effects = pEffectRegistry->getAllEffects();
-                ImGui::Text("Total Effects: %zu", effects.size());
-                ImGui::Separator();
-
-                for (const auto& effect : effects)
-                {
-                    // Effect header
-                    bool open = ImGui::TreeNode(effect.name.c_str(), "[%s] %s",
-                        effect.type == EffectType::BuiltIn ? "BuiltIn" : "ReShade",
-                        effect.name.c_str());
-
-                    if (open)
-                    {
-                        ImGui::TextDisabled("Type: %s", effect.effectType.c_str());
-                        ImGui::TextDisabled("Enabled: %s", effect.enabled ? "true" : "false");
-
-                        if (!effect.filePath.empty())
-                            ImGui::TextDisabled("Path: %s", effect.filePath.c_str());
-
-                        if (effect.hasFailed())
-                        {
-                            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.3f, 0.3f, 1.0f));
-                            ImGui::TextWrapped("Error: %s", effect.compileError.c_str());
-                            ImGui::PopStyleColor();
-                        }
-
-                        // Parameters
-                        if (!effect.parameters.empty())
-                        {
-                            if (ImGui::TreeNode("Parameters", "Parameters (%zu)", effect.parameters.size()))
-                            {
-                                for (const auto& param : effect.parameters)
-                                {
-                                    const char* typeName = param->getTypeName();
-
-                                    // Format serialized value(s)
-                                    auto serialized = param->serialize();
-                                    std::string valueStr;
-                                    for (size_t i = 0; i < serialized.size(); i++)
-                                    {
-                                        if (i > 0) valueStr += ", ";
-                                        if (!serialized[i].first.empty())
-                                            valueStr += serialized[i].first + "=";
-                                        valueStr += serialized[i].second;
-                                    }
-
-                                    ImGui::BulletText("[%s] %s = %s",
-                                        typeName,
-                                        param->name.c_str(),
-                                        valueStr.c_str());
-                                }
-                                ImGui::TreePop();
-                            }
-                        }
-
-                        // Preprocessor definitions
-                        if (!effect.preprocessorDefs.empty())
-                        {
-                            if (ImGui::TreeNode("Preprocessor", "Preprocessor Defs (%zu)", effect.preprocessorDefs.size()))
-                            {
-                                for (const auto& def : effect.preprocessorDefs)
-                                {
-                                    ImGui::BulletText("%s = %s (default: %s)",
-                                        def.name.c_str(),
-                                        def.value.c_str(),
-                                        def.defaultValue.c_str());
-                                }
-                                ImGui::TreePop();
-                            }
-                        }
-
-                        ImGui::TreePop();
-                    }
-                }
-
                 ImGui::EndTabItem();
             }
-
-            // Log tab
             if (ImGui::BeginTabItem("Log"))
             {
-                debugWindowTab = 1;
-
-                // Handle ESC to clear search
-                if (ImGui::IsKeyPressed(ImGuiKey_Escape) && debugLogSearch[0] != '\0')
-                    debugLogSearch[0] = '\0';
-
-                // Capture keyboard input for seamless search (only when no widget is active)
-                if (!ImGui::IsAnyItemActive())
-                {
-                    ImGuiIO& io = ImGui::GetIO();
-                    for (int i = 0; i < io.InputQueueCharacters.Size; i++)
-                    {
-                        ImWchar c = io.InputQueueCharacters[i];
-                        if (c >= 32 && c < 127)  // Printable ASCII
-                        {
-                            size_t len = strlen(debugLogSearch);
-                            if (len < sizeof(debugLogSearch) - 1)
-                            {
-                                debugLogSearch[len] = static_cast<char>(c);
-                                debugLogSearch[len + 1] = '\0';
-                            }
-                        }
-                    }
-                    // Handle backspace
-                    if (ImGui::IsKeyPressed(ImGuiKey_Backspace) && debugLogSearch[0] != '\0')
-                    {
-                        size_t len = strlen(debugLogSearch);
-                        if (len > 0)
-                            debugLogSearch[len - 1] = '\0';
-                    }
-                }
-
-                bool hasSearch = debugLogSearch[0] != '\0';
-
-                // Show search bar only when searching
-                if (hasSearch)
-                {
-                    ImGui::PushStyleColor(ImGuiCol_FrameBg, ImVec4(0.2f, 0.2f, 0.3f, 1.0f));
-                    ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - 30);
-                    ImGui::InputText("##logsearch", debugLogSearch, sizeof(debugLogSearch), ImGuiInputTextFlags_AutoSelectAll);
-                    ImGui::PopStyleColor();
-                    ImGui::SameLine();
-                    if (ImGui::Button("x"))
-                        debugLogSearch[0] = '\0';
-                    ImGui::Separator();
-                }
-
-                // Filter checkboxes
-                ImGui::Text("Filters:");
-                ImGui::SameLine();
-                ImGui::Checkbox("Trace", &debugLogFilters[0]);
-                ImGui::SameLine();
-                ImGui::Checkbox("Debug", &debugLogFilters[1]);
-                ImGui::SameLine();
-                ImGui::Checkbox("Info", &debugLogFilters[2]);
-                ImGui::SameLine();
-                ImGui::Checkbox("Warn", &debugLogFilters[3]);
-                ImGui::SameLine();
-                ImGui::Checkbox("Error", &debugLogFilters[4]);
-                ImGui::SameLine();
-                if (ImGui::Button("Clear Log"))
-                    Logger::clearHistory();
-
-                if (!hasSearch)
-                    ImGui::TextDisabled("Type to search...");
-
-                ImGui::Separator();
-
-                // Log output in scrolling region
-                ImGui::BeginChild("LogScrollRegion", ImVec2(0, 0), false, ImGuiWindowFlags_HorizontalScrollbar);
-
-                auto history = Logger::getHistory();
-
-                // Color mapping for log levels
-                static ImVec4 levelColors[5] = {
-                    ImVec4(0.5f, 0.5f, 0.5f, 1.0f),  // Trace - gray
-                    ImVec4(0.4f, 0.7f, 1.0f, 1.0f),  // Debug - light blue
-                    ImVec4(0.8f, 0.8f, 0.8f, 1.0f),  // Info - white-ish
-                    ImVec4(1.0f, 0.8f, 0.3f, 1.0f),  // Warn - yellow
-                    ImVec4(1.0f, 0.3f, 0.3f, 1.0f),  // Error - red
-                };
-
-                // Case-insensitive search helper
-                auto containsIgnoreCase = [](const std::string& haystack, const char* needle) {
-                    if (!needle || needle[0] == '\0')
-                        return true;
-                    std::string lowerHaystack = haystack;
-                    std::string lowerNeedle = needle;
-                    for (auto& c : lowerHaystack) c = std::tolower(c);
-                    for (auto& c : lowerNeedle) c = std::tolower(c);
-                    return lowerHaystack.find(lowerNeedle) != std::string::npos;
-                };
-
-                for (const auto& entry : history)
-                {
-                    uint32_t levelIdx = static_cast<uint32_t>(entry.level);
-                    if (levelIdx >= 5)
-                        continue;
-
-                    // Check level filter
-                    if (!debugLogFilters[levelIdx])
-                        continue;
-
-                    // Check search filter
-                    if (hasSearch && !containsIgnoreCase(entry.message, debugLogSearch))
-                        continue;
-
-                    ImGui::PushStyleColor(ImGuiCol_Text, levelColors[levelIdx]);
-                    ImGui::TextUnformatted(("[" + std::string(Logger::levelName(entry.level)) + "] " + entry.message).c_str());
-                    ImGui::PopStyleColor();
-                }
-
-                // Auto-scroll to bottom (only when not searching)
-                if (!hasSearch && ImGui::GetScrollY() >= ImGui::GetScrollMaxY())
-                    ImGui::SetScrollHereY(1.0f);
-
-                ImGui::EndChild();
+                drawLog();
                 ImGui::EndTabItem();
             }
-
             ImGui::EndTabBar();
         }
-
         ImGui::End();
     }
 
+    void ImGuiOverlay::drawLog()
+    {
+        const auto now = Clock::now();
+        if (now >= nextLogRead)
+        {
+            nextLogRead = now + logReadInterval;
+            logEntries  = Logger::getHistory();
+        }
+        ImGui::SetNextItemWidth(110.0f);
+        ImGui::Combo("##level", &lowestLogLevel, "Trace\0Debug\0Info\0Warning\0Error\0");
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(200.0f);
+        ImGui::InputTextWithHint("##logSearch", "Search...", logSearch.data(), logSearch.size());
+        ImGui::SameLine();
+        if (ImGui::Button("Clear"))
+        {
+            Logger::clearHistory();
+            logEntries.clear();
+        }
+
+        const std::string search = toLower(logSearch.data());
+        ImGui::BeginChild("LogContent", ImVec2(0.0f, 0.0f), ImGuiChildFlags_Borders, ImGuiWindowFlags_HorizontalScrollbar);
+        for (const auto& entry : logEntries)
+        {
+            if (static_cast<int>(entry.level) < lowestLogLevel || (!search.empty() && toLower(entry.message).find(search) == std::string::npos))
+                continue;
+            ImGui::PushStyleColor(ImGuiCol_Text, levelColor(entry.level));
+            ImGui::Text("[%s] %s", Logger::levelName(entry.level), entry.message.c_str());
+            ImGui::PopStyleColor();
+        }
+        if (ImGui::GetScrollY() >= ImGui::GetScrollMaxY())
+            ImGui::SetScrollHereY(1.0f);
+        ImGui::EndChild();
+    }
 } // namespace vkBasalt

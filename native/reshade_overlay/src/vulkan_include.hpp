@@ -7,19 +7,30 @@
 #include "vulkan/vulkan.h"
 #include "vulkan/vk_layer.h"
 
+#include <stdexcept>
 #include <string>
 
 #include "logger.hpp"
 
-#ifndef ASSERT_VULKAN
-#define ASSERT_VULKAN(val) \
-    if (val != VK_SUCCESS) \
-    { \
-        Logger::err("ASSERT_VULKAN failed in " + std::string(__FILE__) + " : " + std::to_string(__LINE__) + "; " + std::to_string(val)); \
-    }
-#endif
 namespace vkBasalt
 {
+    class VulkanError : public std::runtime_error
+    {
+    public:
+        VulkanError(const std::string& action, VkResult result)
+            : std::runtime_error(action + " failed with VkResult " + std::to_string(result)), result(result)
+        {
+        }
+
+        const VkResult result;
+    };
+
+    inline void checkVulkan(VkResult result, const char* action)
+    {
+        if (result < VK_SUCCESS)
+            throw VulkanError(action, result);
+    }
+
     template<typename DispatchableType, typename SuperDispatchableType>
     inline void initializeDispatchTable(DispatchableType dispatchableObject, SuperDispatchableType source)
     {

@@ -2,6 +2,8 @@
 #define LOGGER_HPP_INCLUDED
 
 #include <array>
+#include <atomic>
+#include <deque>
 #include <fstream>
 #include <iostream>
 #include <mutex>
@@ -46,7 +48,12 @@ namespace vkBasalt
 
         static LogLevel logLevel()
         {
-            return s_instance.m_minLevel;
+            return instance().m_minLevel;
+        }
+
+        static bool wants(LogLevel level)
+        {
+            return level >= instance().m_minLevel || instance().m_historyEnabled.load(std::memory_order_relaxed);
         }
 
         // Get log history (thread-safe copy)
@@ -63,7 +70,7 @@ namespace vkBasalt
         static const char* levelName(LogLevel level);
 
     private:
-        static Logger s_instance;
+        static Logger& instance();
         static constexpr size_t MAX_HISTORY_SIZE = 1000;
 
         const LogLevel m_minLevel;
@@ -72,8 +79,8 @@ namespace vkBasalt
 
         std::unique_ptr<std::ostream, std::function<void(std::ostream*)>> m_outStream;
 
-        std::vector<LogEntry> m_history;
-        bool m_historyEnabled = false;  // Disabled by default to save memory
+        std::deque<LogEntry> m_history;
+        std::atomic<bool> m_historyEnabled = false;  // Disabled by default to save memory
 
         void emitMsg(LogLevel level, const std::string& message);
 

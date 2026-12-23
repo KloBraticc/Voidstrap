@@ -1,50 +1,68 @@
 #ifndef LOGICAL_DEVICE_HPP_INCLUDED
 #define LOGICAL_DEVICE_HPP_INCLUDED
-#include <vector>
+
+#include <atomic>
 #include <map>
-#include <fstream>
-#include <string>
-#include <iostream>
-#include <vector>
 #include <memory>
+#include <mutex>
+#include <vector>
 
 #include "vulkan_include.hpp"
 #include "vkdispatch.hpp"
 
 namespace vkBasalt
 {
-    struct OverlayPersistentState;  // Forward declaration
-    class ImGuiOverlay;  // Forward declaration
-    class DepthResolver;
+    class DepthTracker;
+    class EffectLibrary;
+    class ImGuiOverlay;
+    class SwapchainRenderer;
+
+    struct DeviceQueue
+    {
+        VkQueue      queue            = VK_NULL_HANDLE;
+        uint32_t     familyIndex      = 0;
+        VkQueueFlags flags            = 0;
+        uint32_t     timestampBits    = 0;
+        std::recursive_mutex submissionMutex;
+    };
 
     struct LogicalDevice
     {
-        DeviceDispatch           vkd;
-        InstanceDispatch         vki;
-        VkDevice                 device;
-        VkPhysicalDevice         physicalDevice;
-        VkInstance               instance;
-        VkQueue                  queue;
-        uint32_t                 queueFamilyIndex;
-        VkCommandPool            commandPool;
-        bool                     supportsMutableFormat;
-        std::vector<VkImage>     depthImages;
-        std::vector<VkFormat>    depthFormats;
-        std::vector<VkImageView> depthImageViews;  // Same order as depthImages, VK_NULL_HANDLE until memory is bound
-        std::vector<VkExtent2D>  depthExtents;
-        std::vector<VkSampleCountFlagBits> depthSamples;
-        std::shared_ptr<DepthResolver> depthResolver;
-        // Layout games leave their depth attachments in after a render pass, by format and sample count
-        std::map<uint64_t, VkImageLayout> depthFinalLayouts;
-        bool depthDirty = false;
-        std::vector<VkImageView> retiredDepthViews;  // Destroyed after the layer's queue is idle  // A depth buffer appeared or went away, re-pick at the next present  // Set while the chosen depth buffer is multisampled
-        VkImage                  activeDepthImage = VK_NULL_HANDLE;
+        LogicalDevice();
+        ~LogicalDevice();
 
-        // Persistent overlay state that survives swapchain recreation
-        std::unique_ptr<OverlayPersistentState> overlayPersistentState;
+        DeviceDispatch   vkd;
+        InstanceDispatch vki;
+        VkDevice         device         = VK_NULL_HANDLE;
+        VkPhysicalDevice physicalDevice = VK_NULL_HANDLE;
+        VkInstance       instance       = VK_NULL_HANDLE;
+        VkPipelineCache  pipelineCache  = VK_NULL_HANDLE;
+        uint32_t         apiVersion     = VK_API_VERSION_1_0;
 
-        // ImGui overlay - lives at device level to survive swapchain recreation
-        std::unique_ptr<ImGuiOverlay> imguiOverlay;
+        VkPhysicalDeviceProperties       properties       = {};
+        VkPhysicalDeviceMemoryProperties memoryProperties = {};
+        VkPhysicalDeviceFeatures         features         = {};
+
+        bool supportsMutableFormat   = false;
+        bool supportsImageFormatList = false;
+        bool supportsImageViewUsage  = false;
+        bool guardsQueues            = false;
+
+        std::atomic<bool> lost = false;
+
+        std::vector<std::unique_ptr<DeviceQueue>> queues;
+
+        std::unique_ptr<DepthTracker>  depthTracker;
+        std::unique_ptr<EffectLibrary> effectLibrary;
+        std::unique_ptr<ImGuiOverlay>  imguiOverlay;
+
+        std::map<VkSwapchainKHR, std::unique_ptr<SwapchainRenderer>> renderers;
+
+        DeviceQueue* findQueue(VkQueue queue) const;
+        DeviceQueue* renderQueueFor(VkQueue presentQueue) const;
+        bool         supportsFormat(VkFormat format, VkFormatFeatureFlags features) const;
+        VkResult     waitForFence(VkFence fence);
+        void         createPipelineCache();
     };
 } // namespace vkBasalt
 

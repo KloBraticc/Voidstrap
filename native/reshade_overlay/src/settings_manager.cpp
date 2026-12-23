@@ -3,8 +3,7 @@
 
 namespace vkBasalt
 {
-    // Global instance
-    SettingsManager settingsManager;
+    SettingsManager& settingsManager = *new SettingsManager();
 
     void SettingsManager::initialize()
     {

@@ -32,38 +32,47 @@ namespace vkBasalt
     {
     }
 
+    Logger& Logger::instance()
+    {
+        static Logger* const logger = new Logger();
+        return *logger;
+    }
+
     void Logger::trace(const std::string& message)
     {
-        s_instance.emitMsg(LogLevel::Trace, message);
+        instance().emitMsg(LogLevel::Trace, message);
     }
 
     void Logger::debug(const std::string& message)
     {
-        s_instance.emitMsg(LogLevel::Debug, message);
+        instance().emitMsg(LogLevel::Debug, message);
     }
 
     void Logger::info(const std::string& message)
     {
-        s_instance.emitMsg(LogLevel::Info, message);
+        instance().emitMsg(LogLevel::Info, message);
     }
 
     void Logger::warn(const std::string& message)
     {
-        s_instance.emitMsg(LogLevel::Warn, message);
+        instance().emitMsg(LogLevel::Warn, message);
     }
 
     void Logger::err(const std::string& message)
     {
-        s_instance.emitMsg(LogLevel::Error, message);
+        instance().emitMsg(LogLevel::Error, message);
     }
 
     void Logger::log(LogLevel level, const std::string& message)
     {
-        s_instance.emitMsg(level, message);
+        instance().emitMsg(level, message);
     }
 
     void Logger::emitMsg(LogLevel level, const std::string& message)
     {
+        if (!wants(level))
+            return;
+
         std::lock_guard<std::mutex> lock(m_mutex);
 
         // Store in history only if enabled (to save memory when debug window is off)
@@ -71,7 +80,7 @@ namespace vkBasalt
         {
             m_history.push_back({level, message});
             if (m_history.size() > MAX_HISTORY_SIZE)
-                m_history.erase(m_history.begin());
+                m_history.pop_front();
         }
 
         if (level >= m_minLevel)
@@ -93,28 +102,28 @@ namespace vkBasalt
 
     std::vector<LogEntry> Logger::getHistory()
     {
-        std::lock_guard<std::mutex> lock(s_instance.m_mutex);
-        return s_instance.m_history;
+        std::lock_guard<std::mutex> lock(instance().m_mutex);
+        const auto& history = instance().m_history;
+        return {history.begin(), history.end()};
     }
 
     void Logger::clearHistory()
     {
-        std::lock_guard<std::mutex> lock(s_instance.m_mutex);
-        s_instance.m_history.clear();
+        std::lock_guard<std::mutex> lock(instance().m_mutex);
+        instance().m_history.clear();
     }
 
     void Logger::setHistoryEnabled(bool enabled)
     {
-        std::lock_guard<std::mutex> lock(s_instance.m_mutex);
-        s_instance.m_historyEnabled = enabled;
+        std::lock_guard<std::mutex> lock(instance().m_mutex);
+        instance().m_historyEnabled = enabled;
         if (!enabled)
-            s_instance.m_history.clear();  // Free memory when disabled
+            instance().m_history.clear();  // Free memory when disabled
     }
 
     bool Logger::isHistoryEnabled()
     {
-        std::lock_guard<std::mutex> lock(s_instance.m_mutex);
-        return s_instance.m_historyEnabled;
+        return instance().m_historyEnabled;
     }
 
     const char* Logger::levelName(LogLevel level)

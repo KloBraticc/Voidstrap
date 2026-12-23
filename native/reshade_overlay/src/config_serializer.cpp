@@ -1,24 +1,111 @@
 #include "config_serializer.hpp"
 #include "logger.hpp"
+#include "util.hpp"
 
-#include <fstream>
-#include <cstdlib>
-#include <cstdio>
-#include <filesystem>
-#include <sys/stat.h>
-#include <dirent.h>
 #include <algorithm>
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <mutex>
+#include <set>
 
 namespace vkBasalt
 {
+    namespace
+    {
+        constexpr int maxAutoApplyDelay = 5000;
+
+        std::mutex& searchPathsMutex()
+        {
+            static std::mutex* const mutex = new std::mutex();
+            return *mutex;
+        }
+
+        std::shared_ptr<const ShaderSearchPaths>& cachedSearchPaths()
+        {
+            static auto* const paths = new std::shared_ptr<const ShaderSearchPaths>();
+            return *paths;
+        }
+
+        std::string joinEffects(const std::vector<std::string>& effects)
+        {
+            std::string result;
+            for (const auto& effect : effects)
+                result += (result.empty() ? "" : ":") + effect;
+            return result;
+        }
+
+        std::string configEntry(const std::string& key, const std::string& value)
+        {
+            return quoteConfigText(key) + " = " + quoteConfigText(value) + "\n";
+        }
+
+        std::vector<std::pair<std::string, std::string>> describeSettings(const VkBasaltSettings& settings)
+        {
+            const auto text = [](bool value) { return value ? "true" : "false"; };
+            return {
+                {"overlayBlockInput", text(settings.overlayBlockInput)},
+                {"autoApply", text(settings.autoApply)},
+                {"autoApplyDelay", std::to_string(settings.autoApplyDelay)},
+                {"toggleKey", settings.toggleKey},
+                {"reloadKey", settings.reloadKey},
+                {"overlayKey", settings.overlayKey},
+                {"enableOnLaunch", text(settings.enableOnLaunch)},
+                {"depthCapture", settings.depthCapture ? "on" : "off"},
+                {"showDebugWindow", text(settings.showDebugWindow)},
+            };
+        }
+
+        std::vector<std::string> readLines(const std::string& path)
+        {
+            std::vector<std::string> lines;
+            std::ifstream            file(path);
+            for (std::string line; std::getline(file, line);)
+                lines.push_back(line);
+            return lines;
+        }
+
+        bool writeShaderManagerConfig(const ShaderManagerConfig& config)
+        {
+            const std::string baseDir = ConfigSerializer::getBaseConfigDir();
+            if (baseDir.empty())
+            {
+                Logger::err("Could not determine config directory");
+                return false;
+            }
+
+            std::string contents = "# Shader Manager configuration\n"
+                                   "# Parent directories are scanned recursively for Shaders/ and Textures/ subdirs\n\n"
+                                   "# Parent directories (user-added)\n";
+            for (const auto& dir : config.parentDirectories)
+                contents += configEntry("parentDir", dir);
+            contents += "\n# Discovered shader paths (auto-generated on scan)\n";
+            for (const auto& path : config.discoveredShaderPaths)
+                contents += configEntry("shaderPath", path);
+            contents += "\n# Discovered texture paths (auto-generated on scan)\n";
+            for (const auto& path : config.discoveredTexturePaths)
+                contents += configEntry("texturePath", path);
+
+            const std::string configPath = baseDir + "/shader_manager.conf";
+            if (!writeFileAtomically(configPath, contents))
+            {
+                Logger::err("could not write the shader manager config: " + configPath);
+                return false;
+            }
+            Logger::info("Saved shader manager config to: " + configPath);
+            return true;
+        }
+    } // namespace
+
     std::string ConfigSerializer::getBaseConfigDir()
     {
         const char* xdgConfig = std::getenv("XDG_CONFIG_HOME");
-        if (xdgConfig)
+        if (xdgConfig && *xdgConfig)
             return std::string(xdgConfig) + "/voidstrap-reshade";
 
         const char* home = std::getenv("HOME");
-        if (home)
+        if (home && *home)
             return std::string(home) + "/.config/voidstrap-reshade";
 
         return "";
@@ -26,44 +113,26 @@ namespace vkBasalt
 
     std::string ConfigSerializer::getConfigsDir()
     {
-        std::string baseDir = getBaseConfigDir();
-        if (baseDir.empty())
-            return "";
-        return baseDir + "/configs";
+        const std::string baseDir = getBaseConfigDir();
+        return baseDir.empty() ? "" : baseDir + "/configs";
+    }
+
+    bool ConfigSerializer::isValidConfigName(const std::string& configName)
+    {
+        return !configName.empty() && configName[0] != '.' && configName.size() < 200
+               && configName.find_first_of("/\n\r") == std::string::npos;
     }
 
     std::vector<std::string> ConfigSerializer::listConfigs()
     {
         std::vector<std::string> configs;
-        std::string dir = getConfigsDir();
-
-        DIR* d = opendir(dir.c_str());
-        if (!d)
-            return configs;
-
-        struct dirent* entry;
-        while ((entry = readdir(d)) != nullptr)
-        {
-            std::string name = entry->d_name;
-            if (name.size() > 5 && name.substr(name.size() - 5) == ".conf")
-                configs.push_back(name.substr(0, name.size() - 5));
-        }
-        closedir(d);
+        std::error_code          error;
+        for (std::filesystem::directory_iterator entry(getConfigsDir(), error), end; !error && entry != end; entry.increment(error))
+            if (entry->path().extension() == ".conf")
+                configs.push_back(entry->path().stem().string());
 
         std::sort(configs.begin(), configs.end());
         return configs;
-    }
-
-    static std::string joinEffects(const std::vector<std::string>& effects)
-    {
-        std::string result;
-        for (size_t i = 0; i < effects.size(); i++)
-        {
-            if (i > 0)
-                result += ":";
-            result += effects[i];
-        }
-        return result;
     }
 
     bool ConfigSerializer::saveConfig(
@@ -74,99 +143,46 @@ namespace vkBasalt
         const std::map<std::string, std::string>& effectPaths,
         const std::vector<PreprocessorDefinition>& preprocessorDefs)
     {
-        std::string configsDir = getConfigsDir();
-        if (configsDir.empty())
+        const std::string configsDir = getConfigsDir();
+        if (configsDir.empty() || !isValidConfigName(configName))
         {
-            Logger::err("Could not determine configs directory");
+            Logger::err("cannot save a config named " + configName);
             return false;
         }
 
-        mkdir(configsDir.c_str(), 0755);
-
-        std::string filePath = configsDir + "/" + configName + ".conf";
-        std::ofstream file(filePath);
-        if (!file.is_open())
-        {
-            Logger::err("Could not open config file for writing: " + filePath);
-            return false;
-        }
-
-        // Group params by effect
-        std::map<std::string, std::vector<const ConfigParam*>> paramsByEffect;
-        for (const auto& param : params)
-            paramsByEffect[param.effectName].push_back(&param);
-
-        // Group preprocessor defs by effect
-        std::map<std::string, std::vector<const PreprocessorDefinition*>> defsByEffect;
-        for (const auto& def : preprocessorDefs)
-            defsByEffect[def.effectName].push_back(&def);
-
-        // Write params grouped by effect (always prefix with effectName.paramName)
-        // Also write effect path before params for each effect
-        for (const auto& [effectName, effectParams] : paramsByEffect)
-        {
-            file << "# " << effectName << "\n";
-            // Write effect path if available (for ReShade effects)
-            auto pathIt = effectPaths.find(effectName);
-            if (pathIt != effectPaths.end() && !pathIt->second.empty())
-                file << effectName << " = " << pathIt->second << "\n";
-            for (const auto* param : effectParams)
-                file << param->effectName << "." << param->paramName << " = " << param->value << "\n";
-            // Write preprocessor definitions for this effect (format: effectName@MACRO = value)
-            auto defsIt = defsByEffect.find(effectName);
-            if (defsIt != defsByEffect.end())
-            {
-                for (const auto* def : defsIt->second)
-                    file << def->effectName << "@" << def->name << " = " << def->value << "\n";
-            }
-            file << "\n";
-        }
-
-        // Write preprocessor defs for effects that have defs but no params
-        for (const auto& [effectName, effectDefs] : defsByEffect)
-        {
-            if (paramsByEffect.find(effectName) != paramsByEffect.end())
-                continue;  // Already written with params
-            file << "# " << effectName << "\n";
-            auto pathIt = effectPaths.find(effectName);
-            if (pathIt != effectPaths.end() && !pathIt->second.empty())
-                file << effectName << " = " << pathIt->second << "\n";
-            for (const auto* def : effectDefs)
-                file << def->effectName << "@" << def->name << " = " << def->value << "\n";
-            file << "\n";
-        }
-
-        // Write paths for effects that have no params or defs but do have paths
+        std::map<std::string, std::string> sections;
         for (const auto& [effectName, path] : effectPaths)
-        {
-            if (!path.empty() &&
-                paramsByEffect.find(effectName) == paramsByEffect.end() &&
-                defsByEffect.find(effectName) == defsByEffect.end())
-            {
-                file << "# " << effectName << "\n";
-                file << effectName << " = " << path << "\n\n";
-            }
-        }
+            if (!path.empty())
+                sections[effectName] += configEntry(effectName, path);
+        for (const auto& param : params)
+            sections[param.effectName] += configEntry(param.effectName + "." + param.paramName, param.value);
+        for (const auto& def : preprocessorDefs)
+            sections[def.effectName] += configEntry(def.effectName + "@" + def.name, def.value);
 
-        // Write effects list (all effects, enabled + disabled)
-        file << "effects = " << joinEffects(effects) << "\n";
-
-        // Write disabled effects if any
+        std::string contents;
+        for (const auto& [effectName, entries] : sections)
+            contents += "# " + effectName + "\n" + entries + "\n";
+        contents += "effects = " + quoteConfigText(joinEffects(effects)) + "\n";
         if (!disabledEffects.empty())
-            file << "disabledEffects = " << joinEffects(disabledEffects) << "\n";
+            contents += "disabledEffects = " + quoteConfigText(joinEffects(disabledEffects)) + "\n";
 
-        file.close();
+        const std::string filePath = configsDir + "/" + configName + ".conf";
+        if (!writeFileAtomically(filePath, contents))
+        {
+            Logger::err("could not write the config: " + filePath);
+            return false;
+        }
         Logger::info("Saved config to: " + filePath);
         return true;
     }
 
     bool ConfigSerializer::deleteConfig(const std::string& configName)
     {
-        std::string configsDir = getConfigsDir();
-        if (configsDir.empty())
+        const std::string configsDir = getConfigsDir();
+        if (configsDir.empty() || !isValidConfigName(configName))
             return false;
 
-        std::string filePath = configsDir + "/" + configName + ".conf";
+        const std::string filePath = configsDir + "/" + configName + ".conf";
         if (std::remove(filePath.c_str()) == 0)
         {
             Logger::info("Deleted config: " + filePath);
@@ -178,83 +194,41 @@ namespace vkBasalt
 
     std::string ConfigSerializer::getDefaultConfigPath()
     {
-        std::string baseDir = getBaseConfigDir();
-        if (baseDir.empty())
-            return "";
-        return baseDir + "/default_config";
+        const std::string baseDir = getBaseConfigDir();
+        return baseDir.empty() ? "" : baseDir + "/default_config";
     }
 
     bool ConfigSerializer::setDefaultConfig(const std::string& configName)
     {
-        std::string path = getDefaultConfigPath();
-        if (path.empty())
-            return false;
-
-        std::ofstream file(path);
-        if (!file.is_open())
+        const std::string path = getDefaultConfigPath();
+        if (path.empty() || !writeFileAtomically(path, configName))
         {
-            Logger::err("Could not write default config file: " + path);
+            Logger::err("could not write the default config file: " + path);
             return false;
         }
-
-        file << configName;
-        file.close();
         Logger::info("Set default config: " + configName);
         return true;
     }
 
     std::string ConfigSerializer::getDefaultConfig()
     {
-        std::string path = getDefaultConfigPath();
-        if (path.empty())
-            return "";
-
-        std::ifstream file(path);
-        if (!file.is_open())
-            return "";
-
-        std::string configName;
-        std::getline(file, configName);
-        return configName;
+        const auto lines = readLines(getDefaultConfigPath());
+        return lines.empty() ? "" : trimmed(lines.front());
     }
 
     VkBasaltSettings ConfigSerializer::loadSettings()
     {
         VkBasaltSettings settings;
-        std::string configPath = getBaseConfigDir() + "/vkBasalt.conf";
-
-        std::ifstream file(configPath);
-        if (!file.is_open())
-            return settings;
-
-        std::string line;
-        while (std::getline(file, line))
+        std::string      key;
+        std::string      value;
+        for (const auto& line : readLines(getBaseConfigDir() + "/vkBasalt.conf"))
         {
-            // Skip comments and empty lines
-            size_t start = line.find_first_not_of(" \t");
-            if (start == std::string::npos || line[start] == '#')
+            if (!parseConfigLine(line, key, value))
                 continue;
 
-            size_t eq = line.find('=');
-            if (eq == std::string::npos)
-                continue;
-
-            std::string key = line.substr(0, eq);
-            std::string value = line.substr(eq + 1);
-
-            // Trim whitespace
-            auto trimWs = [](std::string& s) {
-                size_t start = s.find_first_not_of(" \t");
-                size_t end = s.find_last_not_of(" \t");
-                s = (start == std::string::npos) ? "" : s.substr(start, end - start + 1);
-            };
-            trimWs(key);
-            trimWs(value);
-
-            if (key == "maxEffects")
-                settings.maxEffects = std::stoi(value);
-            else if (key == "overlayBlockInput")
-                settings.overlayBlockInput = (value == "true" || value == "1");
+            bool valid = true;
+            if (key == "overlayBlockInput")
+                valid = parseBoolean(value, settings.overlayBlockInput);
             else if (key == "toggleKey")
                 settings.toggleKey = value;
             else if (key == "reloadKey")
@@ -262,261 +236,187 @@ namespace vkBasalt
             else if (key == "overlayKey")
                 settings.overlayKey = value;
             else if (key == "enableOnLaunch")
-                settings.enableOnLaunch = (value == "true" || value == "1");
+                valid = parseBoolean(value, settings.enableOnLaunch);
             else if (key == "depthCapture")
-                settings.depthCapture = (value == "on");
+                valid = parseBoolean(value, settings.depthCapture);
             else if (key == "autoApply")
-                settings.autoApply = (value == "true" || value == "1");
+                valid = parseBoolean(value, settings.autoApply);
             else if (key == "autoApplyDelay")
-                settings.autoApplyDelay = std::stoi(value);
+                valid = parseNumber(value, settings.autoApplyDelay);
             else if (key == "showDebugWindow")
-                settings.showDebugWindow = (value == "true" || value == "1");
+                valid = parseBoolean(value, settings.showDebugWindow);
+            if (!valid)
+                Logger::warn("ignoring the invalid setting " + key + ": " + value);
         }
-
+        settings.autoApplyDelay = std::clamp(settings.autoApplyDelay, 0, maxAutoApplyDelay);
         return settings;
     }
 
     bool ConfigSerializer::saveSettings(const VkBasaltSettings& settings)
     {
-        std::string baseDir = getBaseConfigDir();
+        const std::string baseDir = getBaseConfigDir();
         if (baseDir.empty())
         {
             Logger::err("Could not determine config directory");
             return false;
         }
 
-        mkdir(baseDir.c_str(), 0755);
+        const std::string configPath = baseDir + "/vkBasalt.conf";
+        auto              lines      = readLines(configPath);
+        if (lines.empty())
+            lines.push_back("# vkBasalt configuration");
 
-        std::string configPath = baseDir + "/vkBasalt.conf";
-        std::ofstream file(configPath);
-        if (!file.is_open())
+        const auto entries = describeSettings(settings);
+        std::set<std::string> written;
+        for (auto& line : lines)
         {
-            Logger::err("Could not open vkBasalt.conf for writing: " + configPath);
+            std::string key;
+            std::string value;
+            if (!parseConfigLine(line, key, value))
+                continue;
+            const auto entry = std::find_if(entries.begin(), entries.end(), [&key](const auto& candidate) { return candidate.first == key; });
+            if (entry == entries.end())
+                continue;
+            written.insert(key);
+            if (trimmed(value) != entry->second)
+                line = entry->first + " = " + quoteConfigText(entry->second);
+        }
+        for (const auto& [key, value] : entries)
+            if (!written.count(key))
+                lines.push_back(key + " = " + quoteConfigText(value));
+
+        std::string contents;
+        for (const auto& line : lines)
+            contents += line + "\n";
+        if (!writeFileAtomically(configPath, contents))
+        {
+            Logger::err("could not write the settings: " + configPath);
             return false;
         }
-
-        // Write settings with comments
-        file << "# vkBasalt configuration\n\n";
-
-        file << "# Overlay settings\n";
-        file << "overlayBlockInput = " << (settings.overlayBlockInput ? "true" : "false") << "\n";
-        file << "maxEffects = " << settings.maxEffects << "\n";
-        file << "autoApply = " << (settings.autoApply ? "true" : "false") << "\n";
-        file << "autoApplyDelay = " << settings.autoApplyDelay << "\n";
-
-        file << "\n# Key bindings\n";
-        file << "toggleKey = " << settings.toggleKey << "\n";
-        file << "reloadKey = " << settings.reloadKey << "\n";
-        file << "overlayKey = " << settings.overlayKey << "\n";
-
-        file << "\n# Startup behavior\n";
-        file << "enableOnLaunch = " << (settings.enableOnLaunch ? "true" : "false") << "\n";
-        file << "depthCapture = " << (settings.depthCapture ? "on" : "off") << "\n";
-
-        file << "\n# Debug\n";
-        file << "showDebugWindow = " << (settings.showDebugWindow ? "true" : "false") << "\n";
-
-        file.close();
         Logger::info("Saved settings to: " + configPath);
         return true;
     }
 
     void ConfigSerializer::ensureConfigExists()
     {
-        std::string baseDir = getBaseConfigDir();
+        const std::string baseDir = getBaseConfigDir();
         if (baseDir.empty())
             return;
 
-        // Create directory if needed
-        mkdir(baseDir.c_str(), 0755);
-
-        std::string configPath = baseDir + "/vkBasalt.conf";
-
-        // Check if file exists
-        struct stat st;
-        if (stat(configPath.c_str(), &st) == 0)
-            return;  // File exists
-
-        // Create with defaults
-        VkBasaltSettings defaults;
-        saveSettings(defaults);
-        Logger::info("Created default vkBasalt.conf");
+        std::error_code error;
+        if (std::filesystem::exists(baseDir + "/vkBasalt.conf", error) || error)
+            return;
+        if (saveSettings({}))
+            Logger::info("Created default vkBasalt.conf");
     }
 
-    // Case-insensitive string comparison helper
-    static bool equalsIgnoreCaseLocal(const std::string& a, const std::string& b)
+    void ConfigSerializer::scanForShaders(const std::string& directory, ShaderManagerConfig& config)
     {
-        if (a.size() != b.size())
-            return false;
-        for (size_t i = 0; i < a.size(); i++)
-        {
-            if (std::tolower(static_cast<unsigned char>(a[i])) !=
-                std::tolower(static_cast<unsigned char>(b[i])))
-                return false;
-        }
-        return true;
-    }
-
-    // Scan a directory recursively for Shaders/ and Textures/ subdirectories
-    static void scanDirectoryForShaders(
-        const std::string& dir,
-        std::vector<std::string>& shaderPaths,
-        std::vector<std::string>& texturePaths)
-    {
-        try
-        {
-            for (const auto& entry : std::filesystem::recursive_directory_iterator(
-                dir, std::filesystem::directory_options::skip_permission_denied))
+        const std::filesystem::path root       = std::filesystem::path(directory).lexically_normal();
+        const std::string           rootName   = toLower((root.has_filename() ? root : root.parent_path()).filename().string());
+        const auto                  addFolder  = [&](const std::filesystem::path& folder) {
+            bool inShaders  = rootName == "shaders";
+            bool inTextures = rootName == "textures";
+            for (const auto& part : folder.lexically_relative(root))
             {
-                if (!entry.is_directory())
-                    continue;
-
-                // Like ReShade's Shaders\** and Textures\** search paths,
-                // folders inside Shaders/ and Textures/ are searched too.
-                bool inShaders = false;
-                bool inTextures = false;
-                for (const auto& part : std::filesystem::relative(entry.path(), dir))
-                {
-                    std::string name = part.string();
-                    if (equalsIgnoreCaseLocal(name, "Shaders"))
-                        inShaders = true;
-                    else if (equalsIgnoreCaseLocal(name, "Textures"))
-                        inTextures = true;
-                }
-                if (inShaders)
-                    shaderPaths.push_back(entry.path().string());
-                else if (inTextures)
-                    texturePaths.push_back(entry.path().string());
+                const std::string name = toLower(part.string());
+                inShaders |= name == "shaders";
+                inTextures |= name == "textures";
             }
-        }
-        catch (const std::filesystem::filesystem_error& e)
-        {
-            Logger::err("Error scanning directory " + dir + ": " + e.what());
-        }
-    }
+            auto* target = inShaders ? &config.discoveredShaderPaths : inTextures ? &config.discoveredTexturePaths : nullptr;
+            if (target != nullptr && std::find(target->begin(), target->end(), folder.string()) == target->end())
+                target->push_back(folder.string());
+        };
 
-    static ShaderManagerConfig loadShaderManagerConfigFile();
+        std::error_code error;
+        if (!std::filesystem::is_directory(root, error))
+            return;
+        addFolder(root);
+        for (std::filesystem::recursive_directory_iterator entry(root, std::filesystem::directory_options::skip_permission_denied, error), end;
+             !error && entry != end;
+             entry.increment(error))
+        {
+            std::error_code typeError;
+            if (entry->is_directory(typeError) && !typeError)
+                addFolder(entry->path());
+        }
+        if (error)
+            Logger::warn("could not finish scanning " + directory + ": " + error.message());
+    }
 
     ShaderManagerConfig ConfigSerializer::loadShaderManagerConfig()
     {
-        ShaderManagerConfig config = loadShaderManagerConfigFile();
-        const char* voidstrapDir = std::getenv("VOIDSTRAP_RESHADE_DIR");
-        if (voidstrapDir == nullptr || *voidstrapDir == '\0')
-            return config;
-        std::vector<std::string> shaderPaths;
-        std::vector<std::string> texturePaths;
-        scanDirectoryForShaders(voidstrapDir, shaderPaths, texturePaths);
-        auto merge = [](std::vector<std::string>& target, const std::vector<std::string>& found) {
-            for (auto it = found.rbegin(); it != found.rend(); ++it)
-                if (std::find(target.begin(), target.end(), *it) == target.end())
-                    target.insert(target.begin(), *it);
-        };
-        merge(config.discoveredShaderPaths, shaderPaths);
-        merge(config.discoveredTexturePaths, texturePaths);
-        return config;
-    }
-
-    static ShaderManagerConfig loadShaderManagerConfigFile()
-    {
         ShaderManagerConfig config;
-        std::string configPath = ConfigSerializer::getBaseConfigDir() + "/shader_manager.conf";
+        const std::string   baseDir = getBaseConfigDir();
+        if (baseDir.empty())
+            return config;
 
-        std::ifstream file(configPath);
-        if (!file.is_open())
+        const std::string configPath = baseDir + "/shader_manager.conf";
+        std::error_code   error;
+        if (!std::filesystem::exists(configPath, error))
         {
-            // Config file doesn't exist - set up defaults
-            std::string defaultReshadeDir = ConfigSerializer::getBaseConfigDir() + "/reshade";
-
-            // Create directories if they don't exist
-            mkdir(defaultReshadeDir.c_str(), 0755);
-            mkdir((defaultReshadeDir + "/Shaders").c_str(), 0755);
-            mkdir((defaultReshadeDir + "/Textures").c_str(), 0755);
+            const std::string defaultReshadeDir = baseDir + "/reshade";
+            std::filesystem::create_directories(defaultReshadeDir + "/Shaders", error);
+            std::filesystem::create_directories(defaultReshadeDir + "/Textures", error);
 
             config.parentDirectories.push_back(defaultReshadeDir);
-
-            // Auto-scan to discover paths
-            scanDirectoryForShaders(defaultReshadeDir,
-                config.discoveredShaderPaths, config.discoveredTexturePaths);
-
-            // Save the config so it persists
-            ConfigSerializer::saveShaderManagerConfig(config);
-            Logger::info("Created default shader manager config with reshade directory");
+            scanForShaders(defaultReshadeDir, config);
+            writeShaderManagerConfig(config);
             return config;
         }
 
-        // File exists - parse it (respect user's choices, even if empty)
-        std::string line;
-        while (std::getline(file, line))
+        std::string key;
+        std::string value;
+        for (const auto& line : readLines(configPath))
         {
-            // Skip comments and empty lines
-            size_t start = line.find_first_not_of(" \t");
-            if (start == std::string::npos || line[start] == '#')
+            if (!parseConfigLine(line, key, value))
                 continue;
-
-            size_t eq = line.find('=');
-            if (eq == std::string::npos)
-                continue;
-
-            std::string key = line.substr(0, eq);
-            std::string value = line.substr(eq + 1);
-
-            // Trim whitespace
-            auto trimWs = [](std::string& s) {
-                size_t start = s.find_first_not_of(" \t");
-                size_t end = s.find_last_not_of(" \t");
-                s = (start == std::string::npos) ? "" : s.substr(start, end - start + 1);
-            };
-            trimWs(key);
-            trimWs(value);
-
-            if (key == "parentDir" && !value.empty())
+            if (key == "parentDir")
                 config.parentDirectories.push_back(value);
-            else if (key == "shaderPath" && !value.empty())
+            else if (key == "shaderPath")
                 config.discoveredShaderPaths.push_back(value);
-            else if (key == "texturePath" && !value.empty())
+            else if (key == "texturePath")
                 config.discoveredTexturePaths.push_back(value);
         }
-
         return config;
     }
 
     bool ConfigSerializer::saveShaderManagerConfig(const ShaderManagerConfig& config)
     {
-        std::string baseDir = getBaseConfigDir();
-        if (baseDir.empty())
-        {
-            Logger::err("Could not determine config directory");
-            return false;
-        }
+        forgetShaderSearchPaths();
+        return writeShaderManagerConfig(config);
+    }
 
-        mkdir(baseDir.c_str(), 0755);
+    std::shared_ptr<const ShaderSearchPaths> ConfigSerializer::shaderSearchPaths()
+    {
+        std::lock_guard<std::mutex> lock(searchPathsMutex());
+        auto&                       cached = cachedSearchPaths();
+        if (cached)
+            return cached;
 
-        std::string configPath = baseDir + "/shader_manager.conf";
-        std::ofstream file(configPath);
-        if (!file.is_open())
-        {
-            Logger::err("Could not open shader_manager.conf for writing: " + configPath);
-            return false;
-        }
+        ShaderManagerConfig found;
+        const char*         voidstrapDir = std::getenv("VOIDSTRAP_RESHADE_DIR");
+        if (voidstrapDir && *voidstrapDir)
+            scanForShaders(voidstrapDir, found);
 
-        file << "# Shader Manager configuration\n";
-        file << "# Parent directories are scanned recursively for Shaders/ and Textures/ subdirs\n\n";
+        const auto addMissing = [](std::vector<std::string>& target, const std::vector<std::string>& paths) {
+            for (const auto& path : paths)
+                if (std::find(target.begin(), target.end(), path) == target.end())
+                    target.push_back(path);
+        };
+        const ShaderManagerConfig added = loadShaderManagerConfig();
+        addMissing(found.discoveredShaderPaths, added.discoveredShaderPaths);
+        addMissing(found.discoveredTexturePaths, added.discoveredTexturePaths);
 
-        file << "# Parent directories (user-added)\n";
-        for (const auto& dir : config.parentDirectories)
-            file << "parentDir = " << dir << "\n";
+        cached = std::make_shared<const ShaderSearchPaths>(
+            ShaderSearchPaths{std::move(found.discoveredShaderPaths), std::move(found.discoveredTexturePaths)});
+        return cached;
+    }
 
-        file << "\n# Discovered shader paths (auto-generated on scan)\n";
-        for (const auto& path : config.discoveredShaderPaths)
-            file << "shaderPath = " << path << "\n";
-
-        file << "\n# Discovered texture paths (auto-generated on scan)\n";
-        for (const auto& path : config.discoveredTexturePaths)
-            file << "texturePath = " << path << "\n";
-
-        file.close();
-        Logger::info("Saved shader manager config to: " + configPath);
-        return true;
+    void ConfigSerializer::forgetShaderSearchPaths()
+    {
+        std::lock_guard<std::mutex> lock(searchPathsMutex());
+        cachedSearchPaths().reset();
     }
 
 } // namespace vkBasalt

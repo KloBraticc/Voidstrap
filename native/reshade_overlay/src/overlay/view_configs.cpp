@@ -1,72 +1,59 @@
 #include "imgui_overlay.hpp"
-#include "config_serializer.hpp"
 
-#include <cstring>
+#include "config_serializer.hpp"
 
 #include "imgui/imgui.h"
 
 namespace vkBasalt
 {
-    void ImGuiOverlay::renderConfigManagerView()
+    void ImGuiOverlay::refreshConfigs()
     {
-        // Config management mode
-        ImGui::Text("Manage Configs");
+        configNames   = ConfigSerializer::listConfigs();
+        defaultConfig = ConfigSerializer::getDefaultConfig();
+        message.clear();
+    }
+
+    void ImGuiOverlay::drawConfigs()
+    {
+        if (ImGui::Button("Back"))
+            homeView = HomeView::Effects;
+        ImGui::SameLine();
+        ImGui::TextDisabled("Click a config to load it");
         ImGui::Separator();
 
-        // Refresh config list and get current default
-        configList = ConfigSerializer::listConfigs();
-        std::string currentDefault = ConfigSerializer::getDefaultConfig();
-
-        // Calculate button group width once
-        float setDefaultWidth = ImGui::CalcTextSize("Set Default").x + ImGui::GetStyle().FramePadding.x * 2;
-        float deleteWidth = ImGui::CalcTextSize("Delete").x + ImGui::GetStyle().FramePadding.x * 2;
-        float buttonGroupWidth = setDefaultWidth + deleteWidth + ImGui::GetStyle().ItemSpacing.x;
-
-        ImGui::BeginChild("ConfigList", ImVec2(0, -ImGui::GetFrameHeightWithSpacing()), false);
-        float buttonGroupX = ImGui::GetContentRegionAvail().x - buttonGroupWidth;
-        for (size_t i = 0; i < configList.size(); i++)
+        std::string deleted;
+        for (const auto& name : configNames)
         {
-            ImGui::PushID(static_cast<int>(i));
-            const std::string& cfg = configList[i];
-
-            // Selectable config name - click to load
-            float nameWidth = buttonGroupX - ImGui::GetStyle().ItemSpacing.x;
-            if (ImGui::Selectable(cfg.c_str(), false, 0, ImVec2(nameWidth, 0)))
-            {
-                // Signal to basalt.cpp to load this config
-                pendingConfigPath = ConfigSerializer::getConfigsDir() + "/" + cfg + ".conf";
-                strncpy(saveConfigName, cfg.c_str(), sizeof(saveConfigName) - 1);
-                applyRequested = true;
-                inConfigManageMode = false;
-            }
-            ImGui::SameLine(buttonGroupX);
-
-            bool isDefault = (cfg == currentDefault);
-            if (isDefault)
-                ImGui::BeginDisabled();
-            if (ImGui::SmallButton("Set Default"))
-            {
-                ConfigSerializer::setDefaultConfig(cfg);
-            }
-            if (isDefault)
-                ImGui::EndDisabled();
+            ImGui::PushID(name.c_str());
+            if (ImGui::Button("Set Default") && ConfigSerializer::setDefaultConfig(name))
+                defaultConfig = name;
             ImGui::SameLine();
-            if (ImGui::SmallButton("Delete"))
+            if (ImGui::Button("Delete"))
+                ImGui::OpenPopup("ConfirmDelete");
+            if (ImGui::BeginPopup("ConfirmDelete"))
             {
-                ConfigSerializer::deleteConfig(cfg);
+                ImGui::Text("Delete %s?", name.c_str());
+                if (ImGui::Button("Delete"))
+                {
+                    deleted = name;
+                    ImGui::CloseCurrentPopup();
+                }
+                ImGui::SameLine();
+                if (ImGui::Button("Cancel"))
+                    ImGui::CloseCurrentPopup();
+                ImGui::EndPopup();
+            }
+            ImGui::SameLine();
+            if (ImGui::Selectable((name + (name == defaultConfig ? " (default)" : "")).c_str()))
+            {
+                session.openConfig(ConfigSerializer::getConfigsDir() + "/" + name + ".conf");
+                homeView = HomeView::Effects;
             }
             ImGui::PopID();
         }
-        if (configList.empty())
-        {
-            ImGui::Text("No saved configs");
-        }
-        ImGui::EndChild();
-
-        if (ImGui::Button("Back"))
-        {
-            inConfigManageMode = false;
-        }
+        if (configNames.empty())
+            ImGui::TextDisabled("No saved configs");
+        if (!deleted.empty() && ConfigSerializer::deleteConfig(deleted))
+            refreshConfigs();
     }
-
 } // namespace vkBasalt

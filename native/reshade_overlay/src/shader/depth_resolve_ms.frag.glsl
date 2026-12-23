@@ -16,6 +16,8 @@ layout(constant_id = 0) const bool FLIP_Y = true;
 layout(constant_id = 1) const bool CONVERT = true;
 layout(constant_id = 2) const float NEAR_PLANE = 0.1;
 layout(constant_id = 3) const float FAR_PLANE = 1000.0;
+layout(constant_id = 4) const float OUTPUT_WIDTH = 1.0;
+layout(constant_id = 5) const float OUTPUT_HEIGHT = 1.0;
 
 layout(set = 0, binding = 0) uniform sampler2DMS depthTexture;
 
@@ -24,7 +26,7 @@ layout(location = 0) out float outDepth;
 void main()
 {
     ivec2 size = textureSize(depthTexture);
-    ivec2 coord = ivec2(gl_FragCoord.xy);
+    ivec2 coord = min(ivec2(gl_FragCoord.xy * vec2(size) / vec2(OUTPUT_WIDTH, OUTPUT_HEIGHT)), size - 1);
     if (FLIP_Y)
         coord.y = size.y - 1 - coord.y;
     float depth = texelFetch(depthTexture, coord, 0).r;

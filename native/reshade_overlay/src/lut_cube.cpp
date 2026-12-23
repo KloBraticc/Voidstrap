@@ -1,124 +1,87 @@
 #include "lut_cube.hpp"
 
-#include "logger.hpp"
+#include <algorithm>
+#include <array>
+#include <charconv>
+#include <cmath>
+#include <sstream>
+#include <stdexcept>
 
 namespace vkBasalt
 {
-    LutCube::LutCube()
+    namespace
     {
-    }
-    LutCube::LutCube(const std::string& file)
-    {
-        std::ifstream cubeStream(file);
-        if (!cubeStream.good())
-        {
-            Logger::err("lut cube file does not exist");
-        }
+        constexpr uint32_t largestCube  = 256;
+        constexpr uint32_t largestTable = 65536;
 
-        std::string line;
+        using Color = std::array<float, 3>;
 
-        while (std::getline(cubeStream, line))
+        bool parseColor(const std::string& text, Color& color)
         {
-            parseLine(line);
-        }
-    }
-    void LutCube::parseLine(std::string line)
-    {
-        if (line.length() == 0)
-        {
-            return;
-        }
-        if (line[0] == '#')
-        {
-            return;
-        }
-        if (line.find("LUT_3D_SIZE") != std::string::npos)
-        {
-            line = line.substr(line.find("LUT_3D_SIZE") + 11);
-            line = skipWhiteSpace(line);
-            size = std::stoi(line);
-
-            colorCube = std::vector<unsigned char>(size * size * size * 4, 255);
-            return;
-        }
-        if (line.find("DOMAIN_MIN") != std::string::npos)
-        {
-            line = line.substr(line.find("DOMAIN_MIN") + 10);
-            splitTripel(line, minX, minY, minZ);
-            return;
-        }
-        if (line.find("DOMAIN_MAX") != std::string::npos)
-        {
-            line = line.substr(line.find("DOMAIN_MAX") + 10);
-            splitTripel(line, maxX, maxY, maxZ);
-            return;
-        }
-        if (line.find_first_of("0123456789") == 0)
-        {
-            float         x, y, z;
-            unsigned char outX, outY, outZ;
-            splitTripel(line, x, y, z);
-            clampTripel(x, y, z, outX, outY, outZ);
-            writeColor(currentX, currentY, currentZ, outX, outY, outZ);
-            if (currentX != size - 1)
+            const char*       position = text.data();
+            const char* const end      = text.data() + text.size();
+            for (float& component : color)
             {
-                currentX++;
+                while (position != end && (*position == ' ' || *position == '\t' || *position == '+'))
+                    position++;
+                const auto parsed = std::from_chars(position, end, component);
+                if (parsed.ec != std::errc() || !std::isfinite(component))
+                    return false;
+                position = parsed.ptr;
             }
-            else if (currentY != size - 1)
-            {
-                currentY++;
-                currentX = 0;
-            }
-            else if (currentZ != size - 1)
-            {
-                currentZ++;
-                currentX = 0;
-                currentY = 0;
-            }
-            return;
+            return true;
         }
-    }
 
-    std::string LutCube::skipWhiteSpace(std::string text)
-    {
-        while (text.size() > 0 && (text[0] == ' ' || text[0] == '\t'))
+        uint32_t parseSize(const std::string& text, uint32_t largest)
         {
-            text = text.substr(1);
+            std::istringstream stream(text);
+            stream.imbue(std::locale::classic());
+            uint32_t size = 0;
+            if (!(stream >> size) || size < 2 || size > largest)
+                throw std::runtime_error("the LUT size is not supported");
+            return size;
         }
-        return text;
-    }
 
-    void LutCube::splitTripel(std::string tripel, float& x, float& y, float& z)
+        bool startsWith(const std::string& line, const char* keyword, std::string& rest)
+        {
+            if (!line.starts_with(keyword))
+                return false;
+            rest = line.substr(std::string(keyword).size());
+            return true;
+        }
+    } // namespace
+
+    LutCube parseLutCube(const std::string& text)
     {
-        tripel       = skipWhiteSpace(tripel);
-        size_t after = tripel.find_first_of(" \n");
-        x            = std::stof(tripel.substr(0, after));
-        tripel       = tripel.substr(after);
+        LutCube            cube;
+        std::istringstream stream(text);
+        std::string        line;
+        std::string        rest;
+        size_t             filled = 0;
+        while (std::getline(stream, line))
+        {
+            line.erase(0, std::min(line.find_first_not_of(" \t\r"), line.size()));
+            if (line.empty() || line[0] == '#')
+                continue;
 
-        tripel = skipWhiteSpace(tripel);
-        after  = tripel.find_first_of(" \n");
-        y      = std::stof(tripel.substr(0, after));
-        tripel = tripel.substr(after);
-
-        tripel = skipWhiteSpace(tripel);
-        z      = std::stof(tripel);
-    }
-
-    void LutCube::clampTripel(float x, float y, float z, unsigned char& outX, unsigned char& outY, unsigned char& outZ)
-    {
-        outX = (unsigned char) 255 * (x / (maxX - minX));
-        outY = (unsigned char) 255 * (y / (maxY - minY));
-        outZ = (unsigned char) 255 * (z / (maxZ - minZ));
-    }
-
-    void LutCube::writeColor(int x, int y, int z, unsigned char r, unsigned char g, unsigned char b)
-    {
-        static const int colorSize = 4; // 4 bytes per point in the cube, rgba
-
-        int locationR = (((z * size) + y) * size + x) * colorSize;
-
-        colorCube[locationR + 0] = r;
-        colorCube[locationR + 1] = g;
-        colorCube[locationR + 2] = b;
+            if (startsWith(line, "LUT_3D_SIZE", rest) || startsWith(line, "LUT_1D_SIZE", rest))
+            {
+                const bool table = line[4] == '1';
+                cube.width       = parseSize(rest, table ? largestTable : largestCube);
+                cube.height      = table ? 1 : cube.width;
+                cube.depth       = table ? 1 : cube.width;
+                cube.colors.assign(static_cast<size_t>(cube.width) * cube.height * cube.depth * 4, 1.0f);
+                filled = 0;
+                continue;
+            }
+            Color color;
+            if (filled + 4 > cube.colors.size() || !parseColor(line, color))
+                continue;
+            std::copy(color.begin(), color.end(), cube.colors.begin() + static_cast<std::ptrdiff_t>(filled));
+            filled += 4;
+        }
+        if (cube.colors.empty() || filled != cube.colors.size())
+            throw std::runtime_error("the LUT file is not complete");
+        return cube;
     }
 } // namespace vkBasalt

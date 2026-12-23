@@ -27,6 +27,8 @@ public sealed record LinuxEffectOptions(
 	bool DepthCapture = false,
 	string? OverlayLayerDirectory = null)
 {
+	public bool WantsOverlay => !string.IsNullOrWhiteSpace(OverlayLayerDirectory);
+
 	public bool WantsShaders =>
 		!string.IsNullOrWhiteSpace(AntiAliasing)
 		|| Sharpening
@@ -380,7 +382,7 @@ public static class LinuxEffectLayers
 
 			if (!string.IsNullOrWhiteSpace(options.HomepageShader))
 			{
-				File.WriteAllText(HomepageShaderFile, options.HomepageShader);
+				ReplaceText(HomepageShaderFile, options.HomepageShader);
 				if (!string.IsNullOrWhiteSpace(options.HomepageMediaPath) && File.Exists(options.HomepageMediaPath))
 				{
 					foreach (string previous in Directory.EnumerateFiles(ConfigDirectory, "VoidstrapHomepageMedia.*"))
@@ -395,7 +397,7 @@ public static class LinuxEffectLayers
 
 			if (!string.IsNullOrWhiteSpace(options.GradingShader))
 			{
-				File.WriteAllText(GradingShaderFile, options.GradingShader);
+				ReplaceText(GradingShaderFile, options.GradingShader);
 				effects.Add("voidstrapGrade");
 			}
 
@@ -414,17 +416,17 @@ public static class LinuxEffectLayers
 				reshade.Add((key, effect));
 				effects.Add(key);
 			}
-			bool usesReShade = reshade.Count > 0 && !string.IsNullOrWhiteSpace(options.ReShadeShaderPath);
+			bool usesReShade = (reshade.Count > 0 || options.WantsOverlay) && !string.IsNullOrWhiteSpace(options.ReShadeShaderPath);
 
 			StringBuilder builder = new();
 			builder.AppendLine("effects = " + (effects.Count == 0 ? "" : string.Join(":", effects)));
 			builder.AppendLine("enableOnLaunch = True");
 			builder.AppendLine("depthCapture = " + (usesReShade && options.DepthCapture ? "on" : "off"));
 			builder.AppendLine("toggleKey = Scroll_Lock");
-			builder.AppendLine("reshadeIncludePath = " + (usesReShade ? options.ReShadeShaderPath : ConfigDirectory));
-			builder.AppendLine("reshadeTexturePath = " + (usesReShade && !string.IsNullOrWhiteSpace(options.ReShadeTexturePath) ? options.ReShadeTexturePath : ConfigDirectory));
+			builder.AppendLine("reshadeIncludePath = " + ConfigPath(usesReShade ? options.ReShadeShaderPath! : ConfigDirectory));
+			builder.AppendLine("reshadeTexturePath = " + ConfigPath(usesReShade && !string.IsNullOrWhiteSpace(options.ReShadeTexturePath) ? options.ReShadeTexturePath : ConfigDirectory));
 			foreach ((string key, string path) in reshade)
-				builder.AppendLine(key + " = " + path);
+				builder.AppendLine(key + " = " + ConfigPath(path));
 			builder.AppendLine("casSharpness = " + options.SharpnessAmount.ToString("0.00", CultureInfo.InvariantCulture));
 			if (string.Equals(options.AntiAliasing, "smaa", StringComparison.Ordinal))
 			{
@@ -441,17 +443,29 @@ public static class LinuxEffectLayers
 				builder.AppendLine("fxaaQualityEdgeThresholdMin = 0.0312");
 			}
 			if (!string.IsNullOrWhiteSpace(options.GradingShader))
-				builder.AppendLine("voidstrapGrade = " + GradingShaderFile);
+				builder.AppendLine("voidstrapGrade = " + ConfigPath(GradingShaderFile));
 			if (!string.IsNullOrWhiteSpace(options.HomepageShader))
-				builder.AppendLine("voidstrapHomepage = " + HomepageShaderFile);
+				builder.AppendLine("voidstrapHomepage = " + ConfigPath(HomepageShaderFile));
 
-			File.WriteAllText(ConfigFile, builder.ToString());
+			ReplaceText(ConfigFile, builder.ToString());
 			return OperationResult.Success();
 		}
 		catch (Exception ex)
 		{
 			return OperationResult.Fail("EffectConfigFailed", "The effect configuration could not be written: " + ex.Message);
 		}
+	}
+
+	private static void ReplaceText(string path, string text)
+	{
+		string temporary = path + ".tmp";
+		File.WriteAllText(temporary, text);
+		File.Move(temporary, path, true);
+	}
+
+	private static string ConfigPath(string path)
+	{
+		return path.AsSpan().IndexOfAny(" \t#=") >= 0 ? "\"" + path + "\"" : path;
 	}
 
 	public static bool UsesShaderLayer(IEnumerable<string> arguments)
@@ -496,11 +510,11 @@ public static class LinuxEffectLayers
 		if (options is null || !options.Enabled)
 			return arguments;
 
-		if (options.WantsShaders && !string.IsNullOrWhiteSpace(options.OverlayLayerDirectory))
+		if (options.WantsOverlay)
 		{
 			// The ReShade overlay replaces vkBasalt and reads the same config. Its
 			// in-game menu reads input through X11, so the game runs on XWayland.
-			string overlay = options.OverlayLayerDirectory;
+			string overlay = options.OverlayLayerDirectory!;
 			arguments.Add("--filesystem=" + ConfigDirectory + ":ro");
 			if (!IsInside(overlay, ConfigDirectory))
 				arguments.Add("--filesystem=" + overlay + ":ro");
@@ -545,9 +559,9 @@ public static class LinuxEffectLayers
 		if (options is null || !options.Enabled)
 			return environment;
 
-		if (options.WantsShaders && !string.IsNullOrWhiteSpace(options.OverlayLayerDirectory))
+		if (options.WantsOverlay)
 		{
-			environment["VK_ADD_LAYER_PATH"] = options.OverlayLayerDirectory;
+			environment["VK_ADD_LAYER_PATH"] = options.OverlayLayerDirectory!;
 			environment["VK_LOADER_LAYERS_ENABLE"] = OverlayLayerName;
 			environment["VKBASALT_CONFIG_FILE"] = ConfigFile;
 			environment["SDL_VIDEODRIVER"] = "x11";

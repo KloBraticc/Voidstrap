@@ -17,17 +17,10 @@ namespace vkBasalt
     class SettingsManager
     {
     public:
-        // Initialize from vkBasalt.conf (call once at startup)
         void initialize();
-
-        // Check if already initialized
         bool isInitialized() const { return initialized; }
-
-        // Save current settings to vkBasalt.conf
         bool save();
 
-        // Getters
-        int getMaxEffects() const { return settings.maxEffects; }
         bool getOverlayBlockInput() const { return settings.overlayBlockInput; }
         const std::string& getToggleKey() const { return settings.toggleKey; }
         const std::string& getReloadKey() const { return settings.reloadKey; }
@@ -38,8 +31,6 @@ namespace vkBasalt
         int getAutoApplyDelay() const { return settings.autoApplyDelay; }
         bool getShowDebugWindow() const { return settings.showDebugWindow; }
 
-        // Setters (update in-memory state, call save() to persist)
-        void setMaxEffects(int value) { settings.maxEffects = value; }
         void setOverlayBlockInput(bool value) { settings.overlayBlockInput = value; }
         void setToggleKey(const std::string& value) { settings.toggleKey = value; }
         void setReloadKey(const std::string& value) { settings.reloadKey = value; }
@@ -50,17 +41,12 @@ namespace vkBasalt
         void setAutoApplyDelay(int value) { settings.autoApplyDelay = value; }
         void setShowDebugWindow(bool value) { settings.showDebugWindow = value; }
 
-        // Get raw settings struct (for bulk operations)
-        const VkBasaltSettings& getSettings() const { return settings; }
-
     private:
         VkBasaltSettings settings;
         bool initialized = false;
     };
 
-    // Global settings manager instance (like effectRegistry)
-    extern SettingsManager settingsManager;
-
+    extern SettingsManager& settingsManager;
 } // namespace vkBasalt
 
 #endif // SETTINGS_MANAGER_HPP_INCLUDED

@@ -28,7 +28,8 @@ namespace Voidstrap.Integrations.RiShade
         // Written by voidstrap-fxcheck: effects the layer cannot run. The layer
         // reads the same file to hide them from its in-game menu.
         private const string UnsupportedFileName = ".voidstrap-unsupported";
-        private const string CheckerHeader = "# voidstrap-fxcheck 1";
+        private const string CheckerHeader = "# voidstrap-fxcheck 2";
+        private static readonly HttpClient Http = CreateHttpClient();
         private static readonly SemaphoreSlim CheckGate = new(1, 1);
         private static HashSet<string>? _unsupported;
         private static DateTime _unsupportedStamp;
@@ -75,14 +76,28 @@ namespace Voidstrap.Integrations.RiShade
 
         public static string Root => Path.Combine(Voidstrap.Platform.Linux.LinuxEffectLayers.ConfigDirectory, "reshade");
 
+        private static string PreviousRoot => Root + ".old";
+
         public static string ShaderDirectory => Path.Combine(Root, "Shaders");
 
         public static string TextureDirectory => Path.Combine(Root, "Textures");
 
-        public static bool ShadersInstalled =>
-            File.Exists(Path.Combine(ShaderDirectory, "ReShade.fxh"))
-            && File.Exists(Path.Combine(Root, PackMarkerName))
-            && File.ReadAllText(Path.Combine(Root, PackMarkerName)).Trim() == PackVersion;
+        public static bool ShadersInstalled
+        {
+            get
+            {
+                try
+                {
+                    return File.Exists(Path.Combine(ShaderDirectory, "ReShade.fxh"))
+                        && File.Exists(Path.Combine(Root, PackMarkerName))
+                        && File.ReadAllText(Path.Combine(Root, PackMarkerName)).Trim() == PackVersion;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    return false;
+                }
+            }
+        }
 
         private static int _packagesDone;
 
@@ -150,18 +165,13 @@ namespace Voidstrap.Integrations.RiShade
             }
         }
 
-        private static readonly string[] RuntimeBrokenPacks = { "BFBFX/", "brussell/" };
-
         private static bool IsSupported(string relativePath, HashSet<string> unsupported)
         {
-            string normalized = relativePath.Replace(Path.DirectorySeparatorChar, '/');
-            if (RuntimeBrokenPacks.Any(pack => normalized.StartsWith(pack, StringComparison.OrdinalIgnoreCase)))
-                return false;
-            return !unsupported.Contains(normalized);
+            return !unsupported.Contains(relativePath.Replace(Path.DirectorySeparatorChar, '/'));
         }
 
-        // Effects the layer can run. Ones that fail to compile or need compute
-        // shaders are left out once the pack has been checked.
+        // Effects the layer can run. Ones that fail to compile or hang the
+        // graphics card are left out once the pack has been checked.
         public static IReadOnlyList<string> AvailableEffects()
         {
             try
@@ -375,6 +385,8 @@ namespace Voidstrap.Integrations.RiShade
             {
                 if (ShadersInstalled && !force)
                     return true;
+                if (!Directory.Exists(Root) && Directory.Exists(PreviousRoot))
+                    Directory.Move(PreviousRoot, Root);
                 IsDownloading = true;
                 LastError = null;
                 Volatile.Write(ref _packagesDone, 0);
@@ -389,9 +401,7 @@ namespace Voidstrap.Integrations.RiShade
                 Directory.CreateDirectory(Path.Combine(staging, "Shaders"));
                 Directory.CreateDirectory(Path.Combine(staging, "Textures"));
 
-                using HttpClient http = new() { Timeout = TimeSpan.FromMinutes(10) };
-                http.DefaultRequestHeaders.UserAgent.ParseAdd("Voidstrap");
-                List<EffectPackage> packages = ParsePackageList(await http.GetStringAsync(PackageListUrl, cancellationToken).ConfigureAwait(false));
+                List<EffectPackage> packages = ParsePackageList(await Http.GetStringAsync(PackageListUrl, cancellationToken).ConfigureAwait(false));
                 if (packages.Count == 0)
                     throw new InvalidDataException("ReShade's effect package list is empty");
                 PackagesTotal = packages.Count;
@@ -408,7 +418,7 @@ namespace Voidstrap.Integrations.RiShade
                     try
                     {
                         string file = Path.Combine(archives, index.ToString(System.Globalization.CultureInfo.InvariantCulture) + ".zip");
-                        using (Stream download = await http.GetStreamAsync(package.DownloadUrl, cancellationToken).ConfigureAwait(false))
+                        using (Stream download = await Http.GetStreamAsync(package.DownloadUrl, cancellationToken).ConfigureAwait(false))
                         using (FileStream output = File.Create(file))
                             await download.CopyToAsync(output, cancellationToken).ConfigureAwait(false);
                         downloaded[index] = file;
@@ -444,9 +454,8 @@ namespace Voidstrap.Integrations.RiShade
                 if (!File.Exists(Path.Combine(staging, "Shaders", "ReShade.fxh")))
                     throw new InvalidDataException("The standard ReShade effects could not be downloaded");
                 File.WriteAllText(Path.Combine(staging, PackMarkerName), PackVersion);
-                if (Directory.Exists(Root))
-                    Directory.Delete(Root, true);
-                Directory.Move(staging, Root);
+                KeepAddedFiles(Root, staging);
+                ReplaceDirectory(staging, Root, PreviousRoot);
                 App.Logger.WriteLine(LogIdent, "Installed " + installed + " of " + packages.Count + " ReShade packages, " + AvailableEffects().Count + " effects, to " + Root);
                 Voidstrap.Utility.LinuxEffectMapper.RefreshConfiguration();
                 return true;
@@ -472,6 +481,60 @@ namespace Voidstrap.Integrations.RiShade
                 IsDownloading = false;
                 DownloadGate.Release();
                 Changed?.Invoke(null, EventArgs.Empty);
+            }
+        }
+
+        private static HttpClient CreateHttpClient()
+        {
+            HttpClient client = new() { Timeout = TimeSpan.FromMinutes(10) };
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("Voidstrap");
+            return client;
+        }
+
+        private static void KeepAddedFiles(string installed, string staging)
+        {
+            foreach (string folder in new[] { "Shaders", "Textures" })
+            {
+                string source = Path.Combine(installed, folder);
+                if (!Directory.Exists(source))
+                    continue;
+                foreach (string file in Directory.EnumerateFiles(source, "*", SearchOption.AllDirectories))
+                {
+                    string target = Path.Combine(staging, folder, Path.GetRelativePath(source, file));
+                    if (File.Exists(target))
+                        continue;
+                    Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                    File.Copy(file, target);
+                }
+            }
+        }
+
+        private static void ReplaceDirectory(string source, string target, string previous)
+        {
+            if (!Directory.Exists(target))
+            {
+                Directory.Move(source, target);
+                return;
+            }
+            if (Directory.Exists(previous))
+                Directory.Delete(previous, true);
+            Directory.Move(target, previous);
+            try
+            {
+                Directory.Move(source, target);
+            }
+            catch
+            {
+                Directory.Move(previous, target);
+                throw;
+            }
+            try
+            {
+                Directory.Delete(previous, true);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                App.Logger.WriteLine(LogIdent, "The previous ReShade shaders could not be removed: " + ex.Message);
             }
         }
 

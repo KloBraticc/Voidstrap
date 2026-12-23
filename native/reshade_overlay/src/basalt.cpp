@@ -1,981 +1,507 @@
-#include <fstream>
-#include "debug_dump.hpp"
-#include "depth_resolve.hpp"
-#include <cmath>
-#include "vulkan_include.hpp"
-
-#include <mutex>
-#include <map>
-#include <set>
-#include <chrono>
-#include <vector>
-#include <unordered_map>
-#include <iostream>
-#include <string>
-#include <memory>
-#include <cstring>
-#include <filesystem>
 #include <algorithm>
+#include <cstdlib>
+#include <cstring>
+#include <deque>
+#include <memory>
+#include <mutex>
+#include <shared_mutex>
+#include <string>
+#include <unordered_map>
+#include <vector>
 
-#include "util.hpp"
-#include "keyboard_input.hpp"
-#include "input_blocker.hpp"
-
-#include "logical_device.hpp"
-#include "logical_swapchain.hpp"
-
-#include "image_view.hpp"
-#include "sampler.hpp"
-#include "framebuffer.hpp"
-#include "descriptor_set.hpp"
-#include "shader.hpp"
-#include "graphics_pipeline.hpp"
-#include "command_buffer.hpp"
-#include "buffer.hpp"
-#include "config.hpp"
-#include "config_serializer.hpp"
-#include "settings_manager.hpp"
-#include "fake_swapchain.hpp"
-#include "renderpass.hpp"
+#include "depth_tracker.hpp"
+#include "effect_session.hpp"
+#include "effects/effect_library.hpp"
 #include "format.hpp"
 #include "logger.hpp"
-
-#include "effects/effect.hpp"
-#include "effects/effect_reshade.hpp"
-#include "effects/effect_transfer.hpp"
-#include "effects/builtin/builtin_effects.hpp"
-#include "imgui_overlay.hpp"
-#include "effects/effect_registry.hpp"
+#include "logical_device.hpp"
+#include "swapchain_renderer.hpp"
+#include "util.hpp"
+#include "vulkan_include.hpp"
 
 #define VKBASALT_NAME "VK_LAYER_VOIDSTRAP_reshade"
-
-#if defined(__GNUC__) && __GNUC__ >= 4
 #define VK_BASALT_EXPORT __attribute__((visibility("default")))
-#else
-#error "Unsupported platform!"
-#endif
+
+extern "C"
+{
+    VK_BASALT_EXPORT PFN_vkVoidFunction VKAPI_CALL vkBasalt_GetDeviceProcAddr(VkDevice device, const char* pName);
+    VK_BASALT_EXPORT PFN_vkVoidFunction VKAPI_CALL vkBasalt_GetInstanceProcAddr(VkInstance instance, const char* pName);
+}
 
 namespace vkBasalt
 {
-    std::shared_ptr<Config> pBaseConfig = nullptr;  // Always vkBasalt.conf
-    std::shared_ptr<Config> pConfig = nullptr;      // Current config (base + overlay)
-    EffectRegistry effectRegistry;                   // Single source of truth for effect configs
-
-    Logger Logger::s_instance;
-
-    // layer book-keeping information, to store dispatch tables by key
-    std::unordered_map<void*, InstanceDispatch>                           instanceDispatchMap;
-    std::unordered_map<void*, VkInstance>                                 instanceMap;
-    std::unordered_map<void*, uint32_t>                                   instanceVersionMap;
-    std::unordered_map<void*, std::shared_ptr<LogicalDevice>>             deviceMap;
-    std::unordered_map<VkSwapchainKHR, std::shared_ptr<LogicalSwapchain>> swapchainMap;
-
-    std::mutex globalLock;
-#ifdef _GCC_
-    using scoped_lock __attribute__((unused)) = std::lock_guard<std::mutex>;
-#else
-    using scoped_lock = std::lock_guard<std::mutex>;
-#endif
-
-    template<typename DispatchableType>
-    void* GetKey(DispatchableType inst)
+    namespace
     {
-        return *(void**) inst;
-    }
+        constexpr auto exitWait = std::chrono::milliseconds(2000);
 
-    // Cached available effects data (to avoid re-parsing config every frame)
-    struct CachedEffectsData
-    {
-        std::vector<std::string> currentConfigEffects;
-        std::vector<std::string> defaultConfigEffects;
-        std::map<std::string, std::string> effectPaths;
-        std::string configPath;
-        bool initialized = false;
-    };
-    CachedEffectsData cachedEffects;
-
-    // Cached parameters (to avoid re-parsing config every frame)
-    struct CachedParametersData
-    {
-        std::vector<std::unique_ptr<EffectParam>> parameters;
-        std::vector<std::string> effectNames;  // Effects when params were collected
-        std::string configPath;
-        bool dirty = true;  // Set to true to force recollection
-    };
-    CachedParametersData cachedParams;
-
-    // Debounce for resize - delays effect reload until resize stops
-    struct ResizeDebounceState
-    {
-        std::chrono::steady_clock::time_point lastResizeTime;
-        bool pending = false;
-    };
-    ResizeDebounceState resizeDebounce;
-    constexpr int64_t RESIZE_DEBOUNCE_MS = 200;
-
-    // Helper for key press with debounce - returns true on key-down edge
-    bool handleKeyPress(uint32_t keySymbol, bool& wasPressed)
-    {
-        if (isKeyPressed(keySymbol))
+        struct LayerInstance
         {
-            if (!wasPressed)
-            {
-                wasPressed = true;
-                return true;
-            }
+            VkInstance       instance = VK_NULL_HANDLE;
+            InstanceDispatch vki;
+            uint32_t         apiVersion = VK_API_VERSION_1_0;
+        };
+
+        struct LayerState
+        {
+            std::shared_mutex                                          mapMutex;
+            std::recursive_mutex                                       controlMutex;
+            std::unordered_map<void*, std::shared_ptr<LayerInstance>>  instances;
+            std::unordered_map<void*, std::shared_ptr<LogicalDevice>>  devices;
+        };
+
+        LayerState& state()
+        {
+            static auto* const layerState = new LayerState();
+            return *layerState;
         }
-        else
-        {
-            wasPressed = false;
-        }
-        return false;
-    }
 
-    static uint64_t depthLayoutKey(VkFormat format, VkSampleCountFlagBits samples)
-    {
-        return (uint64_t(format) << 8) | uint64_t(samples);
-    }
+        using ControlLock = std::lock_guard<std::recursive_mutex>;
 
-    // Helper struct for depth image state
-    struct DepthState
-    {
-        VkImageView imageView = VK_NULL_HANDLE;
-        VkImage image = VK_NULL_HANDLE;
-        VkFormat format = VK_FORMAT_UNDEFINED;
-        VkExtent2D extent = {0, 0};
-        VkSampleCountFlagBits samples = VK_SAMPLE_COUNT_1_BIT;
-        VkImageLayout layout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
-    };
+        template<typename DispatchableType>
+        void* keyOf(DispatchableType object)
+        {
+            return *reinterpret_cast<void**>(object);
+        }
 
-    // Pick the scene depth buffer. Games create many depth images (shadow maps,
-    // probes, small helper targets), so take the one whose shape matches the
-    // swapchain, and the largest of those, like ReShade's depth heuristics.
-    DepthState getDepthState(LogicalDevice* pLogicalDevice)
-    {
-        DepthState state;
-        VkExtent2D target = {0, 0};
-        for (auto& [handle, pSwapchain] : swapchainMap)
+        template<typename DispatchableType>
+        std::shared_ptr<LayerInstance> findInstance(DispatchableType object)
         {
-            if (pSwapchain && pSwapchain->pLogicalDevice == pLogicalDevice)
-            {
-                target = pSwapchain->imageExtent;
-                break;
-            }
+            if (object == VK_NULL_HANDLE)
+                return nullptr;
+            std::shared_lock<std::shared_mutex> lock(state().mapMutex);
+            const auto                          found = state().instances.find(keyOf(object));
+            return found != state().instances.end() ? found->second : nullptr;
         }
-        double targetAspect = (target.width && target.height) ? double(target.width) / double(target.height) : 0.0;
 
-        int best = -1;
-        double bestScore = -1.0;
-        for (size_t i = 0; i < pLogicalDevice->depthImages.size(); i++)
+        template<typename DispatchableType>
+        LogicalDevice* findDevice(DispatchableType object)
         {
-            if (i >= pLogicalDevice->depthImageViews.size() || pLogicalDevice->depthImageViews[i] == VK_NULL_HANDLE)
-                continue;
-            VkExtent2D extent = i < pLogicalDevice->depthExtents.size() ? pLogicalDevice->depthExtents[i] : VkExtent2D{0, 0};
-            if (!extent.width || !extent.height)
-                continue;
-            double area = double(extent.width) * double(extent.height);
-            double aspect = double(extent.width) / double(extent.height);
-            double score = area;
-            if (targetAspect > 0.0)
-            {
-                double mismatch = std::abs(aspect - targetAspect) / targetAspect;
-                if (mismatch < 0.05)
-                    score += 1e12;  // Same shape as the screen always wins
-                if (extent.width == target.width && extent.height == target.height)
-                    score += 1e13;  // Exact screen size wins over everything
-            }
-            if (score > bestScore)
-            {
-                bestScore = score;
-                best = static_cast<int>(i);
-            }
+            if (object == VK_NULL_HANDLE)
+                return nullptr;
+            std::shared_lock<std::shared_mutex> lock(state().mapMutex);
+            const auto                          found = state().devices.find(keyOf(object));
+            return found != state().devices.end() ? found->second.get() : nullptr;
         }
-        if (best >= 0)
-        {
-            state.imageView = pLogicalDevice->depthImageViews[best];
-            state.image = pLogicalDevice->depthImages[best];
-            state.format = pLogicalDevice->depthFormats[best];
-            state.extent = pLogicalDevice->depthExtents[best];
-            state.samples = pLogicalDevice->depthSamples[best];
-            auto layout = pLogicalDevice->depthFinalLayouts.find(depthLayoutKey(state.format, state.samples));
-            if (layout != pLogicalDevice->depthFinalLayouts.end())
-                state.layout = layout->second;
-        }
-        return state;
-    }
 
-    // Depth goes through a copy pass (resolving MSAA and flipping rows) before effects read it.
-    DepthResolver* depthResolverFor(LogicalDevice* pLogicalDevice, const DepthState& depth)
-    {
-        if (depth.imageView == VK_NULL_HANDLE)
+        template<typename Action>
+        void guarded(const char* name, Action action) noexcept
         {
-            if (pLogicalDevice->depthResolver)
-            {
-                pLogicalDevice->vkd.QueueWaitIdle(pLogicalDevice->queue);
-                pLogicalDevice->depthResolver.reset();
-            }
-            return nullptr;
-        }
-        if (!pLogicalDevice->depthResolver || pLogicalDevice->depthResolver->sourceView() != depth.imageView)
-        {
-            pLogicalDevice->vkd.QueueWaitIdle(pLogicalDevice->queue);
-            pLogicalDevice->depthResolver.reset();
             try
             {
-                pLogicalDevice->depthResolver =
-                    std::make_shared<DepthResolver>(pLogicalDevice, depth.imageView, depth.extent, depth.samples != VK_SAMPLE_COUNT_1_BIT);
-                Logger::info("copying " + std::to_string(depth.samples) + "x sampled depth " + std::to_string(depth.extent.width) + "x"
-                             + std::to_string(depth.extent.height));
+                action();
             }
             catch (const std::exception& e)
             {
-                Logger::err(std::string("could not resolve multisampled depth: ") + e.what());
+                Logger::err(std::string(name) + ": " + e.what());
+            }
+        }
+
+        template<typename LayerInfo>
+        LayerInfo* findLinkInfo(const void* pNext, VkStructureType type)
+        {
+            auto* info = static_cast<LayerInfo*>(const_cast<void*>(pNext));
+            while (info != nullptr && !(info->sType == type && info->function == VK_LAYER_LINK_INFO))
+                info = static_cast<LayerInfo*>(const_cast<void*>(info->pNext));
+            return info;
+        }
+
+        void stopBuildersAtExit()
+        {
+            std::vector<std::shared_ptr<LogicalDevice>> devices;
+            {
+                std::shared_lock<std::shared_mutex> lock(state().mapMutex, std::try_to_lock);
+                if (!lock.owns_lock())
+                    return;
+                for (const auto& [key, device] : state().devices)
+                    devices.push_back(device);
+            }
+            for (const auto& device : devices)
+                if (device->effectLibrary)
+                    device->effectLibrary->stopWithin(exitWait);
+            static auto* const leaked = new std::vector<std::shared_ptr<LogicalDevice>>();
+            leaked->swap(devices);
+        }
+
+        size_t knownStructureSize(VkStructureType type)
+        {
+            switch (type)
+            {
+                case VK_STRUCTURE_TYPE_LOADER_DEVICE_CREATE_INFO: return sizeof(VkLayerDeviceCreateInfo);
+                case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2: return sizeof(VkPhysicalDeviceFeatures2);
+                case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES: return sizeof(VkPhysicalDeviceVulkan11Features);
+                case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES: return sizeof(VkPhysicalDeviceVulkan12Features);
+                case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES: return sizeof(VkPhysicalDeviceVulkan13Features);
+                default: return 0;
+            }
+        }
+
+        const VkBaseInStructure* findStructure(const void* pNext, VkStructureType type)
+        {
+            auto* node = static_cast<const VkBaseInStructure*>(pNext);
+            while (node != nullptr && node->sType != type)
+                node = node->pNext;
+            return node;
+        }
+
+        class CopiedChain
+        {
+        public:
+            VkPhysicalDeviceFeatures2* copyUntilFeatures(const void* pNext)
+            {
+                VkBaseOutStructure* previous = nullptr;
+                for (auto* node = static_cast<const VkBaseInStructure*>(pNext); node != nullptr; node = node->pNext)
+                {
+                    const size_t size = knownStructureSize(node->sType);
+                    if (size == 0)
+                        return nullptr;
+                    auto& bytes = copies.emplace_back((size + sizeof(uint64_t) - 1) / sizeof(uint64_t));
+                    std::memcpy(bytes.data(), node, size);
+                    auto* copy = reinterpret_cast<VkBaseOutStructure*>(bytes.data());
+                    if (previous != nullptr)
+                        previous->pNext = copy;
+                    previous = copy;
+                    if (node->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2)
+                        return reinterpret_cast<VkPhysicalDeviceFeatures2*>(copy);
+                }
                 return nullptr;
             }
-        }
-        return pLogicalDevice->depthResolver.get();
-    }
 
-    void refreshDepthForAllSwapchains(LogicalDevice* pLogicalDevice);
+            const void* first() const { return copies.front().data(); }
 
-    // Helper to reallocate and rewrite command buffers for a swapchain
-    void reallocateCommandBuffers(
-        LogicalDevice* pLogicalDevice,
-        LogicalSwapchain* pLogicalSwapchain,
-        const DepthState& depth)
-    {
-        // The old command buffers may still be in flight
-        pLogicalDevice->vkd.QueueWaitIdle(pLogicalDevice->queue);
-        pLogicalDevice->activeDepthImage = depth.image;
+        private:
+            std::deque<std::vector<uint64_t>> copies;
+        };
 
-        // Free existing command buffers
-        if (!pLogicalSwapchain->commandBuffersEffect.empty())
+        void addUsefulFeatures(VkPhysicalDeviceFeatures& features, const VkPhysicalDeviceFeatures& supported)
         {
-            pLogicalDevice->vkd.FreeCommandBuffers(
-                pLogicalDevice->device, pLogicalDevice->commandPool,
-                pLogicalSwapchain->commandBuffersEffect.size(),
-                pLogicalSwapchain->commandBuffersEffect.data());
-        }
-        if (!pLogicalSwapchain->commandBuffersNoEffect.empty())
-        {
-            pLogicalDevice->vkd.FreeCommandBuffers(
-                pLogicalDevice->device, pLogicalDevice->commandPool,
-                pLogicalSwapchain->commandBuffersNoEffect.size(),
-                pLogicalSwapchain->commandBuffersNoEffect.data());
+            for (auto feature : {&VkPhysicalDeviceFeatures::shaderImageGatherExtended,
+                                 &VkPhysicalDeviceFeatures::independentBlend,
+                                 &VkPhysicalDeviceFeatures::shaderStorageImageExtendedFormats,
+                                 &VkPhysicalDeviceFeatures::shaderStorageImageReadWithoutFormat,
+                                 &VkPhysicalDeviceFeatures::shaderStorageImageWriteWithoutFormat})
+                features.*feature = features.*feature || supported.*feature ? VK_TRUE : VK_FALSE;
         }
 
-        // Allocate and write effect command buffers
-        pLogicalSwapchain->commandBuffersEffect = allocateCommandBuffer(pLogicalDevice, pLogicalSwapchain->imageCount);
-        writeCommandBuffers(pLogicalDevice, pLogicalSwapchain->effects,
-                           depth.image, depth.imageView, depth.format,
-                           pLogicalSwapchain->commandBuffersEffect, depthResolverFor(pLogicalDevice, depth), depth.layout);
-
-        // Allocate and write no-effect command buffers
-        pLogicalSwapchain->commandBuffersNoEffect = allocateCommandBuffer(pLogicalDevice, pLogicalSwapchain->imageCount);
-        writeCommandBuffers(pLogicalDevice, {pLogicalSwapchain->defaultTransfer},
-                           VK_NULL_HANDLE, VK_NULL_HANDLE, VK_FORMAT_UNDEFINED,
-                           pLogicalSwapchain->commandBuffersNoEffect);
-    }
-
-    // Apply modified parameters from overlay to config
-    void applyOverlayParams(LogicalDevice* pLogicalDevice)
-    {
-        // Parameters are already in EffectRegistry (the single source of truth)
-        // Effects read directly from the registry when recreated
-        // This function just logs for debugging
-        if (!pLogicalDevice->imguiOverlay)
-            return;
-
-        Logger::info("Applying parameters from overlay - effects will read from EffectRegistry");
-    }
-
-    // Initialize configs: base (vkBasalt.conf) + current (from env/default_config)
-    void initConfigs()
-    {
-        if (pBaseConfig != nullptr)
-            return;  // Already initialized
-
-        // Ensure vkBasalt.conf exists with defaults before reading
-        ConfigSerializer::ensureConfigExists();
-
-        // Initialize settings manager (single source of truth for settings)
-        settingsManager.initialize();
-
-        // Load base config (vkBasalt.conf) - used for paths, effect definitions
-        pBaseConfig = std::make_shared<Config>();
-
-        // Determine current config path
-        std::string currentConfigPath;
-
-        // 1. Check env var
-        const char* envConfig = std::getenv("VKBASALT_CONFIG_FILE");
-        if (envConfig && *envConfig)
+        std::vector<std::string> deviceExtensions(const InstanceDispatch& vki, VkPhysicalDevice physicalDevice)
         {
-            currentConfigPath = envConfig;
-        }
-        // 2. Check default_config file
-        else
-        {
-            std::string defaultName = ConfigSerializer::getDefaultConfig();
-            if (!defaultName.empty())
-                currentConfigPath = ConfigSerializer::getConfigsDir() + "/" + defaultName + ".conf";
+            uint32_t count = 0;
+            vki.EnumerateDeviceExtensionProperties(physicalDevice, nullptr, &count, nullptr);
+            std::vector<VkExtensionProperties> properties(count);
+            if (vki.EnumerateDeviceExtensionProperties(physicalDevice, nullptr, &count, properties.data()) < VK_SUCCESS)
+                return {};
+            std::vector<std::string> names;
+            for (uint32_t i = 0; i < count; i++)
+                names.push_back(properties[i].extensionName);
+            return names;
         }
 
-        // Load current config if specified, otherwise use base
-        if (!currentConfigPath.empty())
+        void findQueues(LogicalDevice& device, const VkDeviceCreateInfo& info)
         {
-            std::ifstream file(currentConfigPath);
-            if (file.good())
+            uint32_t count = 0;
+            device.vki.GetPhysicalDeviceQueueFamilyProperties(device.physicalDevice, &count, nullptr);
+            std::vector<VkQueueFamilyProperties> families(count);
+            device.vki.GetPhysicalDeviceQueueFamilyProperties(device.physicalDevice, &count, families.data());
+
+            for (uint32_t i = 0; i < info.queueCreateInfoCount; i++)
             {
-                pConfig = std::make_shared<Config>(currentConfigPath);
-                pConfig->setFallback(pBaseConfig.get());
-                Logger::info("current config: " + currentConfigPath);
-            }
-            else
-            {
-                pConfig = pBaseConfig;  // Fall back to base
-            }
-        }
-        else
-        {
-            pConfig = pBaseConfig;  // No current config, use base
-        }
-
-        // Initialize effect registry with current config
-        effectRegistry.initialize(pConfig.get());
-    }
-
-    // Switch to a new config (called from overlay)
-    void switchConfig(const std::string& configPath)
-    {
-        Logger::info("switching to config: " + configPath);
-
-        // Create new config from file (starts with no overrides)
-        pConfig = std::make_shared<Config>(configPath);
-        pConfig->setFallback(pBaseConfig.get());
-
-        // Also clear any overrides on the base config to avoid stale values
-        if (pBaseConfig)
-            pBaseConfig->clearOverrides();
-
-        // Re-initialize registry with new config
-        effectRegistry.initialize(pConfig.get());
-        cachedParams.dirty = true;
-
-        Logger::info("switched to config: " + configPath);
-    }
-
-    // Helper function to get available effects separated by source (uses cache)
-    void getAvailableEffects(Config* pConfig,
-                             std::vector<std::string>& currentConfigEffects,
-                             std::vector<std::string>& defaultConfigEffects,
-                             std::map<std::string, std::string>& effectPaths)
-    {
-        // Use cache if available and config hasn't changed
-        if (cachedEffects.initialized && cachedEffects.configPath == pConfig->getConfigFilePath())
-        {
-            currentConfigEffects = cachedEffects.currentConfigEffects;
-            defaultConfigEffects = cachedEffects.defaultConfigEffects;
-            effectPaths = cachedEffects.effectPaths;
-            return;
-        }
-
-        currentConfigEffects.clear();
-        defaultConfigEffects.clear();
-        effectPaths.clear();
-
-        // Collect all known effect names (to avoid duplicates)
-        std::set<std::string> knownEffects;
-
-        // Get effect definitions from current config
-        auto configEffects = pConfig->getEffectDefinitions();
-        for (const auto& [name, path] : configEffects)
-        {
-            currentConfigEffects.push_back(name);
-            effectPaths[name] = path;
-            knownEffects.insert(name);
-        }
-
-        // Also load effect definitions from the base config file (vkBasalt.conf)
-        if (pBaseConfig && pBaseConfig->getConfigFilePath() != pConfig->getConfigFilePath())
-        {
-            auto defaultEffects = pBaseConfig->getEffectDefinitions();
-            for (const auto& [name, path] : defaultEffects)
-            {
-                if (knownEffects.find(name) == knownEffects.end())
+                const VkDeviceQueueCreateInfo& request = info.pQueueCreateInfos[i];
+                if ((request.flags & VK_DEVICE_QUEUE_CREATE_PROTECTED_BIT) != 0 || request.queueFamilyIndex >= families.size())
+                    continue;
+                for (uint32_t index = 0; index < request.queueCount; index++)
                 {
-                    defaultConfigEffects.push_back(name);
-                    effectPaths[name] = path;
-                    knownEffects.insert(name);
-                }
-            }
-        }
-
-        // Effects Voidstrap's checker found the layer cannot run (compile errors,
-        // compute shaders). They stay off the in-game lists.
-        std::set<std::string> unsupportedEffects;
-        std::filesystem::path voidstrapShaders;
-        if (const char* voidstrapDir = std::getenv("VOIDSTRAP_RESHADE_DIR"))
-        {
-            voidstrapShaders = std::filesystem::path(voidstrapDir) / "Shaders";
-            std::ifstream list(std::filesystem::path(voidstrapDir) / ".voidstrap-unsupported");
-            for (std::string line; std::getline(list, line);)
-                if (!line.empty() && line[0] != '#')
-                    unsupportedEffects.insert(line);
-        }
-        if (!unsupportedEffects.empty())
-            Logger::info("hiding " + std::to_string(unsupportedEffects.size()) + " effects the layer cannot run");
-
-        // Auto-discover .fx files in all shader manager discovered paths
-        ShaderManagerConfig shaderMgrConfig = ConfigSerializer::loadShaderManagerConfig();
-        for (const auto& shaderPath : shaderMgrConfig.discoveredShaderPaths)
-        {
-            try
-            {
-                for (const auto& entry : std::filesystem::directory_iterator(shaderPath))
-                {
-                    if (!entry.is_regular_file())
-                        continue;
-
-                    std::string filename = entry.path().filename().string();
-                    if (filename.size() < 4 || filename.substr(filename.size() - 3) != ".fx")
-                        continue;
-
-                    if (!unsupportedEffects.empty())
+                    VkQueue queue = VK_NULL_HANDLE;
+                    if (request.flags == 0)
                     {
-                        std::error_code relativeError;
-                        std::string relative = std::filesystem::relative(entry.path(), voidstrapShaders, relativeError).generic_string();
-                        if (!relativeError && unsupportedEffects.count(relative))
-                            continue;
+                        device.vkd.GetDeviceQueue(device.device, request.queueFamilyIndex, index, &queue);
                     }
-
-                    // Effect name is filename without .fx extension
-                    std::string effectName = filename.substr(0, filename.size() - 3);
-
-                    // Skip if already known (from config definitions or other paths)
-                    if (knownEffects.find(effectName) != knownEffects.end())
+                    else if (device.vkd.GetDeviceQueue2 != nullptr)
+                    {
+                        VkDeviceQueueInfo2 wanted = {};
+                        wanted.sType              = VK_STRUCTURE_TYPE_DEVICE_QUEUE_INFO_2;
+                        wanted.flags              = request.flags;
+                        wanted.queueFamilyIndex   = request.queueFamilyIndex;
+                        wanted.queueIndex         = index;
+                        device.vkd.GetDeviceQueue2(device.device, &wanted, &queue);
+                    }
+                    if (queue == VK_NULL_HANDLE || device.findQueue(queue) != nullptr)
                         continue;
-
-                    defaultConfigEffects.push_back(effectName);
-                    effectPaths[effectName] = entry.path().string();
-                    knownEffects.insert(effectName);
+                    initializeDispatchTable(queue, device.device);
+                    auto found           = std::make_unique<DeviceQueue>();
+                    found->queue         = queue;
+                    found->familyIndex   = request.queueFamilyIndex;
+                    found->flags         = families[request.queueFamilyIndex].queueFlags;
+                    found->timestampBits = families[request.queueFamilyIndex].timestampValidBits;
+                    device.queues.push_back(std::move(found));
                 }
             }
-            catch (const std::filesystem::filesystem_error& e)
+            const auto graphics =
+                std::count_if(device.queues.begin(), device.queues.end(), [](const auto& queue) { return (queue->flags & VK_QUEUE_GRAPHICS_BIT) != 0; });
+            device.guardsQueues = graphics > 0 && static_cast<size_t>(graphics) < device.queues.size();
+        }
+
+        uint32_t shaderColorSpace(VkColorSpaceKHR colorSpace)
+        {
+            switch (colorSpace)
             {
-                Logger::warn("failed to scan shader path " + shaderPath + ": " + std::string(e.what()));
+                case VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT: return 2;
+                case VK_COLOR_SPACE_HDR10_ST2084_EXT: return 3;
+                case VK_COLOR_SPACE_HDR10_HLG_EXT: return 4;
+                default: return 1;
             }
         }
 
-        // Sort discovered effects alphabetically
-        std::sort(defaultConfigEffects.begin(), defaultConfigEffects.end());
+        std::vector<VkImage> swapchainImages(const LogicalDevice& device, VkSwapchainKHR swapchain)
+        {
+            uint32_t count = 0;
+            checkVulkan(device.vkd.GetSwapchainImagesKHR(device.device, swapchain, &count, nullptr), "Reading the swapchain images");
+            std::vector<VkImage> images(count);
+            checkVulkan(device.vkd.GetSwapchainImagesKHR(device.device, swapchain, &count, images.data()), "Reading the swapchain images");
+            images.resize(count);
+            return images;
+        }
+    } // namespace
 
-        // Update cache
-        cachedEffects.currentConfigEffects = currentConfigEffects;
-        cachedEffects.defaultConfigEffects = defaultConfigEffects;
-        cachedEffects.effectPaths = effectPaths;
-        cachedEffects.configPath = pConfig->getConfigFilePath();
-        cachedEffects.initialized = true;
-    }
-
-    // Helper function to create effects for a swapchain
-    // This centralizes the effect creation logic used by both initial swapchain setup and hot-reload
-    void createEffectsForSwapchain(
-        LogicalSwapchain* pLogicalSwapchain,
-        LogicalDevice* pLogicalDevice,
-        Config* pConfig,
-        const std::vector<std::string>& effectStrings,
-        bool checkEnabledState = true)
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateInstance(const VkInstanceCreateInfo*  pCreateInfo,
+                                                           const VkAllocationCallbacks* pAllocator,
+                                                           VkInstance*                  pInstance)
     {
-        VkFormat unormFormat = convertToUNORM(pLogicalSwapchain->format);
-        VkFormat srgbFormat = convertToSRGB(pLogicalSwapchain->format);
-
-        // If no effects, add pass-through so rendering still works
-        if (effectStrings.empty())
-        {
-            std::vector<VkImage> firstImages(pLogicalSwapchain->fakeImages.begin(),
-                                             pLogicalSwapchain->fakeImages.begin() + pLogicalSwapchain->imageCount);
-            pLogicalSwapchain->effects.push_back(std::shared_ptr<Effect>(new TransferEffect(
-                pLogicalDevice, pLogicalSwapchain->format, pLogicalSwapchain->imageExtent,
-                firstImages, pLogicalSwapchain->images, pConfig)));
-            return;
-        }
-
-        for (uint32_t i = 0; i < effectStrings.size(); i++)
-        {
-            Logger::debug("creating effect " + std::to_string(i) + ": " + effectStrings[i]);
-
-            // Calculate input images for this effect
-            std::vector<VkImage> firstImages(pLogicalSwapchain->fakeImages.begin() + pLogicalSwapchain->imageCount * i,
-                                             pLogicalSwapchain->fakeImages.begin() + pLogicalSwapchain->imageCount * (i + 1));
-
-            // Calculate output images - last effect writes to swapchain or final fake images
-            std::vector<VkImage> secondImages;
-            if (i == effectStrings.size() - 1)
-            {
-                secondImages = pLogicalDevice->supportsMutableFormat
-                    ? pLogicalSwapchain->images
-                    : std::vector<VkImage>(pLogicalSwapchain->fakeImages.end() - pLogicalSwapchain->imageCount,
-                                           pLogicalSwapchain->fakeImages.end());
-            }
-            else
-            {
-                secondImages = std::vector<VkImage>(pLogicalSwapchain->fakeImages.begin() + pLogicalSwapchain->imageCount * (i + 1),
-                                                    pLogicalSwapchain->fakeImages.begin() + pLogicalSwapchain->imageCount * (i + 2));
-            }
-
-            // Check if effect should be skipped (disabled or failed)
-            bool effectFailed = effectRegistry.hasEffectFailed(effectStrings[i]);
-            bool effectDisabled = checkEnabledState && !effectRegistry.isEffectEnabled(effectStrings[i]);
-
-            if (effectFailed || effectDisabled)
-            {
-                Logger::debug("effect " + std::string(effectFailed ? "failed" : "disabled") + ", using pass-through: " + effectStrings[i]);
-                pLogicalSwapchain->effects.push_back(std::shared_ptr<Effect>(
-                    new TransferEffect(pLogicalDevice, pLogicalSwapchain->format, pLogicalSwapchain->imageExtent, firstImages, secondImages, pConfig)));
-                continue;
-            }
-
-            // Get effect type from registry (handles instance names like "cas.2")
-            std::string effectType = effectRegistry.getEffectType(effectStrings[i]);
-            if (effectType.empty())
-                effectType = effectStrings[i];
-
-            // Create the appropriate effect type
-            const auto* def = BuiltInEffects::instance().getDef(effectType);
-            if (def)
-            {
-                // Wrap built-in effect creation in try-catch to handle failures gracefully
-                try
-                {
-                    VkFormat format = def->usesSrgbFormat ? srgbFormat : unormFormat;
-                    pLogicalSwapchain->effects.push_back(
-                        def->factory(pLogicalDevice, format, pLogicalSwapchain->imageExtent, firstImages, secondImages, pConfig));
-                }
-                catch (const std::exception& e)
-                {
-                    Logger::err("Failed to create built-in effect " + effectStrings[i] + ": " + e.what());
-                    effectRegistry.setEffectError(effectStrings[i], e.what());
-                    pLogicalSwapchain->effects.push_back(std::shared_ptr<Effect>(
-                        new TransferEffect(pLogicalDevice, pLogicalSwapchain->format, pLogicalSwapchain->imageExtent, firstImages, secondImages, pConfig)));
-                }
-            }
-            else
-            {
-                // ReShade effect - wrap in try-catch to handle compilation failures gracefully
-                std::string effectPath = effectRegistry.getEffectFilePath(effectStrings[i]);
-                auto customDefs = effectRegistry.getPreprocessorDefs(effectStrings[i]);
-                try
-                {
-                    pLogicalSwapchain->effects.push_back(std::shared_ptr<Effect>(new ReshadeEffect(
-                        pLogicalDevice, pLogicalSwapchain->format, pLogicalSwapchain->imageExtent,
-                        firstImages, secondImages, &effectRegistry, effectStrings[i], effectPath, customDefs)));
-                }
-                catch (const std::exception& e)
-                {
-                    Logger::err("Failed to create ReshadeEffect " + effectStrings[i] + ": " + e.what());
-                    effectRegistry.setEffectError(effectStrings[i], e.what());
-                    pLogicalSwapchain->effects.push_back(std::shared_ptr<Effect>(
-                        new TransferEffect(pLogicalDevice, pLogicalSwapchain->format, pLogicalSwapchain->imageExtent, firstImages, secondImages, pConfig)));
-                }
-            }
-        }
-
-        // If device doesn't support mutable format, add final transfer to swapchain
-        if (!pLogicalDevice->supportsMutableFormat)
-        {
-            pLogicalSwapchain->effects.push_back(std::shared_ptr<Effect>(new TransferEffect(
-                pLogicalDevice, pLogicalSwapchain->format, pLogicalSwapchain->imageExtent,
-                std::vector<VkImage>(pLogicalSwapchain->fakeImages.end() - pLogicalSwapchain->imageCount, pLogicalSwapchain->fakeImages.end()),
-                pLogicalSwapchain->images, pConfig)));
-        }
-    }
-
-    // Helper function to reload effects for a swapchain (for hot-reload)
-    void reloadEffectsForSwapchain(LogicalSwapchain* pLogicalSwapchain, Config* pConfig,
-                                   const std::vector<std::string>& activeEffects = {})
-    {
-        LogicalDevice* pLogicalDevice = pLogicalSwapchain->pLogicalDevice;
-
-        // Wait for GPU to finish
-        pLogicalDevice->vkd.QueueWaitIdle(pLogicalDevice->queue);
-
-        // Clear effects (command buffers will be freed by reallocateCommandBuffers)
-        pLogicalSwapchain->effects.clear();
-        pLogicalSwapchain->defaultTransfer.reset();
-
-        // Use provided active effects list directly - no fallback to config
-        // Registry is the single source of truth (initialized at first swapchain creation)
-        std::vector<std::string> effectStrings = activeEffects;
-
-        // Check if we have enough fake images for the effects
-        // Fake images are allocated at swapchain creation based on maxEffectSlots
-        if (effectStrings.size() > pLogicalSwapchain->maxEffectSlots)
-        {
-            Logger::warn("Cannot add more effects than maxEffectSlots (" +
-                        std::to_string(effectStrings.size()) + " > " + std::to_string(pLogicalSwapchain->maxEffectSlots) +
-                        "). Increase maxEffects in config.");
-            effectStrings.resize(pLogicalSwapchain->maxEffectSlots);
-        }
-
-        Logger::info("reloading " + std::to_string(effectStrings.size()) + " effects");
-
-        // Create effects using centralized helper
-        createEffectsForSwapchain(pLogicalSwapchain, pLogicalDevice, pConfig, effectStrings, true);
-
-        // Create default transfer effect (needed for no-effect command buffers)
-        pLogicalSwapchain->defaultTransfer = std::shared_ptr<Effect>(new TransferEffect(
-            pLogicalDevice,
-            pLogicalSwapchain->format,
-            pLogicalSwapchain->imageExtent,
-            std::vector<VkImage>(pLogicalSwapchain->fakeImages.begin(), pLogicalSwapchain->fakeImages.begin() + pLogicalSwapchain->imageCount),
-            pLogicalSwapchain->images,
-            pConfig));
-
-        // Free old command buffers and allocate/write new ones
-        DepthState depth = getDepthState(pLogicalDevice);
-        reallocateCommandBuffers(pLogicalDevice, pLogicalSwapchain, depth);
-
-        Logger::info("effects reloaded successfully");
-    }
-
-    // Reload effects for all swapchains belonging to a device
-    void reloadAllSwapchains(LogicalDevice* pLogicalDevice, const std::vector<std::string>& activeEffects)
-    {
-        for (auto& [_, pLogicalSwapchain] : swapchainMap)
-        {
-            if (!pLogicalSwapchain->fakeImages.empty())
-                reloadEffectsForSwapchain(pLogicalSwapchain.get(), pConfig.get(), activeEffects);
-        }
-    }
-
-    // Build and update overlay state for rendering
-    void updateOverlayState(LogicalDevice* pLogicalDevice, bool effectsEnabled)
-    {
-        if (!pLogicalDevice->imguiOverlay || !pLogicalDevice->imguiOverlay->isVisible())
-            return;
-
-        OverlayState overlayState;
-        overlayState.effectNames = pLogicalDevice->imguiOverlay->getActiveEffects();
-
-        // No fallback to config - registry is the single source of truth
-        // (initialized from config at first swapchain creation)
-
-        getAvailableEffects(pConfig.get(), overlayState.currentConfigEffects,
-                            overlayState.defaultConfigEffects, overlayState.effectPaths);
-        overlayState.configPath = pConfig->getConfigFilePath();
-        overlayState.configName = std::filesystem::path(overlayState.configPath).filename().string();
-        overlayState.effectsEnabled = effectsEnabled;
-
-        // Ensure all selected effects are in the registry
-        for (const auto& effectName : pLogicalDevice->imguiOverlay->getSelectedEffects())
-        {
-            if (effectRegistry.hasEffect(effectName))
-                continue;
-            auto pathIt = overlayState.effectPaths.find(effectName);
-            std::string effectPath = (pathIt != overlayState.effectPaths.end()) ? pathIt->second : "";
-            effectRegistry.ensureEffect(effectName, effectPath);
-        }
-
-        // Parameters now read directly from EffectRegistry, no need to pass via state
-        pLogicalDevice->imguiOverlay->updateState(std::move(overlayState));
-    }
-
-    // Submit overlay command buffer if visible, returns semaphore to wait on
-    VkResult submitOverlayFrame(LogicalDevice* pLogicalDevice, LogicalSwapchain* pSwapchain,
-                                uint32_t index, VkSemaphore& outSemaphore)
-    {
-        outSemaphore = pSwapchain->semaphores[index];  // Default: wait on effects semaphore
-
-        if (!pLogicalDevice->imguiOverlay)
-            return VK_SUCCESS;
-
-        VkCommandBuffer overlayCmd = pLogicalDevice->imguiOverlay->recordFrame(
-            index, pSwapchain->imageViews[index],
-            pSwapchain->imageExtent.width, pSwapchain->imageExtent.height);
-
-        if (overlayCmd == VK_NULL_HANDLE)
-            return VK_SUCCESS;
-
-        VkPipelineStageFlags overlayWaitStage = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
-        VkSubmitInfo overlaySubmit = {};
-        overlaySubmit.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
-        overlaySubmit.waitSemaphoreCount = 1;
-        overlaySubmit.pWaitSemaphores = &pSwapchain->semaphores[index];
-        overlaySubmit.pWaitDstStageMask = &overlayWaitStage;
-        overlaySubmit.commandBufferCount = 1;
-        overlaySubmit.pCommandBuffers = &overlayCmd;
-        overlaySubmit.signalSemaphoreCount = 1;
-        overlaySubmit.pSignalSemaphores = &pSwapchain->overlaySemaphores[index];
-
-        // Use fence to track command buffer completion (prevents reuse while in flight)
-        VkFence overlayFence = pLogicalDevice->imguiOverlay->getCommandBufferFence(index);
-        VkResult vr = pLogicalDevice->vkd.QueueSubmit(pLogicalDevice->queue, 1, &overlaySubmit, overlayFence);
-        if (vr == VK_SUCCESS)
-            outSemaphore = pSwapchain->overlaySemaphores[index];
-
-        return vr;
-    }
-
-    VkResult VKAPI_CALL vkBasalt_CreateInstance(const VkInstanceCreateInfo*  pCreateInfo,
-                                                const VkAllocationCallbacks* pAllocator,
-                                                VkInstance*                  pInstance)
-    {
-        VkLayerInstanceCreateInfo* layerCreateInfo = (VkLayerInstanceCreateInfo*) pCreateInfo->pNext;
-
-        // step through the chain of pNext until we get to the link info
-        while (layerCreateInfo
-               && (layerCreateInfo->sType != VK_STRUCTURE_TYPE_LOADER_INSTANCE_CREATE_INFO || layerCreateInfo->function != VK_LAYER_LINK_INFO))
-        {
-            layerCreateInfo = (VkLayerInstanceCreateInfo*) layerCreateInfo->pNext;
-        }
-
-        Logger::trace("vkCreateInstance");
-
-        if (layerCreateInfo == nullptr)
-        {
-            // No loader instance create info
+        auto* link = findLinkInfo<VkLayerInstanceCreateInfo>(pCreateInfo->pNext, VK_STRUCTURE_TYPE_LOADER_INSTANCE_CREATE_INFO);
+        if (link == nullptr || link->u.pLayerInfo == nullptr)
             return VK_ERROR_INITIALIZATION_FAILED;
-        }
-
-        PFN_vkGetInstanceProcAddr gpa = layerCreateInfo->u.pLayerInfo->pfnNextGetInstanceProcAddr;
-        // move chain on for next layer
-        layerCreateInfo->u.pLayerInfo = layerCreateInfo->u.pLayerInfo->pNext;
-
-        PFN_vkCreateInstance createFunc = (PFN_vkCreateInstance) gpa(VK_NULL_HANDLE, "vkCreateInstance");
-
-        VkInstanceCreateInfo modifiedCreateInfo = *pCreateInfo;
-        VkApplicationInfo    appInfo;
-        if (modifiedCreateInfo.pApplicationInfo)
-        {
-            appInfo = *(modifiedCreateInfo.pApplicationInfo);
-            if (appInfo.apiVersion < VK_API_VERSION_1_1)
-            {
-                appInfo.apiVersion = VK_API_VERSION_1_1;
-            }
-        }
-        else
-        {
-            appInfo.sType              = VK_STRUCTURE_TYPE_APPLICATION_INFO;
-            appInfo.pNext              = nullptr;
-            appInfo.pApplicationName   = nullptr;
-            appInfo.applicationVersion = 0;
-            appInfo.pEngineName        = nullptr;
-            appInfo.engineVersion      = 0;
-            appInfo.apiVersion         = VK_API_VERSION_1_1;
-        }
-
-        modifiedCreateInfo.pApplicationInfo = &appInfo;
-        VkResult ret                        = createFunc(&modifiedCreateInfo, pAllocator, pInstance);
-
-        // fetch our own dispatch table for the functions we need, into the next layer
-        InstanceDispatch dispatchTable;
-        fillDispatchTableInstance(*pInstance, gpa, &dispatchTable);
-
-        // store the table by key
-        {
-            scoped_lock l(globalLock);
-            instanceDispatchMap[GetKey(*pInstance)] = dispatchTable;
-            instanceMap[GetKey(*pInstance)]         = *pInstance;
-            instanceVersionMap[GetKey(*pInstance)]  = modifiedCreateInfo.pApplicationInfo->apiVersion;
-        }
-
-        return ret;
-    }
-
-    void VKAPI_CALL vkBasalt_DestroyInstance(VkInstance instance, const VkAllocationCallbacks* pAllocator)
-    {
-        if (!instance)
-            return;
-
-        scoped_lock l(globalLock);
-
-        Logger::trace("vkDestroyInstance");
-
-        InstanceDispatch dispatchTable = instanceDispatchMap[GetKey(instance)];
-
-        dispatchTable.DestroyInstance(instance, pAllocator);
-
-        instanceDispatchMap.erase(GetKey(instance));
-        instanceMap.erase(GetKey(instance));
-        instanceVersionMap.erase(GetKey(instance));
-    }
-
-    VkResult VKAPI_CALL vkBasalt_CreateDevice(VkPhysicalDevice             physicalDevice,
-                                              const VkDeviceCreateInfo*    pCreateInfo,
-                                              const VkAllocationCallbacks* pAllocator,
-                                              VkDevice*                    pDevice)
-    {
-        scoped_lock l(globalLock);
-        Logger::trace("vkCreateDevice");
-        VkLayerDeviceCreateInfo* layerCreateInfo = (VkLayerDeviceCreateInfo*) pCreateInfo->pNext;
-
-        // step through the chain of pNext until we get to the link info
-        while (layerCreateInfo
-               && (layerCreateInfo->sType != VK_STRUCTURE_TYPE_LOADER_DEVICE_CREATE_INFO || layerCreateInfo->function != VK_LAYER_LINK_INFO))
-        {
-            layerCreateInfo = (VkLayerDeviceCreateInfo*) layerCreateInfo->pNext;
-        }
-
-        if (layerCreateInfo == nullptr)
-        {
-            // No loader instance create info
+        VkLayerInstanceLink* const      ownLink = link->u.pLayerInfo;
+        const PFN_vkGetInstanceProcAddr gipa    = ownLink->pfnNextGetInstanceProcAddr;
+        const auto create = reinterpret_cast<PFN_vkCreateInstance>(gipa(VK_NULL_HANDLE, "vkCreateInstance"));
+        if (create == nullptr)
             return VK_ERROR_INITIALIZATION_FAILED;
-        }
 
-        PFN_vkGetInstanceProcAddr gipa = layerCreateInfo->u.pLayerInfo->pfnNextGetInstanceProcAddr;
-        PFN_vkGetDeviceProcAddr   gdpa = layerCreateInfo->u.pLayerInfo->pfnNextGetDeviceProcAddr;
-        // move chain on for next layer
-        layerCreateInfo->u.pLayerInfo = layerCreateInfo->u.pLayerInfo->pNext;
+        VkApplicationInfo application = {};
+        application.sType             = VK_STRUCTURE_TYPE_APPLICATION_INFO;
+        if (pCreateInfo->pApplicationInfo != nullptr)
+            application = *pCreateInfo->pApplicationInfo;
+        const uint32_t requested   = std::max<uint32_t>(application.apiVersion, VK_API_VERSION_1_0);
+        uint32_t       apiVersion  = std::max<uint32_t>(requested, VK_API_VERSION_1_1);
+        application.apiVersion     = apiVersion;
+        VkInstanceCreateInfo info  = *pCreateInfo;
+        info.pApplicationInfo      = &application;
 
-        PFN_vkCreateDevice createFunc = (PFN_vkCreateDevice) gipa(VK_NULL_HANDLE, "vkCreateDevice");
-
-        // check and activate extentions
-        uint32_t extensionCount = 0;
-
-        instanceDispatchMap[GetKey(physicalDevice)].EnumerateDeviceExtensionProperties(physicalDevice, nullptr, &extensionCount, nullptr);
-        std::vector<VkExtensionProperties> extensionProperties(extensionCount);
-        instanceDispatchMap[GetKey(physicalDevice)].EnumerateDeviceExtensionProperties(
-            physicalDevice, nullptr, &extensionCount, extensionProperties.data());
-
-        bool supportsMutableFormat = false;
-        for (VkExtensionProperties properties : extensionProperties)
+        link->u.pLayerInfo = ownLink->pNext;
+        VkResult result    = create(&info, pAllocator, pInstance);
+        if (result < VK_SUCCESS && requested < VK_API_VERSION_1_1)
         {
-            if (properties.extensionName == std::string("VK_KHR_swapchain_mutable_format"))
-            {
-                Logger::debug("device supports VK_KHR_swapchain_mutable_format");
-                supportsMutableFormat = true;
-                break;
-            }
+            apiVersion         = requested;
+            link->u.pLayerInfo = ownLink->pNext;
+            result             = create(pCreateInfo, pAllocator, pInstance);
         }
+        if (result < VK_SUCCESS)
+            return result;
 
-        VkPhysicalDeviceProperties deviceProps;
-        instanceDispatchMap[GetKey(physicalDevice)].GetPhysicalDeviceProperties(physicalDevice, &deviceProps);
-
-        VkDeviceCreateInfo       modifiedCreateInfo = *pCreateInfo;
-        std::vector<const char*> enabledExtensionNames;
-        if (modifiedCreateInfo.enabledExtensionCount)
-        {
-            enabledExtensionNames = std::vector<const char*>(modifiedCreateInfo.ppEnabledExtensionNames,
-                                                             modifiedCreateInfo.ppEnabledExtensionNames + modifiedCreateInfo.enabledExtensionCount);
-        }
-
-        if (supportsMutableFormat)
-        {
-            Logger::debug("activating mutable_format");
-            addUniqueCString(enabledExtensionNames, "VK_KHR_swapchain_mutable_format");
-        }
-        if (deviceProps.apiVersion < VK_API_VERSION_1_2 || instanceVersionMap[GetKey(physicalDevice)] < VK_API_VERSION_1_2)
-        {
-            addUniqueCString(enabledExtensionNames, "VK_KHR_image_format_list");
-        }
-        modifiedCreateInfo.ppEnabledExtensionNames = enabledExtensionNames.data();
-        modifiedCreateInfo.enabledExtensionCount   = enabledExtensionNames.size();
-
-        // Active needed Features
-        VkPhysicalDeviceFeatures deviceFeatures = {};
-        if (modifiedCreateInfo.pEnabledFeatures)
-        {
-            deviceFeatures = *(modifiedCreateInfo.pEnabledFeatures);
-        }
-        deviceFeatures.shaderImageGatherExtended = VK_TRUE;
-        modifiedCreateInfo.pEnabledFeatures      = &deviceFeatures;
-
-        VkResult ret = createFunc(physicalDevice, &modifiedCreateInfo, pAllocator, pDevice);
-
-        if (ret != VK_SUCCESS)
-            return ret;
-
-        std::shared_ptr<LogicalDevice> pLogicalDevice(new LogicalDevice());
-        pLogicalDevice->vki                   = instanceDispatchMap[GetKey(physicalDevice)];
-        pLogicalDevice->device                = *pDevice;
-        pLogicalDevice->physicalDevice        = physicalDevice;
-        pLogicalDevice->instance              = instanceMap[GetKey(physicalDevice)];
-        pLogicalDevice->queue                 = VK_NULL_HANDLE;
-        pLogicalDevice->queueFamilyIndex      = 0;
-        pLogicalDevice->commandPool           = VK_NULL_HANDLE;
-        pLogicalDevice->supportsMutableFormat = supportsMutableFormat;
-
-        fillDispatchTableDevice(*pDevice, gdpa, &pLogicalDevice->vkd);
-
-        uint32_t count;
-
-        pLogicalDevice->vki.GetPhysicalDeviceQueueFamilyProperties(pLogicalDevice->physicalDevice, &count, nullptr);
-
-        std::vector<VkQueueFamilyProperties> queueProperties(count);
-
-        pLogicalDevice->vki.GetPhysicalDeviceQueueFamilyProperties(pLogicalDevice->physicalDevice, &count, queueProperties.data());
-        for (uint32_t i = 0; i < pCreateInfo->queueCreateInfoCount; i++)
-        {
-            auto& queueInfo = pCreateInfo->pQueueCreateInfos[i];
-            if ((queueProperties[queueInfo.queueFamilyIndex].queueFlags & VK_QUEUE_GRAPHICS_BIT))
-            {
-                pLogicalDevice->vkd.GetDeviceQueue(pLogicalDevice->device, queueInfo.queueFamilyIndex, 0, &pLogicalDevice->queue);
-
-                VkCommandPoolCreateInfo commandPoolCreateInfo;
-                commandPoolCreateInfo.sType            = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
-                commandPoolCreateInfo.pNext            = nullptr;
-                commandPoolCreateInfo.flags            = 0;
-                commandPoolCreateInfo.queueFamilyIndex = queueInfo.queueFamilyIndex;
-
-                Logger::debug("Found graphics capable queue");
-                pLogicalDevice->vkd.CreateCommandPool(pLogicalDevice->device, &commandPoolCreateInfo, nullptr, &pLogicalDevice->commandPool);
-                pLogicalDevice->queueFamilyIndex = queueInfo.queueFamilyIndex;
-
-                initializeDispatchTable(pLogicalDevice->queue, pLogicalDevice->device);
-
-                break;
-            }
-        }
-
-        if (!pLogicalDevice->queue)
-            Logger::err("Did not find a graphics queue!");
-
-        deviceMap[GetKey(*pDevice)] = pLogicalDevice;
-
-        return VK_SUCCESS;
+        guarded("vkCreateInstance", [&] {
+            auto instance        = std::make_shared<LayerInstance>();
+            instance->instance   = *pInstance;
+            instance->apiVersion = apiVersion;
+            fillDispatchTableInstance(*pInstance, gipa, &instance->vki);
+            std::unique_lock<std::shared_mutex> lock(state().mapMutex);
+            state().instances[keyOf(*pInstance)] = std::move(instance);
+        });
+        return result;
     }
 
-    void VKAPI_CALL vkBasalt_DestroyDevice(VkDevice device, const VkAllocationCallbacks* pAllocator)
+    VKAPI_ATTR void VKAPI_CALL vkBasalt_DestroyInstance(VkInstance instance, const VkAllocationCallbacks* pAllocator)
     {
-        if (!device)
+        const auto known = findInstance(instance);
+        if (!known)
             return;
-
-        scoped_lock l(globalLock);
-
-        Logger::trace("vkDestroyDevice");
-
-        LogicalDevice* pLogicalDevice = deviceMap[GetKey(device)].get();
-
-        // Destroy ImGui overlay before device (it uses device resources)
-        pLogicalDevice->imguiOverlay.reset();
-
-        // Everything the layer made from this device has to go before the device
-        // does. Destroying the depth copy afterwards crashed inside the driver,
-        // which made Roblox give up on Vulkan when it switched into a game.
-        pLogicalDevice->vkd.DeviceWaitIdle(device);
-        pLogicalDevice->depthResolver.reset();
-        for (VkImageView view : pLogicalDevice->retiredDepthViews)
-            pLogicalDevice->vkd.DestroyImageView(device, view, nullptr);
-        pLogicalDevice->retiredDepthViews.clear();
-        for (VkImageView view : pLogicalDevice->depthImageViews)
-            if (view != VK_NULL_HANDLE)
-                pLogicalDevice->vkd.DestroyImageView(device, view, nullptr);
-        pLogicalDevice->depthImageViews.clear();
-        pLogicalDevice->depthImages.clear();
-        pLogicalDevice->depthFormats.clear();
-        pLogicalDevice->depthExtents.clear();
-        pLogicalDevice->depthSamples.clear();
-
-        if (pLogicalDevice->commandPool != VK_NULL_HANDLE)
         {
-            Logger::debug("DestroyCommandPool");
-            pLogicalDevice->vkd.DestroyCommandPool(device, pLogicalDevice->commandPool, pAllocator);
+            std::unique_lock<std::shared_mutex> lock(state().mapMutex);
+            state().instances.erase(keyOf(instance));
+        }
+        known->vki.DestroyInstance(instance, pAllocator);
+    }
+
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateDevice(VkPhysicalDevice             physicalDevice,
+                                                         const VkDeviceCreateInfo*    pCreateInfo,
+                                                         const VkAllocationCallbacks* pAllocator,
+                                                         VkDevice*                    pDevice)
+    {
+        const auto instance = findInstance(physicalDevice);
+        auto*      link     = findLinkInfo<VkLayerDeviceCreateInfo>(pCreateInfo->pNext, VK_STRUCTURE_TYPE_LOADER_DEVICE_CREATE_INFO);
+        if (!instance || link == nullptr || link->u.pLayerInfo == nullptr)
+            return VK_ERROR_INITIALIZATION_FAILED;
+        VkLayerDeviceLink* const        ownLink = link->u.pLayerInfo;
+        const PFN_vkGetInstanceProcAddr gipa    = ownLink->pfnNextGetInstanceProcAddr;
+        const PFN_vkGetDeviceProcAddr   gdpa    = ownLink->pfnNextGetDeviceProcAddr;
+        auto create = reinterpret_cast<PFN_vkCreateDevice>(gipa(instance->instance, "vkCreateDevice"));
+        if (create == nullptr)
+            create = reinterpret_cast<PFN_vkCreateDevice>(gipa(VK_NULL_HANDLE, "vkCreateDevice"));
+        if (create == nullptr)
+            return VK_ERROR_INITIALIZATION_FAILED;
+
+        auto device            = std::make_shared<LogicalDevice>();
+        device->vki            = instance->vki;
+        device->instance       = instance->instance;
+        device->physicalDevice = physicalDevice;
+        device->vki.GetPhysicalDeviceProperties(physicalDevice, &device->properties);
+        device->vki.GetPhysicalDeviceMemoryProperties(physicalDevice, &device->memoryProperties);
+        device->apiVersion = std::min(instance->apiVersion, device->properties.apiVersion);
+
+        std::vector<const char*> extensions(pCreateInfo->ppEnabledExtensionNames,
+                                            pCreateInfo->ppEnabledExtensionNames + pCreateInfo->enabledExtensionCount);
+        const auto isEnabled = [&extensions](const char* name) {
+            return std::any_of(extensions.begin(), extensions.end(), [name](const char* known) { return std::strcmp(known, name) == 0; });
+        };
+        const bool               presents = isEnabled(VK_KHR_SWAPCHAIN_EXTENSION_NAME);
+        VkDeviceCreateInfo       info     = *pCreateInfo;
+        VkPhysicalDeviceFeatures features = {};
+        CopiedChain              chain;
+
+        const auto* applicationFeatures =
+            reinterpret_cast<const VkPhysicalDeviceFeatures2*>(findStructure(pCreateInfo->pNext, VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2));
+        if (applicationFeatures != nullptr)
+            features = applicationFeatures->features;
+        else if (pCreateInfo->pEnabledFeatures != nullptr)
+            features = *pCreateInfo->pEnabledFeatures;
+        const VkPhysicalDeviceFeatures originalFeatures = features;
+
+        link->u.pLayerInfo = ownLink->pNext;
+        if (presents)
+        {
+            const auto available = deviceExtensions(device->vki, physicalDevice);
+            const auto want      = [&](const char* name) {
+                if (isEnabled(name))
+                    return true;
+                if (std::find(available.begin(), available.end(), name) == available.end())
+                    return false;
+                extensions.push_back(name);
+                return true;
+            };
+            device->supportsImageFormatList = device->apiVersion >= VK_API_VERSION_1_2 || want(VK_KHR_IMAGE_FORMAT_LIST_EXTENSION_NAME);
+            device->supportsImageViewUsage  = device->apiVersion >= VK_API_VERSION_1_1 || want(VK_KHR_MAINTENANCE2_EXTENSION_NAME);
+            device->supportsMutableFormat =
+                device->supportsImageFormatList && device->supportsImageViewUsage && want(VK_KHR_SWAPCHAIN_MUTABLE_FORMAT_EXTENSION_NAME);
+
+            VkPhysicalDeviceFeatures supported = {};
+            device->vki.GetPhysicalDeviceFeatures(physicalDevice, &supported);
+            if (applicationFeatures == nullptr)
+            {
+                addUsefulFeatures(features, supported);
+                info.pEnabledFeatures = &features;
+            }
+            else if (VkPhysicalDeviceFeatures2* copy = chain.copyUntilFeatures(pCreateInfo->pNext))
+            {
+                addUsefulFeatures(features, supported);
+                copy->features = features;
+                info.pNext     = chain.first();
+            }
+        }
+        info.enabledExtensionCount   = static_cast<uint32_t>(extensions.size());
+        info.ppEnabledExtensionNames = extensions.data();
+
+        VkResult result = create(physicalDevice, &info, pAllocator, pDevice);
+        if (result < VK_SUCCESS && presents)
+        {
+            Logger::warn("the device refused the extra features, creating it as the game asked");
+            link->u.pLayerInfo              = ownLink->pNext;
+            features                        = originalFeatures;
+            device->supportsMutableFormat   = false;
+            device->supportsImageFormatList = device->apiVersion >= VK_API_VERSION_1_2;
+            device->supportsImageViewUsage  = device->apiVersion >= VK_API_VERSION_1_1;
+            result                          = create(physicalDevice, pCreateInfo, pAllocator, pDevice);
+        }
+        if (result < VK_SUCCESS)
+            return result;
+
+        device->device   = *pDevice;
+        device->features = features;
+        fillDispatchTableDevice(*pDevice, gdpa, &device->vkd);
+        guarded("vkCreateDevice", [&] {
+            findQueues(*device, *pCreateInfo);
+            if (!presents)
+                return;
+            ControlLock control(state().controlMutex);
+            if (EffectSession::instance().capturesDepth())
+                device->depthTracker = std::make_unique<DepthTracker>(device.get());
+            device->createPipelineCache();
+            device->effectLibrary = std::make_unique<EffectLibrary>(device.get());
+            static const bool stopsAtExit = std::atexit(stopBuildersAtExit) == 0;
+            (void) stopsAtExit;
+        });
+        std::unique_lock<std::shared_mutex> lock(state().mapMutex);
+        state().devices[keyOf(*pDevice)] = std::move(device);
+        return result;
+    }
+
+    VKAPI_ATTR void VKAPI_CALL vkBasalt_DestroyDevice(VkDevice device, const VkAllocationCallbacks* pAllocator)
+    {
+        if (device == VK_NULL_HANDLE)
+            return;
+        std::shared_ptr<LogicalDevice> known;
+        {
+            std::unique_lock<std::shared_mutex> lock(state().mapMutex);
+            const auto                          found = state().devices.find(keyOf(device));
+            if (found == state().devices.end())
+                return;
+            known = std::move(found->second);
+            state().devices.erase(found);
+        }
+        const PFN_vkDestroyDevice destroy = known->vkd.DestroyDevice;
+        guarded("vkDestroyDevice", [&] {
+            ControlLock control(state().controlMutex);
+            known.reset();
+        });
+        destroy(device, pAllocator);
+    }
+
+    namespace
+    {
+        VkResult createSurface(VkInstance instance, const char* name, const void* info, const VkAllocationCallbacks* allocator, VkSurfaceKHR* surface, uint64_t window)
+        {
+            using CreateSurface = VkResult(VKAPI_PTR*)(VkInstance, const void*, const VkAllocationCallbacks*, VkSurfaceKHR*);
+            const auto known    = findInstance(instance);
+            const auto create   = known ? reinterpret_cast<CreateSurface>(known->vki.GetInstanceProcAddr(instance, name)) : nullptr;
+            if (create == nullptr)
+                return VK_ERROR_EXTENSION_NOT_PRESENT;
+            const VkResult result = create(instance, info, allocator, surface);
+            if (result == VK_SUCCESS)
+            {
+                ControlLock control(state().controlMutex);
+                EffectSession::instance().gameInput().setWindow(window);
+            }
+            return result;
         }
 
-        pLogicalDevice->vkd.DestroyDevice(device, pAllocator);
+        struct XlibSurfaceInfo
+        {
+            VkStructureType sType;
+            const void*     pNext;
+            VkFlags         flags;
+            void*           display;
+            unsigned long   window;
+        };
 
-        deviceMap.erase(GetKey(device));
+        struct XcbSurfaceInfo
+        {
+            VkStructureType sType;
+            const void*     pNext;
+            VkFlags         flags;
+            void*           connection;
+            uint32_t        window;
+        };
+    } // namespace
+
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateXlibSurfaceKHR(VkInstance                   instance,
+                                                                 const XlibSurfaceInfo*       pCreateInfo,
+                                                                 const VkAllocationCallbacks* pAllocator,
+                                                                 VkSurfaceKHR*                pSurface)
+    {
+        return createSurface(instance, "vkCreateXlibSurfaceKHR", pCreateInfo, pAllocator, pSurface, pCreateInfo->window);
+    }
+
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateXcbSurfaceKHR(VkInstance                   instance,
+                                                                const XcbSurfaceInfo*        pCreateInfo,
+                                                                const VkAllocationCallbacks* pAllocator,
+                                                                VkSurfaceKHR*                pSurface)
+    {
+        return createSurface(instance, "vkCreateXcbSurfaceKHR", pCreateInfo, pAllocator, pSurface, pCreateInfo->window);
     }
 
     VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateSwapchainKHR(VkDevice                        device,
@@ -983,447 +509,164 @@ namespace vkBasalt
                                                                const VkAllocationCallbacks*    pAllocator,
                                                                VkSwapchainKHR*                 pSwapchain)
     {
-        scoped_lock l(globalLock);
+        LogicalDevice* known = findDevice(device);
+        if (known == nullptr || known->vkd.CreateSwapchainKHR == nullptr)
+            return VK_ERROR_INITIALIZATION_FAILED;
+        const bool isProtected = (pCreateInfo->flags & VK_SWAPCHAIN_CREATE_PROTECTED_BIT_KHR) != 0;
+        if (!known->effectLibrary || known->lost || isProtected || pCreateInfo->imageArrayLayers != 1)
+            return known->vkd.CreateSwapchainKHR(device, pCreateInfo, pAllocator, pSwapchain);
 
-        Logger::trace("vkCreateSwapchainKHR");
+        WindowPictures window;
+        window.format             = pCreateInfo->imageFormat;
+        window.picture.width      = pCreateInfo->imageExtent.width;
+        window.picture.height     = pCreateInfo->imageExtent.height;
+        window.picture.format     = convertToUNORM(pCreateInfo->imageFormat);
+        window.picture.srgbFormat = convertToSRGB(pCreateInfo->imageFormat);
+        window.picture.colorSpace = shaderColorSpace(pCreateInfo->imageColorSpace);
 
-        LogicalDevice* pLogicalDevice = deviceMap[GetKey(device)].get();
+        VkSwapchainCreateInfoKHR info         = *pCreateInfo;
+        VkSurfaceCapabilitiesKHR capabilities = {};
+        if (known->vki.GetPhysicalDeviceSurfaceCapabilitiesKHR != nullptr
+            && known->vki.GetPhysicalDeviceSurfaceCapabilitiesKHR(known->physicalDevice, info.surface, &capabilities) == VK_SUCCESS)
+            info.imageUsage |= capabilities.supportedUsageFlags
+                               & (VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT
+                                  | VK_IMAGE_USAGE_TRANSFER_DST_BIT);
 
-        VkSwapchainCreateInfoKHR modifiedCreateInfo = *pCreateInfo;
-
-        VkFormat format = modifiedCreateInfo.imageFormat;
-
-        VkFormat srgbFormat  = isSRGB(format) ? format : convertToSRGB(format);
-        VkFormat unormFormat = isSRGB(format) ? convertToUNORM(format) : format;
-        Logger::debug(std::to_string(srgbFormat) + " " + std::to_string(unormFormat));
-
-        VkFormat formats[] = {unormFormat, srgbFormat};
-
-        VkImageFormatListCreateInfoKHR imageFormatListCreateInfo;
-        if (pLogicalDevice->supportsMutableFormat)
+        const VkFormat              formats[]  = {window.picture.format, window.picture.srgbFormat};
+        VkImageFormatListCreateInfo formatList = {};
+        formatList.sType                       = VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO;
+        formatList.viewFormatCount             = 2;
+        formatList.pViewFormats                = formats;
+        const bool ownsFormats                 = (info.flags & VK_SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR) != 0
+                                 || findStructure(info.pNext, VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO) != nullptr;
+        if (known->supportsMutableFormat && !ownsFormats && formats[0] != formats[1])
         {
-            modifiedCreateInfo.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
-                                            | VK_IMAGE_USAGE_SAMPLED_BIT; // we want to use the swapchain images as output of the graphics pipeline
-            modifiedCreateInfo.flags |= VK_SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR;
-            // TODO what if the application already uses multiple formats for the swapchain?
-
-            imageFormatListCreateInfo.sType           = VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO_KHR;
-            imageFormatListCreateInfo.pNext           = modifiedCreateInfo.pNext;
-            imageFormatListCreateInfo.viewFormatCount = (srgbFormat == unormFormat) ? 1 : 2;
-            imageFormatListCreateInfo.pViewFormats    = formats;
-
-            modifiedCreateInfo.pNext = &imageFormatListCreateInfo;
+            formatList.pNext = info.pNext;
+            info.pNext       = &formatList;
+            info.flags |= VK_SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR;
+            window.mutableFormat = true;
         }
 
-        modifiedCreateInfo.imageUsage |= VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
+        VkResult result = known->vkd.CreateSwapchainKHR(device, &info, pAllocator, pSwapchain);
+        window.usage    = info.imageUsage;
+        if (result < VK_SUCCESS && result != VK_ERROR_DEVICE_LOST && result != VK_ERROR_SURFACE_LOST_KHR)
+        {
+            window.usage         = pCreateInfo->imageUsage;
+            window.mutableFormat = false;
+            result               = known->vkd.CreateSwapchainKHR(device, pCreateInfo, pAllocator, pSwapchain);
+        }
+        if (result < VK_SUCCESS)
+            return result;
 
-        Logger::debug("format " + std::to_string(modifiedCreateInfo.imageFormat));
-        std::shared_ptr<LogicalSwapchain> pLogicalSwapchain(new LogicalSwapchain());
-        pLogicalSwapchain->pLogicalDevice      = pLogicalDevice;
-        pLogicalSwapchain->swapchainCreateInfo = *pCreateInfo;
-        pLogicalSwapchain->imageExtent         = modifiedCreateInfo.imageExtent;
-        pLogicalSwapchain->format              = modifiedCreateInfo.imageFormat;
-        pLogicalSwapchain->imageCount          = 0;
-
-        VkResult result = pLogicalDevice->vkd.CreateSwapchainKHR(device, &modifiedCreateInfo, pAllocator, pSwapchain);
-
-        swapchainMap[*pSwapchain] = pLogicalSwapchain;
-
+        guarded("vkCreateSwapchainKHR", [&] {
+            window.images = swapchainImages(*known, *pSwapchain);
+            ControlLock              control(state().controlMutex);
+            const auto               old      = known->renderers.find(pCreateInfo->oldSwapchain);
+            const SwapchainRenderer* previous = old != known->renderers.end() ? old->second.get() : nullptr;
+            known->renderers[*pSwapchain]     = std::make_unique<SwapchainRenderer>(known, window, previous);
+            Logger::info("effects are ready for a " + std::to_string(window.picture.width) + "x" + std::to_string(window.picture.height)
+                         + " window with " + std::to_string(window.images.size()) + " images");
+        });
         return result;
-    }
-
-    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_GetSwapchainImagesKHR(VkDevice       device,
-                                                                  VkSwapchainKHR swapchain,
-                                                                  uint32_t*      pCount,
-                                                                  VkImage*       pSwapchainImages)
-    {
-        scoped_lock l(globalLock);
-        Logger::trace("vkGetSwapchainImagesKHR " + std::to_string(*pCount));
-
-        LogicalDevice* pLogicalDevice = deviceMap[GetKey(device)].get();
-
-        if (pSwapchainImages == nullptr)
-        {
-            return pLogicalDevice->vkd.GetSwapchainImagesKHR(device, swapchain, pCount, pSwapchainImages);
-        }
-
-        LogicalSwapchain* pLogicalSwapchain = swapchainMap[swapchain].get();
-
-        // If the images got already requested once, return them again instead of creating new images
-        if (pLogicalSwapchain->fakeImages.size())
-        {
-            *pCount = std::min<uint32_t>(*pCount, pLogicalSwapchain->imageCount);
-            std::memcpy(pSwapchainImages, pLogicalSwapchain->fakeImages.data(), sizeof(VkImage) * (*pCount));
-            return *pCount < pLogicalSwapchain->imageCount ? VK_INCOMPLETE : VK_SUCCESS;
-        }
-
-        pLogicalDevice->vkd.GetSwapchainImagesKHR(device, swapchain, &pLogicalSwapchain->imageCount, nullptr);
-        pLogicalSwapchain->images.resize(pLogicalSwapchain->imageCount);
-        pLogicalDevice->vkd.GetSwapchainImagesKHR(device, swapchain, &pLogicalSwapchain->imageCount, pLogicalSwapchain->images.data());
-
-        // Create image views for overlay rendering
-        pLogicalSwapchain->imageViews.resize(pLogicalSwapchain->imageCount);
-        for (uint32_t i = 0; i < pLogicalSwapchain->imageCount; i++)
-        {
-            VkImageViewCreateInfo viewInfo = {};
-            viewInfo.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
-            viewInfo.image = pLogicalSwapchain->images[i];
-            viewInfo.viewType = VK_IMAGE_VIEW_TYPE_2D;
-            viewInfo.format = pLogicalSwapchain->format;
-            viewInfo.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-            viewInfo.subresourceRange.baseMipLevel = 0;
-            viewInfo.subresourceRange.levelCount = 1;
-            viewInfo.subresourceRange.baseArrayLayer = 0;
-            viewInfo.subresourceRange.layerCount = 1;
-            pLogicalDevice->vkd.CreateImageView(pLogicalDevice->device, &viewInfo, nullptr, &pLogicalSwapchain->imageViews[i]);
-        }
-
-        // Initialize registry from config on first run (before calculating effect slots)
-        bool isFirstRun = !effectRegistry.isInitializedFromConfig();
-        if (isFirstRun)
-            effectRegistry.initializeSelectedEffectsFromConfig();
-
-        const auto& selectedEffects = effectRegistry.getSelectedEffects();
-
-        // Allow dynamic effect loading by allocating for more effects than configured
-        // maxEffects defaults to 10, allowing users to enable additional effects at runtime
-        int32_t maxEffects = settingsManager.getMaxEffects();
-        size_t effectSlots = std::max(selectedEffects.size(), (size_t)maxEffects);
-        pLogicalSwapchain->maxEffectSlots = effectSlots;
-
-        // create 1 more set of images when we can't use the swapchain it self
-        uint32_t fakeImageCount = pLogicalSwapchain->imageCount * (effectSlots + !pLogicalDevice->supportsMutableFormat);
-
-        pLogicalSwapchain->fakeImages =
-            createFakeSwapchainImages(pLogicalDevice, pLogicalSwapchain->swapchainCreateInfo, fakeImageCount, pLogicalSwapchain->fakeImageMemory);
-        Logger::debug("created fake swapchain images");
-
-        if (!isFirstRun && !selectedEffects.empty())
-        {
-            // Resize with effects - use pass-through and debounce for smooth resize
-            Logger::debug("using pass-through during resize, will restore effects after debounce");
-            std::vector<VkImage> firstImages(pLogicalSwapchain->fakeImages.begin(),
-                                             pLogicalSwapchain->fakeImages.begin() + pLogicalSwapchain->imageCount);
-            pLogicalSwapchain->effects.push_back(std::shared_ptr<Effect>(new TransferEffect(
-                pLogicalDevice, pLogicalSwapchain->format, pLogicalSwapchain->imageExtent,
-                firstImages, pLogicalSwapchain->images, pConfig.get())));
-
-            resizeDebounce.pending = true;
-            resizeDebounce.lastResizeTime = std::chrono::steady_clock::now();
-        }
-        else
-        {
-            // First run OR empty effects - create effects from registry
-            createEffectsForSwapchain(pLogicalSwapchain, pLogicalDevice, pConfig.get(), selectedEffects, true);
-        }
-
-        DepthState depth = getDepthState(pLogicalDevice);
-        pLogicalDevice->activeDepthImage = depth.image;
-
-        Logger::debug("selected effect count: " + std::to_string(selectedEffects.size()));
-        Logger::debug("effect count: " + std::to_string(pLogicalSwapchain->effects.size()));
-
-        pLogicalSwapchain->commandBuffersEffect = allocateCommandBuffer(pLogicalDevice, pLogicalSwapchain->imageCount);
-        Logger::debug("allocated ComandBuffers " + std::to_string(pLogicalSwapchain->commandBuffersEffect.size()) + " for swapchain "
-                      + convertToString(swapchain));
-
-        writeCommandBuffers(pLogicalDevice, pLogicalSwapchain->effects, depth.image, depth.imageView, depth.format,
-                            pLogicalSwapchain->commandBuffersEffect, depthResolverFor(pLogicalDevice, depth), depth.layout);
-        Logger::debug("wrote CommandBuffers");
-
-        pLogicalSwapchain->semaphores = createSemaphores(pLogicalDevice, pLogicalSwapchain->imageCount);
-        pLogicalSwapchain->overlaySemaphores = createSemaphores(pLogicalDevice, pLogicalSwapchain->imageCount);
-        Logger::debug("created semaphores");
-        for (unsigned int i = 0; i < pLogicalSwapchain->imageCount; i++)
-        {
-            Logger::debug(std::to_string(i) + " written commandbuffer " + convertToString(pLogicalSwapchain->commandBuffersEffect[i]));
-        }
-        Logger::trace("vkGetSwapchainImagesKHR");
-
-        pLogicalSwapchain->defaultTransfer = std::shared_ptr<Effect>(new TransferEffect(
-            pLogicalDevice,
-            pLogicalSwapchain->format,
-            pLogicalSwapchain->imageExtent,
-            std::vector<VkImage>(pLogicalSwapchain->fakeImages.begin(), pLogicalSwapchain->fakeImages.begin() + pLogicalSwapchain->imageCount),
-            pLogicalSwapchain->images,
-            pConfig.get()));
-
-        pLogicalSwapchain->commandBuffersNoEffect = allocateCommandBuffer(pLogicalDevice, pLogicalSwapchain->imageCount);
-
-        writeCommandBuffers(pLogicalDevice,
-                            {pLogicalSwapchain->defaultTransfer},
-                            VK_NULL_HANDLE,
-                            VK_NULL_HANDLE,
-                            VK_FORMAT_UNDEFINED,
-                            pLogicalSwapchain->commandBuffersNoEffect);
-
-        for (unsigned int i = 0; i < pLogicalSwapchain->imageCount; i++)
-        {
-            Logger::debug(std::to_string(i) + " written commandbuffer " + convertToString(pLogicalSwapchain->commandBuffersNoEffect[i]));
-        }
-
-        // Create ImGui overlay at device level (if not already created)
-        // This survives swapchain recreation during resize
-        if (!pLogicalDevice->imguiOverlay)
-        {
-            if (!pLogicalDevice->overlayPersistentState)
-                pLogicalDevice->overlayPersistentState = std::make_unique<OverlayPersistentState>();
-            pLogicalDevice->imguiOverlay = std::make_unique<ImGuiOverlay>(
-                pLogicalDevice, pLogicalSwapchain->format, pLogicalSwapchain->imageCount,
-                pLogicalDevice->overlayPersistentState.get());
-            // Set the effect registry pointer (single source of truth for enabled states)
-            pLogicalDevice->imguiOverlay->setEffectRegistry(&effectRegistry);
-
-            // Initialize input blocking (grabs all input when overlay is visible)
-            static bool inputBlockerInited = false;
-            if (!inputBlockerInited)
-            {
-                initInputBlocker(settingsManager.getOverlayBlockInput());
-                inputBlockerInited = true;
-            }
-        }
-
-        *pCount = std::min<uint32_t>(*pCount, pLogicalSwapchain->imageCount);
-        std::memcpy(pSwapchainImages, pLogicalSwapchain->fakeImages.data(), sizeof(VkImage) * (*pCount));
-        return *pCount < pLogicalSwapchain->imageCount ? VK_INCOMPLETE : VK_SUCCESS;
-    }
-
-    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_QueuePresentKHR(VkQueue queue, const VkPresentInfoKHR* pPresentInfo)
-    {
-        scoped_lock l(globalLock);
-
-        // Keybindings - read from settingsManager (can be updated when settings are saved)
-        static uint32_t keySymbol = convertToKeySym(settingsManager.getToggleKey());
-        static uint32_t reloadKeySymbol = convertToKeySym(settingsManager.getReloadKey());
-        static uint32_t overlayKeySymbol = convertToKeySym(settingsManager.getOverlayKey());
-        static bool initLogged = false;
-
-        static bool pressed       = false;
-        static bool presentEffect = settingsManager.getEnableOnLaunch();
-        static bool reloadPressed = false;
-        static bool overlayPressed = false;
-
-        // Check if settings were saved (re-read from settingsManager which is already updated by UI)
-        LogicalDevice* pDeviceForSettings = deviceMap[GetKey(queue)].get();
-        if (pDeviceForSettings && pDeviceForSettings->imguiOverlay && pDeviceForSettings->imguiOverlay->hasSettingsSaved())
-        {
-            // settingsManager is already updated by the UI, just re-read the values
-            keySymbol = convertToKeySym(settingsManager.getToggleKey());
-            reloadKeySymbol = convertToKeySym(settingsManager.getReloadKey());
-            overlayKeySymbol = convertToKeySym(settingsManager.getOverlayKey());
-            initInputBlocker(settingsManager.getOverlayBlockInput());
-            pDeviceForSettings->imguiOverlay->clearSettingsSaved();
-            Logger::info("Settings reloaded from SettingsManager");
-        }
-
-        // Check if shader paths were changed (refresh available effects list)
-        if (pDeviceForSettings && pDeviceForSettings->imguiOverlay && pDeviceForSettings->imguiOverlay->hasShaderPathsChanged())
-        {
-            cachedEffects.initialized = false;  // Force re-scan of available effects
-            pDeviceForSettings->imguiOverlay->clearShaderPathsChanged();
-            Logger::info("Shader paths changed, effect list refreshed");
-        }
-
-        if (!initLogged)
-        {
-            Logger::info("hot-reload initialized, config: " + pConfig->getConfigFilePath());
-            initLogged = true;
-        }
-
-        // Toggle effect on/off (keyboard)
-        if (handleKeyPress(keySymbol, pressed))
-            presentEffect = !presentEffect;
-
-        // Hot-reload: check for key press or config file change
-        bool shouldReload = false;
-        if (handleKeyPress(reloadKeySymbol, reloadPressed))
-        {
-            Logger::debug("reload key pressed");
-            shouldReload = true;
-        }
-        if (pConfig->hasConfigChanged())
-        {
-            Logger::debug("config file changed detected");
-            shouldReload = true;
-        }
-
-        // Toggle overlay on/off
-        if (handleKeyPress(overlayKeySymbol, overlayPressed))
-        {
-            LogicalDevice* pDevice = deviceMap[GetKey(queue)].get();
-            if (pDevice->imguiOverlay)
-                pDevice->imguiOverlay->toggle();
-        }
-
-        // Check for Apply button press in overlay (overlay is at device level)
-        LogicalDevice* pLogicalDevice = deviceMap[GetKey(queue)].get();
-
-        // Toggle effects on/off via overlay checkbox
-        if (pLogicalDevice->imguiOverlay && pLogicalDevice->imguiOverlay->hasToggleEffectsRequest())
-        {
-            presentEffect = !presentEffect;
-            pLogicalDevice->imguiOverlay->clearToggleEffectsRequest();
-        }
-
-        if (pLogicalDevice->imguiOverlay && pLogicalDevice->imguiOverlay->hasModifiedParams())
-        {
-            // If we're loading a new config, don't apply old params - just trigger reload
-            if (!pLogicalDevice->imguiOverlay->hasPendingConfig())
-                applyOverlayParams(pLogicalDevice);
-
-            pLogicalDevice->imguiOverlay->clearApplyRequest();
-            shouldReload = true;
-        }
-
-        if (shouldReload)
-        {
-            Logger::info("hot-reloading config and effects...");
-
-            // Check if overlay wants to load a different config
-            if (pLogicalDevice->imguiOverlay && pLogicalDevice->imguiOverlay->hasPendingConfig())
-            {
-                std::string newConfigPath = pLogicalDevice->imguiOverlay->getPendingConfigPath();
-                switchConfig(newConfigPath);
-                // Update overlay with effects from the new config
-                std::vector<std::string> newEffects = pConfig->getOption<std::vector<std::string>>("effects", {});
-                std::vector<std::string> disabledEffects = pConfig->getOption<std::vector<std::string>>("disabledEffects", {});
-                pLogicalDevice->imguiOverlay->setSelectedEffects(newEffects, disabledEffects);
-                pLogicalDevice->imguiOverlay->clearPendingConfig();
-                pLogicalDevice->imguiOverlay->markDirty();  // Defer reload via debounce
-            }
-            else
-            {
-                pConfig->reload();
-                cachedEffects.initialized = false;
-                cachedParams.dirty = true;
-
-                std::vector<std::string> activeEffects = pLogicalDevice->imguiOverlay
-                    ? pLogicalDevice->imguiOverlay->getActiveEffects()
-                    : pConfig->getOption<std::vector<std::string>>("effects", {});
-
-                reloadAllSwapchains(pLogicalDevice, activeEffects);
-            }
-        }
-
-        // Check for debounced resize reload (separate from config reload)
-        auto resizeElapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
-            std::chrono::steady_clock::now() - resizeDebounce.lastResizeTime).count();
-
-        if (resizeDebounce.pending && resizeElapsed >= RESIZE_DEBOUNCE_MS)
-        {
-            Logger::info("debounced resize reload after " + std::to_string(resizeElapsed) + "ms");
-            resizeDebounce.pending = false;
-
-            // Get selected effects from registry (single source of truth)
-            const auto& selectedEffects = effectRegistry.getSelectedEffects();
-            for (auto& [_, pSwapchain] : swapchainMap)
-            {
-                if (pSwapchain->fakeImages.empty())
-                    continue;
-                reloadEffectsForSwapchain(pSwapchain.get(), pConfig.get(), selectedEffects);
-            }
-        }
-
-        if (pLogicalDevice->depthDirty)
-        {
-            pLogicalDevice->depthDirty = false;
-            refreshDepthForAllSwapchains(pLogicalDevice);
-            if (!pLogicalDevice->retiredDepthViews.empty())
-            {
-                pLogicalDevice->vkd.QueueWaitIdle(pLogicalDevice->queue);
-                for (VkImageView view : pLogicalDevice->retiredDepthViews)
-                    pLogicalDevice->vkd.DestroyImageView(pLogicalDevice->device, view, nullptr);
-                pLogicalDevice->retiredDepthViews.clear();
-            }
-        }
-
-        std::vector<VkSemaphore> presentSemaphores;
-        presentSemaphores.reserve(pPresentInfo->swapchainCount);
-
-        std::vector<VkPipelineStageFlags> waitStages(pPresentInfo->waitSemaphoreCount, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
-
-        for (unsigned int i = 0; i < pPresentInfo->swapchainCount; i++)
-        {
-            uint32_t          index             = pPresentInfo->pImageIndices[i];
-            VkSwapchainKHR    swapchain         = pPresentInfo->pSwapchains[i];
-            LogicalSwapchain* pLogicalSwapchain = swapchainMap[swapchain].get();
-
-            // Update all effects for this frame
-            for (auto& effect : pLogicalSwapchain->effects)
-                effect->updateEffect();
-
-            // Submit effect command buffer
-            VkSubmitInfo submitInfo = {};
-            submitInfo.sType              = VK_STRUCTURE_TYPE_SUBMIT_INFO;
-            submitInfo.waitSemaphoreCount = i == 0 ? pPresentInfo->waitSemaphoreCount : 0;
-            submitInfo.pWaitSemaphores    = i == 0 ? pPresentInfo->pWaitSemaphores : nullptr;
-            submitInfo.pWaitDstStageMask  = i == 0 ? waitStages.data() : nullptr;
-            submitInfo.commandBufferCount = 1;
-            submitInfo.pCommandBuffers    = presentEffect
-                ? &pLogicalSwapchain->commandBuffersEffect[index]
-                : &pLogicalSwapchain->commandBuffersNoEffect[index];
-            submitInfo.signalSemaphoreCount = 1;
-            submitInfo.pSignalSemaphores    = &pLogicalSwapchain->semaphores[index];
-
-            VkResult vr = pLogicalDevice->vkd.QueueSubmit(pLogicalDevice->queue, 1, &submitInfo, VK_NULL_HANDLE);
-            if (vr != VK_SUCCESS)
-            {
-                Logger::err("effect submit failed: " + std::to_string(vr));
-                return vr;
-            }
-
-            if (dumpRequested())
-            {
-                DepthState depth = getDepthState(pLogicalDevice);
-                VkExtent2D depthExtent = {0, 0};
-                for (size_t d = 0; d < pLogicalDevice->depthImages.size(); d++)
-                    if (pLogicalDevice->depthImages[d] == depth.image)
-                        depthExtent = pLogicalDevice->depthExtents[d];
-                bool copied = pLogicalDevice->depthResolver != nullptr;
-                dumpFrame(pLogicalDevice, pLogicalSwapchain->images[index], pLogicalSwapchain->format, pLogicalSwapchain->imageExtent,
-                          copied ? pLogicalDevice->depthResolver->resolvedImage() : VK_NULL_HANDLE,
-                          copied ? VK_FORMAT_R32_SFLOAT : depth.format, depthExtent,
-                          index < pLogicalSwapchain->fakeImages.size() ? pLogicalSwapchain->fakeImages[index] : VK_NULL_HANDLE);
-            }
-
-            // Update and render overlay
-            updateOverlayState(pLogicalDevice, presentEffect);
-
-            VkSemaphore finalSemaphore;
-            vr = submitOverlayFrame(pLogicalDevice, pLogicalSwapchain, index, finalSemaphore);
-            if (vr != VK_SUCCESS)
-            {
-                Logger::err("overlay submit failed: " + std::to_string(vr));
-                return vr;
-            }
-
-            presentSemaphores.push_back(finalSemaphore);
-        }
-
-        VkPresentInfoKHR presentInfo   = *pPresentInfo;
-        presentInfo.waitSemaphoreCount = presentSemaphores.size();
-        presentInfo.pWaitSemaphores    = presentSemaphores.data();
-
-        VkResult presentResult = pLogicalDevice->vkd.QueuePresentKHR(queue, &presentInfo);
-        if (presentResult != VK_SUCCESS && presentResult != VK_SUBOPTIMAL_KHR)
-            Logger::err("present failed: " + std::to_string(presentResult));
-        return presentResult;
     }
 
     VKAPI_ATTR void VKAPI_CALL vkBasalt_DestroySwapchainKHR(VkDevice device, VkSwapchainKHR swapchain, const VkAllocationCallbacks* pAllocator)
     {
-        if (!swapchain)
+        LogicalDevice* known = findDevice(device);
+        if (known == nullptr)
             return;
+        guarded("vkDestroySwapchainKHR", [&] {
+            ControlLock control(state().controlMutex);
+            known->renderers.erase(swapchain);
+        });
+        known->vkd.DestroySwapchainKHR(device, swapchain, pAllocator);
+    }
 
-        scoped_lock l(globalLock);
-        // we need to delete the infos of the oldswapchain
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_QueuePresentKHR(VkQueue queue, const VkPresentInfoKHR* pPresentInfo)
+    {
+        LogicalDevice* known = findDevice(queue);
+        if (known == nullptr)
+            return VK_ERROR_DEVICE_LOST;
 
-        Logger::trace("vkDestroySwapchainKHR " + convertToString(swapchain));
-        swapchainMap[swapchain]->destroy();
-        swapchainMap.erase(swapchain);
-        LogicalDevice* pLogicalDevice = deviceMap[GetKey(device)].get();
+        VkPresentInfoKHR         info = *pPresentInfo;
+        std::vector<VkSemaphore> finished;
+        if (!known->lost)
+        {
+            guarded("vkQueuePresentKHR", [&] {
+                ControlLock  control(state().controlMutex);
+                DeviceQueue* renderQueue = known->renderQueueFor(queue);
+                if (renderQueue == nullptr)
+                    return;
+                std::vector<VkSemaphore> waits(pPresentInfo->pWaitSemaphores, pPresentInfo->pWaitSemaphores + pPresentInfo->waitSemaphoreCount);
+                finished.reserve(pPresentInfo->swapchainCount);
+                for (uint32_t i = 0; i < pPresentInfo->swapchainCount; i++)
+                {
+                    const auto renderer = known->renderers.find(pPresentInfo->pSwapchains[i]);
+                    if (renderer == known->renderers.end() || !renderer->second)
+                        continue;
+                    const VkSemaphore semaphore = renderer->second->render(*renderQueue, pPresentInfo->pImageIndices[i], waits);
+                    if (semaphore == VK_NULL_HANDLE)
+                        continue;
+                    finished.push_back(semaphore);
+                    waits.clear();
+                }
+            });
+        }
+        if (!finished.empty())
+        {
+            info.waitSemaphoreCount = static_cast<uint32_t>(finished.size());
+            info.pWaitSemaphores    = finished.data();
+        }
 
-        pLogicalDevice->vkd.DestroySwapchainKHR(device, swapchain, pAllocator);
+        std::unique_lock<std::recursive_mutex> queueLock;
+        DeviceQueue*                           presentQueue = known->guardsQueues ? known->findQueue(queue) : nullptr;
+        if (presentQueue != nullptr)
+            queueLock = std::unique_lock<std::recursive_mutex>(presentQueue->submissionMutex);
+        const VkResult result = known->vkd.QueuePresentKHR(queue, &info);
+        if (result == VK_ERROR_DEVICE_LOST)
+            known->lost = true;
+        return result;
+    }
+
+    namespace
+    {
+        template<typename Call>
+        VkResult onGuardedQueue(VkQueue queue, Call call)
+        {
+            LogicalDevice* known = findDevice(queue);
+            if (known == nullptr)
+                return VK_ERROR_DEVICE_LOST;
+            DeviceQueue* guard = known->guardsQueues ? known->findQueue(queue) : nullptr;
+            if (guard == nullptr)
+                return call(known->vkd);
+            std::lock_guard<std::recursive_mutex> lock(guard->submissionMutex);
+            return call(known->vkd);
+        }
+    } // namespace
+
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_QueueSubmit(VkQueue queue, uint32_t submitCount, const VkSubmitInfo* pSubmits, VkFence fence)
+    {
+        return onGuardedQueue(queue, [&](const DeviceDispatch& vkd) { return vkd.QueueSubmit(queue, submitCount, pSubmits, fence); });
+    }
+
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_QueueSubmit2(VkQueue queue, uint32_t submitCount, const VkSubmitInfo2* pSubmits, VkFence fence)
+    {
+        return onGuardedQueue(queue, [&](const DeviceDispatch& vkd) { return vkd.QueueSubmit2(queue, submitCount, pSubmits, fence); });
+    }
+
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_QueueSubmit2KHR(VkQueue queue, uint32_t submitCount, const VkSubmitInfo2* pSubmits, VkFence fence)
+    {
+        return onGuardedQueue(queue, [&](const DeviceDispatch& vkd) { return vkd.QueueSubmit2KHR(queue, submitCount, pSubmits, fence); });
+    }
+
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_QueueWaitIdle(VkQueue queue)
+    {
+        return onGuardedQueue(queue, [&](const DeviceDispatch& vkd) { return vkd.QueueWaitIdle(queue); });
+    }
+
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_QueueBindSparse(VkQueue queue, uint32_t bindInfoCount, const VkBindSparseInfo* pBindInfo, VkFence fence)
+    {
+        return onGuardedQueue(queue, [&](const DeviceDispatch& vkd) { return vkd.QueueBindSparse(queue, bindInfoCount, pBindInfo, fence); });
     }
 
     VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateImage(VkDevice                     device,
@@ -1431,365 +674,400 @@ namespace vkBasalt
                                                         const VkAllocationCallbacks* pAllocator,
                                                         VkImage*                     pImage)
     {
-        scoped_lock l(globalLock);
-
-        LogicalDevice* pLogicalDevice = deviceMap[GetKey(device)].get();
-        if (isDepthFormat(pCreateInfo->format))
-            Logger::debug("depth format image " + std::to_string(pCreateInfo->format) + " " + std::to_string(pCreateInfo->extent.width) + "x"
-                          + std::to_string(pCreateInfo->extent.height) + " samples " + std::to_string(pCreateInfo->samples) + " usage "
-                          + std::to_string(pCreateInfo->usage) + " flags " + std::to_string(pCreateInfo->flags));
-        if (isDepthFormat(pCreateInfo->format) && pCreateInfo->imageType == VK_IMAGE_TYPE_2D && pCreateInfo->arrayLayers == 1
-            && ((pCreateInfo->usage & VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT) == VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT))
-        {
-            Logger::debug("detected depth image with format: " + convertToString(pCreateInfo->format));
-            Logger::debug(std::to_string(pCreateInfo->extent.width) + "x" + std::to_string(pCreateInfo->extent.height));
-            Logger::debug(
-                std::to_string((pCreateInfo->usage & VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT) == VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT));
-
-            VkImageCreateInfo modifiedCreateInfo = *pCreateInfo;
-            modifiedCreateInfo.usage |= VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
-            VkResult result = pLogicalDevice->vkd.CreateImage(device, &modifiedCreateInfo, pAllocator, pImage);
-            if (result != VK_SUCCESS)
-                return result;
-            pLogicalDevice->depthImages.push_back(*pImage);
-            pLogicalDevice->depthFormats.push_back(pCreateInfo->format);
-            pLogicalDevice->depthImageViews.push_back(VK_NULL_HANDLE);
-            pLogicalDevice->depthExtents.push_back({pCreateInfo->extent.width, pCreateInfo->extent.height});
-            pLogicalDevice->depthSamples.push_back(pCreateInfo->samples);
-
-            return result;
-        }
-        else
-        {
-            return pLogicalDevice->vkd.CreateImage(device, pCreateInfo, pAllocator, pImage);
-        }
-    }
-
-    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_BindImageMemory(VkDevice device, VkImage image, VkDeviceMemory memory, VkDeviceSize memoryOffset)
-    {
-        scoped_lock l(globalLock);
-
-        LogicalDevice* pLogicalDevice = deviceMap[GetKey(device)].get();
-        VkResult result = pLogicalDevice->vkd.BindImageMemory(device, image, memory, memoryOffset);
-
-        auto it = std::find(pLogicalDevice->depthImages.begin(), pLogicalDevice->depthImages.end(), image);
-        if (result != VK_SUCCESS || it == pLogicalDevice->depthImages.end())
-            return result;
-        size_t index = static_cast<size_t>(std::distance(pLogicalDevice->depthImages.begin(), it));
-        if (pLogicalDevice->depthImageViews[index] != VK_NULL_HANDLE)
-            return result;
-
-        pLogicalDevice->depthImageViews[index] = createImageViews(pLogicalDevice, pLogicalDevice->depthFormats[index], {image},
-                                                                  VK_IMAGE_VIEW_TYPE_2D, VK_IMAGE_ASPECT_DEPTH_BIT)[0];
-        Logger::debug("created depth image view " + std::to_string(pLogicalDevice->depthExtents[index].width) + "x"
-                      + std::to_string(pLogicalDevice->depthExtents[index].height));
-        // Switch depth buffers at the next present, where the layer may wait
-        // on its queue. Waiting here could race the game's own submissions.
-        pLogicalDevice->depthDirty = true;
+        LogicalDevice*    known = findDevice(device);
+        VkImageCreateInfo info  = *pCreateInfo;
+        if (!known->depthTracker || !known->depthTracker->prepareImage(info))
+            return known->vkd.CreateImage(device, pCreateInfo, pAllocator, pImage);
+        const VkResult result = known->vkd.CreateImage(device, &info, pAllocator, pImage);
+        if (result < VK_SUCCESS)
+            return known->vkd.CreateImage(device, pCreateInfo, pAllocator, pImage);
+        guarded("vkCreateImage", [&] { known->depthTracker->imageCreated(*pImage, info); });
         return result;
-    }
-
-    // Rewrites the effect command buffers when a better depth buffer shows up.
-    void refreshDepthForAllSwapchains(LogicalDevice* pLogicalDevice)
-    {
-        DepthState depth = getDepthState(pLogicalDevice);
-        if (depth.image == pLogicalDevice->activeDepthImage)
-            return;
-        pLogicalDevice->activeDepthImage = depth.image;
-        Logger::info("using depth buffer " + convertToString(depth.image));
-        for (auto& [swapchainHandle, pLogicalSwapchain] : swapchainMap)
-        {
-            if (pLogicalSwapchain->pLogicalDevice != pLogicalDevice)
-                continue;
-            if (pLogicalSwapchain->commandBuffersEffect.empty())
-                continue;
-
-            reallocateCommandBuffers(pLogicalDevice, pLogicalSwapchain.get(), depth);
-            Logger::debug("reallocated CommandBuffers for swapchain " + convertToString(swapchainHandle));
-        }
     }
 
     VKAPI_ATTR void VKAPI_CALL vkBasalt_DestroyImage(VkDevice device, VkImage image, const VkAllocationCallbacks* pAllocator)
     {
-        if (!image)
-            return;
+        LogicalDevice* known = findDevice(device);
+        if (known->depthTracker && image != VK_NULL_HANDLE)
+            guarded("vkDestroyImage", [&] { known->depthTracker->releaseImage(image); });
+        known->vkd.DestroyImage(device, image, pAllocator);
+    }
 
-        scoped_lock l(globalLock);
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_BindImageMemory(VkDevice device, VkImage image, VkDeviceMemory memory, VkDeviceSize memoryOffset)
+    {
+        LogicalDevice* known  = findDevice(device);
+        const VkResult result = known->vkd.BindImageMemory(device, image, memory, memoryOffset);
+        if (result == VK_SUCCESS && known->depthTracker)
+            guarded("vkBindImageMemory", [&] { known->depthTracker->imageBound(image, memory); });
+        return result;
+    }
 
-        LogicalDevice* pLogicalDevice = deviceMap[GetKey(device)].get();
-
-        // Check if this is a tracked depth image
-        auto it = std::find(pLogicalDevice->depthImages.begin(), pLogicalDevice->depthImages.end(), image);
-        if (it != pLogicalDevice->depthImages.end())
+    namespace
+    {
+        VkResult bindImages(VkDevice device, uint32_t count, const VkBindImageMemoryInfo* infos, PFN_vkBindImageMemory2 DeviceDispatch::*function)
         {
-            size_t i = std::distance(pLogicalDevice->depthImages.begin(), it);
+            LogicalDevice* known  = findDevice(device);
+            const VkResult result = (known->vkd.*function)(device, count, infos);
+            if (result == VK_SUCCESS && known->depthTracker)
+                guarded("vkBindImageMemory2", [&] {
+                    for (uint32_t i = 0; i < count; i++)
+                        if (infos[i].memory != VK_NULL_HANDLE)
+                            known->depthTracker->imageBound(infos[i].image, infos[i].memory);
+                });
+            return result;
+        }
 
-            // Remove from tracking lists
-            pLogicalDevice->depthImages.erase(it);
-            if (pLogicalDevice->depthImageViews[i] != VK_NULL_HANDLE)
-                pLogicalDevice->retiredDepthViews.push_back(pLogicalDevice->depthImageViews[i]);
-            pLogicalDevice->depthImageViews.erase(pLogicalDevice->depthImageViews.begin() + i);
-            pLogicalDevice->depthFormats.erase(pLogicalDevice->depthFormats.begin() + i);
-            pLogicalDevice->depthExtents.erase(pLogicalDevice->depthExtents.begin() + i);
-            pLogicalDevice->depthSamples.erase(pLogicalDevice->depthSamples.begin() + i);
-            if (image == pLogicalDevice->activeDepthImage)
+        template<typename Attachment, typename Subpass>
+        uint32_t keepDepth(std::vector<Attachment>& attachments, const Subpass* subpasses, uint32_t subpassCount)
+        {
+            uint32_t depth = VK_ATTACHMENT_UNUSED;
+            for (uint32_t i = 0; i < subpassCount; i++)
             {
-                // The command buffers still point at this image, so rewrite them
-                // before the next submit.
-                // Never equal to a real image, so the next present always rewrites
-                pLogicalDevice->activeDepthImage = reinterpret_cast<VkImage>(~uintptr_t(0));
+                const auto* reference = subpasses[i].pDepthStencilAttachment;
+                if (reference == nullptr || reference->attachment >= attachments.size() || !isDepthFormat(attachments[reference->attachment].format))
+                    continue;
+                depth = reference->attachment;
+                if (attachments[depth].storeOp == VK_ATTACHMENT_STORE_OP_DONT_CARE)
+                    attachments[depth].storeOp = VK_ATTACHMENT_STORE_OP_STORE;
             }
-            pLogicalDevice->depthDirty = true;
+            return depth;
         }
 
-        pLogicalDevice->vkd.DestroyImage(pLogicalDevice->device, image, pAllocator);
-    }
-
-    // Games built for tile based GPUs (like Roblox's Android renderer) mark
-    // their depth attachment as "don't care" at the end of a render pass, so
-    // nothing is left for depth effects to read. Like ReShade, keep it.
-    template <typename Attachment>
-    static void keepDepthContents(LogicalDevice* pLogicalDevice, Attachment* attachments, uint32_t count)
-    {
-        for (uint32_t i = 0; i < count; i++)
+        template<typename Info, typename Create>
+        VkResult createRenderPass(LogicalDevice& device, const Info& original, VkRenderPass* renderPass, Create create)
         {
-            if (!isDepthFormat(attachments[i].format))
-                continue;
-            Logger::debug("render pass depth attachment format " + std::to_string(attachments[i].format) + " samples "
-                          + std::to_string(attachments[i].samples) + " load " + std::to_string(attachments[i].loadOp) + " store "
-                          + std::to_string(attachments[i].storeOp) + " layouts " + std::to_string(attachments[i].initialLayout) + "->"
-                          + std::to_string(attachments[i].finalLayout) + " of " + std::to_string(count));
-            if (attachments[i].storeOp != VK_ATTACHMENT_STORE_OP_STORE)
-                attachments[i].storeOp = VK_ATTACHMENT_STORE_OP_STORE;
-            if (attachments[i].finalLayout != VK_IMAGE_LAYOUT_UNDEFINED)
+            if (!device.depthTracker)
+                return create(original);
+            Info info        = original;
+            auto attachments = std::vector(original.pAttachments, original.pAttachments + original.attachmentCount);
+            const uint32_t depth  = keepDepth(attachments, original.pSubpasses, original.subpassCount);
+            info.pAttachments     = attachments.data();
+            const VkResult result = create(info);
+            if (result == VK_SUCCESS && depth != VK_ATTACHMENT_UNUSED)
+                guarded("vkCreateRenderPass", [&] {
+                    const auto& attachment = attachments[depth];
+                    device.depthTracker->renderPassCreated(*renderPass, depth, attachment.format, attachment.samples, attachment.finalLayout);
+                });
+            return result;
+        }
+
+        void beginRendering(VkCommandBuffer commandBuffer, const VkRenderingInfo& original, PFN_vkCmdBeginRendering DeviceDispatch::*function)
+        {
+            LogicalDevice*            known = findDevice(commandBuffer);
+            VkRenderingInfo           info  = original;
+            VkRenderingAttachmentInfo depth = {};
+            if (known->depthTracker && original.pDepthAttachment != nullptr && original.pDepthAttachment->imageView != VK_NULL_HANDLE)
             {
-                scoped_lock l(globalLock);
-                pLogicalDevice->depthFinalLayouts[depthLayoutKey(attachments[i].format, attachments[i].samples)] = attachments[i].finalLayout;
+                depth = *original.pDepthAttachment;
+                if (depth.storeOp == VK_ATTACHMENT_STORE_OP_DONT_CARE)
+                    depth.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
+                info.pDepthAttachment = &depth;
+                guarded("vkCmdBeginRendering", [&] { known->depthTracker->renderingBegun(info); });
             }
+            (known->vkd.*function)(commandBuffer, &info);
         }
+
+        void beginRenderPass2(VkCommandBuffer                          commandBuffer,
+                              const VkRenderPassBeginInfo*             begin,
+                              const VkSubpassBeginInfo*                subpass,
+                              PFN_vkCmdBeginRenderPass2 DeviceDispatch::*function)
+        {
+            LogicalDevice* known = findDevice(commandBuffer);
+            if (known->depthTracker)
+                guarded("vkCmdBeginRenderPass2", [&] { known->depthTracker->renderPassBegun(*begin); });
+            (known->vkd.*function)(commandBuffer, begin, subpass);
+        }
+    } // namespace
+
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_BindImageMemory2(VkDevice device, uint32_t count, const VkBindImageMemoryInfo* pInfos)
+    {
+        return bindImages(device, count, pInfos, &DeviceDispatch::BindImageMemory2);
     }
 
-    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateRenderPass(VkDevice device, const VkRenderPassCreateInfo* pCreateInfo,
-                                                             const VkAllocationCallbacks* pAllocator, VkRenderPass* pRenderPass)
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_BindImageMemory2KHR(VkDevice device, uint32_t count, const VkBindImageMemoryInfo* pInfos)
     {
-        LogicalDevice* pLogicalDevice;
-        {
-            scoped_lock l(globalLock);
-            pLogicalDevice = deviceMap[GetKey(device)].get();
-        }
-        VkRenderPassCreateInfo info = *pCreateInfo;
-        std::vector<VkAttachmentDescription> attachments(pCreateInfo->pAttachments, pCreateInfo->pAttachments + pCreateInfo->attachmentCount);
-        keepDepthContents(pLogicalDevice, attachments.data(), info.attachmentCount);
-        info.pAttachments = attachments.data();
-        return pLogicalDevice->vkd.CreateRenderPass(device, &info, pAllocator, pRenderPass);
+        return bindImages(device, count, pInfos, &DeviceDispatch::BindImageMemory2KHR);
     }
 
-    static VkResult createRenderPass2(VkDevice device, const VkRenderPassCreateInfo2* pCreateInfo, const VkAllocationCallbacks* pAllocator,
-                                      VkRenderPass* pRenderPass, bool khr)
+    VKAPI_ATTR void VKAPI_CALL vkBasalt_FreeMemory(VkDevice device, VkDeviceMemory memory, const VkAllocationCallbacks* pAllocator)
     {
-        LogicalDevice* pLogicalDevice;
-        {
-            scoped_lock l(globalLock);
-            pLogicalDevice = deviceMap[GetKey(device)].get();
-        }
-        VkRenderPassCreateInfo2 info = *pCreateInfo;
-        std::vector<VkAttachmentDescription2> attachments(pCreateInfo->pAttachments, pCreateInfo->pAttachments + pCreateInfo->attachmentCount);
-        keepDepthContents(pLogicalDevice, attachments.data(), info.attachmentCount);
-        info.pAttachments = attachments.data();
-        PFN_vkCreateRenderPass2 next = khr && pLogicalDevice->vkd.CreateRenderPass2KHR ? pLogicalDevice->vkd.CreateRenderPass2KHR
-                                                                                       : pLogicalDevice->vkd.CreateRenderPass2;
-        return next(device, &info, pAllocator, pRenderPass);
+        LogicalDevice* known = findDevice(device);
+        if (known->depthTracker && memory != VK_NULL_HANDLE)
+            guarded("vkFreeMemory", [&] { known->depthTracker->releaseMemory(memory); });
+        known->vkd.FreeMemory(device, memory, pAllocator);
     }
 
-    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateRenderPass2(VkDevice device, const VkRenderPassCreateInfo2* pCreateInfo,
-                                                              const VkAllocationCallbacks* pAllocator, VkRenderPass* pRenderPass)
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateImageView(VkDevice                     device,
+                                                            const VkImageViewCreateInfo* pCreateInfo,
+                                                            const VkAllocationCallbacks* pAllocator,
+                                                            VkImageView*                 pView)
     {
-        return createRenderPass2(device, pCreateInfo, pAllocator, pRenderPass, false);
+        LogicalDevice* known  = findDevice(device);
+        const VkResult result = known->vkd.CreateImageView(device, pCreateInfo, pAllocator, pView);
+        if (result == VK_SUCCESS && known->depthTracker && isDepthFormat(pCreateInfo->format))
+            guarded("vkCreateImageView", [&] { known->depthTracker->viewCreated(*pView, pCreateInfo->image); });
+        return result;
     }
 
-    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateRenderPass2KHR(VkDevice device, const VkRenderPassCreateInfo2* pCreateInfo,
-                                                                 const VkAllocationCallbacks* pAllocator, VkRenderPass* pRenderPass)
+    VKAPI_ATTR void VKAPI_CALL vkBasalt_DestroyImageView(VkDevice device, VkImageView imageView, const VkAllocationCallbacks* pAllocator)
     {
-        return createRenderPass2(device, pCreateInfo, pAllocator, pRenderPass, true);
+        LogicalDevice* known = findDevice(device);
+        if (known->depthTracker && imageView != VK_NULL_HANDLE)
+            guarded("vkDestroyImageView", [&] { known->depthTracker->viewDestroyed(imageView); });
+        known->vkd.DestroyImageView(device, imageView, pAllocator);
     }
 
-    static void beginRendering(VkCommandBuffer commandBuffer, const VkRenderingInfo* pRenderingInfo, bool khr)
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateRenderPass(VkDevice                      device,
+                                                             const VkRenderPassCreateInfo* pCreateInfo,
+                                                             const VkAllocationCallbacks*  pAllocator,
+                                                             VkRenderPass*                 pRenderPass)
     {
-        LogicalDevice* pLogicalDevice;
-        {
-            scoped_lock l(globalLock);
-            pLogicalDevice = deviceMap[GetKey(commandBuffer)].get();
-        }
-        VkRenderingInfo info = *pRenderingInfo;
-        static int logged = 0;
-        if (logged < 40 && pRenderingInfo->pDepthAttachment)
-        {
-            logged++;
-            Logger::debug("dynamic rendering depth load " + std::to_string(pRenderingInfo->pDepthAttachment->loadOp) + " store "
-                          + std::to_string(pRenderingInfo->pDepthAttachment->storeOp) + " resolve " + std::to_string(pRenderingInfo->pDepthAttachment->resolveMode));
-        }
-        VkRenderingAttachmentInfo depth;
-        if (pRenderingInfo->pDepthAttachment && pRenderingInfo->pDepthAttachment->storeOp != VK_ATTACHMENT_STORE_OP_STORE)
-        {
-            depth = *pRenderingInfo->pDepthAttachment;
-            depth.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
-            info.pDepthAttachment = &depth;
-        }
-        PFN_vkCmdBeginRendering next = khr && pLogicalDevice->vkd.CmdBeginRenderingKHR ? pLogicalDevice->vkd.CmdBeginRenderingKHR
-                                                                                       : pLogicalDevice->vkd.CmdBeginRendering;
-        next(commandBuffer, &info);
+        LogicalDevice* known = findDevice(device);
+        return createRenderPass(*known, *pCreateInfo, pRenderPass, [&](const VkRenderPassCreateInfo& info) {
+            return known->vkd.CreateRenderPass(device, &info, pAllocator, pRenderPass);
+        });
+    }
+
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateRenderPass2(VkDevice                       device,
+                                                              const VkRenderPassCreateInfo2* pCreateInfo,
+                                                              const VkAllocationCallbacks*   pAllocator,
+                                                              VkRenderPass*                  pRenderPass)
+    {
+        LogicalDevice* known = findDevice(device);
+        return createRenderPass(*known, *pCreateInfo, pRenderPass, [&](const VkRenderPassCreateInfo2& info) {
+            return known->vkd.CreateRenderPass2(device, &info, pAllocator, pRenderPass);
+        });
+    }
+
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateRenderPass2KHR(VkDevice                       device,
+                                                                 const VkRenderPassCreateInfo2* pCreateInfo,
+                                                                 const VkAllocationCallbacks*   pAllocator,
+                                                                 VkRenderPass*                  pRenderPass)
+    {
+        LogicalDevice* known = findDevice(device);
+        return createRenderPass(*known, *pCreateInfo, pRenderPass, [&](const VkRenderPassCreateInfo2& info) {
+            return known->vkd.CreateRenderPass2KHR(device, &info, pAllocator, pRenderPass);
+        });
+    }
+
+    VKAPI_ATTR void VKAPI_CALL vkBasalt_DestroyRenderPass(VkDevice device, VkRenderPass renderPass, const VkAllocationCallbacks* pAllocator)
+    {
+        LogicalDevice* known = findDevice(device);
+        if (known->depthTracker && renderPass != VK_NULL_HANDLE)
+            guarded("vkDestroyRenderPass", [&] { known->depthTracker->renderPassDestroyed(renderPass); });
+        known->vkd.DestroyRenderPass(device, renderPass, pAllocator);
+    }
+
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_CreateFramebuffer(VkDevice                       device,
+                                                              const VkFramebufferCreateInfo* pCreateInfo,
+                                                              const VkAllocationCallbacks*   pAllocator,
+                                                              VkFramebuffer*                 pFramebuffer)
+    {
+        LogicalDevice* known  = findDevice(device);
+        const VkResult result = known->vkd.CreateFramebuffer(device, pCreateInfo, pAllocator, pFramebuffer);
+        if (result == VK_SUCCESS && known->depthTracker)
+            guarded("vkCreateFramebuffer", [&] { known->depthTracker->framebufferCreated(*pFramebuffer, *pCreateInfo); });
+        return result;
+    }
+
+    VKAPI_ATTR void VKAPI_CALL vkBasalt_DestroyFramebuffer(VkDevice device, VkFramebuffer framebuffer, const VkAllocationCallbacks* pAllocator)
+    {
+        LogicalDevice* known = findDevice(device);
+        if (known->depthTracker && framebuffer != VK_NULL_HANDLE)
+            guarded("vkDestroyFramebuffer", [&] { known->depthTracker->framebufferDestroyed(framebuffer); });
+        known->vkd.DestroyFramebuffer(device, framebuffer, pAllocator);
+    }
+
+    VKAPI_ATTR void VKAPI_CALL vkBasalt_CmdBeginRenderPass(VkCommandBuffer              commandBuffer,
+                                                           const VkRenderPassBeginInfo* pBegin,
+                                                           VkSubpassContents            contents)
+    {
+        LogicalDevice* known = findDevice(commandBuffer);
+        if (known->depthTracker)
+            guarded("vkCmdBeginRenderPass", [&] { known->depthTracker->renderPassBegun(*pBegin); });
+        known->vkd.CmdBeginRenderPass(commandBuffer, pBegin, contents);
+    }
+
+    VKAPI_ATTR void VKAPI_CALL vkBasalt_CmdBeginRenderPass2(VkCommandBuffer              commandBuffer,
+                                                            const VkRenderPassBeginInfo* pBegin,
+                                                            const VkSubpassBeginInfo*    pSubpass)
+    {
+        beginRenderPass2(commandBuffer, pBegin, pSubpass, &DeviceDispatch::CmdBeginRenderPass2);
+    }
+
+    VKAPI_ATTR void VKAPI_CALL vkBasalt_CmdBeginRenderPass2KHR(VkCommandBuffer              commandBuffer,
+                                                               const VkRenderPassBeginInfo* pBegin,
+                                                               const VkSubpassBeginInfo*    pSubpass)
+    {
+        beginRenderPass2(commandBuffer, pBegin, pSubpass, &DeviceDispatch::CmdBeginRenderPass2KHR);
     }
 
     VKAPI_ATTR void VKAPI_CALL vkBasalt_CmdBeginRendering(VkCommandBuffer commandBuffer, const VkRenderingInfo* pRenderingInfo)
     {
-        beginRendering(commandBuffer, pRenderingInfo, false);
+        beginRendering(commandBuffer, *pRenderingInfo, &DeviceDispatch::CmdBeginRendering);
     }
 
     VKAPI_ATTR void VKAPI_CALL vkBasalt_CmdBeginRenderingKHR(VkCommandBuffer commandBuffer, const VkRenderingInfo* pRenderingInfo)
     {
-        beginRendering(commandBuffer, pRenderingInfo, true);
+        beginRendering(commandBuffer, *pRenderingInfo, &DeviceDispatch::CmdBeginRenderingKHR);
     }
 
-    ///////////////////////////////////////////////////////////////////////////////////////////
-    // Enumeration function
-
-    VkResult VKAPI_CALL vkBasalt_EnumerateInstanceLayerProperties(uint32_t* pPropertyCount, VkLayerProperties* pProperties)
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_EnumerateInstanceLayerProperties(uint32_t* pPropertyCount, VkLayerProperties* pProperties)
     {
-        if (pPropertyCount)
-            *pPropertyCount = 1;
-
-        if (pProperties)
+        if (pProperties == nullptr)
         {
-            std::strcpy(pProperties->layerName, VKBASALT_NAME);
-            std::strcpy(pProperties->description, "a post processing layer");
-            pProperties->implementationVersion = 1;
-            pProperties->specVersion           = VK_MAKE_VERSION(1, 2, 0);
+            *pPropertyCount = 1;
+            return VK_SUCCESS;
         }
-
+        if (*pPropertyCount == 0)
+            return VK_INCOMPLETE;
+        *pPropertyCount = 1;
+        *pProperties    = {};
+        std::strcpy(pProperties->layerName, VKBASALT_NAME);
+        std::strcpy(pProperties->description, "a post processing layer");
+        pProperties->implementationVersion = 1;
+        pProperties->specVersion           = VK_MAKE_VERSION(1, 2, 0);
         return VK_SUCCESS;
     }
 
-    VkResult VKAPI_CALL vkBasalt_EnumerateDeviceLayerProperties(VkPhysicalDevice   physicalDevice,
-                                                                uint32_t*          pPropertyCount,
-                                                                VkLayerProperties* pProperties)
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_EnumerateDeviceLayerProperties(VkPhysicalDevice, uint32_t* pPropertyCount, VkLayerProperties* pProperties)
     {
         return vkBasalt_EnumerateInstanceLayerProperties(pPropertyCount, pProperties);
     }
 
-    VkResult VKAPI_CALL vkBasalt_EnumerateInstanceExtensionProperties(const char*            pLayerName,
-                                                                      uint32_t*              pPropertyCount,
-                                                                      VkExtensionProperties* pProperties)
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_EnumerateInstanceExtensionProperties(const char* pLayerName, uint32_t* pPropertyCount, VkExtensionProperties*)
     {
-        if (pLayerName == NULL || std::strcmp(pLayerName, VKBASALT_NAME))
-        {
+        if (pLayerName == nullptr || std::strcmp(pLayerName, VKBASALT_NAME) != 0)
             return VK_ERROR_LAYER_NOT_PRESENT;
-        }
-
-        // don't expose any extensions
-        if (pPropertyCount)
-        {
-            *pPropertyCount = 0;
-        }
+        *pPropertyCount = 0;
         return VK_SUCCESS;
     }
 
-    VkResult VKAPI_CALL vkBasalt_EnumerateDeviceExtensionProperties(VkPhysicalDevice       physicalDevice,
-                                                                    const char*            pLayerName,
-                                                                    uint32_t*              pPropertyCount,
-                                                                    VkExtensionProperties* pProperties)
+    VKAPI_ATTR VkResult VKAPI_CALL vkBasalt_EnumerateDeviceExtensionProperties(VkPhysicalDevice       physicalDevice,
+                                                                               const char*            pLayerName,
+                                                                               uint32_t*              pPropertyCount,
+                                                                               VkExtensionProperties* pProperties)
     {
-        // pass through any queries that aren't to us
-        if (pLayerName == NULL || std::strcmp(pLayerName, VKBASALT_NAME))
-        {
-            if (physicalDevice == VK_NULL_HANDLE)
-            {
-                return VK_SUCCESS;
-            }
-
-            scoped_lock l(globalLock);
-            return instanceDispatchMap[GetKey(physicalDevice)].EnumerateDeviceExtensionProperties(
-                physicalDevice, pLayerName, pPropertyCount, pProperties);
-        }
-
-        // don't expose any extensions
-        if (pPropertyCount)
-        {
-            *pPropertyCount = 0;
-        }
+        const auto instance = findInstance(physicalDevice);
+        if (instance && (pLayerName == nullptr || std::strcmp(pLayerName, VKBASALT_NAME) != 0))
+            return instance->vki.EnumerateDeviceExtensionProperties(physicalDevice, pLayerName, pPropertyCount, pProperties);
+        *pPropertyCount = 0;
         return VK_SUCCESS;
+    }
+
+    namespace
+    {
+        enum class Scope
+        {
+            Instance,
+            Device,
+            Depth,
+            QueueGuard,
+        };
+
+        struct Hook
+        {
+            const char*        name;
+            PFN_vkVoidFunction function;
+            Scope              scope;
+        };
+
+#define HOOK(function, scope) \
+    { \
+        "vk" #function, reinterpret_cast<PFN_vkVoidFunction>(&vkBasalt_##function), scope \
+    }
+
+        const Hook hooks[] = {
+            {"vkGetInstanceProcAddr", reinterpret_cast<PFN_vkVoidFunction>(&::vkBasalt_GetInstanceProcAddr), Scope::Instance},
+            {"vkGetDeviceProcAddr", reinterpret_cast<PFN_vkVoidFunction>(&::vkBasalt_GetDeviceProcAddr), Scope::Instance},
+            HOOK(EnumerateInstanceLayerProperties, Scope::Instance),
+            HOOK(EnumerateInstanceExtensionProperties, Scope::Instance),
+            HOOK(EnumerateDeviceLayerProperties, Scope::Instance),
+            HOOK(EnumerateDeviceExtensionProperties, Scope::Instance),
+            HOOK(CreateInstance, Scope::Instance),
+            HOOK(DestroyInstance, Scope::Instance),
+            HOOK(CreateDevice, Scope::Instance),
+            HOOK(CreateXlibSurfaceKHR, Scope::Device),
+            HOOK(CreateXcbSurfaceKHR, Scope::Device),
+            HOOK(DestroyDevice, Scope::Device),
+            HOOK(CreateSwapchainKHR, Scope::Device),
+            HOOK(DestroySwapchainKHR, Scope::Device),
+            HOOK(QueuePresentKHR, Scope::Device),
+            HOOK(QueueSubmit, Scope::QueueGuard),
+            HOOK(QueueSubmit2, Scope::QueueGuard),
+            HOOK(QueueSubmit2KHR, Scope::QueueGuard),
+            HOOK(QueueWaitIdle, Scope::QueueGuard),
+            HOOK(QueueBindSparse, Scope::QueueGuard),
+            HOOK(CreateImage, Scope::Depth),
+            HOOK(DestroyImage, Scope::Depth),
+            HOOK(BindImageMemory, Scope::Depth),
+            HOOK(BindImageMemory2, Scope::Depth),
+            HOOK(BindImageMemory2KHR, Scope::Depth),
+            HOOK(FreeMemory, Scope::Depth),
+            HOOK(CreateImageView, Scope::Depth),
+            HOOK(DestroyImageView, Scope::Depth),
+            HOOK(CreateRenderPass, Scope::Depth),
+            HOOK(CreateRenderPass2, Scope::Depth),
+            HOOK(CreateRenderPass2KHR, Scope::Depth),
+            HOOK(DestroyRenderPass, Scope::Depth),
+            HOOK(CreateFramebuffer, Scope::Depth),
+            HOOK(DestroyFramebuffer, Scope::Depth),
+            HOOK(CmdBeginRenderPass, Scope::Depth),
+            HOOK(CmdBeginRenderPass2, Scope::Depth),
+            HOOK(CmdBeginRenderPass2KHR, Scope::Depth),
+            HOOK(CmdBeginRendering, Scope::Depth),
+            HOOK(CmdBeginRenderingKHR, Scope::Depth),
+        };
+#undef HOOK
+
+        const Hook* findHook(const char* name)
+        {
+            const auto found = std::find_if(std::begin(hooks), std::end(hooks), [name](const Hook& hook) { return std::strcmp(hook.name, name) == 0; });
+            return found != std::end(hooks) ? found : nullptr;
+        }
+    } // namespace
+
+    PFN_vkVoidFunction deviceFunction(VkDevice device, const char* name)
+    {
+        const Hook* hook = findHook(name);
+        if (hook != nullptr && hook->scope == Scope::Instance)
+            return hook->function;
+        const LogicalDevice* known = findDevice(device);
+        if (known == nullptr)
+            return nullptr;
+        const PFN_vkVoidFunction next = known->vkd.GetDeviceProcAddr(device, name);
+        if (hook == nullptr || next == nullptr || (hook->scope == Scope::Depth && !known->depthTracker)
+            || (hook->scope == Scope::QueueGuard && !known->guardsQueues))
+            return next;
+        return hook->function;
+    }
+
+    PFN_vkVoidFunction instanceFunction(VkInstance instance, const char* name)
+    {
+        const Hook* hook = findHook(name);
+        if (hook != nullptr && hook->scope == Scope::Instance)
+            return hook->function;
+        const auto known = findInstance(instance);
+        if (!known)
+            return nullptr;
+        const PFN_vkVoidFunction next = known->vki.GetInstanceProcAddr(instance, name);
+        if (hook == nullptr || next == nullptr || (hook->scope == Scope::Depth && !EffectSession::instance().capturesDepth()))
+            return next;
+        return hook->function;
     }
 } // namespace vkBasalt
 
 extern "C"
-{ // these are the entry points for the layer, so they need to be c-linkeable
-
-    VK_BASALT_EXPORT PFN_vkVoidFunction VKAPI_CALL vkBasalt_GetDeviceProcAddr(VkDevice device, const char* pName);
-    VK_BASALT_EXPORT PFN_vkVoidFunction VKAPI_CALL vkBasalt_GetInstanceProcAddr(VkInstance instance, const char* pName);
-
-#define GETPROCADDR(func) \
-    if (!std::strcmp(pName, "vk" #func)) \
-        return (PFN_vkVoidFunction) &vkBasalt::vkBasalt_##func;
-    /*
-    Return our funktions for the funktions we want to intercept
-    the macro takes the name and returns our vkBasalt_##func, if the name is equal
-    */
-
-    // vkGetDeviceProcAddr needs to behave like vkGetInstanceProcAddr thanks to some games
-#define INTERCEPT_CALLS \
-    /* instance chain functions we intercept */ \
-    if (!std::strcmp(pName, "vkGetInstanceProcAddr")) \
-        return (PFN_vkVoidFunction) &vkBasalt_GetInstanceProcAddr; \
-    GETPROCADDR(EnumerateInstanceLayerProperties); \
-    GETPROCADDR(EnumerateInstanceExtensionProperties); \
-    GETPROCADDR(CreateInstance); \
-    GETPROCADDR(DestroyInstance); \
-\
-    /* device chain functions we intercept*/ \
-    if (!std::strcmp(pName, "vkGetDeviceProcAddr")) \
-        return (PFN_vkVoidFunction) &vkBasalt_GetDeviceProcAddr; \
-    GETPROCADDR(EnumerateDeviceLayerProperties); \
-    GETPROCADDR(EnumerateDeviceExtensionProperties); \
-    GETPROCADDR(CreateDevice); \
-    GETPROCADDR(DestroyDevice); \
-    GETPROCADDR(CreateSwapchainKHR); \
-    GETPROCADDR(GetSwapchainImagesKHR); \
-    GETPROCADDR(QueuePresentKHR); \
-    GETPROCADDR(DestroySwapchainKHR); \
-\
-    if (vkBasalt::settingsManager.getDepthCapture()) \
-    { \
-        GETPROCADDR(CreateImage); \
-        GETPROCADDR(DestroyImage); \
-        GETPROCADDR(BindImageMemory); \
-        GETPROCADDR(CreateRenderPass); \
-        GETPROCADDR(CreateRenderPass2); \
-        GETPROCADDR(CreateRenderPass2KHR); \
-        GETPROCADDR(CmdBeginRendering); \
-        GETPROCADDR(CmdBeginRenderingKHR); \
-    }
-
+{
     VK_BASALT_EXPORT PFN_vkVoidFunction VKAPI_CALL vkBasalt_GetDeviceProcAddr(VkDevice device, const char* pName)
     {
-        vkBasalt::initConfigs();
-
-        INTERCEPT_CALLS
-
-        {
-            vkBasalt::scoped_lock l(vkBasalt::globalLock);
-            return vkBasalt::deviceMap[vkBasalt::GetKey(device)]->vkd.GetDeviceProcAddr(device, pName);
-        }
+        vkBasalt::EffectSession::instance().initialize();
+        return vkBasalt::deviceFunction(device, pName);
     }
 
     VK_BASALT_EXPORT PFN_vkVoidFunction VKAPI_CALL vkBasalt_GetInstanceProcAddr(VkInstance instance, const char* pName)
     {
-        vkBasalt::initConfigs();
-
-        INTERCEPT_CALLS
-
-        {
-            vkBasalt::scoped_lock l(vkBasalt::globalLock);
-            return vkBasalt::instanceDispatchMap[vkBasalt::GetKey(instance)].GetInstanceProcAddr(instance, pName);
-        }
+        vkBasalt::EffectSession::instance().initialize();
+        return vkBasalt::instanceFunction(instance, pName);
     }
-
-} // extern "C"
+}

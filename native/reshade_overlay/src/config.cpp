@@ -1,307 +1,163 @@
 #include "config.hpp"
 #include "config_paths.hpp"
 
-#include <sstream>
-#include <locale>
-#include <array>
+#include <cstdlib>
+#include <fstream>
+#include <sys/stat.h>
+
+#include "util.hpp"
 
 namespace vkBasalt
 {
+    namespace
+    {
+        std::vector<std::string> baseConfigPaths()
+        {
+            std::vector<std::string> paths;
+            const char*              home = std::getenv("HOME");
+
+            const auto addUserPath = [&](const char* variable, const char* folderInHome) {
+                const char* directory = std::getenv(variable);
+                if (directory && *directory)
+                    paths.push_back(std::string(directory) + "/voidstrap-reshade/vkBasalt.conf");
+                else if (home && *home)
+                    paths.push_back(std::string(home) + folderInHome + "/voidstrap-reshade/vkBasalt.conf");
+            };
+            addUserPath("XDG_CONFIG_HOME", "/.config");
+            addUserPath("XDG_DATA_HOME", "/.local/share");
+            paths.push_back(std::string(SYSCONFDIR) + "/vkBasalt-overlay.conf");
+            paths.push_back(std::string(SYSCONFDIR) + "/voidstrap-reshade/vkBasalt.conf");
+            paths.push_back(std::string(DATADIR) + "/voidstrap-reshade/vkBasalt.conf");
+            return paths;
+        }
+    } // namespace
+
+    FileStamp stampOf(const std::string& path)
+    {
+        struct stat status;
+        if (path.empty() || stat(path.c_str(), &status) != 0)
+            return {};
+        return {status.st_mtim.tv_sec, status.st_mtim.tv_nsec, static_cast<uint64_t>(status.st_size), static_cast<uint64_t>(status.st_ino)};
+    }
+
     Config::Config()
     {
-        // Find vkBasalt.conf in standard locations (vkBasalt-overlay fork)
-        const char* tmpHomeEnv     = std::getenv("XDG_DATA_HOME");
-        std::string userConfigFile = tmpHomeEnv ? std::string(tmpHomeEnv) + "/voidstrap-reshade/vkBasalt.conf"
-                                                : std::string(std::getenv("HOME")) + "/.local/share/voidstrap-reshade/vkBasalt.conf";
-
-        const char* tmpConfigEnv      = std::getenv("XDG_CONFIG_HOME");
-        std::string userXdgConfigFile = tmpConfigEnv ? std::string(tmpConfigEnv) + "/voidstrap-reshade/vkBasalt.conf"
-                                                     : std::string(std::getenv("HOME")) + "/.config/voidstrap-reshade/vkBasalt.conf";
-
-        const std::array<std::string, 5> configPaths = {
-            userXdgConfigFile,
-            userConfigFile,
-            std::string(SYSCONFDIR) + "/vkBasalt-overlay.conf",
-            std::string(SYSCONFDIR) + "/voidstrap-reshade/vkBasalt.conf",
-            std::string(DATADIR) + "/voidstrap-reshade/vkBasalt.conf",
-        };
-
-        for (const auto& path : configPaths)
+        for (const auto& path : baseConfigPaths())
         {
-            std::ifstream file(path);
-            if (file.good())
-            {
-                Logger::info("base config: " + path);
-                configFilePath = path;
-                readConfigFile(file);
-                updateLastModifiedTime();
-                return;
-            }
+            if (!load(path))
+                continue;
+            Logger::info("base config: " + path);
+            return;
         }
-
-        Logger::err("no vkBasalt.conf found");
+        Logger::warn("no vkBasalt.conf found, using the defaults");
     }
 
     Config::Config(const std::string& path)
     {
-        std::ifstream file(path);
-        if (!file.good())
-        {
-            Logger::err("failed to load config: " + path);
-            return;
-        }
-
-        Logger::info("config: " + path);
         configFilePath = path;
-        readConfigFile(file);
-        updateLastModifiedTime();
+        if (load(path))
+            Logger::info("config: " + path);
+        else
+            Logger::err("could not read the config: " + path);
     }
 
-    Config::Config(const Config& other)
+    bool Config::load(const std::string& path)
     {
-        this->options          = other.options;
-        this->overrides        = other.overrides;
-        this->configFilePath   = other.configFilePath;
-        this->lastModifiedTime = other.lastModifiedTime;
+        const FileStamp stamp = stampOf(path);
+        std::ifstream   file(path);
+        if (!file.good())
+            return false;
+
+        std::unordered_map<std::string, std::string> loaded;
+        std::string                                  key;
+        std::string                                  value;
+        for (std::string line; std::getline(file, line);)
+        {
+            if (!parseConfigLine(line, key, value))
+                continue;
+            Logger::info(key + " = " + value);
+            loaded[key] = value;
+        }
+        options        = std::move(loaded);
+        configFilePath = path;
+        loadedStamp    = stamp;
+        pendingStamp   = stamp;
+        return true;
     }
 
-    void Config::updateLastModifiedTime()
+    bool Config::hasOption(const std::string& option) const
     {
-        if (configFilePath.empty())
-            return;
-
-        struct stat fileStat;
-        if (stat(configFilePath.c_str(), &fileStat) == 0)
-            lastModifiedTime = fileStat.st_mtime;
+        return options.find(option) != options.end() || (pFallback && pFallback->hasOption(option));
     }
 
     bool Config::hasConfigChanged()
     {
-        if (configFilePath.empty())
+        const FileStamp current = stampOf(configFilePath);
+        if (current == FileStamp{} || current == loadedStamp)
             return false;
 
-        struct stat fileStat;
-        if (stat(configFilePath.c_str(), &fileStat) != 0)
-            return false;
-
-        return fileStat.st_mtime != lastModifiedTime;
+        const bool settled = current == pendingStamp;
+        pendingStamp       = current;
+        return settled;
     }
 
     void Config::reload()
     {
         if (configFilePath.empty())
             return;
-
-        std::ifstream file(configFilePath);
-        if (!file.good())
-        {
-            Logger::err("failed to reload config: " + configFilePath);
-            return;
-        }
-
-        Logger::info("reloading config: " + configFilePath);
-        options.clear();
-        readConfigFile(file);
-        updateLastModifiedTime();
-    }
-
-    void Config::readConfigFile(std::ifstream& stream)
-    {
-        std::string line;
-        while (std::getline(stream, line))
-            readConfigLine(line);
-    }
-
-    void Config::readConfigLine(std::string line)
-    {
-        std::string key;
-        std::string value;
-        bool inQuotes    = false;
-        bool foundEquals = false;
-
-        auto appendChar = [&key, &value, &foundEquals](const char& c) {
-            if (foundEquals)
-                value += c;
-            else
-                key += c;
-        };
-
-        for (const char& c : line)
-        {
-            if (inQuotes)
-            {
-                if (c == '"')
-                    inQuotes = false;
-                else
-                    appendChar(c);
-                continue;
-            }
-            switch (c)
-            {
-                case '#': goto DONE;
-                case '"': inQuotes = true; break;
-                case '\t':
-                case ' ': break;
-                case '=': foundEquals = true; break;
-                default: appendChar(c); break;
-            }
-        }
-
-    DONE:
-        if (!key.empty() && !value.empty())
-        {
-            Logger::info(key + " = " + value);
-            options[key] = value;
-        }
-    }
-
-    void Config::parseOption(const std::string& option, int32_t& result)
-    {
-        auto found = options.find(option);
-        if (found != options.end())
-        {
-            try { result = std::stoi(found->second); }
-            catch (...) { Logger::warn("invalid int32_t value for: " + option); }
-        }
-    }
-
-    void Config::parseOption(const std::string& option, uint32_t& result)
-    {
-        auto found = options.find(option);
-        if (found != options.end())
-        {
-            try { result = static_cast<uint32_t>(std::stoul(found->second)); }
-            catch (...) { Logger::warn("invalid uint32_t value for: " + option); }
-        }
-    }
-
-    void Config::parseOption(const std::string& option, float& result)
-    {
-        auto found = options.find(option);
-        if (found != options.end())
-        {
-            std::stringstream ss(found->second);
-            ss.imbue(std::locale("C"));
-            float value;
-            ss >> value;
-
-            if (ss.fail())
-            {
-                Logger::warn("invalid float value for: " + option);
-                return;
-            }
-
-            // Check for trailing content (allow optional 'f' suffix)
-            std::string rest;
-            ss >> rest;
-            if (!rest.empty() && rest != "f")
-                Logger::warn("invalid float value for: " + option);
-            else
-                result = value;
-        }
-    }
-
-    void Config::parseOption(const std::string& option, bool& result)
-    {
-        auto found = options.find(option);
-        if (found != options.end())
-        {
-            if (found->second == "True" || found->second == "true" || found->second == "1")
-                result = true;
-            else if (found->second == "False" || found->second == "false" || found->second == "0")
-                result = false;
-            else
-                Logger::warn("invalid bool value for: " + option);
-        }
-    }
-
-    void Config::parseOption(const std::string& option, std::string& result)
-    {
-        auto found = options.find(option);
-        if (found != options.end())
-            result = found->second;
-    }
-
-    void Config::parseOption(const std::string& option, std::vector<std::string>& result)
-    {
-        auto found = options.find(option);
-        if (found != options.end())
-        {
-            result = {};
-            std::stringstream ss(found->second);
-            std::string item;
-            while (std::getline(ss, item, ':'))
-                result.push_back(item);
-        }
-    }
-
-    void Config::setOverride(const std::string& option, const std::string& value)
-    {
-        overrides[option] = value;
-    }
-
-    void Config::clearOverrides()
-    {
-        overrides.clear();
-    }
-
-    void Config::parseOverride(const std::string& value, int32_t& result)
-    {
-        try { result = std::stoi(value); }
-        catch (...) { Logger::warn("invalid int32_t override value"); }
-    }
-
-    void Config::parseOverride(const std::string& value, uint32_t& result)
-    {
-        try { result = static_cast<uint32_t>(std::stoul(value)); }
-        catch (...) { Logger::warn("invalid uint32_t override value"); }
-    }
-
-    void Config::parseOverride(const std::string& value, float& result)
-    {
-        std::stringstream ss(value);
-        ss.imbue(std::locale("C"));
-        float parsed;
-        ss >> parsed;
-        if (!ss.fail())
-            result = parsed;
+        if (load(configFilePath))
+            Logger::info("reloaded the config: " + configFilePath);
         else
-            Logger::warn("invalid float override value");
+            Logger::err("could not reload the config: " + configFilePath);
     }
 
-    void Config::parseOverride(const std::string& value, bool& result)
+    bool Config::parseValue(const std::string& text, int32_t& result)
     {
-        if (value == "True" || value == "true" || value == "1")
-            result = true;
-        else if (value == "False" || value == "false" || value == "0")
-            result = false;
-        else
-            Logger::warn("invalid bool override value");
+        return parseNumber(text, result);
     }
 
-    void Config::parseOverride(const std::string& value, std::string& result)
+    bool Config::parseValue(const std::string& text, uint32_t& result)
     {
-        result = value;
+        return parseNumber(text, result);
     }
 
-    void Config::parseOverride(const std::string& value, std::vector<std::string>& result)
+    bool Config::parseValue(const std::string& text, float& result)
     {
-        result = {};
-        std::stringstream ss(value);
-        std::string item;
-        while (std::getline(ss, item, ':'))
-            result.push_back(item);
+        return parseNumber(text, result);
+    }
+
+    bool Config::parseValue(const std::string& text, bool& result)
+    {
+        return parseBoolean(text, result);
+    }
+
+    bool Config::parseValue(const std::string& text, std::string& result)
+    {
+        result = text;
+        return true;
+    }
+
+    bool Config::parseValue(const std::string& text, std::vector<std::string>& result)
+    {
+        result = splitList(text);
+        return true;
     }
 
     std::unordered_map<std::string, std::string> Config::getEffectDefinitions() const
     {
         std::unordered_map<std::string, std::string> effects;
         for (const auto& [key, value] : options)
-        {
-            if (value.size() >= 3 && value.substr(value.size() - 3) == ".fx")
+            if (value.size() > 3 && value.compare(value.size() - 3, 3, ".fx") == 0)
                 effects[key] = value;
-        }
         return effects;
     }
 
+    std::map<std::string, std::string> Config::getOptionsWithPrefix(const std::string& prefix) const
+    {
+        auto found = pFallback ? pFallback->getOptionsWithPrefix(prefix) : std::map<std::string, std::string>();
+        for (const auto& [option, value] : options)
+            if (option.starts_with(prefix))
+                found[option.substr(prefix.size())] = value;
+        return found;
+    }
 } // namespace vkBasalt

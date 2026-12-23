@@ -1,143 +1,90 @@
 #ifndef RESHADE_UNIFORMS_HPP_INCLUDED
 #define RESHADE_UNIFORMS_HPP_INCLUDED
-#include <vector>
-#include <fstream>
-#include <string>
-#include <iostream>
-#include <vector>
-#include <chrono>
+
+#include <cstdint>
 #include <memory>
+#include <string>
+#include <vector>
 
-#include "vulkan_include.hpp"
-
+#include "effects/params/effect_param.hpp"
+#include "input_state.hpp"
 #include "reshade/effect_module.hpp"
 
 namespace vkBasalt
 {
-    void enumerateReshadeUniforms(reshadefx::effect_module module);
-
-    class ReshadeUniform
+    struct FrameState
     {
-    public:
-        void virtual update(void* mapedBuffer) = 0;
-        virtual ~ReshadeUniform(){};
-
-    protected:
-        uint32_t offset;
-        uint32_t size;
+        double     frameMilliseconds = 0.0;
+        double     timerMilliseconds = 0.0;
+        uint64_t   frameCount        = 0;
+        bool       depthAvailable    = false;
+        bool       overlayOpen       = false;
+        InputState input;
     };
 
-    std::vector<std::shared_ptr<ReshadeUniform>> createReshadeUniforms(reshadefx::effect_module module);
-
-    class FrameTimeUniform : public ReshadeUniform
+    class EffectUniforms
     {
     public:
-        FrameTimeUniform(reshadefx::uniform uniformInfo);
-        void virtual update(void* mapedBuffer) override;
-        virtual ~FrameTimeUniform();
+        EffectUniforms() = default;
+        EffectUniforms(const reshadefx::effect_module& module, const std::vector<std::unique_ptr<EffectParam>>& parameters);
+
+        uint32_t size() const { return static_cast<uint32_t>(values.size()); }
+        bool     usesInput() const;
+        void     update(const FrameState& state);
+
+        const uint8_t* data() const { return values.data(); }
 
     private:
-        std::chrono::time_point<std::chrono::high_resolution_clock> lastFrame;
-    };
+        enum class Source
+        {
+            FrameTime,
+            FrameCount,
+            Random,
+            PingPong,
+            Date,
+            Timer,
+            Key,
+            MousePoint,
+            MouseDelta,
+            MouseButton,
+            MouseWheel,
+            DepthReady,
+            OverlayOpen,
+        };
 
-    class FrameCountUniform : public ReshadeUniform
-    {
-    public:
-        FrameCountUniform(reshadefx::uniform uniformInfo);
-        void virtual update(void* mapedBuffer) override;
-        virtual ~FrameCountUniform();
+        enum class KeyMode
+        {
+            Hold,
+            Press,
+            Toggle,
+        };
 
-    private:
-        int32_t count = 0;
-    };
+        struct Runtime
+        {
+            Source             source;
+            reshadefx::uniform uniform;
+            KeyMode            keyMode   = KeyMode::Hold;
+            int                keyCode   = 0;
+            float              minimum   = 0.0f;
+            float              maximum   = 0.0f;
+            float              stepMin   = 0.0f;
+            float              stepMax   = 0.0f;
+            float              smoothing = 0.0f;
+            float              value     = 0.0f;
+            float              direction = 1.0f;
+            bool               active    = false;
+        };
 
-    class DateUniform : public ReshadeUniform
-    {
-    public:
-        DateUniform(reshadefx::uniform uniformInfo);
-        void virtual update(void* mapedBuffer) override;
-        virtual ~DateUniform();
-    };
+        std::vector<uint8_t> values;
+        std::vector<Runtime> runtimes;
 
-    class TimerUniform : public ReshadeUniform
-    {
-    public:
-        TimerUniform(reshadefx::uniform uniformInfo);
-        void virtual update(void* mapedBuffer) override;
-        virtual ~TimerUniform();
+        void store(const reshadefx::uniform& uniform, std::initializer_list<double> components);
+        void updateDate(const Runtime& runtime);
+        void updatePingPong(Runtime& runtime, float seconds);
+        void updateButton(Runtime& runtime, bool down, bool pressed);
+        void updateWheel(Runtime& runtime, float delta);
 
-    private:
-        std::chrono::time_point<std::chrono::high_resolution_clock> start;
-    };
-
-    class PingPongUniform : public ReshadeUniform
-    {
-    public:
-        PingPongUniform(reshadefx::uniform uniformInfo);
-        void virtual update(void* mapedBuffer) override;
-        virtual ~PingPongUniform();
-
-    private:
-        std::chrono::time_point<std::chrono::high_resolution_clock> lastFrame;
-
-        float min             = 0.0f;
-        float max             = 0.0f;
-        float stepMin         = 0.0f;
-        float stepMax         = 0.0f;
-        float smoothing       = 0.0f;
-        float currentValue[2] = {0.0f, 1.0f};
-    };
-
-    class RandomUniform : public ReshadeUniform
-    {
-    public:
-        RandomUniform(reshadefx::uniform uniformInfo);
-        void virtual update(void* mapedBuffer) override;
-        virtual ~RandomUniform();
-
-    private:
-        int max = 0;
-        int min = 0;
-    };
-
-    class KeyUniform : public ReshadeUniform
-    {
-    public:
-        KeyUniform(reshadefx::uniform uniformInfo);
-        void virtual update(void* mapedBuffer) override;
-        virtual ~KeyUniform();
-    };
-
-    class MouseButtonUniform : public ReshadeUniform
-    {
-    public:
-        MouseButtonUniform(reshadefx::uniform uniformInfo);
-        void virtual update(void* mapedBuffer) override;
-        virtual ~MouseButtonUniform();
-    };
-
-    class MousePointUniform : public ReshadeUniform
-    {
-    public:
-        MousePointUniform(reshadefx::uniform uniformInfo);
-        void virtual update(void* mapedBuffer) override;
-        virtual ~MousePointUniform();
-    };
-
-    class MouseDeltaUniform : public ReshadeUniform
-    {
-    public:
-        MouseDeltaUniform(reshadefx::uniform uniformInfo);
-        void virtual update(void* mapedBuffer) override;
-        virtual ~MouseDeltaUniform();
-    };
-
-    class DepthUniform : public ReshadeUniform
-    {
-    public:
-        DepthUniform(reshadefx::uniform uniformInfo);
-        void virtual update(void* mapedBuffer) override;
-        virtual ~DepthUniform();
+        static bool sourceFromName(const std::string& name, Source& source);
     };
 } // namespace vkBasalt
 

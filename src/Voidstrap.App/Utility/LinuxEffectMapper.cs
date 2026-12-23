@@ -35,12 +35,14 @@ internal static class LinuxEffectMapper
         LinuxHomepageShader.HomepageMedia? homepageMedia = LinuxHomepageShader.ResolveMedia();
         string? homepageShader = LinuxHomepageShader.Build(homepageMedia);
 
-        IReadOnlyList<string> reshadeEffects = Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply
+        bool usesReShade = Voidstrap.Integrations.RiShade.LinuxReShade.ShouldApply;
+        string? overlayDirectory = usesReShade ? Voidstrap.Integrations.RiShade.LinuxReShade.InstallOverlay() : null;
+        IReadOnlyList<string> reshadeEffects = usesReShade
             ? Voidstrap.Integrations.RiShade.LinuxReShade.EnabledEffectPaths()
             : Array.Empty<string>();
 
         return new LinuxEffectOptions(
-            Enabled: soberSharpen || MapAntiAliasing() is not null || MapFrameGenMultiplier() > 1 || homepageShader is not null || reshadeEffects.Count > 0,
+            Enabled: soberSharpen || MapAntiAliasing() is not null || MapFrameGenMultiplier() > 1 || homepageShader is not null || reshadeEffects.Count > 0 || overlayDirectory is not null,
             AntiAliasing: MapAntiAliasing(),
             AntiAliasingUltra: AntiAliasingSettings.MethodIndex is 2 or 4,
             Sharpening: soberSharpen,
@@ -53,7 +55,7 @@ internal static class LinuxEffectMapper
             ReShadeShaderPath: Voidstrap.Integrations.RiShade.LinuxReShade.ShaderDirectory,
             ReShadeTexturePath: Voidstrap.Integrations.RiShade.LinuxReShade.TextureDirectory,
             DepthCapture: App.Settings.Prop.LinuxReShadeDepth,
-            OverlayLayerDirectory: reshadeEffects.Count > 0 ? Voidstrap.Integrations.RiShade.LinuxReShade.InstallOverlay() : null);
+            OverlayLayerDirectory: overlayDirectory);
     }
 
     public static string? MapAntiAliasing()
@@ -80,7 +82,7 @@ internal static class LinuxEffectMapper
         {
             Voidstrap.Platform.Linux.LinuxEffectOptions options = CreateOptions();
 
-            if (!options.Enabled)
+            if (!options.Enabled && !System.IO.File.Exists(LinuxEffectLayers.ConfigFile))
                 return;
 
             Voidstrap.Platform.Linux.LinuxEffectLayers.WriteConfiguration(options);
