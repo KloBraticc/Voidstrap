@@ -18,7 +18,7 @@ internal static partial class PluginWeb
 
     private static readonly List<Delegate> LinuxHandlers = [];
 
-    private sealed record LinuxWebRequest(string Mod, HashSet<string> Hosts, string Url, string Title, double Width, double Height, bool Fullscreen, string[] Scripts);
+    private sealed record LinuxWebRequest(string Mod, HashSet<string> Hosts, string Url, string Title, double Width, double Height, bool Fullscreen, bool Docked, string[] Scripts);
 
     private static readonly object LinuxWebKitGate = new();
 
@@ -50,7 +50,7 @@ internal static partial class PluginWeb
             _hosts = hosts;
             _start = start;
             _scripts = scripts.Where(script => script.Length > 0).ToArray();
-            _profile = new Guid(System.Security.Cryptography.MD5.HashData(System.Text.Encoding.UTF8.GetBytes(mod)));
+            _profile = ProfileOf(mod);
             Background = System.Windows.Media.Brushes.Black;
             ContentRendered += OnHostReady;
             LayoutUpdated += OnHostReady;
@@ -91,6 +91,303 @@ internal static partial class PluginWeb
             Closed -= OnClosed;
             _view?.Dispose();
             _view = null;
+            Untrack(Mod);
+        }
+    }
+
+    private sealed class MacDockSurface : FrameworkElement, IDisposable
+    {
+        private readonly string _mod;
+
+        private readonly HashSet<string> _hosts;
+
+        private readonly string _start;
+
+        private readonly string[] _scripts;
+
+        private readonly Action _failed;
+
+        private Voidstrap.Platform.MacOS.MacOSWebView? _view;
+
+        private Window? _host;
+
+        private Rect _lastRect = Rect.Empty;
+
+        private bool _lastVisible;
+
+        private bool _disposed;
+
+        public MacDockSurface(string mod, HashSet<string> hosts, string start, string[] scripts, Action failed)
+        {
+            _mod = mod;
+            _hosts = hosts;
+            _start = start;
+            _scripts = scripts.Where(script => script.Length > 0).ToArray();
+            _failed = failed;
+            Loaded += OnLoaded;
+            LayoutUpdated += OnLayoutUpdated;
+            IsVisibleChanged += OnIsVisibleChanged;
+        }
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            _host = Window.GetWindow(this);
+            Sync();
+        }
+
+        private void OnLayoutUpdated(object? sender, EventArgs e) => Sync();
+
+        private void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => Sync();
+
+        private void Sync()
+        {
+            if (_disposed || _host == null)
+                return;
+            if (_view == null && !TryCreate(_host))
+                return;
+            Rect rect = TransformToAncestor(_host).TransformBounds(new Rect(0, 0, ActualWidth, ActualHeight));
+            bool visible = IsVisible && _host.IsVisible;
+            if (rect == _lastRect && visible == _lastVisible)
+                return;
+            _lastRect = rect;
+            _lastVisible = visible;
+            _view?.SetFrame(rect.X, rect.Y, rect.Width, rect.Height, visible);
+        }
+
+        private bool TryCreate(Window host)
+        {
+            nint native = Voidstrap.UI.MacWindowMode.ResolveNativeWindow(host);
+            if (native == 0)
+                return false;
+            try
+            {
+                _view = new Voidstrap.Platform.MacOS.MacOSWebView(native, "", "", _scripts, 0, uri => IsAllowedFrame(uri, _hosts), _start, ProfileOf(_mod), mainFrameOnly: false);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, _mod + ": the docked page could not start: " + ex.Message);
+                _failed();
+                return false;
+            }
+        }
+
+        public void Dispose()
+        {
+            if (_disposed)
+                return;
+            _disposed = true;
+            Loaded -= OnLoaded;
+            LayoutUpdated -= OnLayoutUpdated;
+            IsVisibleChanged -= OnIsVisibleChanged;
+            _view?.Dispose();
+            _view = null;
+            _host = null;
+            GC.SuppressFinalize(this);
+        }
+    }
+
+    private static Guid ProfileOf(string mod) => new(System.Security.Cryptography.MD5.HashData(System.Text.Encoding.UTF8.GetBytes(mod)));
+
+    private sealed class LinuxDockSurface : FrameworkElement, IDisposable
+    {
+        private const uint PaintInterval = 33;
+
+        private const int RevertToParent = 2;
+
+        private readonly string _mod;
+
+        private readonly HashSet<string> _hosts;
+
+        private readonly string _start;
+
+        private readonly string[] _scripts;
+
+        private readonly Action _failed;
+
+        private readonly List<Delegate> _owned = [];
+
+        private Voidstrap.UI.LinuxWebKitInterop.GSourceFunc? _paint;
+
+        private Window? _host;
+
+        private Rect _lastRect = Rect.Empty;
+
+        private uint _hostXid;
+
+        private uint _childXid;
+
+        private IntPtr _window;
+
+        private IntPtr _view;
+
+        private volatile bool _visible = true;
+
+        private volatile bool _disposed;
+
+        public LinuxDockSurface(string mod, HashSet<string> hosts, string start, string[] scripts, Action failed)
+        {
+            _mod = mod;
+            _hosts = hosts;
+            _start = start;
+            _scripts = scripts;
+            _failed = failed;
+            Loaded += OnLoaded;
+            LayoutUpdated += OnLayoutUpdated;
+            IsVisibleChanged += OnIsVisibleChanged;
+        }
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            Loaded -= OnLoaded;
+            _host = Window.GetWindow(this);
+            _hostXid = _host == null ? 0 : (uint)Voidstrap.Platform.Linux.LinuxWindowInterop.FindOwnWindowByTitle(_host.Title ?? "");
+            if (_host == null || _hostXid == 0)
+            {
+                App.Logger.WriteLine(LOG_IDENT, _mod + ": the Voidstrap window could not be found for the docked page");
+                _failed();
+                return;
+            }
+            _host.PreviewMouseDown += OnHostMouseDown;
+            Rect rect = Measure(_host);
+            _lastRect = rect;
+            string data = PluginFiles.WebDataOf(_mod);
+            Directory.CreateDirectory(data);
+            Voidstrap.UI.LinuxWebPanel.Post(() => Create(data, rect));
+        }
+
+        private Rect Measure(Window host) => TransformToAncestor(host).TransformBounds(new Rect(0, 0, ActualWidth, ActualHeight));
+
+        private void Create(string data, Rect rect)
+        {
+            if (_disposed)
+                return;
+            _view = CreateLinuxView(_mod, _hosts, _scripts, data, _owned);
+            _window = Voidstrap.UI.LinuxWebKitInterop.gtk_window_new(Voidstrap.UI.LinuxWebKitInterop.GtkWindowPopup);
+            Voidstrap.UI.LinuxWebKitInterop.gtk_window_set_decorated(_window, false);
+            Resize(rect);
+            Voidstrap.UI.LinuxWebKitInterop.PermissionHandler pressed = (_, _, _) =>
+            {
+                TakeFocus();
+                return false;
+            };
+            _owned.Add(pressed);
+            lock (LinuxHandlers)
+                LinuxHandlers.AddRange(_owned);
+            Connect(_view, "button-press-event", pressed);
+            Voidstrap.UI.LinuxWebKitInterop.gtk_container_add(_window, _view);
+            Voidstrap.UI.LinuxWebKitInterop.gtk_widget_realize(_window);
+            Voidstrap.UI.LinuxWebKitInterop.gtk_widget_show_all(_window);
+            IntPtr surface = Voidstrap.UI.LinuxWebKitInterop.gtk_widget_get_window(_window);
+            _childXid = surface == IntPtr.Zero ? 0 : Voidstrap.UI.LinuxWebKitInterop.gdk_x11_window_get_xid(surface);
+            if (_childXid == 0 || Voidstrap.UI.LinuxWebPanel.Display == IntPtr.Zero)
+            {
+                App.Logger.WriteLine(LOG_IDENT, _mod + ": the docked page could not be placed in the Voidstrap window");
+                Dispatcher.BeginInvoke(_failed);
+                return;
+            }
+            Place(rect);
+            Voidstrap.UI.LinuxWebKitInterop.webkit_web_view_load_uri(_view, _start);
+            _paint = _ => Paint();
+            Voidstrap.UI.LinuxWebKitInterop.g_timeout_add(PaintInterval, _paint, IntPtr.Zero);
+        }
+
+        private void Resize(Rect rect) =>
+            Voidstrap.UI.LinuxWebKitInterop.gtk_window_resize(_window, Math.Max(1, (int)rect.Width), Math.Max(1, (int)rect.Height));
+
+        private void Place(Rect rect)
+        {
+            IntPtr display = Voidstrap.UI.LinuxWebPanel.Display;
+            _ = Voidstrap.UI.LinuxWebKitInterop.XReparentWindow(display, _childXid, _hostXid, (int)rect.X, (int)rect.Y);
+            _ = Voidstrap.UI.LinuxWebKitInterop.XFlush(display);
+            Voidstrap.UI.LinuxWebKitInterop.gtk_widget_hide(_window);
+            if (!_visible)
+                return;
+            Voidstrap.UI.LinuxWebKitInterop.gtk_widget_show_all(_window);
+            _ = Voidstrap.UI.LinuxWebKitInterop.XMapWindow(display, _childXid);
+            _ = Voidstrap.UI.LinuxWebKitInterop.XFlush(display);
+        }
+
+        private bool Paint()
+        {
+            if (_disposed || _window == IntPtr.Zero)
+                return false;
+            IntPtr surface = Voidstrap.UI.LinuxWebKitInterop.gtk_widget_get_window(_window);
+            if (surface != IntPtr.Zero && _visible)
+            {
+                Voidstrap.UI.LinuxWebKitInterop.gdk_window_invalidate_rect(surface, IntPtr.Zero, true);
+                Voidstrap.UI.LinuxWebKitInterop.gdk_window_process_updates(surface, true);
+            }
+            return true;
+        }
+
+        private void TakeFocus()
+        {
+            if (_disposed || _childXid == 0)
+                return;
+            _ = Voidstrap.UI.LinuxWebKitInterop.XSetInputFocus(Voidstrap.UI.LinuxWebPanel.Display, _childXid, RevertToParent, 0);
+            _ = Voidstrap.UI.LinuxWebKitInterop.XFlush(Voidstrap.UI.LinuxWebPanel.Display);
+            Voidstrap.UI.LinuxWebKitInterop.gtk_widget_grab_focus(_view);
+        }
+
+        private void OnHostMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e) => Voidstrap.UI.LinuxWebPanel.Post(ReturnFocus);
+
+        private void ReturnFocus()
+        {
+            if (_hostXid == 0)
+                return;
+            _ = Voidstrap.UI.LinuxWebKitInterop.XSetInputFocus(Voidstrap.UI.LinuxWebPanel.Display, _hostXid, RevertToParent, 0);
+            _ = Voidstrap.UI.LinuxWebKitInterop.XFlush(Voidstrap.UI.LinuxWebPanel.Display);
+        }
+
+        private void OnLayoutUpdated(object? sender, EventArgs e)
+        {
+            if (_disposed || _host == null || !IsLoaded)
+                return;
+            Rect rect = Measure(_host);
+            if (rect == _lastRect)
+                return;
+            _lastRect = rect;
+            Move(rect);
+        }
+
+        private void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            _visible = IsVisible;
+            Move(_lastRect);
+        }
+
+        private void Move(Rect rect) =>
+            Voidstrap.UI.LinuxWebPanel.Post(() =>
+            {
+                if (_disposed || _window == IntPtr.Zero || _childXid == 0)
+                    return;
+                Resize(rect);
+                Place(rect);
+            });
+
+        public void Dispose()
+        {
+            if (_disposed)
+                return;
+            _disposed = true;
+            Loaded -= OnLoaded;
+            LayoutUpdated -= OnLayoutUpdated;
+            IsVisibleChanged -= OnIsVisibleChanged;
+            if (_host != null)
+                _host.PreviewMouseDown -= OnHostMouseDown;
+            _host = null;
+            Voidstrap.UI.LinuxWebPanel.Post(() =>
+            {
+                ReturnFocus();
+                if (_window != IntPtr.Zero)
+                    Voidstrap.UI.LinuxWebKitInterop.gtk_widget_destroy(_window);
+                _window = IntPtr.Zero;
+                lock (LinuxHandlers)
+                    foreach (Delegate handler in _owned)
+                        LinuxHandlers.Remove(handler);
+            });
+            GC.SuppressFinalize(this);
         }
     }
 
@@ -115,49 +412,60 @@ internal static partial class PluginWeb
         || uri.StartsWith("blob:https://", StringComparison.OrdinalIgnoreCase)
         || IsAllowedUrl(uri, hosts);
 
-    private static string CssScript(string css) =>
-        css.Length == 0
-            ? ""
-            : "if(window===window.top){const s=document.createElement('style');s.textContent="
-                + System.Text.Json.JsonSerializer.Serialize(css)
-                + ";(document.head||document.documentElement).appendChild(s);document.addEventListener('DOMContentLoaded',()=>document.head.appendChild(s));}";
-
     public static JsonObject Open(PluginManifest manifest, JsonObject request)
     {
-        (string url, HashSet<string> hosts, string title, double width, double height, string css, bool fullscreen, JsonObject? refused) = Read(manifest, request);
-        if (refused != null)
-            return refused;
-        string[] scripts = [AdShim, CssScript(css)];
+        WebRequest page = Read(manifest, request);
+        if (page.Refused != null)
+            return page.Refused;
+        string mod = manifest.Name;
+        string[] scripts = [AdShim, CssScript(page.Css)];
         if (Voidstrap.Utility.Platform.IsMacOS)
         {
+            if (page.Docked)
+                return OpenDocked(new PluginWebDock.Request(mod, page.Title, page.Width, failed => new MacDockSurface(mod, page.Hosts, page.Url, scripts, failed)));
+            Track(mod);
             Application.Current?.Dispatcher.BeginInvoke(
                 new Action(() =>
                 {
-                    MacWebWindow window = new(manifest.Name, hosts, url, scripts)
+                    MacWebWindow window = new(mod, page.Hosts, page.Url, scripts)
                     {
-                        Title = manifest.Name + ": " + title,
-                        Width = width,
-                        Height = height,
-                        WindowState = fullscreen ? System.Windows.WindowState.Maximized : System.Windows.WindowState.Normal,
+                        Title = mod + ": " + page.Title,
+                        Width = page.Width,
+                        Height = page.Height,
+                        WindowState = page.Fullscreen ? System.Windows.WindowState.Maximized : System.Windows.WindowState.Normal,
                     };
                     window.Show();
                 })
             );
-            return new JsonObject { ["ok"] = true, ["reason"] = "" };
+            return Opened(docked: false);
         }
-        LinuxWebRequest linuxRequest = new(manifest.Name, hosts, url, title, width, height, fullscreen, scripts);
-        if (!EnsureLinuxWebKit())
+        LinuxWebRequest linuxRequest = new(mod, page.Hosts, page.Url, page.Title, page.Width, page.Height, page.Fullscreen, page.Docked, scripts);
+        if (EnsureLinuxWebKit())
+            return StartLinux(linuxRequest);
+        if (!Voidstrap.Utility.Platform.IsLinux)
         {
-            if (!Voidstrap.Utility.Platform.IsLinux)
-            {
-                App.Logger.WriteLine(LOG_IDENT, manifest.Name + ": WebKitGTK is not installed on this system");
-                return new JsonObject { ["ok"] = false, ["reason"] = "WebKitGTK is not installed on this system" };
-            }
-            QueueLinuxWebRequest(linuxRequest);
-            return new JsonObject { ["ok"] = true, ["reason"] = "" };
+            App.Logger.WriteLine(LOG_IDENT, mod + ": WebKitGTK is not installed on this system");
+            return Refused("WebKitGTK is not installed on this system");
         }
-        QueueLinuxWebWindow(linuxRequest);
-        return new JsonObject { ["ok"] = true, ["reason"] = "" };
+        QueueLinuxWebRequest(linuxRequest);
+        return Opened(page.Docked);
+    }
+
+    private static JsonObject StartLinux(LinuxWebRequest request)
+    {
+        if (!Voidstrap.UI.LinuxWebPanel.EnsureGtk())
+        {
+            App.Logger.WriteLine(LOG_IDENT, request.Mod + ": the GTK web page could not start in this desktop session");
+            return Refused("the web page could not start in this desktop session");
+        }
+        if (request.Docked)
+            return OpenDocked(new PluginWebDock.Request(request.Mod, request.Title, request.Width, failed => new LinuxDockSurface(request.Mod, request.Hosts, request.Url, request.Scripts, failed)));
+        Track(request.Mod);
+        string data = PluginFiles.WebDataOf(request.Mod);
+        Directory.CreateDirectory(data);
+        Voidstrap.UI.LinuxWebPanel.Post(() => OpenLinux(request, data));
+        App.Logger.WriteLine("VoidstrapMods", request.Mod + ": opened a web window");
+        return Opened(docked: false);
     }
 
     private static bool EnsureLinuxWebKit()
@@ -170,20 +478,6 @@ internal static partial class PluginWeb
                 NativeLibrary.TryLoad(Voidstrap.UI.LinuxWebKitInterop.Gtk, out _linuxGtkLibrary);
             return _linuxGtkLibrary != IntPtr.Zero && _linuxWebKitLibrary != IntPtr.Zero;
         }
-    }
-
-    private static void QueueLinuxWebWindow(LinuxWebRequest request)
-    {
-        if (!Voidstrap.UI.LinuxWebPanel.EnsureGtk())
-        {
-            App.Logger.WriteLine(LOG_IDENT, request.Mod + ": the GTK web window could not start in this desktop session");
-            return;
-        }
-
-        string data = PluginFiles.WebDataOf(request.Mod);
-        Directory.CreateDirectory(data);
-        Voidstrap.UI.LinuxWebPanel.Post(() => OpenLinux(request.Mod, request.Hosts, request.Url, request.Title, request.Width, request.Height, request.Fullscreen, request.Scripts, data));
-        App.Logger.WriteLine("VoidstrapMods", request.Mod + ": opened a web window");
     }
 
     private static void QueueLinuxWebRequest(LinuxWebRequest request)
@@ -235,7 +529,7 @@ internal static partial class PluginWeb
                 await dispatcher.InvokeAsync(() =>
                 {
                     foreach (LinuxWebRequest request in requests)
-                        QueueLinuxWebWindow(request);
+                        StartLinux(request);
                 });
         }
         catch (Exception ex)
@@ -256,7 +550,7 @@ internal static partial class PluginWeb
         }
     }
 
-    private static void OpenLinux(string mod, HashSet<string> hosts, string url, string title, double width, double height, bool fullscreen, string[] scripts, string data)
+    private static IntPtr CreateLinuxView(string mod, HashSet<string> hosts, string[] scripts, string data, List<Delegate> owned)
     {
         IntPtr manager = Voidstrap.UI.LinuxWebKitInterop.webkit_website_data_manager_new("base-data-directory", data, "base-cache-directory", Path.Combine(data, "cache"), IntPtr.Zero);
         IntPtr view = Voidstrap.UI.LinuxWebKitInterop.webkit_web_view_new_with_context(Voidstrap.UI.LinuxWebKitInterop.webkit_web_context_new_with_website_data_manager(manager));
@@ -274,8 +568,19 @@ internal static partial class PluginWeb
             Voidstrap.UI.LinuxWebKitInterop.webkit_permission_request_deny(permissionRequest);
             return true;
         };
-        IntPtr window = Voidstrap.UI.LinuxWebKitInterop.gtk_window_new(0);
+        owned.AddRange([policy, menu, permission]);
+        Connect(view, "decide-policy", policy);
+        Connect(view, "context-menu", menu);
+        Connect(view, "permission-request", permission);
+        return view;
+    }
+
+    private static void OpenLinux(LinuxWebRequest request, string data)
+    {
+        string mod = request.Mod;
         List<Delegate> owned = [];
+        IntPtr view = CreateLinuxView(mod, request.Hosts, request.Scripts, data, owned);
+        IntPtr window = Voidstrap.UI.LinuxWebKitInterop.gtk_window_new(0);
         Voidstrap.UI.LinuxWebKitInterop.DestroyHandler destroyed = (_, _) =>
         {
             lock (LinuxWindows)
@@ -287,24 +592,22 @@ internal static partial class PluginWeb
                         LinuxWindows.Remove(mod);
                 }
             }
+            Untrack(mod);
             lock (LinuxHandlers)
                 foreach (Delegate handler in owned)
                     LinuxHandlers.Remove(handler);
         };
-        owned.AddRange([policy, menu, permission, destroyed]);
+        owned.Add(destroyed);
         lock (LinuxHandlers)
             LinuxHandlers.AddRange(owned);
-        Connect(view, "decide-policy", policy);
-        Connect(view, "context-menu", menu);
-        Connect(view, "permission-request", permission);
         Connect(window, "destroy", destroyed);
-        Voidstrap.UI.LinuxWebKitInterop.gtk_window_set_title(window, mod + ": " + title);
-        Voidstrap.UI.LinuxWebKitInterop.gtk_window_resize(window, (int)width, (int)height);
+        Voidstrap.UI.LinuxWebKitInterop.gtk_window_set_title(window, mod + ": " + request.Title);
+        Voidstrap.UI.LinuxWebKitInterop.gtk_window_resize(window, (int)request.Width, (int)request.Height);
         Voidstrap.UI.LinuxWebKitInterop.gtk_container_add(window, view);
-        if (fullscreen)
+        if (request.Fullscreen)
             Voidstrap.UI.LinuxWebKitInterop.gtk_window_fullscreen(window);
         Voidstrap.UI.LinuxWebKitInterop.gtk_widget_show_all(window);
-        Voidstrap.UI.LinuxWebKitInterop.webkit_web_view_load_uri(view, url);
+        Voidstrap.UI.LinuxWebKitInterop.webkit_web_view_load_uri(view, request.Url);
         lock (LinuxWindows)
         {
             if (!LinuxWindows.TryGetValue(mod, out List<IntPtr>? list))
@@ -337,7 +640,7 @@ internal static partial class PluginWeb
         return true;
     }
 
-    public static void CloseFor(string mod)
+    private static void CloseWindows(string mod)
     {
         if (Voidstrap.Utility.Platform.IsMacOS)
         {
@@ -367,8 +670,10 @@ internal static partial class PluginWeb
             });
     }
 #else
-    private sealed class WebWindow : Window
+    private sealed class WebSurface : System.Windows.Controls.Border, IDisposable
     {
+        private readonly string _mod;
+
         private readonly HashSet<string> _hosts;
 
         private readonly string _start;
@@ -377,39 +682,46 @@ internal static partial class PluginWeb
 
         private readonly string _css;
 
+        private readonly Action _failed;
+
         private readonly WebView2 _view = new();
 
         private CoreWebView2? _core;
 
-        private HwndSource? _source;
+        private bool _started;
 
-        private bool _fullscreen;
-
-        private System.Windows.WindowState _stateBeforeFullscreen;
+        private bool _disposed;
 
         private int _crashes;
 
         private int _blockedLogs;
 
-        public string Mod { get; }
+        public event Action<bool>? PageFullscreenChanged;
 
-        public WebWindow(string mod, HashSet<string> hosts, string start, string dataFolder, string css)
+        public WebSurface(string mod, HashSet<string> hosts, string start, string css, Action failed)
         {
-            Mod = mod;
+            _mod = mod;
             _hosts = hosts;
             _start = start;
-            _dataFolder = dataFolder;
+            _dataFolder = PluginFiles.WebDataOf(mod);
             _css = css;
-            Content = _view;
-            SourceInitialized += OnSourceInitialized;
-            Activated += OnActivated;
-            Deactivated += OnDeactivated;
+            _failed = failed;
+            Background = System.Windows.Media.Brushes.Black;
+            Child = _view;
             Loaded += OnLoaded;
-            Closed += OnClosed;
+        }
+
+        public void SetMemoryTarget(CoreWebView2MemoryUsageTargetLevel level)
+        {
+            if (_core != null)
+                _core.MemoryUsageTargetLevel = level;
         }
 
         private async void OnLoaded(object sender, RoutedEventArgs e)
         {
+            if (_started)
+                return;
+            _started = true;
             try
             {
                 Directory.CreateDirectory(_dataFolder);
@@ -418,6 +730,8 @@ internal static partial class PluginWeb
                 );
                 CoreWebView2Environment environment = await CoreWebView2Environment.CreateAsync(null, _dataFolder, options);
                 await _view.EnsureCoreWebView2Async(environment);
+                if (_disposed)
+                    return;
                 _core = _view.CoreWebView2;
                 CoreWebView2Settings settings = _core.Settings;
                 settings.AreDevToolsEnabled = false;
@@ -442,20 +756,19 @@ internal static partial class PluginWeb
                 _core.ContainsFullScreenElementChanged += OnPageFullscreen;
                 _core.WebResourceRequested += OnResourceRequested;
                 if (_css.Length > 0)
-                    await _core.AddScriptToExecuteOnDocumentCreatedAsync(
-                        "if(window===window.top){const s=document.createElement('style');s.textContent="
-                            + System.Text.Json.JsonSerializer.Serialize(_css)
-                            + ";(document.head||document.documentElement).appendChild(s);document.addEventListener('DOMContentLoaded',()=>document.head.appendChild(s));}"
-                    );
+                    await _core.AddScriptToExecuteOnDocumentCreatedAsync(CssScript(_css));
+                if (_disposed)
+                    return;
                 _core.NewWindowRequested += OnNewWindow;
                 _core.DownloadStarting += OnDownload;
                 _core.PermissionRequested += OnPermission;
                 _core.Navigate(_start);
             }
+            catch (Exception) when (_disposed) { }
             catch (Exception ex)
             {
-                App.Logger.WriteLine("VoidstrapMods", Mod + ": the web window could not start: " + ex.Message);
-                Close();
+                App.Logger.WriteLine("VoidstrapMods", _mod + ": the web page could not start: " + ex.Message);
+                _failed();
             }
         }
 
@@ -465,7 +778,7 @@ internal static partial class PluginWeb
             {
                 e.Cancel = true;
                 if (_blockedLogs++ < 5)
-                    App.Logger.WriteLine("VoidstrapMods", Mod + ": blocked a web window navigation to a host outside its list");
+                    App.Logger.WriteLine("VoidstrapMods", _mod + ": blocked a web window navigation to a host outside its list");
             }
         }
 
@@ -484,10 +797,10 @@ internal static partial class PluginWeb
 
         private void OnProcessFailed(object? sender, CoreWebView2ProcessFailedEventArgs e)
         {
-            App.Logger.WriteLine("VoidstrapMods", Mod + ": web window process failed: " + e.ProcessFailedKind + ", " + e.Reason + ", exit code " + e.ExitCode);
+            App.Logger.WriteLine("VoidstrapMods", _mod + ": web window process failed: " + e.ProcessFailedKind + ", " + e.Reason + ", exit code " + e.ExitCode);
             if (e.ProcessFailedKind == CoreWebView2ProcessFailedKind.BrowserProcessExited)
             {
-                Dispatcher.BeginInvoke(new Action(Close));
+                Dispatcher.BeginInvoke(_failed);
                 return;
             }
             if (e.ProcessFailedKind is CoreWebView2ProcessFailedKind.RenderProcessExited or CoreWebView2ProcessFailedKind.RenderProcessUnresponsive && _crashes++ < 3)
@@ -496,7 +809,72 @@ internal static partial class PluginWeb
 
         private void OnPageFullscreen(object? sender, object e)
         {
-            if (_core != null && _core.ContainsFullScreenElement != _fullscreen)
+            if (_core != null)
+                PageFullscreenChanged?.Invoke(_core.ContainsFullScreenElement);
+        }
+
+        private void OnNewWindow(object? sender, CoreWebView2NewWindowRequestedEventArgs e) => e.Handled = true;
+
+        private void OnDownload(object? sender, CoreWebView2DownloadStartingEventArgs e)
+        {
+            e.Cancel = true;
+            App.Logger.WriteLine("VoidstrapMods", _mod + ": blocked a download in a web window");
+        }
+
+        private void OnPermission(object? sender, CoreWebView2PermissionRequestedEventArgs e) => e.State = CoreWebView2PermissionState.Deny;
+
+        public void Dispose()
+        {
+            if (_disposed)
+                return;
+            _disposed = true;
+            Loaded -= OnLoaded;
+            if (_core != null)
+            {
+                _core.NavigationStarting -= OnNavigationStarting;
+                _core.FrameNavigationStarting -= OnFrameNavigationStarting;
+                _core.WebResourceRequested -= OnResourceRequested;
+                _core.ProcessFailed -= OnProcessFailed;
+                _core.ContainsFullScreenElementChanged -= OnPageFullscreen;
+                _core.NewWindowRequested -= OnNewWindow;
+                _core.DownloadStarting -= OnDownload;
+                _core.PermissionRequested -= OnPermission;
+                _core = null;
+            }
+            _view.Dispose();
+            GC.SuppressFinalize(this);
+        }
+    }
+
+    private sealed class WebWindow : Window
+    {
+        private readonly WebSurface _surface;
+
+        private HwndSource? _source;
+
+        private bool _fullscreen;
+
+        private System.Windows.WindowState _stateBeforeFullscreen = System.Windows.WindowState.Normal;
+
+        public string Mod { get; }
+
+        public WebWindow(string mod, HashSet<string> hosts, string start, string css, bool fullscreen)
+        {
+            Mod = mod;
+            _surface = new WebSurface(mod, hosts, start, css, Close);
+            _surface.PageFullscreenChanged += OnPageFullscreen;
+            Content = _surface;
+            SourceInitialized += OnSourceInitialized;
+            Activated += OnActivated;
+            Deactivated += OnDeactivated;
+            Closed += OnClosed;
+            if (fullscreen)
+                ToggleFullscreen();
+        }
+
+        private void OnPageFullscreen(bool wanted)
+        {
+            if (wanted != _fullscreen)
                 ToggleFullscreen();
         }
 
@@ -526,15 +904,13 @@ internal static partial class PluginWeb
         private void OnActivated(object? sender, EventArgs e)
         {
             RegisterHotKey(new WindowInteropHelper(this).Handle, FullscreenHotKey, 0, VirtualKeyF11);
-            if (_core != null)
-                _core.MemoryUsageTargetLevel = CoreWebView2MemoryUsageTargetLevel.Normal;
+            _surface.SetMemoryTarget(CoreWebView2MemoryUsageTargetLevel.Normal);
         }
 
         private void OnDeactivated(object? sender, EventArgs e)
         {
             UnregisterHotKey(new WindowInteropHelper(this).Handle, FullscreenHotKey);
-            if (_core != null)
-                _core.MemoryUsageTargetLevel = CoreWebView2MemoryUsageTargetLevel.Low;
+            _surface.SetMemoryTarget(CoreWebView2MemoryUsageTargetLevel.Low);
         }
 
         private IntPtr OnWindowMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
@@ -547,37 +923,17 @@ internal static partial class PluginWeb
             return IntPtr.Zero;
         }
 
-        private void OnNewWindow(object? sender, CoreWebView2NewWindowRequestedEventArgs e) => e.Handled = true;
-
-        private void OnDownload(object? sender, CoreWebView2DownloadStartingEventArgs e)
-        {
-            e.Cancel = true;
-            App.Logger.WriteLine("VoidstrapMods", Mod + ": blocked a download in a web window");
-        }
-
-        private void OnPermission(object? sender, CoreWebView2PermissionRequestedEventArgs e) => e.State = CoreWebView2PermissionState.Deny;
-
         private void OnClosed(object? sender, EventArgs e)
         {
-            Loaded -= OnLoaded;
             Closed -= OnClosed;
             SourceInitialized -= OnSourceInitialized;
             Activated -= OnActivated;
             Deactivated -= OnDeactivated;
             UnregisterHotKey(new WindowInteropHelper(this).Handle, FullscreenHotKey);
             _source?.RemoveHook(OnWindowMessage);
-            if (_core != null)
-            {
-                _core.NavigationStarting -= OnNavigationStarting;
-                _core.FrameNavigationStarting -= OnFrameNavigationStarting;
-                _core.WebResourceRequested -= OnResourceRequested;
-                _core.ProcessFailed -= OnProcessFailed;
-                _core.ContainsFullScreenElementChanged -= OnPageFullscreen;
-                _core.NewWindowRequested -= OnNewWindow;
-                _core.DownloadStarting -= OnDownload;
-                _core.PermissionRequested -= OnPermission;
-            }
-            _view.Dispose();
+            _surface.PageFullscreenChanged -= OnPageFullscreen;
+            _surface.Dispose();
+            Untrack(Mod);
         }
     }
 
@@ -612,6 +968,13 @@ internal static partial class PluginWeb
 
 #endif
 
+    private static string CssScript(string css) =>
+        css.Length == 0
+            ? ""
+            : "(css=>{if(window!==window.top)return;try{const sheet=new CSSStyleSheet();sheet.replaceSync(css);document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet];}catch{const style=document.createElement('style');style.textContent=css;const add=()=>{if(!style.isConnected)(document.head||document.documentElement).appendChild(style);};add();document.addEventListener('DOMContentLoaded',add);window.addEventListener('load',add);}})("
+                + System.Text.Json.JsonSerializer.Serialize(css)
+                + ");";
+
     private static bool IsAllowedUrl(string url, HashSet<string> hosts) =>
         Uri.TryCreate(url, UriKind.Absolute, out Uri? uri)
         && uri.Scheme == Uri.UriSchemeHttps
@@ -619,34 +982,87 @@ internal static partial class PluginWeb
         && !uri.Host.EndsWith("roblox.com", StringComparison.OrdinalIgnoreCase)
         && !PluginNative.IsCollectingHost(uri.Host);
 
+    private static readonly Dictionary<string, int> OpenWindows = new(StringComparer.Ordinal);
+
+    private static void Track(string mod)
+    {
+        lock (OpenWindows)
+            OpenWindows[mod] = OpenWindows.GetValueOrDefault(mod) + 1;
+    }
+
+    private static void Untrack(string mod)
+    {
+        lock (OpenWindows)
+            if (OpenWindows.TryGetValue(mod, out int count))
+            {
+                if (count > 1)
+                    OpenWindows[mod] = count - 1;
+                else
+                    OpenWindows.Remove(mod);
+            }
+    }
+
+    private static JsonObject Opened(bool docked) =>
+        new()
+        {
+            ["ok"] = true,
+            ["reason"] = "",
+            ["docked"] = docked,
+        };
+
+    private static JsonObject Refused(string reason) =>
+        new()
+        {
+            ["ok"] = false,
+            ["reason"] = reason,
+            ["docked"] = false,
+        };
+
+    private static JsonObject OpenDocked(PluginWebDock.Request request) =>
+        PluginWebDock.Open(request) is { } reason ? Refused(reason) : Opened(docked: true);
+
+    public static bool Close(string mod)
+    {
+        bool open = PluginWebDock.IsOpen(mod);
+        lock (OpenWindows)
+            open |= OpenWindows.ContainsKey(mod);
+        CloseFor(mod);
+        return open;
+    }
+
+    public static void CloseFor(string mod)
+    {
+        PluginWebDock.Close(mod);
+        CloseWindows(mod);
+    }
+
 #if !CROSSPLAT
     public static JsonObject Open(PluginManifest manifest, JsonObject request)
     {
-        (string url, HashSet<string> hosts, string title, double width, double height, string css, bool fullscreen, JsonObject? refused) = Read(manifest, request);
-        if (refused != null)
-            return refused;
+        WebRequest page = Read(manifest, request);
+        if (page.Refused != null)
+            return page.Refused;
+        string mod = manifest.Name;
+        if (page.Docked)
+            return OpenDocked(new PluginWebDock.Request(mod, page.Title, page.Width, failed => new WebSurface(mod, page.Hosts, page.Url, page.Css, failed)));
+        Track(mod);
         Application.Current?.Dispatcher.BeginInvoke(
             new Action(() =>
             {
-                WebWindow window = new(manifest.Name, hosts, url, PluginFiles.WebDataOf(manifest.Name), css)
+                WebWindow window = new(mod, page.Hosts, page.Url, page.Css, page.Fullscreen)
                 {
-                    Title = manifest.Name + ": " + title,
-                    Width = width,
-                    Height = height,
+                    Title = mod + ": " + page.Title,
+                    Width = page.Width,
+                    Height = page.Height,
                 };
-                if (fullscreen)
-                {
-                    window.WindowStyle = WindowStyle.None;
-                    window.WindowState = System.Windows.WindowState.Maximized;
-                }
                 window.Show();
             })
         );
-        App.Logger.WriteLine("VoidstrapMods", manifest.Name + ": opened a web window");
-        return new JsonObject { ["ok"] = true, ["reason"] = "" };
+        App.Logger.WriteLine("VoidstrapMods", mod + ": opened a web window");
+        return Opened(docked: false);
     }
 
-    public static void CloseFor(string mod) =>
+    private static void CloseWindows(string mod) =>
         Application.Current?.Dispatcher.BeginInvoke(
             new Action(() =>
             {
@@ -656,29 +1072,47 @@ internal static partial class PluginWeb
         );
 #endif
 
-    private static (string Url, HashSet<string> Hosts, string Title, double Width, double Height, string Css, bool Fullscreen, JsonObject? Refused) Read(PluginManifest manifest, JsonObject request)
+    private sealed record WebRequest(
+        string Url,
+        HashSet<string> Hosts,
+        string Title,
+        double Width,
+        double Height,
+        string Css,
+        bool Fullscreen,
+        bool Docked,
+        JsonObject? Refused
+    );
+
+    private static WebRequest Read(PluginManifest manifest, JsonObject request)
     {
         string url = request["url"]?.ToString() ?? "";
         HashSet<string> hosts = new(manifest.NetworkHosts, StringComparer.OrdinalIgnoreCase);
         string css = request["css"]?.ToString() ?? "";
-        JsonObject? refused = null;
+        string dock = request["dock"]?.ToString() ?? "";
+        bool docked = dock.Length > 0;
+        string? reason = null;
         if (!IsAllowedUrl(url, hosts))
-            refused = new JsonObject { ["ok"] = false, ["reason"] = "the url must be https, its host listed under network in plugin.json, and never roblox.com" };
+            reason = "the url must be https, its host listed under network in plugin.json, and never roblox.com";
         else if (url.Length > 512 || (new Uri(url).Query.Length > 64 && !ModLibraryReview.AllowedHosts.Contains(new Uri(url).Host)))
-            refused = new JsonObject { ["ok"] = false, ["reason"] = "the url is too long, sites outside the trusted list allow a query of 64 characters at most" };
+            reason = "the url is too long, sites outside the trusted list allow a query of 64 characters at most";
         else if (css.Contains("url(", StringComparison.OrdinalIgnoreCase) || css.Contains("@import", StringComparison.OrdinalIgnoreCase) || css.Contains("http", StringComparison.OrdinalIgnoreCase) || css.Contains("image-set", StringComparison.OrdinalIgnoreCase))
-            refused = new JsonObject { ["ok"] = false, ["reason"] = "css cannot load anything from other addresses" };
+            reason = "css cannot load anything from other addresses";
         else if (css.Length > 8000)
-            refused = new JsonObject { ["ok"] = false, ["reason"] = "css can be at most 8000 characters" };
-        return (
+            reason = "css can be at most 8000 characters";
+        else if (docked && dock != "right")
+            reason = "dock can only be right";
+        double? width = request["width"] is JsonValue w && w.TryGetValue(out double wide) ? wide : null;
+        return new WebRequest(
             url,
             hosts,
             request["title"]?.ToString() ?? manifest.Name,
-            request["width"] is JsonValue w && w.TryGetValue(out double wide) ? Math.Clamp(wide, 240, 2400) : 900,
+            docked ? Math.Clamp(width ?? PluginWebDock.DefaultWidth, PluginWebDock.MinWidth, PluginWebDock.MaxWidth) : Math.Clamp(width ?? 900, 240, 2400),
             request["height"] is JsonValue h && h.TryGetValue(out double tall) ? Math.Clamp(tall, 200, 1600) : 620,
             css,
             request["fullscreen"] is JsonValue full && full.TryGetValue(out bool wantFull) && wantFull,
-            refused
+            docked,
+            reason == null ? null : Refused(reason)
         );
     }
 }

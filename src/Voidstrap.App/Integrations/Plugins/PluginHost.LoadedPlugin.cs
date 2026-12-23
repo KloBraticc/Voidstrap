@@ -64,7 +64,8 @@ public static partial class PluginHost
 			      list: path => parse(host.filesList(String(path || '')))
 			    }),
 			    web: Object.freeze({
-			      open: request => parse(host.webOpen(JSON.stringify(request || {})))
+			      open: request => parse(host.webOpen(JSON.stringify(request || {}))),
+			      close: () => host.webClose()
 			    }),
 			    ui: Object.freeze({
 			      resolve: () => elements,
@@ -669,6 +670,18 @@ public static partial class PluginHost
                         if (NeedOrSimulate(PluginManifest.WebPermission))
                             return "{\"ok\":true,\"reason\":\"\",\"docked\":false}";
                         return PluginWeb.Open(Manifest, JsonNode.Parse(Arg(a, 0)) as JsonObject ?? new JsonObject()).ToJsonString();
+                    }
+                )
+            );
+            host.Set(
+                "webClose",
+                Host(
+                    "webClose",
+                    _ =>
+                    {
+                        if (NeedOrSimulate(PluginManifest.WebPermission))
+                            return false;
+                        return PluginWeb.Close(Name);
                     }
                 )
             );

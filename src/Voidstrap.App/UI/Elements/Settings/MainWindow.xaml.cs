@@ -5904,6 +5904,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             _ = RefreshFriendsBadgeAsync();
             _ = WarmPrivateServersAsync();
             Voidstrap.Integrations.Plugins.PluginTheme.ReapplyActiveBrushes();
+            Voidstrap.Integrations.Plugins.PluginWebDock.Attach(this);
             Voidstrap.Integrations.Plugins.PluginWindow.ApplyPending(this);
             Voidstrap.Integrations.Plugins.PluginAnchors.ApplyAll();
             ApplyUiZoom();
@@ -7910,6 +7911,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         AppMenuPopup.Closing -= AppMenuPopup_Closing;
         AppMenuPopup.Closed -= OverlayPopup_Closed;
         Voidstrap.Integrations.Plugins.PluginModPages.Changed -= OnModPagesChanged;
+        Voidstrap.Integrations.Plugins.PluginWebDock.Detach(this);
         RootNavigation.NavigationFailed -= OnNavigationFailed;
         RootNavigation.Navigated -= SaveNavigation;
         RootNavigation.Navigated -= RootNavigation_RpcNavigated;

@@ -209,7 +209,7 @@
   export interface ElementProps {
     Box: CommonStyleProps & { direction?: 'row' | 'column'; wrap?: boolean; gap?: number; title?: string };
     Stack: CommonStyleProps & { direction?: 'row' | 'column'; wrap?: boolean; gap?: number };
-    Wrap: CommonStyleProps & { direction?: 'row' | 'column'; itemWidth?: number; itemHeight?: number };
+    Wrap: CommonStyleProps & { direction?: 'row' | 'column'; itemWidth?: number; itemHeight?: number; gap?: number };
     Grid: CommonStyleProps & { columns?: number | Array<number | string>; rows?: number | Array<number | string>; gap?: number };
     Scroll: CommonStyleProps & { maxHeight?: number; horizontal?: boolean };
     Canvas: CommonStyleProps;
@@ -221,9 +221,9 @@
     Toggle: CommonStyleProps & { label?: string; checked?: boolean; disabled?: boolean; onChange?: (checked: boolean) => void | Promise<void> };
     CheckBox: CommonStyleProps & { label?: string; checked?: boolean; disabled?: boolean; onChange?: (checked: boolean) => void | Promise<void> };
     TextInput: CommonStyleProps & { value?: string; placeholder?: string; multiline?: boolean; readOnly?: boolean; disabled?: boolean; onChange?: (text: string) => void | Promise<void>; onSubmit?: (text: string) => void | Promise<void> };
-    NumberInput: CommonStyleProps & { label?: string; value?: number; min?: number; max?: number; step?: number; onChange?: (value: number) => void | Promise<void> };
-    Slider: CommonStyleProps & { label?: string; value?: number; min?: number; max?: number; step?: number; onChange?: (value: number) => void | Promise<void> };
-    Select: CommonStyleProps & { options?: Array<string | { value: string; label?: string }>; selected?: string; value?: string; onChange?: (value: string) => void | Promise<void> };
+    NumberInput: CommonStyleProps & { label?: string; value?: number; min?: number; max?: number; step?: number; disabled?: boolean; onChange?: (value: number) => void | Promise<void> };
+    Slider: CommonStyleProps & { label?: string; value?: number; min?: number; max?: number; step?: number; disabled?: boolean; onChange?: (value: number) => void | Promise<void> };
+    Select: CommonStyleProps & { options?: Array<string | { value: string; label?: string }>; selected?: string; value?: string; disabled?: boolean; onChange?: (value: string) => void | Promise<void> };
     ProgressBar: CommonStyleProps & { value?: number; max?: number; indeterminate?: boolean };
     InfoBar: CommonStyleProps & { title?: string; message?: string; severity?: 'info' | 'success' | 'warning' | 'error'; open?: boolean };
     Divider: CommonStyleProps;
@@ -333,7 +333,8 @@
       list(path?: string): { name: string; folder: boolean; size: number }[];
     };
     web: {
-      open(request: { url: string; title?: string; width?: number; height?: number; fullscreen?: boolean; css?: string }): { ok: boolean; reason: string };
+      open(request: { url: string; title?: string; width?: number; height?: number; fullscreen?: boolean; css?: string; dock?: 'right' }): { ok: boolean; reason: string; docked: boolean };
+      close(): boolean;
     };
     app: {
       readonly version: string;

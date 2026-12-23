@@ -232,11 +232,16 @@ public static class McpGuides
 		  ui.render                render a pane, page, banner, dialog or widget. Payload { component, requestId, plugin, surface }.
 		  cursor.move              cursor moved, throttled to about 16 ms. cursor.down, cursor.up, cursor.enter, cursor.leave.
 		  cursor.scroll            mouse wheel, throttled to about 80 ms, payload adds delta.
+		  ui.event                 a click from $.ui.listen or a $.modpages action entry, payload { id, plugin, event, name, type, text, window }.
+		  game.join, game.leave    payload { placeId, universeId, jobId }.
+		  page.navigate            the user opened another page, payload { page }.
+		  settings.changed         a mod changed a setting, payload { name, plugin }.
+		  Every event except roblox.launch and ui.render runs separately for each mod, so a mod that does not call next never blocks another one.
 
 		$ API
 		  $.log(text)                                   write to the Voidstrap log.
-		  $.toast(title, text)                          system notification.
-		  $.app.version, $.app.platform                 app version and windows or linux.
+		  $.ui.toast(title, text)                       system notification.
+		  $.app.version, $.app.platform                 app version and windows, linux or macos.
 		  $.app.texts()                                 every active text override as { 'text:Hello': 'Hi' }.
 		  $.app.setText(target, text)                   override any UI text. target is 'text:<exact original>' or 'name:<element>'.
 		                                                Empty text removes the override. Persists across restarts.
@@ -261,14 +266,15 @@ public static class McpGuides
 		  $.clock.after(ms, fn), $.clock.every, cancel  timers. every has no fixed minimum, use the slowest rate that looks right.
 		  $.net.fetch({ url, method, body, headers })   https only, hosts must be listed in plugin.json network. Promise based.
 		  $.roblox.launch(request)                      start a place. $.roblox.request needs the roblox-account permission.
-		  $.clipboard.set / get                         clipboard access.
+		  $.clipboard.set / get                         clipboard access, needs the clipboard permission.
+		  $.web.open / close                            web page in its own window or docked in the main window, needs the web permission.
 		  $.cursor.get()                                live cursor state { ready, x, y, screenX, screenY, windowWidth, windowHeight,
 		                                                insideWindow, isDown, button, windowTitle }. ready is false until the first
 		                                                mouse event, request it from a cursor.move hook for real values.
 		  $.sidebar.addPage / removePage / set / get    sidebar pages.
-		  $.modpages.addPage / removePage               pages inside the Voidstrap Mods tab.
+		  $.modpages.add / remove / list                entries in the Voidstrap Mods menu at the top. action: true sends ui.event instead of opening a page.
 		  $.nav.open / pages / current                  navigation.
-		  $.theme.set({ backgroundFilePath, gradientOpacity, blackOverlayOpacity, displayEverywhere, accentColor, zoom, ... })
+		  $.theme.set({ backgroundFilePath, gradientOpacity, blackOverlayOpacity, displayEverywhere, accentColor, uiZoomPercent, ... })
 		  $.window.get / set                            main window geometry and state.
 
 		LIMITS AND GUARDS
@@ -323,7 +329,7 @@ public static class McpGuides
 		  absolute paths. Only data, text, media and font types. Executables, scripts such as .bat or .ps1, and archives can never be stored, and
 		  program headers are checked inside any file. 16 MB per file, 256 MB and 4096 files per mod. There is no way to run anything.
 
-		  web: $.web.open({ url, title, width, height, fullscreen, css }) opens a web window: WebView2 on Windows, WebKitGTK 4.1 on Linux (Voidstrap prepares it when missing), WKWebView on macOS using the system WebKit. Ads are blocked, on Linux and macOS by a page script, which is weaker. css is added to the page. On Windows F11 toggles fullscreen. Requests are not routed through the app except ad hosts, so games stay fast. A crashed page reloads up to 3 times. https only, hosts must be under
+		  web: $.web.open({ url, title, width, height, fullscreen, css }) opens a web window: WebView2 on Windows, WebKitGTK 4.1 on Linux (Voidstrap prepares it when missing), WKWebView on macOS using the system WebKit. Ads are blocked, on Linux and macOS by a page script, which is weaker. css is added to the page. On Windows F11 toggles fullscreen. dock: 'right' shows the page inside the main Voidstrap window instead: the page area shrinks to make room, width is 240 to 700 and at most 45 percent of the window, height and fullscreen are ignored, and one mod at a time can use it. It appears once the main window is open, so it is safe to call in session.start. The user closes it with the X above it. $.web.close() closes everything this mod opened and returns true when something was open, which makes a toggle one line. Requests are not routed through the app except ad hosts, so games stay fast. A crashed page reloads up to 3 times. https only, hosts must be under
 		  network in plugin.json, never roblox.com. Own browser profile per mod, so no Roblox login. Downloads, popups, permissions, dev tools,
 		  host objects and web messages are all off.
 
