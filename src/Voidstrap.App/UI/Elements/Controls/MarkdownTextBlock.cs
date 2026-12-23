@@ -21,10 +21,10 @@ namespace Voidstrap.UI.Elements.Controls;
 [Localizability(LocalizationCategory.Text)]
 internal sealed class MarkdownTextBlock : TextBlock
 {
-    private static readonly MarkdownPipeline _markdownPipeline = new MarkdownPipelineBuilder()
+    private static readonly Lazy<MarkdownPipeline> _markdownPipeline = new(() => new MarkdownPipelineBuilder()
         .UseEmphasisExtras(EmphasisExtraOptions.Marked)
         .UseSoftlineBreakAsHardlineBreak()
-        .Build();
+        .Build());
 
     private static readonly SolidColorBrush HighlightBrush = CreateHighlightBrush();
 
@@ -178,7 +178,7 @@ internal sealed class MarkdownTextBlock : TextBlock
 
     private void BuildMarkdownInlines(string markdown)
     {
-        MarkdownDocument markdownDocument = Markdown.Parse(markdown, _markdownPipeline);
+        MarkdownDocument markdownDocument = Markdown.Parse(markdown, _markdownPipeline.Value);
         Inlines.Clear();
         Markdig.Syntax.Block? block = markdownDocument.LastOrDefault();
         foreach (Markdig.Syntax.Block item in markdownDocument)
