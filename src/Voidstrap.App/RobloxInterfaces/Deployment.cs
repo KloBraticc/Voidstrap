@@ -133,14 +133,14 @@ public static class Deployment
         ValidateBinaryType(binaryType);
         string channel = string.IsNullOrEmpty(inputChannel) ? App.Settings.Prop.Channel : inputChannel;
         bool isDefault = string.Equals(channel, "production", StringComparison.OrdinalIgnoreCase);
-        App.Logger.WriteLine("Deployment::GetInfo", "Fetching deploy info for channel " + channel);
         string cacheKey = channel + "|" + binaryType;
         if (ClientVersionCache.TryGetValue(cacheKey, out ClientVersion? value))
         {
-            App.Logger.WriteLine("Deployment::GetInfo", "Using cached deploy info");
+            App.Logger.WriteLine("Deployment::GetInfo", "Using cached deploy info for channel " + channel);
             resolvedChannel?.Invoke(channel);
             return value;
         }
+        App.Logger.WriteLine("Deployment::GetInfo", "Fetching deploy info for channel " + channel);
         try
         {
             ClientVersion clientVersion = await SafeGetJson<ClientVersion>(channel, binaryType, cancellationToken);
