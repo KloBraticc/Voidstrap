@@ -71,7 +71,7 @@ internal static class LinuxSessionHandoff
             long remaining = deadline - Environment.TickCount64;
             if (remaining <= 0)
                 return false;
-            await Task.Delay((int)Math.Min(remaining, 250), cancellationToken).ConfigureAwait(false);
+            await Task.Delay((int)Math.Min(remaining, 500), cancellationToken).ConfigureAwait(false);
         }
     }
 

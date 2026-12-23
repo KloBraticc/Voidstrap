@@ -196,8 +196,11 @@ public partial class Watcher : IDisposable
         try
         {
             _robloxClientProcess = Process.GetProcessById(_watcherData.ProcessId);
-            _robloxClientProcess.EnableRaisingEvents = true;
-            _robloxClientProcess.Exited += OnRobloxClientExited;
+            if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+            {
+                _robloxClientProcess.EnableRaisingEvents = true;
+                _robloxClientProcess.Exited += OnRobloxClientExited;
+            }
             Voidstrap.Integrations.Overlays.OverlayHub.SetRobloxProcessRunning(true);
             if (_robloxClientProcess.HasExited)
                 Voidstrap.Integrations.Overlays.OverlayHub.SetRobloxProcessRunning(false);
@@ -1019,6 +1022,7 @@ public partial class Watcher : IDisposable
             await controllerCancellation.CancelAsync().ConfigureAwait(false);
             await controllerFeedback.ConfigureAwait(false);
         }
+        Voidstrap.Integrations.Overlays.OverlayHub.SetRobloxProcessRunning(false);
         Voidstrap.Integrations.Fullscreen.RobloxTitleBarGuard.Shutdown();
         if (AnotherRobloxRunning(_watcherData.ProcessId))
         {
@@ -1079,8 +1083,11 @@ public partial class Watcher : IDisposable
         {
             using Process process = Process.GetProcessById(processId);
             processName = process.ProcessName;
-            await process.WaitForExitAsync(token).ConfigureAwait(false);
-            return;
+            if (!Voidstrap.Utility.Platform.UsesLinuxHost)
+            {
+                await process.WaitForExitAsync(token).ConfigureAwait(false);
+                return;
+            }
         }
         catch (ArgumentException)
         {

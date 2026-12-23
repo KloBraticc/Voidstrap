@@ -159,22 +159,29 @@ public sealed class LinuxSoberProcessProbe : ISoberProcessProbe
 		done
 		""";
 
+	private static int _liveProcessId;
+
 	private static bool HasLiveSoberProcess()
 	{
-		foreach (int processId in GetSandboxProcessIds())
-		{
-			string exe = "/proc/" + processId.ToString(CultureInfo.InvariantCulture) + "/exe";
-			if (!string.Equals(UnixSystem.ReadProcFile(processId, "comm")?.Trim(), SoberProcessName, StringComparison.Ordinal)
-				&& !(string.Equals(new FileInfo(exe).LinkTarget, "/app/bin/sober", StringComparison.Ordinal) && IsSoberCgroup(processId)))
-				continue;
-			string? status = UnixSystem.ReadProcFile(processId, "stat");
-			if (status is null)
-				continue;
-			int state = status.LastIndexOf(')') + 2;
-			if (state >= 2 && state < status.Length && status[state] is not ('Z' or 'X'))
-				return true;
-		}
-		return false;
+		int known = Volatile.Read(ref _liveProcessId);
+		if (known > 0 && IsLiveSoberProcess(known))
+			return true;
+		int live = GetSandboxProcessIds().FirstOrDefault(IsLiveSoberProcess);
+		Volatile.Write(ref _liveProcessId, live);
+		return live > 0;
+	}
+
+	private static bool IsLiveSoberProcess(int processId)
+	{
+		string exe = "/proc/" + processId.ToString(CultureInfo.InvariantCulture) + "/exe";
+		if (!string.Equals(UnixSystem.ReadProcFile(processId, "comm")?.Trim(), SoberProcessName, StringComparison.Ordinal)
+			&& !(string.Equals(new FileInfo(exe).LinkTarget, "/app/bin/sober", StringComparison.Ordinal) && IsSoberCgroup(processId)))
+			return false;
+		string? status = UnixSystem.ReadProcFile(processId, "stat");
+		if (status is null)
+			return false;
+		int state = status.LastIndexOf(')') + 2;
+		return state >= 2 && state < status.Length && status[state] is not ('Z' or 'X');
 	}
 
 	public static IReadOnlyList<int> GetSandboxProcessIds()
