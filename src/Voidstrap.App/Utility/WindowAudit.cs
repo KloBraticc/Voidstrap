@@ -7926,6 +7926,36 @@ internal static class WindowAudit
         if (!escape.Handled || !PumpUntil(() => !card.IsVisible
                 && dialog.RenderSize == closedSize, 4000))
             throw new InvalidOperationException("Escape did not dismiss the portable account menu");
+
+        AuditPortableAccountMenuWithBackground(selector, card);
+    }
+
+    private static void AuditPortableAccountMenuWithBackground(FrameworkElement selector, FrameworkElement card)
+    {
+        UI.GlobalBackground.State previous = UI.GlobalBackground.Current;
+        string background = Path.Combine(Path.GetTempPath(), "voidstrap-menu-background-" + Guid.NewGuid().ToString("N") + ".png");
+        try
+        {
+            File.WriteAllBytes(background, Convert.FromBase64String(
+                "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEUlEQVR4nGO4y/D/PwMIwBgAPX8FtydZjwQAAAAASUVORK5CYII="));
+            UI.GlobalBackground.Update(background, 1.0, 0.0, displayEverywhere: true);
+            for (int i = 0; i < 2; i++)
+            {
+                selector.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, selector));
+                if (!PumpUntil(() => card.IsVisible && card.ActualHeight > 0, 4000))
+                    throw new InvalidOperationException("The portable account menu did not open with a global background");
+                Pump(100);
+                selector.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, selector));
+                if (!PumpUntil(() => !card.IsVisible, 4000))
+                    throw new InvalidOperationException("The portable account menu did not close with a global background");
+            }
+        }
+        finally
+        {
+            UI.GlobalBackground.Update(previous.FilePath, previous.GradientOpacity, previous.BlackOverlayOpacity, previous.DisplayEverywhere);
+            Pump(100);
+            File.Delete(background);
+        }
     }
 
     private static bool IsLaunchAccountMenuBelow(LaunchMenuDialog dialog)

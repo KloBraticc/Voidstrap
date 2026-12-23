@@ -339,6 +339,7 @@ public static class GlobalBackground
                 window == null
                 || IsProtectedLinuxOverlay(window)
                 || window is Voidstrap.UI.Elements.Settings.MainWindow
+                || window is PortableMenuWindow
                 || (window.GetType().Namespace ?? string.Empty).Contains("Bootstrapper", StringComparison.OrdinalIgnoreCase)
             )
             {
