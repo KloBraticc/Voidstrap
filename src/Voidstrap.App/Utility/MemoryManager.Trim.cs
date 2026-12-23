@@ -47,13 +47,16 @@ namespace Voidstrap.Utility
         private static readonly IntPtr CurrentProcess = new IntPtr(-1);
 
         private const int TrimLoopMs = 1000;
-        private const int TrimIdleMs = 800;
+        private const int TrimIdleMs = 60000;
+        private const int TrimBackgroundMs = 5000;
         private const int TrimMinIntervalMs = 2000;
         private const long TrimThresholdBytes = 16L * 1024 * 1024;
 
         private static CancellationTokenSource? _trimCts;
         private static Task? _trimTask;
         private static long _lastTrimTicks;
+        private static long _lastForegroundTicks;
+        private static bool _trimmedForGameplay;
 
         private static void StartTrimLoop()
         {
@@ -111,69 +114,52 @@ namespace Voidstrap.Utility
 
         public static void TrimAfterNavigation()
         {
-            if (Platform.IsLinux)
+            if (!Platform.IsLinux || Interlocked.Exchange(ref _navigationTrimPending, 1) != 0)
+                return;
+            _ = Task.Run(async () =>
             {
-                if (Interlocked.Exchange(ref _navigationTrimPending, 1) != 0)
-                    return;
-                _ = Task.Run(async () =>
+                try
                 {
-                    try
-                    {
-                        await Task.Delay(TrimAfterNavigationMs).ConfigureAwait(false);
-                        if (Volatile.Read(ref _windowActive) != 0)
-                            Voidstrap.UI.LinuxWindowMemory.TrimAfterNavigation();
-                    }
-                    finally
-                    {
-                        Volatile.Write(ref _navigationTrimPending, 0);
-                    }
-                });
-                return;
-            }
-
-            if (!Platform.IsWindows || _trimCts == null || Interlocked.Exchange(ref _navigationTrimPending, 1) != 0)
-                return;
-            CancellationToken token = _trimCts.Token;
-            _ = Task.Run(TrimWorkingSet);
-            _ = Task.Run(() => TrimAfterNavigationAsync(token));
+                    await Task.Delay(TrimAfterNavigationMs).ConfigureAwait(false);
+                    if (Volatile.Read(ref _windowActive) != 0)
+                        Voidstrap.UI.LinuxWindowMemory.TrimAfterNavigation();
+                }
+                finally
+                {
+                    Volatile.Write(ref _navigationTrimPending, 0);
+                }
+            });
         }
 
-        private static async Task TrimAfterNavigationAsync(CancellationToken token)
-        {
-            try
-            {
-                await Task.Delay(TrimAfterNavigationMs, token).ConfigureAwait(false);
-                TrimWorkingSet();
-            }
-            catch (OperationCanceledException)
-            {
-            }
-            finally
-            {
-                Volatile.Write(ref _navigationTrimPending, 0);
-            }
-        }
-
-        private static void TrimWorkingSet()
+        private static bool TrimWorkingSet()
         {
             ProcessMemoryCounters counters = new ProcessMemoryCounters { Size = (uint)Marshal.SizeOf<ProcessMemoryCounters>() };
             if (!GetProcessMemoryInfo(CurrentProcess, ref counters, counters.Size) || (long)counters.PrivateWorkingSetSize < TrimThresholdBytes)
-                return;
-            SetProcessWorkingSetSizeEx(CurrentProcess, -1, -1, 0);
-            Volatile.Write(ref _lastTrimTicks, Environment.TickCount64);
+                return false;
+            _lastTrimTicks = Environment.TickCount64;
+            return SetProcessWorkingSetSizeEx(CurrentProcess, -1, -1, 0);
+        }
+
+        private static bool HasNoInputFor(int milliseconds)
+        {
+            LastInputInfo input = new LastInputInfo { Size = (uint)Marshal.SizeOf<LastInputInfo>() };
+            return GetLastInputInfo(ref input) && unchecked((uint)Environment.TickCount - input.Time) >= milliseconds;
         }
 
         private static void TrimIfIdle()
         {
-            if (Volatile.Read(ref _gameplayActive) != 0)
-                return;
             long now = Environment.TickCount64;
-            if (now - Volatile.Read(ref _lastTrimTicks) < TrimMinIntervalMs)
+            bool foreground = IsAppForeground();
+            if (foreground)
+                _lastForegroundTicks = now;
+            bool gameplay = Volatile.Read(ref _gameplayActive) != 0;
+            if (!gameplay)
+                _trimmedForGameplay = false;
+            if (_trimmedForGameplay || now - _lastTrimTicks < TrimMinIntervalMs)
                 return;
-            LastInputInfo input = new LastInputInfo { Size = (uint)Marshal.SizeOf<LastInputInfo>() };
-            if (IsAppForeground() && GetLastInputInfo(ref input) && unchecked((uint)Environment.TickCount - input.Time) < TrimIdleMs)
-                return;
-            TrimWorkingSet();
+            bool unused = foreground ? HasNoInputFor(TrimIdleMs) : now - _lastForegroundTicks >= TrimBackgroundMs;
+            if (unused && TrimWorkingSet())
+                _trimmedForGameplay = gameplay;
         }
     }
 }
