@@ -4996,6 +4996,10 @@ internal static class WindowAudit
             Emit(popoutPlaced && fallback
                 ? "session dock popout audit: PASS, on screen native window and game icon fallback"
                 : $"session dock popout audit: FAIL, placed {popoutPlaced}, icon fallback {fallback}");
+            Voidstrap.Platform.Linux.LinuxWindowInterop.TryFocusWindow(proxyHandle);
+            Integrations.Overlays.RobloxWindowTracker.Refresh();
+            dock.ToggleFromHotkey();
+            AuditLinuxDockToolTips(dock);
         }
         finally
         {
@@ -5007,6 +5011,105 @@ internal static class WindowAudit
             overlayInGame.SetValue(null, inGame);
             Environment.SetEnvironmentVariable("WAYLAND_DISPLAY", null);
         }
+    }
+
+    private static void AuditLinuxDockToolTips(UI.Elements.Overlay.SessionDock dock)
+    {
+        OverlayLayoutSettings previous = App.Settings.Prop.OverlayLayout;
+        MethodInfo addCard = typeof(UI.Elements.Overlay.SessionDock).GetMethod("AddExperienceCard", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        for (int i = 1; i <= 4; i++)
+            addCard.Invoke(dock, ["Sample game " + i, (long)i, false]);
+        FieldInfo focusLoss = typeof(UI.Elements.Overlay.SessionDock).GetField("_focusLoss", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        (focusLoss.GetValue(dock) as DispatcherTimer)?.Stop();
+        DispatcherTimer holdOpen = new() { Interval = TimeSpan.FromHours(1) };
+        holdOpen.Start();
+        focusLoss.SetValue(dock, holdOpen);
+        try
+        {
+            foreach ((OverlayDockSide side, bool topEdge) in new[]
+            {
+                (OverlayDockSide.None, false), (OverlayDockSide.None, true), (OverlayDockSide.Left, false), (OverlayDockSide.Right, false),
+            })
+            {
+                OverlayLayoutSettings layout = previous?.Copy() ?? new OverlayLayoutSettings();
+                layout.DockSide = side;
+                layout.DockTopEdge = topEdge;
+                App.Settings.Prop.OverlayLayout = layout;
+                dock.RefreshLayoutLive();
+                Pump(1200);
+                AuditLinuxDockToolTips(dock, side, topEdge);
+            }
+        }
+        finally
+        {
+            App.Settings.Prop.OverlayLayout = previous!;
+            dock.RefreshLayoutLive();
+            Pump(300);
+            focusLoss.SetValue(dock, null);
+            holdOpen.Stop();
+        }
+    }
+
+    private static void AuditLinuxDockToolTips(UI.Elements.Overlay.SessionDock dock, OverlayDockSide side, bool topEdge)
+    {
+        List<string> misplaced = new();
+        int buttons = 0;
+        int cards = 0;
+        nint dockHandle = UI.PortableOverlay.Handle(dock);
+        foreach (Button button in FindVisualDescendants<Button>(dock)
+            .Where(button => button.IsVisible && button.ActualHeight > 0 && button.ToolTip is string).ToList())
+        {
+            if (button.Tag is long)
+                cards++;
+            else
+                buttons++;
+            var opening = (ToolTipEventArgs)Activator.CreateInstance(
+                typeof(ToolTipEventArgs), BindingFlags.Instance | BindingFlags.NonPublic, null, [true], null)!;
+            string measured = "no tooltip window";
+            bool Beside()
+            {
+                nint tip = Voidstrap.Platform.Linux.LinuxWindowInterop.FindOwnWindowByTitle("Voidstrap tooltip");
+                if (tip == 0
+                    || !Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetWindowGeometry(tip, out int left, out int top, out int width, out int height)
+                    || !Voidstrap.Platform.Linux.LinuxWindowInterop.TryGetWindowGeometry(dockHandle, out int dockLeft, out int dockTop, out _, out _))
+                    return false;
+                Rect target = button.TransformToAncestor(dock).TransformBounds(new Rect(button.RenderSize));
+                target.Offset(dockLeft, dockTop);
+                double gap = side switch
+                {
+                    OverlayDockSide.Left => left - target.Right,
+                    OverlayDockSide.Right => target.Left - (left + width),
+                    _ => topEdge ? top - target.Bottom : target.Top - (top + height),
+                };
+                double shift = side == OverlayDockSide.None
+                    ? left + width / 2.0 - (target.Left + target.Width / 2)
+                    : top + height / 2.0 - (target.Top + target.Height / 2);
+                measured = $"gap {gap:0}, shift {shift:0}";
+                return gap is >= 4 and <= 8 && Math.Abs(shift) <= 2;
+            }
+            bool placed = false;
+            for (int attempt = 0; attempt < 3 && !placed; attempt++)
+            {
+                opening.Handled = false;
+                button.RaiseEvent(opening);
+                placed = opening.Handled && PumpUntil(Beside, 600);
+            }
+            if (placed && button.Tag is 1L)
+            {
+                Thickness margin = button.Margin;
+                button.Margin = new Thickness(margin.Left + 30, margin.Top + 30, margin.Right, margin.Bottom);
+                Pump(100);
+                placed = PumpUntil(Beside, 600);
+                button.Margin = margin;
+            }
+            if (!placed)
+                misplaced.Add($"{button.Tag} ({measured})");
+            UI.ToolTipBehavior.CloseAll();
+        }
+        string position = side != OverlayDockSide.None ? side.ToString() : topEdge ? "Top" : "Bottom";
+        Emit(buttons > 0 && cards > 0 && misplaced.Count == 0
+            ? $"session dock tooltip audit: PASS, {position} dock, {buttons} button and {cards} game card labels sit beside their targets"
+            : $"session dock tooltip audit: FAIL, {position} dock, {buttons} buttons, {cards} cards, misplaced: {string.Join("; ", misplaced)}");
     }
 
     private static void AuditLinuxOverlays()

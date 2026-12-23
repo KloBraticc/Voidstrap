@@ -2,6 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
@@ -130,14 +131,19 @@ internal static class LinuxOverlayToolTips
     {
         private readonly Window _owner;
         private readonly DispatcherTimer _duration;
+        private readonly DispatcherTimer _follow;
         private FrameworkElement? _target;
         private TipWindow? _tip;
+        private Size _size;
+        private Point _location;
 
         internal State(Window owner)
         {
             _owner = owner;
             _duration = new DispatcherTimer(DispatcherPriority.Background, owner.Dispatcher);
             _duration.Tick += OnDuration;
+            _follow = new DispatcherTimer(DispatcherPriority.Background, owner.Dispatcher) { Interval = TimeSpan.FromMilliseconds(33) };
+            _follow.Tick += OnFollow;
             owner.PreviewMouseDown += OnMouseDown;
             owner.PreviewMouseWheel += OnMouseWheel;
             owner.IsVisibleChanged += OnVisibleChanged;
@@ -166,24 +172,9 @@ internal static class LinuxOverlayToolTips
                 _tip.Face.MaxWidth = maximumWidth;
                 _tip.Face.Measure(new Size(maximumWidth, double.PositiveInfinity));
                 Size size = _tip.Face.DesiredSize;
-                Point point = target.TransformToAncestor(_owner).Transform(new Point(target.ActualWidth / 2, 0));
-                if (LinuxWindowInterop.TryGetWindowGeometry(PortableOverlay.Handle(_owner), out int ownerLeft, out int ownerTop, out _, out _))
-                {
-                    point.Offset(ownerLeft, ownerTop);
-                    if (_owner is Elements.Overlay.SessionDock)
-                        point.Y = ownerTop;
-                }
-                else
-                    point = target.PointToScreen(new Point(target.ActualWidth / 2, 0));
-                double left = point.X - size.Width / 2;
-                double top = point.Y - size.Height - 6;
-                if (game.Valid)
-                {
-                    left = Math.Clamp(left, game.Left + 6, Math.Max(game.Left + 6, game.Left + game.Width - size.Width - 6));
-                    if (top < game.Top + 6)
-                        top = Math.Min(game.Top + game.Height - size.Height - 6, point.Y + target.ActualHeight + 6);
-                }
-                PortableOverlay.Place(_tip, left, top, Math.Ceiling(size.Width), Math.Ceiling(size.Height));
+                _size = size;
+                _location = Locate(target, size, game);
+                PortableOverlay.Place(_tip, _location.X, _location.Y, Math.Ceiling(size.Width), Math.Ceiling(size.Height));
                 _tip.PlayEntrance();
                 nint handle = PortableOverlay.Handle(_tip);
                 LinuxWindowInterop.TrySetClickThrough(handle);
@@ -192,6 +183,7 @@ internal static class LinuxOverlayToolTips
                 target.MouseLeave += OnTargetLeave;
                 _duration.Interval = TimeSpan.FromMilliseconds(Math.Clamp(ToolTipService.GetShowDuration(target), 100, 10000));
                 _duration.Start();
+                _follow.Start();
             }
             catch (Exception ex) when (ex is InvalidOperationException or ArgumentException)
             {
@@ -200,9 +192,55 @@ internal static class LinuxOverlayToolTips
             }
         }
 
+        private Point Locate(FrameworkElement target, Size size, RobloxWindowRect game)
+        {
+            Rect anchor = target.TransformToAncestor(_owner).TransformBounds(new Rect(target.RenderSize));
+            if (LinuxWindowInterop.TryGetWindowGeometry(PortableOverlay.Handle(_owner), out int ownerLeft, out int ownerTop, out _, out _))
+                anchor.Offset(ownerLeft, ownerTop);
+            else
+                anchor.Location = target.PointToScreen(new Point());
+            CustomPopupPlacementCallback place = _owner is Elements.Overlay.SessionDock
+                ? Elements.Overlay.SessionDock.ToolTipPlacement
+                : OverlayToolTipPlacement.Above;
+            Point offset = place(size, anchor.Size, new Point())[0].Point;
+            double left = anchor.Left + offset.X;
+            double top = anchor.Top + offset.Y;
+            if (game.Valid)
+            {
+                left = Math.Clamp(left, game.Left + 6, Math.Max(game.Left + 6, game.Left + game.Width - size.Width - 6));
+                double lowest = Math.Max(game.Top + 6, game.Top + game.Height - size.Height - 6);
+                if (top < game.Top + 6)
+                    top = anchor.Bottom + 6;
+                top = Math.Clamp(top, game.Top + 6, lowest);
+            }
+            return new Point(left, top);
+        }
+
+        private void OnFollow(object? sender, EventArgs e)
+        {
+            if (_target is not { IsVisible: true } target || _tip is not { IsVisible: true } tip || !_owner.IsAncestorOf(target))
+            {
+                Hide();
+                return;
+            }
+            try
+            {
+                Point location = Locate(target, _size, RobloxWindowTracker.Current);
+                if (Math.Abs(location.X - _location.X) < 1 && Math.Abs(location.Y - _location.Y) < 1)
+                    return;
+                _location = location;
+                PortableOverlay.Place(tip, location.X, location.Y, Math.Ceiling(_size.Width), Math.Ceiling(_size.Height));
+            }
+            catch (InvalidOperationException)
+            {
+                Hide();
+            }
+        }
+
         private void DetachTarget()
         {
             _duration.Stop();
+            _follow.Stop();
             if (_target is not null)
                 _target.MouseLeave -= OnTargetLeave;
             _target = null;
@@ -232,6 +270,7 @@ internal static class LinuxOverlayToolTips
             Hide();
             _tip?.Close();
             _duration.Tick -= OnDuration;
+            _follow.Tick -= OnFollow;
             _owner.PreviewMouseDown -= OnMouseDown;
             _owner.PreviewMouseWheel -= OnMouseWheel;
             _owner.IsVisibleChanged -= OnVisibleChanged;
