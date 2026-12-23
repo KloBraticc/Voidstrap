@@ -17,7 +17,7 @@ internal static class WindowsRegistry
         }
         : new List<RegistryKey>();
 
-    public static void RegisterProtocol(string key, string name, string handler, string handlerParam = "%1")
+    public static void RegisterProtocol(string key, string name, string handler, string handlerParam = "\"%1\"")
     {
         if (!Platform.SupportsRegistry)
         {
