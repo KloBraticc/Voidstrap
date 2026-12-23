@@ -1,12 +1,17 @@
 ﻿using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
 using System.Windows.Markup;
+using Voidstrap.UI.ViewModels;
+using Wpf.Ui.Common;
+using Wpf.Ui.Controls;
 
 namespace Voidstrap.UI.Elements.Controls;
 
 [ContentProperty("InnerContent")]
-public partial class OptionControl : UserControl
+public class OptionControl : UserControl
 {
     private const double DescriptionChromeWidth = 62d;
 
@@ -17,6 +22,18 @@ public partial class OptionControl : UserControl
     private string? _ownedAutomationHelpText;
 
     private bool _descriptionWidthQueued;
+
+    private StackPanel? _headerRow;
+
+    private TextBlock? _headerText;
+
+    private Wpf.Ui.Controls.Button? _helpButton;
+
+    private ContentPresenter? _headerExtra;
+
+    private MarkdownTextBlock? _descriptionText;
+
+    private ContentPresenter? _innerPresenter;
 
     public static readonly DependencyProperty HeaderExtraProperty = DependencyProperty.Register(
         nameof(HeaderExtra),
@@ -124,39 +141,87 @@ public partial class OptionControl : UserControl
         set { ((DependencyObject)this).SetValue(InnerContentProperty, value); }
     }
 
-    public OptionControl()
+    public override void OnApplyTemplate()
     {
-        InitializeComponent();
-        HeaderExtraPresenter.Content = HeaderExtra;
+        base.OnApplyTemplate();
+        if (Content == null)
+        {
+            BuildContent();
+        }
+    }
+
+    private void BuildContent()
+    {
+        _headerText = new TextBlock { FontSize = 14 };
+        _headerRow = new StackPanel { Orientation = Orientation.Horizontal };
+        _headerRow.Children.Add(_headerText);
+
+        _descriptionText = new MarkdownTextBlock
+        {
+            Margin = new Thickness(0, 2, 0, 0),
+            HorizontalAlignment = HorizontalAlignment.Left,
+            FontSize = 12,
+            TextWrapping = TextWrapping.Wrap
+        };
+        _descriptionText.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorTertiaryBrush");
+
+        StackPanel header = new();
+        header.Children.Add(_headerRow);
+        header.Children.Add(_descriptionText);
+
+        _innerPresenter = new ContentPresenter { Margin = new Thickness(16, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+
         ApplyHeader(Header);
         ApplyDescription(Description);
         ApplyHelpLink(HelpLink);
+        ApplyHeaderExtra(HeaderExtra);
         ApplyInnerContent(InnerContent);
-        base.Loaded += OnLoaded;
+
+        CardControl card = new()
+        {
+            Margin = new Thickness(0, 8, 0, 0),
+            BorderThickness = new Thickness(1),
+            Focusable = false,
+            Header = header,
+            Content = _innerPresenter
+        };
+        card.SetResourceReference(BorderBrushProperty, "ControlStrokeColorDefaultBrush");
+        RinControlMotion.SetEnabled(card, true);
+        Content = card;
+
         if (ConstrainDescriptionWidth)
         {
+            _innerPresenter.SizeChanged += OnInnerContentSizeChangedForDescription;
             base.SizeChanged += OnSizeChangedForDescription;
+            QueueDescriptionWidth();
         }
+    }
+
+    private static Wpf.Ui.Controls.Button CreateHelpButton()
+    {
+        Wpf.Ui.Controls.Button button = new()
+        {
+            Margin = new Thickness(4, 0, 0, 0),
+            MinWidth = 20,
+            MinHeight = 20,
+            Padding = new Thickness(0),
+            BorderThickness = new Thickness(0),
+            Appearance = ControlAppearance.Transparent,
+            Icon = SymbolRegular.QuestionCircle48,
+            Cursor = Cursors.Hand,
+            Command = GlobalViewModel.OpenWebpageCommand
+        };
+        button.SetResourceReference(Wpf.Ui.Controls.Button.IconForegroundProperty, "AccentColorSecondaryBrush");
+        button.SetResourceReference(FontSizeProperty, "DefaultIconFontSize");
+        Binding label = new($"[{nameof(Strings.Menu_MoreInfo)}]") { Source = LocalizedStrings.Instance, Mode = BindingMode.OneWay };
+        button.SetBinding(ToolTipProperty, label);
+        button.SetBinding(AutomationProperties.NameProperty, label);
+        return button;
     }
 
     private static void OnHeaderExtraChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        if (d is OptionControl control && control.HeaderExtraPresenter != null)
-        {
-            control.HeaderExtraPresenter.Content = e.NewValue;
-        }
-    }
-
-    private void OnLoaded(object sender, RoutedEventArgs e)
-    {
-        base.Loaded -= OnLoaded;
-        if (ConstrainDescriptionWidth && InnerContentPresenter != null)
-        {
-            InnerContentPresenter.SizeChanged -= OnInnerContentSizeChangedForDescription;
-            InnerContentPresenter.SizeChanged += OnInnerContentSizeChangedForDescription;
-        }
-
-        QueueDescriptionWidth();
+        ((OptionControl)d).ApplyHeaderExtra(e.NewValue);
     }
 
     private void OnSizeChangedForDescription(object sender, SizeChangedEventArgs e)
@@ -190,7 +255,7 @@ public partial class OptionControl : UserControl
 
     private void UpdateDescriptionWidth()
     {
-        if (!ConstrainDescriptionWidth || DescriptionTextBlock is null)
+        if (!ConstrainDescriptionWidth || _descriptionText is null)
         {
             return;
         }
@@ -201,54 +266,77 @@ public partial class OptionControl : UserControl
         }
 
         double reserved = 0d;
-        if (InnerContentPresenter != null)
+        if (_innerPresenter != null)
         {
-            reserved = InnerContentPresenter.ActualWidth + InnerContentPresenter.Margin.Left + InnerContentPresenter.Margin.Right;
+            reserved = _innerPresenter.ActualWidth + _innerPresenter.Margin.Left + _innerPresenter.Margin.Right;
         }
 
         double available = ActualWidth - reserved - DescriptionChromeWidth;
         double target = available >= MinimumDescriptionWidth ? available : MinimumDescriptionWidth;
-        if (Math.Abs(DescriptionTextBlock.MaxWidth - target) > 0.5)
+        if (Math.Abs(_descriptionText.MaxWidth - target) > 0.5)
         {
-            DescriptionTextBlock.MaxWidth = target;
+            _descriptionText.MaxWidth = target;
         }
 
-        Voidstrap.UI.LinuxTextGuard.Refresh(DescriptionTextBlock);
+        Voidstrap.UI.LinuxTextGuard.Refresh(_descriptionText);
     }
 
     private void ApplyHeader(string? value)
     {
-        if (HeaderTextBlock != null)
+        if (_headerText != null)
         {
-            HeaderTextBlock.Text = value ?? string.Empty;
+            _headerText.Text = value ?? string.Empty;
         }
         ApplyAutomationMetadata();
     }
 
     private void ApplyDescription(string? value)
     {
-        if (DescriptionTextBlock != null)
+        if (_descriptionText != null)
         {
-            DescriptionTextBlock.MarkdownText = value ?? string.Empty;
-            DescriptionTextBlock.Visibility = (string.IsNullOrEmpty(value) ? Visibility.Collapsed : Visibility.Visible);
+            _descriptionText.MarkdownText = value ?? string.Empty;
+            _descriptionText.Visibility = (string.IsNullOrEmpty(value) ? Visibility.Collapsed : Visibility.Visible);
         }
         ApplyAutomationMetadata();
     }
 
     private void ApplyHelpLink(string? value)
     {
-        if (HelpLinkButton == null)
+        bool hasLink = !string.IsNullOrWhiteSpace(value);
+        if (_headerRow == null || (_helpButton == null && !hasLink))
+        {
             return;
+        }
 
-        HelpLinkButton.CommandParameter = value;
-        HelpLinkButton.Visibility = string.IsNullOrWhiteSpace(value) ? Visibility.Collapsed : Visibility.Visible;
+        if (_helpButton == null)
+        {
+            _helpButton = CreateHelpButton();
+            _headerRow.Children.Insert(1, _helpButton);
+        }
+        _helpButton.CommandParameter = value;
+        _helpButton.Visibility = hasLink ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void ApplyHeaderExtra(object? value)
+    {
+        if (_headerRow == null || (_headerExtra == null && value == null))
+        {
+            return;
+        }
+
+        if (_headerExtra == null)
+        {
+            _headerExtra = new ContentPresenter { Margin = new Thickness(4, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+            _headerRow.Children.Add(_headerExtra);
+        }
+        _headerExtra.Content = value;
     }
 
     private void ApplyInnerContent(object? value)
     {
-        if (InnerContentPresenter != null)
+        if (_innerPresenter != null)
         {
-            InnerContentPresenter.Content = value;
+            _innerPresenter.Content = value;
         }
         UpdateDescriptionWidth();
         ApplyAutomationMetadata();
@@ -276,10 +364,10 @@ public partial class OptionControl : UserControl
         if (
             string.IsNullOrWhiteSpace(AutomationProperties.GetName(toggleSwitch))
             && AutomationProperties.GetLabeledBy(toggleSwitch) is null
-            && HeaderTextBlock is not null
+            && _headerText is not null
         )
         {
-            AutomationProperties.SetLabeledBy(toggleSwitch, HeaderTextBlock);
+            AutomationProperties.SetLabeledBy(toggleSwitch, _headerText);
         }
 
         string currentHelpText = AutomationProperties.GetHelpText(toggleSwitch);
