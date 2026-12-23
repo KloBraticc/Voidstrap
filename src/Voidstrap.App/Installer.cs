@@ -1735,7 +1735,7 @@ internal sealed partial class Installer
             return;
         if (Directory.Exists(RetiredDirectory))
         {
-            int deferred = 0;
+            List<string> kept = [];
             int lastError = 0;
             foreach (string file in Directory.EnumerateFiles(RetiredDirectory))
             {
@@ -1750,14 +1750,19 @@ internal sealed partial class Installer
                 error = Marshal.GetLastWin32Error();
                 if (error == 2)
                     continue;
-                deferred++;
+                kept.Add(file);
                 lastError = error;
             }
-            if (deferred > 0)
+            if (kept.Count > 0)
+            {
+                List<int> owners = FileLockOwners.Find(kept.ToArray());
                 App.Logger.WriteLine(
                     LOG_IDENT,
-                    $"Cleanup of {deferred} previous executable(s) was deferred. Windows error {lastError}. Voidstrap will retry on startup"
+                    owners.Count > 0
+                        ? $"{kept.Count} replaced executable(s) still run as process {string.Join(", ", owners)}, they are removed on the first start after those close"
+                        : $"Could not remove {kept.Count} replaced executable(s), Windows error {lastError}. Voidstrap tries again on the next start"
                 );
+            }
             if (!Directory.EnumerateFileSystemEntries(RetiredDirectory).Any())
             {
                 if (Windows.Win32.PInvoke.RemoveDirectory(RetiredDirectory))
