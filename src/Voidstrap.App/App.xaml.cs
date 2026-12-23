@@ -46,6 +46,8 @@ public partial class App : Application
 
     public static readonly bool RiShadeAvailable = Voidstrap.Utility.Platform.UsesLinuxHost;
 
+    public static readonly bool LinuxReShadeAvailable = false;
+
     public const int MacVirtualDisplayDefaultRefreshRate = 240;
 
     internal const int PresenceIdleMs = 20 * 60 * 1000;

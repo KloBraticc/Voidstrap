@@ -150,6 +150,7 @@ public static class ExtensionCatalog
                     Description = [Voidstrap.Resources.Strings.Ui_ReShade_Linux_Description, Voidstrap.Resources.Strings.Ui_ReShade_Linux_Usage],
                     Icon = ReShadeIcon,
                     CanOpen = false,
+                    ComingSoon = !App.LinuxReShadeAvailable,
                     Source = "https://github.com/crosire/reshade-shaders",
                     SearchText = "ReShade shaders effects depth vkBasalt Vulkan Sober Mocktail visuals presets",
                 }

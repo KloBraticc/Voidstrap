@@ -50,7 +50,12 @@ namespace Voidstrap.Models.Persistable
         public int RiShadeLensFlare { get; set; } = 0;
         public int RiShadeFog { get; set; } = 0;
 
-        public bool LinuxReShadeEnabled { get; set; } = false;
+        private bool _linuxReShadeEnabled;
+        public bool LinuxReShadeEnabled
+        {
+            get => App.LinuxReShadeAvailable && _linuxReShadeEnabled;
+            set => _linuxReShadeEnabled = App.LinuxReShadeAvailable && value;
+        }
 
         public List<string> LinuxReShadeEffects { get; set; } = new() { "Colourfulness.fx", "LevelsPlus.fx", "MagicBloom.fx" };
 
