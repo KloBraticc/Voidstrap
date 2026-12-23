@@ -1186,9 +1186,12 @@ internal sealed partial class Installer
     internal static void CleanupStaleBundleExtractions()
     {
         if (!Voidstrap.Utility.Platform.IsWindows)
+        {
+            CleanupUnixBundleExtractions();
             return;
+        }
         string root = Path.Combine(Path.GetTempPath(), ".net");
-        if (!Directory.Exists(root) || IsAnotherVoidstrapRunning())
+        if (!Directory.Exists(root) || OtherVoidstrapProcesses().Count > 0)
             return;
         List<string> inUse = CurrentBundleDirectories();
         int removed = 0;
@@ -1215,6 +1218,47 @@ internal sealed partial class Installer
             );
     }
 
+    private static void CleanupUnixBundleExtractions()
+    {
+        const string LOG_IDENT = "Installer::CleanupUnixBundleExtractions";
+        string? root = Environment.GetEnvironmentVariable("DOTNET_BUNDLE_EXTRACT_BASE_DIR");
+        if (string.IsNullOrEmpty(root))
+            root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".net");
+        List<int> others = OtherVoidstrapProcesses();
+        if (!Directory.Exists(root) || (others.Count > 0 && !Directory.Exists("/proc/self")))
+            return;
+        List<string> mapped = [.. others.SelectMany(MappedFiles)];
+        List<string> inUse = CurrentBundleDirectories();
+        EnumerationOptions options = new() { MatchCasing = MatchCasing.CaseInsensitive };
+        int removed = 0;
+        foreach (string directory in Directory.EnumerateDirectories(root, "Voidstrap*", options))
+        {
+            foreach (string version in Directory.EnumerateDirectories(directory))
+            {
+                string location = "/" + Path.GetFileName(directory) + "/" + Path.GetFileName(version) + "/";
+                if (
+                    DateTime.UtcNow - Directory.GetLastWriteTimeUtc(version) > TimeSpan.FromHours(1)
+                    && !mapped.Exists(file => file.Contains(location, StringComparison.Ordinal))
+                )
+                    removed += TryDeleteExtraction(version, inUse);
+            }
+        }
+        if (removed > 0)
+            App.Logger.WriteLine(LOG_IDENT, "Removed " + removed + " unpacked copies of older versions");
+    }
+
+    private static string[] MappedFiles(int process)
+    {
+        try
+        {
+            return File.ReadAllLines("/proc/" + process + "/maps");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return [];
+        }
+    }
+
     internal static void CleanupUpdateBackups()
     {
         string? exe = Paths.Process;
@@ -1237,15 +1281,16 @@ internal sealed partial class Installer
         }
     }
 
-    private static bool IsAnotherVoidstrapRunning()
+    private static List<int> OtherVoidstrapProcesses()
     {
-        bool found = false;
+        List<int> found = [];
         int self = Environment.ProcessId;
         foreach (Process process in Process.GetProcesses())
         {
             try
             {
-                found |= process.Id != self && process.ProcessName.StartsWith("Voidstrap", StringComparison.OrdinalIgnoreCase);
+                if (process.Id != self && process.ProcessName.StartsWith("Voidstrap", StringComparison.OrdinalIgnoreCase))
+                    found.Add(process.Id);
             }
             catch { }
             process.Dispose();
