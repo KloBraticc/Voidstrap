@@ -369,6 +369,7 @@ public static class TitleBarHoverTag
             {
                 MaxWidth = TextMaxWidth,
                 TextWrapping = TextWrapping.Wrap,
+                UseLayoutRounding = false,
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Top,
             };
@@ -396,8 +397,11 @@ public static class TitleBarHoverTag
         public Size Measure(string text)
         {
             Text.Text = text;
+            Text.Width = double.NaN;
             Text.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            return new Size(Math.Ceiling(Text.DesiredSize.Width + ChromeWidth), Math.Ceiling(Text.DesiredSize.Height + ChromeHeight));
+            Size needed = new(Math.Ceiling(Text.DesiredSize.Width), Math.Ceiling(Text.DesiredSize.Height));
+            Text.Width = needed.Width;
+            return new Size(needed.Width + ChromeWidth, needed.Height + ChromeHeight);
         }
 
         protected override int VisualChildrenCount => 1;
