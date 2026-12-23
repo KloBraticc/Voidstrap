@@ -6,7 +6,7 @@ DESCRIPTION="Roblox bootstrapper for Linux, fork of Corestrap (launches Roblox t
 HOMEPAGE="https://github.com/KloBraticc/Voidstrap"
 
 EGIT_REPO_URI="https://github.com/KloBraticc/Voidstrap.git"
-EGIT_SUBMODULES=( external/wpfui external/RinColorPicker )
+EGIT_SUBMODULES=( wpfui external/RinColorPicker external/VoidRender )
 
 if [[ ${PV} == 9999 ]]; then
 	EGIT_BRANCH="main"
@@ -22,7 +22,7 @@ SLOT="0"
 RESTRICT="network-sandbox mirror strip"
 
 BDEPEND="
-	>=dev-dotnet/dotnet-sdk-bin-10.0.300
+	>=dev-dotnet/dotnet-sdk-bin-11.0.100:11.0
 "
 
 RDEPEND="
@@ -91,7 +91,7 @@ pkg_setup() {
 }
 
 src_compile() {
-	dotnet publish \
+	dotnet-bin-11.0 publish \
 		src/Voidstrap.Cross/Voidstrap.Cross.csproj \
 		-c Release \
 		-r "${VOIDSTRAP_RID}" \
