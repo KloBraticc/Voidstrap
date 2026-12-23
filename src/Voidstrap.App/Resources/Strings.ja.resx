@@ -11119,4 +11119,46 @@ RiShade を有効にしますか?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox のすべての NVIDIA 設定をドライバーの既定値に戻し、保存したリストを消去します。</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>今月のゲーム</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>訪問数が {0} を超えるゲームを選んでください。投票は毎月 1 回で、変更はできません。</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>投票締め切り: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>次の投票開始: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>票数: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} に投票</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>{0} に投票しました</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>投票は終了しました。次の投票が始まるまで、受賞ゲームがここに表示されます。</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>前回の受賞: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>今月は投票がありませんでした。</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>今月はお使いのネットワークからの投票がすでに集計されています。</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>現在、投票は利用できません。後でもう一度お試しください。</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} が今月のゲームに選ばれました</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>ブラウザーで投票を完了してください。</value>
+  </data>
 </root>

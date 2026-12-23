@@ -10814,4 +10814,46 @@ RiShade aktiv edilsin?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox üçün bütün NVIDIA parametrlərini drayverin standart dəyərinə qaytarın və saxlanmış siyahınızı təmizləyin.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Ayın oyunu</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} ziyarətdən çox olan oyun seçin. Ayda bir səsiniz var və onu dəyişmək olmaz.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Səsvermə bağlanır: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Növbəti səsvermə başlayır: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Səslər: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Səs verin: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Səs verdiyiniz oyun: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Səsvermə bağlıdır. Növbəti səsvermə başlayana qədər qalib burada qalır.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Son qalib: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Bu ay heç kim səs vermədi.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Bu ay şəbəkənizdən artıq bir səs sayılıb.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Səsvermə hazırda əlçatan deyil. Sonra yenidən cəhd edin.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} ayın oyunudur</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Səsverməni brauzerinizdə tamamlayın.</value>
+  </data>
 </root>

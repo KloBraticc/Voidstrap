@@ -11117,4 +11117,46 @@ Activer RiShade ?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Rétablissez tous les paramètres NVIDIA de Roblox aux valeurs par défaut du pilote et effacez votre liste enregistrée.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Jeu du mois</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Choisissez un jeu avec plus de {0} visites. Vous avez un vote par mois et il ne peut pas être modifié.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Fin du vote : {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Début du prochain vote : {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Votes : {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Voter pour {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Vous avez voté pour {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Le vote est terminé. Le gagnant reste affiché ici jusqu'au prochain vote.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Dernier gagnant : {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Personne n'a voté ce mois-ci.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Un vote de votre réseau a déjà été compté ce mois-ci.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Le vote n'est pas disponible pour le moment. Réessayez plus tard.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} est le Jeu du mois</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Terminez votre vote dans votre navigateur.</value>
+  </data>
 </root>

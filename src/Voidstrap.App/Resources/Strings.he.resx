@@ -10807,4 +10807,46 @@ Voidstrap בודק כל קובץ מול הספרייה לפני התקנתו, ו
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>החזר את כל הגדרות NVIDIA עבור Roblox לברירת המחדל של מנהל ההתקן ונקה את הרשימה השמורה שלך.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>משחק החודש</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>בחר משחק עם יותר מ-{0} ביקורים. יש לך הצבעה אחת בחודש ואי אפשר לשנות אותה.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>ההצבעה נסגרת: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>ההצבעה הבאה מתחילה: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>הצבעות: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>הצבע ל-{0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>הצבעת ל-{0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>ההצבעה סגורה. הזוכה נשאר כאן עד שההצבעה הבאה מתחילה.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>הזוכה האחרון: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>אף אחד לא הצביע החודש.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>הצבעה מהרשת שלך כבר נספרה החודש.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>ההצבעה אינה זמינה כרגע. נסה שוב מאוחר יותר.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} הוא משחק החודש</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>סיים את ההצבעה בדפדפן שלך.</value>
+  </data>
 </root>

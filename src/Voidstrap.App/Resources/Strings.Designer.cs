@@ -8927,5 +8927,19 @@ namespace Voidstrap.Resources {
         public static string Nvidia_InvalidNip => ResourceManager.GetString("Nvidia.InvalidNip", resourceCulture);
         public static string Nvidia_ImportDescription => ResourceManager.GetString("Nvidia.ImportDescription", resourceCulture);
         public static string Nvidia_ResetDescription => ResourceManager.GetString("Nvidia.ResetDescription", resourceCulture);
+        public static string Ui_GameOfTheMonth_Title => ResourceManager.GetString("Ui.GameOfTheMonth.Title", resourceCulture);
+        public static string Ui_GameOfTheMonth_Description => ResourceManager.GetString("Ui.GameOfTheMonth.Description", resourceCulture);
+        public static string Ui_GameOfTheMonth_Closes => ResourceManager.GetString("Ui.GameOfTheMonth.Closes", resourceCulture);
+        public static string Ui_GameOfTheMonth_Reset => ResourceManager.GetString("Ui.GameOfTheMonth.Reset", resourceCulture);
+        public static string Ui_GameOfTheMonth_Votes => ResourceManager.GetString("Ui.GameOfTheMonth.Votes", resourceCulture);
+        public static string Ui_GameOfTheMonth_VoteFor => ResourceManager.GetString("Ui.GameOfTheMonth.VoteFor", resourceCulture);
+        public static string Ui_GameOfTheMonth_Voted => ResourceManager.GetString("Ui.GameOfTheMonth.Voted", resourceCulture);
+        public static string Ui_GameOfTheMonth_Locked => ResourceManager.GetString("Ui.GameOfTheMonth.Locked", resourceCulture);
+        public static string Ui_GameOfTheMonth_LastWinner => ResourceManager.GetString("Ui.GameOfTheMonth.LastWinner", resourceCulture);
+        public static string Ui_GameOfTheMonth_NoVotes => ResourceManager.GetString("Ui.GameOfTheMonth.NoVotes", resourceCulture);
+        public static string Ui_GameOfTheMonth_AlreadyVoted => ResourceManager.GetString("Ui.GameOfTheMonth.AlreadyVoted", resourceCulture);
+        public static string Ui_GameOfTheMonth_Unavailable => ResourceManager.GetString("Ui.GameOfTheMonth.Unavailable", resourceCulture);
+        public static string Ui_GameOfTheMonth_Won => ResourceManager.GetString("Ui.GameOfTheMonth.Won", resourceCulture);
+        public static string Ui_GameOfTheMonth_Browser => ResourceManager.GetString("Ui.GameOfTheMonth.Browser", resourceCulture);
 }
 }

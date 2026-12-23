@@ -11117,4 +11117,46 @@ I-enable ang RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Ibalik sa default ng driver ang lahat ng setting ng NVIDIA para sa Roblox at burahin ang naka-save mong listahan.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Laro ng Buwan</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Pumili ng larong may mahigit {0} bisita. May isang boto ka bawat buwan at hindi na ito mababago.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Magsasara ang botohan: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Magsisimula ang susunod na botohan: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Mga boto: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Iboto ang {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Ibinoto mo ang {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Sarado na ang botohan. Mananatili rito ang nanalo hanggang magsimula ang susunod na botohan.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Huling nanalo: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Walang bumoto ngayong buwan.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>May nabilang nang boto mula sa network mo ngayong buwan.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Hindi available ang botohan ngayon. Subukan muli mamaya.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} ang Laro ng Buwan</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Tapusin ang boto mo sa iyong browser.</value>
+  </data>
 </root>

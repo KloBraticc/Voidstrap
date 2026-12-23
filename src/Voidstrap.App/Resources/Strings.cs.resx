@@ -11118,4 +11118,46 @@ Zapnout RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Vraťte všechna nastavení NVIDIA pro Roblox na výchozí hodnoty ovladače a vymažte uložený seznam.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Hra měsíce</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Vyberte hru s více než {0} návštěvami. Máte jeden hlas měsíčně a nelze ho změnit.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Hlasování končí: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Další hlasování začíná: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Hlasy: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Hlasovat pro {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Hlasovali jste pro {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Hlasování je uzavřeno. Vítěz tu zůstane, dokud nezačne další hlasování.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Poslední vítěz: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Tento měsíc nikdo nehlasoval.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Hlas z vaší sítě už byl tento měsíc započítán.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Hlasování teď není dostupné. Zkuste to znovu později.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} je Hra měsíce</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Dokončete hlasování v prohlížeči.</value>
+  </data>
 </root>

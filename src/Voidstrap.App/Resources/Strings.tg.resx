@@ -10814,4 +10814,46 @@ RiShade фаъол карда шавад?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Ҳамаи танзимоти NVIDIA барои Roblox-ро ба қиматҳои пешфарзи драйвер баргардонед ва рӯйхати захирашудаи худро тоза кунед.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Бозии моҳ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Бозиеро интихоб кунед, ки зиёда аз {0} ташриф дорад. Шумо дар як моҳ як овоз доред ва онро иваз кардан мумкин нест.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Овоздиҳӣ баста мешавад: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Овоздиҳии навбатӣ оғоз мешавад: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Овозҳо: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Овоз додан ба {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Шумо ба {0} овоз додед</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Овоздиҳӣ баста шуд. Ғолиб то оғози овоздиҳии навбатӣ дар ин ҷо мемонад.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Ғолиби охирин: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Дар ин моҳ ҳеҷ кас овоз надод.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Дар ин моҳ аз шабакаи шумо аллакай як овоз ҳисоб шудааст.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Овоздиҳӣ ҳоло дастрас нест. Баъдтар боз кӯшиш кунед.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} бозии моҳ аст</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Овоздиҳиро дар браузери худ ба анҷом расонед.</value>
+  </data>
 </root>

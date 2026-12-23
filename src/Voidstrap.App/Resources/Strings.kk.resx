@@ -10815,4 +10815,46 @@ RiShade қосылсын ба?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox үшін барлық NVIDIA параметрлерін драйвердің әдепкі мәндеріне қайтарып, сақталған тізіміңізді тазалаңыз.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Ай ойыны</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} астам сапары бар ойынды таңдаңыз. Айына бір дауысыңыз бар және оны өзгертуге болмайды.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Дауыс беру жабылады: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Келесі дауыс беру басталады: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Дауыстар: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Дауыс беру: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Сіз дауыс бердіңіз: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Дауыс беру жабылды. Келесі дауыс беру басталғанша жеңімпаз осында қалады.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Соңғы жеңімпаз: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Бұл айда ешкім дауыс бермеді.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Бұл айда желіңізден бір дауыс есептеліп қойған.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Дауыс беру қазір қолжетімсіз. Кейінірек қайталап көріңіз.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} — ай ойыны</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Дауыс беруді браузеріңізде аяқтаңыз.</value>
+  </data>
 </root>

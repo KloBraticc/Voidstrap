@@ -11119,4 +11119,46 @@ Bekapcsolod a RiShade-et?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Állítsd vissza a Roblox összes NVIDIA beállítását az illesztőprogram alapértékére, és töröld a mentett listádat.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>A hónap játéka</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Válassz egy játékot, amelynek több mint {0} látogatása van. Havonta egy szavazatod van, és nem módosítható.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>A szavazás zárul: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>A következő szavazás kezdete: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Szavazatok: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Szavazás erre: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Erre szavaztál: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>A szavazás lezárult. A győztes itt marad, amíg el nem kezdődik a következő szavazás.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Legutóbbi győztes: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Ebben a hónapban senki sem szavazott.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>A hálózatodról ebben a hónapban már beszámítottunk egy szavazatot.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>A szavazás most nem érhető el. Próbáld újra később.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} a hónap játéka</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Fejezd be a szavazást a böngésződben.</value>
+  </data>
 </root>

@@ -11118,4 +11118,46 @@ Otetaanko RiShade käyttöön?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Palauta kaikki Robloxin NVIDIA-asetukset ajurin oletuksiin ja tyhjennä tallennettu luettelosi.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Kuukauden peli</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Valitse peli, jolla on yli {0} käyntiä. Sinulla on yksi ääni kuukaudessa, eikä sitä voi muuttaa.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Äänestys sulkeutuu: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Seuraava äänestys alkaa: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Ääniä: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Äänestä: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Äänestit: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Äänestys on sulkeutunut. Voittaja pysyy tässä, kunnes seuraava äänestys alkaa.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Edellinen voittaja: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Kukaan ei äänestänyt tässä kuussa.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Verkostasi on jo laskettu ääni tässä kuussa.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Äänestys ei ole juuri nyt käytettävissä. Yritä myöhemmin uudelleen.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} on Kuukauden peli</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Viimeistele äänesi selaimessa.</value>
+  </data>
 </root>

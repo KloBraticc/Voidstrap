@@ -10812,4 +10812,46 @@ RiShade ይንቃ?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>ለRoblox ያሉ ሁሉንም የNVIDIA ቅንብሮች ወደ ድራይቨሩ ነባሪ ይመልሱና የተቀመጠውን ዝርዝርዎን ያጽዱ።</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>የወሩ ጨዋታ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>ከ{0} በላይ ጉብኝቶች ያሉት ጨዋታ ይምረጡ። በወር አንድ ድምጽ ብቻ አለዎት፣ ሊቀየርም አይችልም።</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>ድምጽ መስጠት የሚዘጋው፦ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>ቀጣዩ ድምጽ መስጠት የሚጀምረው፦ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>ድምጾች፦ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>ለ{0} ድምጽ ይስጡ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>ለ{0} ድምጽ ሰጥተዋል</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>ድምጽ መስጠት ተዘግቷል። ቀጣዩ ድምጽ መስጠት እስኪጀምር ድረስ አሸናፊው እዚህ ይቆያል።</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>ያለፈው አሸናፊ፦ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>በዚህ ወር ማንም ድምጽ አልሰጠም።</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>በዚህ ወር ከእርስዎ አውታረ መረብ አንድ ድምጽ አስቀድሞ ተቆጥሯል።</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>ድምጽ መስጠት አሁን አይገኝም። ቆይተው እንደገና ይሞክሩ።</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} የወሩ ጨዋታ ሆኗል</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>ድምጽዎን በአሳሽዎ ውስጥ ያጠናቅቁ።</value>
+  </data>
 </root>

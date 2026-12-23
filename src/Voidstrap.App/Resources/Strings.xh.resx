@@ -10812,4 +10812,46 @@ Vula i-RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Buyisela zonke iisetingi ze-NVIDIA ze-Roblox kokumiselweyo komqhubi uze ucime uluhlu lwakho olugciniweyo.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Umdlalo weNyanga</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Khetha umdlalo otyelelwe ngaphezu kwama-{0}. Unevoti enye ngenyanga kwaye ayinakutshintshwa.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Ukuvota kuvalwa: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Ivoti elandelayo iqala: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Iivoti: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Votela u-{0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Uvotele u-{0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Ukuvota kuvaliwe. Ophumeleleyo uhlala apha de kuqale ivoti elandelayo.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Ophumelele okokugqibela: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Akukho mntu uvotileyo kule nyanga.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Ivoti evela kuthungelwano lwakho sele ibaliwe kule nyanga.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Ukuvota akufumaneki ngoku. Zama kwakhona kamva.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>U-{0} nguMdlalo weNyanga</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Gqibezela ivoti yakho kwibhrawuza yakho.</value>
+  </data>
 </root>

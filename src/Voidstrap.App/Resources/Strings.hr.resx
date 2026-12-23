@@ -11119,4 +11119,46 @@ Omogućiti RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Vrati sve NVIDIA postavke za Roblox na zadane vrijednosti upravljačkog programa i očisti spremljeni popis.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Igra mjeseca</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Odaberi igru s više od {0} posjeta. Imaš jedan glas mjesečno i ne može se promijeniti.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Glasanje se zatvara: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Sljedeće glasanje počinje: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Glasovi: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Glasaj za {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Tvoj glas: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Glasanje je zatvoreno. Pobjednik ostaje ovdje dok ne počne sljedeće glasanje.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Posljednji pobjednik: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Nitko nije glasao ovaj mjesec.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Glas s tvoje mreže već je ubrojen ovaj mjesec.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Glasanje trenutačno nije dostupno. Pokušaj ponovno kasnije.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} je Igra mjeseca</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Dovrši glasanje u svom pregledniku.</value>
+  </data>
 </root>

@@ -10812,4 +10812,46 @@ RiShade açylsynmy?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox üçin ähli NVIDIA sazlamalaryny draýweriň deslapky bahalaryna gaýtaryň we saklanan sanawyňyzy arassalaň.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Aýyň oýny</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0}-dan köp sapary bolan oýny saýlaň. Aýda bir sesiňiz bar we ony üýtgedip bolmaýar.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Ses bermek ýapylýar: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Indiki ses bermek başlanýar: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Sesler: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Ses beriň: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Siziň sesiňiz: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Ses bermek ýapyldy. Indiki ses bermek başlanýança ýeňiji şu ýerde galýar.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Soňky ýeňiji: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Bu aý hiç kim ses bermedi.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Bu aý toruňyzdan bir ses eýýäm hasaplandy.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Ses bermek häzir elýeterli däl. Soňrak täzeden synanyşyň.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} aýyň oýny boldy</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Sesiňizi brauzeriňizde tamamlaň.</value>
+  </data>
 </root>

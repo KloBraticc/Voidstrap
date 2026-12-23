@@ -1386,7 +1386,10 @@
                               <Grid>
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                 <Border Width="40" Height="40" VerticalAlignment="Top" CornerRadius="8" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
-                                  <ui:SymbolIcon Symbol="{Binding Icon}" FontSize="20" Foreground="{Binding IconBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                  <Grid util:RoundedClip.Radius="8">
+                                    <ui:SymbolIcon Symbol="{Binding Icon}" FontSize="20" Foreground="{Binding IconBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <Image Width="40" Height="40" util:DynamicRenderSystem.LazyImageSource="{Binding Image}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+                                  </Grid>
                                 </Border>
                                 <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Top">
                                   <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" />
@@ -1451,6 +1454,12 @@
           <ScaleTransform x:Name="LearnMorePanelScale" ScaleX="1" ScaleY="1" />
         </Border.RenderTransform>
         <ContentControl x:Name="LearnMoreHost" Focusable="False" />
+      </Border>
+      <Border x:Name="GameOfTheMonthPanel" Style="{StaticResource RinDialogPanelStyle}" Width="560">
+        <Border.RenderTransform>
+          <ScaleTransform x:Name="GameOfTheMonthPanelScale" ScaleX="1" ScaleY="1" />
+        </Border.RenderTransform>
+        <ContentControl x:Name="GameOfTheMonthHost" Focusable="False" />
       </Border>
       <Border x:Name="NewsPostPanel" Style="{StaticResource RinDialogPanelStyle}" Width="680">
         <Border.RenderTransform>

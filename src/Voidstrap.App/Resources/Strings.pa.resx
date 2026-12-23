@@ -10813,4 +10813,46 @@ SteamVR ਨੂੰ ਹੁਣੇ ਸਥਾਪਿਤ ਕਰਨਾ ਹੈ?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox ਲਈ ਸਾਰੀਆਂ NVIDIA ਸੈਟਿੰਗਾਂ ਨੂੰ ਡਰਾਈਵਰ ਦੇ ਡਿਫੌਲਟ 'ਤੇ ਵਾਪਸ ਲਿਆਓ ਅਤੇ ਆਪਣੀ ਸੁਰੱਖਿਅਤ ਸੂਚੀ ਸਾਫ਼ ਕਰੋ।</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>ਮਹੀਨੇ ਦੀ ਗੇਮ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} ਤੋਂ ਵੱਧ ਮੁਲਾਕਾਤਾਂ ਵਾਲੀ ਗੇਮ ਚੁਣੋ। ਤੁਹਾਨੂੰ ਮਹੀਨੇ ਵਿੱਚ ਇੱਕ ਵੋਟ ਮਿਲਦੀ ਹੈ ਅਤੇ ਇਹ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>ਵੋਟਿੰਗ ਬੰਦ ਹੋਵੇਗੀ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>ਅਗਲੀ ਵੋਟਿੰਗ ਸ਼ੁਰੂ ਹੋਵੇਗੀ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>ਵੋਟਾਂ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} ਨੂੰ ਵੋਟ ਦਿਓ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>ਤੁਸੀਂ {0} ਨੂੰ ਵੋਟ ਦਿੱਤੀ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>ਵੋਟਿੰਗ ਬੰਦ ਹੈ। ਅਗਲੀ ਵੋਟਿੰਗ ਸ਼ੁਰੂ ਹੋਣ ਤੱਕ ਜੇਤੂ ਇੱਥੇ ਰਹੇਗਾ।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>ਪਿਛਲਾ ਜੇਤੂ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>ਇਸ ਮਹੀਨੇ ਕਿਸੇ ਨੇ ਵੋਟ ਨਹੀਂ ਦਿੱਤੀ।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>ਇਸ ਮਹੀਨੇ ਤੁਹਾਡੇ ਨੈੱਟਵਰਕ ਤੋਂ ਇੱਕ ਵੋਟ ਪਹਿਲਾਂ ਹੀ ਗਿਣੀ ਜਾ ਚੁੱਕੀ ਹੈ।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>ਵੋਟਿੰਗ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} ਮਹੀਨੇ ਦੀ ਗੇਮ ਹੈ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਵੋਟ ਪੂਰੀ ਕਰੋ।</value>
+  </data>
 </root>

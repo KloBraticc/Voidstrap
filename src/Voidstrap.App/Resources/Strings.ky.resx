@@ -10815,4 +10815,46 @@ RiShade күйгүзүлсүнбү?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox үчүн бардык NVIDIA жөндөөлөрүн драйвердин демейки маанилерине кайтарып, сакталган тизмеңизди тазалаңыз.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Айдын оюну</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} ашык визити бар оюнду тандаңыз. Айына бир добушуңуз бар жана аны өзгөртүүгө болбойт.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Добуш берүү жабылат: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Кийинки добуш берүү башталат: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Добуштар: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Добуш берүү: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Сиз добуш бердиңиз: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Добуш берүү жабылды. Кийинки добуш берүү башталганча жеңүүчү ушул жерде калат.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Акыркы жеңүүчү: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Бул айда эч ким добуш берген жок.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Бул айда тармагыңыздан бир добуш эсептелген.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Добуш берүү азыр жеткиликсиз. Кийинчерээк кайра аракет кылыңыз.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} — айдын оюну</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Добуш берүүнү браузериңизде аяктаңыз.</value>
+  </data>
 </root>

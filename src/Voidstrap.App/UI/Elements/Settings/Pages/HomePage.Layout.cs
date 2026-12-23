@@ -35,6 +35,8 @@ public partial class HomePage
 
     private const string LearnMoreKey = "learnmore";
 
+    private const string GameOfTheMonthKey = "gameofthemonth";
+
 
     private static string[] AllSectionKeys => [.. RobloxSectionKeys, .. StudioSectionKeys];
 
@@ -73,6 +75,7 @@ public partial class HomePage
             "catalog" => Strings.Ui_Home_SectionCatalog,
             "continue" => Strings.Ui_Home_SectionContinue,
             LearnMoreKey => Strings.Ui_Home_LearnMore,
+            GameOfTheMonthKey => Strings.Ui_GameOfTheMonth_Title,
             "studioFavorites" => Strings.Ui_Home_SectionStudioFavorites,
             "studioRecent" => Strings.Ui_Home_SectionStudioRecent,
             "studioOwned" => Strings.Ui_Home_SectionStudioOwned,
@@ -180,10 +183,13 @@ public partial class HomePage
     private void RefreshHiddenTrays()
     {
         List<string> hidden = HiddenSections;
-        PopulateHiddenTray(RobloxHiddenTray, RobloxHiddenChips, [.. RobloxSectionKeys, LearnMoreKey], hidden);
+        PopulateHiddenTray(RobloxHiddenTray, RobloxHiddenChips, [.. RobloxSectionKeys, LearnMoreKey, GameOfTheMonthKey], hidden);
         bool learnHidden = hidden.Contains(LearnMoreKey);
         LearnMoreGroup.Visibility = learnHidden ? Visibility.Collapsed : Visibility.Visible;
         LearnMoreHideButton.Visibility = _viewModel.IsLayoutEditMode ? Visibility.Visible : Visibility.Collapsed;
+        GameOfTheMonthGroup.Visibility = hidden.Contains(GameOfTheMonthKey) ? Visibility.Collapsed : Visibility.Visible;
+        GameOfTheMonthGroup.Margin = new Thickness(learnHidden ? 0 : 8, 0, 0, 0);
+        GameOfTheMonthHideButton.Visibility = LearnMoreHideButton.Visibility;
         PopulateHiddenTray(StudioHiddenTray, StudioHiddenChips, StudioSectionKeys, hidden);
     }
 
@@ -230,6 +236,12 @@ public partial class HomePage
     {
         if (Window.GetWindow(this) is MainWindow main)
             main.ShowLearnMore();
+    }
+
+    private void GameOfTheMonth_Click(object sender, RoutedEventArgs e)
+    {
+        if (Window.GetWindow(this) is MainWindow main)
+            main.ShowGameOfTheMonth();
     }
 
     private void SetLayoutEditMode(bool enabled)
@@ -334,12 +346,16 @@ public partial class HomePage
         PluginAnchors.ApplyAll();
     }
 
-    private void LearnMoreHide_Click(object sender, RoutedEventArgs e)
+    private void LearnMoreHide_Click(object sender, RoutedEventArgs e) => HideTopButton(LearnMoreKey);
+
+    private void GameOfTheMonthHide_Click(object sender, RoutedEventArgs e) => HideTopButton(GameOfTheMonthKey);
+
+    private void HideTopButton(string key)
     {
         PushLayoutUndo();
         List<string> hidden = HiddenSections;
-        if (!hidden.Contains(LearnMoreKey))
-            hidden.Add(LearnMoreKey);
+        if (!hidden.Contains(key))
+            hidden.Add(key);
         App.Settings.SaveDeferred();
         ApplyHomeLayout();
         PluginAnchors.ApplyAll();

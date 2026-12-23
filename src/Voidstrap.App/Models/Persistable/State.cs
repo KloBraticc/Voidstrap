@@ -66,6 +66,12 @@ public class State
     public bool SessionDockTipShown { get; set; }
 
     public bool NvidiaFlagsWarningAccepted { get; set; }
+
+    public string GameOfTheMonthVoteMonth { get; set; } = string.Empty;
+
+    public long GameOfTheMonthVoteId { get; set; }
+
+    public string GameOfTheMonthNotified { get; set; } = string.Empty;
 }
 
 public sealed class SessionPanelLayout

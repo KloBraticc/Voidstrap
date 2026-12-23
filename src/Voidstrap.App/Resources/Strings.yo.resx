@@ -10808,4 +10808,46 @@ Apeere:
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Dá gbogbo ètò NVIDIA fún Roblox padà sí ti àkọ́kọ́ awakọ̀ kí o sì nu àtòkọ tí o fi pamọ́.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Eré Oṣù</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Yan eré tí ó ní àbẹ̀wò tó ju {0} lọ. Ìbò kan ni ẹ ní lóṣù, a kò sì lè yí i padà.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Ìdìbò yóò parí: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Ìdìbò tó kàn yóò bẹ̀rẹ̀: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Ìbò: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Dìbò fún {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Ẹ ti dìbò fún {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Ìdìbò ti parí. Olùborí yóò wà níbí títí ìdìbò tó kàn yóò fi bẹ̀rẹ̀.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Olùborí tó kẹ́yìn: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Kò sí ẹni tó dìbò ní oṣù yìí.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>A ti ka ìbò kan láti orí nẹ́tíwọ́ọ̀kì yín ní oṣù yìí.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Ìdìbò kò sí báyìí. Ẹ gbìyànjú lẹ́ẹ̀kan sí i nígbà tó bá yá.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} ni Eré Oṣù</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Ẹ parí ìbò yín nínú aṣàwákiri yín.</value>
+  </data>
 </root>

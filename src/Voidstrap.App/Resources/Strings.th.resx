@@ -11118,4 +11118,46 @@ Voidstrap บล็อกโปรแกรม โฟลเดอร์อื่
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>คืนการตั้งค่า NVIDIA ทั้งหมดสำหรับ Roblox เป็นค่าเริ่มต้นของไดรเวอร์และล้างรายการที่คุณบันทึกไว้</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>เกมประจำเดือน</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>เลือกเกมที่มีการเข้าชมมากกว่า {0} ครั้ง คุณโหวตได้เดือนละหนึ่งครั้งและเปลี่ยนไม่ได้</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>ปิดโหวต: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>การโหวตครั้งถัดไปเริ่ม: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>โหวต: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>โหวตให้ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>คุณโหวตให้ {0} แล้ว</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>ปิดโหวตแล้ว ผู้ชนะจะอยู่ตรงนี้จนกว่าการโหวตครั้งถัดไปจะเริ่ม</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>ผู้ชนะล่าสุด: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>เดือนนี้ไม่มีใครโหวต</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>เดือนนี้มีการนับโหวตจากเครือข่ายของคุณแล้ว</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>ขณะนี้ไม่สามารถโหวตได้ โปรดลองอีกครั้งภายหลัง</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} คือเกมประจำเดือน</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>โหวตให้เสร็จในเบราว์เซอร์ของคุณ</value>
+  </data>
 </root>

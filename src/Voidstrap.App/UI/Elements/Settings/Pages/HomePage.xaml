@@ -447,6 +447,10 @@
                     <ui:Button VerticalAlignment="Center" Appearance="Secondary" Foreground="{DynamicResource SystemAccentColorSecondaryBrush}" Content="{resources:Loc Ui_Home_LearnMore}" Click="LearnMore_Click"/>
                     <ui:Button x:Name="LearnMoreHideButton" Margin="6,0,0,0" Style="{StaticResource HomeSectionToolButtonStyle}" Icon="EyeOff24" ToolTip="{resources:Loc Ui_Home_HideSectionTooltip}" Visibility="Collapsed" Click="LearnMoreHide_Click"/>
                 </StackPanel>
+                <StackPanel x:Name="GameOfTheMonthGroup" Margin="8,0,0,0" VerticalAlignment="Center" Orientation="Horizontal">
+                    <ui:Button VerticalAlignment="Center" Appearance="Secondary" Foreground="{DynamicResource SystemAccentColorSecondaryBrush}" Content="{resources:Loc Ui_GameOfTheMonth_Title}" Click="GameOfTheMonth_Click"/>
+                    <ui:Button x:Name="GameOfTheMonthHideButton" Margin="6,0,0,0" Style="{StaticResource HomeSectionToolButtonStyle}" Icon="EyeOff24" ToolTip="{resources:Loc Ui_Home_HideSectionTooltip}" Visibility="Collapsed" Click="GameOfTheMonthHide_Click"/>
+                </StackPanel>
             </StackPanel>
             <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
                 <ui:Button x:Name="EditLayoutButton"

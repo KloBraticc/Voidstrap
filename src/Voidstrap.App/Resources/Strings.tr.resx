@@ -11118,4 +11118,46 @@ RiShade etkinleştirilsin mi?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox için tüm NVIDIA ayarlarını sürücü varsayılanına döndürün ve kayıtlı listenizi temizleyin.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Ayın Oyunu</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} üzerinde ziyareti olan bir oyun seçin. Ayda bir oy hakkınız var ve oyunuz değiştirilemez.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Oylama kapanışı: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Sonraki oylama başlangıcı: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Oylar: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Oy ver: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Oy verdiğiniz oyun: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Oylama kapandı. Kazanan, sonraki oylama başlayana kadar burada kalır.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Son kazanan: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Bu ay kimse oy vermedi.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Bu ay ağınızdan bir oy zaten sayıldı.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Oylama şu anda kullanılamıyor. Daha sonra tekrar deneyin.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} Ayın Oyunu seçildi</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Oyunuzu tarayıcınızda tamamlayın.</value>
+  </data>
 </root>

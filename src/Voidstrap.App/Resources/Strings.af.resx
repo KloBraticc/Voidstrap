@@ -10812,4 +10812,46 @@ Aktiveer RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Stel elke NVIDIA-instelling vir Roblox terug na die drywer se verstek en maak jou gestoorde lys skoon.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Speletjie van die maand</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Kies 'n speletjie met meer as {0} besoeke. Jy kry een stem per maand en dit kan nie verander word nie.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Stemming sluit: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Volgende stemming begin: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Stemme: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Stem vir {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Jy het vir {0} gestem</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Stemming is gesluit. Die wenner bly hier totdat die volgende stemming begin.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Vorige wenner: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Niemand het hierdie maand gestem nie.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>'n Stem van jou netwerk is reeds hierdie maand getel.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Stemming is nie nou beskikbaar nie. Probeer later weer.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} is Speletjie van die maand</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Voltooi jou stem in jou blaaier.</value>
+  </data>
 </root>

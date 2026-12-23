@@ -11118,4 +11118,46 @@ Bật RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Đưa mọi cài đặt NVIDIA cho Roblox về mặc định của trình điều khiển và xóa danh sách đã lưu của bạn.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Trò chơi của tháng</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Chọn một trò chơi có hơn {0} lượt truy cập. Bạn có một phiếu mỗi tháng và không thể thay đổi.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Đóng bình chọn: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Đợt bình chọn tiếp theo bắt đầu: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Phiếu: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Bình chọn cho {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Bạn đã bình chọn cho {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Bình chọn đã đóng. Trò chơi thắng cuộc sẽ ở đây cho đến khi đợt bình chọn tiếp theo bắt đầu.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Trò chơi thắng gần nhất: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Không ai bình chọn trong tháng này.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Một phiếu từ mạng của bạn đã được tính trong tháng này.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Hiện không thể bình chọn. Hãy thử lại sau.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} là Trò chơi của tháng</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Hoàn tất bình chọn trong trình duyệt của bạn.</value>
+  </data>
 </root>

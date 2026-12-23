@@ -10813,4 +10813,46 @@ Cumasaigh RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Cuir gach socrú NVIDIA do Roblox ar ais go réamhshocrú an tiománaí agus glan do liosta sábháilte.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Cluiche na Míosa</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Roghnaigh cluiche a bhfuil breis is {0} cuairt aige. Tá vóta amháin agat in aghaidh na míosa agus ní féidir é a athrú.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Dúntar an vótáil: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Tosaíonn an chéad vótáil eile: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Vótaí: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Vótáil ar son {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Vótáil tú ar son {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Tá an vótáil dúnta. Fanann an buaiteoir anseo go dtí go dtosaíonn an chéad vótáil eile.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Buaiteoir deireanach: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Níor vótáil aon duine an mhí seo.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Comhaireadh vóta ó do líonra cheana féin an mhí seo.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Níl vótáil ar fáil faoi láthair. Bain triail eile as níos déanaí.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>Is é {0} Cluiche na Míosa</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Críochnaigh do vóta i do bhrabhsálaí.</value>
+  </data>
 </root>

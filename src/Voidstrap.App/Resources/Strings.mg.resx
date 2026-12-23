@@ -10807,4 +10807,46 @@ Alefa ve ny RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Avereno amin'ny fanaovan'ny mpamily ny fikirana NVIDIA rehetra ho an'ny Roblox ary fafao ny lisitra voatahirinao.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Lalaon'ny volana</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Mifidiana lalao manana fitsidihana mihoatra ny {0}. Latsabato iray isam-bolana no anananao ary tsy azo ovaina izany.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Mifarana ny fifidianana: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Manomboka ny fifidianana manaraka: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Vato: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Hifidy an'i {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Nifidy an'i {0} ianao</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Nikatona ny fifidianana. Hijanona eto ny mpandresy mandra-panombohan'ny fifidianana manaraka.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Mpandresy farany: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Tsy nisy nifidy tamin'ity volana ity.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Efa voaisa tamin'ity volana ity ny vato iray avy amin'ny tambajotranao.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Tsy azo atao ny mifidy amin'izao. Andramo indray rehefa afaka kelikely.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} no Lalaon'ny volana</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Vitao ao amin'ny navigateur-nao ny fifidiananao.</value>
+  </data>
 </root>

@@ -10813,4 +10813,46 @@ RiShade ચાલુ કરીએ?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox માટેની બધી NVIDIA સેટિંગ્સને ડ્રાઇવરના ડિફૉલ્ટ પર પાછી મૂકો અને તમારી સાચવેલી સૂચિ સાફ કરો.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>મહિનાની ગેમ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} થી વધુ મુલાકાતો ધરાવતી ગેમ પસંદ કરો. તમને મહિને એક મત મળે છે અને તે બદલી શકાતો નથી.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>મતદાન બંધ થશે: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>આગલું મતદાન શરૂ થશે: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>મત: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} માટે મત આપો</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>તમે {0} માટે મત આપ્યો</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>મતદાન બંધ છે. આગલું મતદાન શરૂ થાય ત્યાં સુધી વિજેતા અહીં રહેશે.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>છેલ્લો વિજેતા: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>આ મહિને કોઈએ મત આપ્યો નથી.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>આ મહિને તમારા નેટવર્કમાંથી એક મત પહેલેથી ગણાયો છે.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>મતદાન હમણાં ઉપલબ્ધ નથી. પછી ફરી પ્રયાસ કરો.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} મહિનાની ગેમ છે</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>તમારા બ્રાઉઝરમાં મત પૂર્ણ કરો.</value>
+  </data>
 </root>

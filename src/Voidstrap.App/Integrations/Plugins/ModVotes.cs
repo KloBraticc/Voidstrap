@@ -140,9 +140,9 @@ internal static class ModVotes
         || IsWebsite(url)
         || Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttps && uri.Host.Equals("challenges.cloudflare.com", StringComparison.OrdinalIgnoreCase);
 
-    public static bool TryReadResult(string url, out Tally? tally, out int error)
+    public static bool TryReadResult(string url, out IReadOnlyDictionary<string, string>? result, out int error)
     {
-        tally = null;
+        result = null;
         error = 0;
         if (!IsWebsite(url) || !Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) || !uri.AbsolutePath.TrimEnd('/').Equals("/vote/done", StringComparison.Ordinal))
             return false;
@@ -157,13 +157,17 @@ internal static class ModVotes
             error = int.TryParse(code, out int status) && status > 0 ? status : 503;
             return true;
         }
+        result = query;
+        return true;
+    }
+
+    public static Tally? ReadTally(IReadOnlyDictionary<string, string> query)
+    {
         if (query.TryGetValue("likes", out string? likes) && int.TryParse(likes, out int likeCount)
             && query.TryGetValue("dislikes", out string? dislikes) && int.TryParse(dislikes, out int dislikeCount)
             && query.TryGetValue("vote", out string? vote) && int.TryParse(vote, out int mine))
-            tally = new Tally(Math.Max(0, likeCount), Math.Max(0, dislikeCount), Math.Clamp(mine, -1, 1));
-        else
-            error = 503;
-        return true;
+            return new Tally(Math.Max(0, likeCount), Math.Max(0, dislikeCount), Math.Clamp(mine, -1, 1));
+        return null;
     }
 
     public static void Apply(string modId, Tally tally)

@@ -10813,4 +10813,46 @@ RiShade सुरू करायचे?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox साठीच्या सर्व NVIDIA सेटिंग्ज ड्रायव्हरच्या डीफॉल्टवर परत आणा आणि तुमची जतन केलेली यादी साफ करा.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>महिन्याचा गेम</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} पेक्षा जास्त भेटी असलेला गेम निवडा. तुम्हाला महिन्याला एक मत मिळते आणि ते बदलता येत नाही.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>मतदान बंद होईल: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>पुढील मतदान सुरू होईल: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>मते: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} ला मत द्या</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>तुम्ही {0} ला मत दिले</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>मतदान बंद झाले आहे. पुढील मतदान सुरू होईपर्यंत विजेता येथे राहील.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>मागील विजेता: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>या महिन्यात कोणीही मत दिले नाही.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>या महिन्यात तुमच्या नेटवर्कवरून एक मत आधीच मोजले गेले आहे.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>मतदान सध्या उपलब्ध नाही. नंतर पुन्हा प्रयत्न करा.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} हा महिन्याचा गेम आहे</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>तुमच्या ब्राउझरमध्ये मत पूर्ण करा.</value>
+  </data>
 </root>

@@ -10813,4 +10813,46 @@ mods ត្រួតលើគ្នាអាចធ្វើឱ្យ Roblox ម�
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>ដាក់ការកំណត់ NVIDIA ទាំងអស់សម្រាប់ Roblox ត្រឡប់ទៅលំនាំដើមរបស់កម្មវិធីបញ្ជាវិញ ហើយសម្អាតបញ្ជីដែលអ្នកបានរក្សាទុក។</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>ហ្គេមប្រចាំខែ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>ជ្រើសរើសហ្គេមដែលមានទស្សនកិច្ចលើសពី {0}។ អ្នកមានសន្លឹកឆ្នោតមួយក្នុងមួយខែ ហើយមិនអាចប្តូរបានទេ។</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>ការបោះឆ្នោតបិទ៖ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>ការបោះឆ្នោតបន្ទាប់ចាប់ផ្តើម៖ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>សន្លឹកឆ្នោត៖ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>បោះឆ្នោតឱ្យ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>អ្នកបានបោះឆ្នោតឱ្យ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>ការបោះឆ្នោតត្រូវបានបិទ។ អ្នកឈ្នះនៅទីនេះរហូតដល់ការបោះឆ្នោតបន្ទាប់ចាប់ផ្តើម។</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>អ្នកឈ្នះចុងក្រោយ៖ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>គ្មាននរណាម្នាក់បោះឆ្នោតខែនេះទេ។</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>សន្លឹកឆ្នោតមួយពីបណ្តាញរបស់អ្នកត្រូវបានរាប់រួចហើយក្នុងខែនេះ។</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>ការបោះឆ្នោតមិនមាននៅពេលនេះទេ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} គឺជាហ្គេមប្រចាំខែ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>បញ្ចប់ការបោះឆ្នោតរបស់អ្នកក្នុងកម្មវិធីរុករក។</value>
+  </data>
 </root>

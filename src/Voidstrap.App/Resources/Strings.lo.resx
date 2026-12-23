@@ -10813,4 +10813,46 @@ mods ຊ້ອນກັນສາມາດເຮັດໃຫ້ Roblox ເບິ�
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>ຕັ້ງການຕັ້ງຄ່າ NVIDIA ທັງໝົດສຳລັບ Roblox ກັບໄປເປັນຄ່າເລີ່ມຕົ້ນຂອງໄດຣເວີ ແລະ ລຶບລາຍການທີ່ທ່ານບັນທຶກໄວ້.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>ເກມປະຈຳເດືອນ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>ເລືອກເກມທີ່ມີການຢ້ຽມຢາມຫຼາຍກວ່າ {0}. ທ່ານໂຫວດໄດ້ໜຶ່ງຄັ້ງຕໍ່ເດືອນ ແລະ ບໍ່ສາມາດປ່ຽນໄດ້.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>ປິດໂຫວດ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>ການໂຫວດຄັ້ງຕໍ່ໄປເລີ່ມ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>ຄະແນນໂຫວດ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>ໂຫວດໃຫ້ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>ທ່ານໂຫວດໃຫ້ {0} ແລ້ວ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>ປິດໂຫວດແລ້ວ. ຜູ້ຊະນະຈະຢູ່ບ່ອນນີ້ຈົນກວ່າການໂຫວດຄັ້ງຕໍ່ໄປຈະເລີ່ມ.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>ຜູ້ຊະນະຫຼ້າສຸດ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>ບໍ່ມີໃຜໂຫວດໃນເດືອນນີ້.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>ໃນເດືອນນີ້ມີການນັບໂຫວດຈາກເຄືອຂ່າຍຂອງທ່ານແລ້ວ.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>ຕອນນີ້ໂຫວດບໍ່ໄດ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} ແມ່ນເກມປະຈຳເດືອນ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>ໂຫວດໃຫ້ສຳເລັດໃນບຣາວເຊີຂອງທ່ານ.</value>
+  </data>
 </root>

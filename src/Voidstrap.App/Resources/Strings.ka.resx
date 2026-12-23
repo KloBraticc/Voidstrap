@@ -10813,4 +10813,46 @@ Uptime: {1}
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>დააბრუნეთ Roblox-ის ყველა NVIDIA პარამეტრი დრაივერის ნაგულისხმევ მნიშვნელობებზე და გაასუფთავეთ შენახული სია.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>თვის თამაში</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>აირჩიეთ თამაში, რომელსაც {0}-ზე მეტი ვიზიტი აქვს. თვეში ერთი ხმა გაქვთ და მისი შეცვლა შეუძლებელია.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>კენჭისყრა იხურება: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>შემდეგი კენჭისყრა იწყება: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>ხმები: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>ხმის მიცემა: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>თქვენი ხმა: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>კენჭისყრა დახურულია. გამარჯვებული აქ დარჩება შემდეგი კენჭისყრის დაწყებამდე.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>ბოლო გამარჯვებული: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>ამ თვეში ხმა არავის მიუცია.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>ამ თვეში თქვენი ქსელიდან ხმა უკვე დათვლილია.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>კენჭისყრა ახლა მიუწვდომელია. სცადეთ მოგვიანებით.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} თვის თამაშია</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>დაასრულეთ ხმის მიცემა ბრაუზერში.</value>
+  </data>
 </root>

@@ -10813,4 +10813,46 @@ RiShade ସକ୍ଷମ କରିବେ?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox ପାଇଁ ସମସ୍ତ NVIDIA ସେଟିଂସ୍‌କୁ ଡ୍ରାଇଭରର ଡିଫଲ୍ଟକୁ ଫେରାନ୍ତୁ ଏବଂ ଆପଣଙ୍କ ସଞ୍ଚିତ ତାଲିକା ସଫା କରନ୍ତୁ।</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>ମାସର ଖେଳ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} ରୁ ଅଧିକ ପରିଦର୍ଶନ ଥିବା ଏକ ଖେଳ ବାଛନ୍ତୁ। ଆପଣଙ୍କର ମାସକୁ ଗୋଟିଏ ଭୋଟ ଅଛି ଏବଂ ତାହା ବଦଳାଯାଇପାରିବ ନାହିଁ।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>ଭୋଟିଂ ବନ୍ଦ ହେବ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>ପରବର୍ତ୍ତୀ ଭୋଟିଂ ଆରମ୍ଭ ହେବ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>ଭୋଟ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} କୁ ଭୋଟ ଦିଅନ୍ତୁ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>ଆପଣ {0} କୁ ଭୋଟ ଦେଇଛନ୍ତି</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>ଭୋଟିଂ ବନ୍ଦ ହୋଇଛି। ପରବର୍ତ୍ତୀ ଭୋଟିଂ ଆରମ୍ଭ ହେବା ପର୍ଯ୍ୟନ୍ତ ବିଜେତା ଏଠାରେ ରହିବ।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>ଶେଷ ବିଜେତା: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>ଏହି ମାସରେ କେହି ଭୋଟ ଦେଇନାହାଁନ୍ତି।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>ଏହି ମାସରେ ଆପଣଙ୍କ ନେଟୱର୍କରୁ ଗୋଟିଏ ଭୋଟ ପୂର୍ବରୁ ଗଣାଯାଇଛି।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>ଭୋଟିଂ ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} ମାସର ଖେଳ ଅଟେ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>ଆପଣଙ୍କ ବ୍ରାଉଜରରେ ଭୋଟ ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ।</value>
+  </data>
 </root>

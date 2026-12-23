@@ -10812,4 +10812,46 @@ RiShade gaitu?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Itzuli Roblox-erako NVIDIA ezarpen guztiak kontrolatzailearen lehenetsietara eta garbitu gordetako zerrenda.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Hileko jokoa</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Aukeratu {0} bisita baino gehiago dituen joko bat. Hilean boto bat duzu eta ezin da aldatu.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Bozketa itxiko da: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Hurrengo bozketa hasiko da: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Botoak: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Eman botoa: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Zure botoa: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Bozketa itxita dago. Irabazlea hemen geratuko da hurrengo bozketa hasi arte.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Azken irabazlea: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Inork ez du bozkatu hilabete honetan.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Zure saretik boto bat zenbatu da jada hilabete honetan.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Bozketa ez dago erabilgarri une honetan. Saiatu berriro geroago.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} da Hileko jokoa</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Amaitu zure botoa nabigatzailean.</value>
+  </data>
 </root>

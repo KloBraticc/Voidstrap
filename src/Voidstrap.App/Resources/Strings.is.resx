@@ -10813,4 +10813,46 @@ Virkja RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Settu allar NVIDIA-stillingar fyrir Roblox aftur á sjálfgefin gildi rekilsins og hreinsaðu vistaða listann þinn.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Leikur mánaðarins</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Veldu leik með yfir {0} heimsóknir. Þú færð eitt atkvæði á mánuði og ekki er hægt að breyta því.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Kosningu lýkur: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Næsta kosning hefst: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Atkvæði: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Kjósa {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Þú kaust {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Kosningu er lokið. Sigurvegarinn verður hér þar til næsta kosning hefst.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Síðasti sigurvegari: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Enginn kaus í þessum mánuði.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Atkvæði frá netinu þínu hefur þegar verið talið í þessum mánuði.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Kosning er ekki í boði núna. Reyndu aftur síðar.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} er Leikur mánaðarins</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Ljúktu við atkvæðið í vafranum þínum.</value>
+  </data>
 </root>

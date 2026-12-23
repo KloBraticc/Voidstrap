@@ -10812,4 +10812,46 @@ RiShade‌ను ప్రారంభించాలా?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox కోసం అన్ని NVIDIA సెట్టింగ్‌లను డ్రైవర్ డిఫాల్ట్‌కు తిరిగి మార్చి, మీరు సేవ్ చేసిన జాబితాను క్లియర్ చేయండి.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>ఈ నెల గేమ్</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} కంటే ఎక్కువ సందర్శనలు ఉన్న గేమ్‌ను ఎంచుకోండి. మీకు నెలకు ఒక ఓటు ఉంటుంది, దాన్ని మార్చలేరు.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>ఓటింగ్ ముగింపు: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>తదుపరి ఓటింగ్ ప్రారంభం: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>ఓట్లు: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0}కు ఓటు వేయండి</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>మీరు {0}కు ఓటు వేశారు</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>ఓటింగ్ ముగిసింది. తదుపరి ఓటింగ్ ప్రారంభమయ్యే వరకు విజేత ఇక్కడే ఉంటుంది.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>గత విజేత: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>ఈ నెల ఎవరూ ఓటు వేయలేదు.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>ఈ నెల మీ నెట్‌వర్క్ నుండి ఒక ఓటు ఇప్పటికే లెక్కించబడింది.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>ఓటింగ్ ప్రస్తుతం అందుబాటులో లేదు. తర్వాత మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} ఈ నెల గేమ్</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>మీ బ్రౌజర్‌లో ఓటును పూర్తి చేయండి.</value>
+  </data>
 </root>

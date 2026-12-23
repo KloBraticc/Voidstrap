@@ -10813,4 +10813,46 @@ Voidstrap նախքան այն տեղադրելը ստուգում է յուրա�
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Վերադարձրեք Roblox-ի բոլոր NVIDIA կարգավորումները դրայվերի լռելյայն արժեքներին և մաքրեք ձեր պահված ցանկը։</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Ամսվա խաղը</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Ընտրեք {0}-ից ավելի այցելություն ունեցող խաղ։ Դուք ունեք ամսական մեկ ձայն, և այն հնարավոր չէ փոխել։</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Քվեարկությունը փակվում է՝ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Հաջորդ քվեարկությունը սկսվում է՝ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Ձայներ՝ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Քվեարկել՝ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Դուք քվեարկել եք՝ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Քվեարկությունը փակված է։ Հաղթողը կմնա այստեղ մինչև հաջորդ քվեարկության մեկնարկը։</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Վերջին հաղթողը՝ {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Այս ամիս ոչ ոք չի քվեարկել։</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Ձեր ցանցից այս ամիս արդեն մեկ ձայն հաշվվել է։</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Քվեարկությունն այս պահին հասանելի չէ։ Փորձեք ավելի ուշ։</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0}՝ ամսվա խաղը</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Ավարտեք քվեարկությունը ձեր դիտարկիչում։</value>
+  </data>
 </root>

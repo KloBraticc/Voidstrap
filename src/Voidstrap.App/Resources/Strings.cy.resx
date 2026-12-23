@@ -10812,4 +10812,46 @@ Galluogi RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Rhoi pob gosodiad NVIDIA ar gyfer Roblox yn ôl i ragosodiad y gyrrwr a chlirio dy restr sydd wedi'i chadw.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Gêm y Mis</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Dewiswch gêm gyda dros {0} o ymweliadau. Cewch un bleidlais y mis ac ni ellir ei newid.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Y pleidleisio'n cau: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Y bleidlais nesaf yn dechrau: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Pleidleisiau: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Pleidleisio dros {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Rydych wedi pleidleisio dros {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Mae'r pleidleisio wedi cau. Bydd yr enillydd yn aros yma nes i'r bleidlais nesaf ddechrau.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Enillydd diwethaf: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Ni phleidleisiodd neb y mis hwn.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Mae pleidlais o'ch rhwydwaith eisoes wedi'i chyfrif y mis hwn.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Nid yw pleidleisio ar gael ar hyn o bryd. Rhowch gynnig arall arni yn nes ymlaen.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} yw Gêm y Mis</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Gorffennwch eich pleidlais yn eich porwr.</value>
+  </data>
 </root>

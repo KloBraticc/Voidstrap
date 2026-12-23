@@ -10813,4 +10813,46 @@ RiShade ಸಕ್ರಿಯಗೊಳಿಸುವುದೇ?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox ನ ಎಲ್ಲಾ NVIDIA ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಡ್ರೈವರ್‌ನ ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರಳಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಉಳಿಸಿದ ಪಟ್ಟಿಯನ್ನು ತೆರವುಗೊಳಿಸಿ.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>ತಿಂಗಳ ಆಟ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} ಕ್ಕಿಂತ ಹೆಚ್ಚು ಭೇಟಿಗಳಿರುವ ಆಟವನ್ನು ಆರಿಸಿ. ನಿಮಗೆ ತಿಂಗಳಿಗೆ ಒಂದು ಮತವಿದೆ ಮತ್ತು ಅದನ್ನು ಬದಲಾಯಿಸಲಾಗುವುದಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>ಮತದಾನ ಮುಕ್ತಾಯ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>ಮುಂದಿನ ಮತದಾನ ಆರಂಭ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>ಮತಗಳು: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} ಗೆ ಮತ ನೀಡಿ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>ನೀವು {0} ಗೆ ಮತ ನೀಡಿದ್ದೀರಿ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>ಮತದಾನ ಮುಗಿದಿದೆ. ಮುಂದಿನ ಮತದಾನ ಆರಂಭವಾಗುವವರೆಗೆ ವಿಜೇತ ಆಟ ಇಲ್ಲಿರುತ್ತದೆ.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>ಕಳೆದ ವಿಜೇತ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>ಈ ತಿಂಗಳು ಯಾರೂ ಮತ ನೀಡಿಲ್ಲ.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>ಈ ತಿಂಗಳು ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್‌ನಿಂದ ಈಗಾಗಲೇ ಒಂದು ಮತ ಎಣಿಕೆಯಾಗಿದೆ.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>ಮತದಾನ ಈಗ ಲಭ್ಯವಿಲ್ಲ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} ತಿಂಗಳ ಆಟವಾಗಿದೆ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮತವನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.</value>
+  </data>
 </root>

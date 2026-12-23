@@ -10813,4 +10813,46 @@ RiShade සබල කරන්නද?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox සඳහා සියලු NVIDIA සැකසීම් ධාවකයේ පෙරනිමියට ආපසු ගෙන ඔබේ සුරැකි ලැයිස්තුව හිස් කරන්න.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>මාසයේ ක්‍රීඩාව</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>සංචාරයන් {0} කට වඩා ඇති ක්‍රීඩාවක් තෝරන්න. ඔබට මසකට එක් ඡන්දයක් ලැබෙන අතර එය වෙනස් කළ නොහැක.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>ඡන්දය අවසන් වන්නේ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>මීළඟ ඡන්දය ආරම්භ වන්නේ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>ඡන්ද: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} සඳහා ඡන්දය දෙන්න</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>ඔබ {0} සඳහා ඡන්දය දුන්නා</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>ඡන්දය අවසන්. මීළඟ ඡන්දය ආරම්භ වන තෙක් ජයග්‍රාහකයා මෙහි සිටී.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>අවසන් ජයග්‍රාහකයා: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>මේ මාසයේ කිසිවෙකු ඡන්දය දුන්නේ නැත.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>මේ මාසයේ ඔබේ ජාලයෙන් ඡන්දයක් දැනටමත් ගණන් කර ඇත.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>ඡන්දය දීම දැන් ලබා ගත නොහැක. පසුව නැවත උත්සාහ කරන්න.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} මාසයේ ක්‍රීඩාවයි</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>ඔබේ බ්‍රවුසරයේ ඡන්දය සම්පූර්ණ කරන්න.</value>
+  </data>
 </root>

@@ -10808,4 +10808,46 @@ Washa RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Rudisha mipangilio yote ya NVIDIA ya Roblox kwenye chaguomsingi la kiendeshi na ufute orodha yako iliyohifadhiwa.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Mchezo wa Mwezi</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Chagua mchezo wenye zaidi ya ziara {0}. Una kura moja kwa mwezi na haiwezi kubadilishwa.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Upigaji kura unafungwa: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Upigaji kura unaofuata unaanza: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Kura: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Pigia kura {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Umeipigia kura {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Upigaji kura umefungwa. Mshindi atabaki hapa hadi upigaji kura unaofuata uanze.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Mshindi wa mwisho: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Hakuna aliyepiga kura mwezi huu.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Kura kutoka mtandao wako tayari imehesabiwa mwezi huu.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Upigaji kura haupatikani sasa. Jaribu tena baadaye.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} ni Mchezo wa Mwezi</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Kamilisha kura yako kwenye kivinjari chako.</value>
+  </data>
 </root>

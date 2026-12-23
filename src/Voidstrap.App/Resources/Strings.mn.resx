@@ -10815,4 +10815,46 @@ RiShade-ийг идэвхжүүлэх үү?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox-ын бүх NVIDIA тохиргоог драйверын анхдагч утгад буцааж, хадгалсан жагсаалтаа цэвэрлэнэ үү.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Сарын тоглоом</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0}-аас олон айлчлалтай тоглоом сонгоно уу. Та сард нэг удаа санал өгөх бөгөөд үүнийг өөрчлөх боломжгүй.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Санал хураалт хаагдах: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Дараагийн санал хураалт эхлэх: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Санал: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Санал өгөх: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Таны санал өгсөн тоглоом: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Санал хураалт хаагдсан. Дараагийн санал хураалт эхлэх хүртэл ялагч энд байна.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Сүүлийн ялагч: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Энэ сард хэн ч санал өгөөгүй.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Энэ сард таны сүлжээнээс нэг санал аль хэдийн тоологдсон.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Санал хураалт одоогоор боломжгүй байна. Дараа дахин оролдоно уу.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} сарын тоглоом боллоо</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Саналаа хөтөч дээрээ дуусгана уу.</value>
+  </data>
 </root>

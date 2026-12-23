@@ -10813,4 +10813,46 @@ Voidstrap ја проверува секоја датотека во библи�
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Врати ги сите поставки на NVIDIA за Roblox на стандардните вредности на драјверот и исчисти ја зачуваната листа.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Игра на месецот</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Изберете игра со повеќе од {0} посети. Имате еден глас месечно и не може да се промени.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Гласањето се затвора: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Следното гласање почнува: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Гласови: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Гласајте за {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Гласавте за {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Гласањето е затворено. Победникот останува тука додека не почне следното гласање.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Последен победник: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Никој не гласаше овој месец.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Глас од вашата мрежа веќе е изброен овој месец.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Гласањето моментално не е достапно. Обидете се повторно подоцна.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} е Игра на месецот</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Завршете го гласањето во прелистувачот.</value>
+  </data>
 </root>

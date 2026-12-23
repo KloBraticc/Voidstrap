@@ -23,6 +23,8 @@ public sealed class AppNotification
 
     public string LogPath { get; set; } = "";
 
+    public string Image { get; set; } = "";
+
     public int Count { get; set; } = 1;
 
     public long FirstSeen { get; set; }
@@ -149,14 +151,14 @@ public static class AppNotifications
         }
     }
 
-    public static void RecordInfo(string key, string title, string text)
+    public static void RecordInfo(string key, string title, string text, string image = "")
     {
         if (string.IsNullOrWhiteSpace(key) || _busy || !Paths.Initialized)
             return;
         _busy = true;
         try
         {
-            Stage("info:" + key, KindInfo, title, text, "", false);
+            Stage("info:" + key, KindInfo, title, text, "", false, image);
         }
         catch { }
         finally
@@ -256,7 +258,11 @@ public static class AppNotifications
             return false;
         if (kind is KindError or KindCrash)
             return settings.NotifyErrors;
-        if (key.StartsWith("info:upgrade:", StringComparison.Ordinal) || key.StartsWith("info:news:", StringComparison.Ordinal))
+        if (
+            key.StartsWith("info:upgrade:", StringComparison.Ordinal)
+            || key.StartsWith("info:news:", StringComparison.Ordinal)
+            || Voidstrap.Integrations.GameOfTheMonth.IsNotification(key)
+        )
             return settings.NotifyUpdates;
         if (key.StartsWith("info:roblox:", StringComparison.Ordinal) || key.StartsWith("info:mods:", StringComparison.Ordinal))
             return settings.NotifyRoblox;
@@ -265,7 +271,7 @@ public static class AppNotifications
         return true;
     }
 
-    private static void Stage(string key, string kind, string title, string text, string source, bool flushNow)
+    private static void Stage(string key, string kind, string title, string text, string source, bool flushNow, string image = "")
     {
         if (!IsEnabled(kind, key))
             return;
@@ -297,6 +303,7 @@ public static class AppNotifications
                     Text = text,
                     Source = source,
                     LogPath = logPath,
+                    Image = image,
                     FirstSeen = now,
                     LastSeen = now,
                 };

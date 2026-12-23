@@ -16,9 +16,15 @@ internal static class ModVoteWindow
     private static string DataFolder => Path.Combine(Paths.Cache, "ModVoteWeb");
 #endif
 
-    public static void Show(string modId, int vote, Action<ModVotes.Tally?, int> done)
+    public static void Show(string modId, int vote, Action<ModVotes.Tally?, int> done) =>
+        Open(ModVotes.VoteUrl(modId, vote), (result, error) =>
+        {
+            ModVotes.Tally? tally = result != null ? ModVotes.ReadTally(result) : null;
+            done(tally, result != null && tally == null ? 503 : error);
+        });
+
+    public static void Open(string url, Action<IReadOnlyDictionary<string, string>?, int> done)
     {
-        string url = ModVotes.VoteUrl(modId, vote);
 #if CROSSPLAT
         Utilities.OpenWebLink(url);
         done(null, -1);
@@ -40,7 +46,7 @@ internal static class ModVoteWindow
     {
         private readonly string _start;
 
-        private readonly Action<ModVotes.Tally?, int> _done;
+        private readonly Action<IReadOnlyDictionary<string, string>?, int> _done;
 
         private readonly WebView2 _view = new();
 
@@ -48,7 +54,7 @@ internal static class ModVoteWindow
 
         private bool _finished;
 
-        public VoteWindow(string start, Action<ModVotes.Tally?, int> done)
+        public VoteWindow(string start, Action<IReadOnlyDictionary<string, string>?, int> done)
         {
             _start = start;
             _done = done;
@@ -95,10 +101,10 @@ internal static class ModVoteWindow
 
         private void OnNavigationStarting(object? sender, CoreWebView2NavigationStartingEventArgs e)
         {
-            if (ModVotes.TryReadResult(e.Uri, out ModVotes.Tally? tally, out int error))
+            if (ModVotes.TryReadResult(e.Uri, out IReadOnlyDictionary<string, string>? result, out int error))
             {
                 e.Cancel = true;
-                Dispatcher.BeginInvoke(new Action(() => Finish(tally, error)));
+                Dispatcher.BeginInvoke(new Action(() => Finish(result, error)));
                 return;
             }
             if (!ModVotes.IsWebsite(e.Uri))
@@ -117,12 +123,12 @@ internal static class ModVoteWindow
 
         private void OnPermission(object? sender, CoreWebView2PermissionRequestedEventArgs e) => e.State = CoreWebView2PermissionState.Deny;
 
-        private void Finish(ModVotes.Tally? tally, int error)
+        private void Finish(IReadOnlyDictionary<string, string>? result, int error)
         {
             if (_finished)
                 return;
             _finished = true;
-            _done(tally, error);
+            _done(result, error);
             Close();
         }
 

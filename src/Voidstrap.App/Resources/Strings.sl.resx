@@ -10813,4 +10813,46 @@ Omogočim RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Povrnite vse nastavitve NVIDIA za Roblox na privzete vrednosti gonilnika in počistite shranjeni seznam.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Igra meseca</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Izberite igro z več kot {0} obiski. Na mesec imate en glas in ga ni mogoče spremeniti.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Glasovanje se zapre: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Naslednje glasovanje se začne: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Glasovi: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Glasujte za {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Glasovali ste za {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Glasovanje je zaprto. Zmagovalec ostane tukaj do začetka naslednjega glasovanja.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Zadnji zmagovalec: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Ta mesec ni glasoval nihče.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Glas iz vašega omrežja je bil ta mesec že upoštevan.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Glasovanje trenutno ni na voljo. Poskusite znova pozneje.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} je Igra meseca</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Dokončajte glasovanje v brskalniku.</value>
+  </data>
 </root>

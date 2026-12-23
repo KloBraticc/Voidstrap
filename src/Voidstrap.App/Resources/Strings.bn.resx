@@ -10812,4 +10812,46 @@ RiShade চালু করবেন?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox-এর সব NVIDIA সেটিং ড্রাইভারের ডিফল্টে ফিরিয়ে দিন এবং আপনার সংরক্ষিত তালিকা মুছে ফেলুন।</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>মাসের সেরা গেম</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0}-এর বেশি ভিজিট আছে এমন একটি গেম বেছে নিন। আপনি মাসে একটি ভোট পাবেন এবং তা পরিবর্তন করা যাবে না।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>ভোট বন্ধ হবে: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>পরবর্তী ভোট শুরু হবে: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>ভোট: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0}-কে ভোট দিন</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>আপনি {0}-কে ভোট দিয়েছেন</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>ভোট বন্ধ হয়ে গেছে। পরবর্তী ভোট শুরু না হওয়া পর্যন্ত বিজয়ী এখানে থাকবে।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>সর্বশেষ বিজয়ী: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>এই মাসে কেউ ভোট দেয়নি।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>এই মাসে আপনার নেটওয়ার্ক থেকে একটি ভোট ইতিমধ্যে গণনা করা হয়েছে।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>এই মুহূর্তে ভোট দেওয়া যাচ্ছে না। পরে আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} মাসের সেরা গেম</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>আপনার ব্রাউজারে ভোট সম্পন্ন করুন।</value>
+  </data>
 </root>

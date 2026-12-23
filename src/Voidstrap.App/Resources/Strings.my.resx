@@ -10812,4 +10812,46 @@ RiShade ကို ဖွင့်မလား?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox အတွက် NVIDIA ဆက်တင်အားလုံးကို ဒရိုင်ဘာ၏ မူလတန်ဖိုးသို့ ပြန်ထားပြီး သင်သိမ်းထားသော စာရင်းကို ရှင်းလင်းပါ။</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>ယခုလ၏ ဂိမ်း</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>လည်ပတ်မှု {0} ကျော်ရှိသော ဂိမ်းတစ်ခုကို ရွေးပါ။ တစ်လလျှင် မဲတစ်မဲသာ ပေးနိုင်ပြီး ပြောင်းလဲ၍ မရပါ။</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>မဲပေးခြင်း ပိတ်မည့်အချိန်- {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>နောက်တစ်ကြိမ် မဲပေးခြင်း စမည့်အချိန်- {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>မဲများ- {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} ကို မဲပေးရန်</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>သင် {0} ကို မဲပေးခဲ့သည်</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>မဲပေးခြင်း ပိတ်သွားပါပြီ။ နောက်တစ်ကြိမ် မဲပေးခြင်း စသည်အထိ အနိုင်ရသည့်ဂိမ်းကို ဤနေရာတွင် ပြထားမည်။</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>နောက်ဆုံး အနိုင်ရသူ- {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>ယခုလတွင် မည်သူမျှ မဲမပေးခဲ့ပါ။</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>ယခုလတွင် သင့်ကွန်ရက်မှ မဲတစ်မဲကို ရေတွက်ပြီးဖြစ်သည်။</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>ယခု မဲပေး၍ မရနိုင်ပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} သည် ယခုလ၏ ဂိမ်း ဖြစ်သည်</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>သင့်ဘရောက်ဇာတွင် မဲပေးခြင်းကို အပြီးသတ်ပါ။</value>
+  </data>
 </root>

@@ -10813,4 +10813,46 @@ Gufungura RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Subiza igenamiterere ryose rya NVIDIA rya Roblox ku risanzwe rya porogaramu y'ikarita kandi usibe urutonde rwawe rwabitswe.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Umukino w'Ukwezi</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Hitamo umukino urengeje gusurwa inshuro {0}. Ufite ijwi rimwe mu kwezi kandi ntirihindurwa.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Gutora birangira: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Itora rikurikira ritangira: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Amajwi: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Tora {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Watoye {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Gutora byarangiye. Uwatsinze aguma hano kugeza itora rikurikira ritangiye.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Uwatsinze ubushize: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Nta watoye muri uku kwezi.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Ijwi rivuye ku murongo wawe ryamaze kubarwa muri uku kwezi.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Gutora ntibiboneka ubu. Ongera ugerageze nyuma.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} ni Umukino w'Ukwezi</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Rangiza gutora muri mushakisha yawe.</value>
+  </data>
 </root>

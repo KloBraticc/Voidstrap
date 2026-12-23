@@ -10812,4 +10812,46 @@ Omogućiti RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Vrati sve NVIDIA postavke za Roblox na zadane vrijednosti drajvera i obriši sačuvanu listu.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Igra mjeseca</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Odaberite igru s više od {0} posjeta. Imate jedan glas mjesečno i ne može se promijeniti.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Glasanje se zatvara: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Sljedeće glasanje počinje: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Glasovi: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Glasajte za {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Glasali ste za {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Glasanje je zatvoreno. Pobjednik ostaje ovdje dok ne počne sljedeće glasanje.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Posljednji pobjednik: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Niko nije glasao ovog mjeseca.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Glas s vaše mreže je već uračunat ovog mjeseca.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Glasanje trenutno nije dostupno. Pokušajte ponovo kasnije.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} je Igra mjeseca</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Završite glasanje u svom pregledniku.</value>
+  </data>
 </root>

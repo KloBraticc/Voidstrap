@@ -10812,4 +10812,46 @@ Whakahohe i a RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Whakahokia ngā tautuhinga NVIDIA katoa mō Roblox ki te taunoa a te taraiwa, ka ūkui i tō rārangi kua tiakina.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Kēmu o te Marama</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Kōwhiria he kēmu neke atu i te {0} ngā toronga. Kotahi tō pōti i ia marama, ā, e kore e taea te huri.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Ka kati te pōti: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Ka tīmata te pōti e whai ake nei: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Ngā pōti: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Pōti mō {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>I pōti koe mō {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Kua kati te pōti. Ka noho te toa ki konei kia tīmata rā anō te pōti e whai ake nei.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Toa o mua: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Kāore he tangata i pōti i tēnei marama.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Kua tatauria kētia tētahi pōti mai i tō whatunga i tēnei marama.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Kāore te pōti i te wātea ināianei. Ngana anō ā muri ake.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>Ko {0} te Kēmu o te Marama</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Whakaotihia tō pōti i tō pūtirotiro.</value>
+  </data>
 </root>

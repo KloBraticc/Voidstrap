@@ -10813,4 +10813,46 @@ Tixgħel RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Reġġa' s-settings kollha ta' NVIDIA għal Roblox għad-default tad-driver u ħassar il-lista ssejvjata tiegħek.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Il-Logħba tax-Xahar</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Agħżel logħba b'aktar minn {0} żjara. Għandek vot wieħed fix-xahar u ma jistax jinbidel.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Il-votazzjoni tagħlaq: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Il-votazzjoni li jmiss tibda: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Voti: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Ivvota għal {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Ivvutajt għal {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Il-votazzjoni magħluqa. Ir-rebbieħ jibqa' hawn sakemm tibda l-votazzjoni li jmiss.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>L-aħħar rebbieħ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Ħadd ma vvota dan ix-xahar.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Vot min-netwerk tiegħek diġà ngħadd dan ix-xahar.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Il-votazzjoni mhix disponibbli bħalissa. Erġa' pprova aktar tard.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} hija l-Logħba tax-Xahar</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Lesti l-vot tiegħek fil-brawżer.</value>
+  </data>
 </root>

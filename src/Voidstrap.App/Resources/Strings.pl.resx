@@ -11119,4 +11119,46 @@ Włączyć RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Przywróć wszystkie ustawienia NVIDIA dla Roblox do wartości domyślnych sterownika i wyczyść zapisaną listę.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Gra miesiąca</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Wybierz grę, która ma ponad {0} odwiedzin. Masz jeden głos na miesiąc i nie można go zmienić.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Koniec głosowania: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Początek następnego głosowania: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Głosy: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Zagłosuj na {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Twój głos: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Głosowanie jest zamknięte. Zwycięzca zostanie tutaj do początku następnego głosowania.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Ostatni zwycięzca: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>W tym miesiącu nikt nie głosował.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>W tym miesiącu policzono już głos z twojej sieci.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Głosowanie jest teraz niedostępne. Spróbuj ponownie później.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} to Gra miesiąca</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Dokończ głosowanie w przeglądarce.</value>
+  </data>
 </root>

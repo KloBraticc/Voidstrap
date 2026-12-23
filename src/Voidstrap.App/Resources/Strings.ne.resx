@@ -10813,4 +10813,46 @@ RiShade सक्षम गर्ने?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox का सबै NVIDIA सेटिङहरू ड्राइभरको पूर्वनिर्धारितमा फर्काउनुहोस् र आफ्नो सुरक्षित सूची खाली गर्नुहोस्।</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>महिनाको खेल</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} भन्दा बढी भ्रमण भएको खेल छान्नुहोस्। तपाईंले महिनामा एक मत पाउनुहुन्छ र त्यो बदल्न सकिँदैन।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>मतदान बन्द हुन्छ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>अर्को मतदान सुरु हुन्छ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>मतहरू: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} लाई मत दिनुहोस्</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>तपाईंले {0} लाई मत दिनुभयो</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>मतदान बन्द भयो। अर्को मतदान सुरु नभएसम्म विजेता यहीँ रहन्छ।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>अघिल्लो विजेता: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>यो महिना कसैले मत दिएन।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>यो महिना तपाईंको नेटवर्कबाट एउटा मत गणना भइसकेको छ।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>मतदान अहिले उपलब्ध छैन। पछि फेरि प्रयास गर्नुहोस्।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} महिनाको खेल हो</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>आफ्नो ब्राउजरमा मत पूरा गर्नुहोस्।</value>
+  </data>
 </root>

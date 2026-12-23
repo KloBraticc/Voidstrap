@@ -10812,4 +10812,46 @@ Voidstrap ελέγχει κάθε αρχείο σε σχέση με τη βιβ�
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Επαναφέρετε όλες τις ρυθμίσεις NVIDIA για το Roblox στις προεπιλογές του προγράμματος οδήγησης και διαγράψτε την αποθηκευμένη λίστα σας.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Παιχνίδι του μήνα</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Επιλέξτε ένα παιχνίδι με πάνω από {0} επισκέψεις. Έχετε μία ψήφο τον μήνα και δεν μπορεί να αλλάξει.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Η ψηφοφορία κλείνει: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Η επόμενη ψηφοφορία αρχίζει: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Ψήφοι: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Ψηφίστε: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Ψηφίσατε: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Η ψηφοφορία έκλεισε. Ο νικητής μένει εδώ μέχρι να αρχίσει η επόμενη ψηφοφορία.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Τελευταίος νικητής: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Κανείς δεν ψήφισε αυτόν τον μήνα.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Έχει ήδη μετρηθεί μία ψήφος από το δίκτυό σας αυτόν τον μήνα.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Η ψηφοφορία δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>Παιχνίδι του μήνα: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Ολοκληρώστε την ψήφο σας στο πρόγραμμα περιήγησης.</value>
+  </data>
 </root>

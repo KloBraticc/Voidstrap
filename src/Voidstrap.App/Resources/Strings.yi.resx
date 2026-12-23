@@ -10812,4 +10812,46 @@ Voidstrap טשעקס יעדער טעקע קעגן די ביבליאָטעק אי
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>שטעל צוריק אַלע NVIDIA אײַנשטעלונגען פֿאַר Roblox צום דרייווערס סטאַנדאַרט און מעק אָפּ דײַן געהיטע רשימה.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>שפּיל פֿון חודש</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>קלײַבט אויס אַ שפּיל מיט מער ווי {0} וויזיטן. איר האָט איין שטימע אַ חודש און מען קען זי נישט ענדערן.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>די אָפּשטימונג פֿאַרמאַכט זיך: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>די קומענדיקע אָפּשטימונג הייבט זיך אָן: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>שטימען: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>שטימט פֿאַר {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>איר האָט געשטימט פֿאַר {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>די אָפּשטימונג איז פֿאַרמאַכט. דער געווינער בלײַבט דאָ ביז די קומענדיקע אָפּשטימונג הייבט זיך אָן.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>לעצטער געווינער: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>קיינער האָט נישט געשטימט דעם חודש.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>אַ שטימע פֿון אײַער נעץ איז שוין געציילט געוואָרן דעם חודש.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>מען קען איצט נישט שטימען. פּרוּווט ווידער שפּעטער.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} איז די שפּיל פֿון חודש</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>ענדיקט אײַער שטימע אין אײַער בלעטערער.</value>
+  </data>
 </root>

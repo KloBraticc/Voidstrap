@@ -10813,4 +10813,46 @@ Të aktivizohet RiShade?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Ktheji të gjitha cilësimet e NVIDIA për Roblox te parazgjedhjet e drejtuesit dhe pastro listën tënde të ruajtur.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Loja e muajit</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Zgjidhni një lojë me mbi {0} vizita. Keni një votë në muaj dhe nuk mund të ndryshohet.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Votimi mbyllet: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Votimi tjetër fillon: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Vota: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Votoni për {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Ju votuat për {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Votimi është mbyllur. Fituesi qëndron këtu derisa të fillojë votimi tjetër.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Fituesi i fundit: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Askush nuk votoi këtë muaj.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Një votë nga rrjeti juaj është numëruar tashmë këtë muaj.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Votimi nuk është i disponueshëm tani. Provoni përsëri më vonë.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} është Loja e muajit</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Përfundoni votën në shfletuesin tuaj.</value>
+  </data>
 </root>

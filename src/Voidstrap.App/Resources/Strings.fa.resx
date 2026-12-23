@@ -11118,4 +11118,46 @@ RiShade فعال شود؟</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>همه تنظیمات NVIDIA برای Roblox را به پیش‌فرض درایور برگردانید و فهرست ذخیره‌شده خود را پاک کنید.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>بازی ماه</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>یک بازی با بیش از {0} بازدید انتخاب کنید. شما هر ماه یک رأی دارید و نمی‌توان آن را تغییر داد.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>پایان رأی‌گیری: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>شروع رأی‌گیری بعدی: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>آرا: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>رأی به {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>شما به {0} رأی دادید</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>رأی‌گیری بسته شده است. برنده تا شروع رأی‌گیری بعدی اینجا می‌ماند.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>آخرین برنده: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>این ماه کسی رأی نداد.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>این ماه یک رأی از شبکهٔ شما قبلاً شمرده شده است.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>رأی‌گیری اکنون در دسترس نیست. بعداً دوباره تلاش کنید.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} بازی ماه است</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>رأی خود را در مرورگر کامل کنید.</value>
+  </data>
 </root>

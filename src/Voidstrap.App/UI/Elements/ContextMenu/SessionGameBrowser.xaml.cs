@@ -365,7 +365,7 @@ public partial class SessionGameBrowser : Window, System.ComponentModel.INotifyP
         }
     }
 
-    private static async Task<List<ActivityData>> SearchGamesAsync(string query, CancellationToken token)
+    internal static async Task<List<ActivityData>> SearchGamesAsync(string query, CancellationToken token)
     {
         string url = "https://apis.roblox.com/search-api/omni-search?searchQuery=" + Uri.EscapeDataString(query)
             + "&pageToken=&sessionId=" + SearchSessionId + "&pageType=all";

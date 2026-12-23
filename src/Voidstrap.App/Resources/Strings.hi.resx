@@ -10813,4 +10813,46 @@ RiShade चालू करें?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox की सभी NVIDIA सेटिंग्स को ड्राइवर के डिफ़ॉल्ट पर वापस लाएं और अपनी सहेजी गई सूची साफ़ करें।</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>महीने का गेम</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} से ज़्यादा विज़िट वाला गेम चुनें। आपको महीने में एक वोट मिलता है और उसे बदला नहीं जा सकता।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>वोटिंग बंद होगी: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>अगली वोटिंग शुरू होगी: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>वोट: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} को वोट दें</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>आपने {0} को वोट दिया</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>वोटिंग बंद हो चुकी है। अगली वोटिंग शुरू होने तक विजेता यहीं रहेगा।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>पिछला विजेता: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>इस महीने किसी ने वोट नहीं दिया।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>इस महीने आपके नेटवर्क से एक वोट पहले ही गिना जा चुका है।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>वोटिंग अभी उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} महीने का गेम है</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>अपने ब्राउज़र में वोट पूरा करें।</value>
+  </data>
 </root>

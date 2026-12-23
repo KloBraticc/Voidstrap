@@ -10813,4 +10813,46 @@ RiShade aktivéieren?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Setz all NVIDIA-Astellunge fir Roblox op de Standard vum Treiber zréck a maach deng gespäichert Lëscht eidel.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Spill vum Mount</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Wiel e Spill mat iwwer {0} Visiten. Du hues eng Stëmm de Mount an déi kann net geännert ginn.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>D'Ofstëmmung geet zou: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Déi nächst Ofstëmmung fänkt un: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Stëmmen: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Fir {0} stëmmen</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Du hues fir {0} gestëmmt</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>D'Ofstëmmung ass zou. De Gewënner bleift hei, bis déi nächst Ofstëmmung ufänkt.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Leschte Gewënner: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Dëse Mount huet kee gestëmmt.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Aus dengem Netzwierk gouf dëse Mount schonn eng Stëmm gezielt.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>D'Ofstëmmung ass grad net disponibel. Probéier et méi spéit nach eng Kéier.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} ass d'Spill vum Mount</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Schléiss deng Ofstëmmung am Browser of.</value>
+  </data>
 </root>

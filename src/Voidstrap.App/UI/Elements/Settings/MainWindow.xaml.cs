@@ -192,6 +192,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
 
         public string LogPath { get; init; } = "";
 
+        public string? Image { get; init; }
+
         public string Key { get; init; } = "";
 
         public bool IsUnread { get; init; }
@@ -236,6 +238,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 Text = text,
                 TimeAgo = FormatAge(source.LastSeen),
                 LogPath = source.LogPath,
+                Image = GameOfTheMonth.IsRobloxImage(source.Image) ? source.Image : null,
                 Key = source.Key,
                 IsUnread = !source.Read,
                 Icon = icon,
@@ -3480,7 +3483,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         CommandPaletteEmptyHint.Visibility = _commandPaletteGames ? Visibility.Collapsed : Visibility.Visible;
     }
 
-    private static long ParseCommandPalettePlaceId(string query)
+    internal static long ParseCommandPalettePlaceId(string query)
     {
         if (long.TryParse(query, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out long id))
             return id > 0 ? id : 0;
@@ -5940,6 +5943,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
                 KeepInsideWorkArea();
             SetupNavShortcuts();
             _ = VoidstrapNewsFeed.WatchAsync(_lifetimeCts.SafeToken());
+            _ = GameOfTheMonth.WatchAsync(_lifetimeCts.SafeToken());
             _ = Dispatcher.BeginInvoke(new Action(ResetNavigationHistory), DispatcherPriority.ApplicationIdle);
             if (Voidstrap.Utility.Platform.IsWindows)
             {
@@ -7097,6 +7101,11 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
         {
             CloseSimpleModal();
             OpenNewsPage();
+            return;
+        }
+        if (GameOfTheMonth.IsNotification(item.Key))
+        {
+            ShowGameOfTheMonth();
             return;
         }
         if (!string.IsNullOrEmpty(item.LogPath) && File.Exists(item.LogPath))
@@ -8555,7 +8564,7 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
     }
 
     private Border[] ModalPanels =>
-        [LaunchTargetPanel, CommandPalettePanel, NotificationsPanel, ReleaseNotesPanel, RiShadeReleasePanel, GameDetailPanel, BootstrapperImportPanel, LearnMorePanel, NewsPostPanel, TutorialPanel];
+        [LaunchTargetPanel, CommandPalettePanel, NotificationsPanel, ReleaseNotesPanel, RiShadeReleasePanel, GameDetailPanel, BootstrapperImportPanel, LearnMorePanel, GameOfTheMonthPanel, NewsPostPanel, TutorialPanel];
 
     private bool ModalIsSidebar => ReferenceEquals(_modalPanel, LaunchTargetPanel);
 
@@ -8925,6 +8934,8 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             ReleaseBootstrapperImport();
         else if (ReferenceEquals(panel, LearnMorePanel))
             ReleaseLearnMore();
+        else if (ReferenceEquals(panel, GameOfTheMonthPanel))
+            ReleaseGameOfTheMonth();
         else if (ReferenceEquals(panel, NewsPostPanel))
             ReleaseNewsPost();
     }
@@ -9107,6 +9118,29 @@ public partial class MainWindow : WpfUiWindow, INavigationWindow
             return;
         view.CloseRequested -= LearnMore_CloseRequested;
         LearnMoreHost.Content = null;
+    }
+
+    public void ShowGameOfTheMonth()
+    {
+        ReleaseGameOfTheMonth();
+        Dialogs.GameOfTheMonthDialog view = new();
+        view.CloseRequested += GameOfTheMonth_CloseRequested;
+        GameOfTheMonthHost.Content = view;
+        OpenSimpleModal(GameOfTheMonthPanel, GameOfTheMonthPanelScale);
+    }
+
+    private void GameOfTheMonth_CloseRequested(object? sender, EventArgs e)
+    {
+        CloseSimpleModal();
+    }
+
+    private void ReleaseGameOfTheMonth()
+    {
+        if (GameOfTheMonthHost.Content is not Dialogs.GameOfTheMonthDialog view)
+            return;
+        view.CloseRequested -= GameOfTheMonth_CloseRequested;
+        view.Release();
+        GameOfTheMonthHost.Content = null;
     }
 
     internal void ShowNewsPost(Voidstrap.Models.NewsPost post)

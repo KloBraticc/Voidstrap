@@ -10813,4 +10813,46 @@ RiShade فعال شي؟</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>د Roblox ټولې NVIDIA امستنې د ډرایور اصلي حالت ته راوګرځوئ او خپل خوندي شوی لېست پاک کړئ.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>د میاشتې لوبه</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>داسې لوبه وټاکئ چې له {0} زیاتې لیدنې لري. تاسو په میاشت کې یوه رایه لرئ او نه شي بدلېدای.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>رایه ورکول بندېږي: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>بله رایه ورکول پیلېږي: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>رایې: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} ته رایه ورکړئ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>تاسو {0} ته رایه ورکړه</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>رایه ورکول بند دي. ګټونکی به تر بلې رایې ورکولو پورې دلته وي.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>وروستی ګټونکی: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>په دې میاشت کې هیچا رایه ورنه کړه.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>په دې میاشت کې ستاسو له شبکې یوه رایه لا دمخه شمېرل شوې ده.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>رایه ورکول اوس شتون نه لري. وروسته بیا هڅه وکړئ.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} د میاشتې لوبه ده</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>خپله رایه په براوزر کې بشپړه کړئ.</value>
+  </data>
 </root>

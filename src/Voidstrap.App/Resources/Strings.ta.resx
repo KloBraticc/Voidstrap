@@ -10812,4 +10812,46 @@ RiShade-ஐ இயக்கவா?</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox க்கான அனைத்து NVIDIA அமைப்புகளையும் இயக்கியின் இயல்புநிலைக்கு மாற்றி, நீங்கள் சேமித்த பட்டியலை அழிக்கவும்.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>மாதத்தின் விளையாட்டு</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0}-க்கும் அதிகமான வருகைகள் உள்ள விளையாட்டைத் தேர்ந்தெடுக்கவும். மாதத்திற்கு ஒரு வாக்கு மட்டுமே, அதை மாற்ற முடியாது.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>வாக்களிப்பு முடிவது: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>அடுத்த வாக்களிப்பு தொடங்குவது: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>வாக்குகள்: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0}-க்கு வாக்களிக்கவும்</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>நீங்கள் {0}-க்கு வாக்களித்தீர்கள்</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>வாக்களிப்பு முடிந்தது. அடுத்த வாக்களிப்பு தொடங்கும் வரை வெற்றியாளர் இங்கே இருக்கும்.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>கடந்த வெற்றியாளர்: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>இந்த மாதம் யாரும் வாக்களிக்கவில்லை.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>இந்த மாதம் உங்கள் நெட்வொர்க்கிலிருந்து ஒரு வாக்கு ஏற்கனவே எண்ணப்பட்டது.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>வாக்களிப்பு இப்போது கிடைக்கவில்லை. பின்னர் மீண்டும் முயலவும்.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} மாதத்தின் விளையாட்டு</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>உங்கள் உலாவியில் வாக்கை நிறைவு செய்யவும்.</value>
+  </data>
 </root>

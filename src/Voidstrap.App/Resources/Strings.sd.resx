@@ -10813,4 +10813,46 @@ RiShade فعال ڪجي؟</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox لاءِ سڀ NVIDIA سيٽنگون ڊرائيور جي ڊفالٽ تي واپس آڻيو ۽ پنهنجي محفوظ ڪيل فهرست صاف ڪريو.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>مهيني جي راند</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} کان وڌيڪ دورن واري راند چونڊيو. توهان کي مهيني ۾ هڪ ووٽ ملي ٿو ۽ اهو تبديل نٿو ڪري سگهجي.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>ووٽنگ بند ٿيندي: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>ايندڙ ووٽنگ شروع ٿيندي: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>ووٽ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} کي ووٽ ڏيو</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>توهان {0} کي ووٽ ڏنو</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>ووٽنگ بند آهي. ايندڙ ووٽنگ شروع ٿيڻ تائين فاتح هتي رهندو.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>آخري فاتح: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>هن مهيني ڪنهن به ووٽ نه ڏنو.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>هن مهيني توهان جي نيٽ ورڪ مان هڪ ووٽ اڳ ۾ ئي ڳڻيو ويو آهي.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>ووٽنگ هينئر دستياب ناهي. بعد ۾ ٻيهر ڪوشش ڪريو.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} مهيني جي راند آهي</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>پنهنجي برائوزر ۾ ووٽ مڪمل ڪريو.</value>
+  </data>
 </root>

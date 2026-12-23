@@ -10812,4 +10812,46 @@ Ekzemplo:
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Revenigu ĉiujn NVIDIA-agordojn por Roblox al la defaŭltoj de la pelilo kaj malplenigu vian konservitan liston.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Ludo de la monato</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Elektu ludon kun pli ol {0} vizitoj. Vi havas unu voĉon monate kaj ĝi ne povas esti ŝanĝita.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Voĉdonado fermiĝas: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Sekva voĉdonado komenciĝas: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Voĉoj: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Voĉdoni por {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Vi voĉdonis por {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Voĉdonado estas fermita. La gajninto restas ĉi tie ĝis la sekva voĉdonado komenciĝos.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Lasta gajninto: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>Neniu voĉdonis ĉi-monate.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>Voĉo de via reto jam estis kalkulita ĉi-monate.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Voĉdonado ne disponeblas nun. Reprovu poste.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} estas la Ludo de la monato</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Finu vian voĉdonon en via retumilo.</value>
+  </data>
 </root>

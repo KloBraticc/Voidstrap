@@ -10812,4 +10812,46 @@ RiShade نى قوزغىتامسىز؟</value>
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Roblox نىڭ بارلىق NVIDIA تەڭشەكلىرىنى قوزغاتقۇنىڭ كۆڭۈلدىكى قىممىتىگە قايتۇرۇپ، ساقلانغان تىزىملىكىڭىزنى تازىلاڭ.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>ئاينىڭ ئويۇنى</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>{0} دىن ئارتۇق زىيارەت قىلىنغان ئويۇننى تاللاڭ. سىزنىڭ ئايدا بىر بېلىتىڭىز بار، ئۇنى ئۆزگەرتكىلى بولمايدۇ.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>بېلەت تاشلاش ئاخىرلىشىدۇ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>كېيىنكى بېلەت تاشلاش باشلىنىدۇ: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>بېلەتلەر: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>{0} گە بېلەت تاشلاڭ</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>سىز {0} گە بېلەت تاشلىدىڭىز</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>بېلەت تاشلاش ئاخىرلاشتى. كېيىنكى بېلەت تاشلاش باشلانغۇچە غالىب بۇ يەردە تۇرىدۇ.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>ئالدىنقى غالىب: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>بۇ ئاي ھېچكىم بېلەت تاشلىمىدى.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>بۇ ئاي تورىڭىزدىن بىر بېلەت ئاللىقاچان ھېسابلاندى.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>بېلەت تاشلاش ھازىر ئىشلەتكىلى بولمايدۇ. كېيىن قايتا سىناڭ.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} ئاينىڭ ئويۇنى بولدى</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>بېلىتىڭىزنى توركۆرگۈڭىزدە تاماملاڭ.</value>
+  </data>
 </root>

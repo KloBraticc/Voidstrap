@@ -10812,4 +10812,46 @@ Voidstrap правярае кожны файл з бібліятэкай пер�
   <data name="Nvidia.ResetDescription" xml:space="preserve">
     <value>Вярнуць усе налады NVIDIA для Roblox да стандартных значэнняў драйвера і ачысціць захаваны спіс.</value>
   </data>
+  <data name="Ui.GameOfTheMonth.Title" xml:space="preserve">
+    <value>Гульня месяца</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Description" xml:space="preserve">
+    <value>Выберыце гульню, у якой больш за {0} наведванняў. У вас адзін голас на месяц, і змяніць яго нельга.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Closes" xml:space="preserve">
+    <value>Галасаванне закрыецца: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Reset" xml:space="preserve">
+    <value>Наступнае галасаванне пачнецца: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Votes" xml:space="preserve">
+    <value>Галасы: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.VoteFor" xml:space="preserve">
+    <value>Прагаласаваць за {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Voted" xml:space="preserve">
+    <value>Вы прагаласавалі за {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Locked" xml:space="preserve">
+    <value>Галасаванне закрыта. Пераможца застанецца тут да пачатку наступнага галасавання.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.LastWinner" xml:space="preserve">
+    <value>Мінулы пераможца: {0}</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.NoVotes" xml:space="preserve">
+    <value>У гэтым месяцы ніхто не галасаваў.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.AlreadyVoted" xml:space="preserve">
+    <value>У гэтым месяцы голас з вашай сеткі ўжо ўлічаны.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Unavailable" xml:space="preserve">
+    <value>Галасаванне зараз недаступна. Паспрабуйце пазней.</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Won" xml:space="preserve">
+    <value>{0} — гульня месяца</value>
+  </data>
+  <data name="Ui.GameOfTheMonth.Browser" xml:space="preserve">
+    <value>Завяршыце галасаванне ў браўзеры.</value>
+  </data>
 </root>
