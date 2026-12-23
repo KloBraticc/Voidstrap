@@ -347,8 +347,7 @@ namespace Voidstrap.UI.Elements.Dialogs
         {
             const string LOG_IDENT = "GameDetailDialog::LoadSubplacesAsync";
 
-            SubplaceProgress.Visibility = Visibility.Visible;
-            ShowSubplaceStatus(Strings.Shortcuts_SubplaceLoading);
+            ShowSubplaceStatus(Strings.Shortcuts_SubplaceLoading, true);
             string status = "";
             bool retry = false;
             try
@@ -376,14 +375,16 @@ namespace Voidstrap.UI.Elements.Dialogs
             }
             if (retry)
                 _subplacesRequested = false;
-            SubplaceProgress.Visibility = Visibility.Collapsed;
-            ShowSubplaceStatus(status);
+            ShowSubplaceStatus(status, false);
         }
 
-        private void ShowSubplaceStatus(string text)
+        private void ShowSubplaceStatus(string text, bool loading)
         {
+            SubplaceProgress.Visibility = loading ? Visibility.Visible : Visibility.Collapsed;
             SubplaceStatusText.Text = text;
-            SubplaceStatusText.Visibility = text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            SubplaceStatusText.Visibility = SubplaceProgress.Visibility;
+            SubplaceMessageText.Text = text;
+            SubplaceMessage.Visibility = !loading && text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void OnServersShownFromStart(object? sender, EventArgs e)

@@ -534,8 +534,11 @@ public class LibraryViewModel : INotifyPropertyChanged
         {
             _subplaceStatus = value;
             OnPropertyChanged(nameof(SubplaceStatus));
+            OnPropertyChanged(nameof(SubplaceMessageVisibility));
         }
     }
+
+    public Visibility SubplaceMessageVisibility => !_subplacesLoading && _subplaceStatus.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
     public bool SubplacesLoading
     {
@@ -544,6 +547,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         {
             _subplacesLoading = value;
             OnPropertyChanged(nameof(SubplacesLoading));
+            OnPropertyChanged(nameof(SubplaceMessageVisibility));
         }
     }
 

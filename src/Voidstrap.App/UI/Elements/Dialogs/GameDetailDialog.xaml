@@ -210,6 +210,10 @@
           </Grid.RowDefinitions>
           <ProgressBar x:Name="SubplaceProgress" Grid.Row="0" Height="4" Margin="0,0,0,10" IsIndeterminate="True" Visibility="Collapsed" />
           <TextBlock x:Name="SubplaceStatusText" Grid.Row="1" Margin="0,0,0,10" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
+          <StackPanel x:Name="SubplaceMessage" Grid.Row="2" MaxWidth="380" Margin="16,0" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+            <ui:SymbolIcon HorizontalAlignment="Center" Symbol="SquareHint24" FontSize="40" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <TextBlock x:Name="SubplaceMessageText" Margin="0,12,0,0" FontSize="14" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+          </StackPanel>
           <ItemsControl x:Name="SubplaceList" Grid.Row="2" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" ScrollViewer.CanContentScroll="True">
             <ItemsControl.Template>
               <ControlTemplate TargetType="{x:Type ItemsControl}">

@@ -895,7 +895,11 @@
                       <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,6,0">
                       <StackPanel Margin="10">
                         <ProgressBar Height="4" Margin="0,0,0,10" IsIndeterminate="True" Visibility="{Binding SubplacesLoading, Converter={StaticResource BoolToVis}}" />
-                        <TextBlock Margin="0,0,0,10" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SubplaceStatus}" />
+                        <TextBlock Margin="0,0,0,10" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SubplaceStatus}" Visibility="{Binding SubplacesLoading, Converter={StaticResource BoolToVis}}" />
+                        <StackPanel MaxWidth="380" Margin="0,40,0,32" HorizontalAlignment="Center" Visibility="{Binding SubplaceMessageVisibility}">
+                          <ui:SymbolIcon HorizontalAlignment="Center" Symbol="SquareHint24" FontSize="40" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                          <TextBlock Margin="0,12,0,0" FontSize="14" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SubplaceStatus}" />
+                        </StackPanel>
                         <ItemsControl ItemsSource="{Binding Subplaces}">
                           <ItemsControl.ItemTemplate>
                             <DataTemplate>
