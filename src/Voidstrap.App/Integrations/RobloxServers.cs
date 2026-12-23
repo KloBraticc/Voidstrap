@@ -76,7 +76,6 @@ public static partial class RobloxServers
     private const int MaxAccountAttempts = 3;
     private static readonly HttpClient Client = CreateClient();
     private static readonly ConcurrentDictionary<string, string> Headshots = new(StringComparer.Ordinal);
-    private static int _accountFieldsLogged;
 
     // Headshot picture addresses for server list player tokens, cached because the same players show up again
     public static async Task<Dictionary<string, string>> GetHeadshotsAsync(IEnumerable<string> tokens, CancellationToken token)
@@ -284,12 +283,6 @@ public static partial class RobloxServers
                 {
                     foreach (JsonElement item in data.EnumerateArray())
                     {
-                        if (Interlocked.Exchange(ref _accountFieldsLogged, 1) == 0 && item.ValueKind == JsonValueKind.Object)
-                            App.Logger.WriteLine(
-                                LOG_IDENT,
-                                "Account private server fields: "
-                                    + string.Join(", ", item.EnumerateObject().Select(property => property.Name))
-                            );
                         long id = ReadLong(item, "privateServerId");
                         if (id <= 0)
                             id = ReadLong(item, "vipServerId");
