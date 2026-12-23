@@ -1077,6 +1077,8 @@ public static class LinuxSharedGpuDevice
 				Detach();
 				return;
 			}
+			if (_host.HasPresentedFrame && !_host.WpfRenderScheduler.HasPendingRenderRequest)
+				return;
 			ValidateBeforePresent();
 		}
 
