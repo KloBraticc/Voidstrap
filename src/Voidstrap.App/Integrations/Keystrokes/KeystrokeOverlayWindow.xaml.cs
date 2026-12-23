@@ -171,10 +171,13 @@ public partial class KeystrokeOverlayWindow : Window
         ThemeHost.Content = _themeView;
         _themeView.ThemeStateChanged += OnThemeStateChanged;
 
+        if (Voidstrap.Utility.Platform.IsWindows)
+            new WindowInteropHelper(this).EnsureHandle();
         _anchor = new RobloxOverlayAnchor(this, placement: RobloxOverlayPlacement.Center, customPosition: ComputeKeystrokesPosition);
 
         RefreshConfiguration();
-        Show();
+        if (!Voidstrap.Utility.Platform.IsWindows)
+            Show();
     }
 
     public static (int Left, int Top) ComputeKeystrokesPosition(RobloxWindowRect rect, double scaleX, double scaleY, int width, int height)

@@ -65,7 +65,9 @@ public partial class SpotifyLibraryView : UserControl
 
     public event EventHandler? MiniPlayerToggled;
 
-    public async Task TogglePlaybackAsync()
+    public Task TogglePlaybackAsync() => PortableOverlay.RunAsync(this, TogglePlaybackCoreAsync);
+
+    private async Task TogglePlaybackCoreAsync()
     {
         if (_desktopMode || _usingDesktopPlayer)
         {
@@ -94,7 +96,9 @@ public partial class SpotifyLibraryView : UserControl
         }
     }
 
-    public async Task PreloadAsync()
+    public Task PreloadAsync() => PortableOverlay.RunAsync(this, PreloadCoreAsync);
+
+    private async Task PreloadCoreAsync()
     {
         if (_desktopMode || Voidstrap.Utility.Platform.IsMacOS)
             return;
@@ -115,7 +119,9 @@ public partial class SpotifyLibraryView : UserControl
         }
     }
 
-    public async Task ShowAsync()
+    public Task ShowAsync() => PortableOverlay.RunAsync(this, ShowCoreAsync);
+
+    private async Task ShowCoreAsync()
     {
         if (Voidstrap.Utility.Platform.IsMacOS)
             return;
@@ -261,7 +267,10 @@ public partial class SpotifyLibraryView : UserControl
         }
     }
 
-    private async void Timer_Tick(object? sender, EventArgs e)
+    private async void Timer_Tick(object? sender, EventArgs e) =>
+        await PortableOverlay.RunAsync(this, RefreshOnTickAsync);
+
+    private async Task RefreshOnTickAsync()
     {
         if (_shown)
         {
@@ -466,7 +475,10 @@ public partial class SpotifyLibraryView : UserControl
 
     private static BitmapSource? LoadSpotifyCover(byte[] bytes) => SpotifyCovers.Decode(bytes, 160);
 
-    private async void SignIn_Click(object sender, RoutedEventArgs e)
+    private async void SignIn_Click(object sender, RoutedEventArgs e) =>
+        await PortableOverlay.RunAsync(this, SignInAsync);
+
+    private async Task SignInAsync()
     {
         if (_desktopMode)
         {
@@ -484,7 +496,10 @@ public partial class SpotifyLibraryView : UserControl
         await LoadLibraryAsync();
     }
 
-    private async void SearchBox_KeyDown(object sender, KeyEventArgs e)
+    private async void SearchBox_KeyDown(object sender, KeyEventArgs e) =>
+        await PortableOverlay.RunAsync(this, () => SearchAsync(e));
+
+    private async Task SearchAsync(KeyEventArgs e)
     {
         if (e.Key != Key.Enter || string.IsNullOrWhiteSpace(SearchBox.Text))
             return;
@@ -513,13 +528,21 @@ public partial class SpotifyLibraryView : UserControl
         if (SpotifyDesktopSession.ToSpotifyUri(href) is not { } spotifyUri)
             return false;
         if (!await SpotifyDesktopSession.OpenUriAsync(spotifyUri))
-            return false;
+        {
+            if (!await _engine.MissingEncryptedMediaAsync())
+                return false;
+            App.Logger.WriteLine("SpotifyLibraryView", "WebKit lacks encrypted media support. Opening the selection in the desktop player.");
+            return Voidstrap.Utility.PlatformShell.TryOpenUrl(spotifyUri);
+        }
         await Task.Delay(300);
         await RefreshStateAsync();
         return true;
     }
 
-    private async void Item_Click(object sender, RoutedEventArgs e)
+    private async void Item_Click(object sender, RoutedEventArgs e) =>
+        await PortableOverlay.RunAsync(this, () => OpenItemAsync(sender));
+
+    private async Task OpenItemAsync(object sender)
     {
         if (sender is not FrameworkElement { Tag: SpotifyItem item })
             return;
@@ -569,7 +592,10 @@ public partial class SpotifyLibraryView : UserControl
         ItemsList.ItemsSource = _library;
     }
 
-    private async void PlayAll_Click(object sender, RoutedEventArgs e)
+    private async void PlayAll_Click(object sender, RoutedEventArgs e) =>
+        await PortableOverlay.RunAsync(this, PlayAllAsync);
+
+    private async Task PlayAllAsync()
     {
         if (_opened == null)
             return;
@@ -577,7 +603,10 @@ public partial class SpotifyLibraryView : UserControl
             await _engine.PlayAsync(_opened);
     }
 
-    private async void Queue_Click(object sender, RoutedEventArgs e)
+    private async void Queue_Click(object sender, RoutedEventArgs e) =>
+        await PortableOverlay.RunAsync(this, QueueAsync);
+
+    private async Task QueueAsync()
     {
         if (_desktopMode)
         {
@@ -595,7 +624,10 @@ public partial class SpotifyLibraryView : UserControl
         MiniPlayerToggled?.Invoke(this, EventArgs.Empty);
     }
 
-    private async void SeekSlider_MouseUp(object sender, MouseButtonEventArgs e)
+    private async void SeekSlider_MouseUp(object sender, MouseButtonEventArgs e) =>
+        await PortableOverlay.RunAsync(this, SeekSliderAsync);
+
+    private async Task SeekSliderAsync()
     {
         await Dispatcher.Yield(DispatcherPriority.Input);
         if (_desktopMode || _usingDesktopPlayer)
@@ -608,7 +640,10 @@ public partial class SpotifyLibraryView : UserControl
         await _engine.SeekAsync(SeekSlider.Value);
     }
 
-    private async void VolumeSlider_MouseUp(object sender, MouseButtonEventArgs e)
+    private async void VolumeSlider_MouseUp(object sender, MouseButtonEventArgs e) =>
+        await PortableOverlay.RunAsync(this, VolumeSliderAsync);
+
+    private async Task VolumeSliderAsync()
     {
         await Dispatcher.Yield(DispatcherPriority.Input);
         if (_desktopMode || _usingDesktopPlayer)
@@ -619,7 +654,10 @@ public partial class SpotifyLibraryView : UserControl
         await _engine.SetVolumeAsync(VolumeSlider.Value);
     }
 
-    private async void Shuffle_Click(object sender, RoutedEventArgs e)
+    private async void Shuffle_Click(object sender, RoutedEventArgs e) =>
+        await PortableOverlay.RunAsync(this, ShuffleAsync);
+
+    private async Task ShuffleAsync()
     {
         if (_desktopMode || _usingDesktopPlayer)
         {
@@ -632,7 +670,10 @@ public partial class SpotifyLibraryView : UserControl
         await RefreshStateAsync();
     }
 
-    private async void Like_Click(object sender, RoutedEventArgs e)
+    private async void Like_Click(object sender, RoutedEventArgs e) =>
+        await PortableOverlay.RunAsync(this, LikeAsync);
+
+    private async Task LikeAsync()
     {
         if (_desktopMode)
         {
@@ -644,7 +685,10 @@ public partial class SpotifyLibraryView : UserControl
         await RefreshStateAsync();
     }
 
-    private async void Control_Click(object sender, RoutedEventArgs e)
+    private async void Control_Click(object sender, RoutedEventArgs e) =>
+        await PortableOverlay.RunAsync(this, () => PressControlAsync(sender));
+
+    private async Task PressControlAsync(object sender)
     {
         if (sender is FrameworkElement { Tag: string control })
         {

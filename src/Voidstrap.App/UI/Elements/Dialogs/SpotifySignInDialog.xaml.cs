@@ -32,7 +32,10 @@ public partial class SpotifySignInDialog : WpfUiWindow
         Closed += Dialog_Closed;
     }
 
-    private async void Dialog_Loaded(object sender, RoutedEventArgs e)
+    private async void Dialog_Loaded(object sender, RoutedEventArgs e) =>
+        await PortableOverlay.RunAsync(this, InitializeViewAsync);
+
+    private async Task InitializeViewAsync()
     {
         try
         {
@@ -99,7 +102,7 @@ public partial class SpotifySignInDialog : WpfUiWindow
         {
             if (!_verifyTimer.IsEnabled)
                 _verifyTimer.Start();
-            _ = CheckSignedInAsync();
+            _ = PortableOverlay.RunAsync(this, CheckSignedInAsync);
         }
         else
         {
@@ -109,7 +112,7 @@ public partial class SpotifySignInDialog : WpfUiWindow
 
     private void VerifyTimer_Tick(object? sender, EventArgs e)
     {
-        _ = CheckSignedInAsync();
+        _ = PortableOverlay.RunAsync(this, CheckSignedInAsync);
     }
 
     private async Task CheckSignedInAsync()

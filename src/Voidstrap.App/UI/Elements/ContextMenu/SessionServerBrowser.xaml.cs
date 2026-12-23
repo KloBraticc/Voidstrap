@@ -40,7 +40,7 @@ public partial class SessionServerBrowser : Window
     private readonly CancellationTokenSource _lifetime = new();
     private readonly CancellationToken _lifetimeToken;
     private readonly List<ServerCard> _all = new();
-    private readonly ConcurrentQueue<MatchmakerCandidate> _incoming = new();
+    private readonly ConcurrentQueue<(int Generation, MatchmakerCandidate Candidate)> _incoming = new();
     private readonly Dictionary<string, ServerCard> _byId = new(StringComparer.OrdinalIgnoreCase);
     private HashSet<string> _blocked = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, ImageSource> _avatarImages = new(StringComparer.Ordinal);
@@ -60,6 +60,8 @@ public partial class SessionServerBrowser : Window
     private bool _busy;
     private bool _joining;
     private bool _closed;
+    private int _placeGeneration;
+    private bool _privateLoading;
     private bool _privateLoaded;
     private bool _joinBestWhenReady;
     private bool _avatarsLoading;
@@ -179,9 +181,9 @@ public partial class SessionServerBrowser : Window
 
     private ServerCard? FindClosestJoinableServer(bool locatedOnly) =>
         _all.FirstOrDefault(card =>
-            card.CanJoin && card.Server != null && string.Equals(card.JobId, _bestJobId, StringComparison.OrdinalIgnoreCase)
+            card.CanJoin && !card.IsFull && !card.IsBlocked && card.Server != null && string.Equals(card.JobId, _bestJobId, StringComparison.OrdinalIgnoreCase)
         )
-        ?? _all.Where(card => card.CanJoin && card.Server != null && !card.IsBlocked && (card.IsLocated || !locatedOnly))
+        ?? _all.Where(card => card.CanJoin && !card.IsFull && card.Server != null && !card.IsBlocked && (card.IsLocated || !locatedOnly))
             .OrderBy(card => card.Ping)
             .FirstOrDefault();
 
@@ -224,25 +226,34 @@ public partial class SessionServerBrowser : Window
             : BrowserTab.Public;
         FilterBar.Visibility = _tab == BrowserTab.Public ? Visibility.Visible : Visibility.Collapsed;
         StatusText.Text = string.Empty;
-        if (_tab == BrowserTab.Private && !_privateLoaded)
+        if (_tab == BrowserTab.Private && !_privateLoaded && !_privateLoading)
             _ = PortableOverlay.RunAsync(this, LoadPrivateServersAsync);
         else if (_tab == BrowserTab.Recent)
             LoadRecentServers();
+        UpdateLoadingBar();
         Render();
+    }
+
+    private void UpdateLoadingBar()
+    {
+        bool loading = _joining || (_tab == BrowserTab.Public && _busy) || (_tab == BrowserTab.Private && _privateLoading);
+        LoadingBar.Visibility = loading ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private async Task LoadPrivateServersAsync()
     {
-        _privateLoaded = true;
-        LoadingBar.Visibility = Visibility.Visible;
+        int generation = _placeGeneration;
+        _privateLoading = true;
+        UpdateLoadingBar();
         try
         {
             (PrivateServersStatus status, List<RobloxPrivateServer> servers) = await RobloxServers.GetPrivateServersAsync(
                 _placeId,
                 _lifetimeToken
             );
-            if (_closed)
+            if (_closed || generation != _placeGeneration)
                 return;
+            _privateLoaded = status == PrivateServersStatus.Ready;
             _private = servers.Select(server => ServerCard.ForPrivate(server)).ToList();
             if (_tab == BrowserTab.Private)
             {
@@ -250,7 +261,7 @@ public partial class SessionServerBrowser : Window
                 StatusText.Text = status switch
                 {
                     PrivateServersStatus.NotSignedIn => "Sign in to Roblox to see your private servers.",
-                    PrivateServersStatus.Unavailable => "Private servers could not be loaded right now.",
+                    PrivateServersStatus.Unavailable => Strings.Library_Servers_PrivateUnavailable,
                     _ => _private.Count == 0 ? "You have no private servers for this game." : string.Empty,
                 };
             }
@@ -258,13 +269,17 @@ public partial class SessionServerBrowser : Window
         catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            _privateLoaded = false;
+            if (!_closed && generation == _placeGeneration && _tab == BrowserTab.Private)
+                StatusText.Text = Strings.Library_Servers_PrivateUnavailable;
             App.Logger.WriteLine("SessionServerBrowser", "Private servers could not be loaded: " + ex.Message);
         }
         finally
         {
-            if (!_closed)
-                LoadingBar.Visibility = _busy && _tab == BrowserTab.Public ? Visibility.Visible : Visibility.Collapsed;
+            if (!_closed && generation == _placeGeneration)
+            {
+                _privateLoading = false;
+                UpdateLoadingBar();
+            }
         }
     }
 
@@ -300,11 +315,13 @@ public partial class SessionServerBrowser : Window
         }
         if (!_activity.InGame || _placeId <= 0)
         {
+            _joinBestWhenReady = false;
             StatusText.Text = Strings.ContextMenu_ServerBrowser_NotInGame;
             return;
         }
         if (ActivityWatcher.ServerListRateLimited)
         {
+            _joinBestWhenReady = false;
             StatusText.Text = Strings.ContextMenu_ServerBrowser_RateLimited;
             return;
         }
@@ -317,7 +334,7 @@ public partial class SessionServerBrowser : Window
         _blocked = VoidstrapMatchmaker.GetBlockedDatacenters();
         _bestJobId = null;
         Render();
-        LoadingBar.Visibility = Visibility.Visible;
+        UpdateLoadingBar();
         if (!_joinBestWhenReady)
             StatusText.Text = Strings.ContextMenu_ServerBrowser_Loading;
         RefreshButton.IsEnabled = false;
@@ -375,7 +392,7 @@ public partial class SessionServerBrowser : Window
             _busy = false;
             if (!_closed)
             {
-                LoadingBar.Visibility = Visibility.Collapsed;
+                UpdateLoadingBar();
                 RefreshButton.IsEnabled = true;
                 if (_rescanPending)
                 {
@@ -436,12 +453,23 @@ public partial class SessionServerBrowser : Window
         if (_closed || PlaceBox.SelectedItem is not PlaceOption option || option.Id == _placeId)
             return;
         _placeId = option.Id;
+        _placeGeneration++;
+        _privateLoading = false;
         _privateLoaded = false;
+        _private.Clear();
+        _scanGeneration++;
+        _all.Clear();
+        _byId.Clear();
+        _bestJobId = null;
+        _joinBestWhenReady = false;
+        ScanSummaryText.Text = string.Empty;
+        Render();
         _ = PortableOverlay.RunAsync(this, ScanServersAsync);
     }
 
     private void FinishPartialScan()
     {
+        _joinBestWhenReady = false;
         DrainIncoming();
         StopLocating();
         UpdateRegions();
@@ -469,7 +497,7 @@ public partial class SessionServerBrowser : Window
         if (_closed || generation != Volatile.Read(ref _scanGeneration))
             return;
         foreach (MatchmakerCandidate candidate in candidates)
-            _incoming.Enqueue(candidate);
+            _incoming.Enqueue((generation, candidate));
         if (Interlocked.Exchange(ref _renderPending, 1) != 0)
             return;
         try
@@ -503,9 +531,11 @@ public partial class SessionServerBrowser : Window
     {
         bool added = false;
         bool located = false;
-        while (_incoming.TryDequeue(out MatchmakerCandidate? candidate))
+        while (_incoming.TryDequeue(out var result))
         {
-            if (AddOrLocate(candidate))
+            if (result.Generation != _scanGeneration)
+                continue;
+            if (AddOrLocate(result.Candidate))
                 added = true;
             else
                 located = true;
@@ -748,9 +778,11 @@ public partial class SessionServerBrowser : Window
     {
         if (_joining)
             return;
+        long placeId = card.PlaceId > 0 ? card.PlaceId : _placeId;
+        _joinBestWhenReady = false;
         _joining = true;
         ServerList.IsEnabled = false;
-        LoadingBar.Visibility = Visibility.Visible;
+        UpdateLoadingBar();
         StatusText.Text = "Joining " + (card.Region.Length > 0 ? card.Region : "the server");
         _scanCts?.Cancel();
         try
@@ -759,25 +791,25 @@ public partial class SessionServerBrowser : Window
             {
                 if (Voidstrap.Utility.Platform.IsMacOS && _matchmaker != null)
                 {
-                    if (await Task.Run(() => _matchmaker.LaunchPlaceAsync(_placeId, null, CancellationToken.None, card.AccessCode)))
+                    if (await Task.Run(() => _matchmaker.LaunchPlaceAsync(placeId, null, CancellationToken.None, card.AccessCode)))
                         return;
                     if (!_closed)
                         StatusText.Text = Strings.ContextMenu_ServerBrowser_JoinFailed;
                     return;
                 }
-                LaunchUri(LaunchInterceptor.BuildExperienceUri(_placeId, accessCode: card.AccessCode));
+                LaunchUri(LaunchInterceptor.BuildExperienceUri(placeId, accessCode: card.AccessCode));
                 return;
             }
             MatchmakerCandidate server = card.Server ?? new MatchmakerCandidate { JobId = card.JobId };
             if (_matchmaker != null)
             {
                 // The handoff closes the current Roblox and this window with it, so it must not be tied to the window lifetime
-                if (await Task.Run(() => _matchmaker.JoinServerAsync(_placeId, server, CancellationToken.None)))
+                if (await Task.Run(() => _matchmaker.JoinServerAsync(placeId, server, CancellationToken.None)))
                     return;
             }
             else
             {
-                LaunchUri(LaunchInterceptor.BuildExperienceUri(_placeId, server.JobId));
+                LaunchUri(LaunchInterceptor.BuildExperienceUri(placeId, server.JobId));
                 return;
             }
             if (!_closed)
@@ -795,7 +827,7 @@ public partial class SessionServerBrowser : Window
             if (!_closed)
             {
                 ServerList.IsEnabled = true;
-                LoadingBar.Visibility = _busy ? Visibility.Visible : Visibility.Collapsed;
+                UpdateLoadingBar();
             }
         }
     }
