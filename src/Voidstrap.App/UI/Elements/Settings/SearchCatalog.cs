@@ -179,19 +179,7 @@ internal static partial class SearchCatalog
         Match match = LocResourcePattern.Match(value);
         if (!match.Success)
             match = StringsResourcePattern.Match(value);
-        if (match.Success)
-        {
-            string name = match.Groups[1].Value;
-            if (Voidstrap.Utility.Platform.IsWindows && Strings.ResourceManager.GetString(name.Replace('_', '.'), Strings.Culture) is string direct)
-                return direct;
-            return typeof(Strings)
-                    .GetProperty(name, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
-                    ?.GetValue(null) as string
-                ?? Strings.ResourceManager.GetString(name)
-                ?? Strings.ResourceManager.GetString(name.Replace('_', '.'))
-                ?? string.Empty;
-        }
-        return value;
+        return match.Success ? LocalizedStrings.Find(match.Groups[1].Value) ?? string.Empty : value;
     }
 
     private static Type? ResolvePageType(string sourcePage)

@@ -1,7 +1,5 @@
 using System;
-using System.Collections.Concurrent;
 using System.ComponentModel;
-using System.Reflection;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Markup;
@@ -12,8 +10,6 @@ public sealed class LocalizedStrings : INotifyPropertyChanged
 {
     public static LocalizedStrings Instance { get; } = new LocalizedStrings();
 
-    private static readonly ConcurrentDictionary<string, PropertyInfo?> _properties = new(StringComparer.Ordinal);
-
     private static readonly PropertyChangedEventArgs _indexerChanged = new("Item[]");
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -22,16 +18,11 @@ public sealed class LocalizedStrings : INotifyPropertyChanged
     {
     }
 
-    public string this[string name] => Find(name)?.GetValue(null) as string ?? string.Empty;
+    public string this[string name] => Find(name) ?? string.Empty;
 
-    internal static PropertyInfo? Find(string name)
-    {
-        return _properties.GetOrAdd(name, static key =>
-        {
-            PropertyInfo? property = typeof(Strings).GetProperty(key, BindingFlags.Public | BindingFlags.Static);
-            return property?.PropertyType == typeof(string) ? property : null;
-        });
-    }
+    internal static string? Find(string name) =>
+        Strings.ResourceManager.GetString(name.Replace('_', '.'), Strings.Culture)
+        ?? Strings.ResourceManager.GetString(name, Strings.Culture);
 
     public void Refresh()
     {
