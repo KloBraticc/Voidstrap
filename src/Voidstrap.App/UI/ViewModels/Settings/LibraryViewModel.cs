@@ -808,6 +808,42 @@ public class LibraryViewModel : INotifyPropertyChanged
 
     private bool _leavingGame;
 
+    private static readonly TimeSpan SelectionSettleTime = TimeSpan.FromMilliseconds(200);
+
+    private LibraryGameEntry? _pendingGame;
+
+    private long _sidebarGameChangedAt;
+
+    public LibraryGameEntry? SidebarGame
+    {
+        get => _pendingGame ?? _selectedGame;
+        set
+        {
+            if (value == null)
+            {
+                if (!_suppressSelectionReset)
+                    SelectedGame = null;
+                return;
+            }
+            bool settled = Stopwatch.GetElapsedTime(_sidebarGameChangedAt) > SelectionSettleTime;
+            _sidebarGameChangedAt = Stopwatch.GetTimestamp();
+            if (settled)
+            {
+                SelectedGame = value;
+                return;
+            }
+            _pendingGame = value;
+            _ = ShowPendingGameAsync(value);
+        }
+    }
+
+    private async Task ShowPendingGameAsync(LibraryGameEntry game)
+    {
+        await Task.Delay(SelectionSettleTime);
+        if (ReferenceEquals(_pendingGame, game))
+            SelectedGame = game;
+    }
+
     public string? SelectedMedia
     {
         get => _selectedMedia;
@@ -1077,6 +1113,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                 return;
             if (value == null && _selectedGame is StoreGameEntry && !_leavingGame)
                 return;
+            _pendingGame = null;
             if (_selectedGame != value)
             {
                 _selectedGame = value;
@@ -1121,6 +1158,7 @@ public class LibraryViewModel : INotifyPropertyChanged
                 StartBadgeLoad(value, refreshAwarded: false);
                 _ = LoadGameMediaAsync(value);
             }
+            OnPropertyChanged(nameof(SidebarGame));
         }
     }
 
@@ -2442,6 +2480,7 @@ public class LibraryViewModel : INotifyPropertyChanged
         }
         if (_selectedGame != null)
             OnPropertyChanged(nameof(SelectedGame));
+        OnPropertyChanged(nameof(SidebarGame));
     }
 
     internal async Task<LibraryGameEntry?> ResolveGameAsync(long placeId, long universeId, string name, CancellationToken token)

@@ -265,7 +265,7 @@
           <ui:Button Width="34" Height="34" Padding="0" VerticalAlignment="Center" Appearance="Transparent" Icon="ArrowSync24" ToolTip="{resources:Loc Ui_Pages_RefreshLibrary}" AutomationProperties.Name="{resources:Loc Ui_Pages_RefreshLibrary}" Command="{Binding RefreshCommand}" />
         </Grid>
       </Grid>
-      <ListBox x:Name="SidebarList" Grid.Row="3" settings:MainWindow.HoverTagZone="True" ScrollViewer.CanContentScroll="True" VirtualizingPanel.CacheLength="0" Background="#00FFFFFF" BorderThickness="0" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.IsVirtualizingWhenGrouping="True" VirtualizingPanel.ScrollUnit="Pixel" ItemContainerStyle="{StaticResource NavSideItem}" ItemsSource="{Binding Source={StaticResource SidebarGamesView}}" SelectedItem="{Binding SelectedGame, Mode=TwoWay}">
+      <ListBox x:Name="SidebarList" Grid.Row="3" settings:MainWindow.HoverTagZone="True" ScrollViewer.CanContentScroll="True" VirtualizingPanel.CacheLength="0" Background="#00FFFFFF" BorderThickness="0" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.IsVirtualizingWhenGrouping="True" VirtualizingPanel.ScrollUnit="Pixel" ItemContainerStyle="{StaticResource NavSideItem}" ItemsSource="{Binding Source={StaticResource SidebarGamesView}}" SelectedItem="{Binding SidebarGame, Mode=TwoWay}">
         <ListBox.GroupStyle>
           <GroupStyle>
             <GroupStyle.ContainerStyle>
